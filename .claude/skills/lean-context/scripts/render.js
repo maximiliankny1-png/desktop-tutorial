@@ -3,6 +3,7 @@
 // otherwise seeks all CSS/WAAPI animations to t. No dropped frames; renders with parallel pages.
 //   node render.js page.html out.mp4|out.webm|out.gif [--fps 30] [--w 1920 --h 1080] [--dur S] [--audio a.mp3] [--workers N]
 //   node render.js page.html out.png --at 2.5          (single still)
+//   --sheet S.jpg: contact sheet of every scene's settled state (motion.py pages).
 //   Pages exposing window.lint() (motion.py) are layout-checked first: prints WARN lines for overflow.
 const { chromium } = require('playwright');
 const { spawnSync } = require('child_process');
@@ -29,6 +30,18 @@ async function open(browser) {
   const page = await open(browser);
   const warns = await page.evaluate(() => (window.lint ? window.lint() : []));
   warns.forEach((w) => console.log('WARN ' + w));
+  if (opt('--sheet')) {   // settled state of every scene -> one contact sheet
+    const n = await page.evaluate(() => document.querySelectorAll('section').length);
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sheet-')), shots = [];
+    for (let i = 0; i < n; i++) {
+      await page.evaluate((i) => window.render(0, i), i);
+      shots.push(path.join(dir, i + '.jpg'));
+      await page.screenshot({ path: shots[i], type: 'jpeg', quality: 80 });
+    }
+    await page.evaluate(() => window.render(0));
+    spawnSync('montage', [...shots, '-tile', `${Math.min(3, n)}x`, '-geometry', '400x225+4+4', '-background', '#222', opt('--sheet')]);
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
   if (rest.includes('--lint-only')) { console.log(warns.length ? '' : 'layout ok'); return browser.close(); }
   if (/\.(png|jpe?g)$/.test(out)) {
     await page.seek(+opt('--at', 0));

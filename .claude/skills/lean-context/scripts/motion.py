@@ -18,7 +18,7 @@ Scene types:
   code    {title?, code}                         image {src, caption?}
   cta     {title, subtitle?, logo?, command?, button?, items?: [{icon, title, text}]}
 Video/HTML: autoplay; URL#slides = click/arrow-key presentation. MP4 is rendered frame-exact (render.js) and
-layout-linted (prints WARN on overflow). PPTX: dark title/closing slides, light content slides, native charts, footers.
+layout-linted (prints WARN on overflow). Every output also gets OUT.sheet.jpg: one image of all scenes/slides for QA. PPTX: dark title/closing slides, light content slides, native charts, footers.
 """
 import base64, html, json, mimetypes, os, subprocess, sys, tempfile
 
@@ -172,6 +172,7 @@ TEMPLATE = r'''<!doctype html><html><head><meta charset="utf-8"><title>__TITLE__
 section{position:absolute;inset:0;padding:0 150px;display:flex;flex-direction:column;justify-content:center;opacity:0}
 section.center{align-items:center;text-align:center}
 .a{opacity:0;will-change:transform,opacity}
+h1,h2,h3,p,blockquote,li{text-wrap:balance}
 .kicker{font-size:30px;letter-spacing:.3em;text-transform:uppercase;color:var(--ac2);font-weight:650;margin-bottom:26px}
 .hero{font-size:156px;line-height:1.02;font-weight:800;letter-spacing:-.045em;padding-bottom:14px;
  background:linear-gradient(100deg,var(--fg) 30%,color-mix(in srgb,var(--fg) 40%,var(--ac2)));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -442,16 +443,20 @@ def main():
     opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
     for out in a[1].split(','):
         ext = os.path.splitext(out)[1].lower()
-        if ext == '.pptx':
-            build_pptx(spec, out)
-        else:
+        if ext != '.pptx':
             page = out if ext == '.html' else os.path.splitext(out)[0] + '.html'
             open(page, 'w').write(build_html(spec))
             w, h = spec.get('size', [1920, 1080])
             cmd = ['node', os.path.join(HERE, 'render.js'), page, out, '--fps', opt('--fps', '30'), '--w', str(w), '--h', str(h)]
             if opt('--audio'): cmd += ['--audio', opt('--audio')]
-            subprocess.run(cmd + (['--lint-only'] if ext == '.html' else []), check=True)
-        print(f'wrote {out} ({os.path.getsize(out) // 1024} KB)')
+            sheet = os.path.splitext(out)[0] + '.sheet.jpg'
+            subprocess.run(cmd + ['--sheet', sheet] + (['--lint-only'] if ext == '.html' else []), check=True)
+        else:
+            build_pptx(spec, out)
+            sheet = os.path.splitext(out)[0] + '.sheet.jpg'
+            subprocess.run([sys.executable, os.path.join(HERE, 'frames.py'), out, sheet, '--n', str(min(9, len(spec['scenes'])))],
+                           check=True, stdout=subprocess.DEVNULL)
+        print(f'wrote {out} ({os.path.getsize(out) // 1024} KB); QA sheet (Read once): {sheet}')
 
 
 if __name__ == '__main__':

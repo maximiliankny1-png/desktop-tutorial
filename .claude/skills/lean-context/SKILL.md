@@ -22,15 +22,16 @@ Every turn re-sends the whole context (~35k+ tokens), so **turns are the main co
 - Hand broad, noisy sweeps to an Explore subagent; never for 1-3 lookups.
 - Reply tersely: result first, file:line, no preamble, recap or pasted diffs.
 
-## Media: video / animation / slides (3 calls)
-1. One Bash: write the spec with a heredoc, render, then make the contact sheet:
-   `cat > spec.json <<'J' ... J` then `python3 $S/motion.py spec.json out.mp4[,deck.pptx]` then `python3 $S/frames.py out.mp4 sheet.jpg`
+## Media: video / animation / slides (4 calls)
+1. Facts: one `python3 $S/mindmap.py show` (or one read of the brief) - not a series of greps.
+2. One **foreground** Bash with `timeout: 600000` (renders take 1-5 min; never background them and poll):
+   `cat > spec.json <<'J' ... J` then `python3 $S/motion.py spec.json out.mp4[,deck.pptx]`. It prints WARN lines (layout overflow) and `OUT.sheet.jpg`.
    Spec: `{"title","theme":"midnight|ocean|light|sunset|mono","scenes":[...]}`. Scenes: title{title,subtitle,kicker,logo}
    cards{title,kicker,items:[{icon,title,text,code?}]} steps{title,items:[{icon,title,text}]} stats{title,items:[[v,label]]}
    bullets{title,items} chart{title,bars:[[l,n]],stats?} code{title,code} quote{text,by} stat{value,label} image{src} cta{title,subtitle,logo,command,button,items?}
    Icons: cart tag shield zap chart code check mail clock rocket star lock globe users box terminal layers sparkles heart search settings receipt percent alert cloud calculator bag database target trend bulb.
-   `.mp4` = 1080p frame-exact video; `.pptx` = designed, editable deck (dark title slides, light content slides, native charts); `.html` = web page (`#slides` for presenter mode).
-2. Read the sheet once (and any WARN lines). 3. Fix and re-render only if something is wrong; then answer.
+   Keep headlines short (title <= 4 words, card/step titles <= 3, texts <= 10). `.mp4` = 1080p frame-exact video; `.pptx` = designed, editable deck (dark title slides, light content slides, native charts); `.html` = web page (`#slides` for presenter mode).
+3. Read `OUT.sheet.jpg` once (all scenes, settled). 4. Answer. Re-render only for a real defect.
 Use custom HTML + `node $S/render.js page.html out.mp4` only when the scene types can't express it. More in `ref/media.md`.
 
 ## Web / trends
