@@ -3,6 +3,7 @@
 // otherwise seeks all CSS/WAAPI animations to t. No dropped frames; renders with parallel pages.
 //   node render.js page.html out.mp4|out.webm|out.gif [--fps 30] [--w 1920 --h 1080] [--dur S] [--audio a.mp3] [--workers N]
 //   node render.js page.html out.png --at 2.5          (single still)
+//   Pages exposing window.lint() (motion.py) are layout-checked first: prints WARN lines for overflow.
 const { chromium } = require('playwright');
 const { spawnSync } = require('child_process');
 const fs = require('fs'), os = require('os'), path = require('path');
@@ -26,6 +27,9 @@ async function open(browser) {
 (async () => {
   const browser = await chromium.launch();
   const page = await open(browser);
+  const warns = await page.evaluate(() => (window.lint ? window.lint() : []));
+  warns.forEach((w) => console.log('WARN ' + w));
+  if (rest.includes('--lint-only')) { console.log(warns.length ? '' : 'layout ok'); return browser.close(); }
   if (/\.(png|jpe?g)$/.test(out)) {
     await page.seek(+opt('--at', 0));
     await page.screenshot({ path: out });

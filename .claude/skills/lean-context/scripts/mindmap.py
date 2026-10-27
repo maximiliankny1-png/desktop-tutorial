@@ -3,8 +3,10 @@
 plus session notes that survive compaction. Stdlib only; incremental (mtime cache).
 
   mindmap.py show [N]              build/refresh, print MAP.md (first N lines, default 150)
-  mindmap.py query TERM.. [--src]  symbol/file matches: file:line, signature, callers, callees
-                                   (--src also prints the symbol's source - locate+read in one call)
+  mindmap.py query TERM.. [--src] [--tree]
+                                   symbol/file matches: file:line, signature, callers, callees
+                                   --src: also print the body (locate+read in one call)
+                                   --tree: full transitive caller tree (impact analysis in one call)
   mindmap.py note "fact" [file:ln] remember a finding/decision (listed at top of MAP.md)
   mindmap.py build                 force a full rebuild
 
@@ -196,7 +198,7 @@ def write_map(files, budget=220):
     open(MAP, 'w').write('\n'.join(out) + '\n')
 
 
-def query(terms, src=False):
+def query(terms, src=False, tree=False):
     files = build()
     callers = defaultdict(list)
     for rel, f in files.items():
@@ -217,7 +219,14 @@ def query(terms, src=False):
                     known = {x['n'].split('.')[-1] for g in files.values() for x in g['syms']}
                     cs = [c for c in s.get('c', []) if c in known]
                     if cs: print('   calls: ' + ', '.join(cs[:15]))
-                    if callers.get(short): print('   called by: ' + ', '.join(callers[short][:15]))
+                    if callers.get(short) and not tree: print('   called by: ' + ', '.join(callers[short][:15]))
+                    if tree:
+                        def walk(name, depth, seen):
+                            for c in callers.get(name, []):
+                                print('   ' + '  ' * depth + '<- ' + c)
+                                n = c.split('@')[0].split('.')[-1]
+                                if n not in seen and depth < 8: walk(n, depth + 1, seen | {n})
+                        walk(short, 0, {short})
                     if src and s['k'] != 'log':
                         ls = open(os.path.join(ROOT, rel)).read().splitlines()[s['l'] - 1:min(s['e'], s['l'] + 80)]
                         print('\n'.join(f'{s["l"] + i}\t{x}' for i, x in enumerate(ls)))
@@ -238,7 +247,7 @@ if __name__ == '__main__':
         n = int(rest[0]) if rest else 150
         print(''.join(open(MAP).readlines()[:n]), end='')
     elif cmd == 'query':
-        query([x for x in rest if x != '--src'], '--src' in rest)
+        query([x for x in rest if not x.startswith('--')], '--src' in rest, '--tree' in rest)
     elif cmd == 'note':
         os.makedirs(OUT, exist_ok=True)
         open(NOTES, 'a').write(f"- {time.strftime('%m-%d %H:%M')} {rest[0]}" + (f' ({rest[1]})' if len(rest) > 1 else '') + '\n')

@@ -1,8 +1,9 @@
 # Media with few tokens
 
 ## Video / animation / motion graphics
-1. `python3 $S/motion.py --example > spec.json`, edit (scenes: title, bullets, stat, quote, chart, image, code, cta;
-   `dur`, `notes`, theme midnight|light|sunset|mono or custom colors). Don't hand-write HTML/CSS for standard promos/explainers.
+1. Write the spec directly (schema in SKILL.md; full doc: `motion.py --help`; sample: `motion.py --example`).
+   Per scene: `dur` (s), `notes` (speaker notes), `align`, `dark` (pptx). Theme: preset or {bg,bg2,fg,muted,accent,accent2}.
+   Don't hand-write HTML/CSS for standard promos/explainers - the template already has motion, glass cards, icons, typing code, count-ups.
 2. `python3 $S/motion.py spec.json out.mp4 [--audio a.mp3] [--fps 60]` -> 1080p H.264, frame-exact, parallel render (~2 s/s of video).
    Same spec -> `out.html` (autoplay; `#slides` = keyboard presentation) or `out.pptx` (editable deck, native charts, speaker notes).
 3. Custom animation: write ONE html with CSS/WAAPI animations (or define `window.render(t)` + `window.DURATION`), then
@@ -13,7 +14,8 @@
 - Concat clips: `ffmpeg -v error -f concat -safe 0 -i list.txt -c copy out.mp4`; captions: `-vf subtitles=s.srt`; music fade: `-af afade=t=out:st=D-2:d=2`.
 
 ## Presentations
-- Default: spec -> `motion.py spec.json deck.pptx` (16:9, theme, native charts, notes). For a web deck: `deck.html#slides`.
+- Default: spec -> `motion.py spec.json deck.pptx` (16:9; dark title/closing slides, light content slides with cards/steps/stats, footer + page numbers, native charts, notes). One spec can emit `out.mp4,deck.pptx` together. Web deck: `deck.html#slides`.
+- Vary layouts: title -> cards -> steps -> stats/chart -> code -> cta reads like a designed deck; avoid runs of bullet slides.
 - 1 idea per slide, <=5 bullets, <=8 words each; use stat/chart/quote scenes for variety.
 - QA: `python3 $S/frames.py deck.pptx sheet.jpg --n 6` -> one image for the whole deck.
 - Edit existing .pptx with python-pptx in a short script; list slide texts first (`for s in prs.slides: ...` printing only titles).
