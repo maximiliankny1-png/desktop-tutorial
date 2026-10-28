@@ -51,6 +51,27 @@
 <path d="M430 575 L430 775" stroke="#111114" stroke-width="16" stroke-linecap="round"/>
 <path d="M430 630 L330 790" stroke="#111114" stroke-width="14" stroke-linecap="round"/>
 <path d="M430 630 Q500 640 530 705" stroke="#111114" stroke-width="14" stroke-linecap="round" fill="none"/>
+<path d="M418 770 L378 1000" stroke="#111114" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M418 770 L378 1000" stroke="#3C4556" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M442 770 L474 1000" stroke="#111114" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M442 770 L474 1000" stroke="#3C4556" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M392 830 l6 -2 M458 830 l-6 -2" stroke="#2A3140" stroke-width="4"/>
+<ellipse cx="372" cy="1028" rx="34" ry="15" transform="rotate(-8 372 1028)" fill="#26262B" stroke="#111114" stroke-width="7"/>
+<path d="M352 1034 h40" stroke="#5A5A62" stroke-width="4"/>
+<ellipse cx="482" cy="1028" rx="34" ry="15" transform="rotate(8 482 1028)" fill="#26262B" stroke="#111114" stroke-width="7"/>
+<path d="M462 1034 h40" stroke="#5A5A62" stroke-width="4"/>
+<path d="M380 600 Q430 560 480 600 Q430 625 380 600Z" fill="#3A4034" stroke="#111114" stroke-width="7"/>
+<path d="M392 596 Q430 608 468 596 L484 790 Q430 802 376 790 Z" fill="#4A5040" stroke="#111114" stroke-width="8" stroke-linejoin="round"/>
+<path d="M430 604 V794" stroke="#2A2E24" stroke-width="5"/>
+<path d="M424 640 v6 M424 680 v6 M424 720 v6 M424 760 v6" stroke="#8A8E78" stroke-width="3"/>
+<path d="M398 735 Q430 745 462 735 L466 772 Q430 780 394 772 Z" fill="#3A4034" stroke="#111114" stroke-width="5"/>
+<path d="M414 610 l-4 40 M446 610 l4 40" stroke="#C9C4B4" stroke-width="4" stroke-linecap="round"/>
+<rect x="376" y="776" width="108" height="16" rx="6" fill="#3A4034" stroke="#111114" stroke-width="5"/>
+<path d="M430 625 L346 764" stroke="#111114" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M430 625 L346 764" stroke="#4A5040" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M430 625 Q489.5 638.5 520 687" stroke="#111114" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M430 625 Q489.5 638.5 520 687" stroke="#4A5040" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M352 754 l20 12 M512 678 l18 -12" stroke="#3A4034" stroke-width="6"/>
 <g transform="translate(330.0 790.0) rotate(122.0) scale(1.15 -1.15)">
 <path d="M14 -24 Q58 -30 70 -6 Q76 14 62 24 Q40 34 14 24 Z" fill="#E8C23A" stroke="#111114" stroke-width="8" stroke-linejoin="round"/>
 <path d="M26 -22 Q30 -48 48 -44 Q58 -38 50 -24" fill="#E8C23A" stroke="#111114" stroke-width="8" stroke-linejoin="round"/>

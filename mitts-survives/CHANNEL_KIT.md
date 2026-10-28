@@ -17,6 +17,7 @@ Alt: `Average guy. Giant mittens. Worst luck on Earth. Will he make it? 🧤`
 ## The cast (in every story)
 
 **MITTS**: about 24, lives alone in a tiny duplex at the edge of a mid-sized town. He's anxious and overthinks everything, but he's weirdly good under pressure because he has watched *every* survival video ever made. He wears giant yellow mittens year-round (his grandma knit them; he never takes them off). The mittens are a running gag *and* a lifesaver: he grabs hot things, punches glass and climbs rubble with them.
+- Outfit (same in every episode): dark olive zip-up hoodie, grey-blue jeans, dark sneakers. Muted on purpose so the yellow mittens pop.
 - Catchphrase (to camera, when things get bad): **"Okay. Okay okay okay. Think, Mitts."**
 - Inner-monologue voice: dry, a little funny, a little scared.
 
