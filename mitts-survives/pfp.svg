@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#FFD84A"/>
+      <stop offset="1" stop-color="#FF8A1F"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <!-- warning stripes ring -->
+  <circle cx="512" cy="512" r="470" fill="none" stroke="#1d1d1f" stroke-width="22" stroke-dasharray="60 40" opacity=".18"/>
+  <!-- Mitts body -->
+  <g stroke="#1d1d1f" stroke-width="16" stroke-linejoin="round">
+    <path d="M300 1024 q10 -260 212 -260 q202 0 212 260z" fill="#3B7DD8"/>
+    <!-- backpack straps -->
+    <path d="M400 800 l-20 224 M624 800 l20 224" fill="none"/>
+    <!-- head -->
+    <circle cx="512" cy="500" r="230" fill="#FBD3B0"/>
+    <!-- messy hair -->
+    <path d="M290 450 q20 -200 222 -200 q200 0 222 200 q-60 -70 -110 -60 q-20 -60 -90 -40 q-60 -50 -120 10 q-70 -20 -124 90z" fill="#5A3A22"/>
+  </g>
+  <!-- eyes: wide, worried -->
+  <g stroke="#1d1d1f" stroke-width="12">
+    <circle cx="430" cy="510" r="58" fill="#fff"/>
+    <circle cx="594" cy="510" r="58" fill="#fff"/>
+  </g>
+  <circle cx="440" cy="522" r="26" fill="#1d1d1f"/>
+  <circle cx="584" cy="522" r="26" fill="#1d1d1f"/>
+  <circle cx="450" cy="510" r="9" fill="#fff"/>
+  <circle cx="594" cy="510" r="9" fill="#fff"/>
+  <path d="M375 455 l85 -35 M649 455 l-85 -35" stroke="#1d1d1f" stroke-width="16" stroke-linecap="round"/>
+  <!-- nervous mouth -->
+  <path d="M450 630 q20 -20 40 0 q20 20 40 0 q20 -20 40 0" fill="none" stroke="#1d1d1f" stroke-width="12" stroke-linecap="round"/>
+  <!-- sweat drop -->
+  <path d="M720 380 q30 50 0 70 q-30 -20 0 -70z" fill="#7FD3FF" stroke="#1d1d1f" stroke-width="8"/>
+  <!-- giant yellow mittens -->
+  <g stroke="#1d1d1f" stroke-width="16" stroke-linejoin="round" fill="#FFE14D">
+    <path d="M150 640 q-30 -150 60 -170 q90 -10 100 120 q10 80 -40 120 l-90 20z"/>
+    <path d="M150 560 q-60 -20 -50 40 q10 40 60 30" />
+    <path d="M874 640 q30 -150 -60 -170 q-90 -10 -100 120 q-10 80 40 120 l90 20z"/>
+    <path d="M874 560 q60 -20 50 40 q-10 40 -60 30" />
+  </g>
+  <g stroke="#E0A800" stroke-width="10"><path d="M180 700 l120 -15 M844 700 l-120 -15"/></g>
+  <!-- dog Biscuit -->
+  <g stroke="#1d1d1f" stroke-width="14" stroke-linejoin="round">
+    <path d="M690 830 q-60 -120 20 -150 q40 50 40 120z" fill="#8A5A2B"/>
+    <path d="M910 830 q60 -120 -20 -150 q-40 50 -40 120z" fill="#8A5A2B"/>
+    <ellipse cx="800" cy="890" rx="135" ry="120" fill="#C98B4E"/>
+  </g>
+  <circle cx="755" cy="865" r="17" fill="#1d1d1f"/><circle cx="845" cy="865" r="17" fill="#1d1d1f"/>
+  <circle cx="761" cy="859" r="6" fill="#fff"/><circle cx="851" cy="859" r="6" fill="#fff"/>
+  <ellipse cx="800" cy="915" rx="28" ry="19" fill="#1d1d1f"/>
+  <path d="M800 934 v18 M775 960 q25 18 50 0" stroke="#1d1d1f" stroke-width="10" fill="none" stroke-linecap="round"/>
+</svg>
