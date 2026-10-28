@@ -17,7 +17,7 @@ Alt: `Average guy. Giant mittens. Worst luck on Earth. Will he make it? 🧤`
 ## The cast (in every story)
 
 **MITTS**: about 24, lives alone in a tiny duplex at the edge of a mid-sized town. He's anxious and overthinks everything, but he's weirdly good under pressure because he has watched *every* survival video ever made. He wears giant yellow mittens year-round (his grandma knit them; he never takes them off). The mittens are a running gag *and* a lifesaver: he grabs hot things, punches glass and climbs rubble with them.
-- Outfit (same in every episode): dark olive zip-up hoodie, grey-blue jeans, dark sneakers. Muted on purpose so the yellow mittens pop.
+- Outfit (same in every episode): red headband tied at the back, olive zip-up hoodie, blue jeans, dark sneakers, and the small yellow mittens.
 - Catchphrase (to camera, when things get bad): **"Okay. Okay okay okay. Think, Mitts."**
 - Inner-monologue voice: dry, a little funny, a little scared.
 
@@ -29,9 +29,9 @@ Alt: `Average guy. Giant mittens. Worst luck on Earth. Will he make it? 🧤`
 ---
 
 ## Art style
-- **Stickman animation** in the spirit of Beanie Survives: Mitts is a plain stick figure with a round white head, two dot eyes and a flat line for a mouth. His face barely changes; the dread comes from the world around him, not from his expression.
-- **Heavy, muted atmosphere:** near-black skies, fog, falling ash, and a single dull orange glow on the horizon. Almost no saturated color.
-- **Two pops of color only:** Mitts's yellow mittens and Biscuit (warm brown fur, red collar with a gold "B" tag). The audience's eye always finds them.
+- **Simple stickman look** (inspired by Beanie Survives): Mitts has a big round white head, a dot eye and a small smile, drawn mostly in **side profile**, looking out at the world rather than at the camera. Clean black outlines, flat colors.
+- **Bright, overgrown post-apocalyptic world:** sunny skies, crumbling apartment blocks wrapped in vines, trees on rooftops, rusted cars full of plants and cracked streets taken over by grass and flowers. It's beautiful and empty, and the danger feels creepier against something this pretty.
+- **Signature colors:** the red headband, the yellow mittens and Biscuit (brown, red collar, gold tag).
 
 ## The format (copy this every video)
 1. **Cold-open hook (0–3 s):** Black screen, one line of white text plus a time stamp. *"2:47 AM. Mitts has 11 seconds."*
