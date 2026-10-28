@@ -8,23 +8,23 @@ SR = 44100
 rng = np.random.default_rng(3)
 
 SCENES = [
-    dict(id="hook", vo=[("I've been trapped in this cave... for six hours.", .9), ("And I'm not alone down here.", .84)], lead=0.5),
-    dict(id="title", vo=[], min=2.8),
-    dict(id="city", vo=[("Day twelve hundred and four, after the bomb.", .95), ("Biscuit and I were scavenging the old north side...", 1.0)]),
-    dict(id="storm", vo=[("...when the sky turned green.", .88), ("Acid storm.", .82), ("Anyone caught outside in one... doesn't come back.", .92)],
+    dict(id="hook", vo=[("In six hours, Mitts will be trapped under a mountain.", 1.12), ("And he won't be alone.", 1.04)], lead=0.3),
+    dict(id="title", vo=[], min=2.2),
+    dict(id="city", vo=[("Day twelve oh four after the bomb.", 1.18), ("Mitts and Biscuit are scavenging the north side, when Biscuit stops dead.", 1.2)]),
+    dict(id="storm", vo=[("The sky is turning green.", 1.12), ("Acid storm. Get caught outside, and you don't come back.", 1.18)],
          tip="Storm coming? Shelter first. Loot later."),
-    dict(id="run", vo=[("We had maybe two minutes.", 1.12), ("Then Biscuit found it! A cave, cut right into the hill.", 1.1)]),
-    dict(id="inside", vo=[("We'll wait it out, I told him.", 1.0), ("Twenty minutes, tops.", .97)], lead=0.9),
-    dict(id="rumble", vo=[("Then... the ground started shaking.", .9)], lead=0.9, tail=0.4),
-    dict(id="closeup", vo=[("Okay. Okay okay okay!", 1.22), ("Think, Mitts.", .82)], lead=0.2),
-    dict(id="collapse", vo=[], min=3.6),
-    dict(id="black", vo=[("Biscuit?", .85)], lead=1.4, min=3.0),
-    dict(id="flashon", vo=[("Biscuit!", 1.0), ("He licked my face. We were alive.", 1.0)], lead=1.3),
-    dict(id="rocks", vo=[("But the entrance was gone. Tons of rock.", .95), ("And my flashlight... was at twelve percent.", .93)],
+    dict(id="run", vo=[("He has two minutes. Maybe less.", 1.25), ("Biscuit spots it first. A cave! They run.", 1.25)]),
+    dict(id="inside", vo=[("Mitts tells himself it's fine.", 1.18), ("Twenty minutes, then they leave.", 1.18)], lead=0.5),
+    dict(id="rumble", vo=[("Then the ground starts shaking.", 1.15)], lead=0.5, tail=0.3),
+    dict(id="closeup", vo=[("Okay. Okay okay okay!", 1.35), ("Think, Mitts!", 1.12)], lead=0.15),
+    dict(id="collapse", vo=[], min=3.2),
+    dict(id="black", vo=[("Silence. Total darkness.", 1.05)], lead=0.9, min=2.6),
+    dict(id="flashon", vo=[("Biscuit? Biscuit!", 1.15), ("He's okay. They're both okay.", 1.18)], lead=1.0),
+    dict(id="rocks", vo=[("But the entrance is gone. Buried under tons of rock.", 1.18), ("And the flashlight? Twelve percent.", 1.15)],
          tip="Trapped? Save your light. Only turn it on when you move."),
-    dict(id="prints", vo=[("That's when I saw them.", .95), ("Footprints. Fresh ones.", .88), ("Leading deeper... into the cave.", .82)]),
-    dict(id="growl", vo=[("And Biscuit... started growling.", .82)], lead=0.8, min=6.0),
-    dict(id="end", vo=[], min=3.2),
+    dict(id="prints", vo=[("Then Mitts sees something on the floor.", 1.18), ("Footprints. Fresh ones.", 1.1), ("Heading deeper into the cave.", 1.12)]),
+    dict(id="growl", vo=[("And Biscuit starts to growl.", 1.08)], lead=0.5, min=4.6),
+    dict(id="end", vo=[("Do they follow the footprints, or stay by the entrance?", 1.18), ("You decide. Comment follow, or stay.", 1.15)], lead=0.3),
 ]
 
 from kokoro_onnx import Kokoro
@@ -52,26 +52,26 @@ def chunks(line, maxw=5):
     if cur: out.append(cur)
     merged = []
     for c in out:  # fold one-word scraps into the previous chunk
-        if merged and len(c) == 1 and len(merged[-1]) + 1 <= 6 and merged[-1][-1][-1] not in ".?!":
+        if merged and len(c) <= 2 and len(merged[-1]) + len(c) <= 7 and merged[-1][-1][-1] not in ".?!":
             merged[-1] += c
         else:
             merged.append(c)
     return [" ".join(c) for c in merged]
 
-os.makedirs(os.path.join(HERE, "vo_k"), exist_ok=True)
+os.makedirs(os.path.join(HERE, "vo_k2"), exist_ok=True)
 timeline, voice_clips, t = [], [], 0.0
 for i, sc in enumerate(SCENES):
-    lead = sc.get("lead", 0.35); cur = lead; caps = []
+    lead = sc.get("lead", 0.22); cur = lead; caps = []
     for j, (line, speed) in enumerate(sc["vo"]):
-        clip = tts(line, speed, os.path.join(HERE, "vo_k", f"{i:02d}_{j}.wav"))
+        clip = tts(line, speed, os.path.join(HERE, "vo_k2", f"{i:02d}_{j}.wav"))
         dur = len(clip) / SR
         voice_clips.append((t + cur, clip))
         parts = chunks(line); total = sum(len(p) for p in parts); c0 = cur
         for p in parts:
             d = dur * len(p) / total
             caps.append(dict(text=p, start=round(c0, 3), end=round(c0 + d, 3))); c0 += d
-        cur += dur + 0.3
-    dur = max(sc.get("min", 0), cur + sc.get("tail", 0.35))
+        cur += dur + 0.14
+    dur = max(sc.get("min", 0), cur + sc.get("tail", 0.25))
     timeline.append(dict(id=sc["id"], start=round(t, 3), dur=round(dur, 3), caps=caps, tip=sc.get("tip")))
     t += dur
 TOTAL = t
