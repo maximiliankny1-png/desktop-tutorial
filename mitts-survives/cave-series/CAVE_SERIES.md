@@ -32,26 +32,30 @@
 
 ---
 
-# 🎬 Part 1: "The Storm": script (as rendered)
+# 🎬 Part 1: "The Storm": script (as rendered, ~68 s)
 
-**Caption:** `he went in to escape the storm. he didn't come back out 😨 part 1/15 #mittssurvives #survival #cave #storytime #stickman #fyp`
+**Style:** a fast, punchy, present-tense narrator, told like a movie trailer. Short sentences, no dead air, and a viewer vote at the end (like @you.have.72hours).
 
-| # | Scene | Narration (Mitts) | On screen |
-|---|---|---|---|
-| 1 | Pitch black. A flickering light on Mitts's dusty face. | "I've been trapped in this cave for six hours. And I'm not alone down here." | Captions |
-| 2 | Title card over the overgrown city. | — | **CAN MITTS SURVIVE BEING TRAPPED IN A CAVE?** · PART 1/15 |
-| 3 | Mitts and Biscuit walk through the gray, overgrown city. | "Day twelve hundred and four after the bomb. Biscuit and I were scavenging the old north side…" | |
-| 4 | The sky goes dark green; a storm wall rolls in and lightning strikes. | "…when the sky turned green. Acid storm. Anyone caught outside in one doesn't come back." | 🧤 TIP: Storm coming? Shelter first. Loot later. |
-| 5 | Rain starts. They run toward a rocky hill with a cave mouth. | "We had maybe two minutes. Then Biscuit found it. A cave, cut right into the hill." | |
-| 6 | From inside the cave: their silhouettes against the rain. Thunder. | "We'll wait it out, I told him. Twenty minutes, tops." | |
-| 7 | The screen shakes and pebbles fall. | "Then the ground started shaking." | |
-| 8 | Close-up of Mitts: wide eyes. | "Okay. Okay okay okay. Think, Mitts." | |
-| 9 | The entrance collapses and rocks fill the opening. Black. | (crash, then silence) | |
-| 10 | Black. Coughing. | "Biscuit?" | |
-| 11 | The flashlight flickers on: Biscuit, dusty but wagging. | "Biscuit! He licked my face. We were alive." | |
-| 12 | The beam on the wall of rock where the entrance was. Battery: 12%. | "But the entrance was gone. Tons of rock. And my flashlight was at twelve percent." | 🧤 TIP: Trapped? Save your light. Only turn it on when you move. |
-| 13 | The beam sweeps the floor: footprints leading into the tunnel. | "That's when I saw them. Footprints. Fresh ones. Leading deeper into the cave." | |
-| 14 | Biscuit growls into the tunnel. A distant light blinks off. | "And Biscuit started growling." | |
-| 15 | End card. | — | **PART 2** · Follow so Mitts doesn't die |
+**Caption:** `he went in to escape the storm. he didn't come back out 😨 part 1/15 · comment FOLLOW or STAY 👇 #mittssurvives #survival #cave #storytime #stickman #fyp`
 
-**Pinned comment:** `Would you follow the footprints or stay by the entrance? 👇`
+| # | Scene | Narration |
+|---|---|---|
+| 1 | Pitch black; a flickering light on Mitts's dusty face. | "In six hours, Mitts will be trapped under a mountain. And he won't be alone." |
+| 2 | Title card: CAN MITTS SURVIVE BEING TRAPPED IN A CAVE? · PART 1/15 | — |
+| 3 | Walking through the gray, overgrown city. | "Day twelve oh four after the bomb. Mitts and Biscuit are scavenging the north side, when Biscuit stops dead." |
+| 4 | The sky turns green; storm wall and lightning. 🧤 TIP: Storm coming? Shelter first. Loot later. | "The sky is turning green. Acid storm. Get caught outside, and you don't come back." |
+| 5 | Running through the rain to the cave. | "He has two minutes. Maybe less. Biscuit spots it first. A cave! They run." |
+| 6 | Silhouettes inside the cave mouth; thunder. | "Mitts tells himself it's fine. Twenty minutes, then they leave." |
+| 7 | Shaking, falling pebbles. | "Then the ground starts shaking." |
+| 8 | Close-up of Mitts. | "Okay. Okay okay okay! Think, Mitts!" |
+| 9 | The entrance collapses. | (crash) |
+| 10 | Black. | "Silence. Total darkness." |
+| 11 | The flashlight flickers on. | "Biscuit? Biscuit! He's okay. They're both okay." |
+| 12 | The rock wall; battery 12%. 🧤 TIP: Trapped? Save your light. | "But the entrance is gone. Buried under tons of rock. And the flashlight? Twelve percent." |
+| 13 | Footprints on the floor. | "Then Mitts sees something on the floor. Footprints. Fresh ones. Heading deeper into the cave." |
+| 14 | Biscuit growls; a distant light blinks off. | "And Biscuit starts to growl." |
+| 15 | **YOU DECIDE: FOLLOW / STAY** · Part 2 tomorrow | "Do they follow the footprints, or stay by the entrance? You decide. Comment follow, or stay." |
+
+**Pinned comment:** `FOLLOW or STAY? Most votes decides Part 2 👇`
+
+**The vote and the plan:** the episode guide above follows the **FOLLOW** path (Part 2 = The Camp). If **STAY** wins, Part 2 becomes "The Wait": Mitts digs at the rocks, the battery drains, and the footsteps come back toward *them*. Then the story rejoins the guide at Part 3 with the journal.
