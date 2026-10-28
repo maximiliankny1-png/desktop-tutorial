@@ -1,335 +1,325 @@
 {
- "total": 66.89621315192744,
+ "total": 69.6256009070295,
  "scenes": [
   {
    "id": "hook",
    "start": 0.0,
-   "dur": 4.837,
+   "dur": 5.322,
    "caps": [
     {
-     "text": "In six hours,",
+     "text": "In six hours, Mitts will",
      "start": 0.3,
-     "end": 1.343
+     "end": 1.657
     },
     {
-     "text": "Mitts will be trapped under a mountain.",
-     "start": 1.403,
-     "end": 3.111
+     "text": "be trapped under a mountain.",
+     "start": 1.657,
+     "end": 3.24
     },
     {
      "text": "And he won't be alone.",
-     "start": 3.271,
-     "end": 4.427
+     "start": 3.4,
+     "end": 4.912
     }
    ],
    "tip": null
   },
   {
    "id": "title",
-   "start": 4.837,
+   "start": 5.322,
    "dur": 2.2,
    "caps": [],
    "tip": null
   },
   {
    "id": "city",
-   "start": 7.037,
-   "dur": 6.138,
+   "start": 7.522,
+   "dur": 6.862,
    "caps": [
     {
      "text": "Day twelve oh four after the bomb.",
      "start": 0.22,
-     "end": 1.966
+     "end": 2.375
     },
     {
      "text": "Mitts and Biscuit are scavenging",
-     "start": 2.126,
-     "end": 3.574
+     "start": 2.535,
+     "end": 4.276
     },
     {
-     "text": "the north side,",
-     "start": 3.574,
-     "end": 4.252
-    },
-    {
-     "text": "when Biscuit stops dead.",
-     "start": 4.312,
-     "end": 5.728
+     "text": "the north side, when Biscuit stops dead.",
+     "start": 4.276,
+     "end": 6.452
     }
    ],
    "tip": null
   },
   {
    "id": "storm",
-   "start": 13.176,
-   "dur": 5.236,
+   "start": 14.384,
+   "dur": 5.887,
    "caps": [
     {
      "text": "The sky is turning green!",
      "start": 0.22,
-     "end": 1.516
+     "end": 1.746
     },
     {
-     "text": "Acid storm.",
-     "start": 1.676,
-     "end": 2.693
+     "text": "It's an acid storm.",
+     "start": 1.906,
+     "end": 3.0
     },
     {
-     "text": "Get caught outside,",
-     "start": 2.853,
-     "end": 3.786
+     "text": "Get caught outside, and you",
+     "start": 3.0,
+     "end": 4.555
     },
     {
-     "text": "and you don't come back.",
-     "start": 3.846,
-     "end": 4.826
+     "text": "don't come back.",
+     "start": 4.555,
+     "end": 5.477
     }
    ],
    "tip": "Storm coming? Shelter first. Loot later."
   },
   {
    "id": "run",
-   "start": 18.411,
-   "dur": 5.207,
+   "start": 20.271,
+   "dur": 4.859,
    "caps": [
     {
      "text": "He has two minutes!",
      "start": 0.22,
-     "end": 1.063
+     "end": 1.248
     },
     {
      "text": "Maybe less.",
-     "start": 1.223,
-     "end": 1.995
+     "start": 1.248,
+     "end": 1.844
     },
     {
-     "text": "Biscuit spots it first!",
-     "start": 2.155,
-     "end": 3.289
+     "text": "Biscuit spots it first.",
+     "start": 2.004,
+     "end": 3.446
     },
     {
      "text": "A cave!",
-     "start": 3.449,
-     "end": 4.094
+     "start": 3.446,
+     "end": 3.885
     },
     {
      "text": "They run!",
-     "start": 4.254,
-     "end": 4.797
+     "start": 3.885,
+     "end": 4.449
     }
    ],
    "tip": null
   },
   {
    "id": "inside",
-   "start": 23.618,
-   "dur": 4.51,
+   "start": 25.13,
+   "dur": 4.259,
    "caps": [
     {
      "text": "Mitts tells himself it's fine.",
      "start": 0.5,
-     "end": 2.029
+     "end": 2.121
     },
     {
-     "text": "Twenty minutes,",
-     "start": 2.189,
-     "end": 3.1
-    },
-    {
-     "text": "then they leave.",
-     "start": 3.16,
-     "end": 4.1
+     "text": "Twenty minutes, then they leave.",
+     "start": 2.121,
+     "end": 3.849
     }
    ],
    "tip": null
   },
   {
    "id": "rumble",
-   "start": 28.129,
-   "dur": 2.839,
+   "start": 29.389,
+   "dur": 2.611,
    "caps": [
     {
-     "text": "Then\u2026",
+     "text": "Then the ground starts shaking!",
      "start": 0.5,
-     "end": 1.071
-    },
-    {
-     "text": "the ground starts shaking!",
-     "start": 1.231,
-     "end": 2.379
+     "end": 2.151
     }
    ],
    "tip": null
   },
   {
    "id": "closeup",
-   "start": 30.968,
-   "dur": 2.612,
+   "start": 32.001,
+   "dur": 3.26,
    "caps": [
     {
      "text": "Okay.",
      "start": 0.15,
-     "end": 0.431
+     "end": 0.479
     },
     {
      "text": "Okay okay okay!",
-     "start": 0.431,
-     "end": 1.274
+     "start": 0.479,
+     "end": 1.467
     },
     {
-     "text": "Think, Mitts!",
-     "start": 1.434,
-     "end": 2.202
+     "text": "Come on, Mitts.",
+     "start": 1.467,
+     "end": 2.455
+    },
+    {
+     "text": "Think!",
+     "start": 2.455,
+     "end": 2.85
     }
    ],
    "tip": null
   },
   {
    "id": "collapse",
-   "start": 33.579,
+   "start": 35.26,
    "dur": 3.2,
    "caps": [],
    "tip": null
   },
   {
    "id": "black",
-   "start": 36.779,
-   "dur": 3.388,
+   "start": 38.46,
+   "dur": 3.404,
    "caps": [
     {
      "text": "Silence.",
      "start": 0.9,
-     "end": 1.673
+     "end": 1.628
     },
     {
      "text": "Total darkness.",
-     "start": 1.833,
-     "end": 2.978
+     "start": 1.628,
+     "end": 2.994
     }
    ],
    "tip": null
   },
   {
    "id": "flashon",
-   "start": 40.167,
-   "dur": 4.845,
+   "start": 41.864,
+   "dur": 4.705,
    "caps": [
     {
      "text": "Biscuit?",
      "start": 1.0,
-     "end": 1.666
+     "end": 1.614
     },
     {
      "text": "Biscuit!",
-     "start": 1.826,
-     "end": 2.4
+     "start": 1.614,
+     "end": 2.228
     },
     {
-     "text": "He's okay!",
-     "start": 2.56,
-     "end": 3.241
+     "text": "He's okay.",
+     "start": 2.388,
+     "end": 3.069
     },
     {
      "text": "They're both okay.",
-     "start": 3.401,
-     "end": 4.435
+     "start": 3.069,
+     "end": 4.295
     }
    ],
    "tip": null
   },
   {
    "id": "rocks",
-   "start": 45.013,
-   "dur": 5.426,
+   "start": 46.569,
+   "dur": 6.098,
    "caps": [
     {
      "text": "But the entrance is gone.",
      "start": 0.22,
-     "end": 1.501
+     "end": 1.792
     },
     {
      "text": "Buried under tons of rock.",
-     "start": 1.661,
-     "end": 2.946
+     "start": 1.792,
+     "end": 3.426
     },
     {
      "text": "And the flashlight?",
-     "start": 3.106,
-     "end": 3.961
+     "start": 3.586,
+     "end": 4.761
     },
     {
      "text": "Twelve percent.",
-     "start": 4.121,
-     "end": 5.016
+     "start": 4.761,
+     "end": 5.688
     }
    ],
    "tip": "Trapped? Save your light. Only turn it on when you move."
   },
   {
    "id": "prints",
-   "start": 50.439,
-   "dur": 6.109,
+   "start": 52.667,
+   "dur": 6.268,
    "caps": [
     {
      "text": "Then Mitts sees something on the floor.",
      "start": 0.22,
-     "end": 1.923
+     "end": 2.161
     },
     {
      "text": "Footprints.",
-     "start": 2.083,
-     "end": 2.882
+     "start": 2.321,
+     "end": 3.084
     },
     {
      "text": "Fresh ones.",
-     "start": 3.042,
-     "end": 3.877
+     "start": 3.084,
+     "end": 3.847
     },
     {
-     "text": "Heading deeper into the cave\u2026",
-     "start": 4.037,
-     "end": 5.699
+     "text": "Heading deeper into the cave.",
+     "start": 3.847,
+     "end": 5.858
     }
    ],
    "tip": null
   },
   {
    "id": "growl",
-   "start": 56.548,
+   "start": 58.935,
    "dur": 4.6,
    "caps": [
     {
      "text": "And Biscuit starts to growl.",
      "start": 0.5,
-     "end": 2.233
+     "end": 2.571
     }
    ],
    "tip": null
   },
   {
    "id": "end",
-   "start": 61.148,
-   "dur": 5.749,
+   "start": 63.535,
+   "dur": 6.091,
    "caps": [
     {
      "text": "Do they follow the footprints,",
      "start": 0.3,
-     "end": 1.608
+     "end": 1.911
     },
     {
      "text": "or stay by the entrance?",
-     "start": 1.668,
-     "end": 3.035
+     "start": 1.911,
+     "end": 3.2
     },
     {
      "text": "You decide!",
-     "start": 3.195,
-     "end": 3.938
+     "start": 3.36,
+     "end": 4.089
     },
     {
      "text": "Comment follow, or stay.",
-     "start": 4.098,
-     "end": 5.339
+     "start": 4.089,
+     "end": 5.681
     }
    ],
    "tip": null
