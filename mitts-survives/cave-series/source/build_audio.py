@@ -1,4 +1,4 @@
-"""Narration (Piper TTS) + synthesized sound design -> timeline.json, audio.wav"""
+"""Narration (Kokoro TTS) + synthesized sound design -> timeline.json, audio.wav"""
 import json, os, subprocess, wave
 import numpy as np
 from scipy.signal import butter, lfilter
@@ -7,37 +7,44 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SR = 44100
 rng = np.random.default_rng(3)
 
+# Each phrase is voiced on its own: (text, speed, pitch in semitones). Rising pitch and pace on the
+# tense beats, dropping low and slow on the ominous ones, so the read never sits on one note.
 SCENES = [
-    dict(id="hook", vo=[("In six hours, Mitts will be trapped under a mountain.", 1.12), ("And he won't be alone.", 1.04)], lead=0.3),
+    dict(id="hook", vo=[("In six hours,", 1.08, 1), ("Mitts will be trapped under a mountain.", 1.12, 0), ("And he won't be alone.", .9, -2.5)], lead=0.3),
     dict(id="title", vo=[], min=2.2),
-    dict(id="city", vo=[("Day twelve oh four after the bomb.", 1.18), ("Mitts and Biscuit are scavenging the north side, when Biscuit stops dead.", 1.2)]),
-    dict(id="storm", vo=[("The sky is turning green.", 1.12), ("Acid storm. Get caught outside, and you don't come back.", 1.18)],
+    dict(id="city", vo=[("Day twelve oh four after the bomb.", 1.15, -.5), ("Mitts and Biscuit are scavenging the north side,", 1.22, .5), ("when Biscuit stops dead.", 1.0, -1.5)]),
+    dict(id="storm", vo=[("The sky is turning green!", 1.15, 1.5), ("Acid storm.", .95, -2), ("Get caught outside,", 1.2, .5), ("and you don't come back.", .98, -2)],
          tip="Storm coming? Shelter first. Loot later."),
-    dict(id="run", vo=[("He has two minutes. Maybe less.", 1.25), ("Biscuit spots it first. A cave! They run.", 1.25)]),
-    dict(id="inside", vo=[("Mitts tells himself it's fine.", 1.18), ("Twenty minutes, then they leave.", 1.18)], lead=0.5),
-    dict(id="rumble", vo=[("Then the ground starts shaking.", 1.15)], lead=0.5, tail=0.3),
-    dict(id="closeup", vo=[("Okay. Okay okay okay!", 1.35), ("Think, Mitts!", 1.12)], lead=0.15),
+    dict(id="run", vo=[("He has two minutes!", 1.3, 2), ("Maybe less.", 1.15, 0), ("Biscuit spots it first!", 1.3, 2), ("A cave!", 1.2, 2.5), ("They run!", 1.3, 2)]),
+    dict(id="inside", vo=[("Mitts tells himself it's fine.", 1.15, 0), ("Twenty minutes,", 1.1, .5), ("then they leave.", 1.05, -.5)], lead=0.5),
+    dict(id="rumble", vo=[("Then...", .95, -1), ("the ground starts shaking!", 1.2, 1)], lead=0.5, tail=0.3),
+    dict(id="closeup", vo=[("Okay. Okay okay okay!", 1.4, 2.5), ("Think, Mitts!", 1.15, 1)], lead=0.15),
     dict(id="collapse", vo=[], min=3.2),
-    dict(id="black", vo=[("Silence. Total darkness.", 1.05)], lead=0.9, min=2.6),
-    dict(id="flashon", vo=[("Biscuit? Biscuit!", 1.15), ("He's okay. They're both okay.", 1.18)], lead=1.0),
-    dict(id="rocks", vo=[("But the entrance is gone. Buried under tons of rock.", 1.18), ("And the flashlight? Twelve percent.", 1.15)],
+    dict(id="black", vo=[("Silence.", .9, -2.5), ("Total darkness.", .9, -3)], lead=0.9, min=2.6),
+    dict(id="flashon", vo=[("Biscuit?", 1.0, 1), ("Biscuit!", 1.1, 2), ("He's okay!", 1.15, 1.5), ("They're both okay.", 1.1, 0)], lead=1.0),
+    dict(id="rocks", vo=[("But the entrance is gone.", 1.1, -1), ("Buried under tons of rock.", 1.15, -1.5), ("And the flashlight?", 1.15, 1.5), ("Twelve percent.", .95, -2)],
          tip="Trapped? Save your light. Only turn it on when you move."),
-    dict(id="prints", vo=[("Then Mitts sees something on the floor.", 1.18), ("Footprints. Fresh ones.", 1.1), ("Heading deeper into the cave.", 1.12)]),
-    dict(id="growl", vo=[("And Biscuit starts to growl.", 1.08)], lead=0.5, min=4.6),
-    dict(id="end", vo=[("Do they follow the footprints, or stay by the entrance?", 1.18), ("You decide. Comment follow, or stay.", 1.15)], lead=0.3),
+    dict(id="prints", vo=[("Then Mitts sees something on the floor.", 1.15, 0), ("Footprints.", .95, -1), ("Fresh ones.", 1.0, -2), ("Heading deeper into the cave...", .95, -2.5)]),
+    dict(id="growl", vo=[("And Biscuit starts to growl.", .9, -3)], lead=0.5, min=4.6),
+    dict(id="end", vo=[("Do they follow the footprints,", 1.2, 1), ("or stay by the entrance?", 1.15, 1.5), ("You decide!", 1.15, 1), ("Comment follow, or stay.", 1.15, 0)], lead=0.3),
 ]
 
 from kokoro_onnx import Kokoro
 import soundfile as sf
+import librosa
 _K = None
-def tts(text, speed, path):
+def tts(text, speed, semis, path):
     global _K
     if not os.path.exists(path):
         if _K is None: _K = Kokoro("/tmp/claude-0/tts/kokoro-v1.0.onnx", "/tmp/claude-0/tts/voices-v1.0.bin")
         a, sr = _K.create(text, voice="am_michael", speed=speed, lang="en-us")
+        if semis: a = librosa.effects.pitch_shift(a.astype(np.float32), sr=sr, n_steps=semis)
+        idx = np.where(np.abs(a) > 0.02)[0]  # trim edge silence so phrases flow
+        if len(idx): a = a[max(0, idx[0] - 400): idx[-1] + 1200]
         sf.write(path, a, sr)
     x, sr = sf.read(path)
-    x = x / max(1e-9, np.max(np.abs(x))) * 0.9
+    gain = 0.9 if semis > -2 else 0.78
+    x = x / max(1e-9, np.max(np.abs(x))) * gain
     t_new = np.arange(int(len(x) * SR / sr)) / SR
     return np.interp(t_new, np.arange(len(x)) / sr, x)
 
@@ -46,31 +53,30 @@ def chunks(line, maxw=5):
     out, cur = [], []
     for word in words:
         cur.append(word)
-        end = word[-1] in ".?!…" or (word[-1] == "," and len(cur) >= 3)
-        if len(cur) >= maxw or end:
+        if len(cur) >= maxw or word[-1] in ".?!…":
             out.append(cur); cur = []
     if cur: out.append(cur)
     merged = []
-    for c in out:  # fold one-word scraps into the previous chunk
+    for c in out:
         if merged and len(c) <= 2 and len(merged[-1]) + len(c) <= 7 and merged[-1][-1][-1] not in ".?!":
             merged[-1] += c
         else:
             merged.append(c)
     return [" ".join(c) for c in merged]
 
-os.makedirs(os.path.join(HERE, "vo_k2"), exist_ok=True)
+os.makedirs(os.path.join(HERE, "vo_k3"), exist_ok=True)
 timeline, voice_clips, t = [], [], 0.0
 for i, sc in enumerate(SCENES):
     lead = sc.get("lead", 0.22); cur = lead; caps = []
-    for j, (line, speed) in enumerate(sc["vo"]):
-        clip = tts(line, speed, os.path.join(HERE, "vo_k2", f"{i:02d}_{j}.wav"))
+    for j, (line, speed, semis) in enumerate(sc["vo"]):
+        clip = tts(line, speed, semis, os.path.join(HERE, "vo_k3", f"{i:02d}_{j}.wav"))
         dur = len(clip) / SR
         voice_clips.append((t + cur, clip))
         parts = chunks(line); total = sum(len(p) for p in parts); c0 = cur
         for p in parts:
             d = dur * len(p) / total
             caps.append(dict(text=p, start=round(c0, 3), end=round(c0 + d, 3))); c0 += d
-        cur += dur + 0.14
+        cur += dur + (0.06 if line.rstrip()[-1] in ",." and line.endswith(",") else 0.16)
     dur = max(sc.get("min", 0), cur + sc.get("tail", 0.25))
     timeline.append(dict(id=sc["id"], start=round(t, 3), dur=round(dur, 3), caps=caps, tip=sc.get("tip")))
     t += dur
@@ -170,6 +176,16 @@ add(bp(rng.standard_normal(n), 300, 3000) * np.linspace(0, 1, n) ** 2, start["ti
 n = secs(3)
 add(np.sin(2 * np.pi * 40 * np.arange(n) / SR) * np.exp(-np.linspace(0, 3, n)), start["end"], .7)
 add(lp(rng.standard_normal(n), 200) * np.exp(-np.linspace(0, 4, n)), start["end"], 1.2)
+
+def tick(at, g):
+    n = secs(.03); x = hp(rng.standard_normal(n), 2500) * np.exp(-np.linspace(0, 9, n))
+    add(x, at, g)
+tt0 = start["city"]
+while tt0 < start["storm"]: tick(tt0, .22); tt0 += .5
+tt0 = start["storm"]
+while tt0 < start["inside"]: tick(tt0, .3); tt0 += .25
+tt0 = start["black"] + .5
+while tt0 < start["end"]: tick(tt0, .16); tt0 += 1.0
 
 # narration on top, with a little duck of the bed
 sfx = mix.copy(); voice = np.zeros(N)

@@ -212,7 +212,7 @@ function caption(sc, lt, y = 880) {
 }
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function tipBox(text, lt) {
-  const a = clamp((lt - .6) * 4), y = 300 - (1 - ease(a)) * 40;
+  const a = clamp((lt - .6) * 4), y = 400 - (1 - ease(a)) * 40;
   const lines = wrapLines(text, 30);
   const h = 70 + lines.length * 50;
   let s = `<g opacity="${a.toFixed(2)}" transform="translate(0 ${y})"><rect x="80" y="0" width="920" height="${h}" rx="26" fill="#F2C62E" stroke="${K}" stroke-width="8"/>`;
@@ -221,11 +221,11 @@ function tipBox(text, lt) {
   return s + '</g>';
 }
 function partTag() {
-  return `<g><rect x="54" y="190" width="214" height="60" rx="14" fill="#000" opacity=".55"/><text x="161" y="231" text-anchor="middle" font-family="${FONT}" font-weight="bold" font-size="34" fill="#fff">PART 1/15</text></g>`;
+  return `<g><rect x="433" y="160" width="214" height="60" rx="14" fill="#000" opacity=".55"/><text x="540" y="201" text-anchor="middle" font-family="${FONT}" font-weight="bold" font-size="34" fill="#fff">PART 1/15</text></g>`;
 }
 function battery(pct, lt) {
   const a = clamp(lt * 3);
-  return `<g opacity="${a}" transform="translate(800 520)"><rect x="0" y="0" width="150" height="66" rx="12" fill="#000" opacity=".5" stroke="#fff" stroke-width="5"/><rect x="150" y="20" width="12" height="26" rx="3" fill="#fff"/><rect x="10" y="10" width="${130 * pct}" height="46" rx="6" fill="#E03A3E"/><text x="75" y="112" text-anchor="middle" font-family="${FONT}" font-weight="bold" font-size="44" fill="#fff" stroke="#000" stroke-width="8" paint-order="stroke">${Math.round(pct * 100)}%</text></g>`;
+  return `<g opacity="${a}" transform="translate(800 620)"><rect x="0" y="0" width="150" height="66" rx="12" fill="#000" opacity=".5" stroke="#fff" stroke-width="5"/><rect x="150" y="20" width="12" height="26" rx="3" fill="#fff"/><rect x="10" y="10" width="${130 * pct}" height="46" rx="6" fill="#E03A3E"/><text x="75" y="112" text-anchor="middle" font-family="${FONT}" font-weight="bold" font-size="44" fill="#fff" stroke="#000" stroke-width="8" paint-order="stroke">${Math.round(pct * 100)}%</text></g>`;
 }
 // darkness with a flashlight cone (and an optional soft glow)
 function darkness(on, O, T, glow, extraHoles = '') {
@@ -394,11 +394,43 @@ const SCENE = {
   },
 };
 
+
+// ---------- on-screen clock (retention) ----------
+const pad = n => String(Math.floor(n)).padStart(2, '0');
+function clockState(t) {
+  const S = {}; for (const x of TL.scenes) S[x.id] = x;
+  const id = TL.scenes.find(x => t >= x.start && t < x.start + x.dur)?.id || 'end';
+  if (id === 'title' || id === 'end') return null;
+  if (id === 'hook') return { label: 'TRAPPED', value: '06:00:00', sec: 0, red: true, blink: Math.floor(t * 2.5) % 2 === 0 };
+  if (id === 'city') { const m = 12 + Math.floor(t - S.city.start); return { label: 'DAY 1204', value: `4:${pad(m)} PM`, sec: (t - S.city.start) * 60 }; }
+  if (id === 'storm' || id === 'run') {
+    const span = S.storm.dur + S.run.dur, rem = Math.max(0, 120 * (1 - (t - S.storm.start) / span));
+    return { label: 'STORM HITS IN', value: `${Math.floor(rem / 60)}:${pad(rem % 60)}`, sec: rem, red: rem < 45, urgent: rem < 45 };
+  }
+  if (['inside', 'rumble', 'closeup', 'collapse'].includes(id)) { const e = (t - S.inside.start) * 4; return { label: 'SHELTERED', value: `${Math.floor(e / 60)}:${pad(e % 60)}`, sec: e }; }
+  const e = (t - S.black.start) * 12;
+  return { label: 'TRAPPED', value: `${pad(e / 3600)}:${pad(e / 60 % 60)}:${pad(e % 60)}`, sec: e, red: true };
+}
+function clock(t) {
+  const c = clockState(t); if (!c) return '';
+  const col = c.red ? '#FF4D4F' : '#F2C62E';
+  const sc = c.urgent ? 1 + .05 * Math.abs(Math.sin(t * 8)) : 1;
+  const ang = Math.floor(c.sec) * 6;
+  let s = `<g transform="translate(540 300) scale(${sc}) translate(-540 -300)" opacity="${c.blink === false ? .55 : 1}">`;
+  s += `<rect x="300" y="244" width="480" height="112" rx="56" fill="#000" opacity=".62"/><rect x="300" y="244" width="480" height="112" rx="56" fill="none" stroke="${col}" stroke-width="5"/>`;
+  s += `<circle cx="358" cy="300" r="38" fill="#fff" stroke="${K}" stroke-width="5"/><rect x="350" y="252" width="16" height="10" rx="3" fill="#fff" stroke="${K}" stroke-width="4"/>`;
+  for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; s += `<path d="M${358 + Math.sin(a) * 30} ${300 - Math.cos(a) * 30} L${358 + Math.sin(a) * 35} ${300 - Math.cos(a) * 35}" stroke="${K}" stroke-width="3"/>`; }
+  s += `<path d="M358 300 L${358 + Math.sin(ang * Math.PI / 180) * 30} ${300 - Math.cos(ang * Math.PI / 180) * 30}" stroke="${c.red ? '#E03A3E' : K}" stroke-width="5" stroke-linecap="round"/><circle cx="358" cy="300" r="5" fill="${K}"/>`;
+  s += `<text x="420" y="287" font-family="${FONT}" font-weight="bold" font-size="28" fill="${col}" letter-spacing="2">${c.label}</text>`;
+  s += `<text x="420" y="340" font-family="DejaVu Sans Mono, monospace" font-weight="bold" font-size="54" fill="#fff">${c.value}</text>`;
+  return s + '</g>';
+}
+
 function frame(t) {
   const scs = TL.scenes; let sc = scs[scs.length - 1];
   for (const x of scs) if (t >= x.start && t < x.start + x.dur) { sc = x; break; }
   const lt = t - sc.start;
-  document.getElementById('s').innerHTML = DEFS + SCENE[sc.id](lt, sc);
+  document.getElementById('s').innerHTML = DEFS + SCENE[sc.id](lt, sc) + clock(t);
 }
 </script>
 </body></html>
