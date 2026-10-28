@@ -15,8 +15,8 @@
 | Part | Title | What happens | Cliffhanger | Mitts tip |
 |---|---|---|---|---|
 | **1** | **The Storm** | Acid storm. Biscuit finds a cave, the entrance collapses, and the flashlight is at 12%. | Fresh footprints lead deeper into the cave… and Biscuit growls. | Storm coming? Shelter first, loot later. / Save your light. |
-| 2 | The Camp | They follow the footprints to an abandoned camp: a sleeping bag, cans of beans and a journal. | The camp's lantern is still warm. | Mark your path: arrows on the wall pointing back. |
-| 3 | The Journal | Mitts reads the journal: "Day 41. Don't drink from the black pool. Don't follow the—" It stops mid-sentence. | Something scrapes in the dark behind them. | Never eat or drink something you can't identify. |
+| **2** | **The Camp** | (Vote: FOLLOW.) The tunnel narrows and Mitts scratches arrows on the wall. They find an abandoned camp: a sleeping bag, empty cans, 41 tally marks and a journal: "Day 41. Don't drink from the black pool. Don't follow the—". The lantern is still warm. | Biscuit is staring *behind* them, and the flashlight catches a pale figure in the tunnel mouth. The battery drops to 9%. **Vote: HIDE or CALL OUT?** | Mark your path: arrows pointing back to the exit. |
+| 3 | The Stranger | **HIDE:** they kill the light and crouch behind the rocks while the figure walks through the camp and takes the journal. **CALL OUT:** Mitts calls out and the figure runs. Either way, Mitts sees a black-stained canteen. | Something scrapes in the dark behind them. | Never eat or drink something you can't identify. |
 | 4 | Water | Mitts is thirsty. He finds a clean drip from the ceiling and resists the still black pool. | Biscuit drinks from the pool while he isn't looking. | Moving or dripping water beats still water. |
 | 5 | The Squeeze | A tight crawl passage. Biscuit goes through first, and Mitts gets stuck halfway. | The flashlight rolls out of reach. 6%. | In a squeeze: exhale, arms forward, never force it. |
 | 6 | Lights Out | The flashlight dies. Total darkness, so they move by touch and sound, with Mitts's hand always on the wall. | A voice in the dark: "Don't move. You're standing on the edge." | No light? Keep one hand on the wall and stay put if you're unsure. |
@@ -59,3 +59,24 @@
 **Pinned comment:** `FOLLOW or STAY? Most votes decides Part 2 👇`
 
 **The vote and the plan:** the episode guide above follows the **FOLLOW** path (Part 2 = The Camp). If **STAY** wins, Part 2 becomes "The Wait": Mitts digs at the rocks, the battery drains, and the footsteps come back toward *them*. Then the story rejoins the guide at Part 3 with the journal.
+
+---
+
+# 🎬 Part 2: "The Camp": script (as rendered, ~63 s)
+
+**Caption:** `you voted FOLLOW. that was a mistake 😨 part 2/15 · comment HIDE or CALL OUT 👇 #mittssurvives #survival #cave #storytime #stickman #fyp`
+
+| # | Scene | Narration |
+|---|---|---|
+| 1 | Recap: the collapsed entrance, then the footprints (sepia, "PREVIOUSLY") | "Last time, Mitts and Biscuit were buried alive. Twelve percent battery. And footprints, leading into the dark." |
+| 2 | **YOU VOTED: FOLLOW** stamp | "You voted follow." |
+| 3 | Title: PART 2: THE CAMP | — |
+| 4 | Walking the tunnel; scratched arrows appear on the wall behind them. Clock: TRAPPED 00:31:00 and counting. 🧤 TIP: Mark your path. | "So they follow. Every step, the tunnel gets tighter, and colder. Mitts scratches arrows into the wall, so they can find the way back." |
+| 5 | Biscuit runs ahead, sniffs, ears up. | "Then Biscuit stops dead. Ears up. There's something up ahead." |
+| 6 | The beam sweeps the camp: sleeping bag, cans, backpack, then pushes in on 41 tally marks. | "It's a camp. Someone has been living down here. A sleeping bag. Empty cans. A backpack. And on the wall, tally marks. Forty one of them." |
+| 7 | Close-up of the journal; the words write themselves as they're read, then the pen line trails off. | "Then Mitts finds a journal. The last page says: Day forty one. Don't drink from the black pool. Don't follow the… That's it. It just stops." |
+| 8 | A mitten reaches for the lantern; heat shimmer rises. | "Mitts reaches for the lantern. It's still warm." |
+| 9 | Biscuit turns and growls. Mitts spins and the beam lands on a pale figure in the tunnel mouth. The flashlight flickers and dies. Battery: 9%. | "Whoever was here, left minutes ago. And Biscuit isn't looking at the lantern. He's looking behind them." |
+| 10 | **YOU DECIDE: HIDE / CALL OUT** · Part 3 tomorrow | "Do they hide, or call out? You decide! Comment hide, or call out." |
+
+**Pinned comment:** `HIDE or CALL OUT? Most votes decides Part 3 👇`
