@@ -27,6 +27,11 @@ Alt: `Average guy. Giant mittens. Worst luck on Earth. Will he make it? 🧤`
 
 ---
 
+## Art style
+- **Stickman animation** in the spirit of Beanie Survives: Mitts is a plain stick figure with a round white head, two dot eyes and a flat line for a mouth. His face barely changes; the dread comes from the world around him, not from his expression.
+- **Heavy, muted atmosphere:** near-black skies, fog, falling ash, and a single dull orange glow on the horizon. Almost no saturated color.
+- **Two pops of color only:** Mitts's yellow mittens and Biscuit (warm brown fur, red collar with a gold "B" tag). The audience's eye always finds them.
+
 ## The format (copy this every video)
 1. **Cold-open hook (0–3 s):** Black screen, one line of white text plus a time stamp. *"2:47 AM. Mitts has 11 seconds."*
 2. **Scenario card:** "Can Mitts survive ___? 🧤 Part 1"
