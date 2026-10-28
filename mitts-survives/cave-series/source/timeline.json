@@ -1,369 +1,309 @@
 {
- "total": 69.73736961451247,
+ "total": 81.28442176870749,
  "scenes": [
   {
    "id": "hook",
    "start": 0.0,
-   "dur": 5.107,
+   "dur": 6.847,
    "caps": [
     {
-     "text": "I've been trapped in",
+     "text": "I've been trapped in this cave\u2026",
      "start": 0.5,
-     "end": 1.553
+     "end": 2.734
     },
     {
-     "text": "this cave for six",
-     "start": 1.553,
-     "end": 2.448
+     "text": "for six hours.",
+     "start": 2.734,
+     "end": 3.743
     },
     {
-     "text": "hours.",
-     "start": 2.448,
-     "end": 2.764
-    },
-    {
-     "text": "And I'm not alone",
-     "start": 3.064,
-     "end": 3.941
-    },
-    {
-     "text": "down here.",
-     "start": 3.941,
-     "end": 4.457
+     "text": "And I'm not alone down here.",
+     "start": 4.043,
+     "end": 6.197
     }
    ],
    "tip": null
   },
   {
    "id": "title",
-   "start": 5.107,
+   "start": 6.847,
    "dur": 2.8,
    "caps": [],
    "tip": null
   },
   {
    "id": "city",
-   "start": 7.907,
-   "dur": 6.211,
+   "start": 9.647,
+   "dur": 7.508,
    "caps": [
     {
-     "text": "Day twelve hundred and",
+     "text": "Day twelve hundred and four,",
      "start": 0.35,
-     "end": 1.651
-    },
-    {
-     "text": "four,",
-     "start": 1.651,
-     "end": 1.947
+     "end": 2.295
     },
     {
      "text": "after the bomb.",
-     "start": 1.947,
-     "end": 2.835
+     "start": 2.295,
+     "end": 3.337
     },
     {
-     "text": "Biscuit and I were",
-     "start": 3.135,
-     "end": 4.064
+     "text": "Biscuit and I were scavenging",
+     "start": 3.637,
+     "end": 5.583
     },
     {
-     "text": "scavenging the old north",
-     "start": 4.064,
-     "end": 5.303
-    },
-    {
-     "text": "side\u2026",
-     "start": 5.303,
-     "end": 5.561
+     "text": "the old north side\u2026",
+     "start": 5.583,
+     "end": 6.858
     }
    ],
    "tip": null
   },
   {
    "id": "storm",
-   "start": 14.118,
-   "dur": 6.141,
+   "start": 17.155,
+   "dur": 8.555,
    "caps": [
     {
-     "text": "when the sky turned",
+     "text": "when the sky turned green.",
      "start": 0.35,
-     "end": 1.374
-    },
-    {
-     "text": "green.",
-     "start": 1.374,
-     "end": 1.697
+     "end": 2.334
     },
     {
      "text": "Acid storm.",
-     "start": 1.997,
-     "end": 2.671
+     "start": 2.634,
+     "end": 4.213
     },
     {
-     "text": "Anyone caught outside in",
-     "start": 2.671,
-     "end": 4.143
-    },
-    {
-     "text": "one,",
-     "start": 4.143,
-     "end": 4.388
+     "text": "Anyone caught outside in one\u2026",
+     "start": 4.513,
+     "end": 6.606
     },
     {
      "text": "doesn't come back.",
-     "start": 4.388,
-     "end": 5.491
+     "start": 6.606,
+     "end": 7.905
     }
    ],
    "tip": "Storm coming? Shelter first. Loot later."
   },
   {
    "id": "run",
-   "start": 20.26,
-   "dur": 5.654,
+   "start": 25.71,
+   "dur": 6.036,
    "caps": [
     {
-     "text": "We had maybe two",
+     "text": "We had maybe two minutes.",
      "start": 0.35,
-     "end": 1.201
+     "end": 1.865
     },
     {
-     "text": "minutes.",
-     "start": 1.201,
-     "end": 1.627
+     "text": "Then Biscuit found it!",
+     "start": 2.165,
+     "end": 3.502
     },
     {
-     "text": "Then Biscuit found it.",
-     "start": 1.927,
-     "end": 3.229
+     "text": "A cave, cut right into",
+     "start": 3.502,
+     "end": 4.839
     },
     {
-     "text": "A cave,",
-     "start": 3.229,
-     "end": 3.643
-    },
-    {
-     "text": "cut right into the",
-     "start": 3.643,
-     "end": 4.708
-    },
-    {
-     "text": "hill.",
-     "start": 4.708,
-     "end": 5.004
+     "text": "the hill.",
+     "start": 4.839,
+     "end": 5.386
     }
    ],
    "tip": null
   },
   {
    "id": "inside",
-   "start": 25.913,
-   "dur": 5.02,
+   "start": 31.746,
+   "dur": 5.413,
    "caps": [
     {
      "text": "We'll wait it out,",
      "start": 0.9,
-     "end": 1.93
+     "end": 2.171
     },
     {
      "text": "I told him.",
-     "start": 1.93,
-     "end": 2.56
+     "start": 2.171,
+     "end": 2.948
     },
     {
-     "text": "Twenty minutes,",
-     "start": 2.86,
-     "end": 3.992
-    },
-    {
-     "text": "tops.",
-     "start": 3.992,
-     "end": 4.37
+     "text": "Twenty minutes, tops.",
+     "start": 3.248,
+     "end": 4.763
     }
    ],
    "tip": null
   },
   {
    "id": "rumble",
-   "start": 30.933,
-   "dur": 2.865,
+   "start": 37.159,
+   "dur": 3.861,
    "caps": [
     {
-     "text": "Then the ground started",
+     "text": "Then\u2026",
      "start": 0.9,
-     "end": 1.839
+     "end": 1.253
     },
     {
-     "text": "shaking.",
-     "start": 1.839,
-     "end": 2.165
+     "text": "the ground started shaking.",
+     "start": 1.253,
+     "end": 3.161
     }
    ],
    "tip": null
   },
   {
    "id": "closeup",
-   "start": 33.798,
-   "dur": 4.169,
+   "start": 41.02,
+   "dur": 4.179,
    "caps": [
     {
      "text": "Okay.",
      "start": 0.2,
-     "end": 0.664
+     "end": 0.637
     },
     {
-     "text": "Okay okay okay.",
-     "start": 0.664,
-     "end": 2.058
+     "text": "Okay okay okay!",
+     "start": 0.637,
+     "end": 1.949
     },
     {
-     "text": "Think,",
-     "start": 2.358,
-     "end": 2.938
-    },
-    {
-     "text": "Mitts.",
-     "start": 2.938,
-     "end": 3.519
+     "text": "Think, Mitts.",
+     "start": 2.249,
+     "end": 3.529
     }
    ],
    "tip": null
   },
   {
    "id": "collapse",
-   "start": 37.967,
+   "start": 45.199,
    "dur": 3.6,
    "caps": [],
    "tip": null
   },
   {
    "id": "black",
-   "start": 41.567,
-   "dur": 3.0,
+   "start": 48.799,
+   "dur": 3.053,
    "caps": [
     {
      "text": "Biscuit?",
      "start": 1.4,
-     "end": 1.853
+     "end": 2.403
     }
    ],
    "tip": null
   },
   {
    "id": "flashon",
-   "start": 44.567,
-   "dur": 4.874,
+   "start": 51.852,
+   "dur": 5.514,
    "caps": [
     {
      "text": "Biscuit!",
      "start": 1.3,
-     "end": 1.741
+     "end": 2.132
     },
     {
      "text": "He licked my face.",
-     "start": 2.041,
-     "end": 3.269
+     "start": 2.432,
+     "end": 3.8
     },
     {
      "text": "We were alive.",
-     "start": 3.269,
-     "end": 4.224
+     "start": 3.8,
+     "end": 4.864
     }
    ],
    "tip": null
   },
   {
    "id": "rocks",
-   "start": 49.441,
-   "dur": 5.642,
+   "start": 57.366,
+   "dur": 7.188,
    "caps": [
     {
-     "text": "But the entrance was",
+     "text": "But the entrance was gone.",
      "start": 0.35,
-     "end": 1.48
-    },
-    {
-     "text": "gone.",
-     "start": 1.48,
-     "end": 1.763
+     "end": 2.313
     },
     {
      "text": "Tons of rock.",
-     "start": 1.763,
-     "end": 2.498
+     "start": 2.313,
+     "end": 3.294
     },
     {
-     "text": "And my flashlight was",
-     "start": 2.798,
-     "end": 3.979
+     "text": "And my flashlight\u2026",
+     "start": 3.594,
+     "end": 4.919
     },
     {
-     "text": "at twelve percent.",
-     "start": 3.979,
-     "end": 4.992
+     "text": "was at twelve percent.",
+     "start": 4.919,
+     "end": 6.538
     }
    ],
    "tip": "Trapped? Save your light. Only turn it on when you move."
   },
   {
    "id": "prints",
-   "start": 55.083,
-   "dur": 5.455,
+   "start": 64.554,
+   "dur": 7.531,
    "caps": [
     {
-     "text": "That's when I saw",
+     "text": "That's when I saw them.",
      "start": 0.35,
-     "end": 1.166
-    },
-    {
-     "text": "them.",
-     "start": 1.166,
-     "end": 1.407
+     "end": 1.865
     },
     {
      "text": "Footprints.",
-     "start": 1.707,
-     "end": 2.374
+     "start": 2.165,
+     "end": 3.018
     },
     {
      "text": "Fresh ones.",
-     "start": 2.374,
-     "end": 3.042
+     "start": 3.018,
+     "end": 3.871
     },
     {
-     "text": "Leading deeper into the",
-     "start": 3.342,
-     "end": 4.543
+     "text": "Leading deeper\u2026",
+     "start": 4.171,
+     "end": 5.573
     },
     {
-     "text": "cave.",
-     "start": 4.543,
-     "end": 4.805
+     "text": "into the cave.",
+     "start": 5.573,
+     "end": 6.881
     }
    ],
    "tip": null
   },
   {
    "id": "growl",
-   "start": 60.537,
+   "start": 72.084,
    "dur": 6.0,
    "caps": [
     {
-     "text": "And Biscuit,",
+     "text": "And Biscuit\u2026",
      "start": 0.8,
-     "end": 1.506
+     "end": 1.833
     },
     {
      "text": "started growling.",
-     "start": 1.506,
-     "end": 2.507
+     "start": 1.833,
+     "end": 3.296
     }
    ],
    "tip": null
   },
   {
    "id": "end",
-   "start": 66.537,
+   "start": 78.084,
    "dur": 3.2,
    "caps": [],
    "tip": null

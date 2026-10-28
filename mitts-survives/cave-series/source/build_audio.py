@@ -4,55 +4,66 @@ import numpy as np
 from scipy.signal import butter, lfilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VOICE = "/tmp/claude-0/tts/en_US-ryan-medium.onnx"
 SR = 44100
 rng = np.random.default_rng(3)
 
 SCENES = [
-    dict(id="hook", vo=["I've been trapped in this cave for six hours.", "And I'm not alone down here."], lead=0.5),
+    dict(id="hook", vo=[("I've been trapped in this cave... for six hours.", .9), ("And I'm not alone down here.", .84)], lead=0.5),
     dict(id="title", vo=[], min=2.8),
-    dict(id="city", vo=["Day twelve hundred and four, after the bomb.", "Biscuit and I were scavenging the old north side..."]),
-    dict(id="storm", vo=["when the sky turned green.", "Acid storm. Anyone caught outside in one, doesn't come back."],
+    dict(id="city", vo=[("Day twelve hundred and four, after the bomb.", .95), ("Biscuit and I were scavenging the old north side...", 1.0)]),
+    dict(id="storm", vo=[("...when the sky turned green.", .88), ("Acid storm.", .82), ("Anyone caught outside in one... doesn't come back.", .92)],
          tip="Storm coming? Shelter first. Loot later."),
-    dict(id="run", vo=["We had maybe two minutes.", "Then Biscuit found it. A cave, cut right into the hill."]),
-    dict(id="inside", vo=["We'll wait it out, I told him.", "Twenty minutes, tops."], lead=0.9),
-    dict(id="rumble", vo=["Then the ground started shaking."], lead=0.9, tail=0.4),
-    dict(id="closeup", vo=["Okay. Okay okay okay.", "Think, Mitts."], lead=0.2),
+    dict(id="run", vo=[("We had maybe two minutes.", 1.12), ("Then Biscuit found it! A cave, cut right into the hill.", 1.1)]),
+    dict(id="inside", vo=[("We'll wait it out, I told him.", 1.0), ("Twenty minutes, tops.", .97)], lead=0.9),
+    dict(id="rumble", vo=[("Then... the ground started shaking.", .9)], lead=0.9, tail=0.4),
+    dict(id="closeup", vo=[("Okay. Okay okay okay!", 1.22), ("Think, Mitts.", .82)], lead=0.2),
     dict(id="collapse", vo=[], min=3.6),
-    dict(id="black", vo=["Biscuit?"], lead=1.4, min=3.0),
-    dict(id="flashon", vo=["Biscuit!", "He licked my face. We were alive."], lead=1.3),
-    dict(id="rocks", vo=["But the entrance was gone. Tons of rock.", "And my flashlight was at twelve percent."],
+    dict(id="black", vo=[("Biscuit?", .85)], lead=1.4, min=3.0),
+    dict(id="flashon", vo=[("Biscuit!", 1.0), ("He licked my face. We were alive.", 1.0)], lead=1.3),
+    dict(id="rocks", vo=[("But the entrance was gone. Tons of rock.", .95), ("And my flashlight... was at twelve percent.", .93)],
          tip="Trapped? Save your light. Only turn it on when you move."),
-    dict(id="prints", vo=["That's when I saw them.", "Footprints. Fresh ones.", "Leading deeper into the cave."]),
-    dict(id="growl", vo=["And Biscuit, started growling."], lead=0.8, min=6.0),
+    dict(id="prints", vo=[("That's when I saw them.", .95), ("Footprints. Fresh ones.", .88), ("Leading deeper... into the cave.", .82)]),
+    dict(id="growl", vo=[("And Biscuit... started growling.", .82)], lead=0.8, min=6.0),
     dict(id="end", vo=[], min=3.2),
 ]
 
-def tts(text, path):
+from kokoro_onnx import Kokoro
+import soundfile as sf
+_K = None
+def tts(text, speed, path):
+    global _K
     if not os.path.exists(path):
-        subprocess.run(["python3", "-m", "piper", "-m", VOICE, "-f", path, "--length-scale", "1.12"],
-                       input=text.encode(), check=True, capture_output=True)
-    with wave.open(path) as w:
-        sr = w.getframerate(); x = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768.0
+        if _K is None: _K = Kokoro("/tmp/claude-0/tts/kokoro-v1.0.onnx", "/tmp/claude-0/tts/voices-v1.0.bin")
+        a, sr = _K.create(text, voice="am_michael", speed=speed, lang="en-us")
+        sf.write(path, a, sr)
+    x, sr = sf.read(path)
+    x = x / max(1e-9, np.max(np.abs(x))) * 0.9
     t_new = np.arange(int(len(x) * SR / sr)) / SR
     return np.interp(t_new, np.arange(len(x)) / sr, x)
 
-def chunks(line, maxw=4):
-    w = line.replace("...", "…").split()
+def chunks(line, maxw=5):
+    words = [w for w in line.replace("...", "… ").split() if w != "…"]
     out, cur = [], []
-    for word in w:
+    for word in words:
         cur.append(word)
-        if len(cur) >= maxw or word[-1] in ".?!,…":
-            out.append(" ".join(cur)); cur = []
-    if cur: out.append(" ".join(cur))
-    return out
+        end = word[-1] in ".?!…" or (word[-1] == "," and len(cur) >= 3)
+        if len(cur) >= maxw or end:
+            out.append(cur); cur = []
+    if cur: out.append(cur)
+    merged = []
+    for c in out:  # fold one-word scraps into the previous chunk
+        if merged and len(c) == 1 and len(merged[-1]) + 1 <= 6 and merged[-1][-1][-1] not in ".?!":
+            merged[-1] += c
+        else:
+            merged.append(c)
+    return [" ".join(c) for c in merged]
 
-os.makedirs(os.path.join(HERE, "vo"), exist_ok=True)
+os.makedirs(os.path.join(HERE, "vo_k"), exist_ok=True)
 timeline, voice_clips, t = [], [], 0.0
 for i, sc in enumerate(SCENES):
     lead = sc.get("lead", 0.35); cur = lead; caps = []
-    for j, line in enumerate(sc["vo"]):
-        clip = tts(line, os.path.join(HERE, "vo", f"{i:02d}_{j}.wav"))
+    for j, (line, speed) in enumerate(sc["vo"]):
+        clip = tts(line, speed, os.path.join(HERE, "vo_k", f"{i:02d}_{j}.wav"))
         dur = len(clip) / SR
         voice_clips.append((t + cur, clip))
         parts = chunks(line); total = sum(len(p) for p in parts); c0 = cur
