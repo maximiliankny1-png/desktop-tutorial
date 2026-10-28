@@ -1,0 +1,262 @@
+{
+ "total": 63.39795918367348,
+ "part": 2,
+ "voted": "FOLLOW",
+ "vote": [
+  "HIDE",
+  "CALL OUT"
+ ],
+ "scenes": [
+  {
+   "id": "recap",
+   "start": 0.0,
+   "dur": 8.541,
+   "caps": [
+    {
+     "text": "Last time, Mitts and Biscuit",
+     "start": 0.3,
+     "end": 1.923
+    },
+    {
+     "text": "were buried alive.",
+     "start": 1.923,
+     "end": 2.967
+    },
+    {
+     "text": "Twelve percent battery.",
+     "start": 3.127,
+     "end": 4.49
+    },
+    {
+     "text": "And footprints, leading into the dark.",
+     "start": 4.49,
+     "end": 6.743
+    },
+    {
+     "text": "You voted follow.",
+     "start": 6.903,
+     "end": 8.131
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "title2",
+   "start": 8.541,
+   "dur": 2.4,
+   "caps": [],
+   "tip": null
+  },
+  {
+   "id": "tunnel",
+   "start": 10.941,
+   "dur": 8.513,
+   "caps": [
+    {
+     "text": "So they follow.",
+     "start": 0.22,
+     "end": 1.436
+    },
+    {
+     "text": "Every step, the tunnel gets",
+     "start": 1.596,
+     "end": 3.11
+    },
+    {
+     "text": "tighter, and colder.",
+     "start": 3.11,
+     "end": 4.231
+    },
+    {
+     "text": "Mitts scratches arrows into the",
+     "start": 4.391,
+     "end": 6.134
+    },
+    {
+     "text": "wall, so they can find",
+     "start": 6.134,
+     "end": 7.372
+    },
+    {
+     "text": "the way back.",
+     "start": 7.372,
+     "end": 8.103
+    }
+   ],
+   "tip": "Lost underground? Mark your path. Arrows pointing back to the exit."
+  },
+  {
+   "id": "stop",
+   "start": 19.454,
+   "dur": 4.728,
+   "caps": [
+    {
+     "text": "Then Biscuit stops dead.",
+     "start": 0.4,
+     "end": 2.032
+    },
+    {
+     "text": "Ears up.",
+     "start": 2.032,
+     "end": 2.576
+    },
+    {
+     "text": "There's something up ahead.",
+     "start": 2.736,
+     "end": 4.318
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "camp",
+   "start": 24.183,
+   "dur": 10.651,
+   "caps": [
+    {
+     "text": "It's a camp.",
+     "start": 0.22,
+     "end": 1.307
+    },
+    {
+     "text": "Someone has been living down here.",
+     "start": 1.467,
+     "end": 3.411
+    },
+    {
+     "text": "A sleeping bag.",
+     "start": 3.571,
+     "end": 4.678
+    },
+    {
+     "text": "Empty cans.",
+     "start": 4.678,
+     "end": 5.49
+    },
+    {
+     "text": "A backpack.",
+     "start": 5.49,
+     "end": 6.302
+    },
+    {
+     "text": "And on the wall, tally marks.",
+     "start": 6.462,
+     "end": 8.218
+    },
+    {
+     "text": "Forty one of them.",
+     "start": 8.378,
+     "end": 9.891
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "journal",
+   "start": 34.833,
+   "dur": 10.033,
+   "caps": [
+    {
+     "text": "Then Mitts finds a journal.",
+     "start": 0.5,
+     "end": 2.2
+    },
+    {
+     "text": "The last page says:",
+     "start": 2.36,
+     "end": 3.81
+    },
+    {
+     "text": "Day forty one.",
+     "start": 3.97,
+     "end": 4.843
+    },
+    {
+     "text": "Don't drink from the black pool.",
+     "start": 4.843,
+     "end": 6.838
+    },
+    {
+     "text": "Don't follow the",
+     "start": 6.838,
+     "end": 7.835
+    },
+    {
+     "text": "That's it.",
+     "start": 7.995,
+     "end": 8.673
+    },
+    {
+     "text": "It just stops.",
+     "start": 8.673,
+     "end": 9.623
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "lantern",
+   "start": 44.866,
+   "dur": 4.316,
+   "caps": [
+    {
+     "text": "Mitts reaches for the lantern.",
+     "start": 0.22,
+     "end": 1.884
+    },
+    {
+     "text": "It's still warm.",
+     "start": 2.044,
+     "end": 3.556
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "behind",
+   "start": 49.182,
+   "dur": 9.209,
+   "caps": [
+    {
+     "text": "Whoever was here, left minutes ago.",
+     "start": 0.22,
+     "end": 2.24
+    },
+    {
+     "text": "And Biscuit isn't looking at the lantern.",
+     "start": 2.4,
+     "end": 4.514
+    },
+    {
+     "text": "He's looking behind them.",
+     "start": 4.674,
+     "end": 6.349
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "end",
+   "start": 58.391,
+   "dur": 5.007,
+   "caps": [
+    {
+     "text": "Do they hide, or call out?",
+     "start": 0.3,
+     "end": 2.012
+    },
+    {
+     "text": "You decide!",
+     "start": 2.172,
+     "end": 2.893
+    },
+    {
+     "text": "Comment hide, or call out.",
+     "start": 2.893,
+     "end": 4.597
+    }
+   ],
+   "tip": null
+  }
+ ]
+}
