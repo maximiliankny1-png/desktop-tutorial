@@ -1,0 +1,306 @@
+{
+ "total": 67.631179138322,
+ "part": 3,
+ "voted": "HIDE",
+ "vote": [
+  "RUN",
+  "FREEZE"
+ ],
+ "clock0": 2809,
+ "scenes": [
+  {
+   "id": "recap",
+   "start": 0.0,
+   "dur": 8.264,
+   "caps": [
+    {
+     "text": "Last time, Mitts and Biscuit",
+     "start": 0.3,
+     "end": 2.002
+    },
+    {
+     "text": "found a camp.",
+     "start": 2.002,
+     "end": 2.793
+    },
+    {
+     "text": "Forty one days old.",
+     "start": 2.793,
+     "end": 3.948
+    },
+    {
+     "text": "And a pale figure,",
+     "start": 4.108,
+     "end": 5.317
+    },
+    {
+     "text": "right behind them.",
+     "start": 5.317,
+     "end": 6.526
+    },
+    {
+     "text": "You voted hide.",
+     "start": 6.686,
+     "end": 7.854
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "title3",
+   "start": 8.264,
+   "dur": 2.2,
+   "caps": [],
+   "tip": null
+  },
+  {
+   "id": "hide",
+   "start": 10.464,
+   "dur": 6.727,
+   "caps": [
+    {
+     "text": "Mitts kills the light,",
+     "start": 0.22,
+     "end": 1.481
+    },
+    {
+     "text": "scoops up Biscuit,",
+     "start": 1.481,
+     "end": 2.513
+    },
+    {
+     "text": "and drops behind a rock.",
+     "start": 2.513,
+     "end": 3.889
+    },
+    {
+     "text": "Okay okay okay.",
+     "start": 4.049,
+     "end": 5.196
+    },
+    {
+     "text": "Don't breathe.",
+     "start": 5.196,
+     "end": 6.267
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "enter",
+   "start": 17.191,
+   "dur": 6.339,
+   "caps": [
+    {
+     "text": "Footsteps.",
+     "start": 0.5,
+     "end": 1.336
+    },
+    {
+     "text": "Slow ones.",
+     "start": 1.336,
+     "end": 2.173
+    },
+    {
+     "text": "A match flares.",
+     "start": 2.333,
+     "end": 3.677
+    },
+    {
+     "text": "And the lantern flickers to life.",
+     "start": 3.837,
+     "end": 5.879
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "grab",
+   "start": 23.53,
+   "dur": 7.724,
+   "caps": [
+    {
+     "text": "The figure is thin.",
+     "start": 0.22,
+     "end": 1.677
+    },
+    {
+     "text": "Too pale.",
+     "start": 1.677,
+     "end": 2.367
+    },
+    {
+     "text": "He kneels down,",
+     "start": 2.527,
+     "end": 3.47
+    },
+    {
+     "text": "and grabs the journal.",
+     "start": 3.47,
+     "end": 4.853
+    },
+    {
+     "text": "Then he freezes.",
+     "start": 5.013,
+     "end": 6.056
+    },
+    {
+     "text": "Sniffing the air.",
+     "start": 6.056,
+     "end": 7.164
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "growl",
+   "start": 31.254,
+   "dur": 5.066,
+   "caps": [
+    {
+     "text": "Biscuit starts to growl.",
+     "start": 0.22,
+     "end": 1.938
+    },
+    {
+     "text": "Mitts clamps his snout.",
+     "start": 2.098,
+     "end": 3.616
+    },
+    {
+     "text": "Not now, buddy.",
+     "start": 3.616,
+     "end": 4.606
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "leave",
+   "start": 36.32,
+   "dur": 6.393,
+   "caps": [
+    {
+     "text": "Ten long seconds.",
+     "start": 0.22,
+     "end": 1.689
+    },
+    {
+     "text": "Then the figure blows out",
+     "start": 1.849,
+     "end": 3.207
+    },
+    {
+     "text": "the lantern, and walks back",
+     "start": 3.207,
+     "end": 4.673
+    },
+    {
+     "text": "into the dark.",
+     "start": 4.673,
+     "end": 5.433
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "canteen",
+   "start": 42.713,
+   "dur": 10.943,
+   "caps": [
+    {
+     "text": "Mitts counts to a hundred,",
+     "start": 0.22,
+     "end": 1.618
+    },
+    {
+     "text": "and clicks the light on.",
+     "start": 1.618,
+     "end": 2.908
+    },
+    {
+     "text": "The journal is gone.",
+     "start": 3.068,
+     "end": 4.201
+    },
+    {
+     "text": "But the stranger dropped something.",
+     "start": 4.201,
+     "end": 6.183
+    },
+    {
+     "text": "A canteen, stained black.",
+     "start": 6.343,
+     "end": 7.946
+    },
+    {
+     "text": "Like it was filled from",
+     "start": 7.946,
+     "end": 9.421
+    },
+    {
+     "text": "the black pool.",
+     "start": 9.421,
+     "end": 10.383
+    }
+   ],
+   "tip": "Never eat or drink anything you can't identify."
+  },
+  {
+   "id": "scrape",
+   "start": 53.656,
+   "dur": 9.415,
+   "caps": [
+    {
+     "text": "Then, behind them,",
+     "start": 0.4,
+     "end": 1.503
+    },
+    {
+     "text": "something scrapes across the rock.",
+     "start": 1.503,
+     "end": 3.587
+    },
+    {
+     "text": "Slow.",
+     "start": 3.747,
+     "end": 4.318
+    },
+    {
+     "text": "Heavy.",
+     "start": 4.318,
+     "end": 5.003
+    },
+    {
+     "text": "And it's not footsteps.",
+     "start": 5.163,
+     "end": 6.955
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "end",
+   "start": 63.071,
+   "dur": 4.561,
+   "caps": [
+    {
+     "text": "Do they run, or freeze?",
+     "start": 0.3,
+     "end": 1.669
+    },
+    {
+     "text": "You decide!",
+     "start": 1.829,
+     "end": 2.58
+    },
+    {
+     "text": "Comment run, or freeze.",
+     "start": 2.58,
+     "end": 4.151
+    }
+   ],
+   "tip": null
+  }
+ ]
+}

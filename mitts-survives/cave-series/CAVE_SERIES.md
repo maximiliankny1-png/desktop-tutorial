@@ -16,7 +16,7 @@
 |---|---|---|---|---|
 | **1** | **The Storm** | Acid storm. Biscuit finds a cave, the entrance collapses, and the flashlight is at 12%. | Fresh footprints lead deeper into the cave… and Biscuit growls. | Storm coming? Shelter first, loot later. / Save your light. |
 | **2** | **The Camp** | (Vote: FOLLOW.) The tunnel narrows and Mitts scratches arrows on the wall. They find an abandoned camp: a sleeping bag, empty cans, 41 tally marks and a journal: "Day 41. Don't drink from the black pool. Don't follow the—". The lantern is still warm. | Biscuit is staring *behind* them, and the flashlight catches a pale figure in the tunnel mouth. The battery drops to 9%. **Vote: HIDE or CALL OUT?** | Mark your path: arrows pointing back to the exit. |
-| 3 | The Stranger | **HIDE:** they kill the light and crouch behind the rocks while the figure walks through the camp and takes the journal. **CALL OUT:** Mitts calls out and the figure runs. Either way, Mitts sees a black-stained canteen. | Something scrapes in the dark behind them. | Never eat or drink something you can't identify. |
+| **3** | **The Stranger** | (Vote: **HIDE**.) **HIDE:** they kill the light and crouch behind the rocks while the figure walks through the camp and takes the journal. **CALL OUT:** Mitts calls out and the figure runs. Either way, Mitts sees a black-stained canteen. | Something scrapes in the dark behind them. | Never eat or drink something you can't identify. |
 | 4 | Water | Mitts is thirsty. He finds a clean drip from the ceiling and resists the still black pool. | Biscuit drinks from the pool while he isn't looking. | Moving or dripping water beats still water. |
 | 5 | The Squeeze | A tight crawl passage. Biscuit goes through first, and Mitts gets stuck halfway. | The flashlight rolls out of reach. 6%. | In a squeeze: exhale, arms forward, never force it. |
 | 6 | Lights Out | The flashlight dies. Total darkness, so they move by touch and sound, with Mitts's hand always on the wall. | A voice in the dark: "Don't move. You're standing on the edge." | No light? Keep one hand on the wall and stay put if you're unsure. |
@@ -80,3 +80,27 @@
 | 10 | **YOU DECIDE: HIDE / CALL OUT** · Part 3 tomorrow | "Do they hide, or call out? You decide! Comment hide, or call out." |
 
 **Pinned comment:** `HIDE or CALL OUT? Most votes decides Part 3 👇`
+
+---
+
+# 🎬 Part 3: "The Stranger": script (as rendered, ~68 s, HIDE path)
+
+**Caption:** `He Hid From the Stranger… Then Something Else Showed Up 😨 | Part 3/15 | RUN or FREEZE? comment below 👇 #fyp #stories`
+
+| # | Scene | Narration |
+|---|---|---|
+| 1 | Recap: the camp and tally marks, then the pale figure in the beam (sepia, "PREVIOUSLY") | "Last time, Mitts and Biscuit found a camp. Forty one days old. And a pale figure, right behind them." |
+| 2 | **YOU VOTED: HIDE** stamp | "You voted hide." |
+| 3 | Title: PART 3: THE STRANGER | — |
+| 4 | Flashlight clicks off; Mitts and Biscuit peek over a rock in near-darkness. Clock: TRAPPED 00:46:49 and counting (10×). Battery 9%. | "Mitts kills the light, scoops up Biscuit, and drops behind a rock. Okay okay okay. Don't breathe." |
+| 5 | The figure walks in from the tunnel; a match flares; the lantern lights the camp. | "Footsteps. Slow ones. A match flares. And the lantern flickers to life." |
+| 6 | The stranger kneels at the sleeping bag, takes the journal, then sniffs the air. | "The figure is thin. Too pale. He kneels down, and grabs the journal. Then he freezes. Sniffing the air." |
+| 7 | Close-up: Biscuit growls; a yellow mitten clamps his snout. | "Biscuit starts to growl. Mitts clamps his snout. Not now, buddy." |
+| 8 | The stranger blows out the lantern and walks back into the dark. | "Ten long seconds. Then the figure blows out the lantern, and walks back into the dark." |
+| 9 | Light back on: the journal is gone; the beam finds a canteen. Close-up of the black-stained canteen. 🧤 TIP: Never eat or drink anything you can't identify. | "Mitts counts to a hundred, and clicks the light on. The journal is gone. But the stranger dropped something. A canteen, stained black. Like it was filled from the black pool." |
+| 10 | Mitts spins; the beam finds fresh gouges by the tunnel and drag marks on the floor. Flicker, black. Battery 8%. | "Then, behind them, something scrapes across the rock. Slow. Heavy. And it's not footsteps." |
+| 11 | **YOU DECIDE: RUN / FREEZE** · Part 4 tomorrow | "Do they run, or freeze? You decide! Comment run, or freeze." |
+
+**Pinned comment:** `RUN or FREEZE? Most votes decides Part 4 👇`
+
+**Vote paths for Part 4 ("Water"):** **RUN:** they bolt down the side tunnel and end up lost near the black pool, which leads straight into the water episode. **FREEZE:** they stay still in the dark; the scraping passes them and fades toward the pool. Either way, Part 4 opens with Mitts thirsty beside the black pool.

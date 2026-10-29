@@ -51,6 +51,12 @@ Someone Was Living in This Cave… and They're Still Here 😨 | Part 2/15 | HID
 #fyp #stories
 ```
 
+**Part 3: The Stranger**
+```
+He Hid From the Stranger… Then Something Else Showed Up 😨 | Part 3/15 | RUN or FREEZE? comment below 👇
+#fyp #stories
+```
+
 ---
 
 ## Posting tips
