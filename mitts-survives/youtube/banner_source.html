@@ -75,47 +75,46 @@ function biscuitFront(x, y, s) {
   return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
 }
 // distant pale figures standing in the haze
-function watcher(x, y, s) {
-  return `<g transform="translate(${x} ${y}) scale(${s})" opacity=".75"><path d="M0 -80 L0 -34 M0 -34 L-10 0 M0 -34 L10 0 M0 -74 L-12 -40 M0 -74 L12 -42" stroke="#2A2630" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-96" r="16" fill="#D8D4CC" stroke="#2A2630" stroke-width="4"/><circle cx="-5" cy="-96" r="2.4" fill="#2A2630"/><circle cx="5" cy="-96" r="2.4" fill="#2A2630"/></g>`;
+function watcher(x, y, sc, lean = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${sc * lean} ${sc})" opacity=".9"><path d="M0 -80 L4 -34 M4 -34 L-8 0 M4 -34 L16 -2 M2 -72 L30 -60 M2 -70 L28 -48" stroke="#2A2234" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="4" cy="-96" r="16" fill="#CFC8C2" stroke="#2A2234" stroke-width="4"/><circle cx="1" cy="-97" r="2.6" fill="#2A2234"/><circle cx="10" cy="-97" r="2.6" fill="#2A2234"/></g>`;
 }
-
 function build() {
   const r = mulberry(12);
   let s = `<defs>
-   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E5564"/><stop offset=".35" stop-color="#8A6E6A"/><stop offset=".55" stop-color="#D08A5C"/><stop offset=".62" stop-color="#F0A862"/></linearGradient>
-   <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE2A8"/><stop offset=".4" stop-color="#F7B46A" stop-opacity=".7"/><stop offset="1" stop-color="#F7B46A" stop-opacity="0"/></radialGradient>
-   <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9A06A" stop-opacity="0"/><stop offset="1" stop-color="#E9A06A" stop-opacity=".55"/></linearGradient>
-   <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A7E76"/><stop offset="1" stop-color="#5A524E"/></linearGradient>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A3E52"/><stop offset=".22" stop-color="#C2563E"/><stop offset=".42" stop-color="#EE8236"/><stop offset=".56" stop-color="#F7AE5A"/></linearGradient>
+   <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE9B0"/><stop offset=".4" stop-color="#FFC170" stop-opacity=".75"/><stop offset="1" stop-color="#F7B46A" stop-opacity="0"/></radialGradient>
+   <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F29A55" stop-opacity="0"/><stop offset="1" stop-color="#F29A55" stop-opacity=".45"/></linearGradient>
+   <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E7470"/><stop offset="1" stop-color="#4A3E46"/></linearGradient>
    <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
    <filter id="b8"><feGaussianBlur stdDeviation="8"/></filter>
    <pattern id="mesh" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 0 L22 22 M22 0 L0 22" stroke="#3A3A3E" stroke-width="2.5"/></pattern>
   </defs>`;
   s += `<rect width="2560" height="1440" fill="url(#sky)"/>`;
   s += `<ellipse cx="${VX}" cy="${HZ - 40}" rx="700" ry="300" fill="url(#sun)"/>`;
-  for (let i = 0; i < 14; i++) s += `<ellipse cx="${r() * 2560}" cy="${120 + r() * 420}" rx="${200 + r() * 320}" ry="${14 + r() * 22}" fill="${r() < .5 ? '#6A5C62' : '#B07A64'}" opacity="${(.35 + r() * .4).toFixed(2)}"/>`;
+  for (let i = 0; i < 14; i++) s += `<ellipse cx="${r() * 2560}" cy="${120 + r() * 420}" rx="${200 + r() * 320}" ry="${14 + r() * 22}" fill="${r() < .5 ? '#8E4A4E' : '#D9703E'}" opacity="${(.45 + r() * .4).toFixed(2)}"/>`;
 
   // far skyline in the haze
   let x = -20;
   while (x < 2580) {
     const w = 40 + r() * 90, h = 60 + r() * (Math.abs(x - VX) < 300 ? 140 : 300);
-    s += `<rect x="${x}" y="${HZ - h}" width="${w}" height="${h + 10}" fill="#6E5E6E"/>`;
-    for (let wy = HZ - h + 14; wy < HZ - 14; wy += 22) if (r() < .5) s += `<rect x="${x + 8}" y="${wy}" width="${w - 16}" height="4" fill="#5E505E"/>`;
+    s += `<rect x="${x}" y="${HZ - h}" width="${w}" height="${h + 10}" fill="#5A4A6E"/>`;
+    for (let wy = HZ - h + 14; wy < HZ - 14; wy += 22) if (r() < .5) s += `<rect x="${x + 8}" y="${wy}" width="${w - 16}" height="4" fill="#4A3E5E"/>`;
     x += w + r() * 10;
   }
-  s += `<path d="M1960 ${HZ} L1960 ${HZ - 330} M1960 ${HZ - 330} L2080 ${HZ - 330} L2080 ${HZ - 300}" stroke="#5E505E" stroke-width="8"/>`;
+  s += `<path d="M1960 ${HZ} L1960 ${HZ - 330} M1960 ${HZ - 330} L2080 ${HZ - 330} L2080 ${HZ - 300}" stroke="#4A3E5E" stroke-width="8"/>`;
   s += `<rect width="2560" height="${HZ + 20}" fill="url(#haze)"/>`;
 
   // mid buildings both sides
-  s += building(r, 520, 230, 380, HZ + 40, '#8A7468', '#C9B9A6') + building(r, 760, 170, 520, HZ + 30, '#7A6A66', '#BFB0A0');
-  s += building(r, 1620, 200, 470, HZ + 30, '#7A6A66', '#BFB0A0') + building(r, 1830, 260, 330, HZ + 40, '#8A7468', '#C9B9A6');
+  s += building(r, 520, 230, 380, HZ + 40, '#5E4C5E', '#E8A866') + building(r, 760, 170, 520, HZ + 30, '#524458', '#3A3048');
+  s += building(r, 1620, 200, 470, HZ + 30, '#524458', '#3A3048') + building(r, 1830, 260, 330, HZ + 40, '#5E4C5E', '#E8A866');
   // floodlight tower on the right
   s += `<path d="M2140 ${HZ + 60} L2170 260 L2200 ${HZ + 60} M2148 640 L2194 600 M2150 560 L2190 520 M2155 470 L2186 440 M2158 380 L2183 360" stroke="${K}" stroke-width="7" fill="none"/>`;
   s += `<rect x="2120" y="220" width="100" height="50" fill="#4A4A52" stroke="${K}" stroke-width="5"/>`;
   for (let i = 0; i < 4; i++) s += `<circle cx="${2135 + i * 23}" cy="245" r="8" fill="#D8D0A8" stroke="${K}" stroke-width="3"/>`;
 
   // ground, sidewalks and the road running to the horizon
-  s += `<rect y="${HZ}" width="2560" height="${1440 - HZ}" fill="#7A8A62"/>`;
-  s += `<path d="M${VX - 70} ${HZ} L${VX + 70} ${HZ} L2560 1300 L2560 1440 L0 1440 L0 1300Z" fill="#9A8E84"/>`;
+  s += `<rect y="${HZ}" width="2560" height="${1440 - HZ}" fill="#5A4A52"/>`;
+  s += `<path d="M${VX - 70} ${HZ} L${VX + 70} ${HZ} L2560 1300 L2560 1440 L0 1440 L0 1300Z" fill="#7E6E6C"/>`;
   s += `<path d="M${VX - 40} ${HZ} L${VX + 40} ${HZ} L2240 1440 L320 1440Z" fill="url(#road)" stroke="${K}" stroke-width="5"/>`;
   for (let i = 0; i < 9; i++) {
     const t0 = Math.pow(i / 9, 1.8), t1 = Math.pow((i + .45) / 9, 1.8);
@@ -141,7 +140,7 @@ function build() {
   // wrecked cars
   s += car(760, 930, 1.0, '#A0563A') + car(1960, 1010, 1.25, '#6E7A80');
   // near-left ruined facade with scratched arrows
-  s += `<path d="M-20 1220 L-20 160 L240 120 L330 190 L420 150 L470 1220Z" fill="#9C8676" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>`;
+  s += `<path d="M-20 1220 L-20 160 L240 120 L330 190 L420 150 L470 1220Z" fill="#6E5A62" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>`;
   for (let wy = 240; wy < 1050; wy += 150) for (let wx = 20; wx < 420; wx += 130) s += `<rect x="${wx}" y="${wy}" width="80" height="110" fill="${r() < .5 ? '#2A2A30' : '#3E4048'}" stroke="${K}" stroke-width="5"/><path d="M${wx + 10} ${wy + 110} l20 -30 l14 18 l16 -26 l20 38Z" fill="#1E1E24"/>`;
   s += `<path d="M120 1000 l-90 0 m0 0 l30 -22 m-30 22 l30 22" stroke="#EDE6DA" stroke-width="12" stroke-linecap="round" fill="none" opacity=".9"/>`;
   s += leaves(r, 200, 150, 90, 14) + vine(r, 60, 170, 600) + vine(r, 260, 160, 780) + vine(r, 400, 170, 460);
@@ -151,11 +150,11 @@ function build() {
   s += vine(r, 2440, 560, 600) + leaves(r, 2300, 1260, 140, 18);
 
   // the watchers, far down the road
-  s += watcher(1180, HZ + 14, .32) + watcher(1335, HZ + 18, .36) + watcher(1372, HZ + 12, .3) + watcher(1060, HZ + 30, .42);
+  s += watcher(1150, HZ + 12, .3) + watcher(1330, HZ + 16, .32, -1) + watcher(1365, HZ + 10, .26) + watcher(1040, HZ + 34, .48) + watcher(1500, HZ + 40, .52, -1) + watcher(880, HZ + 80, .7) + watcher(1640, HZ + 96, .78, -1) + watcher(1250, HZ + 4, .22);
 
   // Mitts and Biscuit walking toward us
-  s += `<ellipse cx="1228" cy="910" rx="96" ry="14" fill="#000" opacity=".25" filter="url(#b8)"/><ellipse cx="1392" cy="910" rx="58" ry="10" fill="#000" opacity=".25" filter="url(#b8)"/>`;
-  s += mittsFront(1225, 905, .72) + biscuitFront(1385, 908, .74);
+  s += `<ellipse cx="1214" cy="912" rx="104" ry="15" fill="#000" opacity=".25" filter="url(#b8)"/><ellipse cx="1398" cy="912" rx="66" ry="11" fill="#000" opacity=".25" filter="url(#b8)"/>`;
+  s += mittsFront(1210, 908, .8) + biscuitFront(1392, 910, .86);
   s += `<rect width="2560" height="1440" fill="url(#vig)"/>`;
   document.getElementById('s').innerHTML = s;
 }
