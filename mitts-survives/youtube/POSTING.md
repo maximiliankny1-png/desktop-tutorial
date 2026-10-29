@@ -10,17 +10,19 @@
 ```
 The world ended. Mitts and Biscuit didn't. New survival story every day.
 
-Mitts is an average guy with yellow mittens, a rescue dog named Biscuit, and the worst luck on Earth.
+Animated survival stories about one guy, his dog, and the worst luck on Earth.
 
-1,204 days after the bomb, the world is quiet, green… and very dangerous. Every series drops Mitts into a new disaster: acid storms, collapsing caves, floods, and strangers who don't share. And YOU decide what he does next.
+Acid storms. Collapsing caves. Floods. Strangers in the dark. Every series drops Mitts into a new disaster, and he has to survive it hour by hour: water, light, shelter, and who to trust.
 
-🗳️ Every part ends with a vote. Comment your choice, and the most votes decides the next part.
-🧤 Every part has one real survival tip.
-🐶 Biscuit never dies. (Promise.)
+But Mitts doesn't decide what happens next. You do. 🗳️
+Every part ends with a choice. Comment your vote, and the most votes decides the next part.
 
-📺 NOW AIRING: Trapped in a Cave (15 parts)
+🧤 Real survival tips in every episode
+🐶 Biscuit never dies. Promise.
 
-New parts daily. Subscribe so Mitts doesn't die.
+📺 Now airing: Trapped in a Cave (15 parts)
+
+Subscribe so Mitts doesn't die.
 ```
 
 **Channel keywords:** `survival story, survival animation, stickman, stickman animation, post apocalyptic, apocalypse story, cave survival, storytime, animated story, choose your own adventure, interactive story, mitts survives`
