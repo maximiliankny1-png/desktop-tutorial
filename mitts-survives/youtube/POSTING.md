@@ -3,7 +3,7 @@
 ## YouTube channel
 
 **Name:** Mitts Survives · **Handle:** @mittssurvives
-**Banner:** `banner.png` (2560×1440). Everything important sits inside YouTube's 1546×423 mobile-safe strip, so it reads on phones, desktop and TV.
+**Banner:** `banner.png` (2560×1440). A clean white banner with a giant **SURVIVE** and tiny Mittses and Biscuits acting out the series on the letters. Everything sits inside YouTube's 1546×423 mobile-safe strip, so it reads on phones, desktop and TV.
 **Profile picture:** `../pfp.png`
 
 ### Channel description (About section)
