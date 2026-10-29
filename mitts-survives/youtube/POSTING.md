@@ -1,0 +1,60 @@
+# Mitts Survives: posting kit
+
+## YouTube channel
+
+**Name:** Mitts Survives · **Handle:** @mittssurvives
+**Banner:** `banner.png` (2560×1440). An overgrown city at sunset with Mitts and Biscuit walking toward you down the middle of a cracked road, and pale figures shambling behind them. Mitts, Biscuit and the figures behind them sit inside YouTube's 1235×338 minimum safe area, so nothing important gets cropped on any device. Spare option: `banner_alt_letters.png`.
+**Profile picture:** `../pfp.png`
+
+### Channel description (About section)
+```
+The world ended. Mitts and Biscuit didn't. New survival story every day.
+
+Animated survival stories about one guy, his dog, and the worst luck on Earth.
+
+Acid storms. Collapsing caves. Floods. Strangers in the dark. Every series drops Mitts into a new disaster, and he has to survive it hour by hour: water, light, shelter, and who to trust.
+
+But Mitts doesn't decide what happens next. You do. 🗳️
+Every part ends with a choice. Comment your vote, and the most votes decides the next part.
+
+🧤 Real survival tips in every episode
+🐶 Biscuit never dies. Promise.
+
+📺 Now airing: Trapped in a Cave (15 parts)
+
+Subscribe so Mitts doesn't die.
+```
+
+**Channel keywords:** `survival story, survival animation, stickman, stickman animation, post apocalyptic, apocalypse story, cave survival, storytime, animated story, choose your own adventure, interactive story, mitts survives`
+
+---
+
+## Captions
+
+One caption per video, the same on every platform. No separate titles.
+
+**Format (use for every part):**
+```
+<Hook headline> 😨 | Part N/15 | <VOTE A> or <VOTE B>? comment below 👇
+#fyp #stories
+```
+
+**Part 1: The Storm**
+```
+He Hid From an Acid Storm… Then the Cave Collapsed 😨 | Part 1/15 | FOLLOW or STAY? comment below 👇
+#fyp #stories
+```
+
+**Part 2: The Camp**
+```
+Someone Was Living in This Cave… and They're Still Here 😨 | Part 2/15 | HIDE or CALL OUT? comment below 👇
+#fyp #stories
+```
+
+---
+
+## Posting tips
+- **Playlist / series:** put both parts in a YouTube playlist and a TikTok playlist called **"Trapped in a Cave"** so people binge from Part 1.
+- **Link the parts:** on YouTube Shorts use the "Related video" link to point Part 2 → Part 1 (and later Part 3 → Part 2). On TikTok, reply to the top vote comment on Part 1 with Part 2's link once it's up.
+- **Keep the vote honest:** read the comments before making the next part, and mention the winning vote in the recap ("You voted FOLLOW"), as Part 2 does. Viewers come back to see if their vote won.
+- **"New survival story every day"** is in the bio. If you'd rather post less often, tell me and I'll change it to "every week".
