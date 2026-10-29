@@ -36,7 +36,7 @@
 
 **Style:** a fast, punchy, present-tense narrator, told like a movie trailer. Short sentences, no dead air, and a viewer vote at the end (like @you.have.72hours).
 
-**Caption:** `he went in to escape the storm. he didn't come back out 😨 part 1/15 · comment FOLLOW or STAY 👇 #mittssurvives #survival #cave #storytime #stickman #fyp`
+**Caption:** `He Hid From an Acid Storm… Then the Cave Collapsed 😨 | Part 1/15 | FOLLOW or STAY? comment below 👇 #fyp #stories`
 
 | # | Scene | Narration |
 |---|---|---|
@@ -64,7 +64,7 @@
 
 # 🎬 Part 2: "The Camp": script (as rendered, ~63 s)
 
-**Caption:** `you voted FOLLOW. that was a mistake 😨 part 2/15 · comment HIDE or CALL OUT 👇 #mittssurvives #survival #cave #storytime #stickman #fyp`
+**Caption:** `Someone Was Living in This Cave… and They're Still Here 😨 | Part 2/15 | HIDE or CALL OUT? comment below 👇 #fyp #stories`
 
 | # | Scene | Narration |
 |---|---|---|

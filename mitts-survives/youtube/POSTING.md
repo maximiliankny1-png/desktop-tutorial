@@ -27,78 +27,26 @@ New parts daily. Subscribe so Mitts doesn't die.
 
 ---
 
-## Part 1: The Storm
+## Captions
 
-**YouTube Shorts title:**
+One caption per video, the same on every platform. No separate titles.
+
+**Format (use for every part):**
 ```
-He Hid From an Acid Storm… Then the Cave Collapsed 😨 | Part 1/15
-```
-
-**YouTube description:**
-```
-Day 1,204 after the bomb. An acid storm forces Mitts and Biscuit into a cave, and then the entrance collapses behind them. 12% battery. No way out. And fresh footprints leading deeper into the dark…
-
-🗳️ YOU DECIDE: do they FOLLOW the footprints, or STAY by the entrance?
-Comment FOLLOW or STAY. The most votes decides Part 2.
-
-🧤 Mitts tip: Storm coming? Shelter first, loot later.
-
-Trapped in a Cave: Part 1 of 15
-#mittssurvives #survival #survivalstory #stickman #animation #storytime #shorts
+<Hook headline> 😨 | Part N/15 | <VOTE A> or <VOTE B>? comment below 👇
+#fyp #stories
 ```
 
-**TikTok / Instagram Reels caption:**
+**Part 1: The Storm**
 ```
-he went into the cave to escape the storm. he didn't come back out 😨 part 1/15
-
-FOLLOW or STAY? comment below 👇 most votes decides part 2
-
-#mittssurvives #survival #survivalstory #cave #stickman #animation #storytime #apocalypse #fyp
+He Hid From an Acid Storm… Then the Cave Collapsed 😨 | Part 1/15 | FOLLOW or STAY? comment below 👇
+#fyp #stories
 ```
 
-**Pinned comment:**
+**Part 2: The Camp**
 ```
-FOLLOW or STAY? 👇 Most votes decides what Mitts does in Part 2
-```
-
----
-
-## Part 2: The Camp
-
-**YouTube Shorts title:**
-```
-Someone Was Living in This Cave… and They're Still Here 😨 | Part 2/15
-```
-
-**YouTube description:**
-```
-You voted FOLLOW. Mitts and Biscuit follow the footprints deeper into the cave and find an abandoned camp: a sleeping bag, empty cans, 41 tally marks on the wall, and a journal that ends mid-sentence: "Don't follow the—"
-
-The lantern is still warm. And Biscuit isn't looking at the lantern…
-
-🗳️ YOU DECIDE: do they HIDE, or CALL OUT?
-Comment HIDE or CALL OUT. The most votes decides Part 3.
-
-🧤 Mitts tip: Lost underground? Mark your path. Arrows pointing back to the exit.
-
-▶️ Missed Part 1? Watch it first: [link Part 1 here]
-
-Trapped in a Cave: Part 2 of 15
-#mittssurvives #survival #survivalstory #stickman #animation #storytime #shorts
-```
-
-**TikTok / Instagram Reels caption:**
-```
-you voted FOLLOW. that was a mistake 😨 part 2/15
-
-HIDE or CALL OUT? comment below 👇 most votes decides part 3
-
-#mittssurvives #survival #survivalstory #cave #stickman #animation #storytime #horrorstory #fyp
-```
-
-**Pinned comment:**
-```
-HIDE or CALL OUT? 👇 Most votes decides Part 3. (Part 1 is on my page if you missed it)
+Someone Was Living in This Cave… and They're Still Here 😨 | Part 2/15 | HIDE or CALL OUT? comment below 👇
+#fyp #stories
 ```
 
 ---
@@ -107,4 +55,4 @@ HIDE or CALL OUT? 👇 Most votes decides Part 3. (Part 1 is on my page if you m
 - **Playlist / series:** put both parts in a YouTube playlist and a TikTok playlist called **"Trapped in a Cave"** so people binge from Part 1.
 - **Link the parts:** on YouTube Shorts use the "Related video" link to point Part 2 → Part 1 (and later Part 3 → Part 2). On TikTok, reply to the top vote comment on Part 1 with Part 2's link once it's up.
 - **Keep the vote honest:** read the comments before making the next part, and mention the winning vote in the recap ("You voted FOLLOW"), as Part 2 does. Viewers come back to see if their vote won.
-- **"New parts daily"** is in the bio and banner. If you'd rather post less often, tell me and I'll change it to "every week".
+- **"New survival story every day"** is in the bio. If you'd rather post less often, tell me and I'll change it to "every week".
