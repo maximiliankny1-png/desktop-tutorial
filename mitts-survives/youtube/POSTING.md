@@ -3,11 +3,13 @@
 ## YouTube channel
 
 **Name:** Mitts Survives · **Handle:** @mittssurvives
-**Banner:** `banner.png` (2560×1440). A clean white banner with a giant **SURVIVE** and tiny Mittses and Biscuits acting out the series on the letters. Everything sits inside YouTube's 1546×423 mobile-safe strip, so it reads on phones, desktop and TV.
+**Banner:** `banner.png` (2560×1440). A dusky, overgrown city with Mitts and Biscuit walking toward you down a cracked road, and pale figures watching from far down the street. Mitts and Biscuit sit inside YouTube's 1546×423 mobile-safe strip. Spare option: `banner_alt_letters.png` (white, giant SURVIVE with tiny Mittses).
 **Profile picture:** `../pfp.png`
 
 ### Channel description (About section)
 ```
+The world ended. Mitts and Biscuit didn't. New survival story every day.
+
 Mitts is an average guy with yellow mittens, a rescue dog named Biscuit, and the worst luck on Earth.
 
 1,204 days after the bomb, the world is quiet, green… and very dangerous. Every series drops Mitts into a new disaster: acid storms, collapsing caves, floods, and strangers who don't share. And YOU decide what he does next.

@@ -1,121 +1,163 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<style>
-@font-face { font-family: "Nunito"; src: url("file:///tmp/claude-0/fonts/Nunito.ttf"); font-weight: 200 1000; }
-html, body { margin: 0; background: #fff; }
-svg { display: block; }
-</style></head>
+<style>html,body{margin:0;background:#000}svg{display:block}</style></head>
 <body>
 <svg id="s" xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440"></svg>
 <script>
-const K = '#141414', RED = '#E03A3E', YEL = '#F2C62E', DOG = '#C98A4E', DOGD = '#9C6434';
-const L = 'stroke="#141414" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+const K = '#141414', RED = '#E03A3E', YEL = '#F2C62E';
+function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const lerp = (a, b, t) => a + (b - a) * t;
+const HZ = 742;               // horizon / far end of the road
+const VX = 1280;              // vanishing point
 
-// tiny Mitts: round head, dot eyes, smile, red headband, yellow mitten dots. (x, y) = feet.
-function head(x, y, o = {}) {
-  const r = 24;
-  let s = `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" ${L}/>`;
-  s += `<path d="M${x - r + 2} ${y - 9} Q${x} ${y - 19} ${x + r - 2} ${y - 9} L${x + r - 3} ${y - 2} Q${x} ${y - 12} ${x - r + 3} ${y - 2}Z" fill="${RED}" stroke="${K}" stroke-width="3.5" stroke-linejoin="round"/>`;
-  s += `<path d="M${x - r + 3} ${y - 6} q-14 -2 -20 8 q10 0 14 -4 q-4 10 -12 16 q14 -4 19 -14Z" fill="${RED}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`;
-  if (o.sleep) s += `<path d="M${x - 9} ${y + 4} q4 3 8 0 M${x + 5} ${y + 4} q4 3 8 0" ${L} stroke-width="3.5"/>`;
-  else s += `<circle cx="${x - 7}" cy="${y + 3}" r="3.2" fill="${K}"/><circle cx="${x + 9}" cy="${y + 3}" r="3.2" fill="${K}"/>`;
-  if (!o.sleep) s += o.o ? `<ellipse cx="${x + 1}" cy="${y + 13}" rx="4" ry="5" fill="${K}"/>` : `<path d="M${x - 6} ${y + 11} Q${x + 1} ${y + 18} ${x + 9} ${y + 10}" ${L} stroke-width="3.5"/>`;
+function leaves(r, cx, cy, rad, n, cols = ['#5E8F45', '#77A852', '#4A7A38']) {
+  let s = ''; for (let i = 0; i < n; i++) s += `<circle cx="${(cx + (r() - .5) * rad * 2).toFixed(0)}" cy="${(cy + (r() - .5) * rad).toFixed(0)}" r="${(rad * lerp(.25, .5, r())).toFixed(0)}" fill="${cols[Math.floor(r() * cols.length)]}"/>`;
   return s;
 }
-const mit = (x, y) => `<circle cx="${x}" cy="${y}" r="7.5" fill="${YEL}" stroke="${K}" stroke-width="3.5"/>`;
-// standard standing body; arms given as end points
-function guy(x, y, o = {}) {
-  const hy = y - 112, neck = y - 86, hip = y - 40;
-  const la = o.la || [x - 22, y - 50], ra = o.ra || [x + 22, y - 50];
-  let s = `<path d="M${x} ${neck} L${x} ${hip} M${x} ${hip} L${x - (o.legL ?? 14)} ${y} M${x} ${hip} L${x + (o.legR ?? 14)} ${y}" ${L}/>`;
-  s += `<path d="M${x} ${neck + 6} L${la[0]} ${la[1]} M${x} ${neck + 6} L${ra[0]} ${ra[1]}" ${L}/>` + mit(la[0], la[1]) + mit(ra[0], ra[1]);
-  return s + head(x, hy, o);
+function vine(r, x, y, len) {
+  let d = `M${x} ${y} `; for (let yy = 0; yy < len; yy += 26) d += `q${r() < .5 ? -9 : 9} 13 0 26 `;
+  let s = `<path d="${d}" stroke="#3F7A34" stroke-width="5" fill="none"/>`;
+  for (let k = 0; k < len / 30; k++) s += `<ellipse cx="${x + (k % 2 ? 9 : -9)}" cy="${y + 14 + k * 30}" rx="10" ry="5" fill="#5E9A48"/>`;
+  return s;
 }
-function sitter(x, y, o = {}) {  // sitting on a ledge at y, legs dangling
-  const hy = y - 80, neck = y - 54;
-  const la = o.la || [x - 20, y - 22], ra = o.ra || [x + 22, y - 22];
-  let s = `<path d="M${x} ${neck} L${x} ${y} M${x} ${y} L${x + 14} ${y + 4} L${x + 12} ${y + 34} M${x} ${y} L${x - 6} ${y + 6} L${x - 8} ${y + 36}" ${L}/>`;
-  s += `<path d="M${x} ${neck + 6} L${la[0]} ${la[1]} M${x} ${neck + 6} L${ra[0]} ${ra[1]}" ${L}/>` + mit(la[0], la[1]) + mit(ra[0], ra[1]);
-  return s + head(x, hy, o);
+function building(r, x, w, top, base, col, win) {
+  let s = `<path d="M${x} ${base} L${x} ${top + 18} L${x + w * .35} ${top} L${x + w * .55} ${top + 30} L${x + w} ${top + 10} L${x + w} ${base}Z" fill="${col}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>`;
+  for (let wy = top + 50; wy < base - 50; wy += 62) for (let wx = x + 22; wx < x + w - 36; wx += 48)
+    s += `<rect x="${wx}" y="${wy}" width="26" height="36" fill="${r() < .3 ? '#2A2A30' : win}" stroke="${K}" stroke-width="3"/>`;
+  s += leaves(r, x + w * .4, top + 10, 40, 9);
+  for (let v = 0; v < 3; v++) s += vine(r, x + 14 + r() * (w - 28), top + 20, 80 + r() * (base - top - 160));
+  return s;
 }
-function biscuit(x, y, face = 1, o = {}) {  // tiny dog, (x, y) = between the feet
-  let g = `<path d="M-26 -30 q-16 -8 -12 -26" ${L} stroke-width="7"/><path d="M-26 -30 q-16 -8 -12 -26" stroke="${DOG}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-  for (const lx of [-20, -8, 10, 22]) g += `<path d="M${lx} -24 L${lx} 0" ${L} stroke-width="6"/><path d="M${lx} -24 L${lx} -2" stroke="${DOG}" stroke-width="2" stroke-linecap="round"/>`;
-  g += `<ellipse cx="0" cy="-30" rx="30" ry="15" fill="${DOG}" ${L} stroke-width="4"/>`;
-  g += `<circle cx="32" cy="-48" r="17" fill="${DOG}" ${L} stroke-width="4"/>`;
-  g += `<ellipse cx="46" cy="-43" rx="9" ry="7" fill="#EBCB9E" ${L} stroke-width="3"/><circle cx="54" cy="-46" r="3.5" fill="${K}"/><circle cx="36" cy="-53" r="2.8" fill="${K}"/>`;
-  g += `<path d="M26 -64 q-16 -2 -16 14 q2 10 8 10 q2 -12 8 -24Z" fill="${DOGD}" ${L} stroke-width="3.5"/>`;
-  g += `<path d="M18 -36 q8 6 16 4" stroke="${RED}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
-  if (o.tongue) g += `<path d="M44 -37 q2 9 6 1" fill="#E77C8C" ${L} stroke-width="2"/>`;
-  return `<g transform="translate(${x} ${y}) scale(${face} 1)">${g}</g>`;
+function car(x, y, s, col) {
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-130 0 L-120 -46 Q-108 -76 -66 -80 L56 -82 Q100 -78 118 -42 L134 -32 L134 0Z" fill="${col}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>` +
+    `<path d="M-86 -44 L-60 -70 L50 -72 L80 -44Z" fill="#3E4650" stroke="${K}" stroke-width="5"/><path d="M-20 -72 l-6 28 M10 -72 l14 28" stroke="${K}" stroke-width="3"/>` +
+    `<circle cx="-82" cy="2" r="24" fill="#2A2A2E" stroke="${K}" stroke-width="6"/><circle cx="88" cy="2" r="24" fill="#2A2A2E" stroke="${K}" stroke-width="6"/>` +
+    `<ellipse cx="-30" cy="-84" rx="60" ry="14" fill="#5E8F45"/><circle cx="-60" cy="-90" r="18" fill="#77A852"/><circle cx="0" cy="-92" r="14" fill="#4A7A38"/></g>`;
+}
+function tuft(x, y, h, c = '#4E7A3A') { return `<path d="M${x} ${y} l-7 -${h} M${x} ${y} l2 -${h + 7} M${x} ${y} l9 -${h - 4}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`; }
+
+// ---- Mitts, front view, walking toward the camera. (x, y) = feet ----
+function mittsFront(x, y, s) {
+  const JK = '#5C6650', JK2 = '#46503C', JN = '#41506A', SK = '#FBFBF7';
+  const th = (d, w, c) => `<path d="${d}" stroke="${K}" stroke-width="${w + 10}" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  let g = '';
+  g += th('M18 -150 L26 -22', 34, '#334058') + `<ellipse cx="28" cy="-14" rx="26" ry="14" fill="#2A2A30" stroke="${K}" stroke-width="5"/>`;   // right leg, slightly back
+  g += th('M-18 -150 L-30 -8', 36, JN) + `<ellipse cx="-31" cy="2" rx="30" ry="16" fill="#2A2A30" stroke="${K}" stroke-width="5"/>`;      // left leg, stepping forward
+  g += th('M50 -302 Q66 -250 60 -190', 26, JK2) + `<circle cx="60" cy="-182" r="15" fill="${YEL}" stroke="${K}" stroke-width="5"/>`;
+  g += `<path d="M-58 -312 Q0 -332 58 -312 Q72 -300 68 -240 L62 -150 Q0 -136 -62 -150 L-68 -240 Q-72 -300 -58 -312Z" fill="${JK}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>`;
+  g += `<path d="M0 -318 V-146" stroke="${JK2}" stroke-width="5"/><path d="M-40 -212 Q0 -204 40 -212 L44 -170 Q0 -162 -44 -170Z" fill="${JK2}" stroke="${K}" stroke-width="4"/>`;
+  g += `<rect x="-64" y="-166" width="128" height="20" rx="8" fill="${JK2}" stroke="${K}" stroke-width="4"/>`;
+  g += `<path d="M-38 -330 Q0 -352 38 -330 Q30 -306 0 -304 Q-30 -306 -38 -330Z" fill="${JK2}" stroke="${K}" stroke-width="5"/>`;
+  g += `<path d="M-12 -306 l-3 44 M12 -306 l3 44" stroke="#E6E2D4" stroke-width="4" stroke-linecap="round"/>`;
+  g += th('M-52 -302 Q-74 -250 -66 -186', 26, JK) + `<circle cx="-64" cy="-176" r="16" fill="${YEL}" stroke="${K}" stroke-width="5"/>`;
+  g += `<path d="M0 -352 L0 -330" stroke="${K}" stroke-width="7"/>`;
+  g += `<clipPath id="hc3"><circle cx="0" cy="-410" r="61"/></clipPath>`;
+  g += `<circle cx="0" cy="-410" r="64" fill="${SK}" stroke="${K}" stroke-width="7"/>`;
+  g += `<g clip-path="url(#hc3)"><path d="M-70 -442 Q0 -462 70 -442 L70 -420 Q0 -440 -70 -420Z" fill="${RED}"/><path d="M-70 -442 Q0 -462 70 -442 M-70 -420 Q0 -440 70 -420" stroke="${K}" stroke-width="4" fill="none"/></g>`;
+  g += `<path d="M56 -434 q22 -2 36 14 q-14 2 -22 -4 q6 16 0 30 q-14 -14 -18 -30Z" fill="${RED}" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><circle cx="58" cy="-432" r="8" fill="#C22E33" stroke="${K}" stroke-width="4"/>`;
+  g += `<circle cx="-20" cy="-404" r="7" fill="${K}"/><circle cx="20" cy="-404" r="7" fill="${K}"/><path d="M-12 -376 L12 -377" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+}
+// ---- Biscuit, front three-quarter view, trotting ----
+function biscuitFront(x, y, s) {
+  const BF = '#C98A4E', BD = '#9C6434';
+  let g = `<path d="M54 -74 Q86 -96 78 -130" stroke="${K}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M54 -74 Q86 -96 78 -130" stroke="${BF}" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+  g += `<rect x="40" y="-60" width="18" height="58" rx="8" fill="${BD}" stroke="${K}" stroke-width="5"/>`;
+  g += `<ellipse cx="22" cy="-70" rx="54" ry="36" fill="${BF}" stroke="${K}" stroke-width="6"/>`;
+  for (const lx of [-26, 6]) g += `<rect x="${lx}" y="-58" width="20" height="60" rx="9" fill="${BF}" stroke="${K}" stroke-width="5"/>`;
+  g += `<path d="M-30 -96 Q-2 -78 26 -96" stroke="${K}" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M-30 -96 Q-2 -78 26 -96" stroke="#D8343A" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="-2" cy="-82" r="8" fill="${YEL}" stroke="${K}" stroke-width="4"/>`;
+  g += `<circle cx="-2" cy="-130" r="44" fill="${BF}" stroke="${K}" stroke-width="6"/>`;
+  g += `<path d="M-34 -160 Q-66 -160 -64 -122 Q-60 -100 -42 -102 Q-44 -132 -34 -160Z" fill="${BD}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>`;
+  g += `<path d="M30 -160 Q62 -160 60 -122 Q56 -100 38 -102 Q40 -132 30 -160Z" fill="${BD}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>`;
+  g += `<ellipse cx="-2" cy="-112" rx="24" ry="18" fill="#EBCB9E" stroke="${K}" stroke-width="4"/><ellipse cx="-2" cy="-120" rx="9" ry="7" fill="${K}"/>`;
+  g += `<circle cx="-18" cy="-140" r="6" fill="${K}"/><circle cx="14" cy="-140" r="6" fill="${K}"/><circle cx="-16" cy="-142" r="2" fill="#fff"/><circle cx="16" cy="-142" r="2" fill="#fff"/>`;
+  g += `<path d="M-12 -104 Q-2 -96 8 -104" stroke="${K}" stroke-width="4" fill="none"/><path d="M-6 -100 Q-2 -86 3 -100" fill="#E77C8C" stroke="${K}" stroke-width="3"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+}
+// distant pale figures standing in the haze
+function watcher(x, y, s) {
+  return `<g transform="translate(${x} ${y}) scale(${s})" opacity=".75"><path d="M0 -80 L0 -34 M0 -34 L-10 0 M0 -34 L10 0 M0 -74 L-12 -40 M0 -74 L12 -42" stroke="#2A2630" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-96" r="16" fill="#D8D4CC" stroke="#2A2630" stroke-width="4"/><circle cx="-5" cy="-96" r="2.4" fill="#2A2630"/><circle cx="5" cy="-96" r="2.4" fill="#2A2630"/></g>`;
 }
 
 function build() {
-  const svg = document.getElementById('s');
-  // lay out the word and measure each letter so the figures can stand on them
-  const word = 'SURVIVE', size = 232, base = 868;
-  svg.innerHTML = `<rect width="2560" height="1440" fill="#fff"/><text id="m" font-family="Nunito" font-weight="1000" font-size="${size}" letter-spacing="6">${word}</text>`;
-  const t = document.getElementById('m');
-  const total = t.getComputedTextLength(), x0 = 1280 - total / 2;
-  const boxes = [];
-  for (let i = 0; i < word.length; i++) {
-    const st = t.getStartPositionOfChar(i), en = t.getEndPositionOfChar(i);
-    boxes.push({ ch: word[i], x: x0 + st.x, w: en.x - st.x });
+  const r = mulberry(12);
+  let s = `<defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E5564"/><stop offset=".35" stop-color="#8A6E6A"/><stop offset=".55" stop-color="#D08A5C"/><stop offset=".62" stop-color="#F0A862"/></linearGradient>
+   <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE2A8"/><stop offset=".4" stop-color="#F7B46A" stop-opacity=".7"/><stop offset="1" stop-color="#F7B46A" stop-opacity="0"/></radialGradient>
+   <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9A06A" stop-opacity="0"/><stop offset="1" stop-color="#E9A06A" stop-opacity=".55"/></linearGradient>
+   <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A7E76"/><stop offset="1" stop-color="#5A524E"/></linearGradient>
+   <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+   <filter id="b8"><feGaussianBlur stdDeviation="8"/></filter>
+   <pattern id="mesh" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 0 L22 22 M22 0 L0 22" stroke="#3A3A3E" stroke-width="2.5"/></pattern>
+  </defs>`;
+  s += `<rect width="2560" height="1440" fill="url(#sky)"/>`;
+  s += `<ellipse cx="${VX}" cy="${HZ - 40}" rx="700" ry="300" fill="url(#sun)"/>`;
+  for (let i = 0; i < 14; i++) s += `<ellipse cx="${r() * 2560}" cy="${120 + r() * 420}" rx="${200 + r() * 320}" ry="${14 + r() * 22}" fill="${r() < .5 ? '#6A5C62' : '#B07A64'}" opacity="${(.35 + r() * .4).toFixed(2)}"/>`;
+
+  // far skyline in the haze
+  let x = -20;
+  while (x < 2580) {
+    const w = 40 + r() * 90, h = 60 + r() * (Math.abs(x - VX) < 300 ? 140 : 300);
+    s += `<rect x="${x}" y="${HZ - h}" width="${w}" height="${h + 10}" fill="#6E5E6E"/>`;
+    for (let wy = HZ - h + 14; wy < HZ - 14; wy += 22) if (r() < .5) s += `<rect x="${x + 8}" y="${wy}" width="${w - 16}" height="4" fill="#5E505E"/>`;
+    x += w + r() * 10;
   }
-  const top = base - size * .705;               // cap height of Nunito Black
-  const B = i => boxes[i], mid = i => B(i).x + B(i).w / 2;
-  let s = `<rect width="2560" height="1440" fill="#fff"/>`;
-  // soft ground shadow under the word
-  s += `<ellipse cx="1280" cy="${base + 18}" rx="${total / 2 + 60}" ry="16" fill="#000" opacity=".06"/>`;
-  s += `<text x="${x0}" y="${base}" font-family="Nunito" font-weight="1000" font-size="${size}" letter-spacing="6" fill="${K}">${word}</text>`;
+  s += `<path d="M1960 ${HZ} L1960 ${HZ - 330} M1960 ${HZ - 330} L2080 ${HZ - 330} L2080 ${HZ - 300}" stroke="#5E505E" stroke-width="8"/>`;
+  s += `<rect width="2560" height="${HZ + 20}" fill="url(#haze)"/>`;
 
-  // S: one sits on top with a flashlight, the beam spilling over the edge
-  const s0 = mid(0) - 20;
-  s += `<path d="M${s0 + 36} ${top - 30} L${s0 + 190} ${top - 80} L${s0 + 190} ${top + 10}Z" fill="${YEL}" opacity=".35"/>`;
-  s += sitter(s0, top - 2, { ra: [s0 + 34, top - 30] }) + `<rect x="${s0 + 32}" y="${top - 38}" width="22" height="13" rx="3" fill="#3A3A40" stroke="${K}" stroke-width="3"/>`;
-  // left of S: under an umbrella in the acid rain
-  const ux = B(0).x - 120;
-  s += `<path d="M${ux - 70} ${base - 175} Q${ux} ${base - 245} ${ux + 70} ${base - 175} Z" fill="${RED}" ${L}/><path d="M${ux} ${base - 210} L${ux} ${base - 80}" ${L}/>`;
-  for (let k = 0; k < 6; k++) s += `<path d="M${ux - 90 + k * 34} ${base - 295 + (k % 2) * 20} l-6 18" stroke="#6CC44E" stroke-width="5" stroke-linecap="round"/>`;
-  s += `<path d="M${ux - 80} ${base - 305} q20 -40 60 -24 q20 -34 60 -8 q40 -4 40 28 z" fill="#C9D9C4" ${L}/>`;
-  s += guy(ux, base, { la: [ux - 4, base - 92], ra: [ux + 24, base - 52] });
+  // mid buildings both sides
+  s += building(r, 520, 230, 380, HZ + 40, '#8A7468', '#C9B9A6') + building(r, 760, 170, 520, HZ + 30, '#7A6A66', '#BFB0A0');
+  s += building(r, 1620, 200, 470, HZ + 30, '#7A6A66', '#BFB0A0') + building(r, 1830, 260, 330, HZ + 40, '#8A7468', '#C9B9A6');
+  // floodlight tower on the right
+  s += `<path d="M2140 ${HZ + 60} L2170 260 L2200 ${HZ + 60} M2148 640 L2194 600 M2150 560 L2190 520 M2155 470 L2186 440 M2158 380 L2183 360" stroke="${K}" stroke-width="7" fill="none"/>`;
+  s += `<rect x="2120" y="220" width="100" height="50" fill="#4A4A52" stroke="${K}" stroke-width="5"/>`;
+  for (let i = 0; i < 4; i++) s += `<circle cx="${2135 + i * 23}" cy="245" r="8" fill="#D8D0A8" stroke="${K}" stroke-width="3"/>`;
 
-  // U: on top, reading the journal
-  const u0 = mid(1);
-  s += sitter(u0 - 34, top - 2, { la: [u0 - 50, top - 32], ra: [u0 - 12, top - 34] }) + `<path d="M${u0 - 56} ${top - 34} l18 -6 l18 6 l0 22 l-18 -6 l-18 6z" fill="#fff" ${L} stroke-width="4"/>`;
-  // R: tally marks scratched into the stem (white on black), and one standing on top waving
-  const r0 = B(2).x + B(2).w * .14;
-  let tal = '';
-  for (let k = 0; k < 4; k++) tal += `M${r0 + k * 8} ${top + 82} l0 40 `;
-  tal += `M${r0 - 7} ${top + 114} L${r0 + 31} ${top + 88}`;
-  s += `<path d="${tal}" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;
-  s += guy(mid(2) + 10, top, { ra: [mid(2) + 40, top - 140], la: [mid(2) - 12, top - 56] });
+  // ground, sidewalks and the road running to the horizon
+  s += `<rect y="${HZ}" width="2560" height="${1440 - HZ}" fill="#7A8A62"/>`;
+  s += `<path d="M${VX - 70} ${HZ} L${VX + 70} ${HZ} L2560 1300 L2560 1440 L0 1440 L0 1300Z" fill="#9A8E84"/>`;
+  s += `<path d="M${VX - 40} ${HZ} L${VX + 40} ${HZ} L2240 1440 L320 1440Z" fill="url(#road)" stroke="${K}" stroke-width="5"/>`;
+  for (let i = 0; i < 9; i++) {
+    const t0 = Math.pow(i / 9, 1.8), t1 = Math.pow((i + .45) / 9, 1.8);
+    const y0 = lerp(HZ, 1440, t0), y1 = lerp(HZ, 1440, t1), w0 = lerp(2, 18, t0), w1 = lerp(2, 18, t1);
+    s += `<path d="M${VX - w0} ${y0} L${VX + w0} ${y0} L${VX + w1} ${y1} L${VX - w1} ${y1}Z" fill="#C9A84A" opacity=".7"/>`;
+  }
+  for (const [cx, cy, sc] of [[1020, 1100, 1], [1560, 1000, .7], [1700, 1300, 1.2], [900, 1340, 1.1]])
+    s += `<path d="M${cx} ${cy} l${40 * sc} ${8 * sc} l${20 * sc} ${-12 * sc} l${36 * sc} ${16 * sc} M${cx + 60 * sc} ${cy - 4 * sc} l${-10 * sc} ${26 * sc}" stroke="#4A423E" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  for (let i = 0; i < 160; i++) {
+    const yy = lerp(HZ + 10, 1430, Math.pow(r(), .8)), t = (yy - HZ) / (1440 - HZ);
+    const edgeL = lerp(VX - 40, 320, t), edgeR = lerp(VX + 40, 2240, t);
+    const side = r() < .5 ? edgeL + (r() - .3) * 260 * t : edgeR + (r() - .7) * 260 * t;
+    s += tuft(side, yy, 8 + 26 * t, r() < .5 ? '#4E7A3A' : '#6A9A48');
+  }
+  for (let i = 0; i < 12; i++) { const t = .2 + r() * .8, yy = lerp(HZ, 1440, t); s += leaves(r, r() < .5 ? lerp(VX - 60, 120, t) : lerp(VX + 60, 2440, t), yy - 10, 30 + 60 * t, 8); }
 
-  // V (first): asleep in a sleeping bag along the top
-  const v0 = B(3).x + 40;
-  s += `<path d="M${v0} ${top - 2} q-10 -42 40 -42 l120 0 q30 0 30 22 q0 20 -30 20z" fill="#5E8C4A" ${L}/><path d="M${v0 + 60} ${top - 44} q8 22 0 42" ${L} stroke-width="4"/>`;
-  s += head(v0 + 26, top - 46, { sleep: true });
-  s += `<text x="${v0 + 52}" y="${top - 84}" font-family="Nunito" font-weight="800" font-size="34" fill="${K}">z</text><text x="${v0 + 72}" y="${top - 108}" font-family="Nunito" font-weight="800" font-size="26" fill="${K}">z</text><text x="${v0 + 88}" y="${top - 126}" font-family="Nunito" font-weight="800" font-size="20" fill="${K}">z</text>`;
+  // chain-link fence along the right, receding toward the horizon
+  const f0 = [1540, HZ + 30], f1 = [2560, 1150];
+  s += `<path d="M${f0[0]} ${f0[1] - 40} L${f1[0]} ${f1[1] - 260} L${f1[0]} ${f1[1]} L${f0[0]} ${f0[1]}Z" fill="url(#mesh)" opacity=".8"/>`;
+  s += `<path d="M${f0[0]} ${f0[1] - 40} L${f1[0]} ${f1[1] - 260}" stroke="${K}" stroke-width="6"/>`;
+  for (let i = 0; i <= 6; i++) { const t = i / 6, px = lerp(f0[0], f1[0], t * t), y0 = lerp(f0[1], f1[1], t * t), h = lerp(40, 260, t * t); s += `<path d="M${px} ${y0} L${px} ${y0 - h}" stroke="${K}" stroke-width="${4 + 6 * t}"/>`; }
 
-  // I: sitting on top eating beans out of a can
-  const i0 = mid(4);
-  s += sitter(i0 - 4, top - 2, { la: [i0 + 18, top - 40], ra: [i0 + 26, top - 30] });
-  s += `<rect x="${i0 + 18}" y="${top - 46}" width="20" height="26" rx="3" fill="#9AA0A6" stroke="${K}" stroke-width="3.5"/><rect x="${i0 + 18}" y="${top - 40}" width="20" height="9" fill="${RED}"/>`;
-  // second V: Biscuit on top, looking back at the climber
-  s += biscuit(mid(5) - 6, top, -1, { tongue: true });
+  // wrecked cars
+  s += car(760, 930, 1.0, '#A0563A') + car(1960, 1010, 1.25, '#6E7A80');
+  // near-left ruined facade with scratched arrows
+  s += `<path d="M-20 1220 L-20 160 L240 120 L330 190 L420 150 L470 1220Z" fill="#9C8676" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>`;
+  for (let wy = 240; wy < 1050; wy += 150) for (let wx = 20; wx < 420; wx += 130) s += `<rect x="${wx}" y="${wy}" width="80" height="110" fill="${r() < .5 ? '#2A2A30' : '#3E4048'}" stroke="${K}" stroke-width="5"/><path d="M${wx + 10} ${wy + 110} l20 -30 l14 18 l16 -26 l20 38Z" fill="#1E1E24"/>`;
+  s += `<path d="M120 1000 l-90 0 m0 0 l30 -22 m-30 22 l30 22" stroke="#EDE6DA" stroke-width="12" stroke-linecap="round" fill="none" opacity=".9"/>`;
+  s += leaves(r, 200, 150, 90, 14) + vine(r, 60, 170, 600) + vine(r, 260, 160, 780) + vine(r, 400, 170, 460);
+  s += leaves(r, 380, 1210, 110, 16);
+  // near-right rubble and a street lamp
+  s += `<path d="M2440 1300 L2440 520 Q2440 470 2390 466 L2320 472" stroke="${K}" stroke-width="14" fill="none"/><path d="M2440 1300 L2440 520 Q2440 470 2390 466 L2320 472" stroke="#6C7A80" stroke-width="6" fill="none"/><path d="M2296 466 l40 -2 l-4 18 l-36 2Z" fill="#E8D89A" stroke="${K}" stroke-width="5"/>`;
+  s += vine(r, 2440, 560, 600) + leaves(r, 2300, 1260, 140, 18);
 
-  // E: walking along the top with the lantern, Biscuit leading
-  const e0 = B(6).x + 46;
-  s += guy(e0, top, { ra: [e0 + 26, top - 44], legL: 20, legR: 18 }) + `<g transform="translate(${e0 + 28} ${top - 22})"><rect x="-10" y="-26" width="20" height="26" rx="3" fill="#F6C76A" ${L} stroke-width="3.5"/><path d="M-7 -26 q7 -12 14 0" ${L} stroke-width="3"/></g>`;
-  s += biscuit(e0 + 110, top, 1);
-  // right of E: the cave mouth with someone peeking out, an arrow scratched pointing to it
-  const cvx = B(6).x + B(6).w + 120;
-  s += `<path d="M${cvx - 95} ${base} Q${cvx - 100} ${base - 190} ${cvx} ${base - 200} Q${cvx + 100} ${base - 190} ${cvx + 95} ${base}Z" fill="#8A8178" ${L}/>`;
-  s += `<path d="M${cvx - 52} ${base} Q${cvx - 54} ${base - 120} ${cvx} ${base - 124} Q${cvx + 54} ${base - 120} ${cvx + 52} ${base}Z" fill="#1A1512" ${L}/>`;
-  s += head(cvx + 4, base - 66, {}) + mit(cvx + 30, base - 40);
-  s += `<path d="M${cvx - 70} ${base - 30} l-70 0 m0 0 l22 -14 m-22 14 l22 14" ${L} stroke-width="4"/>`;
-  s += biscuit(ux + 52, base + 2, -1, { tongue: true });
-  svg.innerHTML = s;
+  // the watchers, far down the road
+  s += watcher(1180, HZ + 14, .32) + watcher(1335, HZ + 18, .36) + watcher(1372, HZ + 12, .3) + watcher(1060, HZ + 30, .42);
+
+  // Mitts and Biscuit walking toward us
+  s += `<ellipse cx="1228" cy="910" rx="96" ry="14" fill="#000" opacity=".25" filter="url(#b8)"/><ellipse cx="1392" cy="910" rx="58" ry="10" fill="#000" opacity=".25" filter="url(#b8)"/>`;
+  s += mittsFront(1225, 905, .72) + biscuitFront(1385, 908, .74);
+  s += `<rect width="2560" height="1440" fill="url(#vig)"/>`;
+  document.getElementById('s').innerHTML = s;
 }
 </script>
 </body></html>
