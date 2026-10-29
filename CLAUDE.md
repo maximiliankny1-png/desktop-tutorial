@@ -1,0 +1,137 @@
+# Mitts Survives: project memory
+
+This repo holds **Mitts Survives**, a TikTok / YouTube Shorts / Reels channel of animated stickman survival stories, inspired by **Beanie Survives** (TikTok @beaniesurvives, YouTube @BeanieSurvives). Everything lives in `mitts-survives/`, merged into **`main`**. For new work, use a working branch and merge it into `main` when it's done, so the next session sees it. Commit and push after every change.
+
+The user is the channel owner. They write short, casual messages and want finished, ready-to-post results, not options. Make sensible calls and deliver; only ask when it's genuinely ambiguous.
+
+---
+
+## The channel
+
+- **Name:** Mitts Survives · **Handle:** @mittssurvives (backups @canmittssurvive, @mitts.survives)
+- **TikTok bio:** `Mitts vs. the end of the world 🧤🐶 Every part = one more night alive. Follow or he dies`
+- **YouTube bio:** in `mitts-survives/youtube/POSTING.md`. Its first line is *"The world ended. Mitts and Biscuit didn't. New survival story every day."*
+- **Profile picture:** `mitts-survives/pfp.png`, made by `mitts-survives/pfp_source.py` (`python3 pfp_source.py out.svg`, then render the SVG with Playwright). It shows Mitts in side profile with a red headband, olive hoodie and small yellow mittens, with Biscuit sitting beside him, in a bright overgrown post-apocalyptic city under a **grey sky** with light fog.
+- **YouTube banner:** `mitts-survives/youtube/banner.png` (2560×1440), made by `banner_source.html` and `banner_render.js` (`node banner_render.js out.png`). It's modeled on Beanie's channel banner: a sunset over an overgrown ruined city, Mitts and Biscuit walking toward the camera down the middle of a cracked road, pale figures shambling behind, wrecked cars, a chain-link fence and a floodlight, and **no text**. Everything important must sit inside YouTube's **1235×338 minimum safe area** (x 662–1897, y 551–889). The user complained when it got cropped. The spare is `banner_alt_letters.png` (white, giant "SURVIVE" with tiny Mittses). The user called a cave-scene banner "horrible": the channel banner should be the Beanie-screenshot style, not a scene from a video.
+
+## Characters (keep consistent)
+
+- **MITTS:** about 24, anxious overthinker, weirdly calm under pressure because he's watched every survival video ever made.
+  - **Look:** simple stick-figure style with a round white head, a dot eye and a small mouth, usually in **side profile, not facing the camera**. Front view is only for the banner.
+  - **Outfit:** red headband tied at the back with fluttering tails, olive zip-up hoodie with drawstrings and a pocket, blue jeans, dark sneakers, and small yellow mittens (his grandma knit them).
+  - **Proportions:** normal, not a giant head on a tiny body.
+  - **Catchphrase:** "Okay. Okay okay okay. Think, Mitts."
+- **BISCUIT:** small brown rescue dog with a floppy ear, a wagging tail and a red collar with a gold "B" tag.
+  - **Look:** cute and tidy, not scruffy.
+  - **Rules:** **Biscuit never dies.** When Biscuit growls, danger is coming.
+- **MRS. OKAFOR:** a tough 70-year-old neighbor with a stocked basement. She's from the original nuke script and hasn't appeared in the cave series.
+- **THEO:** a stranger who's been trapped in the cave for weeks; friend or threat? In Part 2 he appears only as a pale figure in the tunnel mouth (stick figure, pale head, one dot eye, no headband).
+
+## World and lore
+
+1,204 days after the bomb. The world is quiet, green and dangerous: overgrown, foggy and grey-skied. The nuke was the origin event (an early script in `CHANNEL_KIT.md`).
+
+## Current series: Trapped in a Cave (15 parts)
+
+The full plan and scripts are in `mitts-survives/cave-series/CAVE_SERIES.md`. **Every part ends with a viewer vote**, and the next part opens with a recap saying "You voted X".
+
+**Part 1, "The Storm"** (`part1_the_storm.mp4`, about 70 s, done)
+- What happens: an acid storm drives them into a cave and the entrance collapses. The flashlight is at 12%, and there are fresh footprints.
+- Vote: **FOLLOW or STAY**. We assumed FOLLOW won.
+
+**Part 2, "The Camp"** (`part2_the_camp.mp4`, about 63 s, done)
+- What happens: they follow the tunnel and Mitts scratches arrows on the wall. They find a camp with a sleeping bag, cans, a backpack, **41 tally marks** and a journal: "Day 41. Don't drink from the black pool. Don't follow the—". The lantern is still warm. Biscuit growls behind them, the flashlight catches a pale figure, and the battery drops to **9%**.
+- Vote: **HIDE or CALL OUT**.
+
+**Part 3, "The Stranger"** (`part3_the_stranger.mp4`, about 69 s, done; HIDE won)
+- What happens: they kill the light and hide behind a rock. The pale stranger lights the lantern, whispers to itself, takes the journal; Biscuit growls, Mitts holds his muzzle, the stranger freezes, then leaves deeper into the cave with the lantern. Light back on at **8%**: a canteen stained black. Cliffhanger: something scrapes in the tunnel behind them ("the stranger went the other way").
+- Vote: **RUN or LOOK**. Posted via Metricool to Instagram Reels, TikTok and YouTube Shorts.
+
+**Next: Part 4, "Water"**: ask the user which vote won (RUN or LOOK); plan in `CAVE_SERIES.md`.
+
+**Rest of the guide (in `CAVE_SERIES.md`):**
+4. Water
+5. The Squeeze
+6. Lights Out
+7. Theo
+8. The Deal
+9. The River
+10. Betrayal
+11. The Bats
+12. Flood
+13. Theo Again
+14. The Chimney
+15. Daylight
+
+Running threads: the battery draining toward 0%, Biscuit's growl, Theo, and one real survival tip per part.
+
+**On-screen clock continuity:** Part 1 ends counting TRAPPED. Part 2 starts at TRAPPED 00:31:00 and counts at 20× speed, ending around 00:46. Part 3 starts at 00:47:00 (20×) and ends around 01:05. Continue from there.
+
+## Video format (follow for every part)
+
+- **Size and length:** vertical 1080×1920, 30 fps, about 60–70 s.
+- **Structure:**
+  1. Hook, or a recap with a "YOU VOTED: X" stamp.
+  2. Title card ("PART N" + title).
+  3. Scenes.
+  4. Cliffhanger.
+  5. "YOU DECIDE" card with two vote buttons and "PART N+1 TOMORROW".
+- **On screen:** a "PART N/15" tag, the **clock widget** at the top (the user asked for it for retention; it shows a countdown or TRAPPED timer), a battery icon in the cave scenes, and a yellow "MITTS TIP" box with one real survival tip.
+- **Captions:** synced to the narration, white bold text with a black outline, broken at natural phrases.
+- **Narration:** quick, clear, engaging, present tense, short punchy lines told like a trailer, in the style of the Instagram series @you.have.72hours.
+  - **Voice:** Kokoro TTS, voice `am_michael`, **whole sentences per clip**. Speed about 0.9–1.25 per line: faster for panic, slower for ominous lines.
+  - **Pitch:** vary it by at most ±1.5 semitones **only by the resample trick**: synthesize at speed/r, then `librosa.resample` from orig_sr=sr·r to target_sr=sr, with r = 2^(semis/12).
+  - **NEVER** use phase-vocoder pitch shifting (`librosa.effects.pitch_shift`) or split sentences into separately voiced phrases with trimmed silence. The user said the voice was "broken" when we did that.
+  - The user also rejected the robotic Piper voice and a monotone read.
+- **Sound:** synthesized with numpy/scipy (drone, rain, thunder, footsteps, drips, heartbeat, growl, stingers, clock ticks). Finish with ffmpeg `loudnorm=I=-14:TP=-1.5:LRA=11`.
+- **QA before sending:** render stills to check scenes, then transcribe the final audio with faster-whisper (`base.en`, pass decoded samples, not a file path) to confirm every line is intelligible.
+
+## Captions for posting (user's rule)
+
+Exactly this format, **one caption per video, no separate titles**:
+```
+<Hook headline> 😨 | Part N/15 | <VOTE A> or <VOTE B>? comment below 👇
+#fyp #stories
+```
+The examples for Parts 1–2 are in `youtube/POSTING.md`. Add each new part's caption there and in `CAVE_SERIES.md`.
+
+## How the videos are built
+
+The newest, part-aware pipeline is `mitts-survives/cave-series/source/part3/` (same layout as `part2/`; `scene.html` loads `part2.js` then `part3.js`, so earlier scenes can be reused in recaps):
+- `build_audio.py`: the SCENES list with narration lines (text, speed, semitones), tips, and sound design. It writes `timeline.json` (with `part`, `voted`, `vote`) and `audio.wav`.
+- `scene.html`: shared drawing code (`mitts()`, `dog()`, cave and city backgrounds, `darkness()` flashlight mask, captions, `tipBox`, `battery`, `clock`, the vote `end` card). It loads `part2.js` for Part 2's scenes and clock.
+- `render.js`: `node render.js stills 1.5,9,…` for checks, or `node render.js video out.mp4`. It needs `bg_city.svg` in the same folder (a copy is in `cave-series/source/`; regenerate it with `bg_city.py`).
+- **For Part 4:** copy `source/part3/` to a work folder, add `part4.js` with the new scenes plus a `clockState` override, point `scene.html` at it, write the new SCENES in `build_audio.py`, and set `part=4` and the vote in the JSON.
+
+**Tools to set up in a fresh cloud session:** ffmpeg and Playwright Chromium are preinstalled.
+```
+pip install kokoro-onnx soundfile librosa scipy faster-whisper
+# Kokoro model files (save to /tmp/claude-0/tts/, the path the scripts use):
+https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+```
+The banner's alt "letters" version uses the Nunito font (Google Fonts), downloaded to `/tmp/claude-0/fonts/Nunito.ttf`.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `mitts-survives/CHANNEL_KIT.md` | Brand, cast, art style, lore, and the original nuke Part 1 script |
+| `mitts-survives/pfp.png` / `pfp.svg` / `pfp_source.py` | Profile picture and its generator |
+| `mitts-survives/cave-series/CAVE_SERIES.md` | 15-part plan, vote paths, Part 1 and Part 2 scripts |
+| `mitts-survives/cave-series/part1_the_storm.mp4`, `part2_the_camp.mp4`, `part3_the_stranger.mp4` | The finished videos |
+| `mitts-survives/cave-series/source/` | Video build code (Part 1 at the top level, part-aware version in `part2/`) |
+| `mitts-survives/youtube/POSTING.md` | YouTube bio, keywords, captions for each part, posting tips |
+| `mitts-survives/youtube/banner.png` (+ source) | Channel banner |
+
+## Feedback history (what the user liked and rejected)
+
+- **Profile picture:** they rejected minimalist, then too dramatic (a nuke-explosion portrait). Settled on the Beanie-like simple stick figure in profile, with the headband, the clothes and a cute Biscuit sitting close, in a bright overgrown city with a grey, foggy sky.
+- **Mittens:** fixed so they're aligned with the arms and small.
+- **Voice:** they rejected the robotic Piper voice and a monotone read; they want quick, clear and engaging. The phase-vocoder version came out "broken".
+- **Retention:** they wanted the clock on screen.
+- **Banner:** they rejected a text-heavy banner and the cave banner; they want it like Beanie's channel banner, uncropped on mobile.
+
+## Posting via Metricool
+
+Brand id `7737790` (timezone Europe/Sofia) has Instagram, TikTok and YouTube connected. Post each part as one scheduled post with providers instagram (type REEL), tiktok, youtube (type short, madeForKids false). Media must be a public URL: use the raw GitHub URL of the mp4 on `main` (`https://raw.githubusercontent.com/maximiliankny1-png/desktop-tutorial/main/mitts-survives/cave-series/partN_....mp4`). The caption follows the rule above; the YouTube title is the hook headline + " | Part N/15".

@@ -1,0 +1,288 @@
+{
+ "total": 69.09351473922904,
+ "part": 3,
+ "voted": "HIDE",
+ "vote": [
+  "RUN",
+  "LOOK"
+ ],
+ "scenes": [
+  {
+   "id": "recap",
+   "start": 0.0,
+   "dur": 7.751,
+   "caps": [
+    {
+     "text": "Last time, they found a camp.",
+     "start": 0.3,
+     "end": 2.095
+    },
+    {
+     "text": "Forty one tally marks.",
+     "start": 2.095,
+     "end": 3.457
+    },
+    {
+     "text": "And something, in the dark behind them.",
+     "start": 3.617,
+     "end": 6.014
+    },
+    {
+     "text": "You voted hide.",
+     "start": 6.174,
+     "end": 7.341
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "title3",
+   "start": 7.751,
+   "dur": 2.4,
+   "caps": [],
+   "tip": null
+  },
+  {
+   "id": "lightsoff",
+   "start": 10.151,
+   "dur": 6.381,
+   "caps": [
+    {
+     "text": "So Mitts kills the light.",
+     "start": 0.22,
+     "end": 1.841
+    },
+    {
+     "text": "He pulls Biscuit down behind a rock.",
+     "start": 2.001,
+     "end": 4.092
+    },
+    {
+     "text": "And holds his breath.",
+     "start": 4.252,
+     "end": 5.721
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "steps",
+   "start": 16.533,
+   "dur": 6.591,
+   "caps": [
+    {
+     "text": "Footsteps.",
+     "start": 0.45,
+     "end": 1.444
+    },
+    {
+     "text": "Slow ones.",
+     "start": 1.604,
+     "end": 2.256
+    },
+    {
+     "text": "Coming into the camp.",
+     "start": 2.256,
+     "end": 3.625
+    },
+    {
+     "text": "Okay.",
+     "start": 3.785,
+     "end": 4.148
+    },
+    {
+     "text": "Okay okay okay.",
+     "start": 4.148,
+     "end": 5.237
+    },
+    {
+     "text": "Think, Mitts.",
+     "start": 5.237,
+     "end": 6.181
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "figure",
+   "start": 23.123,
+   "dur": 8.982,
+   "caps": [
+    {
+     "text": "A match flares.",
+     "start": 0.4,
+     "end": 1.787
+    },
+    {
+     "text": "The stranger lights the lantern.",
+     "start": 1.947,
+     "end": 4.033
+    },
+    {
+     "text": "It's pale.",
+     "start": 4.193,
+     "end": 4.908
+    },
+    {
+     "text": "Thin.",
+     "start": 4.908,
+     "end": 5.266
+    },
+    {
+     "text": "Whispering to itself.",
+     "start": 5.266,
+     "end": 6.769
+    },
+    {
+     "text": "Then it picks up the journal.",
+     "start": 6.929,
+     "end": 8.572
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "growl",
+   "start": 32.105,
+   "dur": 5.105,
+   "caps": [
+    {
+     "text": "And Biscuit starts to growl.",
+     "start": 0.22,
+     "end": 2.119
+    },
+    {
+     "text": "Mitts grabs his muzzle.",
+     "start": 2.279,
+     "end": 3.771
+    },
+    {
+     "text": "Not now, buddy.",
+     "start": 3.771,
+     "end": 4.745
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "freeze",
+   "start": 37.21,
+   "dur": 3.435,
+   "caps": [
+    {
+     "text": "The stranger freezes.",
+     "start": 0.2,
+     "end": 1.875
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "leave",
+   "start": 40.645,
+   "dur": 3.422,
+   "caps": [
+    {
+     "text": "Then it takes the lantern,",
+     "start": 0.3,
+     "end": 1.77
+    },
+    {
+     "text": "and it's gone.",
+     "start": 1.77,
+     "end": 2.562
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "canteen",
+   "start": 44.067,
+   "dur": 9.911,
+   "caps": [
+    {
+     "text": "Mitts turns the light back on.",
+     "start": 0.22,
+     "end": 2.012
+    },
+    {
+     "text": "Eight percent.",
+     "start": 2.172,
+     "end": 3.393
+    },
+    {
+     "text": "The stranger left something behind.",
+     "start": 3.553,
+     "end": 5.892
+    },
+    {
+     "text": "A canteen.",
+     "start": 5.892,
+     "end": 6.56
+    },
+    {
+     "text": "Stained black.",
+     "start": 6.72,
+     "end": 7.626
+    },
+    {
+     "text": "Like the pool in the journal.",
+     "start": 7.626,
+     "end": 9.501
+    }
+   ],
+   "tip": "Never eat or drink anything you can't identify."
+  },
+  {
+   "id": "scrape",
+   "start": 53.978,
+   "dur": 10.275,
+   "caps": [
+    {
+     "text": "Then, behind them, something scrapes",
+     "start": 0.5,
+     "end": 2.659
+    },
+    {
+     "text": "across the rock.",
+     "start": 2.659,
+     "end": 3.618
+    },
+    {
+     "text": "It isn't the stranger.",
+     "start": 3.778,
+     "end": 5.405
+    },
+    {
+     "text": "The stranger went the other way.",
+     "start": 5.565,
+     "end": 7.915
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "end",
+   "start": 64.253,
+   "dur": 4.841,
+   "caps": [
+    {
+     "text": "Do they run, or turn and look?",
+     "start": 0.3,
+     "end": 2.012
+    },
+    {
+     "text": "You decide!",
+     "start": 2.172,
+     "end": 2.948
+    },
+    {
+     "text": "Comment run, or look.",
+     "start": 2.948,
+     "end": 4.431
+    }
+   ],
+   "tip": null
+  }
+ ]
+}

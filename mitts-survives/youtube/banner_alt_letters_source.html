@@ -1,0 +1,121 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "Nunito"; src: url("file:///tmp/claude-0/fonts/Nunito.ttf"); font-weight: 200 1000; }
+html, body { margin: 0; background: #fff; }
+svg { display: block; }
+</style></head>
+<body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440"></svg>
+<script>
+const K = '#141414', RED = '#E03A3E', YEL = '#F2C62E', DOG = '#C98A4E', DOGD = '#9C6434';
+const L = 'stroke="#141414" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+
+// tiny Mitts: round head, dot eyes, smile, red headband, yellow mitten dots. (x, y) = feet.
+function head(x, y, o = {}) {
+  const r = 24;
+  let s = `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" ${L}/>`;
+  s += `<path d="M${x - r + 2} ${y - 9} Q${x} ${y - 19} ${x + r - 2} ${y - 9} L${x + r - 3} ${y - 2} Q${x} ${y - 12} ${x - r + 3} ${y - 2}Z" fill="${RED}" stroke="${K}" stroke-width="3.5" stroke-linejoin="round"/>`;
+  s += `<path d="M${x - r + 3} ${y - 6} q-14 -2 -20 8 q10 0 14 -4 q-4 10 -12 16 q14 -4 19 -14Z" fill="${RED}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`;
+  if (o.sleep) s += `<path d="M${x - 9} ${y + 4} q4 3 8 0 M${x + 5} ${y + 4} q4 3 8 0" ${L} stroke-width="3.5"/>`;
+  else s += `<circle cx="${x - 7}" cy="${y + 3}" r="3.2" fill="${K}"/><circle cx="${x + 9}" cy="${y + 3}" r="3.2" fill="${K}"/>`;
+  if (!o.sleep) s += o.o ? `<ellipse cx="${x + 1}" cy="${y + 13}" rx="4" ry="5" fill="${K}"/>` : `<path d="M${x - 6} ${y + 11} Q${x + 1} ${y + 18} ${x + 9} ${y + 10}" ${L} stroke-width="3.5"/>`;
+  return s;
+}
+const mit = (x, y) => `<circle cx="${x}" cy="${y}" r="7.5" fill="${YEL}" stroke="${K}" stroke-width="3.5"/>`;
+// standard standing body; arms given as end points
+function guy(x, y, o = {}) {
+  const hy = y - 112, neck = y - 86, hip = y - 40;
+  const la = o.la || [x - 22, y - 50], ra = o.ra || [x + 22, y - 50];
+  let s = `<path d="M${x} ${neck} L${x} ${hip} M${x} ${hip} L${x - (o.legL ?? 14)} ${y} M${x} ${hip} L${x + (o.legR ?? 14)} ${y}" ${L}/>`;
+  s += `<path d="M${x} ${neck + 6} L${la[0]} ${la[1]} M${x} ${neck + 6} L${ra[0]} ${ra[1]}" ${L}/>` + mit(la[0], la[1]) + mit(ra[0], ra[1]);
+  return s + head(x, hy, o);
+}
+function sitter(x, y, o = {}) {  // sitting on a ledge at y, legs dangling
+  const hy = y - 80, neck = y - 54;
+  const la = o.la || [x - 20, y - 22], ra = o.ra || [x + 22, y - 22];
+  let s = `<path d="M${x} ${neck} L${x} ${y} M${x} ${y} L${x + 14} ${y + 4} L${x + 12} ${y + 34} M${x} ${y} L${x - 6} ${y + 6} L${x - 8} ${y + 36}" ${L}/>`;
+  s += `<path d="M${x} ${neck + 6} L${la[0]} ${la[1]} M${x} ${neck + 6} L${ra[0]} ${ra[1]}" ${L}/>` + mit(la[0], la[1]) + mit(ra[0], ra[1]);
+  return s + head(x, hy, o);
+}
+function biscuit(x, y, face = 1, o = {}) {  // tiny dog, (x, y) = between the feet
+  let g = `<path d="M-26 -30 q-16 -8 -12 -26" ${L} stroke-width="7"/><path d="M-26 -30 q-16 -8 -12 -26" stroke="${DOG}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  for (const lx of [-20, -8, 10, 22]) g += `<path d="M${lx} -24 L${lx} 0" ${L} stroke-width="6"/><path d="M${lx} -24 L${lx} -2" stroke="${DOG}" stroke-width="2" stroke-linecap="round"/>`;
+  g += `<ellipse cx="0" cy="-30" rx="30" ry="15" fill="${DOG}" ${L} stroke-width="4"/>`;
+  g += `<circle cx="32" cy="-48" r="17" fill="${DOG}" ${L} stroke-width="4"/>`;
+  g += `<ellipse cx="46" cy="-43" rx="9" ry="7" fill="#EBCB9E" ${L} stroke-width="3"/><circle cx="54" cy="-46" r="3.5" fill="${K}"/><circle cx="36" cy="-53" r="2.8" fill="${K}"/>`;
+  g += `<path d="M26 -64 q-16 -2 -16 14 q2 10 8 10 q2 -12 8 -24Z" fill="${DOGD}" ${L} stroke-width="3.5"/>`;
+  g += `<path d="M18 -36 q8 6 16 4" stroke="${RED}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  if (o.tongue) g += `<path d="M44 -37 q2 9 6 1" fill="#E77C8C" ${L} stroke-width="2"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${face} 1)">${g}</g>`;
+}
+
+function build() {
+  const svg = document.getElementById('s');
+  // lay out the word and measure each letter so the figures can stand on them
+  const word = 'SURVIVE', size = 232, base = 868;
+  svg.innerHTML = `<rect width="2560" height="1440" fill="#fff"/><text id="m" font-family="Nunito" font-weight="1000" font-size="${size}" letter-spacing="6">${word}</text>`;
+  const t = document.getElementById('m');
+  const total = t.getComputedTextLength(), x0 = 1280 - total / 2;
+  const boxes = [];
+  for (let i = 0; i < word.length; i++) {
+    const st = t.getStartPositionOfChar(i), en = t.getEndPositionOfChar(i);
+    boxes.push({ ch: word[i], x: x0 + st.x, w: en.x - st.x });
+  }
+  const top = base - size * .705;               // cap height of Nunito Black
+  const B = i => boxes[i], mid = i => B(i).x + B(i).w / 2;
+  let s = `<rect width="2560" height="1440" fill="#fff"/>`;
+  // soft ground shadow under the word
+  s += `<ellipse cx="1280" cy="${base + 18}" rx="${total / 2 + 60}" ry="16" fill="#000" opacity=".06"/>`;
+  s += `<text x="${x0}" y="${base}" font-family="Nunito" font-weight="1000" font-size="${size}" letter-spacing="6" fill="${K}">${word}</text>`;
+
+  // S: one sits on top with a flashlight, the beam spilling over the edge
+  const s0 = mid(0) - 20;
+  s += `<path d="M${s0 + 36} ${top - 30} L${s0 + 190} ${top - 80} L${s0 + 190} ${top + 10}Z" fill="${YEL}" opacity=".35"/>`;
+  s += sitter(s0, top - 2, { ra: [s0 + 34, top - 30] }) + `<rect x="${s0 + 32}" y="${top - 38}" width="22" height="13" rx="3" fill="#3A3A40" stroke="${K}" stroke-width="3"/>`;
+  // left of S: under an umbrella in the acid rain
+  const ux = B(0).x - 120;
+  s += `<path d="M${ux - 70} ${base - 175} Q${ux} ${base - 245} ${ux + 70} ${base - 175} Z" fill="${RED}" ${L}/><path d="M${ux} ${base - 210} L${ux} ${base - 80}" ${L}/>`;
+  for (let k = 0; k < 6; k++) s += `<path d="M${ux - 90 + k * 34} ${base - 295 + (k % 2) * 20} l-6 18" stroke="#6CC44E" stroke-width="5" stroke-linecap="round"/>`;
+  s += `<path d="M${ux - 80} ${base - 305} q20 -40 60 -24 q20 -34 60 -8 q40 -4 40 28 z" fill="#C9D9C4" ${L}/>`;
+  s += guy(ux, base, { la: [ux - 4, base - 92], ra: [ux + 24, base - 52] });
+
+  // U: on top, reading the journal
+  const u0 = mid(1);
+  s += sitter(u0 - 34, top - 2, { la: [u0 - 50, top - 32], ra: [u0 - 12, top - 34] }) + `<path d="M${u0 - 56} ${top - 34} l18 -6 l18 6 l0 22 l-18 -6 l-18 6z" fill="#fff" ${L} stroke-width="4"/>`;
+  // R: tally marks scratched into the stem (white on black), and one standing on top waving
+  const r0 = B(2).x + B(2).w * .14;
+  let tal = '';
+  for (let k = 0; k < 4; k++) tal += `M${r0 + k * 8} ${top + 82} l0 40 `;
+  tal += `M${r0 - 7} ${top + 114} L${r0 + 31} ${top + 88}`;
+  s += `<path d="${tal}" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;
+  s += guy(mid(2) + 10, top, { ra: [mid(2) + 40, top - 140], la: [mid(2) - 12, top - 56] });
+
+  // V (first): asleep in a sleeping bag along the top
+  const v0 = B(3).x + 40;
+  s += `<path d="M${v0} ${top - 2} q-10 -42 40 -42 l120 0 q30 0 30 22 q0 20 -30 20z" fill="#5E8C4A" ${L}/><path d="M${v0 + 60} ${top - 44} q8 22 0 42" ${L} stroke-width="4"/>`;
+  s += head(v0 + 26, top - 46, { sleep: true });
+  s += `<text x="${v0 + 52}" y="${top - 84}" font-family="Nunito" font-weight="800" font-size="34" fill="${K}">z</text><text x="${v0 + 72}" y="${top - 108}" font-family="Nunito" font-weight="800" font-size="26" fill="${K}">z</text><text x="${v0 + 88}" y="${top - 126}" font-family="Nunito" font-weight="800" font-size="20" fill="${K}">z</text>`;
+
+  // I: sitting on top eating beans out of a can
+  const i0 = mid(4);
+  s += sitter(i0 - 4, top - 2, { la: [i0 + 18, top - 40], ra: [i0 + 26, top - 30] });
+  s += `<rect x="${i0 + 18}" y="${top - 46}" width="20" height="26" rx="3" fill="#9AA0A6" stroke="${K}" stroke-width="3.5"/><rect x="${i0 + 18}" y="${top - 40}" width="20" height="9" fill="${RED}"/>`;
+  // second V: Biscuit on top, looking back at the climber
+  s += biscuit(mid(5) - 6, top, -1, { tongue: true });
+
+  // E: walking along the top with the lantern, Biscuit leading
+  const e0 = B(6).x + 46;
+  s += guy(e0, top, { ra: [e0 + 26, top - 44], legL: 20, legR: 18 }) + `<g transform="translate(${e0 + 28} ${top - 22})"><rect x="-10" y="-26" width="20" height="26" rx="3" fill="#F6C76A" ${L} stroke-width="3.5"/><path d="M-7 -26 q7 -12 14 0" ${L} stroke-width="3"/></g>`;
+  s += biscuit(e0 + 110, top, 1);
+  // right of E: the cave mouth with someone peeking out, an arrow scratched pointing to it
+  const cvx = B(6).x + B(6).w + 120;
+  s += `<path d="M${cvx - 95} ${base} Q${cvx - 100} ${base - 190} ${cvx} ${base - 200} Q${cvx + 100} ${base - 190} ${cvx + 95} ${base}Z" fill="#8A8178" ${L}/>`;
+  s += `<path d="M${cvx - 52} ${base} Q${cvx - 54} ${base - 120} ${cvx} ${base - 124} Q${cvx + 54} ${base - 120} ${cvx + 52} ${base}Z" fill="#1A1512" ${L}/>`;
+  s += head(cvx + 4, base - 66, {}) + mit(cvx + 30, base - 40);
+  s += `<path d="M${cvx - 70} ${base - 30} l-70 0 m0 0 l22 -14 m-22 14 l22 14" ${L} stroke-width="4"/>`;
+  s += biscuit(ux + 52, base + 2, -1, { tongue: true });
+  svg.innerHTML = s;
+}
+</script>
+</body></html>
