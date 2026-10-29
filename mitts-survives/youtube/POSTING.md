@@ -3,7 +3,7 @@
 ## YouTube channel
 
 **Name:** Mitts Survives · **Handle:** @mittssurvives
-**Banner:** `banner.png` (2560×1440). An overgrown city at sunset with Mitts and Biscuit walking toward you down the middle of a cracked road, and pale figures shambling behind them. Mitts and Biscuit sit inside YouTube's 1546×423 mobile-safe strip. Spare option: `banner_alt_letters.png`.
+**Banner:** `banner.png` (2560×1440). An overgrown city at sunset with Mitts and Biscuit walking toward you down the middle of a cracked road, and pale figures shambling behind them. Mitts, Biscuit and the figures behind them sit inside YouTube's 1235×338 minimum safe area, so nothing important gets cropped on any device. Spare option: `banner_alt_letters.png`.
 **Profile picture:** `../pfp.png`
 
 ### Channel description (About section)

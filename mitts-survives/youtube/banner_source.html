@@ -7,7 +7,7 @@
 const K = '#141414', RED = '#E03A3E', YEL = '#F2C62E';
 function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const lerp = (a, b, t) => a + (b - a) * t;
-const HZ = 742;               // horizon / far end of the road
+const HZ = 800;               // horizon / far end of the road
 const VX = 1280;              // vanishing point
 
 function leaves(r, cx, cy, rad, n, cols = ['#5E8F45', '#77A852', '#4A7A38']) {
@@ -138,7 +138,7 @@ function build() {
   for (let i = 0; i <= 6; i++) { const t = i / 6, px = lerp(f0[0], f1[0], t * t), y0 = lerp(f0[1], f1[1], t * t), h = lerp(40, 260, t * t); s += `<path d="M${px} ${y0} L${px} ${y0 - h}" stroke="${K}" stroke-width="${4 + 6 * t}"/>`; }
 
   // wrecked cars
-  s += car(760, 930, 1.0, '#A0563A') + car(1960, 1010, 1.25, '#6E7A80');
+  s += car(800, 960, .9, '#A0563A') + car(1900, 1030, 1.15, '#6E7A80');
   // near-left ruined facade with scratched arrows
   s += `<path d="M-20 1220 L-20 160 L240 120 L330 190 L420 150 L470 1220Z" fill="#6E5A62" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>`;
   for (let wy = 240; wy < 1050; wy += 150) for (let wx = 20; wx < 420; wx += 130) s += `<rect x="${wx}" y="${wy}" width="80" height="110" fill="${r() < .5 ? '#2A2A30' : '#3E4048'}" stroke="${K}" stroke-width="5"/><path d="M${wx + 10} ${wy + 110} l20 -30 l14 18 l16 -26 l20 38Z" fill="#1E1E24"/>`;
@@ -150,11 +150,11 @@ function build() {
   s += vine(r, 2440, 560, 600) + leaves(r, 2300, 1260, 140, 18);
 
   // the watchers, far down the road
-  s += watcher(1150, HZ + 12, .3) + watcher(1330, HZ + 16, .32, -1) + watcher(1365, HZ + 10, .26) + watcher(1040, HZ + 34, .48) + watcher(1500, HZ + 40, .52, -1) + watcher(880, HZ + 80, .7) + watcher(1640, HZ + 96, .78, -1) + watcher(1250, HZ + 4, .22);
+  s += watcher(1150, HZ + 8, .26) + watcher(1318, HZ + 10, .27, -1) + watcher(1345, HZ + 6, .22) + watcher(1060, HZ + 22, .36) + watcher(1470, HZ + 26, .38, -1) + watcher(960, HZ + 44, .46) + watcher(1560, HZ + 50, .5, -1) + watcher(1255, HZ + 3, .18);
 
   // Mitts and Biscuit walking toward us
-  s += `<ellipse cx="1214" cy="912" rx="104" ry="15" fill="#000" opacity=".25" filter="url(#b8)"/><ellipse cx="1398" cy="912" rx="66" ry="11" fill="#000" opacity=".25" filter="url(#b8)"/>`;
-  s += mittsFront(1210, 908, .8) + biscuitFront(1392, 910, .86);
+  s += `<ellipse cx="1230" cy="860" rx="80" ry="12" fill="#000" opacity=".25" filter="url(#b8)"/><ellipse cx="1372" cy="860" rx="52" ry="9" fill="#000" opacity=".25" filter="url(#b8)"/>`;
+  s += mittsFront(1228, 856, .6) + biscuitFront(1366, 858, .66);
   s += `<rect width="2560" height="1440" fill="url(#vig)"/>`;
   document.getElementById('s').innerHTML = s;
 }
