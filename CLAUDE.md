@@ -43,11 +43,11 @@ The full plan and scripts are in `mitts-survives/cave-series/CAVE_SERIES.md`. **
 - What happens: they follow the tunnel and Mitts scratches arrows on the wall. They find a camp with a sleeping bag, cans, a backpack, **41 tally marks** and a journal: "Day 41. Don't drink from the black pool. Don't follow the—". The lantern is still warm. Biscuit growls behind them, the flashlight catches a pale figure, and the battery drops to **9%**.
 - Vote: **HIDE or CALL OUT**.
 
-**Next: Part 3, "The Stranger"**
-- Ask the user which vote won.
-- **HIDE:** they kill the light and crouch behind the rocks while the figure walks through camp and takes the journal.
-- **CALL OUT:** Mitts calls out and the figure runs.
-- Either way, Mitts sees a black-stained canteen. Cliffhanger: something scrapes behind them. Tip: never eat or drink something you can't identify.
+**Part 3, "The Stranger"** (`part3_the_stranger.mp4`, about 69 s, done; HIDE won)
+- What happens: they kill the light and hide behind a rock. The pale stranger lights the lantern, whispers to itself, takes the journal; Biscuit growls, Mitts holds his muzzle, the stranger freezes, then leaves deeper into the cave with the lantern. Light back on at **8%**: a canteen stained black. Cliffhanger: something scrapes in the tunnel behind them ("the stranger went the other way").
+- Vote: **RUN or LOOK**. Posted via Metricool to Instagram Reels, TikTok and YouTube Shorts.
+
+**Next: Part 4, "Water"**: ask the user which vote won (RUN or LOOK); plan in `CAVE_SERIES.md`.
 
 **Rest of the guide (in `CAVE_SERIES.md`):**
 4. Water
@@ -65,7 +65,7 @@ The full plan and scripts are in `mitts-survives/cave-series/CAVE_SERIES.md`. **
 
 Running threads: the battery draining toward 0%, Biscuit's growl, Theo, and one real survival tip per part.
 
-**On-screen clock continuity:** Part 1 ends counting TRAPPED. Part 2 starts at TRAPPED 00:31:00 and counts at 20× speed, ending around 00:46. Continue from there.
+**On-screen clock continuity:** Part 1 ends counting TRAPPED. Part 2 starts at TRAPPED 00:31:00 and counts at 20× speed, ending around 00:46. Part 3 starts at 00:47:00 (20×) and ends around 01:05. Continue from there.
 
 ## Video format (follow for every part)
 
@@ -97,11 +97,11 @@ The examples for Parts 1–2 are in `youtube/POSTING.md`. Add each new part's ca
 
 ## How the videos are built
 
-The newest, part-aware pipeline is `mitts-survives/cave-series/source/part2/`:
+The newest, part-aware pipeline is `mitts-survives/cave-series/source/part3/` (same layout as `part2/`; `scene.html` loads `part2.js` then `part3.js`, so earlier scenes can be reused in recaps):
 - `build_audio.py`: the SCENES list with narration lines (text, speed, semitones), tips, and sound design. It writes `timeline.json` (with `part`, `voted`, `vote`) and `audio.wav`.
 - `scene.html`: shared drawing code (`mitts()`, `dog()`, cave and city backgrounds, `darkness()` flashlight mask, captions, `tipBox`, `battery`, `clock`, the vote `end` card). It loads `part2.js` for Part 2's scenes and clock.
 - `render.js`: `node render.js stills 1.5,9,…` for checks, or `node render.js video out.mp4`. It needs `bg_city.svg` in the same folder (a copy is in `cave-series/source/`; regenerate it with `bg_city.py`).
-- **For Part 3:** copy `source/part2/` to a work folder, add `part3.js` with the new scenes plus a `clockState` override, point `scene.html` at it, write the new SCENES in `build_audio.py`, and set `part=3` and the vote in the JSON.
+- **For Part 4:** copy `source/part3/` to a work folder, add `part4.js` with the new scenes plus a `clockState` override, point `scene.html` at it, write the new SCENES in `build_audio.py`, and set `part=4` and the vote in the JSON.
 
 **Tools to set up in a fresh cloud session:** ffmpeg and Playwright Chromium are preinstalled.
 ```
@@ -119,7 +119,7 @@ The banner's alt "letters" version uses the Nunito font (Google Fonts), download
 | `mitts-survives/CHANNEL_KIT.md` | Brand, cast, art style, lore, and the original nuke Part 1 script |
 | `mitts-survives/pfp.png` / `pfp.svg` / `pfp_source.py` | Profile picture and its generator |
 | `mitts-survives/cave-series/CAVE_SERIES.md` | 15-part plan, vote paths, Part 1 and Part 2 scripts |
-| `mitts-survives/cave-series/part1_the_storm.mp4`, `part2_the_camp.mp4` | The finished videos |
+| `mitts-survives/cave-series/part1_the_storm.mp4`, `part2_the_camp.mp4`, `part3_the_stranger.mp4` | The finished videos |
 | `mitts-survives/cave-series/source/` | Video build code (Part 1 at the top level, part-aware version in `part2/`) |
 | `mitts-survives/youtube/POSTING.md` | YouTube bio, keywords, captions for each part, posting tips |
 | `mitts-survives/youtube/banner.png` (+ source) | Channel banner |
@@ -131,3 +131,7 @@ The banner's alt "letters" version uses the Nunito font (Google Fonts), download
 - **Voice:** they rejected the robotic Piper voice and a monotone read; they want quick, clear and engaging. The phase-vocoder version came out "broken".
 - **Retention:** they wanted the clock on screen.
 - **Banner:** they rejected a text-heavy banner and the cave banner; they want it like Beanie's channel banner, uncropped on mobile.
+
+## Posting via Metricool
+
+Brand id `7737790` (timezone Europe/Sofia) has Instagram, TikTok and YouTube connected. Post each part as one scheduled post with providers instagram (type REEL), tiktok, youtube (type short, madeForKids false). Media must be a public URL: use the raw GitHub URL of the mp4 on `main` (`https://raw.githubusercontent.com/maximiliankny1-png/desktop-tutorial/main/mitts-survives/cave-series/partN_....mp4`). The caption follows the rule above; the YouTube title is the hook headline + " | Part N/15".
