@@ -1,6 +1,6 @@
 # Mitts Survives: project memory
 
-This repo holds **Mitts Survives**, a TikTok / YouTube Shorts / Reels channel of animated stickman survival stories, inspired by **Beanie Survives** (TikTok @beaniesurvives, YouTube @BeanieSurvives). Everything lives in `mitts-survives/` on the branch **`mitts-survives-channel-kit`**. Work on that branch, and commit and push after every change.
+This repo holds **Mitts Survives**, a TikTok / YouTube Shorts / Reels channel of animated stickman survival stories, inspired by **Beanie Survives** (TikTok @beaniesurvives, YouTube @BeanieSurvives). Everything lives in `mitts-survives/`, merged into **`main`**. For new work, use a working branch and merge it into `main` when it's done, so the next session sees it. Commit and push after every change.
 
 The user is the channel owner. They write short, casual messages and want finished, ready-to-post results, not options. Make sensible calls and deliver; only ask when it's genuinely ambiguous.
 
