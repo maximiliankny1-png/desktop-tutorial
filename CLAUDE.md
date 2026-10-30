@@ -52,7 +52,7 @@ The full plan and scripts are in `mitts-survives/cave-series/CAVE_SERIES.md`. **
 - **Part 5, "The Squeeze"** (`part5_the_squeeze.mp4`, ~66 s): Biscuit seems fine; a low gap with moving air; Mitts gets stuck, exhales, inches forward. Cliffhanger: the flashlight rolls away and flickers. 6%.
 - **Part 6, "Lights Out"** (`part6_lights_out.mp4`, ~61 s): 3-2-1… dead (0%). Hand on the wall, following Biscuit's tag jingle. Theo's voice (Kokoro `bm_lewis`, pale italic quoted captions): "Don't move." "You're standing on the edge." A pale face watches. Vote: **OBEY or MOVE**.
 
-**Next: Part 7, "Theo"**: ask the user which vote won (OBEY or MOVE). Battery is at 0% from here (Theo has a lantern in Part 7).
+**Next: Part 7, "Theo"**: see `STATUS.md` for the vote (OBEY or MOVE). Battery is at 0% from here (Theo has a lantern in Part 7).
 
 **Rest of the guide (in `CAVE_SERIES.md`):**
 4. Water
@@ -137,6 +137,10 @@ The banner's alt "letters" version uses the Nunito font (Google Fonts), download
 - **Voice:** they rejected the robotic Piper voice and a monotone read; they want quick, clear and engaging. The phase-vocoder version came out "broken".
 - **Retention:** they wanted the clock on screen.
 - **Banner:** they rejected a text-heavy banner and the cave banner; they want it like Beanie's channel banner, uncropped on mobile.
+
+## Daily production
+
+A daily scheduled task builds 3 parts every morning and sends them to the user at 12:00/16:00/18:00 Sofia. **`mitts-survives/STATUS.md` is the source of truth** for the next part, the vote log, the series length (15 for the cave series, **25 for every later series**) and the next-series topic. Read it first and keep it updated.
 
 ## Posting: the user posts manually (no Metricool)
 
