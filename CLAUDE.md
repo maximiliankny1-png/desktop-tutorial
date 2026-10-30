@@ -47,7 +47,12 @@ The full plan and scripts are in `mitts-survives/cave-series/CAVE_SERIES.md`. **
 - What happens: they kill the light and hide behind a rock. The pale stranger lights the lantern, whispers to itself, takes the journal; Biscuit growls, Mitts holds his muzzle, the stranger freezes, then leaves deeper into the cave with the lantern. Light back on at **8%**: a canteen stained black. Cliffhanger: something scrapes in the tunnel behind them ("the stranger went the other way").
 - Vote: **RUN or LOOK**. Posted via Metricool to Instagram Reels, TikTok and YouTube Shorts.
 
-**Next: Part 4, "Water"**: ask the user which vote won (RUN or LOOK); plan in `CAVE_SERIES.md`.
+**Parts 4–6** were released the **same day** (30 Oct 2026, Metricool best times 12:00 / 16:00 / 18:00 Sofia). LOOK won Part 3's vote. The user chose: **only Part 6 has a vote**; Parts 4 and 5 end on "TO BE CONTINUED · PART N TODAY" (the no-vote end card in `part4.js`, used when `vote` is null).
+- **Part 4, "Water"** (`part4_water.mp4`, ~67 s): the scrape was a cave rat; thirst; the black pool chamber; clean drips caught in his mittens. Cliffhanger: Biscuit drinks from the black pool. Battery 8% → 7%.
+- **Part 5, "The Squeeze"** (`part5_the_squeeze.mp4`, ~66 s): Biscuit seems fine; a low gap with moving air; Mitts gets stuck, exhales, inches forward. Cliffhanger: the flashlight rolls away and flickers. 6%.
+- **Part 6, "Lights Out"** (`part6_lights_out.mp4`, ~61 s): 3-2-1… dead (0%). Hand on the wall, following Biscuit's tag jingle. Theo's voice (Kokoro `bm_lewis`, pale italic quoted captions): "Don't move." "You're standing on the edge." A pale face watches. Vote: **OBEY or MOVE**.
+
+**Next: Part 7, "Theo"**: ask the user which vote won (OBEY or MOVE). Battery is at 0% from here (Theo has a lantern in Part 7).
 
 **Rest of the guide (in `CAVE_SERIES.md`):**
 4. Water
@@ -65,7 +70,7 @@ The full plan and scripts are in `mitts-survives/cave-series/CAVE_SERIES.md`. **
 
 Running threads: the battery draining toward 0%, Biscuit's growl, Theo, and one real survival tip per part.
 
-**On-screen clock continuity:** Part 1 ends counting TRAPPED. Part 2 starts at TRAPPED 00:31:00 and counts at 20× speed, ending around 00:46. Part 3 starts at 00:47:00 (20×) and ends around 01:05. Continue from there.
+**On-screen clock continuity:** Part 1 ends counting TRAPPED. Part 2 starts at TRAPPED 00:31:00 and counts at 20× speed, ending around 00:46. Part 3 starts at 00:47:00 (20×) and ends around 01:05. Parts 4/5/6 start at 01:06 / 01:27 / 01:48 (20×); Part 6 ends around 02:08. Continue from there.
 
 ## Video format (follow for every part)
 
@@ -97,11 +102,12 @@ The examples for Parts 1–2 are in `youtube/POSTING.md`. Add each new part's ca
 
 ## How the videos are built
 
-The newest, part-aware pipeline is `mitts-survives/cave-series/source/part3/` (same layout as `part2/`; `scene.html` loads `part2.js` then `part3.js`, so earlier scenes can be reused in recaps):
-- `build_audio.py`: the SCENES list with narration lines (text, speed, semitones), tips, and sound design. It writes `timeline.json` (with `part`, `voted`, `vote`) and `audio.wav`.
-- `scene.html`: shared drawing code (`mitts()`, `dog()`, cave and city backgrounds, `darkness()` flashlight mask, captions, `tipBox`, `battery`, `clock`, the vote `end` card). It loads `part2.js` for Part 2's scenes and clock.
-- `render.js`: `node render.js stills 1.5,9,…` for checks, or `node render.js video out.mp4`. It needs `bg_city.svg` in the same folder (a copy is in `cave-series/source/`; regenerate it with `bg_city.py`).
-- **For Part 4:** copy `source/part3/` to a work folder, add `part4.js` with the new scenes plus a `clockState` override, point `scene.html` at it, write the new SCENES in `build_audio.py`, and set `part=4` and the vote in the JSON.
+The newest pipeline is Parts 4–6: `mitts-survives/cave-series/source/part4/`, `part5/`, `part6/`.
+- `source/audio_common.py`: shared Kokoro TTS (resample pitch trick), caption chunking, the `Mix` class (voices SCENES, writes `timeline.json` with `part`/`voted`/`vote` and `audio.wav`), and reusable sounds (`click`, `step`, `scrape`, `growl`, `sting`, `heartbeat`, `drips`, `ticks`, `jingle`, `lap`, …). A line is `(text, speed, semis)` or `(text, speed, semis, voice)` for a character voice.
+- `partN/build_audio.py`: that part's SCENES + its sound design, using `audio_common`.
+- `partN/scene.html`: the shared drawing code (`mitts()`, `dog()`, `darkness()`, captions, `tipBox`, `battery`, `clock`, the vote `end` card), then loads every earlier part's JS by relative path (`../part2/part2.js`, `../part3/part3.js`, …) and finally its own `partN.js`, so recaps can reuse earlier scenes. `part4.js` holds the no-vote end card and the shared clock override (bases per part in a table: add the new part there).
+- `partN/render.js`: `node render.js stills 1.5,9,…` or `node render.js video out.mp4` (uses `../bg_city.svg`).
+- **For Part 7:** make `source/part7/` the same way (scene.html loading ../part2–../part6 then part7.js), add 7 to the clock base table, write SCENES, set `part=7`, `voted`, `vote`.
 
 **Tools to set up in a fresh cloud session:** ffmpeg and Playwright Chromium are preinstalled.
 ```
@@ -119,8 +125,8 @@ The banner's alt "letters" version uses the Nunito font (Google Fonts), download
 | `mitts-survives/CHANNEL_KIT.md` | Brand, cast, art style, lore, and the original nuke Part 1 script |
 | `mitts-survives/pfp.png` / `pfp.svg` / `pfp_source.py` | Profile picture and its generator |
 | `mitts-survives/cave-series/CAVE_SERIES.md` | 15-part plan, vote paths, Part 1 and Part 2 scripts |
-| `mitts-survives/cave-series/part1_the_storm.mp4`, `part2_the_camp.mp4`, `part3_the_stranger.mp4` | The finished videos |
-| `mitts-survives/cave-series/source/` | Video build code (Part 1 at the top level, part-aware version in `part2/`) |
+| `mitts-survives/cave-series/part1_the_storm.mp4` … `part6_lights_out.mp4` | The finished videos |
+| `mitts-survives/cave-series/source/` | Video build code (Part 1 at the top level, then `part2/` … `part6/`, `audio_common.py`) |
 | `mitts-survives/youtube/POSTING.md` | YouTube bio, keywords, captions for each part, posting tips |
 | `mitts-survives/youtube/banner.png` (+ source) | Channel banner |
 

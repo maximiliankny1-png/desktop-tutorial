@@ -1,0 +1,339 @@
+{
+ "total": 65.87698412698414,
+ "part": 5,
+ "voted": null,
+ "vote": null,
+ "scenes": [
+  {
+   "id": "recap",
+   "start": 0.0,
+   "dur": 5.344,
+   "caps": [
+    {
+     "text": "Last time, Mitts found clean water.",
+     "start": 0.3,
+     "end": 2.604,
+     "who": null
+    },
+    {
+     "text": "But Biscuit drank from the black pool.",
+     "start": 2.764,
+     "end": 4.934,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "title5",
+   "start": 5.344,
+   "dur": 2.4,
+   "caps": [],
+   "tip": null
+  },
+  {
+   "id": "check",
+   "start": 7.744,
+   "dur": 8.289,
+   "caps": [
+    {
+     "text": "Mitts checks him.",
+     "start": 0.22,
+     "end": 1.455,
+     "who": null
+    },
+    {
+     "text": "Nose.",
+     "start": 1.455,
+     "end": 1.819,
+     "who": null
+    },
+    {
+     "text": "Eyes.",
+     "start": 1.819,
+     "end": 2.182,
+     "who": null
+    },
+    {
+     "text": "Gums.",
+     "start": 2.182,
+     "end": 2.545,
+     "who": null
+    },
+    {
+     "text": "He seems fine.",
+     "start": 2.705,
+     "end": 3.793,
+     "who": null
+    },
+    {
+     "text": "Wagging, even.",
+     "start": 3.793,
+     "end": 4.882,
+     "who": null
+    },
+    {
+     "text": "But Mitts is going to",
+     "start": 5.042,
+     "end": 6.233,
+     "who": null
+    },
+    {
+     "text": "keep a very close eye on him.",
+     "start": 6.233,
+     "end": 7.879,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "wall",
+   "start": 16.033,
+   "dur": 9.96,
+   "caps": [
+    {
+     "text": "They move on.",
+     "start": 0.22,
+     "end": 1.085,
+     "who": null
+    },
+    {
+     "text": "Seven percent battery.",
+     "start": 1.085,
+     "end": 2.548,
+     "who": null
+    },
+    {
+     "text": "Then the tunnel just ends.",
+     "start": 2.708,
+     "end": 4.645,
+     "who": null
+    },
+    {
+     "text": "Solid rock.",
+     "start": 4.645,
+     "end": 5.465,
+     "who": null
+    },
+    {
+     "text": "Except for one gap near the floor.",
+     "start": 5.625,
+     "end": 7.647,
+     "who": null
+    },
+    {
+     "text": "Barely wider than his shoulders.",
+     "start": 7.647,
+     "end": 9.55,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "air",
+   "start": 25.993,
+   "dur": 5.143,
+   "caps": [
+    {
+     "text": "And air is moving through it.",
+     "start": 0.22,
+     "end": 2.065,
+     "who": null
+    },
+    {
+     "text": "Air means an opening.",
+     "start": 2.225,
+     "end": 3.541,
+     "who": null
+    },
+    {
+     "text": "It leads somewhere.",
+     "start": 3.541,
+     "end": 4.733,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "through",
+   "start": 31.136,
+   "dur": 4.866,
+   "caps": [
+    {
+     "text": "Biscuit goes first.",
+     "start": 0.22,
+     "end": 1.677,
+     "who": null
+    },
+    {
+     "text": "No problem.",
+     "start": 1.677,
+     "end": 2.521,
+     "who": null
+    },
+    {
+     "text": "Then it's Mitts's turn.",
+     "start": 2.681,
+     "end": 4.306,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "stuck",
+   "start": 36.001,
+   "dur": 9.385,
+   "caps": [
+    {
+     "text": "Halfway in, he stops.",
+     "start": 0.22,
+     "end": 1.938,
+     "who": null
+    },
+    {
+     "text": "He's stuck.",
+     "start": 2.098,
+     "end": 3.145,
+     "who": null
+    },
+    {
+     "text": "Rock on his back.",
+     "start": 3.305,
+     "end": 4.385,
+     "who": null
+    },
+    {
+     "text": "Rock on his chest.",
+     "start": 4.385,
+     "end": 5.529,
+     "who": null
+    },
+    {
+     "text": "He can't move.",
+     "start": 5.529,
+     "end": 6.419,
+     "who": null
+    },
+    {
+     "text": "Okay.",
+     "start": 6.579,
+     "end": 6.942,
+     "who": null
+    },
+    {
+     "text": "Okay okay okay.",
+     "start": 6.942,
+     "end": 8.032,
+     "who": null
+    },
+    {
+     "text": "Think, Mitts.",
+     "start": 8.032,
+     "end": 8.975,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "breathe",
+   "start": 45.387,
+   "dur": 5.582,
+   "caps": [
+    {
+     "text": "He breathes out, all the way.",
+     "start": 0.22,
+     "end": 2.196,
+     "who": null
+    },
+    {
+     "text": "Arms forward.",
+     "start": 2.356,
+     "end": 3.295,
+     "who": null
+    },
+    {
+     "text": "Toes pushing.",
+     "start": 3.295,
+     "end": 4.234,
+     "who": null
+    },
+    {
+     "text": "Inch by inch.",
+     "start": 4.234,
+     "end": 5.172,
+     "who": null
+    }
+   ],
+   "tip": "Stuck in a squeeze? Breathe out, arms forward, and never force it."
+  },
+  {
+   "id": "roll",
+   "start": 50.969,
+   "dur": 10.592,
+   "caps": [
+    {
+     "text": "Then the flashlight slips out",
+     "start": 0.22,
+     "end": 1.774,
+     "who": null
+    },
+    {
+     "text": "of his mitten.",
+     "start": 1.774,
+     "end": 2.524,
+     "who": null
+    },
+    {
+     "text": "It rolls down the slope,",
+     "start": 2.684,
+     "end": 4.137,
+     "who": null
+    },
+    {
+     "text": "out of reach.",
+     "start": 4.137,
+     "end": 4.924,
+     "who": null
+    },
+    {
+     "text": "Six percent.",
+     "start": 5.084,
+     "end": 6.304,
+     "who": null
+    },
+    {
+     "text": "And it starts to flicker.",
+     "start": 6.464,
+     "end": 8.232,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "end",
+   "start": 61.561,
+   "dur": 4.316,
+   "caps": [
+    {
+     "text": "Part six drops later today.",
+     "start": 0.3,
+     "end": 2.103,
+     "who": null
+    },
+    {
+     "text": "Follow, so you don't miss it.",
+     "start": 2.263,
+     "end": 3.906,
+     "who": null
+    }
+   ],
+   "tip": null
+  }
+ ]
+}
