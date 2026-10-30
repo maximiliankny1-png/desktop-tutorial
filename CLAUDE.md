@@ -45,9 +45,9 @@ The full plan and scripts are in `mitts-survives/cave-series/CAVE_SERIES.md`. **
 
 **Part 3, "The Stranger"** (`part3_the_stranger.mp4`, about 69 s, done; HIDE won)
 - What happens: they kill the light and hide behind a rock. The pale stranger lights the lantern, whispers to itself, takes the journal; Biscuit growls, Mitts holds his muzzle, the stranger freezes, then leaves deeper into the cave with the lantern. Light back on at **8%**: a canteen stained black. Cliffhanger: something scrapes in the tunnel behind them ("the stranger went the other way").
-- Vote: **RUN or LOOK**. Posted via Metricool to Instagram Reels, TikTok and YouTube Shorts.
+- Vote: **RUN or LOOK**. Posted via Metricool (before the user stopped auto-posting).
 
-**Parts 4–6** were released the **same day** (30 Oct 2026, scheduled via Metricool at 14:00 / 16:00 / 18:00 Sofia; the 12:00 best-time slot was missed because litterbox uploads failed with 500 errors for ~2 h, so retry uploads in a loop). LOOK won Part 3's vote. The user chose: **only Part 6 has a vote**; Parts 4 and 5 end on "TO BE CONTINUED · PART N TODAY" (the no-vote end card in `part4.js`, used when `vote` is null).
+**Parts 4–6** were released the **same day** (30 Oct 2026; only Part 4 was auto-posted, at 14:00 Sofia. Parts 5 and 6 were sent to the user to post themselves). LOOK won Part 3's vote. The user chose: **only Part 6 has a vote**; Parts 4 and 5 end on "TO BE CONTINUED · PART N TODAY" (the no-vote end card in `part4.js`, used when `vote` is null).
 - **Part 4, "Water"** (`part4_water.mp4`, ~67 s): the scrape was a cave rat; thirst; the black pool chamber; clean drips caught in his mittens. Cliffhanger: Biscuit drinks from the black pool. Battery 8% → 7%.
 - **Part 5, "The Squeeze"** (`part5_the_squeeze.mp4`, ~66 s): Biscuit seems fine; a low gap with moving air; Mitts gets stuck, exhales, inches forward. Cliffhanger: the flashlight rolls away and flickers. 6%.
 - **Part 6, "Lights Out"** (`part6_lights_out.mp4`, ~61 s): 3-2-1… dead (0%). Hand on the wall, following Biscuit's tag jingle. Theo's voice (Kokoro `bm_lewis`, pale italic quoted captions): "Don't move." "You're standing on the edge." A pale face watches. Vote: **OBEY or MOVE**.
@@ -138,6 +138,8 @@ The banner's alt "letters" version uses the Nunito font (Google Fonts), download
 - **Retention:** they wanted the clock on screen.
 - **Banner:** they rejected a text-heavy banner and the cave banner; they want it like Beanie's channel banner, uncropped on mobile.
 
-## Posting via Metricool
+## Posting: the user posts manually (no Metricool)
 
-Brand id `7737790` (timezone Europe/Sofia) has Instagram, TikTok and YouTube connected. Post each part as one scheduled post with providers instagram (type REEL), tiktok, youtube (type short, madeForKids false). Media must be a public URL. The GitHub repo is **private**, so raw GitHub links 404. Part 3 used a 72-hour temporary upload to litterbox.catbox.moe (user-approved; Metricool copies the file to its own storage on scheduling). TikTok needs `tiktokData.title` (use the caption). No first comment and no polls: the user adds native TikTok/Instagram poll stickers themselves in the apps (not possible via the API). The caption follows the rule above; the YouTube title is the hook headline + " | Part N/15".
+**Don't auto-post or schedule anything.** On 30 Oct 2026 the user said: "Don't auto post. There's no engagement. Delete metricool and send me the vids." Deliver each finished video with `SendUserFile` plus its caption (format above) and let the user post it themselves.
+
+History: Parts 3 and 4 were auto-posted via Metricool (brand `7737790`). Parts 5 and 6 were switched to Metricool drafts (the Metricool tools can't delete posts) and were never published.
