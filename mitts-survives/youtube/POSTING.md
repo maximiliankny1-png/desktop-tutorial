@@ -57,6 +57,24 @@ He Hid in the Dark… Then the Stranger Walked In 😨 | Part 3/15 | RUN or LOOK
 #fyp #stories
 ```
 
+**Part 4: Water** (no vote; Parts 4–6 went out the same day)
+```
+His Dog Drank From the Black Pool… 😨 | Part 4/15 | Is Biscuit okay? comment below 👇
+#fyp #stories
+```
+
+**Part 5: The Squeeze** (no vote)
+```
+He Got Stuck Inside the Mountain… 😨 | Part 5/15 | Would you go first? comment below 👇
+#fyp #stories
+```
+
+**Part 6: Lights Out**
+```
+His Flashlight Died… Then a Voice Said "Don't Move" 😨 | Part 6/15 | OBEY or MOVE? comment below 👇
+#fyp #stories
+```
+
 ---
 
 ## Posting tips

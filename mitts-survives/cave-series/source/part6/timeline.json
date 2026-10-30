@@ -1,0 +1,330 @@
+{
+ "total": 61.133764172335596,
+ "part": 6,
+ "voted": null,
+ "vote": [
+  "OBEY",
+  "MOVE"
+ ],
+ "scenes": [
+  {
+   "id": "recap",
+   "start": 0.0,
+   "dur": 5.763,
+   "caps": [
+    {
+     "text": "Last time, Mitts got stuck",
+     "start": 0.3,
+     "end": 1.817,
+     "who": null
+    },
+    {
+     "text": "in a crack in the rock.",
+     "start": 1.817,
+     "end": 3.159,
+     "who": null
+    },
+    {
+     "text": "And the flashlight rolled away.",
+     "start": 3.319,
+     "end": 5.353,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "title6",
+   "start": 5.763,
+   "dur": 2.4,
+   "caps": [],
+   "tip": null
+  },
+  {
+   "id": "free",
+   "start": 8.163,
+   "dur": 7.254,
+   "caps": [
+    {
+     "text": "He pushes.",
+     "start": 0.22,
+     "end": 0.828,
+     "who": null
+    },
+    {
+     "text": "He breathes out.",
+     "start": 0.828,
+     "end": 1.801,
+     "who": null
+    },
+    {
+     "text": "And he slides free.",
+     "start": 1.801,
+     "end": 2.956,
+     "who": null
+    },
+    {
+     "text": "He grabs the flashlight.",
+     "start": 3.116,
+     "end": 4.695,
+     "who": null
+    },
+    {
+     "text": "Three percent.",
+     "start": 4.855,
+     "end": 6.12,
+     "who": null
+    },
+    {
+     "text": "Two.",
+     "start": 6.12,
+     "end": 6.482,
+     "who": null
+    },
+    {
+     "text": "One.",
+     "start": 6.482,
+     "end": 6.844,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "out",
+   "start": 15.416,
+   "dur": 4.682,
+   "caps": [
+    {
+     "text": "And then, nothing.",
+     "start": 0.6,
+     "end": 2.019,
+     "who": null
+    },
+    {
+     "text": "Total darkness.",
+     "start": 2.179,
+     "end": 3.622,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "touch",
+   "start": 20.098,
+   "dur": 6.78,
+   "caps": [
+    {
+     "text": "No light.",
+     "start": 0.22,
+     "end": 0.842,
+     "who": null
+    },
+    {
+     "text": "No map.",
+     "start": 0.842,
+     "end": 1.325,
+     "who": null
+    },
+    {
+     "text": "Just Biscuit's breathing.",
+     "start": 1.325,
+     "end": 3.053,
+     "who": null
+    },
+    {
+     "text": "Mitts puts one hand on",
+     "start": 3.213,
+     "end": 4.575,
+     "who": null
+    },
+    {
+     "text": "the wall, and doesn't let go.",
+     "start": 4.575,
+     "end": 6.37,
+     "who": null
+    }
+   ],
+   "tip": "No light? Keep one hand on the wall. Not sure where you are? Stay put."
+  },
+  {
+   "id": "move",
+   "start": 26.878,
+   "dur": 8.926,
+   "caps": [
+    {
+     "text": "Step.",
+     "start": 0.22,
+     "end": 0.688,
+     "who": null
+    },
+    {
+     "text": "Feel.",
+     "start": 0.688,
+     "end": 1.157,
+     "who": null
+    },
+    {
+     "text": "Step.",
+     "start": 1.157,
+     "end": 1.625,
+     "who": null
+    },
+    {
+     "text": "He counts every step.",
+     "start": 1.785,
+     "end": 3.393,
+     "who": null
+    },
+    {
+     "text": "Ten.",
+     "start": 3.393,
+     "end": 3.7,
+     "who": null
+    },
+    {
+     "text": "Twenty.",
+     "start": 3.7,
+     "end": 4.236,
+     "who": null
+    },
+    {
+     "text": "Thirty.",
+     "start": 4.236,
+     "end": 4.772,
+     "who": null
+    },
+    {
+     "text": "Biscuit's tag jingles up ahead,",
+     "start": 4.932,
+     "end": 6.847,
+     "who": null
+    },
+    {
+     "text": "so Mitts follows the sound.",
+     "start": 6.847,
+     "end": 8.516,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "stop",
+   "start": 35.803,
+   "dur": 3.978,
+   "caps": [
+    {
+     "text": "Then the jingling stops.",
+     "start": 0.22,
+     "end": 1.915,
+     "who": null
+    },
+    {
+     "text": "Biscuit whines.",
+     "start": 2.075,
+     "end": 3.318,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "voice",
+   "start": 39.782,
+   "dur": 10.413,
+   "caps": [
+    {
+     "text": "Don't move.",
+     "start": 0.4,
+     "end": 1.44,
+     "who": "bm_lewis"
+    },
+    {
+     "text": "A voice.",
+     "start": 1.79,
+     "end": 2.36,
+     "who": null
+    },
+    {
+     "text": "Right next to him.",
+     "start": 2.36,
+     "end": 3.643,
+     "who": null
+    },
+    {
+     "text": "You're standing on the edge.",
+     "start": 3.993,
+     "end": 5.711,
+     "who": "bm_lewis"
+    },
+    {
+     "text": "Mitts freezes.",
+     "start": 6.061,
+     "end": 6.936,
+     "who": null
+    },
+    {
+     "text": "The toe of his sneaker",
+     "start": 6.936,
+     "end": 8.312,
+     "who": null
+    },
+    {
+     "text": "is hanging over nothing.",
+     "start": 8.312,
+     "end": 9.813,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "watching",
+   "start": 50.194,
+   "dur": 6.079,
+   "caps": [
+    {
+     "text": "Somebody has been down here,",
+     "start": 0.22,
+     "end": 2.103,
+     "who": null
+    },
+    {
+     "text": "in the dark, watching them.",
+     "start": 2.103,
+     "end": 3.919,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "end",
+   "start": 56.273,
+   "dur": 4.86,
+   "caps": [
+    {
+     "text": "Do they obey the voice, or move?",
+     "start": 0.3,
+     "end": 2.052,
+     "who": null
+    },
+    {
+     "text": "You decide!",
+     "start": 2.212,
+     "end": 2.958,
+     "who": null
+    },
+    {
+     "text": "Comment obey, or move.",
+     "start": 2.958,
+     "end": 4.45,
+     "who": null
+    }
+   ],
+   "tip": null
+  }
+ ]
+}

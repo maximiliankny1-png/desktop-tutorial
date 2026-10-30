@@ -17,9 +17,9 @@
 | **1** | **The Storm** | Acid storm. Biscuit finds a cave, the entrance collapses, and the flashlight is at 12%. | Fresh footprints lead deeper into the cave… and Biscuit growls. | Storm coming? Shelter first, loot later. / Save your light. |
 | **2** | **The Camp** | (Vote: FOLLOW.) The tunnel narrows and Mitts scratches arrows on the wall. They find an abandoned camp: a sleeping bag, empty cans, 41 tally marks and a journal: "Day 41. Don't drink from the black pool. Don't follow the—". The lantern is still warm. | Biscuit is staring *behind* them, and the flashlight catches a pale figure in the tunnel mouth. The battery drops to 9%. **Vote: HIDE or CALL OUT?** | Mark your path: arrows pointing back to the exit. |
 | **3** | **The Stranger** | (Vote: HIDE.) Mitts kills the light and they hide behind a rock. A pale stranger walks into camp, lights the lantern, whispers to itself and takes the journal. Biscuit growls; Mitts holds his muzzle; the stranger freezes… then leaves with the lantern. The light comes back on (8%) and finds a canteen stained black. | Something scrapes in the tunnel behind them, and the stranger went the other way. **Vote: RUN or LOOK?** | Never eat or drink anything you can't identify. |
-| 4 | Water | Mitts is thirsty. He finds a clean drip from the ceiling and resists the still black pool. | Biscuit drinks from the pool while he isn't looking. | Moving or dripping water beats still water. |
-| 5 | The Squeeze | A tight crawl passage. Biscuit goes through first, and Mitts gets stuck halfway. | The flashlight rolls out of reach. 6%. | In a squeeze: exhale, arms forward, never force it. |
-| 6 | Lights Out | The flashlight dies. Total darkness, so they move by touch and sound, with Mitts's hand always on the wall. | A voice in the dark: "Don't move. You're standing on the edge." | No light? Keep one hand on the wall and stay put if you're unsure. |
+| **4** | **Water** | (Vote: LOOK.) The scrape is just a cave rat. Mitts is badly thirsty; they find a chamber with a still black pool and resist it, then catch clean drips from a stalactite. 8% → 7%. | Biscuit is lapping from the black pool. *(No vote: Parts 4–6 released the same day.)* | Dripping or moving water beats still water. |
+| **5** | **The Squeeze** | Biscuit seems fine. The tunnel ends at rock with one low gap with moving air. Biscuit goes through; Mitts gets stuck halfway, then exhales and inches forward. | The flashlight slips, rolls out of reach and flickers. 6%. *(No vote.)* | In a squeeze: exhale, arms forward, never force it. |
+| **6** | **Lights Out** | Mitts slides free, grabs the flashlight: 3, 2, 1… dead. Total darkness; one hand on the wall, following Biscuit's tag jingle. | A voice (Theo): "Don't move. You're standing on the edge." His toe is over a drop, and a pale face watches from the dark. **Vote: OBEY or MOVE?** | No light? Keep one hand on the wall; unsure, stay put. |
 | 7 | Theo | Theo lights a lantern. He's thin and nervous and has been trapped for 6 weeks. He says he knows a way out. | Theo stares at Mitts's backpack a little too long. | Rest, ration and stay together. Panic burns energy. |
 | 8 | The Deal | Theo will lead them out in exchange for half the food. Biscuit doesn't like him. | Theo whispers to someone… but nobody's there. | Ration food early, before you're desperate. |
 | 9 | The River | An underground river: freezing water, strong current. Theo says they have to cross. | Mitts slips in. | Cold water kills fast: get out, get dry, keep moving. |
@@ -105,3 +105,26 @@
 **Pinned comment:** `RUN or LOOK? Most votes decides Part 4 👇`
 
 **Part 4 plan by vote:** **RUN:** they bolt deeper (the stranger's way) and end up at the black pool, so the Water episode starts there. **LOOK:** the beam finds a cave rat / loose rock fall (a fake-out), then they move on toward the water. Either way Part 4 = Water.
+
+---
+
+# 🎬 Parts 4–6 (released the same day, 30 Oct 2026)
+
+Parts 4 and 5 end on "TO BE CONTINUED · PART N TODAY" instead of a vote; Part 6 ends on the real vote (**OBEY or MOVE**). Theo's lines in Part 6 use Kokoro voice `bm_lewis` (speed .85, −1 semitone) with pale italic quoted captions. Clock: Part 4 TRAPPED 01:06:00, Part 5 01:27:00, Part 6 01:48:00 (all 20×).
+
+## Part 4: "Water" (~67 s, LOOK path)
+**Caption:** `His Dog Drank From the Black Pool… 😨 | Part 4/15 | Is Biscuit okay? comment below 👇 #fyp #stories`
+
+Recap ("Last time, they hid from the stranger. Then something scraped in the dark behind them. You voted look.") → title → "So Mitts turns around, and looks. Two tiny eyes, staring back. It's a rat. Just a cave rat. Biscuit wants to chase it. Mitts doesn't let him." → "But now there's a new problem. Mitts hasn't had water in hours. His lips are cracking. His head is pounding." → "Then the tunnel opens up, into a chamber. In the middle, a pool. Perfectly still. And black. Like ink." → "The journal said, don't drink from it. But he's so thirsty. Okay. Okay okay okay. Think, Mitts." → 🧤 TIP: Dripping or moving water beats still water. "Then he hears it. Drip. Drip. Water, dripping from the ceiling. Clean water. He catches it in his hands, one drop at a time." → "It takes forever. But it's safe. And then he hears another sound. Lapping. Biscuit is drinking from the black pool." → "Is Biscuit going to be okay? Part five drops later today. Follow, so you don't miss it."
+
+## Part 5: "The Squeeze" (~66 s)
+**Caption:** `He Got Stuck Inside the Mountain… 😨 | Part 5/15 | Would you go first? comment below 👇 #fyp #stories`
+
+Recap ("Last time, Mitts found clean water. But Biscuit drank from the black pool.") → title → "Mitts checks him. Nose. Eyes. Gums. He seems fine. Wagging, even. But Mitts is going to keep a very close eye on him." → "They move on. Seven percent battery. Then the tunnel just ends. Solid rock. Except for one gap near the floor. Barely wider than his shoulders." → "And air is moving through it. Air means an opening. It leads somewhere." → "Biscuit goes first. No problem. Then it's Mitts's turn." → "Halfway in, he stops. He's stuck. Rock on his back. Rock on his chest. He can't move. Okay. Okay okay okay. Think, Mitts." → 🧤 TIP: Stuck in a squeeze? Breathe out, arms forward, never force it. "He breathes out, all the way. Arms forward. Toes pushing. Inch by inch." → "Then the flashlight slips out of his mitten. It rolls down the slope, out of reach. Six percent. And it starts to flicker." → "Part six drops later today. Follow, so you don't miss it."
+
+## Part 6: "Lights Out" (~61 s)
+**Caption:** `His Flashlight Died… Then a Voice Said "Don't Move" 😨 | Part 6/15 | OBEY or MOVE? comment below 👇 #fyp #stories`
+
+Recap ("Last time, Mitts got stuck in a crack in the rock. And the flashlight rolled away.") → title (LIGHTS OUT flickers) → "He pushes. He breathes out. And he slides free. He grabs the flashlight. Three percent. Two. One." → black: "And then, nothing. Total darkness." → 🧤 TIP: No light? Keep one hand on the wall. Not sure where you are? Stay put. "No light. No map. Just Biscuit's breathing. Mitts puts one hand on the wall, and doesn't let go." → "Step. Feel. Step. He counts every step. Ten. Twenty. Thirty. Biscuit's tag jingles up ahead, so Mitts follows the sound." → "Then the jingling stops. Biscuit whines." → THEO: "Don't move." "A voice. Right next to him." THEO: "You're standing on the edge." "Mitts freezes. The toe of his sneaker is hanging over nothing." → "Somebody has been down here, in the dark, watching them." (a pale face in the dark) → **YOU DECIDE: OBEY / MOVE** · Part 7 tomorrow: "Do they obey the voice, or move? You decide! Comment obey, or move."
+
+**Pinned comment:** `OBEY or MOVE? Most votes decides Part 7 👇`
