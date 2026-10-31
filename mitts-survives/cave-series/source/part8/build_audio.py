@@ -7,7 +7,7 @@ THEO = "bm_lewis"
 SCENES = [
     dict(id="recap", vo=[("Last time, Mitts met Theo.", 1.12, 0), ("He's been trapped for six weeks. And he says he knows the way out.", 1.05, -.5)], lead=0.3),
     dict(id="title8", vo=[], min=2.4),
-    dict(id="deal", vo=[("I'll get you out. But I want half your food.", .9, -1, THEO), ("Half. Of almost nothing.", 1.0, -1)], gap=0.3, tail=0.4),
+    dict(id="deal", vo=[("I'll get you out. But I want half of your food.", .82, -.5, THEO), ("Half. Of almost nothing.", 1.0, -1)], gap=0.3, tail=0.4),
     dict(id="count", vo=[("Mitts counts it. Three cans. Two bars. One bag of jerky.", 1.1, 0), ("Okay. Okay okay okay. Think, Mitts.", 1.22, 1), ("He says yes.", 1.0, 0)]),
     dict(id="watch", vo=[("Biscuit doesn't like it. He won't stop watching Theo.", 1.08, -.5), ("And every time Theo moves, Biscuit growls.", 1.05, -1)]),
     dict(id="ration", vo=[("Theo eats his share in about a minute.", 1.08, 0), ("Mitts breaks his bar into tiny pieces. One now. One later.", 1.05, 0)],
