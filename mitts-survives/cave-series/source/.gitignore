@@ -3,3 +3,4 @@ still_*.png
 audio.wav
 vo/
 __pycache__/
+render.log
