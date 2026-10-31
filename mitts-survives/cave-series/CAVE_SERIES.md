@@ -20,9 +20,9 @@
 | **4** | **Water** | (Vote: LOOK.) The scrape is just a cave rat. Mitts is badly thirsty; they find a chamber with a still black pool and resist it, then catch clean drips from a stalactite. 8% → 7%. | Biscuit is lapping from the black pool. *(No vote: Parts 4–6 released the same day.)* | Dripping or moving water beats still water. |
 | **5** | **The Squeeze** | Biscuit seems fine. The tunnel ends at rock with one low gap with moving air. Biscuit goes through; Mitts gets stuck halfway, then exhales and inches forward. | The flashlight slips, rolls out of reach and flickers. 6%. *(No vote.)* | In a squeeze: exhale, arms forward, never force it. |
 | **6** | **Lights Out** | Mitts slides free, grabs the flashlight: 3, 2, 1… dead. Total darkness; one hand on the wall, following Biscuit's tag jingle. | A voice (Theo): "Don't move. You're standing on the edge." His toe is over a drop, and a pale face watches from the dark. **Vote: OBEY or MOVE?** | No light? Keep one hand on the wall; unsure, stay put. |
-| 7 | Theo | Theo lights a lantern. He's thin and nervous and has been trapped for 6 weeks. He says he knows a way out. | Theo stares at Mitts's backpack a little too long. | Rest, ration and stay together. Panic burns energy. |
-| 8 | The Deal | Theo will lead them out in exchange for half the food. Biscuit doesn't like him. | Theo whispers to someone… but nobody's there. | Ration food early, before you're desperate. |
-| 9 | The River | An underground river: freezing water, strong current. Theo says they have to cross. | Mitts slips in. | Cold water kills fast: get out, get dry, keep moving. |
+| **7** | **Theo** | (Vote: OBEY, assumed.) A match, then Theo's lantern: half a step ahead the floor ends. Theo is thin and pale, six weeks trapped, says he knows a way out. Mitts shares his water. | Theo stares at Mitts's backpack a little too long. *(No vote: 1st of the 31 Oct batch.)* | Rest, ration and stay together. Panic burns energy. |
+| **8** | **The Deal** | Theo will lead them out for half the food (three cans, two bars, jerky). Mitts agrees. Biscuit growls every time Theo moves. Mitts rations his bar. | That night, Theo whispers by the lantern, "Not yet. They're not ready yet." Nobody's there. *(No vote.)* | Ration food early, before you're desperate. |
+| **9** | **The River** | Morning (clock jumps to TRAPPED 14:00). An underground river; Theo says the way out is across. Theo and Biscuit hop the stepping stones. | Mitts slips on the third rock, goes under, and watches Theo's lantern get smaller. **Vote: FIGHT or FLOAT?** | Cold water: get out, get dry, keep moving. |
 | 10 | Betrayal | Mitts wakes up shivering, and Theo is gone with the lantern and the food. | They're alone in the dark again… until Biscuit's nose finds something. | Body heat: huddle up and insulate from the cold floor. |
 | 11 | The Bats | Mitts feels a breeze, and bats fly past. Air comes in from somewhere, so there's an exit. | The breeze stops. The cave goes silent. | Feel for moving air; it points toward an opening. |
 | 12 | Flood | Rain above floods the cave and the water rises fast. They climb to a ledge. | The water reaches the ledge. | Flash flood underground? Go UP and wait. |
@@ -128,3 +128,26 @@ Recap ("Last time, Mitts found clean water. But Biscuit drank from the black poo
 Recap ("Last time, Mitts got stuck in a crack in the rock. And the flashlight rolled away.") → title (LIGHTS OUT flickers) → "He pushes. He breathes out. And he slides free. He grabs the flashlight. Three percent. Two. One." → black: "And then, nothing. Total darkness." → 🧤 TIP: No light? Keep one hand on the wall. Not sure where you are? Stay put. "No light. No map. Just Biscuit's breathing. Mitts puts one hand on the wall, and doesn't let go." → "Step. Feel. Step. He counts every step. Ten. Twenty. Thirty. Biscuit's tag jingles up ahead, so Mitts follows the sound." → "Then the jingling stops. Biscuit whines." → THEO: "Don't move." "A voice. Right next to him." THEO: "You're standing on the edge." "Mitts freezes. The toe of his sneaker is hanging over nothing." → "Somebody has been down here, in the dark, watching them." (a pale face in the dark) → **YOU DECIDE: OBEY / MOVE** · Part 7 tomorrow: "Do they obey the voice, or move? You decide! Comment obey, or move."
 
 **Pinned comment:** `OBEY or MOVE? Most votes decides Part 7 👇`
+
+---
+
+# 🎬 Parts 7–9 (made 31 Oct 2026, delivered 13:00 / 17:00 / 20:00 Sofia)
+
+Theo's lines use Kokoro `bm_lewis` (pale italic quoted captions). Mitts now wears a backpack (`backpack()` / `mittsB()` in `part7.js`). Clock bases: Part 7 02:09, Part 8 02:30, Part 9 14:00 (overnight jump).
+
+## Part 7: "Theo" (~64 s; OBEY assumed)
+**Caption:** `A Stranger Saved Him in the Dark… But What Does He Want? 😨 | Part 7/15 | Can they trust Theo? comment below 👇 #fyp #stories`
+
+Recap ("Last time, the flashlight died. And a voice in the dark said: don't move. You voted obey.") → title → "So Mitts doesn't move. Not an inch. Biscuit presses against his leg, shaking." → "A match scrapes. A lantern flickers on. And Mitts sees it. Half a step in front of him, the floor just ends." → "Holding the lantern is a man. Thin. Pale. He looks like he hasn't slept in weeks." THEO: "Step back. Slowly." → "His name is Theo." THEO: "Six weeks. I've been down here six weeks." "He came looking for supplies, and the cave took him too." → THEO: "I know a way out." 🧤 TIP: Lost with others? Rest, ration and stay together. "Mitts wants to scream with relief. Instead, he sits. He breathes. He shares his water." → "But while Mitts drinks, Theo isn't looking at him. He's staring at Mitts's backpack. A little too long." → "Can they trust Theo? Part eight drops later today. Follow, so you don't miss it."
+
+## Part 8: "The Deal" (~61 s)
+**Caption:** `He Made a Deal With the Stranger… Big Mistake? 😨 | Part 8/15 | Who is Theo talking to? comment below 👇 #fyp #stories`
+
+Recap → title → THEO: "I'll get you out. But I want half your food." "Half. Of almost nothing." → "Mitts counts it. Three cans. Two bars. One bag of jerky. Okay. Okay okay okay. Think, Mitts. He says yes." → "Biscuit doesn't like it. He won't stop watching Theo. And every time Theo moves, Biscuit growls." → 🧤 TIP: Ration food early. "Theo eats his share in about a minute. Mitts breaks his bar into tiny pieces. One now. One later." → "They follow Theo deeper. The lantern swings. The shadows move." → "That night, Mitts wakes up to whispering. Theo is sitting by the lantern, talking to someone." THEO: "Not yet. They're not ready yet." "But there's nobody there." → "Who is Theo talking to? Part nine drops later today."
+
+## Part 9: "The River" (~61 s)
+**Caption:** `He Fell Into an Underground River 😨 | Part 9/15 | FIGHT or FLOAT? comment below 👇 #fyp #stories`
+
+Recap → title → "In the morning, they hear it before they see it. Rushing water. For the first time, Theo smiles." → "An underground river. Black, fast, and freezing." THEO: "We have to cross. The way out is on the other side." → "There's a line of rocks across the water. Slick and wet. Theo goes first. Then Biscuit, leaping rock to rock." → "Then Mitts. One rock. Two. Three. The water roars right under his feet. Okay. Okay okay okay. Think, Mitts." → 🧤 TIP: Fell into cold water? Get out, get dry, keep moving. "And his sneaker slips. Mitts goes into the river." → "The cold hits like a punch. The current drags him under. He kicks. He claws for the surface. Nothing. The last thing he sees is Theo's lantern, getting smaller." → **YOU DECIDE: FIGHT / FLOAT** · Part 10 tomorrow.
+
+**Pinned comment:** `FIGHT or FLOAT? Most votes decides Part 10 👇`

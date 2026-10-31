@@ -1,0 +1,295 @@
+{
+ "total": 63.953809523809525,
+ "part": 7,
+ "voted": "OBEY",
+ "vote": null,
+ "scenes": [
+  {
+   "id": "recap",
+   "start": 0.0,
+   "dur": 7.079,
+   "caps": [
+    {
+     "text": "Last time, the flashlight died.",
+     "start": 0.3,
+     "end": 2.348,
+     "who": null
+    },
+    {
+     "text": "And a voice in the",
+     "start": 2.508,
+     "end": 3.728,
+     "who": null
+    },
+    {
+     "text": "dark said: don't move.",
+     "start": 3.728,
+     "end": 5.22,
+     "who": null
+    },
+    {
+     "text": "You voted obey.",
+     "start": 5.38,
+     "end": 6.669,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "title7",
+   "start": 7.079,
+   "dur": 2.4,
+   "caps": [],
+   "tip": null
+  },
+  {
+   "id": "freeze",
+   "start": 9.479,
+   "dur": 5.887,
+   "caps": [
+    {
+     "text": "So Mitts doesn't move.",
+     "start": 0.22,
+     "end": 1.769,
+     "who": null
+    },
+    {
+     "text": "Not an inch.",
+     "start": 1.769,
+     "end": 2.613,
+     "who": null
+    },
+    {
+     "text": "Biscuit presses against his leg, shaking.",
+     "start": 2.773,
+     "end": 5.227,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "match",
+   "start": 15.366,
+   "dur": 9.02,
+   "caps": [
+    {
+     "text": "A match scrapes.",
+     "start": 0.5,
+     "end": 1.749,
+     "who": null
+    },
+    {
+     "text": "A lantern flickers on.",
+     "start": 1.749,
+     "end": 3.465,
+     "who": null
+    },
+    {
+     "text": "And Mitts sees it.",
+     "start": 3.625,
+     "end": 5.027,
+     "who": null
+    },
+    {
+     "text": "Half a step in front",
+     "start": 5.187,
+     "end": 6.467,
+     "who": null
+    },
+    {
+     "text": "of him, the floor just ends.",
+     "start": 6.467,
+     "end": 8.26,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "theo",
+   "start": 24.386,
+   "dur": 7.894,
+   "caps": [
+    {
+     "text": "Holding the lantern is a man.",
+     "start": 0.22,
+     "end": 2.294,
+     "who": null
+    },
+    {
+     "text": "Thin.",
+     "start": 2.294,
+     "end": 2.651,
+     "who": null
+    },
+    {
+     "text": "Pale.",
+     "start": 2.651,
+     "end": 3.009,
+     "who": null
+    },
+    {
+     "text": "He looks like he hasn't",
+     "start": 3.309,
+     "end": 4.585,
+     "who": null
+    },
+    {
+     "text": "slept in weeks.",
+     "start": 4.585,
+     "end": 5.417,
+     "who": null
+    },
+    {
+     "text": "Step back.",
+     "start": 5.717,
+     "end": 6.674,
+     "who": "bm_lewis"
+    },
+    {
+     "text": "Slowly.",
+     "start": 6.674,
+     "end": 7.344,
+     "who": "bm_lewis"
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "talk",
+   "start": 32.28,
+   "dur": 8.916,
+   "caps": [
+    {
+     "text": "His name is Theo.",
+     "start": 0.22,
+     "end": 1.713,
+     "who": null
+    },
+    {
+     "text": "Six weeks.",
+     "start": 1.963,
+     "end": 2.698,
+     "who": "bm_lewis"
+    },
+    {
+     "text": "I've been down here six weeks.",
+     "start": 2.698,
+     "end": 4.902,
+     "who": "bm_lewis"
+    },
+    {
+     "text": "He came looking for supplies,",
+     "start": 5.152,
+     "end": 6.873,
+     "who": null
+    },
+    {
+     "text": "and the cave took him too.",
+     "start": 6.873,
+     "end": 8.416,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "way",
+   "start": 41.196,
+   "dur": 7.766,
+   "caps": [
+    {
+     "text": "I know a way out.",
+     "start": 0.22,
+     "end": 1.576,
+     "who": "bm_lewis"
+    },
+    {
+     "text": "Mitts wants to scream with relief.",
+     "start": 1.826,
+     "end": 4.055,
+     "who": null
+    },
+    {
+     "text": "Instead, he sits.",
+     "start": 4.055,
+     "end": 5.169,
+     "who": null
+    },
+    {
+     "text": "He breathes.",
+     "start": 5.169,
+     "end": 5.955,
+     "who": null
+    },
+    {
+     "text": "He shares his water.",
+     "start": 5.955,
+     "end": 7.266,
+     "who": null
+    }
+   ],
+   "tip": "Lost with others? Rest, ration and stay together. Panic burns energy."
+  },
+  {
+   "id": "stare",
+   "start": 48.962,
+   "dur": 9.515,
+   "caps": [
+    {
+     "text": "But while Mitts drinks, Theo",
+     "start": 0.22,
+     "end": 1.873,
+     "who": null
+    },
+    {
+     "text": "isn't looking at him.",
+     "start": 1.873,
+     "end": 3.113,
+     "who": null
+    },
+    {
+     "text": "He's staring at Mitts's backpack.",
+     "start": 3.273,
+     "end": 5.437,
+     "who": null
+    },
+    {
+     "text": "A little too long.",
+     "start": 5.597,
+     "end": 7.155,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "end",
+   "start": 58.477,
+   "dur": 5.477,
+   "caps": [
+    {
+     "text": "Can they trust Theo?",
+     "start": 0.3,
+     "end": 1.51,
+     "who": null
+    },
+    {
+     "text": "Part eight drops later today.",
+     "start": 1.51,
+     "end": 3.264,
+     "who": null
+    },
+    {
+     "text": "Follow, so you don't miss it.",
+     "start": 3.424,
+     "end": 5.067,
+     "who": null
+    }
+   ],
+   "tip": null
+  }
+ ]
+}

@@ -162,7 +162,7 @@ clockState = function (t) {
   const id = TL.scenes.find(x => t >= x.start && t < x.start + x.dur)?.id || 'end';
   const first = TL.scenes[2].id;
   if (id === 'end' || id === TL.scenes[0].id || id === TL.scenes[1].id) return null;
-  const base = { 4: 66, 5: 87, 6: 108 }[TL.part] * 60;
+  const base = { 4: 66, 5: 87, 6: 108, 7: 129, 8: 150, 9: 840 }[TL.part] * 60;
   const e = base + (t - S[first].start) * 20;
   return { label: 'TRAPPED', value: `${pad(e / 3600)}:${pad(e / 60 % 60)}:${pad(e % 60)}`, sec: e, red: true };
 };

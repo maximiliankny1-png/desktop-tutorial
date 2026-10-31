@@ -11,8 +11,8 @@
 
 ## Current series
 - **Series:** Trapped in a Cave (15 parts), plan in `cave-series/CAVE_SERIES.md`
-- **Done:** Parts 1–6 (Part 6 ends with the vote OBEY or MOVE)
-- **Next part to make:** 7 ("Theo")
+- **Done:** Parts 1–9 (Part 9 ends with the vote FIGHT or FLOAT)
+- **Next part to make:** 10 ("Betrayal"); clock base for Part 10 should continue from ~14:21
 - **Next series:** (not chosen yet; ask the user when Part 15 is done)
 
 ## Vote log
@@ -21,4 +21,8 @@
 | 1 | FOLLOW / STAY | FOLLOW (assumed) |
 | 2 | HIDE / CALL OUT | HIDE |
 | 3 | RUN / LOOK | LOOK |
-| 6 | OBEY / MOVE | (waiting for user) |
+| 6 | OBEY / MOVE | OBEY (assumed) |
+| 9 | FIGHT / FLOAT | (waiting for user) |
+
+## Run log
+- 31 Oct: the 09:43 run failed (the routine's fresh session had no repo access). The routine now runs in the original session (persistent). Parts 7–9 made in a catch-up run, delivered 13:00/17:00/20:00.

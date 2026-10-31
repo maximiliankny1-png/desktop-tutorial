@@ -1,0 +1,316 @@
+{
+ "total": 61.41129251700681,
+ "part": 9,
+ "voted": null,
+ "vote": [
+  "FIGHT",
+  "FLOAT"
+ ],
+ "scenes": [
+  {
+   "id": "recap",
+   "start": 0.0,
+   "dur": 6.123,
+   "caps": [
+    {
+     "text": "Last time, Theo made a deal.",
+     "start": 0.3,
+     "end": 2.133,
+     "who": null
+    },
+    {
+     "text": "Half their food.",
+     "start": 2.133,
+     "end": 3.18,
+     "who": null
+    },
+    {
+     "text": "Then he whispered to someone",
+     "start": 3.34,
+     "end": 4.817,
+     "who": null
+    },
+    {
+     "text": "who wasn't there.",
+     "start": 4.817,
+     "end": 5.713,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "title9",
+   "start": 6.123,
+   "dur": 2.4,
+   "caps": [],
+   "tip": null
+  },
+  {
+   "id": "hear",
+   "start": 8.523,
+   "dur": 6.843,
+   "caps": [
+    {
+     "text": "In the morning, they hear",
+     "start": 0.22,
+     "end": 1.536,
+     "who": null
+    },
+    {
+     "text": "it before they see it.",
+     "start": 1.536,
+     "end": 2.695,
+     "who": null
+    },
+    {
+     "text": "Rushing water.",
+     "start": 2.855,
+     "end": 4.143,
+     "who": null
+    },
+    {
+     "text": "For the first time, Theo smiles.",
+     "start": 4.303,
+     "end": 6.433,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "river",
+   "start": 15.366,
+   "dur": 7.896,
+   "caps": [
+    {
+     "text": "An underground river.",
+     "start": 0.22,
+     "end": 1.705,
+     "who": null
+    },
+    {
+     "text": "Black, fast, and freezing.",
+     "start": 1.705,
+     "end": 3.542,
+     "who": null
+    },
+    {
+     "text": "We have to cross.",
+     "start": 3.842,
+     "end": 5.058,
+     "who": "bm_lewis"
+    },
+    {
+     "text": "The way out is on",
+     "start": 5.058,
+     "end": 6.273,
+     "who": "bm_lewis"
+    },
+    {
+     "text": "the other side.",
+     "start": 6.273,
+     "end": 7.346,
+     "who": "bm_lewis"
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "stones",
+   "start": 23.262,
+   "dur": 7.559,
+   "caps": [
+    {
+     "text": "There's a line of rocks",
+     "start": 0.22,
+     "end": 1.647,
+     "who": null
+    },
+    {
+     "text": "across the water.",
+     "start": 1.647,
+     "end": 2.701,
+     "who": null
+    },
+    {
+     "text": "Slick and wet.",
+     "start": 2.701,
+     "end": 3.569,
+     "who": null
+    },
+    {
+     "text": "Theo goes first.",
+     "start": 3.729,
+     "end": 4.802,
+     "who": null
+    },
+    {
+     "text": "Then Biscuit, leaping rock to rock.",
+     "start": 4.802,
+     "end": 7.149,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "cross",
+   "start": 30.821,
+   "dur": 7.954,
+   "caps": [
+    {
+     "text": "Then Mitts.",
+     "start": 0.22,
+     "end": 1.088,
+     "who": null
+    },
+    {
+     "text": "One rock.",
+     "start": 1.088,
+     "end": 1.799,
+     "who": null
+    },
+    {
+     "text": "Two.",
+     "start": 1.799,
+     "end": 2.114,
+     "who": null
+    },
+    {
+     "text": "Three.",
+     "start": 2.114,
+     "end": 2.588,
+     "who": null
+    },
+    {
+     "text": "The water roars right under his feet.",
+     "start": 2.748,
+     "end": 4.988,
+     "who": null
+    },
+    {
+     "text": "Okay.",
+     "start": 5.148,
+     "end": 5.511,
+     "who": null
+    },
+    {
+     "text": "Okay okay okay.",
+     "start": 5.511,
+     "end": 6.6,
+     "who": null
+    },
+    {
+     "text": "Think, Mitts.",
+     "start": 6.6,
+     "end": 7.544,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "slip",
+   "start": 38.775,
+   "dur": 4.628,
+   "caps": [
+    {
+     "text": "And his sneaker slips.",
+     "start": 0.22,
+     "end": 1.87,
+     "who": null
+    },
+    {
+     "text": "Mitts goes into the river.",
+     "start": 2.03,
+     "end": 3.868,
+     "who": null
+    }
+   ],
+   "tip": "Fell into cold water? Get out, get dry, keep moving. Cold kills fast."
+  },
+  {
+   "id": "under",
+   "start": 43.403,
+   "dur": 12.545,
+   "caps": [
+    {
+     "text": "The cold hits like a punch.",
+     "start": 0.22,
+     "end": 1.923,
+     "who": null
+    },
+    {
+     "text": "The current drags him under.",
+     "start": 1.923,
+     "end": 3.689,
+     "who": null
+    },
+    {
+     "text": "He kicks.",
+     "start": 3.849,
+     "end": 4.433,
+     "who": null
+    },
+    {
+     "text": "He claws for the surface.",
+     "start": 4.433,
+     "end": 6.054,
+     "who": null
+    },
+    {
+     "text": "Nothing.",
+     "start": 6.054,
+     "end": 6.572,
+     "who": null
+    },
+    {
+     "text": "The last thing he sees",
+     "start": 6.732,
+     "end": 8.142,
+     "who": null
+    },
+    {
+     "text": "is Theo's lantern, getting smaller.",
+     "start": 8.142,
+     "end": 10.385,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "end",
+   "start": 55.948,
+   "dur": 5.464,
+   "caps": [
+    {
+     "text": "Does Mitts fight the current,",
+     "start": 0.3,
+     "end": 1.798,
+     "who": null
+    },
+    {
+     "text": "or float with it?",
+     "start": 1.798,
+     "end": 2.676,
+     "who": null
+    },
+    {
+     "text": "You decide!",
+     "start": 2.836,
+     "end": 3.533,
+     "who": null
+    },
+    {
+     "text": "Comment fight, or float.",
+     "start": 3.533,
+     "end": 5.054,
+     "who": null
+    }
+   ],
+   "tip": null
+  }
+ ]
+}

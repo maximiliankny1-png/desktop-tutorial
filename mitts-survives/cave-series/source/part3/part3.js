@@ -38,7 +38,8 @@ function strangerW(x, y, s, o = {}) {
   else if (o.reach) g += `<path d="M0 -300 L${60 * o.reach + 30} ${-200 + 120 * o.reach}" stroke="${K}" stroke-width="13" stroke-linecap="round"/>`;
   else g += `<path d="M0 -300 L34 -172" stroke="${K}" stroke-width="13" stroke-linecap="round"/>`;
   if (o.book) g += `<g transform="translate(-32 -176) rotate(-10)"><rect x="-26" y="-10" width="52" height="18" rx="3" fill="#7A2E2A" stroke="${K}" stroke-width="4"/></g>`;
-  g += `<circle cx="6" cy="-392" r="72" fill="#D9D5CC" stroke="${K}" stroke-width="7"/><circle cx="44" cy="-398" r="8" fill="${K}"/>`;
+  g += `<circle cx="6" cy="-392" r="72" fill="#D9D5CC" stroke="${K}" stroke-width="7"/><circle cx="${44 + (o.eye ? o.eye[0] : 0)}" cy="${-398 + (o.eye ? o.eye[1] : 0)}" r="8" fill="${K}"/>`;
+  if (o.smile) g += `<path d="M24 -364 Q40 -350 58 -368" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
   if (o.mouth) g += `<path d="M34 -360 q8 ${4 * Math.sin(o.t * 22)} 18 0" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
   return `<g transform="translate(${x} ${y + bob * s}) scale(${s * face} ${s})">${g}</g>`;
 }
