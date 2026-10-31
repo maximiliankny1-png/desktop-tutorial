@@ -1,0 +1,295 @@
+{
+ "total": 61.04265306122449,
+ "part": 8,
+ "voted": null,
+ "vote": null,
+ "scenes": [
+  {
+   "id": "recap",
+   "start": 0.0,
+   "dur": 6.415,
+   "caps": [
+    {
+     "text": "Last time, Mitts met Theo.",
+     "start": 0.3,
+     "end": 2.156,
+     "who": null
+    },
+    {
+     "text": "He's been trapped for six weeks.",
+     "start": 2.316,
+     "end": 4.16,
+     "who": null
+    },
+    {
+     "text": "And he says he knows",
+     "start": 4.16,
+     "end": 5.313,
+     "who": null
+    },
+    {
+     "text": "the way out.",
+     "start": 5.313,
+     "end": 6.005,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "title8",
+   "start": 6.415,
+   "dur": 2.4,
+   "caps": [],
+   "tip": null
+  },
+  {
+   "id": "deal",
+   "start": 8.815,
+   "dur": 5.876,
+   "caps": [
+    {
+     "text": "I'll get you out.",
+     "start": 0.22,
+     "end": 1.373,
+     "who": "bm_lewis"
+    },
+    {
+     "text": "But I want half your food.",
+     "start": 1.373,
+     "end": 3.136,
+     "who": "bm_lewis"
+    },
+    {
+     "text": "Half.",
+     "start": 3.436,
+     "end": 3.814,
+     "who": null
+    },
+    {
+     "text": "Of almost nothing.",
+     "start": 3.814,
+     "end": 5.176,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "count",
+   "start": 14.691,
+   "dur": 8.189,
+   "caps": [
+    {
+     "text": "Mitts counts it.",
+     "start": 0.22,
+     "end": 1.328,
+     "who": null
+    },
+    {
+     "text": "Three cans.",
+     "start": 1.328,
+     "end": 2.089,
+     "who": null
+    },
+    {
+     "text": "Two bars.",
+     "start": 2.089,
+     "end": 2.712,
+     "who": null
+    },
+    {
+     "text": "One bag of jerky.",
+     "start": 2.712,
+     "end": 3.889,
+     "who": null
+    },
+    {
+     "text": "Okay.",
+     "start": 4.049,
+     "end": 4.412,
+     "who": null
+    },
+    {
+     "text": "Okay okay okay.",
+     "start": 4.412,
+     "end": 5.502,
+     "who": null
+    },
+    {
+     "text": "Think, Mitts.",
+     "start": 5.502,
+     "end": 6.446,
+     "who": null
+    },
+    {
+     "text": "He says yes.",
+     "start": 6.606,
+     "end": 7.779,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "watch",
+   "start": 22.88,
+   "dur": 6.91,
+   "caps": [
+    {
+     "text": "Biscuit doesn't like it.",
+     "start": 0.22,
+     "end": 1.72,
+     "who": null
+    },
+    {
+     "text": "He won't stop watching Theo.",
+     "start": 1.72,
+     "end": 3.47,
+     "who": null
+    },
+    {
+     "text": "And every time Theo moves, Biscuit growls.",
+     "start": 3.63,
+     "end": 6.5,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "ration",
+   "start": 29.79,
+   "dur": 7.211,
+   "caps": [
+    {
+     "text": "Theo eats his share in",
+     "start": 0.22,
+     "end": 1.577,
+     "who": null
+    },
+    {
+     "text": "about a minute.",
+     "start": 1.577,
+     "end": 2.503,
+     "who": null
+    },
+    {
+     "text": "Mitts breaks his bar into tiny pieces.",
+     "start": 2.663,
+     "end": 5.471,
+     "who": null
+    },
+    {
+     "text": "One now.",
+     "start": 5.471,
+     "end": 6.062,
+     "who": null
+    },
+    {
+     "text": "One later.",
+     "start": 6.062,
+     "end": 6.801,
+     "who": null
+    }
+   ],
+   "tip": "Ration food early, before you're desperate. Small bites, spread out."
+  },
+  {
+   "id": "walk",
+   "start": 37.001,
+   "dur": 4.864,
+   "caps": [
+    {
+     "text": "They follow Theo deeper.",
+     "start": 0.22,
+     "end": 1.854,
+     "who": null
+    },
+    {
+     "text": "The lantern swings.",
+     "start": 1.854,
+     "end": 3.147,
+     "who": null
+    },
+    {
+     "text": "The shadows move.",
+     "start": 3.147,
+     "end": 4.304,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "whisper",
+   "start": 41.866,
+   "dur": 13.39,
+   "caps": [
+    {
+     "text": "That night, Mitts wakes up to whispering.",
+     "start": 0.22,
+     "end": 2.661,
+     "who": null
+    },
+    {
+     "text": "Theo is sitting by the",
+     "start": 2.961,
+     "end": 4.353,
+     "who": null
+    },
+    {
+     "text": "lantern, talking to someone.",
+     "start": 4.353,
+     "end": 6.125,
+     "who": null
+    },
+    {
+     "text": "Not yet.",
+     "start": 6.425,
+     "end": 7.083,
+     "who": "bm_lewis"
+    },
+    {
+     "text": "They're not ready yet.",
+     "start": 7.083,
+     "end": 8.891,
+     "who": "bm_lewis"
+    },
+    {
+     "text": "But there's nobody there.",
+     "start": 9.191,
+     "end": 10.89,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "end",
+   "start": 55.255,
+   "dur": 5.787,
+   "caps": [
+    {
+     "text": "Who is Theo talking to?",
+     "start": 0.3,
+     "end": 1.777,
+     "who": null
+    },
+    {
+     "text": "Part nine drops later today.",
+     "start": 1.777,
+     "end": 3.575,
+     "who": null
+    },
+    {
+     "text": "Follow, so you don't miss it.",
+     "start": 3.735,
+     "end": 5.377,
+     "who": null
+    }
+   ],
+   "tip": null
+  }
+ ]
+}

@@ -77,6 +77,26 @@ His Flashlight Died… Then a Voice Said "Don't Move" 😨 | Part 6/15 | OBEY or
 
 ---
 
+**Part 7: Theo** (no vote)
+```
+A Stranger Saved Him in the Dark… But What Does He Want? 😨 | Part 7/15 | Can they trust Theo? comment below 👇
+#fyp #stories
+```
+
+**Part 8: The Deal** (no vote)
+```
+He Made a Deal With the Stranger… Big Mistake? 😨 | Part 8/15 | Who is Theo talking to? comment below 👇
+#fyp #stories
+```
+
+**Part 9: The River**
+```
+He Fell Into an Underground River 😨 | Part 9/15 | FIGHT or FLOAT? comment below 👇
+#fyp #stories
+```
+
+---
+
 ## Posting tips
 - **Playlist / series:** put both parts in a YouTube playlist and a TikTok playlist called **"Trapped in a Cave"** so people binge from Part 1.
 - **Link the parts:** on YouTube Shorts use the "Related video" link to point Part 2 → Part 1 (and later Part 3 → Part 2). On TikTok, reply to the top vote comment on Part 1 with Part 2's link once it's up.
