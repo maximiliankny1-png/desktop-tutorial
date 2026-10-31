@@ -146,7 +146,7 @@ The banner's alt "letters" version uses the Nunito font (Google Fonts), download
 
 ## Daily production
 
-A daily scheduled task builds 3 parts every morning and sends them to the user at 13:00/17:00/20:00 Sofia (research-backed windows; see STATUS.md). **`mitts-survives/STATUS.md` is the source of truth** for the next part, the vote log, the series length (15 for the cave series, **25 for every later series**) and the next-series topic. Read it first and keep it updated. When a series ends, also make the full landscape YouTube compilation with `source/compile_series.py` (see STATUS.md).
+A daily scheduled task (08:43 Sofia) builds 3 parts, sends all of them to the user at 10:00, then sends reminder-only push notifications at 13:00/17:00/20:00 Sofia (see STATUS.md). **`mitts-survives/STATUS.md` is the source of truth** for the next part, the vote log, the series length (15 for the cave series, **25 for every later series**) and the next-series topic. Read it first and keep it updated. When a series ends, also make the full landscape YouTube compilation with `source/compile_series.py` (see STATUS.md).
 
 ## Posting: the user posts manually (no Metricool)
 
