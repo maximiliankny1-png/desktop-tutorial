@@ -28,9 +28,9 @@ t0 = S["hear"]; t1 = S["end"]; n = secs(t1 - t0); x = np.arange(n) / SR
 rush = bp(noise(n), 200, 3500) * (0.8 + 0.2 * np.sin(2 * np.pi * .3 * x))
 ramp = np.clip(x / 4, 0, 1) * (0.5 + 0.5 * np.clip((x - (S["river"] - t0)) / 1.5, 0, 1))
 uw = S["under"] - t0; ramp[int(uw * SR):] *= .0
-M.add(rush * ramp, t0, .28)
+M.add(rush * ramp, t0, .09)
 n = secs(D["under"] + .5); x = np.arange(n) / SR
-M.add(lp(noise(n), 350) * (0.7 + 0.3 * np.sin(2 * np.pi * 1.5 * x)), S["under"], .9)  # underwater roar
+M.add(lp(noise(n), 350) * (0.7 + 0.3 * np.sin(2 * np.pi * 1.5 * x)), S["under"], .45)  # underwater roar
 for k in range(14): M.add(np.sin(2 * np.pi * (600 + 900 * rng.random()) * np.arange(secs(.08)) / SR) * np.exp(-np.linspace(0, 6, secs(.08))), S["under"] + rng.uniform(0, D["under"]), .1)
 footsteps(M, S["hear"] + .1, S["river"], .45, .45)
 c = M.cap("stones", "Biscuit");
