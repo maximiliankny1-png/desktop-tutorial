@@ -1,0 +1,5 @@
+raw.mp4
+still_*.png
+audio.wav
+vo/
+__pycache__/
