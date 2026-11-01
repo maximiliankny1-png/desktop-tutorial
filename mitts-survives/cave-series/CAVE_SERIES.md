@@ -23,9 +23,9 @@
 | **7** | **Theo** | (Vote: OBEY, assumed.) A match, then Theo's lantern: half a step ahead the floor ends. Theo is thin and pale, six weeks trapped, says he knows a way out. Mitts shares his water. | Theo stares at Mitts's backpack a little too long. *(No vote: 1st of the 31 Oct batch.)* | Rest, ration and stay together. Panic burns energy. |
 | **8** | **The Deal** | Theo will lead them out for half the food (three cans, two bars, jerky). Mitts agrees. Biscuit growls every time Theo moves. Mitts rations his bar. | That night, Theo whispers by the lantern, "Not yet. They're not ready yet." Nobody's there. *(No vote.)* | Ration food early, before you're desperate. |
 | **9** | **The River** | Morning (clock jumps to TRAPPED 14:00). An underground river; Theo says the way out is across. Theo and Biscuit hop the stepping stones. | Mitts slips on the third rock, goes under, and watches Theo's lantern get smaller. **Vote: FIGHT or FLOAT?** | Cold water: get out, get dry, keep moving. |
-| 10 | Betrayal | Mitts wakes up shivering, and Theo is gone with the lantern and the food. | They're alone in the dark again… until Biscuit's nose finds something. | Body heat: huddle up and insulate from the cold floor. |
-| 11 | The Bats | Mitts feels a breeze, and bats fly past. Air comes in from somewhere, so there's an exit. | The breeze stops. The cave goes silent. | Feel for moving air; it points toward an opening. |
-| 12 | Flood | Rain above floods the cave and the water rises fast. They climb to a ledge. | The water reaches the ledge. | Flash flood underground? Go UP and wait. |
+| **10** | **Betrayal** | (Vote: FLOAT, assumed.) Mitts floats feet first and washes up on a gravel bank lit by faint green fungus; Biscuit finds him. Hypothermia: wring out, sit on the pack, huddle. Theo, the lantern and all the food are gone. | Biscuit's nose finds something in the gravel. *(No vote: 1st of the 1 Nov batch.)* | Freezing? Huddle, share body heat, get off the cold ground. |
+| **11** | **The Bats** | It's the torn journal scrap: "Don't follow the voice." A breeze; the wet-mitten test shows the way. Thousands of bats pour past; they follow them toward the sky. | The bats are gone, the breeze stops, and something is breathing. *(No vote.)* | Feel for moving air; it points toward an opening. |
+| **12** | **Flood** | The "breathing" is water: rain above floods the cave. Ankles, knees, Biscuit paddling. Go up: they climb onto a ledge and the water stops just below their feet. | Theo screams for help from the water below, clinging to a rock. **Vote: SAVE or LEAVE?** | Flash flood underground? Climb high and wait. |
 | 13 | Theo Again | They find Theo trapped by the flood, injured. Save him or leave him? | Mitts makes his choice (comments vote in Part 12). | Help others only when it doesn't sink you both. |
 | 14 | The Chimney | A narrow vertical shaft with grey light at the top. Mitts climbs with Biscuit zipped inside his hoodie. | A handhold breaks. | Three points of contact when climbing. Always. |
 | 15 | Daylight | They break out onto a hillside: storm over, gray sky, the overgrown city far below. Theo thanks them. | Theo looks at the city: "You don't know what's down there now, do you?" (sets up the next series) | — |
@@ -151,3 +151,26 @@ Recap → title → THEO: "I'll get you out. But I want half your food." "Half. 
 Recap → title → "In the morning, they hear it before they see it. Rushing water. For the first time, Theo smiles." → "An underground river. Black, fast, and freezing." THEO: "We have to cross. The way out is on the other side." → "There's a line of rocks across the water. Slick and wet. Theo goes first. Then Biscuit, leaping rock to rock." → "Then Mitts. One rock. Two. Three. The water roars right under his feet. Okay. Okay okay okay. Think, Mitts." → 🧤 TIP: Fell into cold water? Get out, get dry, keep moving. "And his sneaker slips. Mitts goes into the river." → "The cold hits like a punch. The current drags him under. He kicks. He claws for the surface. Nothing. The last thing he sees is Theo's lantern, getting smaller." → **YOU DECIDE: FIGHT / FLOAT** · Part 10 tomorrow.
 
 **Pinned comment:** `FIGHT or FLOAT? Most votes decides Part 10 👇`
+
+---
+
+# 🎬 Parts 10–12 (made 1 Nov 2026)
+
+No light from Part 10 on: scenes are dim green from glowing fungus (`fungusSpots()` / `greenDark()` in `part10.js`). Clock bases: 10 → 14:22, 11 → 14:43, 12 → 15:04.
+
+## Part 10: "Betrayal" (~70 s; FLOAT assumed)
+**Caption:** `The Stranger Took Everything While He Was Drowning 😨 | Part 10/15 | What did Biscuit find? comment below 👇 #fyp #stories`
+
+"Last time, Mitts fell into the underground river. And the current dragged him under. You voted float." → "So Mitts stops fighting. He rolls onto his back, feet first, and lets the river carry him." → "The river spits him out onto a gravel bank. He crawls out, coughing. Faint green fungus glows on the walls. Barely enough to see. And Biscuit is there. Soaking wet, licking his face." → 🧤 TIP: Freezing? Huddle up, share body heat, and get off the cold ground. "But Mitts can't stop shaking. His lips are blue. Okay. Okay okay okay. Think, Mitts. He wrings out his hoodie. He sits on his backpack, off the freezing rock. He pulls Biscuit close." → "When the shaking stops, he looks for Theo. The lantern is gone. Theo is gone." → "Mitts opens his backpack. The food is gone too. Every can. Every bar. That's what Theo was staring at." → "Alone again. No light. No food. Then Biscuit's nose goes down to the gravel. He's found something." → "What did Biscuit find? Part eleven drops later today."
+
+## Part 11: "The Bats" (~62 s)
+**Caption:** `Thousands of Bats… Then Something Started Breathing 😨 | Part 11/15 | What's in the dark? comment below 👇 #fyp #stories`
+
+Recap → "It's a scrap of paper. A page, torn from the journal. The end of that last line. Don't follow the voice. Theo's voice." → 🧤 TIP: Feel for moving air. "Mitts shoves it in his pocket. And then he feels it, on his wet face. A breeze. Air coming in means there's a way out." → "He licks a mitten and holds it up. One side goes cold. That way. Biscuit sniffs the air too, tail up." → "Then, a sound like rain. Bats! Thousands of them, pouring past. Mitts ducks. Biscuit barks." → "Bats leave the cave at night to hunt. Wherever they're going, there's sky. They run after them." → "Then the bats are gone. And the breeze just stops. Biscuit's fur stands up. And in the silence, something is breathing." → "What's breathing in the dark? Part twelve drops later today."
+
+## Part 12: "Flood" (~63 s)
+**Caption:** `The Cave Is Flooding… And the Thief Is Screaming for Help 😨 | Part 12/15 | SAVE or LEAVE? comment below 👇 #fyp #stories`
+
+Recap → "It isn't breathing. It's water. Rumbling through the rock. Up above, it's raining hard. And all of that rain is coming down here." → "Water bursts from every crack. Around his ankles. Then his knees. Cold, and fast, and rising. Biscuit is paddling." → 🧤 TIP: Flash flood underground? Climb to the highest point and wait it out. "Okay. Okay okay okay. Think, Mitts. Go up. Always go up." → "He shoves Biscuit onto a ledge, then hauls himself up after him. His mittens slip. He grabs again. The water keeps coming. It reaches the edge of the ledge, and stops. Just below their feet." → "Then, from the dark water below, someone screams." THEO: "Help me! Please!" "It's Theo. Clinging to a rock, his lantern gone dark." → **YOU DECIDE: SAVE / LEAVE** · Part 13 tomorrow: "He stole everything. Do they save him, or leave him?"
+
+**Pinned comment:** `SAVE or LEAVE? Most votes decides Part 13 👇`
