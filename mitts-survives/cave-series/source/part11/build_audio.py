@@ -12,7 +12,7 @@ SCENES = [
     dict(id="finger", vo=[("He licks a mitten and holds it up. One side goes cold. That way.", 1.1, 0), ("Biscuit sniffs the air too, tail up.", 1.05, .5)], tail=0.3),
     dict(id="bats", vo=[("Then, a sound like rain.", .95, -.5), ("Bats! Thousands of them, pouring past.", 1.15, 1), ("Mitts ducks. Biscuit barks.", 1.12, .5)]),
     dict(id="sky", vo=[("Bats leave the cave at night to hunt.", 1.05, 0), ("Wherever they're going, there's sky.", 1.0, .5), ("They run after them.", 1.1, .5)]),
-    dict(id="still", vo=[("Then the bats are gone. And the breeze just stops.", .95, -1), ("Biscuit's fur stands up.", 1.0, -1), ("And in the silence, something is breathing.", .9, -1.5)], tail=2.2),
+    dict(id="still", vo=[("Then the bats are gone. And the breeze just stops.", .95, -1), ("Biscuit starts to growl.", 1.0, -1), ("And in the silence, something is breathing.", .9, -1.5)], tail=2.2),
     dict(id="end", vo=[("What's breathing in the dark? Part twelve drops later today.", 1.12, .5), ("Follow, so you don't miss it.", 1.12, 0)], lead=0.3),
 ]
 
@@ -26,14 +26,14 @@ recap_open(M, S["recap"]); title_hit(M, S["title11"])
 M.add(bp(noise(secs(.4)), 800, 5000) * np.exp(-np.linspace(0, 6, secs(.4))), S["page"] + .3, .4)  # paper
 c = M.cap("page", "voice"); M.add(sting(2.0, 1.5), S["page"] + c["start"], .2); M.add(thump(45, 2, 3), S["page"] + c["start"], .5)
 n = secs(D["breeze"] + D["finger"]); x = np.arange(n) / SR
-M.add(bp(noise(n), 300, 1200) * (0.5 + 0.5 * np.sin(2 * np.pi * .25 * x)) * env(n, 1.5, 1), S["breeze"] + 2.0, .12)  # wind
+M.add(bp(noise(n), 300, 1200) * (0.5 + 0.5 * np.sin(2 * np.pi * .25 * x)) * env(n, 1.5, 1), S["breeze"] + 2.0, .04)  # wind
 footsteps(M, S["sky"] + M.cap("sky", "run")["start"], S["still"] + .6, .3, .5)
-M.add(flutter(D["bats"] + 2.5), S["bats"] + .1, .35)
+M.add(flutter(D["bats"] + 2.5), S["bats"] + .1, .1)
 c = M.cap("bats", "barks")
 for k in range(2): M.add(bp(noise(secs(.15)), 400, 2000) * np.exp(-np.linspace(0, 5, secs(.15))), S["bats"] + c["start"] + .9 + k * .3, .6)
-for k in range(12): M.add(squeak(.12), S["bats"] + 1 + rng.uniform(0, D["bats"]), .05)
+for k in range(12): M.add(squeak(.12), S["bats"] + 1 + rng.uniform(0, D["bats"]), .02)
 c = M.cap("still", "breathing"); n = secs(D["still"] - c["start"] + .5); x = np.arange(n) / SR
-M.add(lp(noise(n), 300) * np.clip(np.sin(2 * np.pi * .35 * x), 0, None) ** 2, S["still"] + c["start"], .6)  # breathing
+M.add(lp(noise(n), 300) * np.clip(np.sin(2 * np.pi * .35 * x), 0, None) ** 2, S["still"] + c["start"], .25)  # breathing
 R = S["still"] + M.caps["still"][-1]["end"] + .2
 M.add(sting(), R, .2); M.add(rumble(1.6, 3), R, 1.4)
 drips(M, S["page"], S["end"], 20); ticks(M, S["page"], S["end"]); end_hit(M, S["end"])

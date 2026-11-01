@@ -21,13 +21,13 @@ S, D = M.start, M.dur
 recap_open(M, S["recap"]); title_hit(M, S["title12"])
 t0 = S["rumble"]; n = secs(S["end"] - t0); x = np.arange(n) / SR
 grow = np.clip((x - 1) / 8, 0, 1) * np.clip((S["climb"] + D["climb"] * .7 - t0 - x) / 2 + 1, .5, 1)
-M.add(bp(noise(n), 150, 2500) * grow, t0, .09)  # flood roar, kept low under the voice
+M.add(bp(noise(n), 150, 2500) * grow, t0, .05)  # flood roar, kept low under the voice
 M.add(rumble(3, 1.5, 90), S["rumble"] + .3, 1.2)
 n = secs(D["rumble"]); x = np.arange(n) / SR
 M.add(bp(noise(n), 3000, 8000) * env(n, 1, 1), S["rumble"] + M.cap("rumble", "raining")["start"], .05)  # rain far above
 for k in range(5): M.add(bp(noise(secs(.5)), 300, 3000) * np.exp(-np.linspace(0, 4, secs(.5))), S["rise"] + .2 + k * .7, .4)  # bursts
 c = M.cap("rise", "paddling"); M.add(lap(1.6), S["rise"] + c["start"], .35)
-heartbeat(M, S["think"], S["climb"] + D["climb"], .45, .65)
+heartbeat(M, S["think"] + 2.6, S["climb"] + D["climb"], .25, .65)
 M.add(scrape(.8), S["climb"] + .6, .5); M.add(scrape(1.0), S["climb"] + 1.8, .5)
 c = M.cap("help", "screams"); M.add(sting(1.8, 2), S["help"] + c["start"] + .3, .18)
 R = S["help"] + M.caps["help"][-1]["end"] + .2
