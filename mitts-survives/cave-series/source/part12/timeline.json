@@ -1,0 +1,308 @@
+{
+ "total": 62.63356009070295,
+ "part": 12,
+ "voted": null,
+ "vote": [
+  "SAVE",
+  "LEAVE"
+ ],
+ "scenes": [
+  {
+   "id": "recap",
+   "start": 0.0,
+   "dur": 6.877,
+   "caps": [
+    {
+     "text": "Last time, they chased the",
+     "start": 0.3,
+     "end": 1.855,
+     "who": null
+    },
+    {
+     "text": "bats toward the sky.",
+     "start": 1.855,
+     "end": 3.052,
+     "who": null
+    },
+    {
+     "text": "Then the breeze stopped.",
+     "start": 3.212,
+     "end": 4.607,
+     "who": null
+    },
+    {
+     "text": "And something started breathing.",
+     "start": 4.607,
+     "end": 6.467,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "title12",
+   "start": 6.877,
+   "dur": 2.4,
+   "caps": [],
+   "tip": null
+  },
+  {
+   "id": "rumble",
+   "start": 9.277,
+   "dur": 8.957,
+   "caps": [
+    {
+     "text": "It isn't breathing.",
+     "start": 0.22,
+     "end": 1.689,
+     "who": null
+    },
+    {
+     "text": "It's water.",
+     "start": 1.849,
+     "end": 2.481,
+     "who": null
+    },
+    {
+     "text": "Rumbling through the rock.",
+     "start": 2.481,
+     "end": 3.974,
+     "who": null
+    },
+    {
+     "text": "Up above, it's raining hard.",
+     "start": 4.134,
+     "end": 5.951,
+     "who": null
+    },
+    {
+     "text": "And all of that rain",
+     "start": 5.951,
+     "end": 7.249,
+     "who": null
+    },
+    {
+     "text": "is coming down here.",
+     "start": 7.249,
+     "end": 8.547,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "rise",
+   "start": 18.234,
+   "dur": 8.48,
+   "caps": [
+    {
+     "text": "Water bursts from every crack.",
+     "start": 0.22,
+     "end": 2.119,
+     "who": null
+    },
+    {
+     "text": "Around his ankles.",
+     "start": 2.279,
+     "end": 3.534,
+     "who": null
+    },
+    {
+     "text": "Then his knees.",
+     "start": 3.534,
+     "end": 4.579,
+     "who": null
+    },
+    {
+     "text": "Cold, and fast, and rising.",
+     "start": 4.739,
+     "end": 6.584,
+     "who": null
+    },
+    {
+     "text": "Biscuit is paddling.",
+     "start": 6.744,
+     "end": 8.07,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "think",
+   "start": 26.714,
+   "dur": 4.872,
+   "caps": [
+    {
+     "text": "Okay.",
+     "start": 0.22,
+     "end": 0.583,
+     "who": null
+    },
+    {
+     "text": "Okay okay okay.",
+     "start": 0.583,
+     "end": 1.672,
+     "who": null
+    },
+    {
+     "text": "Think, Mitts.",
+     "start": 1.672,
+     "end": 2.616,
+     "who": null
+    },
+    {
+     "text": "Go up.",
+     "start": 2.776,
+     "end": 3.308,
+     "who": null
+    },
+    {
+     "text": "Always go up.",
+     "start": 3.308,
+     "end": 4.462,
+     "who": null
+    }
+   ],
+   "tip": "Flash flood underground? Climb to the highest point and wait it out."
+  },
+  {
+   "id": "climb",
+   "start": 31.586,
+   "dur": 12.811,
+   "caps": [
+    {
+     "text": "He shoves Biscuit onto a",
+     "start": 0.22,
+     "end": 1.683,
+     "who": null
+    },
+    {
+     "text": "ledge, then hauls himself up after him.",
+     "start": 1.683,
+     "end": 4.06,
+     "who": null
+    },
+    {
+     "text": "His mittens slip.",
+     "start": 4.22,
+     "end": 5.376,
+     "who": null
+    },
+    {
+     "text": "He grabs again.",
+     "start": 5.376,
+     "end": 6.396,
+     "who": null
+    },
+    {
+     "text": "The water keeps coming.",
+     "start": 6.556,
+     "end": 8.025,
+     "who": null
+    },
+    {
+     "text": "It reaches the edge of",
+     "start": 8.185,
+     "end": 9.612,
+     "who": null
+    },
+    {
+     "text": "the ledge, and stops.",
+     "start": 9.612,
+     "end": 10.974,
+     "who": null
+    },
+    {
+     "text": "Just below their feet.",
+     "start": 10.974,
+     "end": 12.401,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "help",
+   "start": 44.397,
+   "dur": 12.123,
+   "caps": [
+    {
+     "text": "Then, from the dark water",
+     "start": 0.22,
+     "end": 1.927,
+     "who": null
+    },
+    {
+     "text": "below, someone screams.",
+     "start": 1.927,
+     "end": 3.497,
+     "who": null
+    },
+    {
+     "text": "Help me!",
+     "start": 3.797,
+     "end": 4.503,
+     "who": "bm_lewis"
+    },
+    {
+     "text": "Please!",
+     "start": 4.503,
+     "end": 5.12,
+     "who": "bm_lewis"
+    },
+    {
+     "text": "It's Theo.",
+     "start": 5.42,
+     "end": 6.63,
+     "who": null
+    },
+    {
+     "text": "Clinging to a rock, his",
+     "start": 6.93,
+     "end": 8.553,
+     "who": null
+    },
+    {
+     "text": "lantern gone dark.",
+     "start": 8.553,
+     "end": 9.823,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "end",
+   "start": 56.52,
+   "dur": 6.114,
+   "caps": [
+    {
+     "text": "He stole everything.",
+     "start": 0.3,
+     "end": 1.487,
+     "who": null
+    },
+    {
+     "text": "Do they save him, or leave him?",
+     "start": 1.487,
+     "end": 3.326,
+     "who": null
+    },
+    {
+     "text": "You decide!",
+     "start": 3.486,
+     "end": 4.204,
+     "who": null
+    },
+    {
+     "text": "Comment save, or leave.",
+     "start": 4.204,
+     "end": 5.704,
+     "who": null
+    }
+   ],
+   "tip": null
+  }
+ ]
+}

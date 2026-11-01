@@ -1,0 +1,331 @@
+{
+ "total": 69.69569160997732,
+ "part": 10,
+ "voted": "FLOAT",
+ "vote": null,
+ "scenes": [
+  {
+   "id": "recap",
+   "start": 0.0,
+   "dur": 7.181,
+   "caps": [
+    {
+     "text": "Last time, Mitts fell into",
+     "start": 0.3,
+     "end": 1.918,
+     "who": null
+    },
+    {
+     "text": "the underground river.",
+     "start": 1.918,
+     "end": 3.287,
+     "who": null
+    },
+    {
+     "text": "And the current dragged him under.",
+     "start": 3.447,
+     "end": 5.323,
+     "who": null
+    },
+    {
+     "text": "You voted float.",
+     "start": 5.483,
+     "end": 6.771,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "title10",
+   "start": 7.181,
+   "dur": 2.4,
+   "caps": [],
+   "tip": null
+  },
+  {
+   "id": "float",
+   "start": 9.581,
+   "dur": 6.645,
+   "caps": [
+    {
+     "text": "So Mitts stops fighting.",
+     "start": 0.22,
+     "end": 2.021,
+     "who": null
+    },
+    {
+     "text": "He rolls onto his back,",
+     "start": 2.181,
+     "end": 3.606,
+     "who": null
+    },
+    {
+     "text": "feet first, and lets the",
+     "start": 3.606,
+     "end": 5.093,
+     "who": null
+    },
+    {
+     "text": "river carry him.",
+     "start": 5.093,
+     "end": 6.085,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "shore",
+   "start": 16.226,
+   "dur": 12.053,
+   "caps": [
+    {
+     "text": "The river spits him out",
+     "start": 0.22,
+     "end": 1.58,
+     "who": null
+    },
+    {
+     "text": "onto a gravel bank.",
+     "start": 1.58,
+     "end": 2.704,
+     "who": null
+    },
+    {
+     "text": "He crawls out, coughing.",
+     "start": 2.704,
+     "end": 4.124,
+     "who": null
+    },
+    {
+     "text": "Faint green fungus glows on the walls.",
+     "start": 4.284,
+     "end": 6.985,
+     "who": null
+    },
+    {
+     "text": "Barely enough to see.",
+     "start": 6.985,
+     "end": 8.478,
+     "who": null
+    },
+    {
+     "text": "And Biscuit is there.",
+     "start": 8.638,
+     "end": 9.876,
+     "who": null
+    },
+    {
+     "text": "Soaking wet, licking his face.",
+     "start": 9.876,
+     "end": 11.643,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "cold",
+   "start": 28.279,
+   "dur": 12.137,
+   "caps": [
+    {
+     "text": "But Mitts can't stop shaking.",
+     "start": 0.22,
+     "end": 2.103,
+     "who": null
+    },
+    {
+     "text": "His lips are blue.",
+     "start": 2.103,
+     "end": 3.272,
+     "who": null
+    },
+    {
+     "text": "Okay.",
+     "start": 3.432,
+     "end": 3.795,
+     "who": null
+    },
+    {
+     "text": "Okay okay okay.",
+     "start": 3.795,
+     "end": 4.884,
+     "who": null
+    },
+    {
+     "text": "Think, Mitts.",
+     "start": 4.884,
+     "end": 5.828,
+     "who": null
+    },
+    {
+     "text": "He wrings out his hoodie.",
+     "start": 5.988,
+     "end": 7.515,
+     "who": null
+    },
+    {
+     "text": "He sits on his backpack,",
+     "start": 7.515,
+     "end": 8.98,
+     "who": null
+    },
+    {
+     "text": "off the freezing rock.",
+     "start": 8.98,
+     "end": 10.323,
+     "who": null
+    },
+    {
+     "text": "He pulls Biscuit close.",
+     "start": 10.323,
+     "end": 11.727,
+     "who": null
+    }
+   ],
+   "tip": "Freezing? Huddle up, share body heat, and get off the cold ground."
+  },
+  {
+   "id": "gone",
+   "start": 40.416,
+   "dur": 6.312,
+   "caps": [
+    {
+     "text": "When the shaking stops, he",
+     "start": 0.22,
+     "end": 1.849,
+     "who": null
+    },
+    {
+     "text": "looks for Theo.",
+     "start": 1.849,
+     "end": 2.789,
+     "who": null
+    },
+    {
+     "text": "The lantern is gone.",
+     "start": 2.949,
+     "end": 4.648,
+     "who": null
+    },
+    {
+     "text": "Theo is gone.",
+     "start": 4.648,
+     "end": 5.752,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "food",
+   "start": 46.728,
+   "dur": 8.138,
+   "caps": [
+    {
+     "text": "Mitts opens his backpack.",
+     "start": 0.22,
+     "end": 1.969,
+     "who": null
+    },
+    {
+     "text": "The food is gone too.",
+     "start": 2.129,
+     "end": 3.75,
+     "who": null
+    },
+    {
+     "text": "Every can.",
+     "start": 3.75,
+     "end": 4.522,
+     "who": null
+    },
+    {
+     "text": "Every bar.",
+     "start": 4.522,
+     "end": 5.294,
+     "who": null
+    },
+    {
+     "text": "That's what Theo was staring at.",
+     "start": 5.454,
+     "end": 7.478,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "sniff",
+   "start": 54.866,
+   "dur": 9.022,
+   "caps": [
+    {
+     "text": "Alone again.",
+     "start": 0.22,
+     "end": 1.296,
+     "who": null
+    },
+    {
+     "text": "No light.",
+     "start": 1.296,
+     "end": 2.102,
+     "who": null
+    },
+    {
+     "text": "No food.",
+     "start": 2.102,
+     "end": 2.819,
+     "who": null
+    },
+    {
+     "text": "Then Biscuit's nose goes down",
+     "start": 2.979,
+     "end": 4.739,
+     "who": null
+    },
+    {
+     "text": "to the gravel.",
+     "start": 4.739,
+     "end": 5.588,
+     "who": null
+    },
+    {
+     "text": "He's found something.",
+     "start": 5.588,
+     "end": 6.862,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "end",
+   "start": 63.888,
+   "dur": 5.808,
+   "caps": [
+    {
+     "text": "What did Biscuit find?",
+     "start": 0.3,
+     "end": 1.694,
+     "who": null
+    },
+    {
+     "text": "Part eleven drops later today.",
+     "start": 1.694,
+     "end": 3.595,
+     "who": null
+    },
+    {
+     "text": "Follow, so you don't miss it.",
+     "start": 3.755,
+     "end": 5.398,
+     "who": null
+    }
+   ],
+   "tip": null
+  }
+ ]
+}

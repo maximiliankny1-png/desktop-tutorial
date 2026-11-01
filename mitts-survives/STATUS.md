@@ -11,8 +11,8 @@
 
 ## Current series
 - **Series:** Trapped in a Cave (15 parts), plan in `cave-series/CAVE_SERIES.md`
-- **Done:** Parts 1–9 (Part 9 ends with the vote FIGHT or FLOAT)
-- **Next part to make:** 10 ("Betrayal"); clock base for Part 10 should continue from ~14:21
+- **Done:** Parts 1–12 (Part 12 ends with the vote SAVE or LEAVE)
+- **Next part to make:** 13 ("Theo Again"), then 14, 15: the series ends tomorrow. Clock base for Part 13 ≈ 15:25 (925 min).
 - **Next series:** (not chosen yet; ask the user when Part 15 is done)
 
 ## Vote log
@@ -22,7 +22,9 @@
 | 2 | HIDE / CALL OUT | HIDE |
 | 3 | RUN / LOOK | LOOK |
 | 6 | OBEY / MOVE | OBEY (assumed) |
-| 9 | FIGHT / FLOAT | (waiting for user) |
+| 9 | FIGHT / FLOAT | FLOAT (assumed) |
+| 12 | SAVE / LEAVE | (waiting for user) |
 
 ## Run log
 - 31 Oct: the 09:43 run failed (the routine's fresh session had no repo access). The routine now runs in the original session (persistent). Parts 7–9 made in a catch-up run, delivered 13:00/17:00/20:00.
+- 1 Nov: Parts 10–12 made by the 08:43 run (FLOAT assumed).

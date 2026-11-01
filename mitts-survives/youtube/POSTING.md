@@ -97,6 +97,26 @@ He Fell Into an Underground River 😨 | Part 9/15 | FIGHT or FLOAT? comment bel
 
 ---
 
+**Part 10: Betrayal** (no vote)
+```
+The Stranger Took Everything While He Was Drowning 😨 | Part 10/15 | What did Biscuit find? comment below 👇
+#fyp #stories
+```
+
+**Part 11: The Bats** (no vote)
+```
+Thousands of Bats… Then Something Started Breathing 😨 | Part 11/15 | What's in the dark? comment below 👇
+#fyp #stories
+```
+
+**Part 12: Flood**
+```
+The Cave Is Flooding… And the Thief Is Screaming for Help 😨 | Part 12/15 | SAVE or LEAVE? comment below 👇
+#fyp #stories
+```
+
+---
+
 ## Posting tips
 - **Playlist / series:** put both parts in a YouTube playlist and a TikTok playlist called **"Trapped in a Cave"** so people binge from Part 1.
 - **Link the parts:** on YouTube Shorts use the "Related video" link to point Part 2 → Part 1 (and later Part 3 → Part 2). On TikTok, reply to the top vote comment on Part 1 with Part 2's link once it's up.

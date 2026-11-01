@@ -1,0 +1,289 @@
+{
+ "total": 62.065215419501136,
+ "part": 11,
+ "voted": null,
+ "vote": null,
+ "scenes": [
+  {
+   "id": "recap",
+   "start": 0.0,
+   "dur": 5.896,
+   "caps": [
+    {
+     "text": "Last time, Theo vanished with",
+     "start": 0.3,
+     "end": 1.943,
+     "who": null
+    },
+    {
+     "text": "the lantern and all the food.",
+     "start": 1.943,
+     "end": 3.585,
+     "who": null
+    },
+    {
+     "text": "Then Biscuit found something.",
+     "start": 3.745,
+     "end": 5.486,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "title11",
+   "start": 5.896,
+   "dur": 2.4,
+   "caps": [],
+   "tip": null
+  },
+  {
+   "id": "page",
+   "start": 8.296,
+   "dur": 9.673,
+   "caps": [
+    {
+     "text": "It's a scrap of paper.",
+     "start": 0.22,
+     "end": 1.673,
+     "who": null
+    },
+    {
+     "text": "A page, torn from the journal.",
+     "start": 1.673,
+     "end": 3.655,
+     "who": null
+    },
+    {
+     "text": "The end of that last line.",
+     "start": 3.815,
+     "end": 5.615,
+     "who": null
+    },
+    {
+     "text": "Don't follow the voice.",
+     "start": 5.775,
+     "end": 7.427,
+     "who": null
+    },
+    {
+     "text": "Theo's voice.",
+     "start": 7.587,
+     "end": 8.913,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "breeze",
+   "start": 17.969,
+   "dur": 8.085,
+   "caps": [
+    {
+     "text": "Mitts shoves it in his pocket.",
+     "start": 0.22,
+     "end": 1.939,
+     "who": null
+    },
+    {
+     "text": "And then he feels it,",
+     "start": 1.939,
+     "end": 3.143,
+     "who": null
+    },
+    {
+     "text": "on his wet face.",
+     "start": 3.143,
+     "end": 4.06,
+     "who": null
+    },
+    {
+     "text": "A breeze.",
+     "start": 4.22,
+     "end": 5.256,
+     "who": null
+    },
+    {
+     "text": "Air coming in means there's",
+     "start": 5.416,
+     "end": 7.065,
+     "who": null
+    },
+    {
+     "text": "a way out.",
+     "start": 7.065,
+     "end": 7.675,
+     "who": null
+    }
+   ],
+   "tip": "Lost underground? Feel for moving air. It points toward an opening."
+  },
+  {
+   "id": "finger",
+   "start": 26.054,
+   "dur": 6.963,
+   "caps": [
+    {
+     "text": "He licks a mitten and",
+     "start": 0.22,
+     "end": 1.579,
+     "who": null
+    },
+    {
+     "text": "holds it up.",
+     "start": 1.579,
+     "end": 2.355,
+     "who": null
+    },
+    {
+     "text": "One side goes cold.",
+     "start": 2.355,
+     "end": 3.584,
+     "who": null
+    },
+    {
+     "text": "That way.",
+     "start": 3.584,
+     "end": 4.167,
+     "who": null
+    },
+    {
+     "text": "Biscuit sniffs the air too, tail up.",
+     "start": 4.327,
+     "end": 6.503,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "bats",
+   "start": 33.017,
+   "dur": 6.354,
+   "caps": [
+    {
+     "text": "Then, a sound like rain.",
+     "start": 0.22,
+     "end": 1.933,
+     "who": null
+    },
+    {
+     "text": "Bats!",
+     "start": 2.093,
+     "end": 2.37,
+     "who": null
+    },
+    {
+     "text": "Thousands of them, pouring past.",
+     "start": 2.37,
+     "end": 4.147,
+     "who": null
+    },
+    {
+     "text": "Mitts ducks.",
+     "start": 4.307,
+     "end": 5.062,
+     "who": null
+    },
+    {
+     "text": "Biscuit barks.",
+     "start": 5.062,
+     "end": 5.944,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "sky",
+   "start": 39.371,
+   "dur": 6.314,
+   "caps": [
+    {
+     "text": "Bats leave the cave at",
+     "start": 0.22,
+     "end": 1.472,
+     "who": null
+    },
+    {
+     "text": "night to hunt.",
+     "start": 1.472,
+     "end": 2.268,
+     "who": null
+    },
+    {
+     "text": "Wherever they're going, there's sky.",
+     "start": 2.428,
+     "end": 4.459,
+     "who": null
+    },
+    {
+     "text": "They run after them.",
+     "start": 4.619,
+     "end": 5.904,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "still",
+   "start": 45.685,
+   "dur": 10.592,
+   "caps": [
+    {
+     "text": "Then the bats are gone.",
+     "start": 0.22,
+     "end": 1.78,
+     "who": null
+    },
+    {
+     "text": "And the breeze just stops.",
+     "start": 1.78,
+     "end": 3.542,
+     "who": null
+    },
+    {
+     "text": "Biscuit's fur stands up.",
+     "start": 3.702,
+     "end": 5.42,
+     "who": null
+    },
+    {
+     "text": "And in the silence, something is breathing.",
+     "start": 5.58,
+     "end": 8.232,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "end",
+   "start": 56.278,
+   "dur": 5.787,
+   "caps": [
+    {
+     "text": "What's breathing in the dark?",
+     "start": 0.3,
+     "end": 1.91,
+     "who": null
+    },
+    {
+     "text": "Part twelve drops later today.",
+     "start": 1.91,
+     "end": 3.575,
+     "who": null
+    },
+    {
+     "text": "Follow, so you don't miss it.",
+     "start": 3.735,
+     "end": 5.377,
+     "who": null
+    }
+   ],
+   "tip": null
+  }
+ ]
+}
