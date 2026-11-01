@@ -1,5 +1,5 @@
 {
- "total": 62.065215419501136,
+ "total": 62.08784580498867,
  "part": 11,
  "voted": null,
  "vote": null,
@@ -230,7 +230,7 @@
   {
    "id": "still",
    "start": 45.685,
-   "dur": 10.592,
+   "dur": 10.615,
    "caps": [
     {
      "text": "Then the bats are gone.",
@@ -245,15 +245,15 @@
      "who": null
     },
     {
-     "text": "Biscuit's fur stands up.",
+     "text": "Biscuit starts to growl.",
      "start": 3.702,
-     "end": 5.42,
+     "end": 5.443,
      "who": null
     },
     {
      "text": "And in the silence, something is breathing.",
-     "start": 5.58,
-     "end": 8.232,
+     "start": 5.603,
+     "end": 8.255,
      "who": null
     }
    ],
@@ -261,7 +261,7 @@
   },
   {
    "id": "end",
-   "start": 56.278,
+   "start": 56.3,
    "dur": 5.787,
    "caps": [
     {
