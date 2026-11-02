@@ -11,7 +11,7 @@
 
 ## Current series
 - **Series:** Trapped in a Cave (15 parts), plan in `cave-series/CAVE_SERIES.md`
-- **Done:** Parts 1–15. **The cave series is finished** (2 Nov 2026). Full YouTube video: `cave-series/cave_series_full.mp4`.
+- **Done:** Parts 1–15. **The cave series is finished** (2 Nov 2026). Full YouTube video (95 MB, sent to the user, not committed because of its size; rebuild with `compile_series.py`): chapters in `cave-series/cave_series_full.chapters.txt`.
 - **Next part to make:** none until the user picks the next series (25 parts).
 - **Next series:** (waiting for user)
 
