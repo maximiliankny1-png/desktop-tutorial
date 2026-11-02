@@ -1,0 +1,307 @@
+{
+ "total": 62.07891156462585,
+ "part": 14,
+ "voted": null,
+ "vote": null,
+ "scenes": [
+  {
+   "id": "recap",
+   "start": 0.0,
+   "dur": 5.681,
+   "caps": [
+    {
+     "text": "Last time, Mitts saved Theo.",
+     "start": 0.3,
+     "end": 2.263,
+     "who": null
+    },
+    {
+     "text": "And high above them, a",
+     "start": 2.423,
+     "end": 3.914,
+     "who": null
+    },
+    {
+     "text": "crack of grey light.",
+     "start": 3.914,
+     "end": 5.271,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "title14",
+   "start": 5.681,
+   "dur": 2.4,
+   "caps": [],
+   "tip": null
+  },
+  {
+   "id": "shaft",
+   "start": 8.081,
+   "dur": 9.406,
+   "caps": [
+    {
+     "text": "It's a chimney.",
+     "start": 0.22,
+     "end": 1.21,
+     "who": null
+    },
+    {
+     "text": "A narrow shaft, straight up.",
+     "start": 1.21,
+     "end": 3.057,
+     "who": null
+    },
+    {
+     "text": "Fifty feet of wet rock.",
+     "start": 3.217,
+     "end": 5.138,
+     "who": null
+    },
+    {
+     "text": "Theo says he's done this before.",
+     "start": 5.298,
+     "end": 7.311,
+     "who": null
+    },
+    {
+     "text": "Mitts doesn't believe him.",
+     "start": 7.311,
+     "end": 8.946,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "zip",
+   "start": 17.487,
+   "dur": 6.821,
+   "caps": [
+    {
+     "text": "Biscuit can't climb.",
+     "start": 0.22,
+     "end": 1.427,
+     "who": null
+    },
+    {
+     "text": "So Mitts zips him inside his hoodie.",
+     "start": 1.427,
+     "end": 3.598,
+     "who": null
+    },
+    {
+     "text": "Just his head sticks out,",
+     "start": 3.758,
+     "end": 5.266,
+     "who": null
+    },
+    {
+     "text": "under Mitts's chin.",
+     "start": 5.266,
+     "end": 6.411,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "climb",
+   "start": 24.308,
+   "dur": 9.898,
+   "caps": [
+    {
+     "text": "Theo goes first.",
+     "start": 0.22,
+     "end": 1.509,
+     "who": null
+    },
+    {
+     "text": "Then Mitts.",
+     "start": 1.509,
+     "end": 2.396,
+     "who": null
+    },
+    {
+     "text": "Back against one wall.",
+     "start": 2.556,
+     "end": 3.985,
+     "who": null
+    },
+    {
+     "text": "Feet against the other.",
+     "start": 3.985,
+     "end": 5.479,
+     "who": null
+    },
+    {
+     "text": "Hand.",
+     "start": 5.639,
+     "end": 6.061,
+     "who": null
+    },
+    {
+     "text": "Foot.",
+     "start": 6.061,
+     "end": 6.484,
+     "who": null
+    },
+    {
+     "text": "Hand.",
+     "start": 6.484,
+     "end": 6.907,
+     "who": null
+    },
+    {
+     "text": "Foot.",
+     "start": 6.907,
+     "end": 7.329,
+     "who": null
+    },
+    {
+     "text": "Don't look down.",
+     "start": 7.489,
+     "end": 8.489,
+     "who": null
+    },
+    {
+     "text": "Don't look down.",
+     "start": 8.489,
+     "end": 9.488,
+     "who": null
+    }
+   ],
+   "tip": "Climbing? Keep three points of contact on the rock. Always."
+  },
+  {
+   "id": "higher",
+   "start": 34.206,
+   "dur": 6.968,
+   "caps": [
+    {
+     "text": "Ten feet.",
+     "start": 0.22,
+     "end": 0.996,
+     "who": null
+    },
+    {
+     "text": "Twenty.",
+     "start": 0.996,
+     "end": 1.6,
+     "who": null
+    },
+    {
+     "text": "Thirty.",
+     "start": 1.6,
+     "end": 2.204,
+     "who": null
+    },
+    {
+     "text": "His legs are burning.",
+     "start": 2.364,
+     "end": 3.719,
+     "who": null
+    },
+    {
+     "text": "Biscuit's heart is racing against his chest.",
+     "start": 3.719,
+     "end": 6.558,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "smell",
+   "start": 41.174,
+   "dur": 7.895,
+   "caps": [
+    {
+     "text": "The grey light gets bigger.",
+     "start": 0.22,
+     "end": 1.837,
+     "who": null
+    },
+    {
+     "text": "He can smell rain.",
+     "start": 1.997,
+     "end": 3.636,
+     "who": null
+    },
+    {
+     "text": "Real rain.",
+     "start": 3.636,
+     "end": 4.546,
+     "who": null
+    },
+    {
+     "text": "Okay.",
+     "start": 4.706,
+     "end": 5.053,
+     "who": null
+    },
+    {
+     "text": "Okay okay okay.",
+     "start": 5.053,
+     "end": 6.095,
+     "who": null
+    },
+    {
+     "text": "Almost there, Mitts.",
+     "start": 6.095,
+     "end": 7.485,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "break",
+   "start": 49.069,
+   "dur": 8.404,
+   "caps": [
+    {
+     "text": "Theo's legs disappear over the top.",
+     "start": 0.22,
+     "end": 2.458,
+     "who": null
+    },
+    {
+     "text": "He reaches for the next hold.",
+     "start": 2.618,
+     "end": 4.474,
+     "who": null
+    },
+    {
+     "text": "And it breaks.",
+     "start": 4.634,
+     "end": 5.844,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "end",
+   "start": 57.473,
+   "dur": 4.606,
+   "caps": [
+    {
+     "text": "The final part drops later today.",
+     "start": 0.3,
+     "end": 2.393,
+     "who": null
+    },
+    {
+     "text": "Follow, so you don't miss it.",
+     "start": 2.553,
+     "end": 4.196,
+     "who": null
+    }
+   ],
+   "tip": null
+  }
+ ]
+}

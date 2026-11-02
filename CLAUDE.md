@@ -60,7 +60,9 @@ The full plan and scripts are in `mitts-survives/cave-series/CAVE_SERIES.md`. **
 
 **Parts 10–12** (1 Nov 2026, FLOAT assumed): Part 10 "Betrayal" (washed ashore, hypothermia, Theo gone with the lantern and all the food; Biscuit finds something), Part 11 "The Bats" (journal scrap "Don't follow the voice."; breeze; bats; something breathing), Part 12 "Flood" (rising water, ledge, Theo screaming for help). Vote: **SAVE or LEAVE**. No light now: dim green fungus (`fungusSpots()`/`greenDark()` in part10.js).
 
-**Next: Parts 13–15** (Theo Again, The Chimney, Daylight): the series ends; then make the full YouTube compilation. See `STATUS.md`.
+**Parts 13–15** (2 Nov 2026, SAVE assumed): Part 13 "Theo Again" (Mitts hauls Theo out of the flood; Theo apologizes and returns the food; grey light in a crack), Part 14 "The Chimney" (Biscuit zipped in the hoodie; climbing; a handhold breaks), Part 15 "Daylight" (Theo catches him; out into the rain; 16 hours underground; "You don't know what's down there now, do you?"; pale figures in the city; THE END). **The cave series is finished.** Full landscape YouTube video: `cave-series/cave_series_full.mp4`.
+
+**Next:** a new **25-part** series once the user picks the topic (see `STATUS.md`).
 
 **Rest of the guide (in `CAVE_SERIES.md`):**
 4. Water
@@ -78,7 +80,7 @@ The full plan and scripts are in `mitts-survives/cave-series/CAVE_SERIES.md`. **
 
 Running threads: the battery draining toward 0%, Biscuit's growl, Theo, and one real survival tip per part.
 
-**On-screen clock continuity:** Part 1 ends counting TRAPPED. Part 2 starts at TRAPPED 00:31:00 and counts at 20× speed, ending around 00:46. Part 3 starts at 00:47:00 (20×) and ends around 01:05. Parts 4/5/6 start at 01:06 / 01:27 / 01:48 (20×); Parts 7/8 at 02:09 / 02:30; Part 9 jumps to 14:00 (morning); Parts 10/11/12 start 14:22 / 14:43 / 15:04. Continue from there (clock base table in `part4.js`).
+**On-screen clock continuity:** Part 1 ends counting TRAPPED. Part 2 starts at TRAPPED 00:31:00 and counts at 20× speed, ending around 00:46. Part 3 starts at 00:47:00 (20×) and ends around 01:05. Parts 4/5/6 start at 01:06 / 01:27 / 01:48 (20×); Parts 7/8 at 02:09 / 02:30; Part 9 jumps to 14:00 (morning); Parts 10/11/12 start 14:22 / 14:43 / 15:04; 13/14/15 start 15:25 / 15:46 / 16:07, frozen at ESCAPED 16:09:21 in Part 15. Continue from there (clock base table in `part4.js`).
 
 ## Video format (follow for every part)
 
@@ -133,7 +135,7 @@ The banner's alt "letters" version uses the Nunito font (Google Fonts), download
 | `mitts-survives/CHANNEL_KIT.md` | Brand, cast, art style, lore, and the original nuke Part 1 script |
 | `mitts-survives/pfp.png` / `pfp.svg` / `pfp_source.py` | Profile picture and its generator |
 | `mitts-survives/cave-series/CAVE_SERIES.md` | 15-part plan, vote paths, Part 1 and Part 2 scripts |
-| `mitts-survives/cave-series/part1_the_storm.mp4` … `part12_flood.mp4` | The finished videos |
+| `mitts-survives/cave-series/part1_the_storm.mp4` … `part15_daylight.mp4` (+ `cave_series_full.mp4`) | The finished videos |
 | `mitts-survives/cave-series/source/` | Video build code (Part 1 at the top level, then `part2/` … `part6/`, `audio_common.py`) |
 | `mitts-survives/youtube/POSTING.md` | YouTube bio, keywords, captions for each part, posting tips |
 | `mitts-survives/youtube/banner.png` (+ source) | Channel banner |
