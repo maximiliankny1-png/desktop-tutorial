@@ -60,7 +60,7 @@ The full plan and scripts are in `mitts-survives/cave-series/CAVE_SERIES.md`. **
 
 **Parts 10–12** (1 Nov 2026, FLOAT assumed): Part 10 "Betrayal" (washed ashore, hypothermia, Theo gone with the lantern and all the food; Biscuit finds something), Part 11 "The Bats" (journal scrap "Don't follow the voice."; breeze; bats; something breathing), Part 12 "Flood" (rising water, ledge, Theo screaming for help). Vote: **SAVE or LEAVE**. No light now: dim green fungus (`fungusSpots()`/`greenDark()` in part10.js).
 
-**Parts 13–15** (2 Nov 2026, SAVE assumed): Part 13 "Theo Again" (Mitts hauls Theo out of the flood; Theo apologizes and returns the food; grey light in a crack), Part 14 "The Chimney" (Biscuit zipped in the hoodie; climbing; a handhold breaks), Part 15 "Daylight" (Theo catches him; out into the rain; 16 hours underground; "You don't know what's down there now, do you?"; pale figures in the city; THE END). **The cave series is finished.** Full landscape YouTube video: `cave-series/cave_series_full.mp4`.
+**Parts 13–15** (2 Nov 2026, SAVE assumed): Part 13 "Theo Again" (Mitts hauls Theo out of the flood; Theo apologizes and returns the food; grey light in a crack), Part 14 "The Chimney" (Biscuit zipped in the hoodie; climbing; a handhold breaks), Part 15 "Daylight" (Theo catches him; out into the rain; 16 hours underground; "You don't know what's down there now, do you?"; pale figures in the city; THE END). **The cave series is finished.** Full landscape YouTube video (13:10): sent to the user, not committed (95 MB); rebuild with `source/compile_series.py`.
 
 **Next:** a new **25-part** series once the user picks the topic (see `STATUS.md`).
 
