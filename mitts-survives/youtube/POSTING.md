@@ -117,6 +117,26 @@ The Cave Is Flooding… And the Thief Is Screaming for Help 😨 | Part 12/15 | 
 
 ---
 
+**Part 13: Theo Again** (no vote)
+```
+He Saved the Man Who Robbed Him 😨 | Part 13/15 | Is that the way out? comment below 👇
+#fyp #stories
+```
+
+**Part 14: The Chimney** (no vote)
+```
+Climbing 50 Feet Up a Chimney… With His Dog in His Hoodie 😨 | Part 14/15 | Would you make it? comment below 👇
+#fyp #stories
+```
+
+**Part 15: Daylight** (finale)
+```
+After 16 Hours Underground… Daylight 😨 | Part 15/15 | What's in the city? comment below 👇
+#fyp #stories
+```
+
+---
+
 ## Posting tips
 - **Playlist / series:** put both parts in a YouTube playlist and a TikTok playlist called **"Trapped in a Cave"** so people binge from Part 1.
 - **Link the parts:** on YouTube Shorts use the "Related video" link to point Part 2 → Part 1 (and later Part 3 → Part 2). On TikTok, reply to the top vote comment on Part 1 with Part 2's link once it's up.

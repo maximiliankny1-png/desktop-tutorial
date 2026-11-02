@@ -1,0 +1,287 @@
+{
+ "total": 61.78301587301587,
+ "part": 13,
+ "voted": "SAVE",
+ "vote": null,
+ "scenes": [
+  {
+   "id": "recap",
+   "start": 0.0,
+   "dur": 7.87,
+   "caps": [
+    {
+     "text": "Last time, the cave flooded.",
+     "start": 0.3,
+     "end": 2.177,
+     "who": null
+    },
+    {
+     "text": "And Theo, the man who",
+     "start": 2.337,
+     "end": 3.728,
+     "who": null
+    },
+    {
+     "text": "stole everything, screamed for help.",
+     "start": 3.728,
+     "end": 6.112,
+     "who": null
+    },
+    {
+     "text": "You voted save.",
+     "start": 6.272,
+     "end": 7.46,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "title13",
+   "start": 7.87,
+   "dur": 2.4,
+   "caps": [],
+   "tip": null
+  },
+  {
+   "id": "reach",
+   "start": 10.27,
+   "dur": 9.812,
+   "caps": [
+    {
+     "text": "Mitts doesn't think.",
+     "start": 0.22,
+     "end": 1.4,
+     "who": null
+    },
+    {
+     "text": "He just moves.",
+     "start": 1.4,
+     "end": 2.225,
+     "who": null
+    },
+    {
+     "text": "He lies flat on the",
+     "start": 2.385,
+     "end": 3.573,
+     "who": null
+    },
+    {
+     "text": "ledge and reaches down into the water.",
+     "start": 3.573,
+     "end": 5.948,
+     "who": null
+    },
+    {
+     "text": "Biscuit growls.",
+     "start": 6.108,
+     "end": 7.023,
+     "who": null
+    },
+    {
+     "text": "But he doesn't let go",
+     "start": 7.023,
+     "end": 8.304,
+     "who": null
+    },
+    {
+     "text": "of Mitts's hoodie.",
+     "start": 8.304,
+     "end": 9.402,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "pull",
+   "start": 20.082,
+   "dur": 10.261,
+   "caps": [
+    {
+     "text": "Theo grabs his mitten.",
+     "start": 0.22,
+     "end": 1.628,
+     "who": null
+    },
+    {
+     "text": "Mitts pulls.",
+     "start": 1.628,
+     "end": 2.396,
+     "who": null
+    },
+    {
+     "text": "The current pulls back harder.",
+     "start": 2.396,
+     "end": 4.316,
+     "who": null
+    },
+    {
+     "text": "Okay.",
+     "start": 4.476,
+     "end": 4.839,
+     "who": null
+    },
+    {
+     "text": "Okay okay okay.",
+     "start": 4.839,
+     "end": 5.928,
+     "who": null
+    },
+    {
+     "text": "Think, Mitts.",
+     "start": 5.928,
+     "end": 6.872,
+     "who": null
+    },
+    {
+     "text": "He jams his sneakers against",
+     "start": 7.032,
+     "end": 8.711,
+     "who": null
+    },
+    {
+     "text": "a rock, and heaves.",
+     "start": 8.711,
+     "end": 9.851,
+     "who": null
+    }
+   ],
+   "tip": "Saving someone? Brace yourself first, so they can't pull you in."
+  },
+  {
+   "id": "saved",
+   "start": 30.343,
+   "dur": 6.899,
+   "caps": [
+    {
+     "text": "Theo flops onto the ledge,",
+     "start": 0.22,
+     "end": 1.956,
+     "who": null
+    },
+    {
+     "text": "coughing up black water.",
+     "start": 1.956,
+     "end": 3.558,
+     "who": null
+    },
+    {
+     "text": "For a long time, nobody says anything.",
+     "start": 3.718,
+     "end": 6.339,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "sorry",
+   "start": 37.242,
+   "dur": 7.407,
+   "caps": [
+    {
+     "text": "I took your food.",
+     "start": 0.22,
+     "end": 1.672,
+     "who": "bm_lewis"
+    },
+    {
+     "text": "I'm sorry.",
+     "start": 1.672,
+     "end": 2.525,
+     "who": "bm_lewis"
+    },
+    {
+     "text": "He pulls the soggy bag",
+     "start": 2.825,
+     "end": 4.149,
+     "who": null
+    },
+    {
+     "text": "out of his coat, and",
+     "start": 4.149,
+     "end": 5.353,
+     "who": null
+    },
+    {
+     "text": "hands it back.",
+     "start": 5.353,
+     "end": 6.195,
+     "who": null
+    },
+    {
+     "text": "Most of it.",
+     "start": 6.195,
+     "end": 6.857,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "crack",
+   "start": 44.649,
+   "dur": 11.45,
+   "caps": [
+    {
+     "text": "When the water drops, Theo",
+     "start": 0.22,
+     "end": 1.785,
+     "who": null
+    },
+    {
+     "text": "points straight up.",
+     "start": 1.785,
+     "end": 2.929,
+     "who": null
+    },
+    {
+     "text": "A crack in the ceiling.",
+     "start": 3.089,
+     "end": 4.648,
+     "who": null
+    },
+    {
+     "text": "And in it, the faintest grey light.",
+     "start": 4.808,
+     "end": 7.182,
+     "who": null
+    },
+    {
+     "text": "Biscuit's tail starts to wag.",
+     "start": 7.342,
+     "end": 9.29,
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "end",
+   "start": 56.099,
+   "dur": 5.684,
+   "caps": [
+    {
+     "text": "Is that the way out?",
+     "start": 0.3,
+     "end": 1.52,
+     "who": null
+    },
+    {
+     "text": "Part fourteen drops later today.",
+     "start": 1.52,
+     "end": 3.471,
+     "who": null
+    },
+    {
+     "text": "Follow, so you don't miss it.",
+     "start": 3.631,
+     "end": 5.274,
+     "who": null
+    }
+   ],
+   "tip": null
+  }
+ ]
+}

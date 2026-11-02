@@ -26,9 +26,9 @@
 | **10** | **Betrayal** | (Vote: FLOAT, assumed.) Mitts floats feet first and washes up on a gravel bank lit by faint green fungus; Biscuit finds him. Hypothermia: wring out, sit on the pack, huddle. Theo, the lantern and all the food are gone. | Biscuit's nose finds something in the gravel. *(No vote: 1st of the 1 Nov batch.)* | Freezing? Huddle, share body heat, get off the cold ground. |
 | **11** | **The Bats** | It's the torn journal scrap: "Don't follow the voice." A breeze; the wet-mitten test shows the way. Thousands of bats pour past; they follow them toward the sky. | The bats are gone, the breeze stops, and something is breathing. *(No vote.)* | Feel for moving air; it points toward an opening. |
 | **12** | **Flood** | The "breathing" is water: rain above floods the cave. Ankles, knees, Biscuit paddling. Go up: they climb onto a ledge and the water stops just below their feet. | Theo screams for help from the water below, clinging to a rock. **Vote: SAVE or LEAVE?** | Flash flood underground? Climb high and wait. |
-| 13 | Theo Again | They find Theo trapped by the flood, injured. Save him or leave him? | Mitts makes his choice (comments vote in Part 12). | Help others only when it doesn't sink you both. |
-| 14 | The Chimney | A narrow vertical shaft with grey light at the top. Mitts climbs with Biscuit zipped inside his hoodie. | A handhold breaks. | Three points of contact when climbing. Always. |
-| 15 | Daylight | They break out onto a hillside: storm over, gray sky, the overgrown city far below. Theo thanks them. | Theo looks at the city: "You don't know what's down there now, do you?" (sets up the next series) | — |
+| **13** | **Theo Again** | (Vote: SAVE, assumed.) Mitts lies flat on the ledge and hauls Theo out of the flood; Theo apologizes and gives back most of the food. | A crack in the ceiling with grey light. *(No vote.)* | Saving someone? Brace yourself first. |
+| **14** | **The Chimney** | A 50-foot chimney. Biscuit zipped in the hoodie, head under Mitts's chin. Theo first, then Mitts; back to one wall, feet to the other. Smell of rain. | A handhold breaks. *(No vote.)* | Three points of contact when climbing. Always. |
+| **15** | **Daylight** | Theo catches his wrist: "Not today." They break out onto a wet hillside in the rain. Sixteen hours underground. Theo: "Thank you. For not leaving me." | Theo: "You don't know what's down there now, do you?" Pale figures move in the city streets. **THE END** (sets up the next series). | Made it out? Warm and dry first, then water, then food. |
 
 ---
 
@@ -174,3 +174,27 @@ Recap → "It's a scrap of paper. A page, torn from the journal. The end of that
 Recap → "It isn't breathing. It's water. Rumbling through the rock. Up above, it's raining hard. And all of that rain is coming down here." → "Water bursts from every crack. Around his ankles. Then his knees. Cold, and fast, and rising. Biscuit is paddling." → 🧤 TIP: Flash flood underground? Climb to the highest point and wait it out. "Okay. Okay okay okay. Think, Mitts. Go up. Always go up." → "He shoves Biscuit onto a ledge, then hauls himself up after him. His mittens slip. He grabs again. The water keeps coming. It reaches the edge of the ledge, and stops. Just below their feet." → "Then, from the dark water below, someone screams." THEO: "Help me! Please!" "It's Theo. Clinging to a rock, his lantern gone dark." → **YOU DECIDE: SAVE / LEAVE** · Part 13 tomorrow: "He stole everything. Do they save him, or leave him?"
 
 **Pinned comment:** `SAVE or LEAVE? Most votes decides Part 13 👇`
+
+---
+
+# 🎬 Parts 13–15: the finale (made 2 Nov 2026; SAVE assumed)
+
+Clock bases: 13 → 15:25, 14 → 15:46, 15 → 16:07; in Part 15 the clock freezes at **ESCAPED 16:09:21** once they're out. Part 15 has its own end card ("THE END · NEW STORY SOON").
+
+## Part 13: "Theo Again" (~62 s)
+**Caption:** `He Saved the Man Who Robbed Him 😨 | Part 13/15 | Is that the way out? comment below 👇 #fyp #stories`
+
+"Last time, the cave flooded. And Theo, the man who stole everything, screamed for help. You voted save." → "Mitts doesn't think. He just moves. He lies flat on the ledge and reaches down into the water. Biscuit growls. But he doesn't let go of Mitts's hoodie." → 🧤 TIP: Saving someone? Brace yourself first, so they can't pull you in. "Theo grabs his mitten. Mitts pulls. The current pulls back harder. Okay. Okay okay okay. Think, Mitts. He jams his sneakers against a rock, and heaves." → "Theo flops onto the ledge, coughing up black water. For a long time, nobody says anything." → THEO: "I took your food. I'm sorry." "He pulls the soggy bag out of his coat, and hands it back. Most of it." → "When the water drops, Theo points straight up. A crack in the ceiling. And in it, the faintest grey light. Biscuit's tail starts to wag." → "Is that the way out? Part fourteen drops later today."
+
+## Part 14: "The Chimney" (~62 s)
+**Caption:** `Climbing 50 Feet Up a Chimney… With His Dog in His Hoodie 😨 | Part 14/15 | Would you make it? comment below 👇 #fyp #stories`
+
+Recap → "It's a chimney. A narrow shaft, straight up. Fifty feet of wet rock. Theo says he's done this before. Mitts doesn't believe him." → "Biscuit can't climb. So Mitts zips him inside his hoodie. Just his head sticks out, under Mitts's chin." → 🧤 TIP: Keep three points of contact. "Theo goes first. Then Mitts. Back against one wall. Feet against the other. Hand. Foot. Hand. Foot. Don't look down. Don't look down." → "Ten feet. Twenty. Thirty. His legs are burning. Biscuit's heart is racing against his chest." → "The grey light gets bigger. He can smell rain. Real rain. Okay. Okay okay okay. Almost there, Mitts." → "Theo's legs disappear over the top. He reaches for the next hold. And it breaks." → "The final part drops later today."
+
+## Part 15: "Daylight" (~63 s, series finale)
+**Caption:** `After 16 Hours Underground… Daylight 😨 | Part 15/15 | What's in the city? comment below 👇 #fyp #stories`
+
+"Last time, halfway up the chimney, a handhold broke." → "A hand catches his wrist." THEO: "Not today." "Theo pulls. Mitts climbs. Biscuit whimpers." → "Mitts claws over the edge, and falls onto wet grass. Daylight. He just lies there, laughing, with rain on his face." → 🧤 TIP: Made it out? Get warm and dry first. Then water. Then food. "Grey sky. Cold rain. The most beautiful thing he's ever seen. Biscuit wriggles out of the hoodie and runs circles in the rain." → "Sixteen hours underground. Mitts and Biscuit survived." → "Theo sits down beside him in the grass, shaking." THEO: "Thank you. For not leaving me." "Then Theo looks down the hill, at the overgrown city." THEO: "You don't know what's down there now, do you?" → "Mitts looks at the city. Something is moving in the streets. Lots of somethings." → THE END: "Mitts survived the cave. But can he survive what's next? Follow, so you don't miss the next story."
+
+## Full series on YouTube
+`cave_series_full.mp4` (landscape 1920×1080, made with `source/compile_series.py`; chapters in `cave_series_full.mp4.chapters.txt`).
