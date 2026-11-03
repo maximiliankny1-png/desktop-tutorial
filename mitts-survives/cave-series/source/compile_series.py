@@ -1,7 +1,8 @@
 """Stitch a finished series into one clean landscape YouTube video.
 
-usage: python3 compile_series.py <series_dir> <out.mp4> [title]
+usage: python3 compile_series.py <series_dir> <out.mp4> [videos_dir]
   series_dir holds partN_*.mp4 and source/timeline.json (Part 1) + source/partN/timeline.json.
+  videos_dir (optional) takes the partN_*.mp4 files from elsewhere, e.g. the cartoon/ restyle.
 
 Per part it keeps the story only: Part 1 from its hook, later parts from their title card
 (a chapter card) to the start of the "end" card, so recaps, "You voted", vote cards and
@@ -12,7 +13,8 @@ itself. Writes <out>.chapters.txt with YouTube chapter timestamps.
 import glob, json, os, re, subprocess, sys
 
 d, out = sys.argv[1], sys.argv[2]
-parts = sorted(glob.glob(os.path.join(d, "part*_*.mp4")), key=lambda f: int(re.search(r"part(\d+)_", f).group(1)))
+vd = sys.argv[3] if len(sys.argv) > 3 else d
+parts = sorted(glob.glob(os.path.join(vd, "part*_*.mp4")), key=lambda f: int(re.search(r"part(\d+)_", f).group(1)))
 segs, chapters, t = [], [], 0.0
 for f in parts:
     n = int(re.search(r"part(\d+)_", f).group(1))
