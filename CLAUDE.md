@@ -17,9 +17,9 @@ The user is the channel owner. They write short, casual messages and want finish
 ## Characters (keep consistent)
 
 - **MITTS:** about 24, anxious overthinker, weirdly calm under pressure because he's watched every survival video ever made.
-  - **Look:** simple stick-figure style with a round white head, a dot eye and a small mouth, usually in **side profile, not facing the camera**. Front view is only for the banner.
+  - **Look:** stick figure in **side profile** with a big round white head, a big cartoon eye and an expressive mouth (cartoon style, see below). Front view is only for the banner.
   - **Outfit:** red headband tied at the back with fluttering tails, olive zip-up hoodie with drawstrings and a pocket, blue jeans, dark sneakers, and small yellow mittens (his grandma knit them).
-  - **Proportions:** normal, not a giant head on a tiny body.
+  - **Proportions:** cartoon: an oversized round head (since 3 Nov 2026; the old "normal proportions" rule is retired).
   - **Catchphrase:** "Okay. Okay okay okay. Think, Mitts."
 - **BISCUIT:** small brown rescue dog with a floppy ear, a wagging tail and a red collar with a gold "B" tag.
   - **Look:** cute and tidy, not scruffy.
@@ -62,7 +62,7 @@ The full plan and scripts are in `mitts-survives/cave-series/CAVE_SERIES.md`. **
 
 **Parts 13–15** (2 Nov 2026, SAVE assumed): Part 13 "Theo Again" (Mitts hauls Theo out of the flood; Theo apologizes and returns the food; grey light in a crack), Part 14 "The Chimney" (Biscuit zipped in the hoodie; climbing; a handhold breaks), Part 15 "Daylight" (Theo catches him; out into the rain; 16 hours underground; "You don't know what's down there now, do you?"; pale figures in the city; THE END). **The cave series is finished.** Full landscape YouTube video (13:10): sent to the user, not committed (95 MB); rebuild with `source/compile_series.py`.
 
-**Next:** a new **25-part** series once the user picks the topic (see `STATUS.md`).
+**Next:** a new **25-part** series in the cartoon style, once the user picks the topic and asks for it (see `STATUS.md`).
 
 **Rest of the guide (in `CAVE_SERIES.md`):**
 4. Water
@@ -140,9 +140,11 @@ The banner's alt "letters" version uses the Nunito font (Google Fonts), download
 | `mitts-survives/youtube/POSTING.md` | YouTube bio, keywords, captions for each part, posting tips |
 | `mitts-survives/youtube/banner.png` (+ source) | Channel banner |
 
-## Cartoon restyle (3 Nov 2026)
+## Art style: cartoon (default from 3 Nov 2026)
 
-The user sent a style reference (a TikTok cartoon: thick bold outlines, flat vivid colours, big round heads, big expressive eyes) and asked for the full cave series in that style, keeping all content the same. `source/cartoon.js` redraws Mitts, Biscuit and Theo (bigger heads, big white eyes with pupils, open cartoon mouths) and post-processes every frame (outlines ×1.45, flatter rock texture, more saturated colour). `source/render_cartoon.js <partDir> <original.mp4> <out.mp4>` re-renders a part with it and reuses the original audio; the restyled parts go to `cave-series/cartoon/` (git-ignored, ~180 MB), and `compile_series.py <series_dir> <out> cartoon/` builds the full landscape video from them. This overrides the old "normal proportions, dot eye" rule **for the restyled video**; ask the user whether new series should use the cartoon style too.
+The user sent a style reference (a TikTok cartoon: thick bold outlines, flat vivid colours, big round heads, big expressive eyes) and said **"use this style from now on."** `source/cartoon.js` is the style: it redraws Mitts, Biscuit and Theo (bigger round heads, big white eyes with pupils and highlights, open cartoon mouths, brows) and post-processes every frame (outlines ×1.45, flatter rock texture, more saturated colour). **Every new video must be rendered with it** (inject `cartoon.js` after `scene.html` loads, as `source/render_cartoon.js` does, or fold it into the new series' drawing code). This **replaces** the old "normal proportions, dot eye" look in the character notes above; outfits and identities stay the same. Don't copy anything from the reference except the style.
+
+The whole cave series was re-rendered in this style: `render_cartoon.js <partDir> <original.mp4> <out.mp4>` (reuses each part's audio) → `cave-series/cartoon/` (git-ignored, ~180 MB), and `compile_series.py <series_dir> <out> cartoon/` → the full landscape cartoon video (13:10, sent to the user 3 Nov).
 
 ## Feedback history (what the user liked and rejected)
 
@@ -152,9 +154,9 @@ The user sent a style reference (a TikTok cartoon: thick bold outlines, flat viv
 - **Retention:** they wanted the clock on screen.
 - **Banner:** they rejected a text-heavy banner and the cave banner; they want it like Beanie's channel banner, uncropped on mobile.
 
-## Daily production
+## No schedule (since 3 Nov 2026)
 
-A daily scheduled task (08:43 Sofia) builds 3 parts, sends all of them to the user at 10:00, then sends reminder-only push notifications at 13:00/17:00/20:00 Sofia (see STATUS.md). **`mitts-survives/STATUS.md` is the source of truth** for the next part, the vote log, the series length (15 for the cave series, **25 for every later series**) and the next-series topic. Read it first and keep it updated. When a series ends, also make the full landscape YouTube compilation with `source/compile_series.py` (see STATUS.md).
+The user cancelled the daily routine: **don't auto-create videos, don't schedule anything, and don't send push notifications.** Only make videos when the user asks in chat, and send them with `SendUserFile` plus captions. `mitts-survives/STATUS.md` still tracks the next part, the vote log, the series length (**25 parts** for every series after the cave one) and the next-series topic. When a series ends, still make the full landscape YouTube video with `source/compile_series.py`.
 
 ## Posting: the user posts manually (no Metricool)
 
