@@ -140,6 +140,10 @@ The banner's alt "letters" version uses the Nunito font (Google Fonts), download
 | `mitts-survives/youtube/POSTING.md` | YouTube bio, keywords, captions for each part, posting tips |
 | `mitts-survives/youtube/banner.png` (+ source) | Channel banner |
 
+## Cartoon restyle (3 Nov 2026)
+
+The user sent a style reference (a TikTok cartoon: thick bold outlines, flat vivid colours, big round heads, big expressive eyes) and asked for the full cave series in that style, keeping all content the same. `source/cartoon.js` redraws Mitts, Biscuit and Theo (bigger heads, big white eyes with pupils, open cartoon mouths) and post-processes every frame (outlines ×1.45, flatter rock texture, more saturated colour). `source/render_cartoon.js <partDir> <original.mp4> <out.mp4>` re-renders a part with it and reuses the original audio; the restyled parts go to `cave-series/cartoon/` (git-ignored, ~180 MB), and `compile_series.py <series_dir> <out> cartoon/` builds the full landscape video from them. This overrides the old "normal proportions, dot eye" rule **for the restyled video**; ask the user whether new series should use the cartoon style too.
+
 ## Feedback history (what the user liked and rejected)
 
 - **Profile picture:** they rejected minimalist, then too dramatic (a nuke-explosion portrait). Settled on the Beanie-like simple stick figure in profile, with the headband, the clothes and a cute Biscuit sitting close, in a bright overgrown city with a grey, foggy sky.
