@@ -163,3 +163,10 @@ The user cancelled the daily routine: **don't auto-create videos, don't schedule
 **Don't auto-post or schedule anything.** On 30 Oct 2026 the user said: "Don't auto post. There's no engagement. Delete metricool and send me the vids." Deliver each finished video with `SendUserFile` plus its caption (format above) and let the user post it themselves.
 
 History: Parts 3 and 4 were auto-posted via Metricool (brand `7737790`). Parts 5 and 6 were switched to Metricool drafts (the Metricool tools can't delete posts) and were never published.
+
+## Animation skills (installed 4 Nov 2026)
+
+Six skills from `artemnovitckii/claude-animation-skills` (MIT, code reviewed: no hidden network or credential use) are in `.claude/skills/` and load in every session: `/stick-figure`, `/zach-d-films`, `/graph`, `/map-route`, `/breakdown`, `/minimalistic-graphics`. Their shared kit is in `.claude/kit/` (the skills find it at `<skill>/../../kit`).
+- **`/stick-figure` is the useful one for Mitts:** a canvas engine with big-head cartoon stick people, thick ink outlines, whip transitions and shot-by-shot timing (`engine/template/web/chars.js` `drawStick`, `env.js`, `main.js`). Mine it for rigs, transitions and camera moves for the next 25-part series. **Our channel rules still win:** Mitts/Biscuit designs, `am_michael` voice with the resample pitch trick, our caption format, clock, vote card.
+- **Cloud sessions:** don't run `kit/setup.sh` (it runs `playwright install`). The preinstalled Playwright works as is: run `node .claude/skills/stick-figure/engine/tools/render.js stills 1.5,9` from a reel folder without setting `NODE_PATH` (tested 4 Nov). `make.sh` wants `kit/.venv`; for a full build, make it with `python3 -m venv --system-site-packages .claude/kit/.venv` after the usual pip installs, plus `sherpa-onnx` and the Parakeet model in `.claude/kit/models/` for word timings (or time captions with faster-whisper instead).
+- The quick skills (`/graph` etc.) render through HyperFrames via `npx`, which needs network on first run.
