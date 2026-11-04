@@ -95,15 +95,9 @@ function person(ctx, o) {
     line(ctx, .06, tTop + .03, .065, tTop + .11, .007, '#E6E2D4');
     ctx.fillStyle = L.torso2; ctx.fillRect(-tw / 2, tBot - .035, tw, .04); // hem band
   }
-  if (kind === 'pale' || kind === 'theo') { // ragged hem + rips
-    ctx.fillStyle = 'rgba(0,0,0,.18)'; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(-.06 + i * .05, tTop + .1 + i * .05); ctx.lineTo(-.03 + i * .05, tTop + .14 + i * .05); ctx.lineTo(-.07 + i * .05, tTop + .16 + i * .05); ctx.fill(); }
-  }
   if (kind === 'okafor') { ctx.fillStyle = '#e8d9b0'; for (let i = 0; i < 3; i++) { circle(ctx, .07, tTop + .07 + i * .07, .012); ctx.fill(); } }
   ctx.restore();
   torso(); fillStroke(ctx, null, .016);
-  if (kind === 'pale' || kind === 'theo') { // jagged hem
-    ctx.beginPath(); ctx.moveTo(-tw / 2, tBot - .01); for (let i = 0; i <= 6; i++) ctx.lineTo(-tw / 2 + i * tw / 6, tBot + (i % 2 ? .035 : -.005)); ctx.lineTo(tw / 2, tBot - .01); fillStroke(ctx, L.torso, .012);
-  }
   if (kind === 'mitts') { // hood on the back of the neck
     ctx.beginPath(); ctx.moveTo(-.1, tTop + .06); ctx.quadraticCurveTo(-.13, tTop - .05, -.03, tTop - .04); ctx.quadraticCurveTo(-.01, tTop + .01, -.05, tTop + .07); ctx.closePath(); fillStroke(ctx, L.torso2, .013);
   }

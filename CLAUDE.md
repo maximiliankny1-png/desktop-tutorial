@@ -160,6 +160,7 @@ The whole cave series was re-rendered in this style: `render_cartoon.js <partDir
 - **Voice:** they rejected the robotic Piper voice and a monotone read; they want quick, clear and engaging. The phase-vocoder version came out "broken".
 - **Retention:** they wanted the clock on screen.
 - **Proportions (4 Nov):** in Dead City Part 1 v1 the zombies were much bigger than the people, cars were toy-sized, and the hill slide had everyone floating in the air. The user asked to fix it and to always check for this kind of mistake (see the checklist under Video format).
+- **Clean shapes (4 Nov):** the user called small dark triangles on the zombie/Theo shirts (rip marks + a zigzag hem) "rendering errors". Keep clothes as clean flat shapes, with no tiny decorative bits that look like glitches at phone size.
 - **Banner:** they rejected a text-heavy banner and the cave banner; they want it like Beanie's channel banner, uncropped on mobile.
 
 ## No schedule (since 3 Nov 2026)
