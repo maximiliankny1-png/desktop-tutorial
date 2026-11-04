@@ -58,13 +58,18 @@ function person(ctx, o) {
   const armPts = k => { const a = arms[k]; if (a.ik) { const [a1, a2] = ik(1, shX, shY, a.ik[0], a.ik[1], A1, A2, a.bend || -1); return seg2(shX, shY, a1, a2, A1, A2); } return seg2(shX, shY, a[0], a[1], A1, A2); };
   const legPts = k => seg2(hipX, hipY, legs[k][0], legs[k][1], L1, L2);
   const drawLeg = (k, col) => {
-    const p = legPts(k); limb(ctx, p.slice(0, 3), .062, col);
-    if (kind === 'pale') { ellipse(ctx, p[2][0] + .025, p[2][1] + .006, .045, .022, 0); fillStroke(ctx, L.shoe, .013); }
-    else {
-      ctx.save(); ctx.translate(p[2][0], p[2][1]); ctx.rotate(clamp(p[3], -1.2, 1.2) * .25);
-      rrect(ctx, -.035, -.03, .1, .045, .02); fillStroke(ctx, L.shoe, .014);
-      line(ctx, -.03, .01, .06, .01, .006, '#6A6A72'); ctx.restore();
+    const p = legPts(k), b = p[3];
+    // the leg stops at the ankle, inside the shoe, so its round end never pokes out under the sole
+    const ankle = [p[2][0] - Math.sin(b) * .045, p[2][1] - Math.cos(b) * .045];
+    limb(ctx, [p[0], p[1], ankle], .062, col);
+    ctx.save(); ctx.translate(p[2][0], p[2][1]); ctx.rotate(clamp(b, -1.6, 1.6) * .6);
+    if (kind === 'pale') { // bare grey foot, big enough to cover the ankle
+      ctx.beginPath(); ctx.moveTo(-.05, .006); ctx.lineTo(-.05, -.045); ctx.quadraticCurveTo(-.05, -.07, -.02, -.07); ctx.lineTo(.02, -.06); ctx.quadraticCurveTo(.085, -.03, .085, -.005); ctx.quadraticCurveTo(.085, .006, .07, .006); ctx.closePath(); fillStroke(ctx, L.shoe, .014);
+    } else {
+      ctx.beginPath(); ctx.moveTo(-.052, .008); ctx.lineTo(-.052, -.05); ctx.quadraticCurveTo(-.052, -.072, -.025, -.072); ctx.lineTo(.015, -.068); ctx.quadraticCurveTo(.03, -.04, .06, -.035); ctx.quadraticCurveTo(.09, -.03, .09, -.005); ctx.quadraticCurveTo(.09, .008, .075, .008); ctx.closePath(); fillStroke(ctx, L.shoe, .014);
+      line(ctx, -.045, -.004, .08, -.004, .007, '#6A6A72');
     }
+    ctx.restore();
   };
   const drawArm = (k, col, front) => {
     const p = armPts(k); limb(ctx, p.slice(0, 3), .052, col);

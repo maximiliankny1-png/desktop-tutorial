@@ -270,18 +270,18 @@ scene('descend', [
     fog(ctx, 1250, 200, .6, '#d6b8a2');
     applyCam(ctx, cam, 1);
     path(ctx, [[-900, 500], [1600, 1900], [1600, 3000], [-900, 3000]]); fillStroke(ctx, '#6a5a44', 7);
-    const R = rng(4); for (let i = 0; i < 30; i++) { ellipse(ctx, -300 + R() * 2000, 700 + R() * 1600, 40 + R() * 50, 12, .5); ctx.fillStyle = R() < .5 ? '#5a4a36' : '#7a6a50'; ctx.fill(); }
+    const R = rng(4); for (let i = 0; i < 40; i++) { const mx = -300 + R() * 2000, my = 500 + (mx + 900) * .56 + 45 + R() * 1300; ellipse(ctx, mx, my, 40 + R() * 50, 12, Math.atan(.56)); ctx.fillStyle = R() < .5 ? '#5a4a36' : '#7a6a50'; ctx.fill(); } // mud patches only ON the slope
     // the slope surface: y = 500 + (x + 900) * .56 ; everyone sits/runs ON it
     const slopeY = x => 500 + (x + 900) * .56, ANG = Math.atan(.56);
     const xAt = k => lerp(-150, 1300, k);
     const S = 420;
     const slider = (k, kind, i) => {
       const x = xAt(clamp(k)), y = slopeY(x);
-      ctx.save(); ctx.translate(x, y); ctx.rotate(ANG);
+      ctx.save(); ctx.translate(x, y); ctx.rotate(ANG); ctx.translate(0, -.045 * S); // lift by half a leg so legs rest ON the slope
       // sitting slide: legs straight out along the ground, leaning back, arms up for balance
       person(ctx, { kind, x: 0, y: 0, s: S, t, shadow: false, backpack: kind === 'mitts', lean: -.35, pose: { legs: { B: [1.5, 0], F: [1.45, 0] }, arms: { B: [2.5, .3], F: [2.3 + Math.sin(t * 9) * .2, .3] } }, face: { eye: 'wide', mouth: kind === 'mitts' ? 'o' : 'teeth' } });
       ctx.restore();
-      puff(ctx, x + Math.cos(ANG) * S * .45, y + Math.sin(ANG) * S * .45 - 10, 55, t, '#7a6a50', i + 3, .9);
+      { const fx = x + Math.cos(ANG) * S * .45; puff(ctx, fx, slopeY(fx) - 22, 42, t, '#7a6a50', i + 3, .9); } // spray sits on the ground at his feet
     };
     slider(p - .07, 'theo', 0); slider(p, 'mitts', 1);
     const bx = xAt(clamp(p - .14)); ctx.save(); ctx.translate(bx, slopeY(bx)); ctx.rotate(ANG);
