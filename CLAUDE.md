@@ -31,7 +31,13 @@ The user is the channel owner. They write short, casual messages and want finish
 
 1,204 days after the bomb. The world is quiet, green and dangerous: overgrown, foggy and grey-skied. The nuke was the origin event (an early script in `CHANNEL_KIT.md`).
 
-## Current series: Trapped in a Cave (15 parts)
+## Current series: Dead City (7 parts, 2–3 min each)
+
+The user asked on 4 Nov 2026 for a zombie series in the city, picking up from the cave finale: **7 episodes of 2–3 minutes** (this overrides the 25-part / 60–70 s defaults for this series), made with the new animation skills (`/stick-figure`) plus a map (`/map-route`). Plan, rules of "the Pale" (zombies: see badly, hear everything, faster in the dark), captions and build notes: `mitts-survives/dead-city/DEAD_CITY.md`. Goal: Mrs. Okafor's basement, 3.1 km across the city, before dark (clock widget counts **DARK IN**).
+- **Part 1 "The Streets"** (4 Nov, 2:32): vote **RUN or HIDE**. Sent to the user; the mp4 is committed at `dead-city/part1_the_streets.mp4`.
+- **Engine:** `dead-city/source/` (canvas engine adapted from the `/stick-figure` skill). Mitts stays in **side profile** (`person({kind:'mitts'})` in `engine/cast.js`, same outfit and colours as before), Biscuit `biscuit()`, Theo `kind:'theo'`, zombies `kind:'pale'`, Mrs. Okafor `kind:'okafor'` (white head, grey bun, round glasses, maroon cardigan). Captions are word-timed (faster-whisper), lowercase Poppins Bold; Theo's lines in pale italic quotes. Audio rules unchanged (`am_michael`, resample pitch trick, whole sentences).
+
+## Previous series: Trapped in a Cave (15 parts)
 
 The full plan and scripts are in `mitts-survives/cave-series/CAVE_SERIES.md`. **Every part ends with a viewer vote**, and the next part opens with a recap saying "You voted X".
 

@@ -135,6 +135,14 @@ After 16 Hours Underground… Daylight 😨 | Part 15/15 | What's in the city? c
 #fyp #stories
 ```
 
+### Dead City (7 parts)
+
+**Part 1: The Streets** (vote)
+```
+They Escaped the Cave… Into a City Full of Zombies 😨 | Part 1/7 | RUN or HIDE? comment below 👇
+#fyp #stories
+```
+
 ---
 
 ## Posting tips
