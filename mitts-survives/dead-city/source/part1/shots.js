@@ -19,6 +19,11 @@ const RATE = 39 * 60 / TL.scenes.find(s => s.id === 'made').start;
 const CLOCK = t => ({ label: 'DARK IN', secs: 59 * 60 - t * RATE });
 window.CLOCK_PULSE = t => { const c = TL.scenes.find(s => s.id === 'clock'), m = TL.scenes.find(s => s.id === 'made'); return Math.max(kf(t - c.start, [[0, 0], [.3, 1], [1.6, 0]]), kf(t - m.start, [[0, 0], [.3, 1], [2, 0]])); };
 const duskAt = t => clamp(t / TL.total) * .9;
+// WORLD SCALE (keep everything in proportion): for a person s px tall on a ground line,
+// a car is s*CAR_K, Biscuit s*DOG_K, the Pale are people (same s), a door ~1.15 s, a lamppost ~3 s.
+// Things further back stand higher on screen and get smaller (ROAD(y) gives the person size at ground y).
+const CAR_K = .004, DOG_K = .42;
+const ROAD = y => 330 * (y - 700) / 700;
 
 // ---------- reusable setups ----------
 function hillBG(ctx, t, cam, o = {}) {
@@ -29,8 +34,8 @@ function hillBG(ctx, t, cam, o = {}) {
   if (o.crowd) crowd(ctx, 60, 500, 1700, 1130, 1160, 14, 20, t, 3, '#7c827d');
   fog(ctx, 1080, 180, .7, '#d5d8d3');
   applyCam(ctx, cam, .55);
-  path(ctx, [[-700, 900], [-300, 760], [-60, 700], [160, 760], [260, 900], [200, 1300], [-700, 1300]]); fillStroke(ctx, '#6d6e6a', 6); // rock
-  ellipse(ctx, 40, 920, 120, 150); ctx.fillStyle = '#121214'; ctx.fill(); line(ctx, -80, 900, 160, 900, 0);
+  path(ctx, [[-800, 800], [-350, 560], [-40, 480], [240, 560], [380, 800], [320, 1300], [-800, 1300]]); fillStroke(ctx, '#6d6e6a', 6); // rock
+  ellipse(ctx, 20, 960, 190, 330); ctx.fillStyle = '#121214'; ctx.fill(); line(ctx, -80, 900, 160, 900, 0);
   applyCam(ctx, cam, 1);
   grassHill(ctx, [[-900, 1200], [-200, 1170], [700, 1185], [1100, 1260], [1700, 1500], [1700, 2600], [-900, 2600]]);
   for (let i = 0; i < 9; i++) weeds(ctx, -200 + i * 150, 1180 + (i > 5 ? (i - 5) * 25 : 0), 1, i + 3);
@@ -150,7 +155,7 @@ scene('clock', [
     const k = clamp(lt / d);
     streetBG(ctx, t, cam, { seed: 17, near: false, dusk: .35 + k * .2, sun: [700, 520 + k * 200, 85] });
     applyCam(ctx, cam, 1);
-    trio(ctx, t, 150, 1580, 300, { mittsFace: { look: [.6, -.5], mouth: 'o' } });
+    trio(ctx, t, 140, 1250, ROAD(1250), { mittsFace: { look: [.6, -.5], mouth: 'o' } });
   }],
   [1, (ctx, lt, t, d) => {
     const cam = cam0(t, 540, 960, 1.1 + lt * .04, 3);
@@ -201,10 +206,10 @@ function sepia(ctx, label) {
 }
 function porch(ctx, t) {
   ctx.fillStyle = '#c9c2b0'; ctx.fillRect(-600, -2000, 2400, 4000);
-  rrect(ctx, 120, 300, 840, 950, 10); fillStroke(ctx, '#b98a64', 8); // house front
-  for (let i = 0; i < 12; i++) line(ctx, 124, 340 + i * 76, 956, 340 + i * 76, 4, 'rgba(60,40,30,.35)');
-  rrect(ctx, 600, 680, 230, 570, 12); fillStroke(ctx, '#5b3a2a', 8); circle(ctx, 800, 980, 14); fillStroke(ctx, '#e0b13a', 4);
-  rrect(ctx, 200, 520, 280, 230, 10); fillStroke(ctx, '#8fb4c9', 8); line(ctx, 340, 520, 340, 750, 6); line(ctx, 200, 635, 480, 635, 6);
+  rrect(ctx, 60, 120, 960, 1130, 10); fillStroke(ctx, '#b98a64', 8); // house front
+  for (let i = 0; i < 14; i++) line(ctx, 64, 160 + i * 76, 1016, 160 + i * 76, 4, 'rgba(60,40,30,.35)');
+  rrect(ctx, 560, 420, 340, 830, 12); fillStroke(ctx, '#5b3a2a', 8); circle(ctx, 860, 850, 16); fillStroke(ctx, '#e0b13a', 4);
+  rrect(ctx, 130, 380, 320, 300, 10); fillStroke(ctx, '#8fb4c9', 8); line(ctx, 290, 380, 290, 680, 6); line(ctx, 130, 530, 450, 530, 6);
   ctx.fillStyle = '#8a8478'; ctx.fillRect(-600, 1250, 2400, 900); line(ctx, -600, 1250, 1800, 1250, 6);
   for (let i = 0; i < 5; i++) weeds(ctx, 150 + i * 190, 1252, .9, i + 40);
 }
@@ -224,8 +229,8 @@ scene('okafor', [
     const cam = cam0(t, 540, 960, 1.02 + lt * .02, 2);
     applyCam(ctx, cam, 1); porch(ctx, t);
     const cross = clamp((lt - .5) / .3);
-    person(ctx, { kind: 'okafor', x: 430, y: 1250, s: 720, t, pose: { legs: STAND.legs, arms: { B: [lerp(.1, 1.3, cross), lerp(.3, 2.2, cross)], F: [lerp(.1, 1.2, cross), lerp(.3, 2.3, cross)] } }, face: { eye: 'normal', look: [.5, 0], mouth: lt > 1.6 ? 'smile' : 'flat', browAng: .25 } });
-    person(ctx, { kind: 'mitts', x: 880, y: 1250, s: 520, flip: -1, t, pose: { legs: STAND.legs, arms: { B: [.1, .3], F: [2.6 + Math.sin(t * 10) * .25, .3] } }, face: { mouth: 'smile', look: [.5, -.2] } });
+    person(ctx, { kind: 'okafor', x: 330, y: 1250, s: 700, t, pose: { legs: STAND.legs, arms: { B: [lerp(.1, 1.3, cross), lerp(.3, 2.2, cross)], F: [lerp(.1, 1.2, cross), lerp(.3, 2.3, cross)] } }, face: { eye: 'normal', look: [.5, 0], mouth: lt > 1.6 ? 'smile' : 'flat', browAng: .25 } });
+    person(ctx, { kind: 'mitts', x: 760, y: 1250, s: 700, flip: -1, t, pose: { legs: STAND.legs, arms: { B: [.1, .3], F: [2.6 + Math.sin(t * 10) * .25, .3] } }, face: { mouth: 'smile', look: [.5, -.2] } });
     sepia(ctx, 'BEFORE');
     const tag = k => { const kk = backOut(clamp(k)); return kk; };
     [['70 YEARS OLD', 1.0, 230], ['TOUGH AS NAILS', 2.0, 350]].forEach(([s, at, y]) => { const k = tag((lt - at) / .3); if (k > 0) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(560, y); ctx.scale(k, k); ctx.rotate(-.04); rrect(ctx, -250, -45, 500, 90, 18); fillStroke(ctx, '#fff', 6); text(ctx, s, 0, 2, 50, '#111', '#111', 0); ctx.restore(); } });
@@ -266,39 +271,45 @@ scene('descend', [
     applyCam(ctx, cam, 1);
     path(ctx, [[-900, 500], [1600, 1900], [1600, 3000], [-900, 3000]]); fillStroke(ctx, '#6a5a44', 7);
     const R = rng(4); for (let i = 0; i < 30; i++) { ellipse(ctx, -300 + R() * 2000, 700 + R() * 1600, 40 + R() * 50, 12, .5); ctx.fillStyle = R() < .5 ? '#5a4a36' : '#7a6a50'; ctx.fill(); }
-    const pos = k => [lerp(-100, 1250, k), lerp(560, 1360, k)];
-    [[p - .06, 'theo'], [p, 'mitts']].forEach(([k, kind], i) => {
-      const [x, y] = pos(clamp(k));
-      ctx.save(); ctx.translate(x, y); ctx.rotate(.5);
-      person(ctx, { kind, x: 0, y: 0, s: 420, t, shadow: false, backpack: kind === 'mitts', pose: { legs: { B: [1.3, -.3], F: [1.5, -.2] }, arms: { B: [2.6, .3], F: [2.4 + Math.sin(t * 9) * .2, .3] } }, face: { eye: 'wide', mouth: kind === 'mitts' ? 'o' : 'teeth' } });
+    // the slope surface: y = 500 + (x + 900) * .56 ; everyone sits/runs ON it
+    const slopeY = x => 500 + (x + 900) * .56, ANG = Math.atan(.56);
+    const xAt = k => lerp(-150, 1300, k);
+    const S = 420;
+    const slider = (k, kind, i) => {
+      const x = xAt(clamp(k)), y = slopeY(x);
+      ctx.save(); ctx.translate(x, y); ctx.rotate(ANG);
+      // sitting slide: legs straight out along the ground, leaning back, arms up for balance
+      person(ctx, { kind, x: 0, y: 0, s: S, t, shadow: false, backpack: kind === 'mitts', lean: -.35, pose: { legs: { B: [1.5, 0], F: [1.45, 0] }, arms: { B: [2.5, .3], F: [2.3 + Math.sin(t * 9) * .2, .3] } }, face: { eye: 'wide', mouth: kind === 'mitts' ? 'o' : 'teeth' } });
       ctx.restore();
-      puff(ctx, x - 90, y + 30, 60, t, '#7a6a50', i + 3, .9);
-    });
-    const [bx, by] = pos(clamp(p - .12)); biscuit(ctx, { x: bx, y: by + 40, s: 160, t, walk: 1, phase: t * 14, tongue: true, shadow: false });
+      puff(ctx, x + Math.cos(ANG) * S * .45, y + Math.sin(ANG) * S * .45 - 10, 55, t, '#7a6a50', i + 3, .9);
+    };
+    slider(p - .07, 'theo', 0); slider(p, 'mitts', 1);
+    const bx = xAt(clamp(p - .14)); ctx.save(); ctx.translate(bx, slopeY(bx)); ctx.rotate(ANG);
+    biscuit(ctx, { x: 0, y: 0, s: S * DOG_K, t, walk: 1, phase: t * 14, tongue: true, shadow: false }); ctx.restore();
   }],
   [1, (ctx, lt, t, d) => {
     const cam = cam0(t, 540 + lt * 20, 960, 1.0, 2);
     streetBG(ctx, t, cam, { seed: 23, dusk: .5 });
     applyCam(ctx, cam, 1);
-    streetCars(ctx, 1050, [[60, 210, .9, '#7c4a3a', 1, 1], [900, 260, 1.0, '#4c6278', -1, 2]]);
-    lamppost(ctx, 780, 1120, 520, 30);
-    trio(ctx, t, 120 + lt * 70, 1260, 300, { walk: .9, mittsFace: { look: [.6, 0] } });
+    streetCars(ctx, 1050, [[-40, 170, ROAD(1220) * CAR_K, '#7c4a3a', 1, 1], [980, 230, ROAD(1280) * CAR_K, '#4c6278', -1, 2]]);
+    lamppost(ctx, 700, 1150, 900, 30);
+    trio(ctx, t, 140 + lt * 70, 1300, ROAD(1300), { walk: .9, mittsFace: { look: [.6, 0] } });
   }, 'whip'],
 ]);
 
 // ===== JINGLE =====
-function quietStreet(ctx, t, cam, dusk = .55) { streetBG(ctx, t, cam, { seed: 25, dusk }); applyCam(ctx, cam, 1); streetCars(ctx, 1050, [[-60, 230, .95, '#6a5a4a', 1, 5], [1150, 250, 1.0, '#4c6278', -1, 6]]); }
+function quietStreet(ctx, t, cam, dusk = .55, cars = true) { streetBG(ctx, t, cam, { seed: 25, dusk }); applyCam(ctx, cam, 1); if (cars) streetCars(ctx, 1050, [[-120, 160, ROAD(1210) * CAR_K, '#6a5a4a', 1, 5], [1250, 190, ROAD(1240) * CAR_K, '#4c6278', -1, 6]]); }
 scene('jingle', [
   [0, (ctx, lt, t, d) => {
     const cam = cam0(t, 540, 1080, 1.1, 2);
-    quietStreet(ctx, t, cam);
+    quietStreet(ctx, t, cam, .55, false);
     biscuit(ctx, { x: 400 + lt * 60, y: 1300, s: 460, t, walk: 1, phase: t * 9, tongue: true });
     const jk = clamp((lt - .5) / .2) * clamp((d - lt) / .3);
     if (jk > 0) { ctx.save(); ctx.globalAlpha = jk; for (let i = 0; i < 3; i++) { const a = -1 + i * .5; line(ctx, 610 + lt * 60 + Math.cos(a) * 90, 1080 + Math.sin(a) * 90, 610 + lt * 60 + Math.cos(a) * 140, 1080 + Math.sin(a) * 140, 9, '#fff'); } ctx.restore(); }
   }],
   [1, (ctx, lt, t, d) => {
     const cam = cam0(t, 540, 960, 1.0, 2);
-    quietStreet(ctx, t, cam);
+    quietStreet(ctx, t, cam, .55, false);
     overlay(ctx, '#000', .25);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     const s = 2300 + lt * 120; biscuit(ctx, { x: 540 - .37 * s, y: 960 + .47 * s - .06 * s, s, t, shadow: false });
@@ -308,29 +319,29 @@ scene('jingle', [
     const cam = cam0(t, 540, 960, 1.05 + lt * .05, 2);
     quietStreet(ctx, t, cam);
     const turn = lt > .8;
-    person(ctx, { kind: 'pale', seed: 1, x: 760, y: 1250, s: 620, flip: turn ? -1 : 1, t, tilt: turn ? -.2 : .1, pose: STAND, face: { open: turn ? .7 : .2 } });
-    trio(ctx, t, 60, 1290, 250, { scared: true, mittsFace: { eye: 'wide', look: [.9, 0], mouth: 'o' } });
+    person(ctx, { kind: 'pale', seed: 1, x: 820, y: 1210, s: ROAD(1210), flip: turn ? -1 : 1, t, tilt: turn ? -.2 : .1, pose: STAND, face: { open: turn ? .7 : .2 } });
+    trio(ctx, t, 90, 1330, ROAD(1330), { scared: true, mittsFace: { eye: 'wide', look: [.9, 0], mouth: 'o' } });
   }],
   [3, (ctx, lt, t, d) => {
     const cam = cam0(t, 420, 1000, 1.25, 0);
-    quietStreet(ctx, t, cam);
+    quietStreet(ctx, t, cam, .55, false);
     trio(ctx, t, 240, 1260, 470, { scared: true, mittsFace: { eye: 'wide', look: [.9, 0], mouth: 'wobble', sweat: 1 }, theoFace: { eye: 'wide', mouth: 'o' }, dog: { eye: 'wide', wag: 0, tongue: false } });
     const hb = Math.pow(Math.max(0, Math.sin(t * 7.4)), 8);
     overlay(ctx, '#3a0c10', .12 + hb * .25); overlay(ctx, '#7090b0', .12, 'color');
   }],
   [4, (ctx, lt, t, d) => {
     const cam = cam0(t, 540, 1050, 1.0 + lt * .04, 2);
-    quietStreet(ctx, t, cam);
+    quietStreet(ctx, t, cam, .55, false);
     const step = kf(lt, [[d * .55, 0], [d * .8, 1]]);
-    person(ctx, { kind: 'pale', seed: 1, x: 860 - step * 120, y: 1720, s: 1150, flip: -1, t, lean: .15, pose: { legs: { B: [-.2 + step * .3, -.1], F: [.25 - step * .2, -.1] }, arms: { B: [.9, .3], F: [1.0, .3] } }, face: { open: .3 } });
-    for (let i = 0; i < 3; i++) { const a = lt * 6 + i * 2; ctx.save(); ctx.globalAlpha = .6 * (1 - ((a % 2) / 2)); line(ctx, 1060 - (a % 2) * 50 - step * 120, 760 + i * 30, 1010 - (a % 2) * 50 - step * 120, 750 + i * 30, 8, '#fff'); ctx.restore(); }
-    trio(ctx, t, -20, 1300, 330, { scared: true, mittsFace: { eye: 'wide', look: [.9, -.2], mouth: 'wobble', sweat: 1 }, dog: { eye: 'wide', wag: 0, tongue: false } });
+    person(ctx, { kind: 'pale', seed: 1, x: 930 - step * 90, y: 1400, s: 480, flip: -1, t, lean: .15, pose: { legs: { B: [-.2 + step * .3, -.1], F: [.25 - step * .2, -.1] }, arms: { B: [.9, .3], F: [1.0, .3] } }, face: { open: .3 } });
+    for (let i = 0; i < 3; i++) { const a = lt * 6 + i * 2; ctx.save(); ctx.globalAlpha = .6 * (1 - ((a % 2) / 2)); line(ctx, 830 - (a % 2) * 40 - step * 90, 980 + i * 26, 790 - (a % 2) * 40 - step * 90, 972 + i * 26, 7, '#fff'); ctx.restore(); }
+    trio(ctx, t, 150, 1400, 470, { scared: true, mittsFace: { eye: 'wide', look: [.9, -.2], mouth: 'wobble', sweat: 1 }, dog: { eye: 'wide', wag: 0, tongue: false } });
   }],
   [5, (ctx, lt, t, d) => {
     const cam = cam0(t, 540, 1000, 1.05, 2);
     quietStreet(ctx, t, cam);
-    person(ctx, { kind: 'pale', seed: 1, x: 760 + lt * 90, y: 1250, s: 560, t, pose: walkPose(t * 2.6, .5) });
-    trio(ctx, t, 90, 1280, 360, { mittsFace: { eye: 'shut', mouth: lt > .5 ? 'o' : 'wobble', sweat: 1 }, dog: { tongue: false } });
+    person(ctx, { kind: 'pale', seed: 1, x: 760 + lt * 90, y: 1230, s: ROAD(1230), t, pose: walkPose(t * 2.6, .5) });
+    trio(ctx, t, 90, 1330, ROAD(1330), { mittsFace: { eye: 'shut', mouth: lt > .5 ? 'o' : 'wobble', sweat: 1 }, dog: { tongue: false } });
   }, 'whip'],
 ]);
 
@@ -338,11 +349,11 @@ scene('jingle', [
 scene('mitten', [
   [0, (ctx, lt, t, d) => {
     const cam = cam0(t, 540, 1050, 1.05, 2);
-    quietStreet(ctx, t, cam, .6);
+    quietStreet(ctx, t, cam, .6, false);
     const p = clamp(lt / d);
     const off = p > .3;
     const tagWrapped = p > .72;
-    biscuit(ctx, { x: 560, y: 1330, s: 330, t, flip: -1, mitten: tagWrapped, look: [.6, -.5], tongue: tagWrapped });
+    biscuit(ctx, { x: 560, y: 1330, s: 640 * DOG_K, t, flip: -1, mitten: tagWrapped, look: [.6, -.5], tongue: tagWrapped });
     const reach = kf(p, [[.3, 0], [.5, 1], [.85, 1], [1, .2]]);
     person(ctx, { kind: 'mitts', x: 250, y: 1330, s: 640, t, backpack: true, mittenOff: off, pose: Object.assign(crouchPose(1), { arms: { B: [p < .3 ? 1.4 : .6, p < .3 ? 1.5 : 1.0], F: reach > .05 ? { ik: [lerp(.2, .52, reach), lerp(-.35, -.25, reach)], bend: -1 } : [p < .3 ? 1.2 : .7, p < .3 ? 1.2 : 1.0] } }),
       prop: off && !tagWrapped ? (c, hx, hy) => { c.save(); c.translate(hx + .03, hy); c.rotate(.4); c.beginPath(); c.moveTo(-.03, -.03); c.quadraticCurveTo(.06, -.04, .06, 0); c.quadraticCurveTo(.06, .035, -.03, .03); c.closePath(); fillStroke(c, '#F2C62E', .012); c.restore(); } : null,
@@ -350,7 +361,7 @@ scene('mitten', [
   }],
   [1, (ctx, lt, t, d) => {
     const cam = cam0(t, 540, 1080, 1.15, 2);
-    quietStreet(ctx, t, cam, .6);
+    quietStreet(ctx, t, cam, .6, false);
     biscuit(ctx, { x: 420, y: 1330, s: 520, t, mitten: true, tongue: true, wagSpeed: 22, look: [.5, -.3] });
     const k = backOut(clamp((lt - .2) / .3));
     if (k > 0) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(820, 580); ctx.scale(k, k);
@@ -361,21 +372,24 @@ scene('mitten', [
 ]);
 
 // ===== ROAD =====
+const ROWS = [[1150, -350, 520], [1340, -560, 700]];
+function carRow(ctx, r) { const [y, x0, gap] = ROWS[r]; for (let i = 0; i < 6; i++) car(ctx, x0 + i * gap, y, ROAD(y) * CAR_K, { seed: i + r * 7, col: ['#7c4a3a', '#4c6278', '#8a7a4a', '#5d6b4a', '#6a5a6a'][(i + r) % 5], flip: (i + r) % 2 ? -1 : 1, flat: i % 2 }); }
 function mainRoad(ctx, t, cam, o = {}) {
   streetBG(ctx, t, cam, { seed: 27, dusk: .62, near: o.near });
   applyCam(ctx, cam, 1);
-  const rows = [[1150, .7], [1330, .85]];
-  rows.forEach(([y, s], r) => { for (let i = 0; i < 6; i++) car(ctx, -350 + i * 400 + r * 180, y, s, { seed: i + r * 7, col: ['#7c4a3a', '#4c6278', '#8a7a4a', '#5d6b4a', '#6a5a6a'][(i + r) % 5], flip: (i + r) % 2 ? -1 : 1, flat: i % 2 }); });
+  carRow(ctx, 0);
+  if (o.pale) stillPale(ctx, t, 1, o.twitch == null ? -1 : o.twitch, o.dy || 0, o.turn);
+  carRow(ctx, 1);
 }
-const STILL = [[60, 1210, 300, 0], [330, 1250, 330, 1], [610, 1200, 290, 2], [880, 1260, 340, 3], [1120, 1220, 300, 4], [-180, 1260, 320, 5]];
-function stillPale(ctx, t, sx = 1, twitch = -1) {
-  STILL.forEach(([x, y, s, sd], i) => person(ctx, { kind: 'pale', seed: sd, x: x * sx, y, s, flip: i % 2 ? -1 : 1, t, tilt: .35 + Math.sin(t * 1.3 + i) * .06 + (i === twitch ? Math.sin(t * 60) * .15 : 0), pose: { legs: STAND.legs, arms: { B: [.3, .2], F: [.25, .2] } }, face: { open: .1 } }));
+const STILL = [[60, 1215, 0], [330, 1255, 1], [610, 1205, 2], [880, 1265, 3], [1120, 1225, 4], [-180, 1260, 5]];
+function stillPale(ctx, t, sx = 1, twitch = -1, dy = 0, turn) {
+  STILL.forEach(([x, y, sd], i) => turn != null ? person(ctx, { kind: 'pale', seed: sd, x, y: y + dy, s: ROAD(y + dy), flip: turn ? -1 : (i % 2 ? -1 : 1), t, tilt: turn ? -.1 : .35, pose: { legs: STAND.legs, arms: { B: [.5, .2], F: [.6, .2] } }, face: { open: turn ? .8 : .1 } }) : person(ctx, { kind: 'pale', seed: sd, x: x * sx, y: y + dy, s: ROAD(y + dy), flip: i % 2 ? -1 : 1, t, tilt: .35 + Math.sin(t * 1.3 + i) * .06 + (i === twitch ? Math.sin(t * 60) * .15 : 0), pose: { legs: STAND.legs, arms: { B: [.3, .2], F: [.25, .2] } }, face: { open: .1 } }));
 }
 scene('road', [
   [0, (ctx, lt, t, d) => { const cam = cam0(t, 400 + lt * 60, 1000, 1.0, 2); mainRoad(ctx, t, cam); }],
-  [1, (ctx, lt, t, d) => { const cam = cam0(t, 540, 1050, 1.1 - lt * .02, 2); mainRoad(ctx, t, cam); stillPale(ctx, t); fog(ctx, 1300, 200, .2); }],
+  [1, (ctx, lt, t, d) => { const cam = cam0(t, 540, 1050, 1.1 - lt * .02, 2); mainRoad(ctx, t, cam, { pale: true }); }],
   [2, (ctx, lt, t, d) => {
-    const cam = cam0(t, 540, 1050, 1.0, 2); mainRoad(ctx, t, cam); stillPale(ctx, t);
+    const cam = cam0(t, 540, 1050, 1.0, 2); mainRoad(ctx, t, cam, { pale: true });
     // dotted path between them
     const k = clamp((lt - .2) / 1.2); ctx.save(); ctx.setLineDash([18, 22]); ctx.lineWidth = 10; ctx.strokeStyle = '#F7D23A'; ctx.lineCap = 'round';
     ctx.beginPath(); const pts = [[-60, 1500], [200, 1330], [470, 1450], [750, 1320], [1000, 1440], [1200, 1300]]; ctx.moveTo(...pts[0]);
@@ -384,7 +398,7 @@ scene('road', [
     // Mitts peeking over a car in the foreground
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     person(ctx, { kind: 'mitts', x: 250, y: 2000, s: 1100, t, backpack: true, shadow: false, face: { eye: 'wide', look: [.9, -.3], mouth: 'flat', sweat: .8 } });
-    car(ctx, 380, 1880, 2.1, { col: '#5d6b4a', seed: 9 });
+    car(ctx, -500, 2050 + 125 * 4.4 * 0, 1100 * CAR_K, { col: '#5d6b4a', seed: 9 });
   }, 'whip'],
 ]);
 
@@ -403,12 +417,12 @@ scene('cross', [
   }],
   [1, (ctx, lt, t, d) => {
     const cam = cam0(t, 400 + lt * 70, 1050, 1.05, 1);
-    mainRoad(ctx, t, cam); stillPale(ctx, t);
+    mainRoad(ctx, t, cam, { pale: true });
     const ph = t * 3; const tip = { legs: walkPose(ph, .5).legs, arms: { B: [.9, 1.2], F: [1.0, 1.3] } };
     const x0 = 80 + lt * 120;
-    person(ctx, { kind: 'theo', x: x0 + 420, y: 1400, s: 330, t, pose: tip, face: { eye: 'wide', mouth: 'flat' } });
-    biscuit(ctx, { x: x0 + 230, y: 1400, s: 130, t, walk: .5, phase: ph * 1.2, mitten: true, tongue: false });
-    person(ctx, { kind: 'mitts', x: x0, y: 1400, s: 320, t, backpack: true, pose: tip, face: { eye: 'wide', mouth: 'wobble' } });
+    person(ctx, { kind: 'theo', x: x0 + 420, y: 1420, s: ROAD(1420), t, pose: tip, face: { eye: 'wide', mouth: 'flat' } });
+    biscuit(ctx, { x: x0 + 230, y: 1420, s: ROAD(1420) * DOG_K, t, walk: .5, phase: ph * 1.2, mitten: true, tongue: false });
+    person(ctx, { kind: 'mitts', x: x0, y: 1420, s: ROAD(1420), t, backpack: true, pose: tip, face: { eye: 'wide', mouth: 'wobble' } });
   }],
   [2, (ctx, lt, t, d) => {
     const cam = cam0(t, 540, 960, 1.0, 1);
@@ -422,10 +436,10 @@ scene('cross', [
   [3, (ctx, lt, t, d) => {
     const cam = cam0(t, 540, 1050, 1.1, 2);
     mainRoad(ctx, t, cam);
-    car(ctx, 640, 1420, 1.3, { col: '#4c6278', seed: 12, flip: -1 });
+    car(ctx, 640, 1440, ROAD(1440) * CAR_K, { col: '#4c6278', seed: 12, flip: -1 });
     const dive = easeOut(clamp(lt / .45));
     ctx.save(); ctx.translate(lerp(250, 420, dive), lerp(1250, 1500, dive)); ctx.rotate(dive * Math.PI / 2);
-    person(ctx, { kind: 'mitts', x: 0, y: 0, s: 420, t, backpack: true, shadow: false, pose: { legs: { B: [-.1, -.1], F: [.1, -.1] }, arms: { B: [2.8, .1], F: [2.9, .1] } }, face: { eye: dive > .9 ? 'shut' : 'wide', mouth: 'o' } });
+    person(ctx, { kind: 'mitts', x: 0, y: 0, s: ROAD(1500), t, backpack: true, shadow: false, pose: { legs: { B: [-.1, -.1], F: [.1, -.1] }, arms: { B: [2.8, .1], F: [2.9, .1] } }, face: { eye: dive > .9 ? 'shut' : 'wide', mouth: 'o' } });
     ctx.restore();
     if (lt > .45 && lt < 1.0) puff(ctx, 700, 1500, 70 * (1 + (lt - .45)), t, '#9b9d94', 5, 1 - (lt - .45) / .55);
   }, 'whip'],
@@ -452,11 +466,11 @@ scene('under', [
   [0, (ctx, lt, t, d) => {
     const cam = cam0(t, 540, 960, 1.0, 1);
     lowGround(ctx, t, cam);
-    car(ctx, 540, 780, 2.6, { col: '#4c6278', seed: 12, flip: -1 });
+    car(ctx, 540, 900, 3.0, { col: '#4c6278', seed: 12, flip: -1 });
     overlay(ctx, '#000', .2);
     mittsFloorFace(ctx, t, 230, 1000, 900, { eye: 'wide', look: [.9, 0], mouth: 'wobble', sweat: 1 });
     const land = easeOut(clamp((lt - .5) / .3));
-    person(ctx, { kind: 'pale', seed: 2, x: 840, y: lerp(800, 1160, land), s: 3000, flip: -1, t, shadow: land > .9, pose: { legs: { B: [-.05, -.05], F: [.08, -.05] }, arms: STAND.arms } });
+    person(ctx, { kind: 'pale', seed: 2, x: 700, y: lerp(800, 1160, land), s: 980, flip: -1, t, shadow: land > .9, pose: { legs: { B: [-.05, -.05], F: [.08, -.05] }, arms: STAND.arms } });
   }],
   [1, (ctx, lt, t, d) => {
     const cam = cam0(t, 540, 960, 1.0, 1);
@@ -469,18 +483,18 @@ scene('under', [
   [2, (ctx, lt, t, d) => {
     const cam = cam0(t, 540, 960, 1.0, 1);
     lowGround(ctx, t, cam);
-    car(ctx, 540, 780, 2.6, { col: '#4c6278', seed: 12, flip: -1 });
+    car(ctx, 540, 900, 3.0, { col: '#4c6278', seed: 12, flip: -1 });
     overlay(ctx, '#000', .2);
     mittsFloorFace(ctx, t, 230, 1000, 900, { eye: lt > d * .6 ? 'shut' : 'wide', look: [.9, 0], mouth: 'flat', sweat: 1 });
-    person(ctx, { kind: 'pale', seed: 2, x: 840 + lt * 260, y: 1160, s: 3000, t, pose: walkPose(t * 2.5, .25) });
+    person(ctx, { kind: 'pale', seed: 2, x: 700 + lt * 220, y: 1160, s: 980, t, pose: walkPose(t * 2.5, .45) });
   }],
   [3, (ctx, lt, t, d) => {
     const cam = cam0(t, 400 + lt * 90, 1050, 1.0, 2);
     mainRoad(ctx, t, cam);
-    car(ctx, 300, 1450, 1.15, { col: '#8a7a4a', seed: 14 }); car(ctx, 1050, 1450, 1.15, { col: '#7c4a3a', seed: 15, flip: -1 });
+    car(ctx, 200, 1460, ROAD(1460) * CAR_K, { col: '#8a7a4a', seed: 14 }); car(ctx, 1150, 1460, ROAD(1460) * CAR_K, { col: '#7c4a3a', seed: 15, flip: -1 });
     const x = 100 + lt * 150, cr = Math.sin(t * 6);
     ctx.save(); ctx.translate(x, 1560); ctx.rotate(Math.PI / 2 * .93);
-    person(ctx, { kind: 'mitts', x: 0, y: 0, s: 380, t, backpack: true, shadow: false, pose: { legs: { B: [-.2 - cr * .25, -.5], F: [.2 + cr * .25, -.6] }, arms: { B: [2.2 + cr * .4, -.6], F: [2.2 - cr * .4, -.6] } }, face: { eye: 'normal', look: [.9, 0], mouth: 'flat', sweat: .8 } });
+    person(ctx, { kind: 'mitts', x: 0, y: 0, s: ROAD(1560), t, backpack: true, shadow: false, pose: { legs: { B: [-.2 - cr * .25, -.5], F: [.2 + cr * .25, -.6] }, arms: { B: [2.2 + cr * .4, -.6], F: [2.2 - cr * .4, -.6] } }, face: { eye: 'normal', look: [.9, 0], mouth: 'flat', sweat: .8 } });
     ctx.restore();
   }, 'whip'],
 ]);
@@ -490,9 +504,9 @@ scene('made', [[null, (ctx, lt, t, d) => {
   const cam = cam0(t, 540, 1000, 1.05 + lt * .02, 2);
   streetBG(ctx, t, cam, { seed: 31, dusk: .8, sun: [760, 980, 80] });
   applyCam(ctx, cam, 1);
-  trio(ctx, t, 260, 1280, 420, { mitts: { pose: crouchPose(.8) }, theo: { pose: crouchPose(.9) }, mittsFace: { eye: 'shut', mouth: 'smile' }, theoFace: { mouth: 'o', sweat: 1 }, dog: { sit: 1, tongue: true, mitten: true } });
-  rrect(ctx, -300, 1280, 1700, 400, 0); fillStroke(ctx, '#8b7f75', 7); // low wall in front
-  for (let i = 0; i < 8; i++) line(ctx, -300 + i * 220, 1280, -300 + i * 220, 1680, 4, 'rgba(0,0,0,.25)');
+  trio(ctx, t, 260, 1400, 420, { mitts: { pose: crouchPose(.8) }, theo: { pose: crouchPose(.9) }, mittsFace: { eye: 'shut', mouth: 'smile' }, theoFace: { mouth: 'o', sweat: 1 }, dog: { sit: 1, tongue: true, mitten: true } });
+  rrect(ctx, -300, 1345, 1700, 750, 0); fillStroke(ctx, '#8b7f75', 7); // low wall in front of them
+  for (let i = 0; i < 8; i++) line(ctx, -300 + i * 220, 1345, -300 + i * 220, 2095, 4, 'rgba(0,0,0,.25)');
 }, 'whip']]);
 
 // ===== ALARM =====
@@ -503,8 +517,8 @@ scene('alarm', [
     const cam = cam0(t, 540, 1000, 1.05, 2);
     streetBG(ctx, t, cam, { seed: 31, dusk: .85 });
     applyCam(ctx, cam, 1);
-    person(ctx, { kind: 'theo', x: 420, y: 1300, s: 620, t, lean: .25, pose: { legs: { B: [-.25, -.05], F: [.15, -.05] }, arms: { B: [1.2, .4], F: { ik: [.42, -.33], bend: -1 } } }, face: { eye: 'shut', mouth: 'o', sweat: 1 }, bob: Math.sin(t * 9) * .004 });
-    car(ctx, 780, 1330, 1.3, { col: '#a33a2e', seed: 21, flip: -1 });
+    car(ctx, 960, 1330, 600 * CAR_K, { col: '#a33a2e', seed: 21, flip: -1 });
+    person(ctx, { kind: 'theo', x: 330, y: 1330, s: 600, t, lean: .5, pose: { legs: { B: [-.35, -.05], F: [.1, -.05] }, arms: { B: [1.2, .4], F: { ik: [.46, -.56], bend: -1 } } }, face: { eye: 'shut', mouth: 'o', sweat: 1 }, bob: Math.sin(t * 9) * .004 });
   }],
   [1, (ctx, lt, t, d) => {
     const on = alarmOn(t);
@@ -512,9 +526,9 @@ scene('alarm', [
     const cam = cam0(t, 540 + sh[0], 1000 + sh[1], 1.15, 2);
     streetBG(ctx, t, cam, { seed: 31, dusk: .85 });
     applyCam(ctx, cam, 1);
-    car(ctx, 600, 1330, 1.8, { col: '#a33a2e', seed: 21, flip: -1, alarm: on ? 1 : 0 });
-    person(ctx, { kind: 'theo', x: 210, y: 1330, s: 560, t, pose: { legs: STAND.legs, arms: { B: [2.6, .2], F: [2.4, .2] } }, face: { eye: 'wide', mouth: 'o' } });
-    if (on) { overlay(ctx, '#ff3020', .18); ctx.setTransform(1, 0, 0, 1, 0, 0); burst(ctx, 780, 760, 150, 12, '#ffd23a', 5); }
+    car(ctx, 760, 1330, 560 * CAR_K, { col: '#a33a2e', seed: 21, flip: -1, alarm: on ? 1 : 0 });
+    person(ctx, { kind: 'theo', x: 150, y: 1330, s: 560, t, pose: { legs: STAND.legs, arms: { B: [2.6, .2], F: [2.4, .2] } }, face: { eye: 'wide', mouth: 'o' } });
+    if (on) { overlay(ctx, '#ff3020', .18); ctx.setTransform(1, 0, 0, 1, 0, 0); burst(ctx, 820, 700, 150, 12, '#ffd23a', 5); }
   }],
   [2, (ctx, lt, t, d) => {
     const on = alarmOn(t);
@@ -522,7 +536,7 @@ scene('alarm', [
     streetBG(ctx, t, cam, { seed: 27, dusk: .9, crowdFar: { n: 60, s0: 30, s1: 50, eyes: 1 } });
     applyCam(ctx, cam, 1);
     const turn = lt > .25;
-    STILL.forEach(([x, y, s, sd], i) => person(ctx, { kind: 'pale', seed: sd, x, y: y + 60, s, flip: turn ? -1 : (i % 2 ? -1 : 1), t, tilt: turn ? -.1 : .35, pose: { legs: STAND.legs, arms: { B: [.5, .2], F: [.6, .2] } }, face: { open: turn ? .8 : .1 } }));
+    carRow(ctx, 0); stillPale(ctx, t, 1, -1, 60, turn); carRow(ctx, 1);
     if (on) overlay(ctx, '#ff3020', .12);
   }],
   [3, (ctx, lt, t, d) => {
@@ -534,7 +548,7 @@ scene('alarm', [
     for (let i = 0; i < 9; i++) list.push([R() * 1200 - 60, R(), Math.floor(R() * 5)]);
     list.sort((a, b) => a[1] - b[1]).forEach(([x, u, sd], i) => {
       const k = clamp(lt / d * (.7 + u * .5));
-      const s = lerp(220, 900, k * k), y = lerp(1180, 1700, k * k);
+      const y = lerp(1190, 2150, k * k), s = ROAD(y);
       person(ctx, { kind: 'pale', seed: sd, x: lerp(x, 540 + (x - 540) * 1.4, k), y, s, flip: x > 540 ? -1 : 1, t, pose: walkPose(t * 11 + i, 1, 1), face: { open: 1 } });
     });
     if (on) overlay(ctx, '#ff3020', .14);
@@ -544,7 +558,7 @@ scene('alarm', [
     const cam = cam0(t, 540, 960, 1.0, 8);
     streetBG(ctx, t, cam, { seed: 31, dusk: .92, crowdFar: { n: 80, s0: 40, s1: 70, eyes: 1 } });
     applyCam(ctx, cam, 1);
-    biscuit(ctx, { x: 720, y: 1300, s: 380, t, growl: true, flip: -1, mitten: true });
+    biscuit(ctx, { x: 760, y: 1330, s: 280, t, growl: true, flip: -1, mitten: true });
     person(ctx, { kind: 'mitts', x: 330, y: 2000, s: 1350, t, backpack: true, shadow: false, bob: Math.sin(t * 40) * .003, face: { eye: lt > d * .6 ? 'wide' : 'spiral', look: [.3, -.2], mouth: 'wobble', sweat: 1 } });
     if (on) overlay(ctx, '#ff3020', .12);
   }, 'whip'],

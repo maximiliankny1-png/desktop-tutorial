@@ -23,6 +23,9 @@ They Escaped the Cave… Into a City Full of Zombies 😨 | Part 1/7 | RUN or HI
 #fyp #stories
 ```
 
+## Scale rules (fixed 4 Nov after user feedback)
+A person `s` px tall → car scale `s*CAR_K` (.004, roof ≈ 0.8 s), Biscuit `s*DOG_K` (.42), the Pale = same `s` as people, doors ~1.15 s, lampposts ~3 s. On the street, use `ROAD(y)` (person size for ground line y) for everyone and every car, so further back means smaller. Slopes: rotate by the slope angle and sit the figure ON the surface (`slopeY(x)`). Check stills for floating, oversize or toy-sized things before every render.
+
 ## Build
 `source/` holds the new engine (adapted from the `/stick-figure` skill): `engine/lib.js` (skill helpers), `engine/city.js` (sky, ruined skyline, fog, street, wrecked cars, rain, crowds, shelves), `engine/cast.js` (side-profile cartoon rig: `person({kind:'mitts'|'theo'|'pale'|'okafor'})`, `biscuit()`, `walkPose()`, `crouchPose()`), `engine/main.js` (whip transitions, word-timed captions, Theo's lines in pale italic quotes, part tag, DARK IN clock, tip box, grade). `zaudio.py` voices the script (Kokoro `am_michael`, Theo `bm_lewis`, resample pitch trick, whole sentences), times every word with faster-whisper and writes `timeline.js`.
 

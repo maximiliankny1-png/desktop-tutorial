@@ -105,7 +105,8 @@ Running threads: the battery draining toward 0%, Biscuit's growl, Theo, and one 
   - **NEVER** use phase-vocoder pitch shifting (`librosa.effects.pitch_shift`) or split sentences into separately voiced phrases with trimmed silence. The user said the voice was "broken" when we did that.
   - The user also rejected the robotic Piper voice and a monotone read.
 - **Sound:** synthesized with numpy/scipy (drone, rain, thunder, footsteps, drips, heartbeat, growl, stingers, clock ticks). Finish with ffmpeg `loudnorm=I=-14:TP=-1.5:LRA=11`.
-- **QA before sending:** render stills to check scenes, then transcribe the final audio with faster-whisper (`base.en`, pass decoded samples, not a file path) to confirm every line is intelligible.
+- **Proportions and grounding (user's rule, 4 Nov 2026):** "make sure everything is normal". Before rendering, check every still for: (1) **scale**: everyone on the same ground line is the same size, **zombies are people-sized**, Biscuit ≈ 0.42× a person, a car ≈ 0.8× a person's height (`CAR_K`/`DOG_K`/`ROAD(y)` in `dead-city/source/part1/shots.js`), doors and lampposts taller than people, and things further back are smaller, never bigger; (2) **grounding**: feet, butts and bodies sit on the surface they're on (slopes included). Nobody floats in the air, and hands that touch something (a car, a tag) actually touch it; (3) nobody's face sits under the caption band (y 1250–1420) or off the frame edge.
+- **QA before sending:** render stills to check scenes (including the proportions checklist above), then transcribe the final audio with faster-whisper (`base.en`, pass decoded samples, not a file path) to confirm every line is intelligible.
 
 ## Captions for posting (user's rule)
 
@@ -158,6 +159,7 @@ The whole cave series was re-rendered in this style: `render_cartoon.js <partDir
 - **Mittens:** fixed so they're aligned with the arms and small.
 - **Voice:** they rejected the robotic Piper voice and a monotone read; they want quick, clear and engaging. The phase-vocoder version came out "broken".
 - **Retention:** they wanted the clock on screen.
+- **Proportions (4 Nov):** in Dead City Part 1 v1 the zombies were much bigger than the people, cars were toy-sized, and the hill slide had everyone floating in the air. The user asked to fix it and to always check for this kind of mistake (see the checklist under Video format).
 - **Banner:** they rejected a text-heavy banner and the cave banner; they want it like Beanie's channel banner, uncropped on mobile.
 
 ## No schedule (since 3 Nov 2026)
