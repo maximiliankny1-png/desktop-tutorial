@@ -185,3 +185,10 @@ Six skills from `artemnovitckii/claude-animation-skills` (MIT, code reviewed: no
 ## YouTube agent skills (installed 4 Nov 2026)
 
 Eleven `yt-*` skills from `Jakeschincariol/youtube-agent-skill` (MIT, code reviewed: stdlib-only Python, no network, nothing publishes) are in `.claude/skills/`: `/yt-script` (hooks scored by `hookscore.py`), `/yt-package` (title + thumbnail lint, `title.py`), `/yt-seo`, `/yt-shorts`, `/yt-chapters`, `/yt-edit`, `/yt-retention`, `/yt-viral`, `/yt-plan`, `/yt-audit`, `/yt-comment`. They read an optional voice profile at `~/.claude/youtube/voice.md`. **Our channel rules still win** (caption format, no auto-posting, no schedule).
+
+## Stream VOD → Shorts (user's Geometry Dash streams, 4 Nov 2026)
+
+The user is also a **Geometry Dash streamer** and wants their stream VODs auto-edited into Shorts (faster-whisper transcript → `/yt-edit` cut list + `/yt-shorts` picks + game-audio moments like near-misses, deaths at high %, completions → ffmpeg).
+- **Short layout (1080×1920):** crop regions from the stream and stack them: **handcam** on top (~700 px, it's important to them), **gameplay** in the middle, full 16:9 and never cropped tighter (1080×608), and a **chat** slice at the bottom (~600 px, zoomed to be readable). Get the crop coordinates from a frame of the VOD and reuse them if the layout is fixed. Send a still of the stacked layout for approval before cutting clips.
+- **Subtitles:** whenever the user is talking, put word-timed subtitles **on the gameplay** section.
+- Also offer a tightened full VOD (dead air cut). Deliver with `SendUserFile`, no auto-posting.
