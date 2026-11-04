@@ -5,3 +5,4 @@ source/*/vo/*.wav
 source/*/audio.wav
 source/*/map/frames/
 source/*/vo_cb/*.wav
+source/__pycache__/
