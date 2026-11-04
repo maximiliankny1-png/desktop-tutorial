@@ -47,7 +47,7 @@ def tts_cb(text, speed, semis, path, voice="am_michael"):
         norm = lambda x: re.sub(r"[^a-z0-9 ]", "", x.lower()).split()
         best = None
         for attempt in range(4):
-            torch.manual_seed(1000 + attempt * 77 + len(text))
+            torch.manual_seed(1000 + attempt * 77 + len(text) + int(os.environ.get("DC_SEED", 0)))
             w = _CB.generate(text, audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg).squeeze().numpy().astype(np.float32)
             a16 = librosa.resample(w, orig_sr=_CB.sr, target_sr=16000)
             segs, _ = _whisper().transcribe(a16, word_timestamps=True, language="en", beam_size=1)

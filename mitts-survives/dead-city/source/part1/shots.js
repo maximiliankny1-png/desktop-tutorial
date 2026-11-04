@@ -510,7 +510,7 @@ scene('made', [[null, (ctx, lt, t, d) => {
 }, 'whip']]);
 
 // ===== ALARM =====
-const ALARM_T = () => L('alarm', 1).start + .35 * (L('alarm', 1).end - L('alarm', 1).start);
+const ALARM_T = () => L('alarm', 1).start + .97 * (L('alarm', 1).end - L('alarm', 1).start);
 const alarmOn = t => t > ALARM_T() && (Math.floor((t - ALARM_T()) * 4) % 2 === 0);
 scene('alarm', [
   [0, (ctx, lt, t, d) => {
