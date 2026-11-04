@@ -7,10 +7,71 @@ Writes timeline.json + timeline.js (window.TL) and audio.wav next to the part's 
 """
 import json, os, re, sys, wave
 import numpy as np
+import soundfile as sf
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "cave-series", "source"))
 from audio_common import (tts, SR, secs, lp, hp, bp, env, noise, click, step, thump, rumble, swell, whoosh, pop,  # noqa
                           sting, growl, heartbeat, drip, ticks, footsteps, scrape, jingle, end_hit, title_hit, rng)
+
+# ---------- voice engine ----------
+# DC_VOICE=chatterbox (default since 4 Nov 2026): Chatterbox TTS, cloned from short Kokoro references in voices/
+# (same narrator + Theo, more human delivery). DC_VOICE=kokoro: the old Kokoro voices.
+ENGINE = os.environ.get("DC_VOICE", "chatterbox")
+REFS = {"am_michael": "narrator_ref.wav", "bm_lewis": "theo_ref.wav"}
+_CB = None
+def _whisper():
+    global _WM
+    if _WM is None:
+        from faster_whisper import WhisperModel
+        _WM = WhisperModel("base.en", device="cpu", compute_type="int8")
+    return _WM
+def cb_style(speed, voice):
+    """map the script's speed marks to Chatterbox delivery: fast = panic, slow = ominous"""
+    if speed >= 1.12: ex, cfg = .75, .5
+    elif speed <= .96: ex, cfg = .6, .3
+    else: ex, cfg = .55, .45
+    if voice != "am_michael": ex += .05
+    return ex, cfg
+def tts_cb(text, speed, semis, path, voice="am_michael"):
+    """Chatterbox clip, trimmed right after the last spoken word; re-rolled until it transcribes cleanly"""
+    global _CB
+    import librosa, difflib
+    if not os.path.exists(path):
+        import torch
+        if _CB is None:
+            from chatterbox.tts import ChatterboxTTS
+            torch.set_num_threads(os.cpu_count() or 4)
+            _CB = ChatterboxTTS.from_pretrained(device="cpu")
+        ref = os.path.join(os.path.dirname(os.path.abspath(__file__)), "voices", REFS.get(voice, REFS["am_michael"]))
+        ex, cfg = cb_style(speed, voice)
+        norm = lambda x: re.sub(r"[^a-z0-9 ]", "", x.lower()).split()
+        best = None
+        for attempt in range(4):
+            torch.manual_seed(1000 + attempt * 77 + len(text))
+            w = _CB.generate(text, audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg).squeeze().numpy().astype(np.float32)
+            a16 = librosa.resample(w, orig_sr=_CB.sr, target_sr=16000)
+            segs, _ = _whisper().transcribe(a16, word_timestamps=True, language="en", beam_size=1)
+            ws = [x for sg in segs for x in sg.words]
+            heard = " ".join(x.word for x in ws)
+            score = difflib.SequenceMatcher(a=norm(text), b=norm(heard)).ratio()
+            # cut after the last word that belongs to the script (drops trailing noise / babble)
+            S = set(norm(text)); last = 0
+            for x in ws:
+                if norm(x.word) and norm(x.word)[0] in S: last = x.end
+            end = min(len(w), int((last + .28) * _CB.sr)) if last else len(w)
+            w = w[:end]; w[-int(.05 * _CB.sr):] *= np.linspace(1, 0, int(.05 * _CB.sr))
+            w, _ = librosa.effects.trim(w, top_db=40)
+            if best is None or score > best[0]: best = (score, w)
+            print(f"  cb {os.path.basename(path)} try {attempt}: match {score:.2f}")
+            if score >= .9: break
+        sf.write(path, best[1], _CB.sr)
+    x, sr = sf.read(path)
+    x = x / max(1e-9, np.max(np.abs(x))) * 0.9
+    t_new = np.arange(int(len(x) * SR / sr)) / SR
+    return np.interp(t_new, np.arange(len(x)) / sr, x)
+def voice_clip(text, speed, semis, path, voice):
+    if ENGINE == "chatterbox": return tts_cb(text, speed, semis, path.replace("/vo/", "/vo_cb/"), voice)
+    return tts(text, speed, semis, path, voice)
 
 _WM = None
 def word_times(clip, text):
@@ -20,11 +81,8 @@ def word_times(clip, text):
     words = text.split()
     norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
     try:
-        if _WM is None:
-            from faster_whisper import WhisperModel
-            _WM = WhisperModel("base.en", device="cpu", compute_type="int8")
         a16 = librosa.resample(clip.astype(np.float32), orig_sr=SR, target_sr=16000)
-        segs, _ = _WM.transcribe(a16, word_timestamps=True, language="en", beam_size=1)
+        segs, _ = _whisper().transcribe(a16, word_timestamps=True, language="en", beam_size=1)
         asr = [(norm(w.word), w.start, w.end) for s in segs for w in s.words]
     except Exception as e:  # fall back to proportional timing
         print("whisper failed:", e); asr = []
@@ -52,16 +110,16 @@ def word_times(clip, text):
 
 class Mix:
     def __init__(self, here, scenes, part, voted, vote):
-        os.makedirs(os.path.join(here, "vo"), exist_ok=True)
+        os.makedirs(os.path.join(here, "vo"), exist_ok=True); os.makedirs(os.path.join(here, "vo_cb"), exist_ok=True)
         self.here = here
-        cache = os.path.join(here, "vo", "words.json")
+        cache = os.path.join(here, "vo_cb" if ENGINE == "chatterbox" else "vo", "words.json")
         wcache = json.load(open(cache)) if os.path.exists(cache) else {}
         timeline, self.voice_clips, words, t = [], [], [], 0.0
         for i, sc in enumerate(scenes):
             lead = sc.get("lead", 0.22); cur = lead; lines = []
             for j, line in enumerate(sc.get("vo", [])):
                 text, speed, semis = line[:3]; voice = line[3] if len(line) > 3 else "am_michael"
-                clip = tts(text, speed, semis, os.path.join(here, "vo", f"{i:02d}_{j}.wav"), voice)
+                clip = voice_clip(text, speed, semis, os.path.join(here, "vo", f"{i:02d}_{j}.wav"), voice)
                 dur = len(clip) / SR
                 key = f"{i:02d}_{j}|{text}|{speed}|{semis}|{voice}"
                 if key not in wcache: wcache[key] = word_times(clip, text)
