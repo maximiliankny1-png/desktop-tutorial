@@ -86,7 +86,7 @@ function pharmacyIn(ctx, t, cam, o = {}) {
   applyCam(ctx, cam, 1);
   ctx.fillStyle = '#7f9a96'; ctx.fillRect(-900, -1200, 2900, F + 1200); // back wall
   ctx.strokeStyle = 'rgba(40,60,60,.25)'; ctx.lineWidth = 3; for (let yy = 180; yy < F; yy += 80) { ctx.beginPath(); ctx.moveTo(-900, yy); ctx.lineTo(2000, yy); ctx.stroke(); }
-  rrect(ctx, 280, 120, 520, 90, 14); fillStroke(ctx, '#e9e6da', 6); text(ctx, 'PHARMACY', 540, 168, 58, '#4f8f5a', '#111', 0);
+  rrect(ctx, 280, 290, 520, 90, 14); fillStroke(ctx, '#e9e6da', 6); text(ctx, 'PHARMACY', 540, 338, 58, '#4f8f5a', '#111', 0);
   // window (left) with the street outside
   const wx = -40, wy = 470, ww = 460, wh = 470;
   ctx.save(); rrect(ctx, wx, wy, ww, wh, 6); ctx.clip();
@@ -117,7 +117,7 @@ function shelfUnit(ctx, x, F, s, fallen) {
   ctx.restore();
 }
 function counterFront(ctx, x, F, w, s) {
-  const h = .55 * s;
+  const h = .45 * s; // waist height on a cartoon person, so a chest shows above it
   rrect(ctx, x - 20, F - h - 26, w + 40, 30, 8); fillStroke(ctx, '#d8d2c2', 6); // top
   rrect(ctx, x, F - h, w, h, 4); fillStroke(ctx, '#e9e6da', 6);
   for (let i = 1; i < 4; i++) line(ctx, x + w * i / 4, F - h + 10, x + w * i / 4, F - 6, 4, 'rgba(0,0,0,.18)');
@@ -126,10 +126,10 @@ function counterFront(ctx, x, F, w, s) {
 }
 // silhouettes racing past a window (density 0..1), drawn inside its clip
 function windowRush(ctx, wx, wy, ww, wh, t, density) {
-  const n = Math.round(14 * density);
+  const n = Math.round(10 * density);
   for (let i = 0; i < n; i++) {
-    const sp = 900 + (i * 137) % 500, x = wx - 200 + ((t * sp + i * 173) % (ww + 400)), s = 300 + (i * 53) % 120;
-    ctx.save(); ctx.translate(x, wy + wh + 40); ctx.scale(s, s); ctx.fillStyle = 'rgba(25,20,30,.85)'; ctx.strokeStyle = 'rgba(25,20,30,.85)'; ctx.lineCap = 'round';
+    const sp = 900 + (i * 137) % 500, x = wx - 200 + ((t * sp + i * 173) % (ww + 400)), s = 230 + (i * 53) % 60;
+    ctx.save(); ctx.translate(x, wy + wh - 10); ctx.scale(s, s); ctx.fillStyle = 'rgba(25,20,30,.7)'; ctx.strokeStyle = 'rgba(25,20,30,.7)'; ctx.lineCap = 'round';
     const k = Math.sin(t * 18 + i); ctx.lineWidth = .07; ctx.beginPath(); ctx.moveTo(0, -.3); ctx.lineTo(.12 * k, 0); ctx.moveTo(0, -.3); ctx.lineTo(-.12 * k, 0); ctx.stroke();
     ctx.rotate(.3); ellipse(ctx, 0, -.45, .1, .17); ctx.fill(); circle(ctx, .06, -.76, .16); ctx.fill(); ctx.restore();
   }

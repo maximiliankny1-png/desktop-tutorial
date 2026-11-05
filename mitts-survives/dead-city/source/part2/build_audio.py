@@ -27,7 +27,8 @@ SCENES = [
         ("They tumble inside, and Mitts slams the door shut.", 1.15, 0)]),
     dict(id="pass", vo=[
         ("Silence.", .9, 0),
-        ("Through the dirty glass, shadows race past. One. Ten. Fifty.", 1.0, -1),
+        ("Through the dirty glass, shadows race past.", 1.0, -1),
+        ("One... ten... fifty.", .9, -1),
         ("One of them stops. Right outside the window.", .95, -1),
         ("It presses its face against the glass. Sniffing. Listening.", .95, -1),
         ("Mitts doesn't breathe. Biscuit doesn't move.", 1.0, 0),
@@ -93,10 +94,10 @@ m.add(pop(), m.at("door", 0, .7), .15)
 m.add(thump(55, 1.2, 5), m.at("door", 2, .85), .8); m.add(rumble(1, 6, 400), m.at("door", 2, .85), .5)
 
 # --- pass ---
-for k in range(9): m.add(whoosh(.35), m.at("pass", 1, .3) + k * .45, .18)
-footsteps(m, m.at("pass", 1), m.at("pass", 2), .1, .12); footsteps(m, m.at("pass", 5, .2), m.at("pass", 5, .9), .4, .1)
-heartbeat(m, m.at("pass", 2), m.at("pass", 5, .5), .35, .8)
-m.add(sniff(), m.at("pass", 3, .5), .4); m.add(moan(1.6, 105), m.at("pass", 3, .1), .14)
+for k in range(9): m.add(whoosh(.35), m.at("pass", 1, .3) + k * .45, .12)
+footsteps(m, m.at("pass", 1), m.at("pass", 3), .1, .12); footsteps(m, m.at("pass", 6, .2), m.at("pass", 6, .9), .4, .1)
+heartbeat(m, m.at("pass", 3), m.at("pass", 6, .5), .35, .8)
+m.add(sniff(), m.at("pass", 4, .5), .4); m.add(moan(1.6, 105), m.at("pass", 4, .1), .14)
 
 # --- inside / kit ---
 m.add(cloth(1), m.at("inside", 1, .3), .3)

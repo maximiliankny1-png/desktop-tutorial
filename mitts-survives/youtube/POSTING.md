@@ -143,6 +143,12 @@ They Escaped the Cave… Into a City Full of Zombies 😨 | Part 1/7 | RUN or HI
 #fyp #stories
 ```
 
+**Part 2: The Pharmacy** (RUN won; vote)
+```
+Something Is Breathing Behind the Pharmacy Counter 😨 | Part 2/7 | FIGHT or SNEAK? comment below 👇
+#fyp #stories
+```
+
 ---
 
 ## Posting tips

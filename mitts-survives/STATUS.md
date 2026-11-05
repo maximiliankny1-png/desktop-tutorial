@@ -9,8 +9,8 @@
 
 ## Current series
 - **Series:** Dead City (**7 parts, 2–3 min each**, the user's choice on 4 Nov 2026, overriding the 25-part default), plan in `dead-city/DEAD_CITY.md`. Zombies ("the Pale") in the city, picking up from the cave finale. Made with the new `/stick-figure`-based engine (`dead-city/source/`) plus a `/map-route` map shot.
-- **Done:** Part 1 "The Streets" (4 Nov, 2:32). Vote: RUN or HIDE.
-- **Next part to make:** Part 2 (when the user asks).
+- **Done:** Part 1 "The Streets" (4 Nov, 2:28). Part 2 "The Pharmacy" (5 Nov, ~2:13, RUN won). Vote: FIGHT or SNEAK.
+- **Next part to make:** Part 3 (when the user asks).
 
 ## Previous series
 - Trapped in a Cave (15 parts), finished 2 Nov 2026, plan in `cave-series/CAVE_SERIES.md`. Full YouTube video (95 MB, not committed; rebuild with `compile_series.py`).
@@ -24,7 +24,8 @@
 | 6 | OBEY / MOVE | OBEY (assumed) |
 | 9 | FIGHT / FLOAT | FLOAT (assumed) |
 | 12 | SAVE / LEAVE | SAVE (assumed) |
-| Dead City 1 | RUN / HIDE | (pending) |
+| Dead City 1 | RUN / HIDE | RUN |
+| Dead City 2 | FIGHT / SNEAK | (pending) |
 
 ## Run log
 - 31 Oct: the 09:43 run failed (the routine's fresh session had no repo access). The routine now runs in the original session (persistent). Parts 7–9 made in a catch-up run, delivered 13:00/17:00/20:00.

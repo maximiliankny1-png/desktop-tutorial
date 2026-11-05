@@ -21,6 +21,7 @@ window.CLOCK_PULSE = t => kf(t - SC('map').start - 8.5, [[0, 0], [.3, 1], [1.8, 
 const CAR_K = .004, DOG_K = .42;
 const ROAD = y => 330 * (y - 700) / 700;
 const RUN = (ph, amp = 1) => walkPose(ph, amp, 1);
+function streetCars(ctx, hz, list) { list.forEach(([x, dy, s, col, flip, seed]) => car(ctx, x, hz + dy, s, { col, flip, seed, flat: seed % 2 })); }
 
 function runners(ctx, t, x, y, s, o = {}) {
   const ph = t * 11;
@@ -31,7 +32,7 @@ function runners(ctx, t, x, y, s, o = {}) {
 function stamp(ctx, lt, at, label) {
   const k = clamp((lt - at) / .25); if (k <= 0) return;
   const sc = lerp(2.2, 1, easeOut(k));
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 560); ctx.rotate(-.12); ctx.scale(sc, sc); ctx.globalAlpha = k;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 390); ctx.rotate(-.1); ctx.scale(sc, sc); ctx.globalAlpha = k;
   rrect(ctx, -370, -110, 740, 220, 24); ctx.lineWidth = 16; ctx.strokeStyle = '#E8333A'; ctx.stroke();
   text(ctx, 'YOU VOTED', 0, -46, 54, '#E8333A', '#111', 0); text(ctx, label, 0, 40, 110, '#E8333A', '#111', 0);
   ctx.restore();
@@ -107,7 +108,7 @@ scene('run', [
     const cam = cam0(t, 540, 960, 1.0, 9);
     streetBG(ctx, t, cam, { seed: 35, dusk: .9 });
     applyCam(ctx, cam, 1);
-    for (let i = 0; i < 5; i++) person(ctx, { kind: 'pale', seed: i, x: -300 + i * 330 + lt * 700, y: 1250 + (i % 2) * 40, s: 2000, t, pose: RUN(t * 11 + i * 1.3), face: { open: 1 } });
+    for (let i = 0; i < 5; i++) person(ctx, { kind: 'pale', seed: i, x: -300 + i * 330 + lt * 700, y: 1450 + (i % 2) * 40, s: 1400, t, pose: RUN(t * 11 + i * 1.3), face: { open: 1 } });
   }],
   [5, (ctx, lt, t, d) => {
     const cam = cam0(t, 540, 960, 1.0, 9);
@@ -125,7 +126,7 @@ scene('alley', [
     alleyDeep(ctx, t, cam, { deadEnd: false });
     applyCam(ctx, cam, 1);
     const k = clamp(lt / d);
-    const yAt = u => lerp(1700, 1080, u);
+    const yAt = u => lerp(1560, 1000, u);
     const dy = yAt(clamp(k + .25)); biscuit(ctx, { x: 560, y: dy, s: ALLEY(dy) * DOG_K, t, walk: 1.4, phase: t * 15 });
     const my = yAt(clamp(k)); person(ctx, { kind: 'mitts', x: 470, y: my, s: ALLEY(my), t, pose: RUN(t * 11), lean: .25, backpack: true, wind: 1, face: { eye: 'wide', mouth: 'teeth' } });
     const ty = yAt(clamp(k - .12)); person(ctx, { kind: 'theo', x: 640, y: ty, s: ALLEY(ty), t, pose: RUN(t * 11 + 1.7), lean: .25, face: { eye: 'wide', mouth: 'o' } });
@@ -209,14 +210,14 @@ scene('pass', [
     const cam = cam0(t, 220, 760, 1.6, 1); pharmacyIn(ctx, t, cam, { night: .25, shadows: clamp(lt / .6) * clamp((d - lt) / .5 + .3) });
     crouchTrio(ctx, t); pharmacyDark(ctx, .3);
   }],
-  [2, (ctx, lt, t, d) => {
+  [3, (ctx, lt, t, d) => {
     const cam = cam0(t, 220, 760, 1.6, 0); pharmacyIn(ctx, t, cam, { night: .3 }); applyCam(ctx, cam, 1);
     // one silhouette stopped behind the glass
     ctx.save(); rrect(ctx, -40, 470, 460, 470, 6); ctx.clip();
     ctx.translate(lerp(520, 200, easeOut(clamp(lt / .6))), 1010); ctx.scale(330, 330); ctx.fillStyle = 'rgba(25,20,30,.88)'; ellipse(ctx, 0, -.45, .1, .17); ctx.fill(); circle(ctx, -.02, -.76, .16); ctx.fill(); ctx.restore();
     crouchTrio(ctx, t); pharmacyDark(ctx, .32);
   }],
-  [3, (ctx, lt, t, d) => {
+  [4, (ctx, lt, t, d) => {
     const cam = cam0(t, 540, 960, 1.0, 0); applyCam(ctx, cam, 1);
     // close on the window: a Pale face pressed to the glass from outside
     ctx.fillStyle = '#7f9a96'; ctx.fillRect(-300, -300, 1700, 2600);
@@ -225,7 +226,7 @@ scene('pass', [
     const g = ctx.createLinearGradient(0, wy, 0, wy + wh); g.addColorStop(0, '#9a7f7a'); g.addColorStop(1, '#c49a82'); ctx.fillStyle = g; ctx.fillRect(wx, wy, ww, wh);
     const push = easeOut(clamp(lt / .8)), sn = Math.sin(t * 9) * .02;
     ctx.save(); ctx.translate(560, 1500); ctx.scale(1 + push * .06, 1);
-    person(ctx, { kind: 'pale', seed: 2, x: 0, y: 0, s: 1500, flip: -1, t, shadow: false, tilt: -.25 + sn, lean: -.2, pose: { legs: STAND.legs, arms: { B: [1.6, .3], F: [1.7, .3] } }, face: { open: .3 + Math.abs(sn) * 8 } });
+    person(ctx, { kind: 'pale', seed: 2, x: 0, y: 400, s: 1300, flip: -1, t, shadow: false, tilt: -.25 + sn, lean: -.2, pose: { legs: STAND.legs, arms: { B: [1.6, .3], F: [1.7, .3] } }, face: { open: .3 + Math.abs(sn) * 8 } });
     ctx.restore();
     ellipse(ctx, 430, 760, 90 * push, 60 * push); ctx.fillStyle = 'rgba(230,235,240,.25)'; ctx.fill(); // breath fog on the glass
     ctx.fillStyle = 'rgba(120,110,90,.3)'; for (let i = 0; i < 12; i++) { ellipse(ctx, wx + 60 + (i * 97) % 800, wy + 80 + (i * 211) % 760, 50, 22); ctx.fill(); }
@@ -233,12 +234,12 @@ scene('pass', [
     rrect(ctx, wx, wy, ww, wh, 10); fillStroke(ctx, null, 14); line(ctx, wx + ww / 2, wy, wx + ww / 2, wy + wh, 12); line(ctx, wx, wy + wh / 2, wx + ww, wy + wh / 2, 12);
     pharmacyDark(ctx, .3);
   }],
-  [4, (ctx, lt, t, d) => {
+  [5, (ctx, lt, t, d) => {
     const cam = cam0(t, 330, 1000, 1.9, 0); pharmacyIn(ctx, t, cam, { night: .3 });
     crouchTrio(ctx, t, { mitts: { face: { eye: 'wide', mouth: 'flat', look: [.9, -.2], sweat: 1 } } });
     const hb = Math.pow(Math.max(0, Math.sin(t * 7.4)), 8); pharmacyDark(ctx, .3 + hb * .12);
   }],
-  [5, (ctx, lt, t, d) => { const cam = cam0(t, 540, 960, 1.0, 1); pharmacyIn(ctx, t, cam, { night: .35 }); crouchTrio(ctx, t, { mitts: { face: { eye: 'normal', mouth: 'o', look: [.4, -.9] } } }); pharmacyDark(ctx, .35); }, 'whip'],
+  [6, (ctx, lt, t, d) => { const cam = cam0(t, 540, 960, 1.0, 1); pharmacyIn(ctx, t, cam, { night: .35 }); crouchTrio(ctx, t, { mitts: { face: { eye: 'normal', mouth: 'o', look: [.4, -.9] } } }); pharmacyDark(ctx, .35); }, 'whip'],
 ]);
 
 // ===== INSIDE =====
@@ -337,8 +338,8 @@ scene('counter', [
   }],
   [1, (ctx, lt, t, d) => {
     const cam = cam0(t, 540, 1000, 1.0, 1); counterScene(ctx, t, cam);
-    biscuit(ctx, { x: 130, y: PH_F + 120, s: 640 * DOG_K, t, growl: true });
-    person(ctx, { kind: 'mitts', x: -60, y: PH_F + 120, s: 640, t, backpack: true, face: { eye: 'wide', look: [.8, 0], mouth: 'flat' } });
+    biscuit(ctx, { x: 300, y: PH_F + 120, s: 640 * DOG_K, t, growl: true });
+    person(ctx, { kind: 'mitts', x: 90, y: PH_F + 120, s: 640, t, backpack: true, face: { eye: 'wide', look: [.8, 0], mouth: 'flat' } });
     pharmacyDark(ctx, .45);
   }],
   [2, (ctx, lt, t, d) => {
@@ -357,7 +358,7 @@ scene('counter', [
   [5, (ctx, lt, t, d) => {
     const cam = cam0(t, 640, 760, 1.9, 1); counterScene(ctx, t, cam, { rise: 1, hand: [560, 120], turn: false });
     // name badge on the white coat (chest of the pharmacist, who stands at x 640, faces left)
-    applyCam(ctx, cam, 1); rrect(ctx, 588, 942, 64, 40, 6); fillStroke(ctx, '#f4f2ea', 4); line(ctx, 598, 956, 640, 956, 4, '#4f8f5a'); line(ctx, 598, 968, 630, 968, 3, '#9a9890');
+    applyCam(ctx, cam, 1); rrect(ctx, 640, 985, 60, 38, 6); fillStroke(ctx, '#f4f2ea', 4); line(ctx, 650, 998, 690, 998, 4, '#4f8f5a'); line(ctx, 650, 1010, 680, 1010, 3, '#9a9890');
     pharmacyDark(ctx, .4);
   }],
   [6, (ctx, lt, t, d) => {
@@ -380,8 +381,8 @@ scene('end', [[null, (ctx, lt, t, d) => {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const k0 = backOut(clamp(lt / .4)), k1 = backOut(clamp((lt - .3) / .4)), k2 = backOut(clamp((lt - .5) / .4));
   ctx.save(); ctx.translate(540, 520); ctx.scale(k0, k0); text(ctx, 'YOU DECIDE', 0, 0, 120, '#fff', '#111', 18); ctx.restore();
-  const btn = (x, lab, col, k) => { ctx.save(); ctx.translate(x, 860); ctx.scale(k, k); const p = 1 + Math.sin(t * 6 + x) * .03; ctx.scale(p, p); rrect(ctx, -210, -95, 420, 190, 40); fillStroke(ctx, col, 10, '#111'); text(ctx, lab, 0, 4, 84, '#fff', '#111', 12); ctx.restore(); };
-  btn(290, TL.vote[0], '#E8333A', k1); btn(790, TL.vote[1], '#2f63c9', k2);
+  const btn = (x, lab, col, k) => { ctx.save(); ctx.translate(x, 860); ctx.scale(k, k); const p = 1 + Math.sin(t * 6 + x) * .03; ctx.scale(p, p); rrect(ctx, -180, -90, 360, 180, 40); fillStroke(ctx, col, 10, '#111'); text(ctx, lab, 0, 4, 74, '#fff', '#111', 12); ctx.restore(); };
+  btn(300, TL.vote[0], '#E8333A', k1); btn(780, TL.vote[1], '#2f63c9', k2);
   text(ctx, 'or', 540, 865, 56, '#fff', '#111', 10);
   const k3 = clamp((lt - .8) / .4);
   ctx.save(); ctx.globalAlpha = k3; text(ctx, 'COMMENT BELOW', 540, 1080, 58, '#F7D23A', '#111', 12); text(ctx, `PART ${TL.part + 1} TOMORROW`, 540, 1180, 52, '#fff', '#111', 10); ctx.restore();
