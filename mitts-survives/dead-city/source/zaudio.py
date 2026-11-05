@@ -17,7 +17,8 @@ from audio_common import (tts, SR, secs, lp, hp, bp, env, noise, click, step, th
 # DC_VOICE=chatterbox (default since 4 Nov 2026): Chatterbox TTS, cloned from short Kokoro references in voices/
 # (same narrator + Theo, more human delivery). DC_VOICE=kokoro: the old Kokoro voices.
 ENGINE = os.environ.get("DC_VOICE", "chatterbox")
-REFS = {"am_michael": "narrator_ref.wav", "bm_lewis": "theo_ref.wav"}
+REFS = {"am_michael": "narrator_ref.wav", "bm_lewis": "theo_ref.wav", "af_sarah": "radio_ref.wav", "bf_isabella": "okafor_ref.wav"}
+RADIO = {"af_sarah"}  # voices heard through a radio speaker
 _CB = None
 def _whisper():
     global _WM
@@ -123,6 +124,8 @@ class Mix:
                 dur = len(clip) / SR
                 key = f"{i:02d}_{j}|{text}|{speed}|{semis}|{voice}"
                 if key not in wcache: wcache[key] = word_times(clip, text)
+                if voice in RADIO:  # small-speaker radio sound
+                    clip = np.tanh(bp(clip, 380, 3200) * 2.2) * .8
                 who = None if voice == "am_michael" else voice
                 self.voice_clips.append((t + cur, clip * (0.9 if who else 1)))
                 for w, s, e in wcache[key]:

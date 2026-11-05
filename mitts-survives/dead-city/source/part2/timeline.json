@@ -2,10 +2,7 @@
  "total": 133.416,
  "part": 2,
  "voted": "RUN",
- "vote": [
-  "FIGHT",
-  "SNEAK"
- ],
+ "vote": null,
  "scenes": [
   {
    "id": "recap",
@@ -339,8 +336,8 @@
    "lines": [
     {
      "start": 127.136,
-     "end": 130.4,
-     "text": "Fight, or sneak? You decide. Comment below.",
+     "end": 131.467,
+     "text": "What happens next? Watch the full story on our YouTube channel, Mitts Survives.",
      "who": null
     }
    ],
@@ -2603,51 +2600,93 @@
    "who": null
   },
   {
-   "w": "Fight,",
+   "w": "What",
    "s": 127.136,
-   "e": 127.436,
+   "e": 127.256,
    "line": "10_0",
    "who": null
   },
   {
-   "w": "or",
-   "s": 127.436,
-   "e": 127.956,
+   "w": "happens",
+   "s": 127.256,
+   "e": 127.416,
    "line": "10_0",
    "who": null
   },
   {
-   "w": "sneak?",
-   "s": 127.956,
-   "e": 128.336,
+   "w": "next?",
+   "s": 127.416,
+   "e": 127.816,
    "line": "10_0",
    "who": null
   },
   {
-   "w": "You",
-   "s": 128.896,
-   "e": 128.976,
+   "w": "Watch",
+   "s": 128.396,
+   "e": 128.396,
    "line": "10_0",
    "who": null
   },
   {
-   "w": "decide.",
-   "s": 128.976,
-   "e": 129.256,
+   "w": "the",
+   "s": 128.396,
+   "e": 128.616,
    "line": "10_0",
    "who": null
   },
   {
-   "w": "Comment",
-   "s": 129.636,
-   "e": 129.816,
+   "w": "full",
+   "s": 128.616,
+   "e": 128.796,
    "line": "10_0",
    "who": null
   },
   {
-   "w": "below.",
-   "s": 129.816,
-   "e": 130.156,
+   "w": "story",
+   "s": 128.796,
+   "e": 129.196,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "on",
+   "s": 129.196,
+   "e": 129.456,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "our",
+   "s": 129.456,
+   "e": 129.576,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "YouTube",
+   "s": 129.576,
+   "e": 129.776,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "channel,",
+   "s": 129.776,
+   "e": 130.276,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "Mitts",
+   "s": 130.276,
+   "e": 130.656,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "Survives.",
+   "s": 130.656,
+   "e": 130.896,
    "line": "10_0",
    "who": null
   }

@@ -34,10 +34,10 @@ function hillBG(ctx, t, cam, o = {}) {
   if (o.crowd) crowd(ctx, 60, 500, 1700, 1130, 1160, 14, 20, t, 3, '#7c827d');
   fog(ctx, 1080, 180, .7, '#d5d8d3');
   applyCam(ctx, cam, .55);
-  path(ctx, [[-800, 800], [-350, 560], [-40, 480], [240, 560], [380, 800], [320, 1300], [-800, 1300]]); fillStroke(ctx, '#6d6e6a', 6); // rock
+  path(ctx, [[-2400, 900], [-800, 800], [-350, 560], [-40, 480], [240, 560], [380, 800], [320, 1300], [-2400, 1300]]); fillStroke(ctx, '#6d6e6a', 6); // rock
   ellipse(ctx, 20, 960, 190, 330); ctx.fillStyle = '#121214'; ctx.fill(); line(ctx, -80, 900, 160, 900, 0);
   applyCam(ctx, cam, 1);
-  grassHill(ctx, [[-900, 1200], [-200, 1170], [700, 1185], [1100, 1260], [1700, 1500], [1700, 2600], [-900, 2600]]);
+  grassHill(ctx, [[-2200, 1210], [-200, 1170], [700, 1185], [1100, 1260], [1700, 1500], [3400, 1900], [3400, 2600], [-2200, 2600]]);
   for (let i = 0; i < 9; i++) weeds(ctx, -200 + i * 150, 1180 + (i > 5 ? (i - 5) * 25 : 0), 1, i + 3);
 }
 function trio(ctx, t, x, y, s, o = {}) {
@@ -198,19 +198,19 @@ scene('clock', [
 // ===== OKAFOR =====
 function sepia(ctx, label) {
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.globalCompositeOperation = 'color'; ctx.fillStyle = '#a07a50'; ctx.globalAlpha = .55; ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'color'; ctx.fillStyle = '#a07a50'; ctx.globalAlpha = .55; ctx.fillRect(SX0, 0, SWD, H);
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
   ctx.lineWidth = 40; ctx.strokeStyle = '#efe6d2'; ctx.strokeRect(20, 20, W - 40, H - 40);
   if (label) { rrect(ctx, 80, 1520, 330, 90, 18); fillStroke(ctx, '#efe6d2', 6); text(ctx, label, 245, 1566, 52, '#4a3320', '#111', 0); }
   ctx.restore();
 }
 function porch(ctx, t) {
-  ctx.fillStyle = '#c9c2b0'; ctx.fillRect(-600, -2000, 2400, 4000);
+  ctx.fillStyle = '#c9c2b0'; ctx.fillRect(-2600, -2000, 6400, 4000);
   rrect(ctx, 60, 120, 960, 1130, 10); fillStroke(ctx, '#b98a64', 8); // house front
   for (let i = 0; i < 14; i++) line(ctx, 64, 160 + i * 76, 1016, 160 + i * 76, 4, 'rgba(60,40,30,.35)');
   rrect(ctx, 560, 420, 340, 830, 12); fillStroke(ctx, '#5b3a2a', 8); circle(ctx, 860, 850, 16); fillStroke(ctx, '#e0b13a', 4);
   rrect(ctx, 130, 380, 320, 300, 10); fillStroke(ctx, '#8fb4c9', 8); line(ctx, 290, 380, 290, 680, 6); line(ctx, 130, 530, 450, 530, 6);
-  ctx.fillStyle = '#8a8478'; ctx.fillRect(-600, 1250, 2400, 900); line(ctx, -600, 1250, 1800, 1250, 6);
+  ctx.fillStyle = '#8a8478'; ctx.fillRect(-2600, 1250, 6400, 900); line(ctx, -2600, 1250, 3800, 1250, 6);
   for (let i = 0; i < 5; i++) weeds(ctx, 150 + i * 190, 1252, .9, i + 40);
 }
 scene('okafor', [
@@ -238,10 +238,10 @@ scene('okafor', [
   [2, (ctx, lt, t, d) => {
     const cam = cam0(t, 540 - lt * 25, 900, 1.15 - lt * .03, 2);
     applyCam(ctx, cam, 1);
-    ctx.fillStyle = '#3a3330'; ctx.fillRect(-800, -2000, 2800, 5000);
-    for (let i = 0; i < 14; i++) line(ctx, -800, 120 + i * 90, 2000, 120 + i * 90, 3, 'rgba(0,0,0,.25)');
+    ctx.fillStyle = '#3a3330'; ctx.fillRect(-2800, -2000, 6800, 5000);
+    for (let i = 0; i < 14; i++) line(ctx, -2800, 120 + i * 90, 4000, 120 + i * 90, 3, 'rgba(0,0,0,.25)');
     shelves(ctx, -60, 380, 1200, 880, t, clamp((lt - .2) / .4));
-    ctx.fillStyle = '#2b2522'; ctx.fillRect(-800, 1260, 2800, 900);
+    ctx.fillStyle = '#2b2522'; ctx.fillRect(-2800, 1260, 6800, 900);
     const g = ctx.createRadialGradient(540, 300, 50, 540, 600, 1100); g.addColorStop(0, 'rgba(255,220,150,.35)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(-800, -400, 2800, 2600);
     sepia(ctx, 'BEFORE');
   }, 'whip'],
@@ -252,7 +252,7 @@ const MAPF = []; for (let i = 1; i <= 255; i++) { const im = new Image(); im.src
 window.READY = Promise.all(MAPF.map(im => im.decode().catch(() => 0)));
 scene('map', [[null, (ctx, lt, t, d) => {
   const i = clamp(Math.floor(lt * 30), 0, MAPF.length - 1);
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(MAPF[i], 0, 0, W, H);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); if (SX0) { ctx.fillStyle = MAP_BG; ctx.fillRect(SX0, 0, SWD, H); } ctx.drawImage(MAPF[i], 0, 0, W, H);
   // tiny Mitts + Biscuit sticker riding the start of the route
   const k = backOut(clamp((lt - .1) / .4)) * (1 - clamp((lt - 3) / .4));
   if (k > 0) { ctx.save(); ctx.translate(560, 1180); ctx.scale(k, k); circle(ctx, 0, -140, 120); fillStroke(ctx, '#fff', 8);
@@ -451,16 +451,16 @@ function lowGround(ctx, t, cam) {
   applyCam(ctx, cam, .3); skyline(ctx, 900, 51, { col: '#8e7f7f', lw: 0, win: '#7a6e6e', winDark: '#6a5e5e', vine: '#857c74', vine2: '#7d746c', hMin: 300, hVar: 400 });
   fog(ctx, 900, 160, .5, '#c99a80');
   applyCam(ctx, cam, 1);
-  ctx.fillStyle = '#5f625e'; ctx.fillRect(-1000, 900, 3000, 2000); line(ctx, -1000, 900, 2000, 900, 6);
-  ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(-1000, 900, 3000, 30);
+  ctx.fillStyle = '#5f625e'; ctx.fillRect(-2600, 900, 6400, 2000); line(ctx, -2600, 900, 3800, 900, 6);
+  ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(-2600, 900, 6400, 30);
   for (let i = 0; i < 10; i++) weeds(ctx, -100 + i * 140, 905 + (i % 3) * 8, .8, i + 60);
 }
 function mittsFloorFace(ctx, t, x, headY, s, face) {
   person(ctx, { kind: 'mitts', x, y: headY + .8 * s, s, t, shadow: false, tilt: -.25, face });
   const top = headY + .17 * s;
-  ctx.fillStyle = '#5f625e'; ctx.fillRect(-1000, top, 3000, 3000);
+  ctx.fillStyle = '#5f625e'; ctx.fillRect(-2600, top, 6400, 3000);
   ellipse(ctx, x + .03 * s, top, .2 * s, .025 * s); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fill();
-  line(ctx, -1000, top, 3000, top, 4, 'rgba(0,0,0,.4)');
+  line(ctx, -2600, top, 3800, top, 4, 'rgba(0,0,0,.4)');
 }
 scene('under', [
   [0, (ctx, lt, t, d) => {
@@ -505,8 +505,8 @@ scene('made', [[null, (ctx, lt, t, d) => {
   streetBG(ctx, t, cam, { seed: 31, dusk: .8, sun: [760, 980, 80] });
   applyCam(ctx, cam, 1);
   trio(ctx, t, 260, 1400, 420, { mitts: { pose: crouchPose(.8) }, theo: { pose: crouchPose(.9) }, mittsFace: { eye: 'shut', mouth: 'smile' }, theoFace: { mouth: 'o', sweat: 1 }, dog: { sit: 1, tongue: true, mitten: true } });
-  rrect(ctx, -300, 1345, 1700, 750, 0); fillStroke(ctx, '#8b7f75', 7); // low wall in front of them
-  for (let i = 0; i < 8; i++) line(ctx, -300 + i * 220, 1345, -300 + i * 220, 2095, 4, 'rgba(0,0,0,.25)');
+  rrect(ctx, -2600, 1345, 6400, 750, 0); fillStroke(ctx, '#8b7f75', 7); // low wall in front of them
+  for (let i = 0; i < 30; i++) line(ctx, -2600 + i * 220, 1345, -2600 + i * 220, 2095, 4, 'rgba(0,0,0,.25)');
 }, 'whip']]);
 
 // ===== ALARM =====

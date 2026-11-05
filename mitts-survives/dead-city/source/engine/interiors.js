@@ -17,18 +17,18 @@ function alleySide(ctx, t, cam, o = {}) {
   applyCam(ctx, cam, .05); citySky(ctx, dusk);
   applyCam(ctx, cam, .3); skyline(ctx, 500, 61, { col: mix('#8e7f7f', '#5a4f55', dusk), lw: 0, win: '#6f6466', winDark: '#544a4e', vine: '#857c74', vine2: '#7d746c', hMin: 200, hVar: 300 });
   applyCam(ctx, cam, 1);
-  bricks(ctx, -900, 260, 2900, floor - 260, mix('#8a5a4a', '#5e4038', dusk * .6), mix('#5e3d33', '#3e2a24', dusk * .6));
-  line(ctx, -900, 260, 2000, 260, 6);
+  bricks(ctx, -2600, 260, 6400, floor - 260, mix('#8a5a4a', '#5e4038', dusk * .6), mix('#5e3d33', '#3e2a24', dusk * .6));
+  line(ctx, -2600, 260, 3800, 260, 6);
   // drainpipe + vines on the wall
-  for (const px of [-120, 760, 1500]) { rrect(ctx, px, 240, 34, floor - 240, 10); fillStroke(ctx, '#5a6066', 5); }
+  for (const px of [-1300, -120, 760, 1500, 2400]) { rrect(ctx, px, 240, 34, floor - 240, 10); fillStroke(ctx, '#5a6066', 5); }
   const R = rng(o.seed || 3);
   for (let i = 0; i < 7; i++) { const vx = -400 + R() * 2200; ctx.beginPath(); ctx.moveTo(vx, 270); ctx.bezierCurveTo(vx + 20, 400, vx - 25, 600, vx + 10, 760); ctx.lineWidth = 6; ctx.strokeStyle = '#4b7a37'; ctx.stroke(); for (let k = 0; k < 6; k++) { ellipse(ctx, vx + (R() - .5) * 30, 280 + k * 85, 13, 9, R()); ctx.fillStyle = R() < .5 ? '#5f8f45' : '#4b7a37'; ctx.fill(); } }
-  for (const wx of [-260, 160, 1100, 1500]) for (const wy of [380, 640]) { rrect(ctx, wx, wy, 150, 170, 4); fillStroke(ctx, '#2a2a30', 5); for (let k = 1; k < 4; k++) line(ctx, wx + k * 37, wy, wx + k * 37, wy + 170, 4, '#6a6e72'); line(ctx, wx - 10, wy + 176, wx + 160, wy + 176, 8, '#5a4038'); }
+  for (const wx of [-1500, -900, -260, 160, 1100, 1500, 2000, 2500]) for (const wy of [380, 640]) { rrect(ctx, wx, wy, 150, 170, 4); fillStroke(ctx, '#2a2a30', 5); for (let k = 1; k < 4; k++) line(ctx, wx + k * 37, wy, wx + k * 37, wy + 170, 4, '#6a6e72'); line(ctx, wx - 10, wy + 176, wx + 160, wy + 176, 8, '#5a4038'); }
   rrect(ctx, 560, 520, 150, 110, 8); fillStroke(ctx, '#9aa0a4', 5); for (let k = 0; k < 5; k++) line(ctx, 575, 540 + k * 18, 695, 540 + k * 18, 3, '#6a7074'); // AC unit
   for (const [bx, r] of [[1180, 50], [1250, 38], [-380, 46]]) { ellipse(ctx, bx, floor - r * .75, r * 1.1, r * .8); fillStroke(ctx, '#2f3a30', 5); }
   if (o.door) pharmacyDoor(ctx, o.door[0], floor, o.door[1], t);
   // ground (wet asphalt) + a puddle
-  ctx.fillStyle = '#4f524f'; ctx.fillRect(-900, floor, 2900, 1200); line(ctx, -900, floor, 2000, floor, 6);
+  ctx.fillStyle = '#4f524f'; ctx.fillRect(-2600, floor, 6400, 1200); line(ctx, -2600, floor, 3800, floor, 6);
   ellipse(ctx, 300, floor + 150, 220, 26); ctx.fillStyle = 'rgba(150,170,190,.35)'; ctx.fill();
   if (o.glass) for (const [gx, gy, r] of o.glass) { ctx.save(); ctx.translate(gx, floor + gy); ctx.rotate(r); path(ctx, [[-26, 6], [4, -10], [30, 4], [8, 12]]); fillStroke(ctx, '#bfe3f2', 4); line(ctx, -8, 0, 14, -2, 3, '#ffffff'); ctx.restore(); }
   if (o.bin) dumpster(ctx, o.bin[0], floor, o.bin[1]);
@@ -47,12 +47,12 @@ function alleyDeep(ctx, t, cam, o = {}) {
   // end wall
   if (o.deadEnd !== false) { bricks(ctx, vx - endW / 2, endTop, endW, endBot - endTop, '#7a4e40', '#4e3229', 34, 15); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.strokeRect(vx - endW / 2, endTop, endW, endBot - endTop); }
   // side walls (trapezoids from the frame edges to the end wall)
-  const wallL = [[-400, -200], [vx - endW / 2, endTop], [vx - endW / 2, endBot], [-400, 2400]];
-  const wallR = [[1480, -200], [vx + endW / 2, endTop], [vx + endW / 2, endBot], [1480, 2400]];
+  const wallL = [[-2400, -2006], [vx - endW / 2, endTop], [vx - endW / 2, endBot], [-2400, 6167]]; // same lines as the near edges at x -400, extended
+  const wallR = [[3480, -2006], [vx + endW / 2, endTop], [vx + endW / 2, endBot], [3480, 6167]];
   for (const [pts, col] of [[wallL, '#6e4638'], [wallR, '#835646']]) {
     path(ctx, pts); ctx.fillStyle = col; ctx.fill();
     ctx.save(); path(ctx, pts); ctx.clip(); ctx.strokeStyle = 'rgba(40,20,15,.45)'; ctx.lineWidth = 3;
-    for (let k = 0; k < 26; k++) { const f = k / 26; const y0 = lerp(-200, endTop, f * 0) ; ctx.beginPath(); ctx.moveTo(pts[0][0], lerp(-200, 2400, f)); ctx.lineTo(pts[1][0], lerp(endTop, endBot, f)); ctx.stroke(); }
+    for (let k = 0; k < 26; k++) { const f = k / 26; const y0 = lerp(-200, endTop, f * 0) ; ctx.beginPath(); ctx.moveTo(pts[0][0], lerp(-2006, 6167, f)); ctx.lineTo(pts[1][0], lerp(endTop, endBot, f)); ctx.stroke(); }
     ctx.restore(); path(ctx, pts); fillStroke(ctx, null, 6);
   }
   // perspective helpers: u = depth (0 near, 1 at the end wall), h = height on the wall (0 floor, 1 top)
@@ -80,9 +80,9 @@ function alleyDeep(ctx, t, cam, o = {}) {
   // hanging vines from the wall tops
   for (const [W, u] of [[LW, .08], [LW, .35], [RW, .25], [RW, .55], [LW, .66]]) { const a = W(u, 1); const len = 260 * (1 - u * .6); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.bezierCurveTo(a[0] + 10, a[1] + len * .4, a[0] - 15, a[1] + len * .7, a[0] + 5, a[1] + len); ctx.lineWidth = 6 * (1 - u * .5); ctx.strokeStyle = '#4b7a37'; ctx.stroke(); for (let k = 0; k < 6; k++) { ellipse(ctx, a[0] + Math.sin(k * 2.1) * 12, a[1] + len * k / 6, 14 * (1 - u * .5), 9 * (1 - u * .5), k); ctx.fillStyle = k % 2 ? '#5f8f45' : '#4b7a37'; ctx.fill(); } }
   // ground
-  path(ctx, [[-400, 2400], [vx - endW / 2, endBot], [vx + endW / 2, endBot], [1480, 2400]]); fillStroke(ctx, '#4f524f', 6);
-  ctx.save(); path(ctx, [[-400, 2400], [vx - endW / 2, endBot], [vx + endW / 2, endBot], [1480, 2400]]); ctx.clip();
-  ctx.strokeStyle = 'rgba(0,0,0,.15)'; ctx.lineWidth = 3; for (let k = 1; k < 9; k++) { const y = lerp(endBot, 2400, Math.pow(k / 9, 1.6)); ctx.beginPath(); ctx.moveTo(-400, y); ctx.lineTo(1480, y); ctx.stroke(); }
+  path(ctx, [[-2400, 6167], [vx - endW / 2, endBot], [vx + endW / 2, endBot], [3480, 6167]]); fillStroke(ctx, '#4f524f', 6);
+  ctx.save(); path(ctx, [[-2400, 6167], [vx - endW / 2, endBot], [vx + endW / 2, endBot], [3480, 6167]]); ctx.clip();
+  ctx.strokeStyle = 'rgba(0,0,0,.15)'; ctx.lineWidth = 3; for (let k = 1; k < 9; k++) { const y = lerp(endBot, 2400, Math.pow(k / 9, 1.6)); ctx.beginPath(); ctx.moveTo(-2400, y); ctx.lineTo(3480, y); ctx.stroke(); }
   ellipse(ctx, 620, 1500, 200, 40); ctx.fillStyle = 'rgba(150,170,190,.3)'; ctx.fill(); ellipse(ctx, 470, 1180, 90, 16); ctx.fill();
   ctx.restore();
   // dumpster (left, near) + trash bags along both walls, all sitting on the ground
@@ -119,8 +119,8 @@ const PH_F = 1320;
 function pharmacyIn(ctx, t, cam, o = {}) {
   const F = PH_F, dark = o.dark == null ? .3 : o.dark;
   applyCam(ctx, cam, 1);
-  ctx.fillStyle = '#7f9a96'; ctx.fillRect(-900, -1200, 2900, F + 1200); // back wall
-  ctx.strokeStyle = 'rgba(40,60,60,.25)'; ctx.lineWidth = 3; for (let yy = 180; yy < F; yy += 80) { ctx.beginPath(); ctx.moveTo(-900, yy); ctx.lineTo(2000, yy); ctx.stroke(); }
+  ctx.fillStyle = '#7f9a96'; ctx.fillRect(-2600, -1200, 6400, F + 1200); // back wall
+  ctx.strokeStyle = 'rgba(40,60,60,.25)'; ctx.lineWidth = 3; for (let yy = 180; yy < F; yy += 80) { ctx.beginPath(); ctx.moveTo(-2600, yy); ctx.lineTo(3800, yy); ctx.stroke(); }
   rrect(ctx, 280, 290, 520, 90, 14); fillStroke(ctx, '#e9e6da', 6); text(ctx, 'PHARMACY', 540, 338, 58, '#4f8f5a', '#111', 0);
   // window (left) with the street outside
   const wx = -40, wy = 470, ww = 460, wh = 470;
@@ -134,8 +134,8 @@ function pharmacyIn(ctx, t, cam, o = {}) {
   for (const sx of o.shelvesX || [560]) shelfUnit(ctx, sx, F, 600, o.fallen);
   // door (right)
   if (o.door !== false) { rrect(ctx, 960, F - 690, 330, 690, 4); fillStroke(ctx, '#3d5a52', 6); rrect(ctx, 1010, F - 640, 230, 260, 4); fillStroke(ctx, '#556b70', 5); }
-  ctx.fillStyle = '#6d6a62'; ctx.fillRect(-900, F, 2900, 1200); line(ctx, -900, F, 2000, F, 6);
-  ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 3; for (let k = -8; k < 16; k++) { ctx.beginPath(); ctx.moveTo(540 + k * 110, F); ctx.lineTo(540 + k * 300, F + 1200); ctx.stroke(); }
+  ctx.fillStyle = '#6d6a62'; ctx.fillRect(-2600, F, 6400, 1200); line(ctx, -2600, F, 3800, F, 6);
+  ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 3; for (let k = -24; k < 30; k++) { ctx.beginPath(); ctx.moveTo(540 + k * 110, F); ctx.lineTo(540 + k * 300, F + 1200); ctx.stroke(); }
   // window light on the floor
   ctx.save(); ctx.globalCompositeOperation = 'screen'; path(ctx, [[wx, F], [wx + ww, F], [wx + ww + 260, F + 500], [wx + 120, F + 500]]); ctx.fillStyle = `rgba(255,190,140,${.18 * (1 - (o.night || 0))})`; ctx.fill(); ctx.restore();
   o._dark = dark;

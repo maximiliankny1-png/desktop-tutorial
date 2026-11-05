@@ -2,6 +2,21 @@
 const canvas = document.getElementById('c'); canvas.width = W; canvas.height = H;
 const out = canvas.getContext('2d');
 const buf = document.createElement('canvas'); buf.width = W; buf.height = H; const bctx = buf.getContext('2d');
+// WIDE (?wide=1): a 16:9 frame for the long YouTube cut. The portrait composition stays in the middle and the
+// scenery simply continues to the left and right (no blur): every setTransform is mapped into the wide frame.
+const WIDE = /wide=1/.test(location.search);
+const KW = WIDE ? 1080 / 1920 : 1, OXW = WIDE ? (1920 / KW - W) / 2 : 0;
+window.SX0 = -OXW; window.SWD = W + 2 * OXW;
+const MAP_BG = '#b7b09a'; // the map render's ground colour, used to extend it sideways in WIDE
+if (WIDE) { canvas.width = buf.width = 1920; canvas.height = buf.height = 1080; }
+function widen(c) {
+  const raw = c.setTransform.bind(c); c._raw = raw;
+  if (!WIDE) return;
+  c.setTransform = function (a, b, cc, d, e, f) { if (typeof a !== 'number') { raw(KW, 0, 0, KW, OXW * KW, 0); return; } raw(a * KW, b * KW, cc * KW, d * KW, (e + OXW) * KW, f * KW); };
+  c.resetTransform = () => c.setTransform(1, 0, 0, 1, 0, 0);
+  c.setTransform(1, 0, 0, 1, 0, 0);
+}
+widen(out); widen(bctx);
 const DUR = TL.total;
 const TOTAL_FRAMES = Math.round(DUR * FPS);
 SHOTS.sort((a, b) => a.start - b.start);
@@ -74,7 +89,7 @@ function drawHUD(ctx, t) {
   const sc = sceneAt(t);
   if (HUD_OFF.includes(sc.id)) return;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-  partTag(ctx);
+  if (!WIDE) partTag(ctx);
   clockWidget(ctx, t, window.CLOCK_PULSE ? window.CLOCK_PULSE(t) : 0);
   if (sc.tip) { const k = clamp((t - sc.start - .4) / .5) * clamp((sc.start + sc.dur - t) / .4); tipBox(ctx, sc.tip, k); }
   ctx.restore();
@@ -83,13 +98,13 @@ function drawHUD(ctx, t) {
 function renderShot(ctx, i, t) {
   const s = SHOTS[i];
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
-  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#000'; ctx.fillRect(SX0, 0, SWD, H);
   ctx.save(); s.draw(ctx, t - s.start, t); ctx.restore();
 }
 function blit(src, dx, blur) {
   const n = blur > 2 ? 9 : 1;
-  out.save(); out.setTransform(1, 0, 0, 1, 0, 0);
-  for (let k = 0; k < n; k++) { const off = n > 1 ? (k / (n - 1) - .5) * blur : 0; out.globalAlpha = 1 / (k + 1); const x = dx + off; out.drawImage(src, x, 0); if (x > 0) out.drawImage(src, x - W, 0); if (x < 0) out.drawImage(src, x + W, 0); }
+  out.save(); out._raw(1, 0, 0, 1, 0, 0); const CW = canvas.width;
+  for (let k = 0; k < n; k++) { const off = n > 1 ? (k / (n - 1) - .5) * blur : 0; out.globalAlpha = 1 / (k + 1); const x = (dx + off) * KW; out.drawImage(src, x, 0); if (x > 0) out.drawImage(src, x - CW, 0); if (x < 0) out.drawImage(src, x + CW, 0); }
   out.restore();
 }
 function renderFrame(f) {
@@ -97,7 +112,7 @@ function renderFrame(f) {
   let i = SHOTS.findIndex(s => t >= s.start && t < s.end); if (i < 0) i = SHOTS.length - 1;
   const s = SHOTS[i];
   const WT = .2;
-  out.setTransform(1, 0, 0, 1, 0, 0); out.fillStyle = '#000'; out.fillRect(0, 0, W, H);
+  out.setTransform(1, 0, 0, 1, 0, 0); out.fillStyle = '#000'; out.fillRect(SX0, 0, SWD, H);
   let dx = 0, blur = 0, fade = 0;
   if (s.tr === 'whip' && i < SHOTS.length - 1 && t > s.end - WT) { const p = easeIn((t - (s.end - WT)) / WT); dx = -p * 420; blur = p * 260; }
   const prev = SHOTS[i - 1];
@@ -108,10 +123,10 @@ function renderFrame(f) {
   blit(buf, dx, blur);
   out.save(); out.setTransform(1, 0, 0, 1, 0, 0);
   // grade: cool desat + vignette + grain
-  out.globalCompositeOperation = 'saturation'; out.globalAlpha = .12; out.fillStyle = '#808080'; out.fillRect(0, 0, W, H);
+  out.globalCompositeOperation = 'saturation'; out.globalAlpha = .12; out.fillStyle = '#808080'; out.fillRect(SX0, 0, SWD, H);
   out.globalCompositeOperation = 'source-over'; out.globalAlpha = 1;
-  const g = out.createRadialGradient(540, 900, 450, 540, 960, 1250); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(10,8,20,.4)'); out.fillStyle = g; out.fillRect(0, 0, W, H);
-  out.globalCompositeOperation = 'overlay'; out.globalAlpha = .07; const pat = out.createPattern(grains[f % 4], 'repeat'); out.fillStyle = pat; out.translate((f * 37) % 256, (f * 91) % 256); out.fillRect(-256, -256, W + 512, H + 512);
+  const g = out.createRadialGradient(540, 900, 450, 540, 960, 1250 + OXW); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(10,8,20,.4)'); out.fillStyle = g; out.fillRect(SX0, 0, SWD, H);
+  out.globalCompositeOperation = 'overlay'; out.globalAlpha = .07; const pat = out.createPattern(grains[f % 4], 'repeat'); out.fillStyle = pat; out.translate((f * 37) % 256, (f * 91) % 256); out.fillRect(SX0 - 256, -256, SWD + 512, H + 512);
   out.restore();
   if (fade > 0) overlay(out, '#000', fade);
   drawHUD(out, t);

@@ -15,7 +15,7 @@ function ik(side, sx, sy, tx, ty, l1, l2, bend = 1) {
   const be = Math.acos(clamp((l1 * l1 + l2 * l2 - d * d) / (2 * l1 * l2), -1, 1));
   return [at + bend * al, -bend * (Math.PI - be)];
 }
-function overlay(ctx, col, a, op = 'source-over') { if (a <= 0) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = op; ctx.globalAlpha = clamp(a); ctx.fillStyle = col; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+function overlay(ctx, col, a, op = 'source-over') { if (a <= 0) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = op; ctx.globalAlpha = clamp(a); ctx.fillStyle = col; ctx.fillRect(window.SX0 || 0, 0, window.SWD || W, H); ctx.restore(); }
 
 // dusk 0 (grey afternoon) .. 1 (orange-grey sunset, darker)
 function citySky(ctx, dusk = 0) {
@@ -137,9 +137,10 @@ function lamppost(ctx, x, y, h, bend = 0) {
   rrect(ctx, x + 40 + bend, y - h - 10 + bend * .5, 60, 22, 8); fillStroke(ctx, '#3a3e42', 5);
 }
 function rain(ctx, t, a = 1, n = 120, ang = .18) {
+  n = Math.round(n * (window.SWD || W) / W);
   if (a <= 0) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = .5 * a; ctx.strokeStyle = '#e8eef2'; ctx.lineWidth = 3; ctx.lineCap = 'round';
   const R = rng(77); ctx.beginPath();
-  for (let i = 0; i < n; i++) { const x0 = R() * (W + 400) - 200, sp = 1800 + R() * 900, y = ((R() * H + t * sp) % (H + 200)) - 100, x = x0 - y * ang; ctx.moveTo(x, y); ctx.lineTo(x - 50 * ang * 2, y + 50 + R() * 30); }
+  for (let i = 0; i < n; i++) { const x0 = (window.SX0 || 0) + R() * ((window.SWD || W) + 400) - 200, sp = 1800 + R() * 900, y = ((R() * H + t * sp) % (H + 200)) - 100, x = x0 - y * ang; ctx.moveTo(x, y); ctx.lineTo(x - 50 * ang * 2, y + 50 + R() * 30); }
   ctx.stroke(); ctx.restore();
 }
 function grassHill(ctx, pts, col = '#6f9a4e', dark = '#567c3c') {

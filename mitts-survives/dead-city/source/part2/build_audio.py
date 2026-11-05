@@ -57,10 +57,10 @@ SCENES = [
         ("And slowly, its head turns toward them.", .92, -1),
         ("Okay. Okay okay okay. Think, Mitts.", 1.15, 0)]),
     dict(id="end", min=6.5, vo=[
-        ("Fight, or sneak? You decide. Comment below.", 1.0, 0)]),
+        ("What happens next? Watch the full story on our YouTube channel, Mitts Survives.", 1.0, 0)]),
 ]
 
-m = Mix(HERE, SCENES, part=2, voted="RUN", vote=["FIGHT", "SNEAK"])
+m = Mix(HERE, SCENES, part=2, voted="RUN", vote=None)
 S = lambda k: m.sc[k]["start"]
 E = lambda k: m.sc[k]["start"] + m.sc[k]["dur"]
 

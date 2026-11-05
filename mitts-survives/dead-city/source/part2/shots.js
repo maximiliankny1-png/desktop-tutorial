@@ -179,7 +179,7 @@ scene('door', [
   [1, (ctx, lt, t, d) => {
     const cam = cam0(t, 540, 960, 1.0 + lt * .04, 2);
     applyCam(ctx, cam, 1);
-    bricks(ctx, -200, -200, 1500, 2400, '#6e4638', '#4a2e25', 140, 60);
+    bricks(ctx, -2600, -200, 6400, 2400, '#6e4638', '#4a2e25', 140, 60);
     ctx.save(); ctx.translate(540, 760); ctx.rotate(.08 + Math.sin(t * 2) * .01); greenCross(ctx, 0, 0, 300, 0); ctx.restore();
     line(ctx, 380, 420, 420, 300, 8, '#4a4e52'); line(ctx, 700, 420, 660, 300, 8, '#4a4e52');
   }],
@@ -220,7 +220,7 @@ scene('pass', [
   [4, (ctx, lt, t, d) => {
     const cam = cam0(t, 540, 960, 1.0, 0); applyCam(ctx, cam, 1);
     // close on the window: a Pale face pressed to the glass from outside
-    ctx.fillStyle = '#7f9a96'; ctx.fillRect(-300, -300, 1700, 2600);
+    ctx.fillStyle = '#7f9a96'; ctx.fillRect(-2600, -300, 6400, 2600);
     const wx = 90, wy = 380, ww = 900, wh = 900;
     ctx.save(); rrect(ctx, wx, wy, ww, wh, 10); ctx.clip();
     const g = ctx.createLinearGradient(0, wy, 0, wy + wh); g.addColorStop(0, '#9a7f7a'); g.addColorStop(1, '#c49a82'); ctx.fillStyle = g; ctx.fillRect(wx, wy, ww, wh);
@@ -309,7 +309,7 @@ const MAPF = []; for (let i = 1; i <= 255; i++) { const im = new Image(); im.src
 window.READY = Promise.all(MAPF.map(im => im.decode().catch(() => 0)));
 scene('map', [[null, (ctx, lt, t, d) => {
   const i = clamp(Math.floor(lt * 30), 0, MAPF.length - 1);
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(MAPF[i], 0, 0, W, H);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); if (SX0) { ctx.fillStyle = MAP_BG; ctx.fillRect(SX0, 0, SWD, H); } ctx.drawImage(MAPF[i], 0, 0, W, H);
   const k = backOut(clamp((lt - .1) / .4)) * (1 - clamp((lt - 3) / .4));
   if (k > 0) { ctx.save(); ctx.translate(560, 1180); ctx.scale(k, k); circle(ctx, 0, -140, 120); fillStroke(ctx, '#fff', 8);
     ctx.save(); circle(ctx, 0, -140, 112); ctx.clip(); ctx.translate(0, -140); greenCross(ctx, 0, 0, 70, 0); ctx.restore(); ctx.restore(); }
@@ -377,17 +377,7 @@ scene('counter', [
   }, 'whip'],
 ]);
 
-// ===== END: vote =====
+// ===== END: the full story is on YouTube =====
 scene('end', [[null, (ctx, lt, t, d) => {
-  const cam = cam0(t, 540, 1000, 1.05, 2);
-  counterScene(ctx, t, cam, { rise: 1, hand: [560, 120], turn: true });
-  overlay(ctx, '#0d0c14', .6);
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  const k0 = backOut(clamp(lt / .4)), k1 = backOut(clamp((lt - .3) / .4)), k2 = backOut(clamp((lt - .5) / .4));
-  ctx.save(); ctx.translate(540, 520); ctx.scale(k0, k0); text(ctx, 'YOU DECIDE', 0, 0, 120, '#fff', '#111', 18); ctx.restore();
-  const btn = (x, lab, col, k) => { ctx.save(); ctx.translate(x, 860); ctx.scale(k, k); const p = 1 + Math.sin(t * 6 + x) * .03; ctx.scale(p, p); rrect(ctx, -180, -90, 360, 180, 40); fillStroke(ctx, col, 10, '#111'); text(ctx, lab, 0, 4, 74, '#fff', '#111', 12); ctx.restore(); };
-  btn(300, TL.vote[0], '#E8333A', k1); btn(780, TL.vote[1], '#2f63c9', k2);
-  text(ctx, 'or', 540, 865, 56, '#fff', '#111', 10);
-  const k3 = clamp((lt - .8) / .4);
-  ctx.save(); ctx.globalAlpha = k3; text(ctx, 'COMMENT BELOW', 540, 1080, 58, '#F7D23A', '#111', 12); text(ctx, `PART ${TL.part + 1} TOMORROW`, 540, 1180, 52, '#fff', '#111', 10); ctx.restore();
+  ytEndCard(ctx, t, lt, 2, (c, tt) => { const cam = cam0(tt, 540, 1000, 1.05, 2); counterScene(c, tt, cam, { rise: 1, turn: true }); });
 }]]);
