@@ -41,7 +41,8 @@ scene('hang', [
   }],
   [5, (ctx, lt, t, d) => { const cam = cam0(t, 650, 1150, .7 + lt * .03, 1); bridgeScene(ctx, t, cam, { girder: false }); night(ctx, .2); }],
   [6, (ctx, lt, t, d) => { const cam = cam0(t, 1500, 1100, 1.4, 1); bridgeScene(ctx, t, cam, { girder: false }); applyCam(ctx, cam, 1); ctx.save(); ctx.translate(1420, BRIDGE_Y - 26); ctx.rotate(-Math.PI / 2 * .97); person(ctx, { kind: 'theo', x: 0, y: 0, s: 400, t, shadow: false, flip: -1, pose: { legs: { B: [-.1, -.1], F: [.1, -.1] }, arms: { B: [2.6, .3], F: [1.2, .8] } }, bob: Math.sin(t * 6) * .006, face: { eye: 'shut', mouth: 'o', sweat: 1 } }); ctx.restore(); person(ctx, { kind: 'mitts', x: 1720, y: BRIDGE_Y, s: 380, flip: -1, t, backpack: true, pose: crouchPose(.8), face: { eye: 'normal', mouth: 'flat', look: [.6, .5] } }); night(ctx, .12); }],
-  [7, (ctx, lt, t, d) => { const cam = cam0(t, 540, 960, 1.0, 2); nightSky(ctx, cam); applyCam(ctx, cam, 1); person(ctx, { kind: 'theo', x: 620, y: 2080, s: 1500, flip: -1, t, shadow: false, face: { mouth: lt < d - .3 ? 'talk' : 'smile', look: [.8, 0], sweat: 1 } }); night(ctx, .15); }, 'whip'],
+  [7, (ctx, lt, t, d) => { const cam = cam0(t, 540, 960, 1.0, 2); nightSky(ctx, cam); applyCam(ctx, cam, 1); person(ctx, { kind: 'theo', x: 620, y: 2080, s: 1500, flip: -1, t, shadow: false, face: { mouth: lt < d - .3 ? 'talk' : 'smile', look: [.8, 0], sweat: 1 } }); night(ctx, .15); }],
+  [8, (ctx, lt, t, d) => { const cam = cam0(t, 540, 960, 1.0, 2); nightSky(ctx, cam); applyCam(ctx, cam, 1); person(ctx, { kind: 'mitts', x: 330, y: 2000, s: 1350, t, backpack: true, shadow: false, tilt: Math.sin(t * 5) * .06, face: { eye: 'normal', mouth: 'flat', look: [.9, .2], sweat: 1 } }); night(ctx, .15); }, 'whip'],
 ]);
 mapScene((c, t) => { car(c, 0, 50, .32, { col: '#e8e8e4', seed: 31 }); });
 

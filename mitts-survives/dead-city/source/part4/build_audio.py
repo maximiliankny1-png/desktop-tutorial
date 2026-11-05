@@ -6,7 +6,8 @@ T, R = "bm_lewis", "af_sarah"
 SCENES = [
     dict(id="recap", lead=.1, vo=[
         ("Last time, the girder snapped, with Theo still on it.", 1.05, 0),
-        ("Below him, nothing but black water.", .95, -1)]),
+        ("Below him, nothing but black water.", .95, -1),
+        ("And Mitts was too far away to reach him.", 1.0, -1)]),
     dict(id="title", min=2.8, vo=[]),
     dict(id="hang", vo=[
         ("Theo slams into the girder and grabs on, legs dangling over the river.", 1.1, 0),
@@ -16,17 +17,20 @@ SCENES = [
         ("Behind them, the rest of the girder falls into the river.", 1.0, -1),
         ("No way back now.", .95, -1),
         ("Theo lies on the ground, gasping.", 1.0, 0),
-        ("Thank you. That's twice now.", .95, 0, T)]),
+        ("Thank you. That's twice now.", .95, 0, T),
+        ("Mitts just nods. He can't even speak.", 1.0, 0)]),
     dict(id="map", min=8.5, vo=[
         ("They're across. Eight hundred metres to go.", 1.0, 0),
-        ("And somewhere out there, someone is listening.", .95, -1)]),
+        ("And somewhere out there, someone is listening.", .95, -1),
+        ("Eight hundred metres, through the darkest part of the city.", 1.0, 0)]),
     dict(id="car", vo=[
         ("On the far side, an old police car sits in the middle of the road.", 1.0, 0),
         ("Its radio is crackling.", .95, 0),
         ("Is anyone out there? This is Haven. We have food. We have walls. We have doctors.", 1.0, 0, R),
         ("Come to the stadium. You'll be safe here.", .95, 0, R),
         ("Mitts stares at the radio. Food. Walls. Doctors.", 1.0, 0),
-        ("Real food. Real walls. A real bed.", 1.0, 1)]),
+        ("Real food. Real walls. A real bed.", 1.0, 1),
+        ("Mitts hasn't slept in a real bed for three years.", 1.0, 0)]),
     dict(id="argue", tip="Found a radio? Listen before you talk, and never tell strangers where you are.", vo=[
         ("No. Mitts, listen to me. Nobody gives anything away for free. Not anymore.", 1.05, 0, T),
         ("But Theo's hand is bleeding through the bandage again.", 1.0, 0),
