@@ -197,7 +197,7 @@ The user is also a **Geometry Dash streamer** and wants their stream VODs auto-e
 
 ## Web design skills (installed 5 Nov 2026)
 
-Eighteen skills from `emilkowalski/skill` (MIT, Markdown only: no scripts and no network use) are in `.claude/skills/`. They're for making websites that look hand-crafted, not AI-made:
+Seventeen skills from `emilkowalski/skill` (MIT, Markdown only: no scripts and no network use) are in `.claude/skills/`. They're for making websites that look hand-crafted, not AI-made:
 - **Design and polish:** `/emil-design-eng` (UI polish philosophy), `/apple-design`, `/mobile-native`, `/break-ui` (stress-test with worst-case data), `/prototype` (several variants behind a picker; manual only), `/pick-ui-library` (manual only).
 - **Motion:** `/animate`, `/choreograph`, `/animation-performance`, `/animation-vocabulary`, `/find-animation-opportunities`, `/improve-animations`, `/remove-animations`, `/review-animations` (manual only), `/animate-expo` (React Native).
 - **Other:** `/ask-sonner` (toasts), `/write-swift`.
