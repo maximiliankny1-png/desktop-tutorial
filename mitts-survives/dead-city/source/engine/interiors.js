@@ -1,0 +1,163 @@
+// ---------- Dead City locations for Part 2+: alley, pharmacy (outside + inside), props ----------
+// Scale: a person s px tall; door ~1.15 s, counter ~.55 s, shelf unit ~1.15 s, window sill ~.6 s.
+
+function bricks(ctx, x, y, w, h, col = '#8a5a4a', mortar = '#5e3d33', bw = 70, bh = 30) {
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  ctx.fillStyle = col; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = mortar; ctx.lineWidth = 3;
+  for (let r = 0, yy = y; yy < y + h; r++, yy += bh) {
+    ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + w, yy); ctx.stroke();
+    for (let xx = x + (r % 2) * bw / 2; xx < x + w; xx += bw) { ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx, yy + bh); ctx.stroke(); }
+  }
+  ctx.restore();
+}
+// side-view alley wall (a long brick wall behind the action) with ground in front
+function alleySide(ctx, t, cam, o = {}) {
+  const dusk = o.dusk == null ? .7 : o.dusk, floor = o.floor || 1320;
+  applyCam(ctx, cam, .05); citySky(ctx, dusk);
+  applyCam(ctx, cam, .3); skyline(ctx, 500, 61, { col: mix('#8e7f7f', '#5a4f55', dusk), lw: 0, win: '#6f6466', winDark: '#544a4e', vine: '#857c74', vine2: '#7d746c', hMin: 200, hVar: 300 });
+  applyCam(ctx, cam, 1);
+  bricks(ctx, -900, 260, 2900, floor - 260, mix('#8a5a4a', '#5e4038', dusk * .6), mix('#5e3d33', '#3e2a24', dusk * .6));
+  line(ctx, -900, 260, 2000, 260, 6);
+  // drainpipe + vines on the wall
+  for (const px of [-120, 760, 1500]) { rrect(ctx, px, 240, 34, floor - 240, 10); fillStroke(ctx, '#5a6066', 5); }
+  const R = rng(o.seed || 3);
+  for (let i = 0; i < 7; i++) { const vx = -400 + R() * 2200; ctx.beginPath(); ctx.moveTo(vx, 270); ctx.bezierCurveTo(vx + 20, 400, vx - 25, 600, vx + 10, 760); ctx.lineWidth = 6; ctx.strokeStyle = '#4b7a37'; ctx.stroke(); for (let k = 0; k < 6; k++) { ellipse(ctx, vx + (R() - .5) * 30, 280 + k * 85, 13, 9, R()); ctx.fillStyle = R() < .5 ? '#5f8f45' : '#4b7a37'; ctx.fill(); } }
+  if (o.door) pharmacyDoor(ctx, o.door[0], floor, o.door[1], t);
+  // ground (wet asphalt) + a puddle
+  ctx.fillStyle = '#4f524f'; ctx.fillRect(-900, floor, 2900, 1200); line(ctx, -900, floor, 2000, floor, 6);
+  ellipse(ctx, 300, floor + 150, 220, 26); ctx.fillStyle = 'rgba(150,170,190,.35)'; ctx.fill();
+  if (o.glass) for (const [gx, gy, r] of o.glass) { ctx.save(); ctx.translate(gx, floor + gy); ctx.rotate(r); path(ctx, [[-26, 6], [4, -10], [30, 4], [8, 12]]); fillStroke(ctx, '#bfe3f2', 4); line(ctx, -8, 0, 14, -2, 3, '#ffffff'); ctx.restore(); }
+  if (o.bin) dumpster(ctx, o.bin[0], floor, o.bin[1]);
+}
+function dumpster(ctx, x, floor, s) {
+  rrect(ctx, x, floor - 1.0 * s * .6, 1.6 * s * .6, 1.0 * s * .6, 10); fillStroke(ctx, '#3f6b4a', 6);
+  rrect(ctx, x - 10, floor - 1.0 * s * .6 - 24, 1.6 * s * .6 + 20, 30, 8); fillStroke(ctx, '#355a3e', 6);
+  ellipse(ctx, x + 40, floor, 26, 26); fillStroke(ctx, '#2a2a2e', 5); ellipse(ctx, x + 1.6 * s * .6 - 40, floor, 26, 26); fillStroke(ctx, '#2a2a2e', 5);
+}
+// perspective alley looking down its length (vanishing point vx, vy); deadEnd draws the end wall
+function alleyDeep(ctx, t, cam, o = {}) {
+  const dusk = o.dusk == null ? .7 : o.dusk, vx = 540, vy = 880;
+  applyCam(ctx, cam, .05); citySky(ctx, dusk);
+  applyCam(ctx, cam, 1);
+  const endW = 330, endTop = vy - 380, endBot = vy + 60;
+  // end wall
+  if (o.deadEnd !== false) { bricks(ctx, vx - endW / 2, endTop, endW, endBot - endTop, '#7a4e40', '#4e3229', 34, 15); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.strokeRect(vx - endW / 2, endTop, endW, endBot - endTop); }
+  // side walls (trapezoids from the frame edges to the end wall)
+  const wallL = [[-400, -200], [vx - endW / 2, endTop], [vx - endW / 2, endBot], [-400, 2400]];
+  const wallR = [[1480, -200], [vx + endW / 2, endTop], [vx + endW / 2, endBot], [1480, 2400]];
+  for (const [pts, col] of [[wallL, '#6e4638'], [wallR, '#835646']]) {
+    path(ctx, pts); ctx.fillStyle = col; ctx.fill();
+    ctx.save(); path(ctx, pts); ctx.clip(); ctx.strokeStyle = 'rgba(40,20,15,.45)'; ctx.lineWidth = 3;
+    for (let k = 0; k < 26; k++) { const f = k / 26; const y0 = lerp(-200, endTop, f * 0) ; ctx.beginPath(); ctx.moveTo(pts[0][0], lerp(-200, 2400, f)); ctx.lineTo(pts[1][0], lerp(endTop, endBot, f)); ctx.stroke(); }
+    ctx.restore(); path(ctx, pts); fillStroke(ctx, null, 6);
+  }
+  // ground
+  path(ctx, [[-400, 2400], [vx - endW / 2, endBot], [vx + endW / 2, endBot], [1480, 2400]]); fillStroke(ctx, '#4f524f', 6);
+  ctx.save(); path(ctx, [[-400, 2400], [vx - endW / 2, endBot], [vx + endW / 2, endBot], [1480, 2400]]); ctx.clip();
+  ellipse(ctx, 620, 1500, 200, 40); ctx.fillStyle = 'rgba(150,170,190,.3)'; ctx.fill(); ctx.restore();
+  if (o.door) { // the pharmacy door on the right wall, near the far end
+    const dx0 = vx + endW / 2 + 40, top = endTop + 150, bot = endBot + 80;
+    path(ctx, [[dx0, top], [dx0 + 110, top - 40], [dx0 + 110, bot + 40], [dx0, bot]]); fillStroke(ctx, '#3d5a52', 5);
+    ctx.save(); ctx.translate(dx0 + 55, top - 80); ctx.scale(.55, .55); greenCross(ctx, 0, 0, 80, o.door); ctx.restore();
+  }
+  overlay(ctx, '#140c10', .15 + dusk * .15);
+}
+// ALLEY(y): person size for ground y in the deep alley view
+const ALLEY = y => 520 * (y - 900) / (1600 - 900);
+function greenCross(ctx, x, y, r, glow = 0) {
+  rrect(ctx, x - r, y - r, r * 2, r * 2, r * .25); fillStroke(ctx, '#e9e6da', r * .08);
+  const a = r * .3, b = r * .8;
+  path(ctx, [[x - a, y - b], [x + a, y - b], [x + a, y - a], [x + b, y - a], [x + b, y + a], [x + a, y + a], [x + a, y + b], [x - a, y + b], [x - a, y + a], [x - b, y + a], [x - b, y - a], [x - a, y - a]]);
+  fillStroke(ctx, mix('#4f8f5a', '#6ad08a', glow), r * .07);
+}
+function pharmacyDoor(ctx, x, floor, s, t) {
+  const w = .55 * s, h = 1.15 * s;
+  rrect(ctx, x - 14, floor - h - 14, w + 28, h + 14, 6); fillStroke(ctx, '#3b3330', 6);
+  rrect(ctx, x, floor - h, w, h, 4); fillStroke(ctx, '#3d5a52', 6);
+  rrect(ctx, x + w * .15, floor - h * .9, w * .7, h * .4, 4); fillStroke(ctx, '#556b70', 5); // grimy glass
+  circle(ctx, x + w * .85, floor - h * .48, 10); fillStroke(ctx, '#c9a24a', 4);
+  ctx.save(); ctx.translate(x + w / 2, floor - h - 110); ctx.rotate(.08); greenCross(ctx, 0, 0, 70, 0); ctx.restore();
+}
+// pharmacy interior (front view). floor y = F. o.dark 0..1, o.win = window light
+const PH_F = 1320;
+function pharmacyIn(ctx, t, cam, o = {}) {
+  const F = PH_F, dark = o.dark == null ? .3 : o.dark;
+  applyCam(ctx, cam, 1);
+  ctx.fillStyle = '#7f9a96'; ctx.fillRect(-900, -1200, 2900, F + 1200); // back wall
+  ctx.strokeStyle = 'rgba(40,60,60,.25)'; ctx.lineWidth = 3; for (let yy = 180; yy < F; yy += 80) { ctx.beginPath(); ctx.moveTo(-900, yy); ctx.lineTo(2000, yy); ctx.stroke(); }
+  rrect(ctx, 280, 120, 520, 90, 14); fillStroke(ctx, '#e9e6da', 6); text(ctx, 'PHARMACY', 540, 168, 58, '#4f8f5a', '#111', 0);
+  // window (left) with the street outside
+  const wx = -40, wy = 470, ww = 460, wh = 470;
+  ctx.save(); rrect(ctx, wx, wy, ww, wh, 6); ctx.clip();
+  const g = ctx.createLinearGradient(0, wy, 0, wy + wh); g.addColorStop(0, mix('#c9a08a', '#5a4a5a', o.night || 0)); g.addColorStop(1, mix('#e0b090', '#6a5060', o.night || 0)); ctx.fillStyle = g; ctx.fillRect(wx, wy, ww, wh);
+  if (o.shadows) windowRush(ctx, wx, wy, ww, wh, t, o.shadows);
+  ctx.fillStyle = 'rgba(120,110,90,.35)'; for (let i = 0; i < 9; i++) { ellipse(ctx, wx + 40 + i * 50, wy + wh - 20 - (i % 3) * 30, 40, 18); ctx.fill(); } // grime
+  ctx.restore();
+  rrect(ctx, wx, wy, ww, wh, 6); fillStroke(ctx, null, 10); line(ctx, wx + ww / 2, wy, wx + ww / 2, wy + wh, 8); line(ctx, wx, wy + wh / 2, wx + ww, wy + wh / 2, 8);
+  // shelves (back right), mostly empty
+  for (const sx of o.shelvesX || [560]) shelfUnit(ctx, sx, F, 600, o.fallen);
+  // door (right)
+  if (o.door !== false) { rrect(ctx, 960, F - 690, 330, 690, 4); fillStroke(ctx, '#3d5a52', 6); rrect(ctx, 1010, F - 640, 230, 260, 4); fillStroke(ctx, '#556b70', 5); }
+  ctx.fillStyle = '#6d6a62'; ctx.fillRect(-900, F, 2900, 1200); line(ctx, -900, F, 2000, F, 6);
+  ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 3; for (let k = -8; k < 16; k++) { ctx.beginPath(); ctx.moveTo(540 + k * 110, F); ctx.lineTo(540 + k * 300, F + 1200); ctx.stroke(); }
+  // window light on the floor
+  ctx.save(); ctx.globalCompositeOperation = 'screen'; path(ctx, [[wx, F], [wx + ww, F], [wx + ww + 260, F + 500], [wx + 120, F + 500]]); ctx.fillStyle = `rgba(255,190,140,${.18 * (1 - (o.night || 0))})`; ctx.fill(); ctx.restore();
+  o._dark = dark;
+}
+function pharmacyDark(ctx, a) { overlay(ctx, '#0c0a12', a); }
+// a shelf unit ~1.15 s tall, a few leftover boxes
+function shelfUnit(ctx, x, F, s, fallen) {
+  const w = .9 * s, h = 1.15 * s;
+  ctx.save(); if (fallen) { ctx.translate(x + w, F); ctx.rotate(-1.35); ctx.translate(-(x + w), -F); }
+  rrect(ctx, x, F - h, w, h, 6); fillStroke(ctx, '#9a8f80', 6);
+  for (let r = 1; r <= 4; r++) { const sy = F - h + r * h / 4.4; line(ctx, x + 6, sy, x + w - 6, sy, 12, '#6e655a'); }
+  const R = rng(Math.floor(x));
+  for (let r = 1; r <= 4; r++) { const sy = F - h + r * h / 4.4; if (R() < .45) { const bx = x + 20 + R() * (w - 90); rrect(ctx, bx, sy - 60, 56, 54, 6); fillStroke(ctx, ['#e9e6da', '#d98f6a', '#8fb4c9'][Math.floor(R() * 3)], 4); } }
+  ctx.restore();
+}
+function counterFront(ctx, x, F, w, s) {
+  const h = .55 * s;
+  rrect(ctx, x - 20, F - h - 26, w + 40, 30, 8); fillStroke(ctx, '#d8d2c2', 6); // top
+  rrect(ctx, x, F - h, w, h, 4); fillStroke(ctx, '#e9e6da', 6);
+  for (let i = 1; i < 4; i++) line(ctx, x + w * i / 4, F - h + 10, x + w * i / 4, F - 6, 4, 'rgba(0,0,0,.18)');
+  ctx.save(); ctx.translate(x + w / 2, F - h / 2); greenCross(ctx, 0, 0, 55, 0); ctx.restore();
+  return F - h - 26; // counter top y
+}
+// silhouettes racing past a window (density 0..1), drawn inside its clip
+function windowRush(ctx, wx, wy, ww, wh, t, density) {
+  const n = Math.round(14 * density);
+  for (let i = 0; i < n; i++) {
+    const sp = 900 + (i * 137) % 500, x = wx - 200 + ((t * sp + i * 173) % (ww + 400)), s = 300 + (i * 53) % 120;
+    ctx.save(); ctx.translate(x, wy + wh + 40); ctx.scale(s, s); ctx.fillStyle = 'rgba(25,20,30,.85)'; ctx.strokeStyle = 'rgba(25,20,30,.85)'; ctx.lineCap = 'round';
+    const k = Math.sin(t * 18 + i); ctx.lineWidth = .07; ctx.beginPath(); ctx.moveTo(0, -.3); ctx.lineTo(.12 * k, 0); ctx.moveTo(0, -.3); ctx.lineTo(-.12 * k, 0); ctx.stroke();
+    ctx.rotate(.3); ellipse(ctx, 0, -.45, .1, .17); ctx.fill(); circle(ctx, .06, -.76, .16); ctx.fill(); ctx.restore();
+  }
+}
+function firstAidKit(ctx, x, y, s, open = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rrect(ctx, -60, -46, 120, 92, 14); fillStroke(ctx, '#f2efe6', 6);
+  rrect(ctx, -22, -62, 44, 20, 8); fillStroke(ctx, '#bdbab0', 5);
+  path(ctx, [[-10, -30], [10, -30], [10, -10], [30, -10], [30, 10], [10, 10], [10, 30], [-10, 30], [-10, 10], [-30, 10], [-30, -10], [-10, -10]]); fillStroke(ctx, '#E8333A', 4);
+  ctx.restore();
+}
+function waterBottle(ctx, x, y, s, ang = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s);
+  rrect(ctx, -.03, -.11, .06, .13, .02); fillStroke(ctx, 'rgba(170,215,240,.95)', .01);
+  rrect(ctx, -.015, -.135, .03, .03, .008); fillStroke(ctx, '#2f63c9', .008);
+  ctx.restore();
+}
+// a grey hand gripping the top edge of a counter at (x, y), seen from the front: knuckles above the edge,
+// fingers hanging over the front; lift[i] (0..1) raises a fingertip (tapping)
+function paleHand(ctx, x, y, s, lift = [0, 0, 0, 0]) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ellipse(ctx, 0, -.2, .55, .24); fillStroke(ctx, '#AEB9A3', .06);
+  for (let i = 0; i < 4; i++) {
+    const fx = -.36 + i * .24, len = .55 - lift[i] * .38;
+    rrect(ctx, fx - .1, -.25, .2, len + .25, .1); fillStroke(ctx, '#B9C4AE', .055);
+    ellipse(ctx, fx, len - .07, .07, .05); ctx.fillStyle = '#d9dccf'; ctx.fill();
+  }
+  ctx.restore();
+}
+const PHARMACIST = { torso: '#E6E4DA', torso2: '#cfcdc2', leg: '#3a3a40', leg2: '#2c2c32', shoe: '#8f9886', hand: '#AEB9A3', hand2: '#97a28d' };
+const SIT = { legs: { B: [1.45, 0], F: [1.5, 0] }, arms: { B: [.5, 1.6], F: [.8, 1.8] } };

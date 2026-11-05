@@ -6,3 +6,6 @@ source/*/audio.wav
 source/*/map/frames/
 source/*/vo_cb/*.wav
 source/__pycache__/
+source/*/map/work-*/
+source/*/build.log
+source/*/map/build.log
