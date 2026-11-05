@@ -4,7 +4,7 @@ set -euo pipefail
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SRC/$1"; OUT="$(realpath -m "$2")"; WORKERS="${WORKERS:-4}"
 [ "${AUDIO:-0}" = 1 ] && python3 build_audio.py
-[ -d map ] && [ ! -d map/frames ] && { mkdir -p map/frames; ffmpeg -v error -y -i map/okafor.map.mp4 -vf scale=720:1280 -q:v 3 map/frames/f_%03d.jpg; }
+[ -d map ] && [ ! -d map/frames ] && { mkdir -p map/frames; ffmpeg -v error -y -i map/*.map.mp4 -vf scale=720:1280 -q:v 3 map/frames/f_%03d.jpg; }
 TOTAL=$(node ../render.js count | awk '{print $3}')
 rm -rf seg; mkdir -p seg; per=$(( (TOTAL + WORKERS - 1) / WORKERS )); pids=()
 for ((w = 0; w < WORKERS; w++)); do node ../render.js range $((w * per)) $(((w + 1) * per)) seg/c$w.mp4 > seg/log$w.txt 2>&1 & pids+=($!); done
