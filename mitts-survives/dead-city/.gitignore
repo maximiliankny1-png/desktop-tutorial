@@ -11,3 +11,5 @@ source/*/build.log
 source/*/map/build.log
 source/*/map/.work/
 _fake*/
+_long/
+source/*/seg_wide/
