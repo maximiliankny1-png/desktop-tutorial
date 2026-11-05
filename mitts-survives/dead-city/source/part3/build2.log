@@ -1,0 +1,21 @@
+loaded PerthNet (Implicit) at step 250,000
+  cb 03_5.wav try 0: match 1.00
+  cb 04_3.wav try 0: match 1.00
+  cb 06_4.wav try 0: match 1.00
+  cb 07_4.wav try 0: match 1.00
+  cb 08_4.wav try 0: match 0.89
+  cb 08_4.wav try 1: match 0.89
+  cb 08_4.wav try 2: match 0.89
+  cb 08_4.wav try 3: match 0.89
+recap         0.00   7.09
+title         7.09   2.80
+sneak         9.89  17.09
+night        26.98  16.91
+river        43.90  14.67
+map          58.57   8.50
+bridge       67.07  17.70
+cross        84.77  15.43
+theo        100.20  14.12
+cliff       114.33   9.33
+end         123.66   7.00
+total 130.66s
