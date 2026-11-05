@@ -194,3 +194,11 @@ The user is also a **Geometry Dash streamer** and wants their stream VODs auto-e
 - **Subtitles:** whenever the user is talking, put word-timed subtitles **on the gameplay** section.
 - **German → English:** when the user speaks German, the subtitles are always in **English**. Transcribe with faster-whisper (language detected per segment, `medium`/`small` model for German), translate the German segments to natural, casual English yourself (keep gamer slang, don't go stiff), and time each translated line to its segment. English speech stays as is.
 - Also offer a tightened full VOD (dead air cut). Deliver with `SendUserFile`, no auto-posting.
+
+## Web design skills (installed 5 Nov 2026)
+
+Eighteen skills from `emilkowalski/skill` (MIT, Markdown only: no scripts and no network use) are in `.claude/skills/`. They're for making websites that look hand-crafted, not AI-made:
+- **Design and polish:** `/emil-design-eng` (UI polish philosophy), `/apple-design`, `/mobile-native`, `/break-ui` (stress-test with worst-case data), `/prototype` (several variants behind a picker; manual only), `/pick-ui-library` (manual only).
+- **Motion:** `/animate`, `/choreograph`, `/animation-performance`, `/animation-vocabulary`, `/find-animation-opportunities`, `/improve-animations`, `/remove-animations`, `/review-animations` (manual only), `/animate-expo` (React Native).
+- **Other:** `/ask-sonner` (toasts), `/write-swift`.
+Use them for any website or web UI work. More website skills are coming from the user.
