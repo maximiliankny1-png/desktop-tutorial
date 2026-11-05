@@ -12,6 +12,8 @@ SCENES = [
     dict(id="run", vo=[
         ("So they run.", 1.15, 0),
         ("Mitts grabs Theo's sleeve. Biscuit takes the lead.", 1.15, 0),
+        ("Theo can't keep up. Six weeks in a cave, and his legs are shaking.", 1.1, 0),
+        ("Mitts doesn't let go.", 1.0, 0),
         ("Behind them, dozens of feet slap the asphalt.", 1.1, 0),
         ("The Pale aren't shuffling now. They're sprinting.", 1.15, 0)]),
     dict(id="alley", vo=[
@@ -26,8 +28,10 @@ SCENES = [
     dict(id="pass", vo=[
         ("Silence.", .9, 0),
         ("Through the dirty glass, shadows race past. One. Ten. Fifty.", 1.0, -1),
+        ("One of them stops. Right outside the window.", .95, -1),
+        ("It presses its face against the glass. Sniffing. Listening.", .95, -1),
         ("Mitts doesn't breathe. Biscuit doesn't move.", 1.0, 0),
-        ("Then the street goes quiet.", .95, 0)]),
+        ("Then it peels away, and the street goes quiet.", .95, 0)]),
     dict(id="inside", vo=[
         ("They made it. For now.", 1.0, 1),
         ("Theo sinks to the floor, clutching his hand.", 1.0, 0),
@@ -40,13 +44,16 @@ SCENES = [
         ("Thanks, Mitts. I owe you. Again.", .95, 0, T)]),
     dict(id="map", min=8.5, vo=[
         ("Halfway there. One and a half kilometres left to Mrs. Okafor's.", 1.05, 0),
-        ("And the sun is almost gone.", .95, -1)]),
+        ("And the sun is almost gone.", .95, -1),
+        ("Ten minutes until dark. Maybe less.", 1.0, 0)]),
     dict(id="counter", vo=[
         ("Then Biscuit stops wagging.", .95, -1),
         ("He stares at the counter, and growls. Low and slow.", .95, -1),
         ("Something behind the counter is breathing.", .92, -1),
         ("Tap. Tap. Tap. Fingernails on wood.", .9, 0),
         ("A pale hand grabs the edge of the counter, and pulls itself up.", 1.05, 0),
+        ("A white coat. A name badge. It used to be the pharmacist.", .95, -1),
+        ("And slowly, its head turns toward them.", .92, -1),
         ("Okay. Okay okay okay. Think, Mitts.", 1.15, 0)]),
     dict(id="end", min=6.5, vo=[
         ("Fight, or sneak? You decide. Comment below.", 1.0, 0)]),
@@ -72,8 +79,8 @@ title_hit(m, S("title") + .35)
 # --- the run ---
 footsteps(m, S("run"), S("door") + 1.5, .2, .35)
 for k in range(4): m.add(moan(1.4, 120 + k * 15), S("run") + 1 + k * 2.2, .12)
-footsteps(m, m.at("run", 2), E("run"), .09, .2)
-m.add(braam(2), m.at("run", 3), .25)
+footsteps(m, m.at("run", 4), E("run"), .09, .2)
+m.add(braam(2), m.at("run", 5), .25)
 
 # --- alley ---
 m.add(whoosh(.6), S("alley") - .2, .3)
@@ -87,8 +94,9 @@ m.add(thump(55, 1.2, 5), m.at("door", 2, .85), .8); m.add(rumble(1, 6, 400), m.a
 
 # --- pass ---
 for k in range(9): m.add(whoosh(.35), m.at("pass", 1, .3) + k * .45, .18)
-footsteps(m, m.at("pass", 1), m.at("pass", 3), .1, .12)
-heartbeat(m, m.at("pass", 2), m.at("pass", 3, .5), .35, .8)
+footsteps(m, m.at("pass", 1), m.at("pass", 2), .1, .12); footsteps(m, m.at("pass", 5, .2), m.at("pass", 5, .9), .4, .1)
+heartbeat(m, m.at("pass", 2), m.at("pass", 5, .5), .35, .8)
+m.add(sniff(), m.at("pass", 3, .5), .4); m.add(moan(1.6, 105), m.at("pass", 3, .1), .14)
 
 # --- inside / kit ---
 m.add(cloth(1), m.at("inside", 1, .3), .3)
@@ -104,7 +112,8 @@ for k in range(5): m.add(pop(), S("map") + 4.1 + k * .07, .08 / (k + 1))
 # --- counter (cliffhanger) ---
 m.add(growl(2.5), m.at("counter", 1, .3), .45)
 breath = lambda d: lp(noise(secs(d)), 700) * (np.clip(np.sin(np.arange(secs(d)) / SR * 2 * np.pi * .55), 0, None) ** 2)
-m.bed(breath(12), m.at("counter", 2), m.at("counter", 5), .3)
+m.bed(breath(16), m.at("counter", 2), m.at("counter", 7), .3)
+m.add(sting(2.2, 1.5), m.at("counter", 6, .5), .15)
 for k in range(3): m.add(click(), m.word("counter", "Tap", k), .5)
 m.add(scrape(1.0), m.at("counter", 4, .5), .35); m.add(braam(3), m.at("counter", 4, .8), .4)
 end_hit(m, S("end") + .1)

@@ -96,13 +96,20 @@ scene('run', [
     person(ctx, { kind: 'mitts', x: x + 330, y, s, t, pose: Object.assign(RUN(t * 11), { arms: { B: { ik: [-.45, -.5], bend: 1 }, F: RUN(t * 11).arms.F } }), lean: .25, backpack: true, wind: 1, face: { eye: 'wide', look: [-.6, 0], mouth: 'teeth' } });
     person(ctx, { kind: 'theo', x, y, s: s * 1.05, t, pose: RUN(t * 11 + 1.7), lean: .3, face: { eye: 'wide', mouth: 'o', sweat: 1 } });
   }],
-  [2, (ctx, lt, t, d) => {
+  [3, (ctx, lt, t, d) => {
+    const cx = 540 + lt * 520;
+    const cam = cam0(t, cx, 960, 1.0, 8);
+    streetBG(ctx, t, cam, { seed: 33, dusk: .88 });
+    applyCam(ctx, cam, 1);
+    person(ctx, { kind: 'mitts', x: cx - 120, y: 2050, s: 1350, t, backpack: true, shadow: false, lean: .2, wind: 1.2, pose: { legs: STAND.legs, arms: { B: { ik: [-.5, -.45], bend: 1 }, F: RUN(t * 11).arms.F } }, bob: Math.abs(Math.sin(t * 11)) * -.01, face: { eye: 'normal', look: [.9, 0], mouth: 'teeth', browAng: .3, sweat: 1 } });
+  }],
+  [4, (ctx, lt, t, d) => {
     const cam = cam0(t, 540, 960, 1.0, 9);
     streetBG(ctx, t, cam, { seed: 35, dusk: .9 });
     applyCam(ctx, cam, 1);
     for (let i = 0; i < 5; i++) person(ctx, { kind: 'pale', seed: i, x: -300 + i * 330 + lt * 700, y: 1250 + (i % 2) * 40, s: 2000, t, pose: RUN(t * 11 + i * 1.3), face: { open: 1 } });
   }],
-  [3, (ctx, lt, t, d) => {
+  [5, (ctx, lt, t, d) => {
     const cam = cam0(t, 540, 960, 1.0, 9);
     streetBG(ctx, t, cam, { seed: 35, dusk: .9 });
     applyCam(ctx, cam, 1);
@@ -203,11 +210,35 @@ scene('pass', [
     crouchTrio(ctx, t); pharmacyDark(ctx, .3);
   }],
   [2, (ctx, lt, t, d) => {
-    const cam = cam0(t, 330, 1000, 1.9, 0); pharmacyIn(ctx, t, cam, { night: .3, shadows: .5 });
+    const cam = cam0(t, 220, 760, 1.6, 0); pharmacyIn(ctx, t, cam, { night: .3 }); applyCam(ctx, cam, 1);
+    // one silhouette stopped behind the glass
+    ctx.save(); rrect(ctx, -40, 470, 460, 470, 6); ctx.clip();
+    ctx.translate(lerp(520, 200, easeOut(clamp(lt / .6))), 1010); ctx.scale(330, 330); ctx.fillStyle = 'rgba(25,20,30,.88)'; ellipse(ctx, 0, -.45, .1, .17); ctx.fill(); circle(ctx, -.02, -.76, .16); ctx.fill(); ctx.restore();
+    crouchTrio(ctx, t); pharmacyDark(ctx, .32);
+  }],
+  [3, (ctx, lt, t, d) => {
+    const cam = cam0(t, 540, 960, 1.0, 0); applyCam(ctx, cam, 1);
+    // close on the window: a Pale face pressed to the glass from outside
+    ctx.fillStyle = '#7f9a96'; ctx.fillRect(-300, -300, 1700, 2600);
+    const wx = 90, wy = 380, ww = 900, wh = 900;
+    ctx.save(); rrect(ctx, wx, wy, ww, wh, 10); ctx.clip();
+    const g = ctx.createLinearGradient(0, wy, 0, wy + wh); g.addColorStop(0, '#9a7f7a'); g.addColorStop(1, '#c49a82'); ctx.fillStyle = g; ctx.fillRect(wx, wy, ww, wh);
+    const push = easeOut(clamp(lt / .8)), sn = Math.sin(t * 9) * .02;
+    ctx.save(); ctx.translate(560, 1500); ctx.scale(1 + push * .06, 1);
+    person(ctx, { kind: 'pale', seed: 2, x: 0, y: 0, s: 1500, flip: -1, t, shadow: false, tilt: -.25 + sn, lean: -.2, pose: { legs: STAND.legs, arms: { B: [1.6, .3], F: [1.7, .3] } }, face: { open: .3 + Math.abs(sn) * 8 } });
+    ctx.restore();
+    ellipse(ctx, 430, 760, 90 * push, 60 * push); ctx.fillStyle = 'rgba(230,235,240,.25)'; ctx.fill(); // breath fog on the glass
+    ctx.fillStyle = 'rgba(120,110,90,.3)'; for (let i = 0; i < 12; i++) { ellipse(ctx, wx + 60 + (i * 97) % 800, wy + 80 + (i * 211) % 760, 50, 22); ctx.fill(); }
+    ctx.restore();
+    rrect(ctx, wx, wy, ww, wh, 10); fillStroke(ctx, null, 14); line(ctx, wx + ww / 2, wy, wx + ww / 2, wy + wh, 12); line(ctx, wx, wy + wh / 2, wx + ww, wy + wh / 2, 12);
+    pharmacyDark(ctx, .3);
+  }],
+  [4, (ctx, lt, t, d) => {
+    const cam = cam0(t, 330, 1000, 1.9, 0); pharmacyIn(ctx, t, cam, { night: .3 });
     crouchTrio(ctx, t, { mitts: { face: { eye: 'wide', mouth: 'flat', look: [.9, -.2], sweat: 1 } } });
     const hb = Math.pow(Math.max(0, Math.sin(t * 7.4)), 8); pharmacyDark(ctx, .3 + hb * .12);
   }],
-  [3, (ctx, lt, t, d) => { const cam = cam0(t, 540, 960, 1.0, 1); pharmacyIn(ctx, t, cam, { night: .35 }); crouchTrio(ctx, t, { mitts: { face: { eye: 'normal', mouth: 'o', look: [.4, -.9] } } }); pharmacyDark(ctx, .35); }, 'whip'],
+  [5, (ctx, lt, t, d) => { const cam = cam0(t, 540, 960, 1.0, 1); pharmacyIn(ctx, t, cam, { night: .35 }); crouchTrio(ctx, t, { mitts: { face: { eye: 'normal', mouth: 'o', look: [.4, -.9] } } }); pharmacyDark(ctx, .35); }, 'whip'],
 ]);
 
 // ===== INSIDE =====
@@ -290,7 +321,7 @@ function counterScene(ctx, t, cam, o = {}) {
   applyCam(ctx, cam, 1);
   if (o.rise != null) { // the pharmacist Pale, standing up behind the counter (hidden below it by the counter front)
     const r = o.rise, s = CTR_S;
-    person(ctx, { kind: 'pale', look: PHARMACIST, x: 640, y: PH_F + lerp(.75 * s, 0, r), s, flip: -1, t, shadow: false, pose: { legs: STAND.legs, arms: { B: [1.2, .3], F: [1.4 + r * .4, .3] } }, face: { open: .4 + r * .5 } });
+    person(ctx, { kind: 'pale', look: PHARMACIST, x: 640, y: PH_F + lerp(.75 * s, 0, r), s, flip: o.turn === false ? 1 : -1, t, shadow: false, tilt: o.turn ? -.25 : 0, pose: { legs: STAND.legs, arms: { B: [1.2, .3], F: [1.4 + r * .4, .3] } }, face: { open: .4 + r * .5 } });
   }
   const top = counterFront(ctx, CTR_X, PH_F, CTR_W, CTR_S);
   if (o.hand) paleHand(ctx, o.hand[0], top + 4, o.hand[1], o.lift || [0, 0, 0, 0]);
@@ -320,10 +351,20 @@ scene('counter', [
   }],
   [4, (ctx, lt, t, d) => {
     const r = easeOut(clamp((lt - .5) / 1.6));
-    const cam = cam0(t, 600, 960, 1.05, 2); counterScene(ctx, t, cam, { rise: r, hand: [560, 120] });
+    const cam = cam0(t, 600, 960, 1.05, 2); counterScene(ctx, t, cam, { rise: r, hand: [560, 120], turn: false });
     pharmacyDark(ctx, .42);
   }],
   [5, (ctx, lt, t, d) => {
+    const cam = cam0(t, 640, 760, 1.9, 1); counterScene(ctx, t, cam, { rise: 1, hand: [560, 120], turn: false });
+    // name badge on the white coat (chest of the pharmacist, who stands at x 640, faces left)
+    applyCam(ctx, cam, 1); rrect(ctx, 588, 942, 64, 40, 6); fillStroke(ctx, '#f4f2ea', 4); line(ctx, 598, 956, 640, 956, 4, '#4f8f5a'); line(ctx, 598, 968, 630, 968, 3, '#9a9890');
+    pharmacyDark(ctx, .4);
+  }],
+  [6, (ctx, lt, t, d) => {
+    const cam = cam0(t, 620, 820, 1.6 + lt * .04, 1); counterScene(ctx, t, cam, { rise: 1, hand: [560, 120], turn: lt > d * .5 ? true : false });
+    pharmacyDark(ctx, .42);
+  }],
+  [7, (ctx, lt, t, d) => {
     const cam = cam0(t, 540, 960, 1.0, 8); pharmacyIn(ctx, t, cam, { night: .65 }); applyCam(ctx, cam, 1);
     biscuit(ctx, { x: 760, y: PH_F + 60, s: 300, t, growl: true, flip: -1 });
     person(ctx, { kind: 'mitts', x: 330, y: 2000, s: 1350, t, backpack: true, shadow: false, bob: Math.sin(t * 40) * .003, face: { eye: lt > d * .6 ? 'wide' : 'spiral', mouth: 'wobble', sweat: 1 } });
@@ -334,7 +375,7 @@ scene('counter', [
 // ===== END: vote =====
 scene('end', [[null, (ctx, lt, t, d) => {
   const cam = cam0(t, 540, 1000, 1.05, 2);
-  counterScene(ctx, t, cam, { rise: 1, hand: [560, 120] });
+  counterScene(ctx, t, cam, { rise: 1, hand: [560, 120], turn: true });
   overlay(ctx, '#0d0c14', .6);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const k0 = backOut(clamp(lt / .4)), k1 = backOut(clamp((lt - .3) / .4)), k2 = backOut(clamp((lt - .5) / .4));
