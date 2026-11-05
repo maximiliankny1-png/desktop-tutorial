@@ -5,34 +5,43 @@ from zaudio import *  # noqa
 T = "bm_lewis"
 SCENES = [
     dict(id="recap", lead=.1, vo=[
-        ("Last time, a voice on the radio said: we can see you.", 1.05, 0)]),
+        ("Last time, a voice on the radio said: we can see you.", 1.05, 0),
+        ("And lights blinked on, on the rooftop across the street.", 1.0, 0)]),
     dict(id="title", min=2.8, vo=[]),
     dict(id="lights", vo=[
         ("The lights on the rooftop flicker. Then they go dark.", 1.0, 0),
         ("Haven. I knew it. They use the radio as bait.", 1.05, 0, T),
-        ("Mitts doesn't wait to find out. They run.", 1.15, 0)]),
+        ("Mitts doesn't wait to find out. They run.", 1.15, 0),
+        ("Down an alley. Through a parking lot. Past a burned out bus stop.", 1.1, 0),
+        ("They don't stop until the lights are far behind them.", 1.0, 0)]),
     dict(id="bus", tip="Resting at night? Pick a spot with one way in, and take turns keeping watch.", vo=[
         ("Two streets later, they find a burned out city bus, lying on its side.", 1.05, 0),
         ("They crawl inside, through a broken window.", 1.0, 0),
         ("And for the first time in hours, they stop.", .95, 0),
-        ("Mitts takes first watch. Biscuit falls asleep on his lap.", 1.0, 0)]),
+        ("Mitts takes first watch. Biscuit falls asleep on his lap.", 1.0, 0),
+        ("Theo sleeps sitting up, holding his hurt hand.", 1.0, 0),
+        ("Outside, the city is quiet. Too quiet.", .95, -1)]),
     dict(id="map", min=8.5, vo=[
-        ("Half a kilometre from Mrs. Okafor's. So close.", 1.0, 0)]),
+        ("Half a kilometre from Mrs. Okafor's. So close.", 1.0, 0),
+        ("They just have to survive until it's quiet.", 1.0, 0)]),
     dict(id="secret", vo=[
         ("In the dark, Theo starts to talk.", .95, -1),
         ("I wasn't lost in that cave, Mitts. I was hiding.", .95, 0, T),
         ("There were twelve of us. We went down looking for supplies.", 1.0, 0, T),
         ("We went too deep. We woke them up.", .92, -1, T),
+        ("Some of them never came back up. Not as people.", .95, -1, T),
         ("I ran. I left the others behind.", .95, 0, T),
         ("Mitts doesn't say anything.", .95, 0),
         ("So that's what Theo meant, back in the cave. They're not ready yet.", 1.0, -1),
-        ("I'm sorry. I should have told you.", .95, 0, T)]),
+        ("I'm sorry. I should have told you.", .95, 0, T),
+        ("Mitts looks at him for a long time. Then he nods. We keep going, he says. Together.", 1.0, 0)]),
     dict(id="scratch", vo=[
         ("Then, a scratch on the metal.", .95, -1),
         ("Biscuit's eyes snap open. He growls.", 1.05, 0),
         ("Scratch. Scratch. All around the bus.", .95, -1),
         ("Through the cracked windshield, Mitts sees them. Dozens of pale faces.", 1.0, -1),
-        ("They're surrounded.", .9, -1)]),
+        ("They're surrounded.", .9, -1),
+        ("Biscuit backs into Mitts's lap, still growling.", 1.0, 0)]),
     dict(id="cliff", vo=[
         ("A hand smashes through the window, right next to Theo.", 1.15, 0),
         ("And it grabs his arm.", 1.1, 0),

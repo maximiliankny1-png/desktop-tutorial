@@ -89,7 +89,7 @@ function person(ctx, o) {
       ctx.restore();
     }
   };
-  drawArm('B', L.torso2, false);
+  if (!o.noArms) drawArm('B', L.torso2, false);
   drawLeg('B', L.leg2);
   // ---- torso (bean, leaning) ----
   ctx.save(); ctx.translate(hipX, hipY); ctx.rotate(lean);
@@ -113,7 +113,7 @@ function person(ctx, o) {
   if (o.backpack) { rrect(ctx, -.17, tTop + .03, .08, .2, .03); fillStroke(ctx, '#8a5a34', .014); line(ctx, -.15, tTop + .1, -.1, tTop + .1, .01, '#5e3d22'); }
   ctx.restore();
   drawLeg('F', L.leg);
-  drawArm('F', L.torso, true);
+  if (!o.noArms) drawArm('F', L.torso, true);
   // ---- head ----
   const hr = .2;
   const nx = shX + Math.sin(lean) * .02, ny = shY - .03;

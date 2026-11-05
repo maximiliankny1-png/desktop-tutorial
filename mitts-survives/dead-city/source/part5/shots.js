@@ -1,7 +1,7 @@
 // ---------- Dead City, Part 5: "Theo's Secret" ----------
 const NIGHT0 = 110 * 60;
 const CLOCK = t => ({ label: 'NIGHT', secs: NIGHT0 + t * 40 });
-const roofs = (ctx, t, cam, on) => { nightSky(ctx, cam, { moon: false }); nightCity(ctx, cam, 1000, 57); applyCam(ctx, cam, 1); rrect(ctx, -2600, 700, 6400, 1300, 0); fillStroke(ctx, '#23262f', 6); for (let i = 0; i < 12; i++) { rrect(ctx, -2400 + i * 520, 820, 200, 220, 6); fillStroke(ctx, '#15171f', 5); } rooftopLights(ctx, t, -100, 700, 6, on); };
+const roofs = (ctx, t, cam, on) => { nightSky(ctx, cam, { moon: false }); nightCity(ctx, cam, 1000, 57); applyCam(ctx, cam, 1); rrect(ctx, -2600, 700, 6400, 1300, 0); fillStroke(ctx, '#23262f', 6); for (let i = 0; i < 12; i++) { rrect(ctx, -2400 + i * 520, 820, 200, 220, 6); fillStroke(ctx, '#15171f', 5); } rooftopLights(ctx, t, 90, 700, 6, on); };
 scene('recap', [[0, (ctx, lt, t, d) => { const cam = cam0(t, 540, 960, 1.0, 1); roofs(ctx, t, cam, 1); prevStamp(ctx, lt); }, 'whip']]);
 titleCard(5, "THEO'S SECRET");
 scene('lights', [
@@ -15,30 +15,32 @@ scene('bus', [
   [0, (ctx, lt, t, d) => { const cam = cam0(t, 540 + lt * 30, 1000, 1.0, 2); nightStreet(ctx, t, cam, { seed: 63 }); applyCam(ctx, cam, 1); busOnSide(ctx, -200, 1260, 320); trio(ctx, t, 300 + lt * 60, 1460, ROAD(1460), { mittsFace: { look: [.6, -.3] } }); night(ctx, .15); }],
   [1, (ctx, lt, t, d) => { const cam = cam0(t, 400, 1050, 1.4, 2); nightStreet(ctx, t, cam, { seed: 63 }); applyCam(ctx, cam, 1); busOnSide(ctx, -200, 1260, 320); const k = clamp(lt / d); person(ctx, { kind: 'theo', x: lerp(800, 560, k), y: 1300, s: ROAD(1300) * .95, flip: -1, t, pose: crouchPose(1), face: { eye: 'normal', mouth: 'flat' } }); night(ctx, .15); }],
   [2, (ctx, lt, t, d) => { const cam = cam0(t, 540, 960, 1.0, 1); busInside(ctx, t, cam, {}); applyCam(ctx, cam, 1); person(ctx, { kind: 'mitts', x: 200, y: BUS_F, s: 600, t, backpack: true, pose: SIT, lean: -.1, face: { eye: 'shut', mouth: 'o' } }); biscuit(ctx, { x: 520, y: BUS_F, s: 600 * DOG_K, t, sit: 1, tongue: true }); person(ctx, { kind: 'theo', x: 820, y: BUS_F, s: 630, flip: -1, t, pose: SIT, face: { eye: 'shut', mouth: 'flat', sweat: 1 } }); night(ctx, .2); }],
-  [3, (ctx, lt, t, d) => { const cam = cam0(t, 300, 1050, 1.4, 1); busInside(ctx, t, cam, {}); applyCam(ctx, cam, 1); person(ctx, { kind: 'mitts', x: 200, y: BUS_F, s: 600, t, backpack: true, pose: SIT, face: { eye: 'normal', mouth: 'flat', look: [.9, -.2] } }); biscuit(ctx, { x: 420, y: BUS_F - 140, s: 600 * DOG_K * .9, flip: -1, t, sit: 1, eye: 'shut', wag: .2 }); night(ctx, .2); }, 'whip'],
+  [3, (ctx, lt, t, d) => { const cam = cam0(t, 300, 1050, 1.4, 1); busInside(ctx, t, cam, {}); applyCam(ctx, cam, 1); person(ctx, { kind: 'mitts', x: 200, y: BUS_F, s: 600, t, backpack: true, pose: SIT, face: { eye: 'normal', mouth: 'flat', look: [.9, -.2] } }); biscuit(ctx, { x: 470, y: BUS_F - 20, s: 600 * DOG_K * .85, flip: -1, t, sit: 1, eye: 'shut', wag: .2 }); night(ctx, .2); }],
+  [4, (ctx, lt, t, d) => { const cam = cam0(t, 800, 1000, 1.5, 1); busInside(ctx, t, cam, {}); applyCam(ctx, cam, 1); person(ctx, { kind: 'theo', x: 820, y: BUS_F, s: 630, flip: -1, t, pose: { legs: SIT.legs, arms: { B: [.8, 1.8], F: [.6, 1.6] } }, bob: Math.sin(t * 1.5) * .004, face: { eye: 'shut', mouth: 'flat' } }); night(ctx, .22); }, 'whip'],
 ]);
 mapScene((c, t) => { rrect(c, -90, -50, 180, 100, 20); fillStroke(c, '#b0884a', 8); });
 // ===== THE SECRET =====
 const theoTalk = (ctx, t, lt, d, face) => { const cam = cam0(t, 700, 900, 1.6, 1); busInside(ctx, t, cam, {}); applyCam(ctx, cam, 1); person(ctx, { kind: 'theo', x: 820, y: BUS_F, s: 640, flip: -1, t, pose: { legs: SIT.legs, arms: { B: [.8, 1.6], F: [.6, 1.4] } }, face: Object.assign({ mouth: lt < d - .3 ? 'talk' : 'frown', look: [.4, .5] }, face || {}) }); night(ctx, .22); };
 scene('secret', [
-  [0, (ctx, lt, t, d) => { const cam = cam0(t, 540, 960, 1.0, 1); busInside(ctx, t, cam, {}); applyCam(ctx, cam, 1); person(ctx, { kind: 'mitts', x: 200, y: BUS_F, s: 600, t, backpack: true, pose: SIT, face: { look: [.9, 0], mouth: 'flat' } }); biscuit(ctx, { x: 420, y: BUS_F - 140, s: 600 * DOG_K * .9, flip: -1, t, sit: 1, eye: 'shut', wag: 0 }); person(ctx, { kind: 'theo', x: 820, y: BUS_F, s: 630, flip: -1, t, pose: SIT, face: { look: [.3, .7], mouth: 'flat' } }); night(ctx, .25); }],
+  [0, (ctx, lt, t, d) => { const cam = cam0(t, 540, 960, 1.0, 1); busInside(ctx, t, cam, {}); applyCam(ctx, cam, 1); person(ctx, { kind: 'mitts', x: 200, y: BUS_F, s: 600, t, backpack: true, pose: SIT, face: { look: [.9, 0], mouth: 'flat' } }); biscuit(ctx, { x: 470, y: BUS_F - 20, s: 600 * DOG_K * .85, flip: -1, t, sit: 1, eye: 'shut', wag: 0 }); person(ctx, { kind: 'theo', x: 820, y: BUS_F, s: 630, flip: -1, t, pose: SIT, face: { look: [.3, .7], mouth: 'flat' } }); night(ctx, .25); }],
   [1, (ctx, lt, t, d) => theoTalk(ctx, t, lt, d)],
   [2, (ctx, lt, t, d) => { // flashback: twelve people going down into the cave (sepia)
     const cam = cam0(t, 540, 960, 1.0 + lt * .02, 1); applyCam(ctx, cam, 1);
     ctx.fillStyle = '#4a4440'; ctx.fillRect(-2600, -1200, 6400, 3600); ellipse(ctx, 540, 1000, 520, 680); ctx.fillStyle = '#0d0c0e'; ctx.fill();
-    for (let i = 0; i < 12; i++) { const k = clamp(lt / d * 1.2 - i * .05), x = lerp(-900 + i * 120, 400 + (i % 4) * 90, k), y = lerp(1500, 1200, k); person(ctx, { kind: i === 5 ? 'theo' : 'okafor', look: i === 5 ? undefined : { torso: ['#6b6f63', '#5d5568', '#6e5f52', '#4f5f6e'][i % 4], torso2: '#3a3a40', leg: '#3a3a40', leg2: '#2c2c32', shoe: '#2A2A30', hand: '#FBFBF7', hand2: '#e6e1d6' }, skin: '#FBFBF7', x, y, s: ROAD(y) * 1.4, t, pose: walkPose(t * 3 + i, .5), face: { mouth: 'flat' } }); }
+    for (let i = 0; i < 12; i++) { const k = clamp(lt / d * 1.2 - i * .05), x = lerp(-900 + i * 120, 400 + (i % 4) * 90, k), y = lerp(1500, 1200, k); person(ctx, { kind: 'theo', look: i === 5 ? undefined : { torso: ['#6b6f63', '#8a4b3a', '#4c6278', '#7a6a4a'][i % 4], torso2: '#3a3a40', leg: ['#3a3a40', '#41506A', '#4A443E'][i % 3], leg2: '#2c2c32', shoe: '#2A2A30', hand: '#FBFBF7', hand2: '#e6e1d6' }, skin: i === 5 ? undefined : '#FBFBF7', backpack: i % 2 === 0, x, y, s: ROAD(y) * 1.4, t, pose: walkPose(t * 3 + i, .5), face: { mouth: 'flat' } }); }
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'color'; ctx.fillStyle = '#a07a50'; ctx.globalAlpha = .55; ctx.fillRect(SX0, 0, SWD, H); ctx.restore();
   }],
   [3, (ctx, lt, t, d) => { const cam = cam0(t, 540, 960, 1.0, 3); applyCam(ctx, cam, 1); ctx.fillStyle = '#0d0c0e'; ctx.fillRect(-2600, -1200, 6400, 3600); for (let i = 0; i < 10; i++) { const k = clamp(lt / .4 - i * .06); if (k <= 0) continue; const x = -400 + i * 190, y = 900 + (i % 3) * 120; ctx.save(); ctx.globalAlpha = k; ctx.shadowColor = 'rgba(230,255,220,.9)'; ctx.shadowBlur = 25; for (const dx of [-24, 24]) { ellipse(ctx, x + dx, y, 16, 12); ctx.fillStyle = '#f4fff0'; ctx.fill(); } ctx.restore(); } }],
-  [4, (ctx, lt, t, d) => theoTalk(ctx, t, lt, d, { eye: 'squint', sweat: 1 })],
-  [5, (ctx, lt, t, d) => { const cam = cam0(t, 260, 900, 1.6, 1); busInside(ctx, t, cam, {}); applyCam(ctx, cam, 1); person(ctx, { kind: 'mitts', x: 200, y: BUS_F, s: 600, t, backpack: true, pose: SIT, face: { look: [.9, .1], mouth: 'flat', browAng: .25 } }); night(ctx, .22); }],
-  [6, (ctx, lt, t, d) => { // callback: Theo whispering in the cave (Part 8 of the cave series)
+  [5, (ctx, lt, t, d) => theoTalk(ctx, t, lt, d, { eye: 'squint', sweat: 1 })],
+  [6, (ctx, lt, t, d) => { const cam = cam0(t, 260, 900, 1.6, 1); busInside(ctx, t, cam, {}); applyCam(ctx, cam, 1); person(ctx, { kind: 'mitts', x: 200, y: BUS_F, s: 600, t, backpack: true, pose: SIT, face: { look: [.9, .1], mouth: 'flat', browAng: .25 } }); night(ctx, .22); }],
+  [7, (ctx, lt, t, d) => { // callback: Theo whispering in the cave (Part 8 of the cave series)
     const cam = cam0(t, 540, 960, 1.0, 1); applyCam(ctx, cam, 1); ctx.fillStyle = '#16140f'; ctx.fillRect(-2600, -1200, 6400, 3600);
     const g = ctx.createRadialGradient(560, 1100, 20, 560, 1100, 700); g.addColorStop(0, 'rgba(255,200,120,.35)'); g.addColorStop(1, 'rgba(255,200,120,0)'); ctx.fillStyle = g; ctx.fillRect(-200, 300, 1500, 1400);
     person(ctx, { kind: 'theo', x: 560, y: 1500, s: 760, t, flip: -1, face: { eye: 'normal', mouth: 'talk', look: [-.6, 0], talk: .4 } });
     lantern(ctx, 360, 1500, 1); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'color'; ctx.fillStyle = '#a07a50'; ctx.globalAlpha = .5; ctx.fillRect(SX0, 0, SWD, H); ctx.restore();
   }],
-  [7, (ctx, lt, t, d) => theoTalk(ctx, t, lt, d, { browAng: -.3 })],
+  [8, (ctx, lt, t, d) => theoTalk(ctx, t, lt, d, { browAng: -.3 })],
+  [9, (ctx, lt, t, d) => { const cam = cam0(t, 540, 960, 1.15, 1); busInside(ctx, t, cam, {}); applyCam(ctx, cam, 1); person(ctx, { kind: 'mitts', x: 300, y: BUS_F, s: 600, t, backpack: true, pose: SIT, tilt: lt > d * .5 ? Math.sin(t * 6) * .08 : 0, face: { look: [.9, 0], mouth: lt > d * .5 ? 'smile' : 'flat' } }); person(ctx, { kind: 'theo', x: 820, y: BUS_F, s: 630, flip: -1, t, pose: SIT, face: { look: [.8, 0], mouth: lt > d * .6 ? 'smile' : 'flat' } }); night(ctx, .22); }],
 ]);
 // ===== SCRATCH =====
 scene('scratch', [

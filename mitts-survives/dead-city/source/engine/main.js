@@ -73,7 +73,8 @@ function clockWidget(ctx, t, pulse = 0) {
 function tipBox(ctx, msg, k) {
   if (k <= 0) return;
   ctx.save(); ctx.globalAlpha = clamp(k * 1.5); ctx.translate(540, 300 + (1 - easeOut(clamp(k))) * -60);
-  rrect(ctx, -440, 0, 880, 210, 26); fillStroke(ctx, '#F7D23A', 8, '#111');
+  ctx.font = '700 36px Poppins'; const tw = msg.split(' '); let nl = 1, cl = ''; for (const w of tw) { const tt = cl ? cl + ' ' + w : w; if (ctx.measureText(tt).width > 800) { nl++; cl = w; } else cl = tt; }
+  rrect(ctx, -440, 0, 880, 164 + nl * 46, 26); fillStroke(ctx, '#F7D23A', 8, '#111');
   // little mitten icon
   ctx.save(); ctx.translate(-385, 52); ctx.scale(1.3, 1.3);
   ctx.beginPath(); ctx.moveTo(-14, -18); ctx.quadraticCurveTo(18, -24, 20, 0); ctx.quadraticCurveTo(20, 18, -14, 16); ctx.closePath(); fillStroke(ctx, '#E8333A', 4, '#111');

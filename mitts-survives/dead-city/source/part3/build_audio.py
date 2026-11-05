@@ -21,28 +21,33 @@ SCENES = [
         ("Three. Two. One.", .9, 0),
         ("Night.", .9, -1),
         ("And all across the city, the Pale start to howl.", .95, -1),
-        ("They're faster now. We have to keep moving.", 1.05, 0, T)]),
+        ("They're faster now. We have to keep moving.", 1.05, 0, T),
+        ("So they run. Through backyards. Over a fence. Down to the water.", 1.1, 0)]),
     dict(id="river", vo=[
         ("Between them and Mrs. Okafor's, there's only one thing left. The Grey River.", 1.0, 0),
         ("And only one way across. The old iron bridge.", 1.0, 0),
-        ("Or what's left of it.", .95, -1)]),
+        ("Or what's left of it.", .95, -1),
+        ("Rusted iron. Missing pieces. And a very long drop.", .95, -1)]),
     dict(id="map", min=8.5, vo=[
         ("One kilometre to go. But first, the bridge.", 1.0, 0)]),
     dict(id="bridge", vo=[
         ("The middle of the bridge collapsed years ago.", 1.0, 0),
         ("All that's left is one rusty girder, stretched across the gap.", 1.0, 0),
         ("Thirty metres long. Barely wider than a shoe.", 1.0, -1),
-        ("Far below, black water rushes over broken concrete.", .95, -1)]),
+        ("Far below, black water rushes over broken concrete.", .95, -1),
+        ("If you fall, the river takes you. No second chances.", .95, -1)]),
     dict(id="cross", tip="Crossing something narrow? Look where you're going, not down. Arms out for balance.", vo=[
         ("Mitts goes first, with Biscuit zipped inside his hoodie.", 1.05, 0),
         ("Arms out. Eyes on the far side. Never look down.", .95, 0),
         ("Step. Wobble. Step.", .9, 0),
-        ("He makes it. Then he turns around.", 1.0, 1)]),
+        ("He makes it. Then he turns around.", 1.0, 1),
+        ("Inside his hoodie, Biscuit hasn't made a sound. Good boy.", 1.0, 1)]),
     dict(id="theo", vo=[
         ("Theo is frozen at the edge, shaking.", 1.0, 0),
         ("I can't. Mitts, I can't do it.", 1.0, 0, T),
         ("Behind him, the howling is getting closer.", .95, -1),
-        ("Theo steps onto the girder. One step. Two. Halfway.", 1.0, 0)]),
+        ("Theo steps onto the girder. One step. Two. Halfway.", 1.0, 0),
+        ("Look at me, Mitts says. Not at the water.", 1.0, 0)]),
     dict(id="cliff", vo=[
         ("Then the girder groans.", .92, -1),
         ("A bolt snaps.", 1.1, 0),

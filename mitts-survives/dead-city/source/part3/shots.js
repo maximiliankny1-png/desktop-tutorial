@@ -86,14 +86,16 @@ scene('night', [
     crowd(ctx, 70, -2000, 3000, 1150, 1700, 60, 220, t, 17, '#14161f', 1);
     for (let i = 0; i < 7; i++) { const x = -300 + i * 260, y = 1100 + (i % 3) * 140; ctx.save(); ctx.globalAlpha = .7; for (let k = 0; k < 3; k++) { const r = 40 + ((t * 90 + k * 40) % 120); ctx.beginPath(); ctx.arc(x, y - 120, r, -2.3, -.8); ctx.lineWidth = 6; ctx.strokeStyle = '#cfd8ff'; ctx.stroke(); } ctx.restore(); }
   }],
-  [4, (ctx, lt, t, d) => { const cam = cam0(t, 540, 960, 1.0, 3); nightStreet(ctx, t, cam, { seed: 43, near: false }); applyCam(ctx, cam, 1); person(ctx, { kind: 'theo', x: 620, y: 2080, s: 1500, flip: -1, t, shadow: false, face: { mouth: lt < d - .3 ? 'talk' : 'frown', look: [.6, .1], browAng: -.2, sweat: 1 } }); night(ctx, .15); }, 'whip'],
+  [4, (ctx, lt, t, d) => { const cam = cam0(t, 540, 960, 1.0, 3); nightStreet(ctx, t, cam, { seed: 43, near: false }); applyCam(ctx, cam, 1); person(ctx, { kind: 'theo', x: 620, y: 2080, s: 1500, flip: -1, t, shadow: false, face: { mouth: lt < d - .3 ? 'talk' : 'frown', look: [.6, .1], browAng: -.2, sweat: 1 } }); night(ctx, .15); }],
+  [5, (ctx, lt, t, d) => { const cx = 540 + lt * 520; const cam = cam0(t, cx, 1000, 1.0, 7); nightStreet(ctx, t, cam, { seed: 45 }); applyCam(ctx, cam, 1); runners(ctx, t, cx - 170, 1340, ROAD(1340)); night(ctx, .12); }, 'whip'],
 ]);
 
 // ===== RIVER =====
 scene('river', [
-  [0, (ctx, lt, t, d) => { const cam = cam0(t, -500 + lt * 60, 1000, .75, 2); bridgeScene(ctx, t, cam); applyCam(ctx, cam, 1); trio(ctx, t, -1300, BRIDGE_Y, 300, { mittsFace: { look: [.8, .2] } }); night(ctx, .15); }],
+  [0, (ctx, lt, t, d) => { const cam = cam0(t, -500 + lt * 60, 1000, .75, 2); bridgeScene(ctx, t, cam); applyCam(ctx, cam, 1); trio(ctx, t, -950, BRIDGE_Y, 300, { mittsFace: { look: [.8, .2] } }); night(ctx, .15); }],
   [1, (ctx, lt, t, d) => { const cam = cam0(t, lerp(-300, 400, ease(clamp(lt / d))), 950, .6, 1); bridgeScene(ctx, t, cam); night(ctx, .15); }],
-  [2, (ctx, lt, t, d) => { const cam = cam0(t, 650, 1100, .7 + ease(clamp(lt / d)) * .3, 1); bridgeScene(ctx, t, cam, { girder: false }); night(ctx, .15); }, 'whip'],
+  [2, (ctx, lt, t, d) => { const cam = cam0(t, 650, 1100, .7 + ease(clamp(lt / d)) * .3, 1); bridgeScene(ctx, t, cam, { girder: false }); night(ctx, .15); }],
+  [3, (ctx, lt, t, d) => { const cam = cam0(t, GAP0 - 100, 1300, 1.8, 1); bridgeScene(ctx, t, cam, { girder: false }); night(ctx, .15); }, 'whip'],
 ]);
 mapScene((c, t) => { for (let i = -1; i <= 1; i++) line(c, i * 50, 40, i * 50 + 25, -30, 10, '#5a4a40'); line(c, -80, 40, 80, 40, 14, '#5a4a40'); line(c, -80, -30, 80, -30, 10, '#5a4a40'); });
 
@@ -109,11 +111,12 @@ scene('bridge', [
     person(ctx, { kind: 'mitts', x: 380, y: 1240, s: 2600, t, shadow: false, pose: { legs: { B: [-.05, -.02], F: [.07, -.02] }, arms: STAND.arms } });
     night(ctx, .15);
   }],
-  [3, (ctx, lt, t, d) => { const cam = cam0(t, 540, 960, 1.0 + lt * .05, 3); applyCam(ctx, cam, 1); river(ctx, t * 1.4, -400); for (const [x, y] of [[200, 600], [800, 1300], [400, 1700]]) { path(ctx, [[x - 120, y], [x - 40, y - 90], [x + 110, y - 60], [x + 160, y + 40]]); fillStroke(ctx, '#3c3f44', 6); } night(ctx, .25); }, 'whip'],
+  [3, (ctx, lt, t, d) => { const cam = cam0(t, 540, 960, 1.0 + lt * .05, 3); applyCam(ctx, cam, 1); river(ctx, t * 1.4, -400); for (const [x, y] of [[200, 600], [800, 1300], [400, 1700]]) { path(ctx, [[x - 120, y], [x - 40, y - 90], [x + 110, y - 60], [x + 160, y + 40]]); fillStroke(ctx, '#3c3f44', 6); } night(ctx, .25); }],
+  [4, (ctx, lt, t, d) => { const cam = cam0(t, 650, 1300, .9, 2); bridgeScene(ctx, t, cam); night(ctx, .2); }, 'whip'],
 ]);
 
 // ===== CROSS (tip) =====
-const onGirder = (ctx, t, x, o = {}) => person(ctx, Object.assign({ kind: 'mitts', x, y: BRIDGE_Y, s: 380, t, backpack: true, lean: Math.sin(t * 3) * .06, pose: { legs: walkPose(t * 3, .35).legs, arms: { B: [1.6 + Math.sin(t * 3) * .2, .1], F: [1.5 - Math.sin(t * 3) * .2, .1] } }, face: { eye: 'normal', look: [.9, 0], mouth: 'flat', sweat: 1 } }, o));
+const onGirder = (ctx, t, x, o = {}) => person(ctx, Object.assign({ kind: 'mitts', x, y: BRIDGE_Y, s: 380, t, backpack: true, lean: Math.sin(t * 3) * .06, pose: { legs: walkPose(t * 3, .35).legs, arms: { B: [-1.3 + Math.sin(t * 3) * .2, .1], F: [1.4 - Math.sin(t * 3) * .2, .1] } }, face: { eye: 'normal', look: [.9, 0], mouth: 'flat', sweat: 1 } }, o));
 scene('cross', [
   [0, (ctx, lt, t, d) => {
     const cam = cam0(t, 0, 1050, 1.1, 1); bridgeScene(ctx, t, cam); applyCam(ctx, cam, 1);
@@ -128,7 +131,8 @@ scene('cross', [
     const turned = lt > d * .55, x = lerp(1100, 1330, clamp(lt / (d * .5)));
     person(ctx, { kind: 'mitts', x, y: BRIDGE_Y, s: 380, flip: turned ? -1 : 1, t, backpack: true, pose: turned ? STAND : walkPose(t * 4, .5), face: { mouth: 'smile', look: [.8, 0] } }); hoodieDog(ctx, x, BRIDGE_Y, 380, t, turned ? -1 : 1);
     night(ctx, .12);
-  }, 'whip'],
+  }],
+  [4, (ctx, lt, t, d) => { const cam = cam0(t, 540, 800, 1.0, 1); nightSky(ctx, cam); applyCam(ctx, cam, 1); person(ctx, { kind: 'mitts', x: 330, y: 2000, s: 1350, t, backpack: true, shadow: false, face: { eye: 'normal', mouth: 'smile', look: [.4, .6] } }); hoodieDog(ctx, 330, 2000, 1350, t); night(ctx, .12); }, 'whip'],
 ]);
 
 // ===== THEO =====
@@ -138,16 +142,17 @@ scene('theo', [
   [2, (ctx, lt, t, d) => { const cam = cam0(t, -700, 1000, .8, 2); bridgeScene(ctx, t, cam); applyCam(ctx, cam, 1); crowd(ctx, 40, -2400, -900, BRIDGE_Y - 10, BRIDGE_Y + 40, 220, 300, t, 23, '#14161f', 1); person(ctx, { kind: 'theo', x: 0, y: BRIDGE_Y, s: 400, t, face: { eye: 'wide', mouth: 'o', look: [-.8, 0] }, flip: -1 }); night(ctx, .12); }],
   [3, (ctx, lt, t, d) => {
     const k = clamp(lt / d), x = lerp(120, 640, k); const cam = cam0(t, x + 120, 1050, 1.15, 1); bridgeScene(ctx, t, cam); applyCam(ctx, cam, 1);
-    person(ctx, { kind: 'theo', x, y: BRIDGE_Y, s: 400, t, lean: Math.sin(t * 4) * .08, pose: { legs: walkPose(t * 2.5, .3).legs, arms: { B: [1.6, .1], F: [1.5, .1] } }, face: { eye: 'wide', mouth: 'wobble', sweat: 1 } });
+    person(ctx, { kind: 'theo', x, y: BRIDGE_Y, s: 400, t, lean: Math.sin(t * 4) * .08, pose: { legs: walkPose(t * 2.5, .3).legs, arms: { B: [-1.3, .1], F: [1.4, .1] } }, face: { eye: 'wide', mouth: 'wobble', sweat: 1 } });
     person(ctx, { kind: 'mitts', x: 1330, y: BRIDGE_Y, s: 380, flip: -1, t, backpack: true, pose: { legs: STAND.legs, arms: { B: [.2, .3], F: [1.5, .1] } }, face: { look: [.8, 0], mouth: 'flat' } }); hoodieDog(ctx, 1330, BRIDGE_Y, 380, t, -1);
     night(ctx, .12);
-  }, 'whip'],
+  }],
+  [4, (ctx, lt, t, d) => { const cam = cam0(t, 1250, 1000, 1.9, 1); bridgeScene(ctx, t, cam); applyCam(ctx, cam, 1); person(ctx, { kind: 'mitts', x: 1330, y: BRIDGE_Y, s: 380, flip: -1, t, backpack: true, pose: { legs: STAND.legs, arms: { B: [.2, .3], F: [1.5, .1] } }, face: { look: [.9, 0], mouth: 'talk', browAng: .2 } }); hoodieDog(ctx, 1330, BRIDGE_Y, 380, t, -1); night(ctx, .12); }, 'whip'],
 ]);
 
 // ===== CLIFFHANGER =====
 const drop = t => kf(t - L('cliff', 2).start - .4 * (L('cliff', 2).end - L('cliff', 2).start), [[0, 0], [.25, 150, easeIn]]);
 scene('cliff', [
-  [0, (ctx, lt, t, d) => { const sh = shake(t, 10, 2); const cam = cam0(t, 700 + sh[0], 1050 + sh[1], 1.2, 1); bridgeScene(ctx, t, cam, { drop: Math.sin(t * 30) * 4 }); applyCam(ctx, cam, 1); person(ctx, { kind: 'theo', x: 640, y: BRIDGE_Y, s: 400, t, pose: { legs: STAND.legs, arms: { B: [1.6, .1], F: [1.5, .1] } }, face: { eye: 'wide', mouth: 'o', sweat: 1, look: [0, .8] } }); night(ctx, .12); }],
+  [0, (ctx, lt, t, d) => { const sh = shake(t, 10, 2); const cam = cam0(t, 700 + sh[0], 1050 + sh[1], 1.2, 1); bridgeScene(ctx, t, cam, { drop: Math.sin(t * 30) * 4 }); applyCam(ctx, cam, 1); person(ctx, { kind: 'theo', x: 640, y: BRIDGE_Y, s: 400, t, pose: { legs: STAND.legs, arms: { B: [-1.3, .1], F: [1.4, .1] } }, face: { eye: 'wide', mouth: 'o', sweat: 1, look: [0, .8] } }); night(ctx, .12); }],
   [1, (ctx, lt, t, d) => {
     const cam = cam0(t, GAP1, BRIDGE_Y, 3.2, lt > .4 ? 6 : 0); bridgeScene(ctx, t, cam); applyCam(ctx, cam, 1);
     const k = clamp((lt - .4) / .5); circle(ctx, GAP1 - 6 + k * 90, BRIDGE_Y + 12 - k * 60 + k * k * 160, 10); fillStroke(ctx, '#9a9a9e', 4);
@@ -159,7 +164,7 @@ scene('cliff', [
     const cam = cam0(t, 640 + sh[0], 1100 + sh[1], 1.1, 2); bridgeScene(ctx, t, cam, { drop: dr }); applyCam(ctx, cam, 1);
     const yy = BRIDGE_Y + dr * (640 - (GAP0 - 20)) / (GAP1 - GAP0 + 40);
     const kneel = clamp(dr / 150);
-    person(ctx, { kind: 'theo', x: 640, y: yy, s: 400, t, lean: .3 * kneel, pose: kneel > .3 ? crouchPose(1) : { legs: STAND.legs, arms: { B: [1.6, .1], F: [1.5, .1] } }, face: { eye: 'wide', mouth: 'o', sweat: 1 } });
+    person(ctx, { kind: 'theo', x: 640, y: yy, s: 400, t, lean: .3 * kneel, pose: kneel > .3 ? crouchPose(1) : { legs: STAND.legs, arms: { B: [-1.3, .1], F: [1.4, .1] } }, face: { eye: 'wide', mouth: 'o', sweat: 1 } });
     night(ctx, .12);
   }],
   [3, (ctx, lt, t, d) => { const cam = cam0(t, 540, 960, 1.0, 8); nightSky(ctx, cam); applyCam(ctx, cam, 1); person(ctx, { kind: 'mitts', x: 330, y: 2000, s: 1350, t, backpack: true, shadow: false, bob: Math.sin(t * 40) * .003, face: { eye: lt > d * .6 ? 'wide' : 'spiral', mouth: 'wobble', sweat: 1 } }); hoodieDog(ctx, 330, 2000, 1350, t); night(ctx, .15); }, 'whip'],

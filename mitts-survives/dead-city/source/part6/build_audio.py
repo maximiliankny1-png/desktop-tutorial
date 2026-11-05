@@ -5,33 +5,41 @@ from zaudio import *  # noqa
 T, O = "bm_lewis", "bf_isabella"
 SCENES = [
     dict(id="recap", lead=.1, vo=[
-        ("Last time, a pale hand smashed through the bus window, and grabbed Theo.", 1.05, 0)]),
+        ("Last time, a pale hand smashed through the bus window, and grabbed Theo.", 1.05, 0),
+        ("Trapped inside a bus. Surrounded.", .95, -1)]),
     dict(id="title", min=2.8, vo=[]),
     dict(id="fight", vo=[
         ("Mitts grabs Theo's other arm, and pulls.", 1.15, 0),
         ("Biscuit bites the pale hand. Hard.", 1.15, 0),
         ("It lets go.", 1.0, 0),
         ("Mitts kicks open the emergency hatch, and they climb out.", 1.1, 0),
-        ("And they run. Across the bus, onto a wall, over a fence.", 1.15, 0)]),
+        ("And they run. Across the bus, onto a wall, over a fence.", 1.15, 0),
+        ("Behind them, the Pale pour out of the alley.", 1.0, -1)]),
     dict(id="street", vo=[
         ("Then Mitts stops. He knows this street.", 1.0, 1),
+        ("Before the bomb, he walked down it every single day.", 1.0, 0),
         ("The bakery. The blue mailbox. The cracked fountain.", 1.0, 0),
         ("And at the end of the street, a little brick house with boarded windows.", 1.0, 0),
-        ("Mrs. Okafor's.", .95, 1)]),
+        ("Mrs. Okafor's.", .95, 1),
+        ("Still standing.", .95, 0)]),
     dict(id="map", min=8.5, vo=[
-        ("Two hundred metres. One street left.", 1.0, 0)]),
+        ("Two hundred metres. One street left.", 1.0, 0),
+        ("So close.", 1.0, 1)]),
     dict(id="door", tip="Agree on a secret knock with people you trust. It tells them it's really you.", vo=[
         ("They sprint to the door. Mitts knocks. Three times, then twice. The old knock.", 1.1, 0),
         ("Nothing.", .9, -1),
+        ("Mitts's heart sinks. Is she even still alive?", 1.0, -1),
         ("He knocks again.", 1.0, 0),
         ("Then the little slot in the door slides open.", .95, 0),
         ("Mitts? Little Mitts from next door?", 1.0, 0, O),
-        ("Get inside. Now.", 1.05, 0, O)]),
+        ("Get inside. Now.", 1.05, 0, O),
+        ("Mitts almost cries. She's alive.", 1.0, 1)]),
     dict(id="theo", vo=[
         ("But when Theo steps forward, the door stops.", 1.0, -1),
         ("Not him. I don't know him.", 1.0, 0, O),
         ("Mitts looks at Theo. At his bleeding hand. At the street behind him.", 1.0, 0),
         ("The Pale are coming. Hundreds of them.", 1.0, -1),
+        ("Thirty seconds. Maybe less.", 1.0, 0),
         ("Mitts steps back, right next to Theo. Then we both stay outside, he says.", 1.0, 0),
         ("Mrs. Okafor stares at him for a long, long time.", .95, -1),
         ("Fine. Both of you. Hurry.", 1.05, 0, O)]),
@@ -40,6 +48,7 @@ SCENES = [
         ("And then, the pounding starts.", .95, -1),
         ("Dozens of fists. On the door. On the windows. On the walls.", 1.05, 0),
         ("The wood starts to crack.", 1.0, -1),
+        ("Mrs. Okafor grabs a lantern from the hook. Not up here, she says.", 1.0, 0),
         ("Okay. Okay okay okay. Think, Mitts.", 1.15, 0)]),
     dict(id="end", min=7.0, vo=[
         ("What happens next? Watch the full story on our YouTube channel, Mitts Survives.", 1.0, 0)]),

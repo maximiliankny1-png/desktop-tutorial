@@ -105,8 +105,11 @@ function busInside(ctx, t, cam, o = {}) {
 }
 // ---- Mrs. Okafor's street: bakery, blue mailbox, cracked fountain, her boarded brick house ----
 function okaforStreet(ctx, t, cam, o = {}) {
-  nightSky(ctx, cam, { glow: o.dawn ? '#6a5060' : '#3a3550' });
-  nightCity(ctx, cam, 1000, 92);
+  if (o.dawn) { // morning: grey sky warming up, low sun, the usual misty city
+    applyCam(ctx, cam, .05); citySky(ctx, .55); applyCam(ctx, cam, .08); paleSun(ctx, 300, 760, 90, .7);
+    applyCam(ctx, cam, .25); skyline(ctx, 960, 92, { x0: -2600, x1: 3800, col: '#a49290', lw: 0, win: '#9a8a88', winDark: '#8a7c7c', vine: '#988f86', vine2: '#8f877f', hMin: 400, hVar: 600 });
+    fog(ctx, 900, 220, .6, '#d4a88c');
+  } else { nightSky(ctx, cam, { glow: '#3a3550' }); nightCity(ctx, cam, 1000, 92); }
   applyCam(ctx, cam, 1); const F = o.floor || 1320;
   // row of small houses / shops
   const houses = [[-2400, '#5a4a48'], [-1700, '#4a4a58'], [-1000, '#5a5048']];
@@ -141,6 +144,8 @@ function okaforHouse(ctx, x, F, o = {}) {
 }
 // ---- the basement: stone walls, steps, shelves of supplies, the heavy door, a small high window ----
 const BS_F = 1340;
+// ground height on the basement stairs: the landing (x < 100) at the top, 7 steps of 110 px down to the floor at x 870
+const stairY = x => x < 100 ? BS_F - 770 : x >= 870 ? BS_F : BS_F - 770 + (Math.floor((x - 100) / 110) + 1) * 110;
 function basement(ctx, t, cam, o = {}) {
   applyCam(ctx, cam, 1); const F = BS_F;
   bricks(ctx, -2600, -1200, 6400, F + 1200, '#5a5450', '#3a3632', 120, 50);
@@ -148,7 +153,8 @@ function basement(ctx, t, cam, o = {}) {
   const dawn = o.dawn || 0; rrect(ctx, 700, 160, 300, 130, 8); fillStroke(ctx, mix('#2a3048', '#f2c46a', dawn), 8); line(ctx, 850, 160, 850, 290, 6);
   if (dawn > 0) { ctx.save(); ctx.globalCompositeOperation = 'screen'; path(ctx, [[700, 290], [1000, 290], [700 - 300, F + 200], [400 - 300, F + 200]]); ctx.fillStyle = `rgba(255,200,110,${.32 * dawn})`; ctx.fill(); ctx.restore(); }
   // steps coming down on the left, ending at the heavy door at their top
-  for (let i = 0; i < 7; i++) { rrect(ctx, -560 + i * 70, F - 110 * (7 - i), 260, 110 * (7 - i), 0); fillStroke(ctx, '#6a645e', 4); }
+  rrect(ctx, -2600, F - 770, 2700, 770, 0); fillStroke(ctx, '#6a645e', 5); // landing in front of the door
+  for (let i = 0; i < 7; i++) { rrect(ctx, 100 + i * 110, F - 110 * (6 - i) - 110, 110, 110 * (7 - i), 0); fillStroke(ctx, '#6a645e', 4); }
   if (o.door !== false) { const dx = -560, dy = F - 770 - 700; rrect(ctx, dx, dy, 340, 700, 6); fillStroke(ctx, '#4a3a2e', 7); for (const hy of [dy + 120, dy + 580]) rrect(ctx, dx + 10, hy, 120, 30, 6), fillStroke(ctx, '#2a2a2e', 4); if (o.gap) { path(ctx, [[dx + 340, dy + 60], [dx + 340 + 40 * o.gap, dy + 120], [dx + 340 + 40 * o.gap, dy + 640], [dx + 340, dy + 700]]); ctx.fillStyle = '#0a0a0c'; ctx.fill(); } }
   shelves(ctx, 1150, F - 760, 900, 760, t, o.glow || 0);
   ctx.fillStyle = '#3a3430'; ctx.fillRect(-2600, F, 6400, 900); line(ctx, -2600, F, 3800, F, 6);

@@ -49,7 +49,7 @@ function titleCard(part, title) {
 // "previously" stamp for recaps
 function prevStamp(ctx, lt) {
   const k = clamp((lt - .2) / .3); if (k <= 0) return;
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = k; ctx.translate(540, 330); ctx.rotate(-.05);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = k; ctx.translate(540, 450); ctx.rotate(-.05);
   rrect(ctx, -240, -50, 480, 100, 18); fillStroke(ctx, 'rgba(20,20,26,.85)', 6, '#111'); text(ctx, 'PREVIOUSLY', 0, 4, 54, '#F7D23A', '#111', 0); ctx.restore();
 }
 // map shot from /map-route frames (frames/f_001..255.jpg in this part's map folder)
