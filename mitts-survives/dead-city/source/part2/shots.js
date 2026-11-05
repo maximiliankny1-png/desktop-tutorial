@@ -320,12 +320,16 @@ const CTR_X = 330, CTR_W = 620, CTR_S = 600;
 function counterScene(ctx, t, cam, o = {}) {
   pharmacyIn(ctx, t, cam, { night: .65, shelvesX: [560], door: false });
   applyCam(ctx, cam, 1);
-  if (o.rise != null) { // the pharmacist Pale, standing up behind the counter (hidden below it by the counter front)
-    const r = o.rise, s = CTR_S;
-    person(ctx, { kind: 'pale', look: PHARMACIST, x: 640, y: PH_F + lerp(.75 * s, 0, r), s, flip: o.turn === false ? 1 : -1, t, shadow: false, tilt: o.turn ? -.25 : 0, pose: { legs: STAND.legs, arms: { B: [1.2, .3], F: [1.4 + r * .4, .3] } }, face: { open: .4 + r * .5 } });
-  }
   const top = counterFront(ctx, CTR_X, PH_F, CTR_W, CTR_S);
-  if (o.hand) paleHand(ctx, o.hand[0], top + 4, o.hand[1], o.lift || [0, 0, 0, 0]);
+  if (o.rise != null) {
+    // the pharmacist stands BEHIND the counter: drawn after it but clipped to above the counter top,
+    // so its body is hidden and only its own two hands show, gripping the edge (no extra hands)
+    const r = o.rise, s = CTR_S, x0 = 640, y0 = PH_F + lerp(.75 * s, 0, r), fl = o.turn === false ? 1 : -1;
+    const tgt = sx => ({ ik: [(sx - x0) / s * fl, (top + 6 - y0) / s], bend: -1 });
+    ctx.save(); ctx.beginPath(); ctx.rect(-3000, -3000, 9000, top + 3008); ctx.clip();
+    person(ctx, { kind: 'pale', look: PHARMACIST, x: x0, y: y0, s, flip: fl, t, shadow: false, tilt: o.turn ? -.25 : 0, pose: { legs: STAND.legs, arms: { B: tgt(o.turn === false ? 700 : 600), F: tgt(o.turn === false ? 760 : 540) } }, face: { open: .4 + r * .5 } });
+    ctx.restore();
+  } else if (o.hand) paleHand(ctx, o.hand[0], top + 4, o.hand[1], o.lift || [0, 0, 0, 0]);
   return top;
 }
 const tapLift = t => { const taps = TL.words.filter(w => /^tap/i.test(w.w)).map(w => w.s); return [0, 1, 2, 3].map(i => Math.max(0, ...taps.map(s => kf(t - s - i * .03, [[-.12, 0], [-.05, 1], [.06, 0]])))); };
@@ -358,7 +362,7 @@ scene('counter', [
   [5, (ctx, lt, t, d) => {
     const cam = cam0(t, 640, 760, 1.9, 1); counterScene(ctx, t, cam, { rise: 1, hand: [560, 120], turn: false });
     // name badge on the white coat (chest of the pharmacist, who stands at x 640, faces left)
-    applyCam(ctx, cam, 1); rrect(ctx, 640, 985, 60, 38, 6); fillStroke(ctx, '#f4f2ea', 4); line(ctx, 650, 998, 690, 998, 4, '#4f8f5a'); line(ctx, 650, 1010, 680, 1010, 3, '#9a9890');
+    applyCam(ctx, cam, 1); rrect(ctx, 650, 1000, 56, 34, 6); fillStroke(ctx, '#f4f2ea', 4); line(ctx, 660, 1012, 696, 1012, 4, '#4f8f5a'); line(ctx, 660, 1023, 688, 1023, 3, '#9a9890');
     pharmacyDark(ctx, .4);
   }],
   [6, (ctx, lt, t, d) => {

@@ -62,12 +62,16 @@ function person(ctx, o) {
     // the leg stops at the ankle, inside the shoe, so its round end never pokes out under the sole
     const ankle = [p[2][0] - Math.sin(b) * .045, p[2][1] - Math.cos(b) * .045];
     limb(ctx, [p[0], p[1], ankle], .062, col);
-    ctx.save(); ctx.translate(p[2][0], p[2][1]); ctx.rotate(clamp(b, -1.6, 1.6) * .6);
+    // foot angle: flat on the ground; toes up when the leg points forward (sitting, sliding);
+    // toes trailing down when a leg swings back in the air (running)
+    const onGround = p[2][1] > -.035;
+    const rot = b > 1.1 ? -b * .9 : onGround ? 0 : (b > 0 ? -b * .45 : -b * .4);
+    ctx.save(); ctx.translate(p[2][0], p[2][1]); ctx.rotate(rot);
     if (kind === 'pale') { // bare grey foot, big enough to cover the ankle
-      ctx.beginPath(); ctx.moveTo(-.05, .006); ctx.lineTo(-.05, -.045); ctx.quadraticCurveTo(-.05, -.07, -.02, -.07); ctx.lineTo(.02, -.06); ctx.quadraticCurveTo(.085, -.03, .085, -.005); ctx.quadraticCurveTo(.085, .006, .07, .006); ctx.closePath(); fillStroke(ctx, L.shoe, .014);
-    } else {
-      ctx.beginPath(); ctx.moveTo(-.052, .008); ctx.lineTo(-.052, -.05); ctx.quadraticCurveTo(-.052, -.072, -.025, -.072); ctx.lineTo(.015, -.068); ctx.quadraticCurveTo(.03, -.04, .06, -.035); ctx.quadraticCurveTo(.09, -.03, .09, -.005); ctx.quadraticCurveTo(.09, .008, .075, .008); ctx.closePath(); fillStroke(ctx, L.shoe, .014);
-      line(ctx, -.045, -.004, .08, -.004, .007, '#6A6A72');
+      ctx.beginPath(); ctx.moveTo(-.05, .006); ctx.lineTo(-.05, -.04); ctx.quadraticCurveTo(-.05, -.065, -.02, -.065); ctx.quadraticCurveTo(.06, -.05, .085, -.012); ctx.quadraticCurveTo(.09, .006, .07, .006); ctx.closePath(); fillStroke(ctx, L.shoe, .014);
+    } else { // low sneaker: rounded toe, light sole
+      ctx.beginPath(); ctx.moveTo(-.05, .006); ctx.lineTo(-.05, -.038); ctx.quadraticCurveTo(-.05, -.062, -.022, -.062); ctx.lineTo(.005, -.058); ctx.quadraticCurveTo(.088, -.05, .094, -.01); ctx.quadraticCurveTo(.096, .006, .078, .006); ctx.closePath(); fillStroke(ctx, L.shoe, .014);
+      rrect(ctx, -.05, -.006, .146, .02, .01); fillStroke(ctx, '#cfd0d2', .01);
     }
     ctx.restore();
   };
@@ -200,19 +204,25 @@ function biscuit(ctx, o) {
   ctx.translate(0, bob);
   const wag = o.growl ? -.5 : Math.sin(t * (o.wagSpeed || 16)) * .45 * (o.wag == null ? 1 : o.wag);
   // tail
-  ctx.save(); ctx.translate(-.4, -.5 + sit * .2); ctx.rotate(wag - .3 + (o.growl ? .9 : 0));
+  ctx.save(); if (sit) { ctx.translate(-.36, -.08); ctx.rotate(wag * .5 - 1.3); } else { ctx.translate(-.4, -.5); ctx.rotate(wag - .3 + (o.growl ? .9 : 0)); }
   ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-.2, -.05, -.18, -.3); ctx.lineCap = 'round'; ctx.lineWidth = .11; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = .065; ctx.strokeStyle = BF; ctx.stroke(); ctx.restore();
   const leg = (x, a, col) => { ctx.save(); ctx.translate(x, -.3); ctx.rotate(a); rrect(ctx, -.055, -.02, .11, .33, .05); fillStroke(ctx, col, .03); ctx.restore(); };
   const a = Math.sin(ph) * .5 * walk;
-  if (sit) { leg(-.28, -1.2 * sit, BD); } else { leg(-.28, -a, BD); leg(.26, a, BD); }
-  // body
-  ctx.save(); ctx.translate(0, sit * .12); ctx.rotate(-sit * .35);
-  ellipse(ctx, 0, -.42, .42, .21); fillStroke(ctx, BF, .03);
-  ellipse(ctx, .05, -.33, .25, .08); ctx.fillStyle = CR; ctx.fill();
-  ctx.restore();
-  if (sit) { leg(.25, .05, BF); leg(.12, .05, BF); } else { leg(-.16, a, BF); leg(.38, -a, BF); }
+  const fleg = (x, col) => { rrect(ctx, x - .05, -.5, .1, .5, .045); fillStroke(ctx, col, .03); ellipse(ctx, x + .025, -.012, .07, .035); fillStroke(ctx, col, .025); };
+  if (sit) {
+    fleg(.3, BD); // far front leg
+    ctx.save(); ctx.translate(.02, -.36); ctx.rotate(-.75); ellipse(ctx, 0, 0, .33, .19); fillStroke(ctx, BF, .03); ellipse(ctx, .04, .1, .2, .06); ctx.fillStyle = CR; ctx.fill(); ctx.restore(); // upright body
+    ellipse(ctx, -.17, -.16, .21, .16); fillStroke(ctx, BF, .03); // haunch on the ground
+    ellipse(ctx, -.02, -.025, .1, .045); fillStroke(ctx, BD, .025); // back paw
+    fleg(.18, BF); // near front leg
+  } else {
+    leg(-.28, -a, BD); leg(.26, a, BD);
+    ctx.save(); ellipse(ctx, 0, -.42, .42, .21); fillStroke(ctx, BF, .03); ellipse(ctx, .05, -.33, .25, .08); ctx.fillStyle = CR; ctx.fill(); ctx.restore();
+    leg(-.16, a, BF); leg(.38, -a, BF);
+  }
+  if (sit) ctx.translate(-.12, -.2); // head + collar sit higher and further back on an upright dog
   // head
-  const hx = .45, hy = -.72 - sit * .05;
+  const hx = .45, hy = -.72;
   ctx.save(); ctx.translate(hx, hy); ctx.rotate(o.headTilt || 0); ctx.translate(-hx, -hy);
   // collar + tag
   ctx.beginPath(); ctx.moveTo(.25, -.66); ctx.quadraticCurveTo(.33, -.5, .46, -.5); ctx.lineWidth = .085; ctx.strokeStyle = INK; ctx.lineCap = 'round'; ctx.stroke(); ctx.lineWidth = .05; ctx.strokeStyle = '#E8333A'; ctx.stroke();

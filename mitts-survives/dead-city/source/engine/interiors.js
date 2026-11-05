@@ -23,6 +23,9 @@ function alleySide(ctx, t, cam, o = {}) {
   for (const px of [-120, 760, 1500]) { rrect(ctx, px, 240, 34, floor - 240, 10); fillStroke(ctx, '#5a6066', 5); }
   const R = rng(o.seed || 3);
   for (let i = 0; i < 7; i++) { const vx = -400 + R() * 2200; ctx.beginPath(); ctx.moveTo(vx, 270); ctx.bezierCurveTo(vx + 20, 400, vx - 25, 600, vx + 10, 760); ctx.lineWidth = 6; ctx.strokeStyle = '#4b7a37'; ctx.stroke(); for (let k = 0; k < 6; k++) { ellipse(ctx, vx + (R() - .5) * 30, 280 + k * 85, 13, 9, R()); ctx.fillStyle = R() < .5 ? '#5f8f45' : '#4b7a37'; ctx.fill(); } }
+  for (const wx of [-260, 160, 1100, 1500]) for (const wy of [380, 640]) { rrect(ctx, wx, wy, 150, 170, 4); fillStroke(ctx, '#2a2a30', 5); for (let k = 1; k < 4; k++) line(ctx, wx + k * 37, wy, wx + k * 37, wy + 170, 4, '#6a6e72'); line(ctx, wx - 10, wy + 176, wx + 160, wy + 176, 8, '#5a4038'); }
+  rrect(ctx, 560, 520, 150, 110, 8); fillStroke(ctx, '#9aa0a4', 5); for (let k = 0; k < 5; k++) line(ctx, 575, 540 + k * 18, 695, 540 + k * 18, 3, '#6a7074'); // AC unit
+  for (const [bx, r] of [[1180, 50], [1250, 38], [-380, 46]]) { ellipse(ctx, bx, floor - r * .75, r * 1.1, r * .8); fillStroke(ctx, '#2f3a30', 5); }
   if (o.door) pharmacyDoor(ctx, o.door[0], floor, o.door[1], t);
   // ground (wet asphalt) + a puddle
   ctx.fillStyle = '#4f524f'; ctx.fillRect(-900, floor, 2900, 1200); line(ctx, -900, floor, 2000, floor, 6);
@@ -52,10 +55,42 @@ function alleyDeep(ctx, t, cam, o = {}) {
     for (let k = 0; k < 26; k++) { const f = k / 26; const y0 = lerp(-200, endTop, f * 0) ; ctx.beginPath(); ctx.moveTo(pts[0][0], lerp(-200, 2400, f)); ctx.lineTo(pts[1][0], lerp(endTop, endBot, f)); ctx.stroke(); }
     ctx.restore(); path(ctx, pts); fillStroke(ctx, null, 6);
   }
+  // perspective helpers: u = depth (0 near, 1 at the end wall), h = height on the wall (0 floor, 1 top)
+  const LW = (u, h) => [lerp(-400, vx - endW / 2, u), lerp(lerp(2400, endBot, u), lerp(-200, endTop, u), h)];
+  const RW = (u, h) => [lerp(1480, vx + endW / 2, u), lerp(lerp(2400, endBot, u), lerp(-200, endTop, u), h)];
+  const quad = (W, u0, u1, h0, h1) => [W(u0, h0), W(u1, h0), W(u1, h1), W(u0, h1)];
+  // vertical brick joints / pilasters receding
+  for (const W of [LW, RW]) for (const u of [.12, .3, .46, .6, .72, .82, .9]) { const a = W(u, 0), b = W(u, 1); line(ctx, a[0], a[1], b[0], b[1], 3, 'rgba(40,20,15,.35)'); }
+  // barred windows on both walls
+  for (const [W, us] of [[LW, [.2, .52, .74]], [RW, [.34, .64]]]) for (const u of us) for (const hh of [.55, .8]) {
+    const du = .07 * (1 - u * .5); path(ctx, quad(W, u, u + du, hh, hh + .12)); fillStroke(ctx, '#2a2a30', 4);
+    for (let k = 1; k < 4; k++) { const a = W(u + du * k / 4, hh), b = W(u + du * k / 4, hh + .12); line(ctx, a[0], a[1], b[0], b[1], 3, '#6a6e72'); }
+    const s0 = W(u - .005, hh - .01), s1 = W(u + du + .005, hh - .01); line(ctx, s0[0], s0[1], s1[0], s1[1], 6, '#5a4038');
+  }
+  // drainpipe down the left wall
+  { const a = LW(.4, 0), b = LW(.4, 1); line(ctx, a[0], a[1], b[0], b[1], 16, INK); line(ctx, a[0], a[1], b[0], b[1], 9, '#5a6066'); }
+  // fire escape on the right wall: landings + ladders
+  for (const hh of [.45, .72]) {
+    const p0 = RW(.18, hh), p1 = RW(.42, hh), q0 = [p0[0] - 60, p0[1] + 18], q1 = [p1[0] - 34, p1[1] + 10];
+    path(ctx, [p0, p1, q1, q0]); fillStroke(ctx, '#3a3d42', 4);
+    for (let k = 0; k <= 6; k++) { const a = [lerp(q0[0], q1[0], k / 6), lerp(q0[1], q1[1], k / 6)]; line(ctx, a[0], a[1], a[0], a[1] - 46 * (1 - k * .06), 3, '#3a3d42'); }
+    line(ctx, q0[0], q0[1] - 46, q1[0], q1[1] - 30, 4, '#3a3d42');
+  }
+  { const a = RW(.3, .45), b = RW(.38, .72); line(ctx, a[0] - 40, a[1], b[0] - 30, b[1], 5, '#3a3d42'); }
+  // hanging vines from the wall tops
+  for (const [W, u] of [[LW, .08], [LW, .35], [RW, .25], [RW, .55], [LW, .66]]) { const a = W(u, 1); const len = 260 * (1 - u * .6); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.bezierCurveTo(a[0] + 10, a[1] + len * .4, a[0] - 15, a[1] + len * .7, a[0] + 5, a[1] + len); ctx.lineWidth = 6 * (1 - u * .5); ctx.strokeStyle = '#4b7a37'; ctx.stroke(); for (let k = 0; k < 6; k++) { ellipse(ctx, a[0] + Math.sin(k * 2.1) * 12, a[1] + len * k / 6, 14 * (1 - u * .5), 9 * (1 - u * .5), k); ctx.fillStyle = k % 2 ? '#5f8f45' : '#4b7a37'; ctx.fill(); } }
   // ground
   path(ctx, [[-400, 2400], [vx - endW / 2, endBot], [vx + endW / 2, endBot], [1480, 2400]]); fillStroke(ctx, '#4f524f', 6);
   ctx.save(); path(ctx, [[-400, 2400], [vx - endW / 2, endBot], [vx + endW / 2, endBot], [1480, 2400]]); ctx.clip();
-  ellipse(ctx, 620, 1500, 200, 40); ctx.fillStyle = 'rgba(150,170,190,.3)'; ctx.fill(); ctx.restore();
+  ctx.strokeStyle = 'rgba(0,0,0,.15)'; ctx.lineWidth = 3; for (let k = 1; k < 9; k++) { const y = lerp(endBot, 2400, Math.pow(k / 9, 1.6)); ctx.beginPath(); ctx.moveTo(-400, y); ctx.lineTo(1480, y); ctx.stroke(); }
+  ellipse(ctx, 620, 1500, 200, 40); ctx.fillStyle = 'rgba(150,170,190,.3)'; ctx.fill(); ellipse(ctx, 470, 1180, 90, 16); ctx.fill();
+  ctx.restore();
+  // dumpster (left, near) + trash bags along both walls, all sitting on the ground
+  { const s = 1.0; const bx = 30, by = 1690; rrect(ctx, bx - 190 * s, by - 230 * s, 300 * s, 230 * s, 12); fillStroke(ctx, '#3f6b4a', 6); rrect(ctx, bx - 200 * s, by - 252 * s, 320 * s, 30 * s, 8); fillStroke(ctx, '#355a3e', 6); }
+  for (const [bx, by, r] of [[230, 1520, 60], [300, 1480, 46], [880, 1430, 52], [820, 1300, 38], [395, 1150, 28]]) { ellipse(ctx, bx, by - r * .7, r * 1.1, r * .8); fillStroke(ctx, '#2f3a30', 5); line(ctx, bx - r * .2, by - r * 1.4, bx + r * .1, by - r * 1.55, 5, '#2f3a30'); }
+  // cables with laundry strung across overhead
+  for (const [u, sag] of [[.28, 60], [.58, 30]]) { const a = LW(u, .93), b = RW(u + .05, .9); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + sag * 2, b[0], b[1]); ctx.lineWidth = 3; ctx.strokeStyle = '#1a1a1e'; ctx.stroke();
+    for (let k = 1; k < 4; k++) { const f = k / 4, x = lerp(a[0], b[0], f), y = lerp(a[1], b[1], f) + sag * 2 * 2 * f * (1 - f) * .99; const w = 46 * (1 - u * .5); rrect(ctx, x - w / 2, y, w, w * 1.2, 4); fillStroke(ctx, ['#b85a4a', '#d9c9a0', '#5a7a9a'][k - 1], 3); } }
   if (o.door) { // the pharmacy door on the right wall, near the far end
     const dx0 = vx + endW / 2 + 40, top = endTop + 150, bot = endBot + 80;
     path(ctx, [[dx0, top], [dx0 + 110, top - 40], [dx0 + 110, bot + 40], [dx0, bot]]); fillStroke(ctx, '#3d5a52', 5);

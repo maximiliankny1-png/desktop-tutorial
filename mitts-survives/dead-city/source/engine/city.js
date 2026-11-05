@@ -70,9 +70,11 @@ function building(ctx, x, base, w, h, o = {}) {
 }
 function skyline(ctx, base, seed, o = {}) {
   const R = rng(seed); let x = o.x0 == null ? -700 : o.x0;
+  const vl = o.vl == null ? -1e9 : o.vl;
   while (x < (o.x1 || 1800)) {
     const w = (o.wMin || 120) + R() * (o.wVar || 160), h = (o.hMin || 300) + R() * (o.hVar || 500);
-    building(ctx, x, base, w, h, Object.assign({}, o, { seed: Math.floor(R() * 1000) + 1, broken: R() < .5 }));
+    const bs = Math.floor(R() * 1000) + 1, br = R() < .5;
+    if (x + w > vl) building(ctx, x, base, w, h, Object.assign({}, o, { seed: bs, broken: br }));
     x += w + (o.gap || 0) + R() * 20;
   }
 }
@@ -84,17 +86,18 @@ function fog(ctx, y, h, a, col = '#d8dbd5') {
 }
 // ground: sidewalk + cracked road from horizon y0 down
 function street(ctx, y0, o = {}) {
-  const R = rng(o.seed || 9);
-  ctx.fillStyle = o.walk || '#9b9d94'; ctx.fillRect(-3000, y0, 7080, 70); line(ctx, -3000, y0, 4080, y0, 6);
-  ctx.fillStyle = '#7d7f78'; ctx.fillRect(-3000, y0 + 70, 7080, 18); line(ctx, -3000, y0 + 88, 4080, y0 + 88, 5);
-  ctx.fillStyle = o.road || '#5f625e'; ctx.fillRect(-3000, y0 + 88, 7080, 3000);
-  // faded lane dashes
-  ctx.fillStyle = 'rgba(230,220,170,.35)'; for (let i = -12; i < 22; i++) ctx.fillRect(i * 220, y0 + 330, 120, 14);
-  // cracks
-  ctx.strokeStyle = 'rgba(30,30,35,.55)'; ctx.lineWidth = 4;
-  for (let i = 0; i < 14; i++) { let cx = -400 + R() * 1900, cy = y0 + 110 + R() * 500; ctx.beginPath(); ctx.moveTo(cx, cy); for (let k = 0; k < 4; k++) { cx += (R() - .3) * 80; cy += (R() - .5) * 40; ctx.lineTo(cx, cy); } ctx.stroke(); }
-  // weeds in cracks and on the curb
-  for (let i = 0; i < 26; i++) weeds(ctx, -500 + R() * 2100, y0 + (R() < .4 ? 72 : 100 + R() * 500), .6 + R() * .7, Math.floor(R() * 99));
+  const L0 = -3000, L1 = 16000; // long enough for tracking shots
+  ctx.fillStyle = o.walk || '#9b9d94'; ctx.fillRect(L0, y0, L1 - L0, 70); line(ctx, L0, y0, L1, y0, 6);
+  ctx.fillStyle = '#7d7f78'; ctx.fillRect(L0, y0 + 70, L1 - L0, 18); line(ctx, L0, y0 + 88, L1, y0 + 88, 5);
+  ctx.fillStyle = o.road || '#5f625e'; ctx.fillRect(L0, y0 + 88, L1 - L0, 3000);
+  ctx.fillStyle = 'rgba(230,220,170,.35)'; for (let i = -14; i < 74; i++) ctx.fillRect(i * 220, y0 + 330, 120, 14);
+  // cracks + weeds, repeated in 2100 px tiles with the same pattern
+  for (let tile = -1; tile < 7; tile++) {
+    const R = rng(o.seed || 9), ox = tile * 2100;
+    ctx.strokeStyle = 'rgba(30,30,35,.55)'; ctx.lineWidth = 4;
+    for (let i = 0; i < 14; i++) { let cx = ox - 400 + R() * 1900, cy = y0 + 110 + R() * 500; ctx.beginPath(); ctx.moveTo(cx, cy); for (let k = 0; k < 4; k++) { cx += (R() - .3) * 80; cy += (R() - .5) * 40; ctx.lineTo(cx, cy); } ctx.stroke(); }
+    for (let i = 0; i < 26; i++) weeds(ctx, ox - 500 + R() * 2100, y0 + (R() < .4 ? 72 : 100 + R() * 500), .6 + R() * .7, Math.floor(R() * 99));
+  }
 }
 function weeds(ctx, x, y, s, seed = 1) {
   const R = rng(seed); ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
@@ -168,14 +171,15 @@ function streetBG(ctx, t, cam, o = {}) {
   applyCam(ctx, cam, .05); citySky(ctx, dusk);
   applyCam(ctx, cam, .1); cloudBank(ctx, 120, t, mix('#c9cdca', '#b38a86', dusk), .5, 2);
   const hz = o.horizon || 1050;
-  applyCam(ctx, cam, .25); skyline(ctx, hz - 40, o.seed || 11, { col: mix('#b4bab6', '#a49290', dusk), win: mix('#a7aeab', '#9a8a88', dusk), winDark: mix('#9aa19e', '#8a7c7c', dusk), lw: 0, vine: mix('#9fb39a', '#988f86', dusk), vine2: mix('#98ab93', '#8f877f', dusk), hMin: 400, hVar: 600 });
+  const vis = d => [540 + (cam.x - 540) * d - 1400 / cam.z, Math.max(1800, 540 + (cam.x - 540) * d + 1400 / cam.z)];
+  applyCam(ctx, cam, .25); skyline(ctx, hz - 40, o.seed || 11, { vl: vis(.25)[0], x1: vis(.25)[1], col: mix('#b4bab6', '#a49290', dusk), win: mix('#a7aeab', '#9a8a88', dusk), winDark: mix('#9aa19e', '#8a7c7c', dusk), lw: 0, vine: mix('#9fb39a', '#988f86', dusk), vine2: mix('#98ab93', '#8f877f', dusk), hMin: 400, hVar: 600 });
   if (o.sun) { applyCam(ctx, cam, .08); paleSun(ctx, o.sun[0], o.sun[1], o.sun[2] || 60, dusk); }
   fog(ctx, hz - 120, 220, .65, mix('#d4d8d2', '#d4a88c', dusk));
-  applyCam(ctx, cam, .5); skyline(ctx, hz, (o.seed || 11) + 5, { col: mix('#9aa29b', '#8e7f7f', dusk), win: mix('#7d8782', '#6f6466', dusk), winDark: mix('#5f6863', '#544a4e', dusk), lw: 4, ink: '#3a3c40', hMin: 260, hVar: 420, wMin: 150 });
+  applyCam(ctx, cam, .5); skyline(ctx, hz, (o.seed || 11) + 5, { vl: vis(.5)[0], x1: vis(.5)[1], col: mix('#9aa29b', '#8e7f7f', dusk), win: mix('#7d8782', '#6f6466', dusk), winDark: mix('#5f6863', '#544a4e', dusk), lw: 4, ink: '#3a3c40', hMin: 260, hVar: 420, wMin: 150 });
   if (o.crowdFar) { const c = o.crowdFar; crowd(ctx, c.n, c.x0 || -300, c.x1 || 1400, hz - 20, hz + 40, c.s0 || 40, c.s1 || 60, t, c.seed || 5, mix('#6b716d', '#5e5458', dusk), c.eyes || 0); }
   fog(ctx, hz - 20, 120, .45, mix('#d4d8d2', '#d4a88c', dusk));
   applyCam(ctx, cam, 1);
-  if (o.near !== false) skyline(ctx, hz + 6, (o.seed || 11) + 9, { x0: -900, x1: 2000, col: mix('#a9ae9f', '#9c8a80', dusk), hMin: 700, hVar: 500, wMin: 260, wVar: 200, gap: 160 });
+  if (o.near !== false) skyline(ctx, hz + 6, (o.seed || 11) + 9, { x0: -900, vl: vis(1)[0], x1: Math.max(2000, vis(1)[1]), col: mix('#a9ae9f', '#9c8a80', dusk), hMin: 700, hVar: 500, wMin: 260, wVar: 200, gap: 160 });
   street(ctx, hz, { seed: o.seed || 9 });
 }
 // basement shelves full of cans (Mrs. Okafor's)
