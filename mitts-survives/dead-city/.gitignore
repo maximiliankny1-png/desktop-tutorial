@@ -9,3 +9,4 @@ source/__pycache__/
 source/*/map/work-*/
 source/*/build.log
 source/*/map/build.log
+source/*/map/.work/
