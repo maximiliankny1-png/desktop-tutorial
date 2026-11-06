@@ -1,0 +1,2387 @@
+{
+ "total": 119.257,
+ "part": 6,
+ "voted": null,
+ "vote": null,
+ "scenes": [
+  {
+   "id": "recap",
+   "start": 0.0,
+   "dur": 7.723,
+   "lines": [
+    {
+     "start": 0.1,
+     "end": 4.464,
+     "text": "Last time, a pale hand smashed through the bus window, and grabbed Theo.",
+     "who": null
+    },
+    {
+     "start": 4.644,
+     "end": 7.293,
+     "text": "Trapped inside a bus. Surrounded.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "title",
+   "start": 7.723,
+   "dur": 2.8,
+   "lines": [],
+   "tip": null
+  },
+  {
+   "id": "fight",
+   "start": 10.523,
+   "dur": 16.618,
+   "lines": [
+    {
+     "start": 10.743,
+     "end": 13.459,
+     "text": "Mitts grabs Theo's other arm, and pulls.",
+     "who": null
+    },
+    {
+     "start": 13.639,
+     "end": 15.815,
+     "text": "Biscuit bites the pale hand. Hard.",
+     "who": null
+    },
+    {
+     "start": 15.995,
+     "end": 16.849,
+     "text": "It lets go.",
+     "who": null
+    },
+    {
+     "start": 17.029,
+     "end": 20.165,
+     "text": "Mitts kicks open the emergency hatch, and they climb out.",
+     "who": null
+    },
+    {
+     "start": 20.345,
+     "end": 24.035,
+     "text": "And they run. Across the bus, onto a wall, over a fence.",
+     "who": null
+    },
+    {
+     "start": 24.215,
+     "end": 26.711,
+     "text": "Behind them, the Pale pour out of the alley.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "street",
+   "start": 27.141,
+   "dur": 15.806,
+   "lines": [
+    {
+     "start": 27.361,
+     "end": 30.113,
+     "text": "Then Mitts stops. He knows this street.",
+     "who": null
+    },
+    {
+     "start": 30.293,
+     "end": 33.323,
+     "text": "Before the bomb, he walked down it every single day.",
+     "who": null
+    },
+    {
+     "start": 33.503,
+     "end": 36.752,
+     "text": "The bakery. The blue mailbox. The cracked fountain.",
+     "who": null
+    },
+    {
+     "start": 36.932,
+     "end": 40.732,
+     "text": "And at the end of the street, a little brick house with boarded windows.",
+     "who": null
+    },
+    {
+     "start": 40.912,
+     "end": 41.441,
+     "text": "Mrs. Okafor's.",
+     "who": null
+    },
+    {
+     "start": 41.621,
+     "end": 42.517,
+     "text": "Still standing.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "map",
+   "start": 42.947,
+   "dur": 8.5,
+   "lines": [
+    {
+     "start": 43.167,
+     "end": 46.005,
+     "text": "Two hundred metres. One street left.",
+     "who": null
+    },
+    {
+     "start": 46.185,
+     "end": 46.978,
+     "text": "So close.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "door",
+   "start": 51.447,
+   "dur": 18.934,
+   "lines": [
+    {
+     "start": 51.667,
+     "end": 56.489,
+     "text": "They sprint to the door. Mitts knocks. Three times, then twice. The old knock.",
+     "who": null
+    },
+    {
+     "start": 56.669,
+     "end": 57.244,
+     "text": "Nothing.",
+     "who": null
+    },
+    {
+     "start": 57.424,
+     "end": 60.296,
+     "text": "Mitts's heart sinks. Is she even still alive?",
+     "who": null
+    },
+    {
+     "start": 60.476,
+     "end": 61.351,
+     "text": "He knocks again.",
+     "who": null
+    },
+    {
+     "start": 61.531,
+     "end": 63.728,
+     "text": "Then the little slot in the door slides open.",
+     "who": null
+    },
+    {
+     "start": 63.908,
+     "end": 65.786,
+     "text": "Mitts? Little Mitts from next door?",
+     "who": "bf_isabella"
+    },
+    {
+     "start": 65.966,
+     "end": 67.502,
+     "text": "Get inside. Now.",
+     "who": "bf_isabella"
+    },
+    {
+     "start": 67.682,
+     "end": 69.951,
+     "text": "Mitts almost cries. She's alive.",
+     "who": null
+    }
+   ],
+   "tip": "Agree on a secret knock with people you trust. It tells them it's really you."
+  },
+  {
+   "id": "theo",
+   "start": 70.381,
+   "dur": 23.254,
+   "lines": [
+    {
+     "start": 70.601,
+     "end": 73.228,
+     "text": "But when Theo steps forward, the door stops.",
+     "who": null
+    },
+    {
+     "start": 73.408,
+     "end": 75.328,
+     "text": "Not him. I don't know him.",
+     "who": "bf_isabella"
+    },
+    {
+     "start": 75.508,
+     "end": 79.369,
+     "text": "Mitts looks at Theo. At his bleeding hand. At the street behind him.",
+     "who": null
+    },
+    {
+     "start": 79.549,
+     "end": 81.448,
+     "text": "The Pale are coming. Hundreds of them.",
+     "who": null
+    },
+    {
+     "start": 81.628,
+     "end": 83.278,
+     "text": "Thirty seconds. Maybe less.",
+     "who": null
+    },
+    {
+     "start": 83.458,
+     "end": 87.661,
+     "text": "Mitts steps back, right next to Theo. Then we both stay outside, he says.",
+     "who": null
+    },
+    {
+     "start": 87.841,
+     "end": 91.276,
+     "text": "Mrs. Okafor stares at him for a long, long time.",
+     "who": null
+    },
+    {
+     "start": 91.456,
+     "end": 93.205,
+     "text": "Fine. Both of you. Hurry.",
+     "who": "bf_isabella"
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "cliff",
+   "start": 93.635,
+   "dur": 18.622,
+   "lines": [
+    {
+     "start": 93.855,
+     "end": 97.524,
+     "text": "They tumble inside. The door slams. Three locks. A bar.",
+     "who": null
+    },
+    {
+     "start": 97.704,
+     "end": 99.644,
+     "text": "And then, the pounding starts.",
+     "who": null
+    },
+    {
+     "start": 99.824,
+     "end": 103.458,
+     "text": "Dozens of fists. On the door. On the windows. On the walls.",
+     "who": null
+    },
+    {
+     "start": 103.638,
+     "end": 104.875,
+     "text": "The wood starts to crack.",
+     "who": null
+    },
+    {
+     "start": 105.055,
+     "end": 109.151,
+     "text": "Mrs. Okafor grabs a lantern from the hook. Not up here, she says.",
+     "who": null
+    },
+    {
+     "start": 109.331,
+     "end": 111.827,
+     "text": "Okay. Okay okay okay. Think, Mitts.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "end",
+   "start": 112.257,
+   "dur": 7.0,
+   "lines": [
+    {
+     "start": 112.477,
+     "end": 116.808,
+     "text": "What happens next? Watch the full story on our YouTube channel, Mitts Survives.",
+     "who": null
+    }
+   ],
+   "tip": null
+  }
+ ],
+ "words": [
+  {
+   "w": "Last",
+   "s": 0.1,
+   "e": 0.44,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "time,",
+   "s": 0.44,
+   "e": 0.78,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 1.0,
+   "e": 1.12,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "pale",
+   "s": 1.12,
+   "e": 1.32,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "hand",
+   "s": 1.32,
+   "e": 1.76,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "smashed",
+   "s": 1.76,
+   "e": 2.16,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "through",
+   "s": 2.16,
+   "e": 2.56,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 2.56,
+   "e": 2.68,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "bus",
+   "s": 2.68,
+   "e": 2.84,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "window,",
+   "s": 2.84,
+   "e": 3.18,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 3.18,
+   "e": 3.58,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "grabbed",
+   "s": 3.58,
+   "e": 3.88,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "Theo.",
+   "s": 3.88,
+   "e": 4.18,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "Trapped",
+   "s": 4.644,
+   "e": 4.924,
+   "line": "0_1",
+   "who": null
+  },
+  {
+   "w": "inside",
+   "s": 4.924,
+   "e": 5.304,
+   "line": "0_1",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 5.304,
+   "e": 5.544,
+   "line": "0_1",
+   "who": null
+  },
+  {
+   "w": "bus.",
+   "s": 5.544,
+   "e": 5.824,
+   "line": "0_1",
+   "who": null
+  },
+  {
+   "w": "Surrounded.",
+   "s": 6.604,
+   "e": 6.984,
+   "line": "0_1",
+   "who": null
+  },
+  {
+   "w": "Mitts",
+   "s": 10.793,
+   "e": 10.963,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "grabs",
+   "s": 10.963,
+   "e": 11.263,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "Theo's",
+   "s": 11.263,
+   "e": 11.883,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "other",
+   "s": 11.883,
+   "e": 12.103,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "arm,",
+   "s": 12.103,
+   "e": 12.503,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 12.503,
+   "e": 12.843,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "pulls.",
+   "s": 12.843,
+   "e": 13.123,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "Biscuit",
+   "s": 13.639,
+   "e": 13.919,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "bites",
+   "s": 13.919,
+   "e": 14.099,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 14.099,
+   "e": 14.399,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "pale",
+   "s": 14.399,
+   "e": 14.539,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "hand.",
+   "s": 14.539,
+   "e": 14.919,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "Hard.",
+   "s": 14.919,
+   "e": 15.559,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "It",
+   "s": 15.995,
+   "e": 16.095,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "lets",
+   "s": 16.095,
+   "e": 16.275,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "go.",
+   "s": 16.275,
+   "e": 16.595,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "Mitts",
+   "s": 17.079,
+   "e": 17.389,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "kicks",
+   "s": 17.389,
+   "e": 17.549,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "open",
+   "s": 17.549,
+   "e": 17.909,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 17.909,
+   "e": 18.109,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "emergency",
+   "s": 18.109,
+   "e": 18.269,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "hatch,",
+   "s": 18.269,
+   "e": 18.949,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 18.949,
+   "e": 19.449,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "they",
+   "s": 19.449,
+   "e": 19.529,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "climb",
+   "s": 19.529,
+   "e": 19.709,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "out.",
+   "s": 19.709,
+   "e": 20.029,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "And",
+   "s": 20.345,
+   "e": 20.485,
+   "line": "2_4",
+   "who": null
+  },
+  {
+   "w": "they",
+   "s": 20.485,
+   "e": 20.625,
+   "line": "2_4",
+   "who": null
+  },
+  {
+   "w": "run.",
+   "s": 20.625,
+   "e": 20.985,
+   "line": "2_4",
+   "who": null
+  },
+  {
+   "w": "Across",
+   "s": 20.985,
+   "e": 21.585,
+   "line": "2_4",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 21.585,
+   "e": 21.945,
+   "line": "2_4",
+   "who": null
+  },
+  {
+   "w": "bus,",
+   "s": 21.945,
+   "e": 22.165,
+   "line": "2_4",
+   "who": null
+  },
+  {
+   "w": "onto",
+   "s": 22.165,
+   "e": 22.485,
+   "line": "2_4",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 22.485,
+   "e": 22.745,
+   "line": "2_4",
+   "who": null
+  },
+  {
+   "w": "wall,",
+   "s": 22.745,
+   "e": 23.005,
+   "line": "2_4",
+   "who": null
+  },
+  {
+   "w": "over",
+   "s": 23.005,
+   "e": 23.405,
+   "line": "2_4",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 23.405,
+   "e": 23.525,
+   "line": "2_4",
+   "who": null
+  },
+  {
+   "w": "fence.",
+   "s": 23.525,
+   "e": 23.765,
+   "line": "2_4",
+   "who": null
+  },
+  {
+   "w": "Behind",
+   "s": 24.215,
+   "e": 24.515,
+   "line": "2_5",
+   "who": null
+  },
+  {
+   "w": "them,",
+   "s": 24.515,
+   "e": 24.775,
+   "line": "2_5",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 25.035,
+   "e": 25.155,
+   "line": "2_5",
+   "who": null
+  },
+  {
+   "w": "Pale",
+   "s": 25.155,
+   "e": 25.375,
+   "line": "2_5",
+   "who": null
+  },
+  {
+   "w": "pour",
+   "s": 25.375,
+   "e": 25.755,
+   "line": "2_5",
+   "who": null
+  },
+  {
+   "w": "out",
+   "s": 25.755,
+   "e": 26.035,
+   "line": "2_5",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 26.035,
+   "e": 26.155,
+   "line": "2_5",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 26.155,
+   "e": 26.275,
+   "line": "2_5",
+   "who": null
+  },
+  {
+   "w": "alley.",
+   "s": 26.275,
+   "e": 26.495,
+   "line": "2_5",
+   "who": null
+  },
+  {
+   "w": "Then",
+   "s": 27.361,
+   "e": 27.641,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "Mitts",
+   "s": 27.641,
+   "e": 27.961,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "stops.",
+   "s": 27.961,
+   "e": 28.401,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "He",
+   "s": 28.961,
+   "e": 29.041,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "knows",
+   "s": 29.041,
+   "e": 29.281,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "this",
+   "s": 29.281,
+   "e": 29.601,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "street.",
+   "s": 29.601,
+   "e": 29.881,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "Before",
+   "s": 30.293,
+   "e": 30.573,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 30.573,
+   "e": 30.733,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "bomb,",
+   "s": 30.733,
+   "e": 30.973,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "he",
+   "s": 31.313,
+   "e": 31.493,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "walked",
+   "s": 31.493,
+   "e": 31.713,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "down",
+   "s": 31.713,
+   "e": 32.033,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "it",
+   "s": 32.033,
+   "e": 32.193,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "every",
+   "s": 32.193,
+   "e": 32.473,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "single",
+   "s": 32.473,
+   "e": 32.713,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "day.",
+   "s": 32.713,
+   "e": 33.133,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "The",
+   "s": 33.503,
+   "e": 33.603,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "bakery.",
+   "s": 33.603,
+   "e": 33.903,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "The",
+   "s": 34.443,
+   "e": 34.483,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "blue",
+   "s": 34.483,
+   "e": 34.583,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "mailbox.",
+   "s": 34.583,
+   "e": 34.923,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "The",
+   "s": 35.763,
+   "e": 35.903,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "cracked",
+   "s": 35.903,
+   "e": 36.123,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "fountain.",
+   "s": 36.123,
+   "e": 36.463,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "And",
+   "s": 36.932,
+   "e": 37.312,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "at",
+   "s": 37.312,
+   "e": 37.452,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 37.452,
+   "e": 37.572,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "end",
+   "s": 37.572,
+   "e": 37.752,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 37.752,
+   "e": 37.872,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 37.872,
+   "e": 37.952,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "street,",
+   "s": 37.952,
+   "e": 38.212,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 38.592,
+   "e": 38.692,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "little",
+   "s": 38.692,
+   "e": 38.872,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "brick",
+   "s": 38.872,
+   "e": 39.092,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "house",
+   "s": 39.092,
+   "e": 39.372,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "with",
+   "s": 39.372,
+   "e": 39.712,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "boarded",
+   "s": 39.712,
+   "e": 40.072,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "windows.",
+   "s": 40.072,
+   "e": 40.392,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "Mrs.",
+   "s": 40.912,
+   "e": 41.132,
+   "line": "3_4",
+   "who": null
+  },
+  {
+   "w": "Okafor's.",
+   "s": 41.132,
+   "e": 41.391,
+   "line": "3_4",
+   "who": null
+  },
+  {
+   "w": "Still",
+   "s": 41.621,
+   "e": 41.881,
+   "line": "3_5",
+   "who": null
+  },
+  {
+   "w": "standing.",
+   "s": 41.881,
+   "e": 42.221,
+   "line": "3_5",
+   "who": null
+  },
+  {
+   "w": "Two",
+   "s": 43.217,
+   "e": 43.505,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "hundred",
+   "s": 43.505,
+   "e": 44.176,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "metres.",
+   "s": 44.176,
+   "e": 44.847,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "One",
+   "s": 44.847,
+   "e": 44.967,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "street",
+   "s": 44.967,
+   "e": 45.327,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "left.",
+   "s": 45.327,
+   "e": 45.727,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "So",
+   "s": 46.185,
+   "e": 46.385,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "close.",
+   "s": 46.385,
+   "e": 46.625,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "They",
+   "s": 51.667,
+   "e": 51.767,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "sprint",
+   "s": 51.767,
+   "e": 52.027,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 52.027,
+   "e": 52.287,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 52.287,
+   "e": 52.367,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "door.",
+   "s": 52.367,
+   "e": 52.667,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "Mitts",
+   "s": 52.947,
+   "e": 53.307,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "knocks.",
+   "s": 53.307,
+   "e": 53.467,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "Three",
+   "s": 54.007,
+   "e": 54.187,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "times,",
+   "s": 54.187,
+   "e": 54.547,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "then",
+   "s": 54.867,
+   "e": 54.947,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "twice.",
+   "s": 54.947,
+   "e": 55.167,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "The",
+   "s": 55.787,
+   "e": 55.807,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "old",
+   "s": 55.807,
+   "e": 55.987,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "knock.",
+   "s": 55.987,
+   "e": 56.247,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "Nothing.",
+   "s": 56.669,
+   "e": 56.989,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "Mitts's",
+   "s": 57.474,
+   "e": 57.804,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "heart",
+   "s": 57.804,
+   "e": 58.064,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "sinks.",
+   "s": 58.064,
+   "e": 58.424,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "Is",
+   "s": 58.924,
+   "e": 58.984,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "she",
+   "s": 58.984,
+   "e": 59.164,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "even",
+   "s": 59.164,
+   "e": 59.444,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "still",
+   "s": 59.444,
+   "e": 59.684,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "alive?",
+   "s": 59.684,
+   "e": 59.984,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "He",
+   "s": 60.476,
+   "e": 60.576,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "knocks",
+   "s": 60.576,
+   "e": 60.736,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "again.",
+   "s": 60.736,
+   "e": 61.116,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "Then",
+   "s": 61.531,
+   "e": 61.631,
+   "line": "5_4",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 61.631,
+   "e": 61.751,
+   "line": "5_4",
+   "who": null
+  },
+  {
+   "w": "little",
+   "s": 61.751,
+   "e": 61.951,
+   "line": "5_4",
+   "who": null
+  },
+  {
+   "w": "slot",
+   "s": 61.951,
+   "e": 62.311,
+   "line": "5_4",
+   "who": null
+  },
+  {
+   "w": "in",
+   "s": 62.311,
+   "e": 62.471,
+   "line": "5_4",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 62.471,
+   "e": 62.551,
+   "line": "5_4",
+   "who": null
+  },
+  {
+   "w": "door",
+   "s": 62.551,
+   "e": 62.731,
+   "line": "5_4",
+   "who": null
+  },
+  {
+   "w": "slides",
+   "s": 62.731,
+   "e": 63.031,
+   "line": "5_4",
+   "who": null
+  },
+  {
+   "w": "open.",
+   "s": 63.031,
+   "e": 63.551,
+   "line": "5_4",
+   "who": null
+  },
+  {
+   "w": "Mitts?",
+   "s": 63.958,
+   "e": 64.408,
+   "line": "5_5",
+   "who": "bf_isabella"
+  },
+  {
+   "w": "Little",
+   "s": 64.408,
+   "e": 64.668,
+   "line": "5_5",
+   "who": "bf_isabella"
+  },
+  {
+   "w": "Mitts",
+   "s": 64.668,
+   "e": 64.968,
+   "line": "5_5",
+   "who": "bf_isabella"
+  },
+  {
+   "w": "from",
+   "s": 64.968,
+   "e": 65.148,
+   "line": "5_5",
+   "who": "bf_isabella"
+  },
+  {
+   "w": "next",
+   "s": 65.148,
+   "e": 65.308,
+   "line": "5_5",
+   "who": "bf_isabella"
+  },
+  {
+   "w": "door?",
+   "s": 65.308,
+   "e": 65.608,
+   "line": "5_5",
+   "who": "bf_isabella"
+  },
+  {
+   "w": "Get",
+   "s": 65.966,
+   "e": 66.086,
+   "line": "5_6",
+   "who": "bf_isabella"
+  },
+  {
+   "w": "inside.",
+   "s": 66.086,
+   "e": 66.286,
+   "line": "5_6",
+   "who": "bf_isabella"
+  },
+  {
+   "w": "Now.",
+   "s": 66.286,
+   "e": 67.452,
+   "line": "5_6",
+   "who": "bf_isabella"
+  },
+  {
+   "w": "Mitts",
+   "s": 67.732,
+   "e": 67.902,
+   "line": "5_7",
+   "who": null
+  },
+  {
+   "w": "almost",
+   "s": 67.902,
+   "e": 68.382,
+   "line": "5_7",
+   "who": null
+  },
+  {
+   "w": "cries.",
+   "s": 68.382,
+   "e": 68.762,
+   "line": "5_7",
+   "who": null
+  },
+  {
+   "w": "She's",
+   "s": 69.222,
+   "e": 69.422,
+   "line": "5_7",
+   "who": null
+  },
+  {
+   "w": "alive.",
+   "s": 69.422,
+   "e": 69.642,
+   "line": "5_7",
+   "who": null
+  },
+  {
+   "w": "But",
+   "s": 70.601,
+   "e": 70.721,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "when",
+   "s": 70.721,
+   "e": 70.841,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "Theo",
+   "s": 70.841,
+   "e": 71.121,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "steps",
+   "s": 71.121,
+   "e": 71.501,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "forward,",
+   "s": 71.501,
+   "e": 71.921,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 72.281,
+   "e": 72.341,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "door",
+   "s": 72.341,
+   "e": 72.541,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "stops.",
+   "s": 72.541,
+   "e": 72.881,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "Not",
+   "s": 73.408,
+   "e": 73.588,
+   "line": "6_1",
+   "who": "bf_isabella"
+  },
+  {
+   "w": "him.",
+   "s": 73.588,
+   "e": 73.828,
+   "line": "6_1",
+   "who": "bf_isabella"
+  },
+  {
+   "w": "I",
+   "s": 74.368,
+   "e": 74.528,
+   "line": "6_1",
+   "who": "bf_isabella"
+  },
+  {
+   "w": "don't",
+   "s": 74.528,
+   "e": 74.768,
+   "line": "6_1",
+   "who": "bf_isabella"
+  },
+  {
+   "w": "know",
+   "s": 74.768,
+   "e": 74.908,
+   "line": "6_1",
+   "who": "bf_isabella"
+  },
+  {
+   "w": "him.",
+   "s": 74.908,
+   "e": 75.148,
+   "line": "6_1",
+   "who": "bf_isabella"
+  },
+  {
+   "w": "Mitts",
+   "s": 75.558,
+   "e": 75.708,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "looks",
+   "s": 75.708,
+   "e": 76.028,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "at",
+   "s": 76.028,
+   "e": 76.188,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "Theo.",
+   "s": 76.188,
+   "e": 76.368,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "At",
+   "s": 76.368,
+   "e": 76.948,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "his",
+   "s": 76.948,
+   "e": 77.068,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "bleeding",
+   "s": 77.068,
+   "e": 77.268,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "hand.",
+   "s": 77.268,
+   "e": 77.728,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "At",
+   "s": 77.728,
+   "e": 78.248,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 78.248,
+   "e": 78.368,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "street",
+   "s": 78.368,
+   "e": 78.588,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "behind",
+   "s": 78.588,
+   "e": 78.848,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "him.",
+   "s": 78.848,
+   "e": 79.248,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "The",
+   "s": 79.549,
+   "e": 79.609,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "Pale",
+   "s": 79.609,
+   "e": 79.789,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "are",
+   "s": 79.789,
+   "e": 80.149,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "coming.",
+   "s": 80.149,
+   "e": 80.489,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "Hundreds",
+   "s": 80.749,
+   "e": 80.909,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 80.909,
+   "e": 81.149,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "them.",
+   "s": 81.149,
+   "e": 81.289,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "Thirty",
+   "s": 81.678,
+   "e": 81.828,
+   "line": "6_4",
+   "who": null
+  },
+  {
+   "w": "seconds.",
+   "s": 81.828,
+   "e": 82.168,
+   "line": "6_4",
+   "who": null
+  },
+  {
+   "w": "Maybe",
+   "s": 82.528,
+   "e": 82.708,
+   "line": "6_4",
+   "who": null
+  },
+  {
+   "w": "less.",
+   "s": 82.708,
+   "e": 82.988,
+   "line": "6_4",
+   "who": null
+  },
+  {
+   "w": "Mitts",
+   "s": 83.508,
+   "e": 83.598,
+   "line": "6_5",
+   "who": null
+  },
+  {
+   "w": "steps",
+   "s": 83.598,
+   "e": 83.818,
+   "line": "6_5",
+   "who": null
+  },
+  {
+   "w": "back,",
+   "s": 83.818,
+   "e": 84.238,
+   "line": "6_5",
+   "who": null
+  },
+  {
+   "w": "right",
+   "s": 84.538,
+   "e": 84.718,
+   "line": "6_5",
+   "who": null
+  },
+  {
+   "w": "next",
+   "s": 84.718,
+   "e": 84.978,
+   "line": "6_5",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 84.978,
+   "e": 85.158,
+   "line": "6_5",
+   "who": null
+  },
+  {
+   "w": "Theo.",
+   "s": 85.158,
+   "e": 85.358,
+   "line": "6_5",
+   "who": null
+  },
+  {
+   "w": "Then",
+   "s": 85.918,
+   "e": 85.978,
+   "line": "6_5",
+   "who": null
+  },
+  {
+   "w": "we",
+   "s": 85.978,
+   "e": 86.098,
+   "line": "6_5",
+   "who": null
+  },
+  {
+   "w": "both",
+   "s": 86.098,
+   "e": 86.258,
+   "line": "6_5",
+   "who": null
+  },
+  {
+   "w": "stay",
+   "s": 86.258,
+   "e": 86.518,
+   "line": "6_5",
+   "who": null
+  },
+  {
+   "w": "outside,",
+   "s": 86.518,
+   "e": 86.718,
+   "line": "6_5",
+   "who": null
+  },
+  {
+   "w": "he",
+   "s": 87.138,
+   "e": 87.178,
+   "line": "6_5",
+   "who": null
+  },
+  {
+   "w": "says.",
+   "s": 87.178,
+   "e": 87.398,
+   "line": "6_5",
+   "who": null
+  },
+  {
+   "w": "Mrs.",
+   "s": 87.841,
+   "e": 88.081,
+   "line": "6_6",
+   "who": null
+  },
+  {
+   "w": "Okafor",
+   "s": 88.281,
+   "e": 88.741,
+   "line": "6_6",
+   "who": null
+  },
+  {
+   "w": "stares",
+   "s": 88.741,
+   "e": 89.041,
+   "line": "6_6",
+   "who": null
+  },
+  {
+   "w": "at",
+   "s": 89.041,
+   "e": 89.341,
+   "line": "6_6",
+   "who": null
+  },
+  {
+   "w": "him",
+   "s": 89.341,
+   "e": 89.461,
+   "line": "6_6",
+   "who": null
+  },
+  {
+   "w": "for",
+   "s": 89.461,
+   "e": 89.681,
+   "line": "6_6",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 89.681,
+   "e": 89.821,
+   "line": "6_6",
+   "who": null
+  },
+  {
+   "w": "long,",
+   "s": 89.821,
+   "e": 90.121,
+   "line": "6_6",
+   "who": null
+  },
+  {
+   "w": "long",
+   "s": 90.241,
+   "e": 90.501,
+   "line": "6_6",
+   "who": null
+  },
+  {
+   "w": "time.",
+   "s": 90.501,
+   "e": 91.041,
+   "line": "6_6",
+   "who": null
+  },
+  {
+   "w": "Fine.",
+   "s": 91.456,
+   "e": 91.696,
+   "line": "6_7",
+   "who": "bf_isabella"
+  },
+  {
+   "w": "Both",
+   "s": 92.016,
+   "e": 92.136,
+   "line": "6_7",
+   "who": "bf_isabella"
+  },
+  {
+   "w": "of",
+   "s": 92.136,
+   "e": 92.316,
+   "line": "6_7",
+   "who": "bf_isabella"
+  },
+  {
+   "w": "you.",
+   "s": 92.316,
+   "e": 92.496,
+   "line": "6_7",
+   "who": "bf_isabella"
+  },
+  {
+   "w": "Hurry.",
+   "s": 92.796,
+   "e": 93.036,
+   "line": "6_7",
+   "who": "bf_isabella"
+  },
+  {
+   "w": "They",
+   "s": 93.855,
+   "e": 93.935,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "tumble",
+   "s": 93.935,
+   "e": 94.115,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "inside.",
+   "s": 94.115,
+   "e": 94.475,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "The",
+   "s": 95.035,
+   "e": 95.035,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "door",
+   "s": 95.035,
+   "e": 95.235,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "slams.",
+   "s": 95.235,
+   "e": 95.495,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "Three",
+   "s": 95.495,
+   "e": 96.195,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "locks.",
+   "s": 96.195,
+   "e": 96.555,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "A",
+   "s": 96.915,
+   "e": 97.055,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "bar.",
+   "s": 97.055,
+   "e": 97.295,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "And",
+   "s": 97.704,
+   "e": 97.844,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "then,",
+   "s": 97.844,
+   "e": 98.104,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 98.104,
+   "e": 98.584,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "pounding",
+   "s": 98.584,
+   "e": 98.884,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "starts.",
+   "s": 98.884,
+   "e": 99.364,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "Dozens",
+   "s": 99.824,
+   "e": 100.104,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 100.104,
+   "e": 100.264,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "fists.",
+   "s": 100.264,
+   "e": 100.524,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "On",
+   "s": 101.004,
+   "e": 101.144,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 101.144,
+   "e": 101.264,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "door.",
+   "s": 101.264,
+   "e": 101.484,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "On",
+   "s": 101.804,
+   "e": 101.884,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 101.884,
+   "e": 101.984,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "windows.",
+   "s": 101.984,
+   "e": 102.244,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "On",
+   "s": 102.644,
+   "e": 102.744,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 102.744,
+   "e": 102.864,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "walls.",
+   "s": 102.864,
+   "e": 103.124,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "The",
+   "s": 103.638,
+   "e": 103.718,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "wood",
+   "s": 103.718,
+   "e": 103.878,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "starts",
+   "s": 103.878,
+   "e": 104.178,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 104.178,
+   "e": 104.398,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "crack.",
+   "s": 104.398,
+   "e": 104.598,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "Mrs.",
+   "s": 105.055,
+   "e": 105.275,
+   "line": "7_4",
+   "who": null
+  },
+  {
+   "w": "Okafor",
+   "s": 105.275,
+   "e": 105.895,
+   "line": "7_4",
+   "who": null
+  },
+  {
+   "w": "grabs",
+   "s": 105.895,
+   "e": 106.175,
+   "line": "7_4",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 106.175,
+   "e": 106.375,
+   "line": "7_4",
+   "who": null
+  },
+  {
+   "w": "lantern",
+   "s": 106.375,
+   "e": 106.595,
+   "line": "7_4",
+   "who": null
+  },
+  {
+   "w": "from",
+   "s": 106.595,
+   "e": 106.935,
+   "line": "7_4",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 106.935,
+   "e": 107.055,
+   "line": "7_4",
+   "who": null
+  },
+  {
+   "w": "hook.",
+   "s": 107.055,
+   "e": 107.295,
+   "line": "7_4",
+   "who": null
+  },
+  {
+   "w": "Not",
+   "s": 107.895,
+   "e": 107.995,
+   "line": "7_4",
+   "who": null
+  },
+  {
+   "w": "up",
+   "s": 107.995,
+   "e": 108.115,
+   "line": "7_4",
+   "who": null
+  },
+  {
+   "w": "here,",
+   "s": 108.115,
+   "e": 108.355,
+   "line": "7_4",
+   "who": null
+  },
+  {
+   "w": "she",
+   "s": 108.495,
+   "e": 108.615,
+   "line": "7_4",
+   "who": null
+  },
+  {
+   "w": "says.",
+   "s": 108.615,
+   "e": 108.895,
+   "line": "7_4",
+   "who": null
+  },
+  {
+   "w": "Okay.",
+   "s": 109.331,
+   "e": 109.591,
+   "line": "7_5",
+   "who": null
+  },
+  {
+   "w": "Okay",
+   "s": 109.871,
+   "e": 110.151,
+   "line": "7_5",
+   "who": null
+  },
+  {
+   "w": "okay",
+   "s": 110.251,
+   "e": 110.451,
+   "line": "7_5",
+   "who": null
+  },
+  {
+   "w": "okay.",
+   "s": 110.451,
+   "e": 110.751,
+   "line": "7_5",
+   "who": null
+  },
+  {
+   "w": "Think,",
+   "s": 111.171,
+   "e": 111.231,
+   "line": "7_5",
+   "who": null
+  },
+  {
+   "w": "Mitts.",
+   "s": 111.231,
+   "e": 111.691,
+   "line": "7_5",
+   "who": null
+  },
+  {
+   "w": "What",
+   "s": 112.477,
+   "e": 112.597,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "happens",
+   "s": 112.597,
+   "e": 112.757,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "next?",
+   "s": 112.757,
+   "e": 113.157,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "Watch",
+   "s": 113.737,
+   "e": 113.737,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 113.737,
+   "e": 113.957,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "full",
+   "s": 113.957,
+   "e": 114.137,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "story",
+   "s": 114.137,
+   "e": 114.537,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "on",
+   "s": 114.537,
+   "e": 114.797,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "our",
+   "s": 114.797,
+   "e": 114.917,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "YouTube",
+   "s": 114.917,
+   "e": 115.117,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "channel,",
+   "s": 115.117,
+   "e": 115.617,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "Mitts",
+   "s": 115.617,
+   "e": 115.997,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "Survives.",
+   "s": 115.997,
+   "e": 116.237,
+   "line": "8_0",
+   "who": null
+  }
+ ]
+}

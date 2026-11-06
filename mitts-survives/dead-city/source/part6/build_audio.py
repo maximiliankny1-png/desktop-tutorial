@@ -33,7 +33,8 @@ SCENES = [
         ("Then the little slot in the door slides open.", .95, 0),
         ("Mitts? Little Mitts from next door?", 1.0, 0, O),
         ("Get inside. Now.", 1.05, 0, O),
-        ("Mitts almost cries. She's alive.", 1.0, 1)]),
+        ("Mitts almost cries. She's alive.", 1.0, 1),
+        ("Biscuit wags so hard, his whole body wiggles.", 1.0, 1)]),
     dict(id="theo", vo=[
         ("But when Theo steps forward, the door stops.", 1.0, -1),
         ("Not him. I don't know him.", 1.0, 0, O),
