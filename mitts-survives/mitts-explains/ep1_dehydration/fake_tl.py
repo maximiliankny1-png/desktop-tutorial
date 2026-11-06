@@ -1,7 +1,7 @@
 # rough timeline from the script (2.5 words/s) so stills can be checked before the voice is done
 import re, json, importlib.util, sys, types
 src = open("build_audio.py").read().split("m = Mix(")[0]
-src = src.replace("import zaudio", "zaudio=type('z',(),{})()").replace("from zaudio import *  # noqa", "")
+src = src.replace("import zaudio", "zaudio=type('z',(),{'REFS':{}})()").replace("from zaudio import *  # noqa", "")
 g = {"__file__": "build_audio.py"}; exec(src, g)
 t = 0; scenes = []; words = []
 for i, sc in enumerate(g["SCENES"]):

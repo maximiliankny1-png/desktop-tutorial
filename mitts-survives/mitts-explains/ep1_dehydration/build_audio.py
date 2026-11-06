@@ -5,10 +5,12 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "dead-city", "source"))
 import zaudio
 from zaudio import *  # noqa
 # calm, captivating delivery: low exaggeration + low cfg = slower, softer, warmer read
+# calm, deep, attention-grabbing narrator (user, 6 Nov): Chatterbox cloned from a Kokoro am_onyx reference (voices/deep_ref.wav)
+zaudio.REFS["am_michael"] = "deep_ref.wav"
 def calm_style(speed, voice):
-    if speed >= 1.08: return .55, .42
-    if speed <= .96: return .42, .3
-    return .48, .36
+    if speed >= 1.08: return .5, .3
+    if speed <= .96: return .42, .22
+    return .45, .25
 zaudio.cb_style = calm_style
 SCENES = [
     dict(id="hook", lead=.3, vo=[
@@ -53,7 +55,7 @@ SCENES = [
         ("Past ten percent, it's an emergency.", .95, 0),
         ("Your kidneys can start to fail, and your organs struggle to keep going.", 1.0, 0),
         ("Without any water, most people only last about three days. In the heat, even less.", .95, 0)]),
-    dict(id="fix", tip="Rehydration drink: 1 litre clean water + 6 level teaspoons sugar + half a teaspoon salt.", vo=[
+    dict(id="fix", tip="Sweat takes salt too, so plain water alone can't fully fix it.", vo=[
         ("So, how do you fix it?", 1.0, 0),
         ("Small sips, not big gulps. Especially if you feel sick.", 1.0, 0),
         ("And water alone isn't everything. When you sweat, you lose salt too.", 1.0, 0),

@@ -5,17 +5,43 @@ const pk = (lt, t0, d = .35) => backOut(clamp((lt - t0) / d));       // pop-in s
 const fi = (lt, t0, d = .3) => easeOut(clamp((lt - t0) / d));         // ease-in 0..1
 function popAt(ctx, x, y, k, fn) { if (k <= .001) return; ctx.save(); ctx.translate(x, y); ctx.scale(k, k); fn(ctx); ctx.restore(); }
 function camAt(ctx, cx, cy, z = 1, r = 0) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 960); ctx.rotate(r); ctx.scale(z, z); ctx.translate(-cx, -cy); }
-// studio: sky gradient, soft drifting clouds, rounded grassy floor
+// studio: flat cream stage (like the reference), a soft floor band so feet sit on something
+const BG = '#FFF5C8';
 function studio(ctx, t, o = {}) {
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, o.top || '#9fdcf0'); g.addColorStop(1, o.bot || '#fff1c9');
-  ctx.fillStyle = g; ctx.fillRect(-600, -600, W + 1200, H + 1200); ctx.restore();
-  [[120, 520, 150, 1], [860, 380, 120, 2], [600, 760, 90, 3], [-40, 900, 110, 4], [1000, 980, 100, 5]].forEach(([x, y, s, sd]) => drawCloud(ctx, ((x + t * 9 * (sd % 2 ? 1 : .6)) % 1500 + 1500) % 1500 - 200, y, s, sd, .9));
-  // floor
-  ctx.beginPath(); ctx.moveTo(-900, FLOOR + 40); ctx.quadraticCurveTo(540, FLOOR - 60, 1980, FLOOR + 40); ctx.lineTo(1980, 3200); ctx.lineTo(-900, 3200); ctx.closePath();
-  fillStroke(ctx, o.floor || '#a6dc86', 7);
-  ctx.beginPath(); ctx.moveTo(-900, FLOOR + 200); ctx.quadraticCurveTo(540, FLOOR + 110, 1980, FLOOR + 200); ctx.lineTo(1980, 3200); ctx.lineTo(-900, 3200); ctx.closePath(); ctx.fillStyle = 'rgba(60,120,50,.18)'; ctx.fill();
-  [[-60, 4], [180, 1], [760, 3], [1040, 2]].forEach(([x, sd]) => tuft(ctx, x, FLOOR + 30 + (sd % 2) * 20, 1));
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = o.bg || BG; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createRadialGradient(540, 820, 200, 540, 900, 1300); g.addColorStop(0, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+  ctx.beginPath(); ctx.moveTo(-1500, FLOOR + 30); ctx.quadraticCurveTo(540, FLOOR - 30, 2600, FLOOR + 30); ctx.lineTo(2600, 3500); ctx.lineTo(-1500, 3500); ctx.closePath(); ctx.fillStyle = o.floor || 'rgba(214,190,120,.28)'; ctx.fill();
+}
+// Mitts with water inside him: drawn offscreen, then the water is painted only over his own pixels (source-atop)
+const OFF = document.createElement('canvas'); OFF.width = W; OFF.height = H; const octx = OFF.getContext('2d');
+function mittsW(ctx, o, level, t) {
+  octx.setTransform(1, 0, 0, 1, 0, 0); octx.clearRect(0, 0, W, H); octx.setTransform(ctx.getTransform());
+  mitts(octx, o);
+  if (level > 0) {
+    const s = o.s || 620, y0 = (o.y || FLOOR), wy = y0 - s * 1.06 * level, x = o.x;
+    octx.save(); octx.globalCompositeOperation = 'source-atop';
+    octx.beginPath(); octx.moveTo(x - s, wy); for (let i = 0; i <= 24; i++) { const xx = x - s * .5 + i * s / 24; octx.lineTo(xx, wy + Math.sin(i * .9 + t * 5) * s * .008); } octx.lineTo(x + s, y0 - 4); octx.lineTo(x - s, y0 - 4); octx.closePath();
+    octx.fillStyle = 'rgba(70,185,250,.42)'; octx.fill();
+    octx.beginPath(); for (let i = 0; i <= 24; i++) { const xx = x - s * .5 + i * s / 24; const yy = wy + Math.sin(i * .9 + t * 5) * s * .008; i ? octx.lineTo(xx, yy) : octx.moveTo(xx, yy); } octx.lineWidth = s * .012; octx.strokeStyle = 'rgba(255,255,255,.85)'; octx.stroke();
+    for (let i = 0; i < 5; i++) { const ph = (t * .5 + i * .2) % 1; circle(octx, x - s * .08 + i * s * .04, lerp(y0 - s * .1, wy, ph), s * .008); octx.fillStyle = 'rgba(255,255,255,.7)'; octx.fill(); }
+    octx.restore();
+  }
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(OFF, 0, 0); ctx.restore();
+}
+// drops bursting off a point (like the reference's hair shards): fly out, spin, fall, fade
+function burstDrops(ctx, x, y, lt, n = 14, seed = 1, col = '#5cc0f2', spd = 520, sz = 16) {
+  if (lt < 0 || lt > 1.6) return; const R = rng(seed);
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI / 2 + (R() - .5) * 2.6, v = spd * (.6 + R() * .6), r = sz * (.7 + R() * .6);
+    const px = x + Math.cos(a) * v * lt, py = y + Math.sin(a) * v * lt + 700 * lt * lt;
+    ctx.save(); ctx.globalAlpha = clamp(1.4 - lt); drop(ctx, px, py, r * (1 - lt * .3), col); ctx.restore();
+  }
+}
+// red pointer line that draws from a point on the body to a label (reference style)
+function pointer(ctx, x0, y0, x1, y1, k) {
+  if (k <= 0) return; const e = easeOut(clamp(k));
+  circle(ctx, x0, y0, 14 * Math.min(1, k * 3)); fillStroke(ctx, RED, 5);
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineWidth = 9; ctx.strokeStyle = RED; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(lerp(x0, x1, e), lerp(y0, y1, e)); ctx.stroke(); ctx.restore();
 }
 function tuft(ctx, x, y, s) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.moveTo(i * 14 - 6, 0); ctx.quadraticCurveTo(i * 20, -40 - (i === 0) * 14, i * 14 + 6, 0); ctx.closePath(); fillStroke(ctx, '#7cc35e', 5); } ctx.restore(); }
 // talking: Mitts is the narrator, so his mouth moves while a word is being spoken

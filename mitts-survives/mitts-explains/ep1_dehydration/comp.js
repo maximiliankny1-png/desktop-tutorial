@@ -60,7 +60,7 @@ function drawHUD(ctx, t) {
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
   if (!['title', 'end'].includes(sc.id)) tag(ctx);
   const m = METER(t); if (m) meter(ctx, t, m);
-  if (sc.tip) { const k = clamp((t - sc.start - .5) / .5) * clamp((sc.start + sc.dur - t) / .4); tipBox(ctx, sc.tip, k); }
+  if (sc.tip) { const te = window.TIP_END && TIP_END[sc.id] ? TIP_END[sc.id]() : sc.start + sc.dur; const k = clamp((t - sc.start - .5) / .5) * clamp((te - t) / .4); tipBox(ctx, sc.tip, k); }
   ctx.restore();
 }
 function renderScene(ctx, i, t) {
