@@ -47,6 +47,10 @@ The user asked on 4 Nov 2026 for a zombie series in the city, picking up from th
 - **Engine:** `dead-city/source/` (canvas engine adapted from the `/stick-figure` skill). Mitts stays in **side profile** (`person({kind:'mitts'})` in `engine/cast.js`, same outfit and colours as before), Biscuit `biscuit()`, Theo `kind:'theo'`, zombies `kind:'pale'`, Mrs. Okafor `kind:'okafor'` (white head, grey bun, round glasses, maroon cardigan). Captions are word-timed (faster-whisper), lowercase Poppins Bold; Theo's lines in pale italic quotes.
 - **Voice (since 4 Nov 2026): Chatterbox TTS** (`pip install chatterbox-tts`, CPU, ~6× slower than real time), cloned from ~10 s references of the old Kokoro voices in `dead-city/source/voices/` (`narrator_ref.wav` = `am_michael`, `theo_ref.wav` = `bm_lewis`), so it's the same narrator, with a more human, emotional delivery. The user asked for a more engaging, human voice with the **script unchanged**. `zaudio.py` maps each line's speed mark to Chatterbox delivery (`cb_style`: fast = panic, slow = ominous), trims trailing noise after the last word, and re-rolls any clip that doesn't transcribe cleanly (`DC_SEED=n` re-rolls with new seeds). `DC_VOICE=kokoro` switches back. Still whole sentences per clip, and no phase-vocoder pitch shifting. Keep sound effects from starting under key words (e.g. the car alarm starts after "goes off").
 
+## Mitts Explains (idea, 6 Nov 2026)
+
+The user wants an educational spin-off in which Mitts explains how things work, combining `/stick-figure` with a cartoon `/breakdown`-style exploded view. Start it as a series on the main channel. Nothing has been built yet. The full plan, format and pilot idea ("What's actually inside a gas mask?") are in `mitts-survives/mitts-explains/MITTS_EXPLAINS.md`. Read it before making any Mitts Explains video.
+
 ## Previous series: Trapped in a Cave (15 parts)
 
 The full plan and scripts are in `mitts-survives/cave-series/CAVE_SERIES.md`. **Every part ends with a viewer vote**, and the next part opens with a recap saying "You voted X".
