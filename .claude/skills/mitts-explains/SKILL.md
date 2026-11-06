@@ -6,6 +6,9 @@ description: Makes a "Mitts Explains" short (vertical 1080x1920, 60 s to 3 min) 
 
 The user sent two reference shorts (6 Nov 2026) and asked for "a video creating style almost identical to this". The setting doesn't matter to them; **the animation and editing style does**. Channel rules in `CLAUDE.md` still apply (Mitts/Biscuit designs, side profile, word-timed captions, proportions/grounding checklist, QA, no auto-posting).
 
+## Art: NOT the stickman (user, 6 Nov)
+The user rejected the stick-figure rig for this format. Draw Mitts (and every prop) in the references' art style: Ref A's flat-vector character with a real body and face, plus Ref B's polish (gradients, glossy highlights, glow, particles). Keep his identity: red headband with tails, olive zip hoodie, jeans, small yellow mittens; Biscuit the small brown dog with a red collar. The engine's `mitts()`/`person()` stick rig is legacy here: replace it with a vector character module before making the next video (see ep1 `RESUME.md`).
+
 ## The style (what both references do)
 **Ref A** (flat-cartoon chemo story) and **Ref B** (glowing space explainer about black holes) share one grammar:
 1. **The subject is BIG and stays put.** The character fills most of the frame (Ref A: face fills the screen, then a zoom-out to full body). Mitts's head should be about 1/3 of the frame width in normal shots (`BIG_L`/`BIG_C` framings, camera zoom ~1.55 on an s=620 rig), and the shot opens on a close-up (`FACE`).
