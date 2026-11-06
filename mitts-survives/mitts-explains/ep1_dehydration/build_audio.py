@@ -8,7 +8,7 @@ from zaudio import *  # noqa
 # calm, captivating delivery: low exaggeration + low cfg = slower, softer, warmer read
 # human, engaging narrator (user, 6 Nov): Chatterbox's own built-in voice (from a real recording), saved as voices/human_ref.wav,
 # warm delivery, then lowered 1 semitone with the resample trick (deeper + a touch slower; no phase vocoder)
-zaudio.REFS["am_michael"] = "human_ref.wav"
+zaudio.REFS["am_michael"] = "british_ref.wav"  # British narrator (user, 6 Nov): Chatterbox clone of a bm_george reference
 def calm_style(speed, voice):
     if speed >= 1.08: return .65, .42
     if speed <= .96: return .55, .35
