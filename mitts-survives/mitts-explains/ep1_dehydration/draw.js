@@ -1,0 +1,169 @@
+// ---------- Mitts Explains: studio, props and diagram pieces (flat cartoon, thick ink, everything rounded) ----------
+const FLOOR = 1600;
+const BLUE = '#2f9bdc', RED = '#E8333A', YEL = '#F7D23A', CREAM = '#fffaf0';
+const pk = (lt, t0, d = .35) => backOut(clamp((lt - t0) / d));       // pop-in scale 0..1 (with overshoot)
+const fi = (lt, t0, d = .3) => easeOut(clamp((lt - t0) / d));         // ease-in 0..1
+function popAt(ctx, x, y, k, fn) { if (k <= .001) return; ctx.save(); ctx.translate(x, y); ctx.scale(k, k); fn(ctx); ctx.restore(); }
+function camAt(ctx, cx, cy, z = 1, r = 0) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 960); ctx.rotate(r); ctx.scale(z, z); ctx.translate(-cx, -cy); }
+// studio: sky gradient, soft drifting clouds, rounded grassy floor
+function studio(ctx, t, o = {}) {
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, o.top || '#9fdcf0'); g.addColorStop(1, o.bot || '#fff1c9');
+  ctx.fillStyle = g; ctx.fillRect(-600, -600, W + 1200, H + 1200); ctx.restore();
+  [[120, 520, 150, 1], [860, 380, 120, 2], [600, 760, 90, 3], [-40, 900, 110, 4], [1000, 980, 100, 5]].forEach(([x, y, s, sd]) => drawCloud(ctx, ((x + t * 9 * (sd % 2 ? 1 : .6)) % 1500 + 1500) % 1500 - 200, y, s, sd, .9));
+  // floor
+  ctx.beginPath(); ctx.moveTo(-900, FLOOR + 40); ctx.quadraticCurveTo(540, FLOOR - 60, 1980, FLOOR + 40); ctx.lineTo(1980, 3200); ctx.lineTo(-900, 3200); ctx.closePath();
+  fillStroke(ctx, o.floor || '#a6dc86', 7);
+  ctx.beginPath(); ctx.moveTo(-900, FLOOR + 200); ctx.quadraticCurveTo(540, FLOOR + 110, 1980, FLOOR + 200); ctx.lineTo(1980, 3200); ctx.lineTo(-900, 3200); ctx.closePath(); ctx.fillStyle = 'rgba(60,120,50,.18)'; ctx.fill();
+  [[-60, 4], [180, 1], [760, 3], [1040, 2]].forEach(([x, sd]) => tuft(ctx, x, FLOOR + 30 + (sd % 2) * 20, 1));
+}
+function tuft(ctx, x, y, s) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.moveTo(i * 14 - 6, 0); ctx.quadraticCurveTo(i * 20, -40 - (i === 0) * 14, i * 14 + 6, 0); ctx.closePath(); fillStroke(ctx, '#7cc35e', 5); } ctx.restore(); }
+// talking: Mitts is the narrator, so his mouth moves while a word is being spoken
+const talking = t => TL.words.some(w => t >= w.s - .03 && t < w.e + .02 && !w.who);
+const blink = t => { const p = (t + 1.3) % 3.7; return p < .12 ? Math.sin(p / .12 * Math.PI) : 0; };
+function mitts(ctx, o) {
+  const t = o.t; const face = Object.assign({ eye: 'normal', look: [.5, 0], blink: blink(t), mouth: talking(t) ? 'talk' : (o.rest || 'smile') }, o.face || {});
+  if (o.face && o.face.mouth === undefined && talking(t)) face.mouth = 'talk';
+  person(ctx, Object.assign({ kind: 'mitts', s: 620, y: FLOOR, wind: .3 }, o, { face }));
+}
+// poses (angles from vertical: + = forward; second number = elbow bend)
+const P = {
+  stand: STAND,
+  explain: t => ({ legs: STAND.legs, arms: { B: [.15, .3], F: [1.25 + Math.sin(t * 2.2) * .12, .55] } }),
+  point: (a = 2.1) => ({ legs: STAND.legs, arms: { B: [.12, .3], F: [a, .08] } }),
+  wave: t => ({ legs: STAND.legs, arms: { B: [.12, .3], F: [2.7, .35 + Math.sin(t * 11) * .35] } }),
+  hold: { legs: STAND.legs, arms: { B: [.12, .3], F: [1.75, 1.0] } },
+  drink: { legs: STAND.legs, arms: { B: [.12, .3], F: { ik: [.24, -.72], bend: -1 } } },
+  head: { legs: STAND.legs, arms: { B: [.12, .3], F: { ik: [.08, -1.02], bend: -1 } } },
+  cup: { legs: STAND.legs, arms: { B: [1.35, .7], F: [1.2, .75] } },
+  walk: t => walkPose(t * 6, .55),
+};
+// a water drop (point up, round bottom) with a highlight and optional face
+function drop(ctx, x, y, r, col = '#5cc0f2', face = null, t = 0) {
+  ctx.save(); ctx.translate(x, y);
+  ctx.beginPath(); ctx.moveTo(0, -r * 1.5); ctx.bezierCurveTo(r * .25, -r * 1.05, r, -r * .55, r, r * .1); ctx.arc(0, r * .1, r, 0, Math.PI); ctx.bezierCurveTo(-r, -r * .55, -r * .25, -r * 1.05, 0, -r * 1.5); ctx.closePath();
+  fillStroke(ctx, col, Math.max(3, r * .09));
+  ellipse(ctx, -r * .42, -r * .15, r * .14, r * .26, .4); ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fill();
+  if (face) cuteFace(ctx, 0, r * .2, r * .9, face, t);
+  ctx.restore();
+}
+// generic front-facing cartoon face (for organs and props)
+function cuteFace(ctx, x, y, s, f = {}, t = 0) {
+  const mood = f.mood || 'happy', bl = blink(t + (f.seed || 0));
+  [-1, 1].forEach(sd => {
+    const ex = x + sd * s * .3, ey = y - s * .08;
+    if (mood === 'dizzy') { ctx.beginPath(); for (let a = 0; a < 12; a += .3) { const rr = s * (.01 + a * .009); const px = ex + Math.cos(a + t * 8) * rr, py = ey + Math.sin(a + t * 8) * rr; a ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.lineWidth = s * .05; ctx.strokeStyle = INK; ctx.lineCap = 'round'; ctx.stroke(); return; }
+    if (mood === 'tired') { ctx.beginPath(); ctx.arc(ex, ey, s * .1, .2, Math.PI - .2); ctx.lineWidth = s * .055; ctx.strokeStyle = INK; ctx.lineCap = 'round'; ctx.stroke(); return; }
+    ellipse(ctx, ex, ey, s * .12, s * .14 * (1 - bl * .9)); fillStroke(ctx, '#fff', s * .045);
+    circle(ctx, ex + s * .02, ey + s * .02, s * .065 * (1 - bl)); ctx.fillStyle = INK; ctx.fill();
+    circle(ctx, ex + s * .045, ey - s * .015, s * .022 * (1 - bl)); ctx.fillStyle = '#fff'; ctx.fill();
+  });
+  ctx.lineWidth = s * .05; ctx.strokeStyle = INK; ctx.lineCap = 'round';
+  const my = y + s * .22;
+  if (mood === 'happy') { ctx.beginPath(); ctx.moveTo(x - s * .16, my - s * .03); ctx.quadraticCurveTo(x, my + s * .17, x + s * .16, my - s * .03); ctx.closePath(); fillStroke(ctx, '#8B2E3A', s * .045); }
+  else if (mood === 'sad' || mood === 'tired') { ctx.beginPath(); ctx.arc(x, my + s * .1, s * .12, Math.PI + .5, -.5); ctx.stroke(); }
+  else if (mood === 'worried' || mood === 'dizzy') { ctx.beginPath(); for (let i = 0; i <= 8; i++) { const px = x - s * .14 + i * s * .035, py = my + Math.sin(i * 1.7 + t * 14) * s * .025; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke(); }
+  else if (mood === 'o') { ellipse(ctx, x, my, s * .07, s * .09); fillStroke(ctx, '#8B2E3A', s * .045); }
+  if (f.blush !== false && mood === 'happy') { [-1, 1].forEach(sd => { ellipse(ctx, x + sd * s * .42, y + s * .14, s * .09, s * .05); ctx.fillStyle = 'rgba(255,120,140,.45)'; ctx.fill(); }); }
+}
+// rounded white card
+function card(ctx, x, y, w, h, fill = CREAM, lw = 7, r = 28) { rrect(ctx, x - w / 2, y - h / 2, w, h, r); ctx.save(); ctx.shadowColor = 'rgba(30,40,60,.18)'; ctx.shadowOffsetY = 10; ctx.shadowBlur = 0; ctx.fillStyle = fill; ctx.fill(); ctx.restore(); fillStroke(ctx, null, lw); }
+function label(ctx, str, x, y, size = 46, col = INK, align = 'center') { text(ctx, str, x, y, size, col, INK, 0, 'Poppins', 700, align); }
+function badge(ctx, str, x, y, size = 60, fill = RED, col = '#fff') {
+  ctx.save(); ctx.font = `700 ${size}px Poppins`; const w = ctx.measureText(str).width + size * .9;
+  rrect(ctx, x - w / 2, y - size * .72, w, size * 1.44, size * .72); fillStroke(ctx, fill, 7);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = col; ctx.fillText(str, x, y + size * .05); ctx.restore();
+}
+function check(ctx, x, y, r, ok = true) {
+  circle(ctx, x, y, r); fillStroke(ctx, ok ? '#53c46a' : RED, 6);
+  ctx.lineWidth = r * .26; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#fff'; ctx.beginPath();
+  if (ok) { ctx.moveTo(x - r * .45, y); ctx.lineTo(x - r * .1, y + r * .35); ctx.lineTo(x + r * .5, y - r * .35); } else { ctx.moveTo(x - r * .38, y - r * .38); ctx.lineTo(x + r * .38, y + r * .38); ctx.moveTo(x + r * .38, y - r * .38); ctx.lineTo(x - r * .38, y + r * .38); }
+  ctx.stroke();
+}
+// water bottle in the hand (person units), level 0..1
+function bottleProp(level, tilt = 0) {
+  return (ctx, hx, hy) => { ctx.save(); ctx.translate(hx, hy - .02); ctx.rotate(tilt);
+    rrect(ctx, -.04, -.15, .08, .2, .025); ctx.fillStyle = 'rgba(220,240,255,.9)'; ctx.fill();
+    if (level > 0) { ctx.save(); rrect(ctx, -.04, -.15, .08, .2, .025); ctx.clip(); ctx.fillStyle = '#6cc8f5'; ctx.fillRect(-.06, .05 - .19 * level, .12, .2); ctx.restore(); }
+    rrect(ctx, -.04, -.15, .08, .2, .025); fillStroke(ctx, null, .012);
+    rrect(ctx, -.025, -.19, .05, .045, .012); fillStroke(ctx, BLUE, .012); ctx.restore(); };
+}
+// big jug with a water level and a number
+function jug(ctx, x, y, w, h, level, str) {
+  ctx.save(); ctx.translate(x, y);
+  rrect(ctx, -w / 2, -h / 2, w, h, w * .2); ctx.fillStyle = 'rgba(235,248,255,.95)'; ctx.fill();
+  ctx.save(); rrect(ctx, -w / 2, -h / 2, w, h, w * .2); ctx.clip(); const wy = h / 2 - h * level;
+  ctx.beginPath(); ctx.moveTo(-w, wy); for (let i = 0; i <= 20; i++) ctx.lineTo(-w / 2 + i * w / 20, wy + Math.sin(i * .9 + performance.now() * 0) * 4); ctx.lineTo(w, h); ctx.lineTo(-w, h); ctx.closePath(); ctx.fillStyle = '#5cc0f2'; ctx.fill(); ctx.restore();
+  rrect(ctx, -w / 2, -h / 2, w, h, w * .2); fillStroke(ctx, null, 8);
+  rrect(ctx, -w * .22, -h / 2 - 40, w * .44, 50, 16); fillStroke(ctx, BLUE, 7);
+  ellipse(ctx, -w * .3, -h * .15, w * .05, h * .18); ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fill();
+  if (str) text(ctx, str, 0, h * .12, w * .3, '#fff', INK, 12);
+  ctx.restore();
+}
+function heart(ctx, x, y, r, mood = 'happy', t = 0) {
+  ctx.save(); ctx.translate(x, y);
+  ctx.beginPath(); ctx.moveTo(0, r * .95); ctx.bezierCurveTo(-r * 1.25, r * .1, -r * 1.05, -r * 1.05, 0, -r * .45); ctx.bezierCurveTo(r * 1.05, -r * 1.05, r * 1.25, r * .1, 0, r * .95); ctx.closePath();
+  fillStroke(ctx, '#f0525e', r * .08); ellipse(ctx, -r * .5, -r * .45, r * .14, r * .22, .5); ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fill();
+  cuteFace(ctx, 0, -r * .05, r * .8, { mood }, t); ctx.restore();
+}
+function kidney(ctx, x, y, r, flip = 1, mood = 'happy', t = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(flip, 1);
+  ctx.beginPath(); ctx.moveTo(-r * .2, -r); ctx.bezierCurveTo(r * .9, -r * 1.25, r * 1.05, r * 1.25, -r * .2, r); ctx.bezierCurveTo(-r * .75, r * .9, -r * .7, r * .35, -r * .3, r * .15);
+  ctx.quadraticCurveTo(-r * .15, 0, -r * .3, -r * .15); ctx.bezierCurveTo(-r * .7, -r * .35, -r * .75, -r * .9, -r * .2, -r); ctx.closePath();
+  fillStroke(ctx, '#c8505a', r * .08); ctx.restore();
+  cuteFace(ctx, x + flip * r * .2, y, r * .6, { mood }, t + flip);
+}
+function brain(ctx, x, y, r, mood = 'happy', t = 0) {
+  ctx.save(); ctx.translate(x, y);
+  ctx.beginPath(); const N = 9; for (let i = 0; i < N; i++) { const a = Math.PI + i / (N - 1) * Math.PI; const cx = Math.cos(a) * r * .72, cy = Math.sin(a) * r * .55; ctx.moveTo(cx + r * .32, cy); ctx.arc(cx, cy, r * .32, 0, TAU); }
+  ctx.moveTo(r, r * .1); ctx.ellipse(0, r * .1, r, r * .62, 0, 0, TAU);
+  ctx.lineWidth = r * .16; ctx.strokeStyle = INK; ctx.stroke(); ctx.fillStyle = '#f59ab5'; ctx.fill();
+  ctx.lineWidth = r * .05; ctx.strokeStyle = '#d96f92'; ctx.lineCap = 'round';
+  [[-.5, -.2, -.2, .05], [.2, -.3, .5, -.05], [-.3, .3, .05, .45]].forEach(([a, b, c, d]) => { ctx.beginPath(); ctx.moveTo(a * r, b * r); ctx.quadraticCurveTo((a + c) / 2 * r, (b + d) / 2 * r - r * .15, c * r, d * r); ctx.stroke(); });
+  cuteFace(ctx, 0, r * .18, r * .62, { mood }, t); ctx.restore();
+}
+// blood vessel: a rounded tube with red cells flowing; thick = 0 (watery) .. 1 (thick, crowded, slow)
+function vessel(ctx, x, y, w, h, thick, t, tPrev = 0) {
+  ctx.save(); ctx.translate(x, y);
+  rrect(ctx, -w / 2, -h / 2, w, h, h / 2); ctx.fillStyle = mixC('#ffe1d6', '#f0a090', thick); ctx.fill();
+  ctx.save(); rrect(ctx, -w / 2, -h / 2, w, h, h / 2); ctx.clip();
+  const n = Math.round(9 + thick * 22), spd = lerp(260, 90, thick), R = rng(7);
+  for (let i = 0; i < 31; i++) {
+    const vis = i < n; const bx = R(), by = R(), bp = R(); if (!vis) continue;
+    const px = ((bx * w + t * spd * (.85 + bp * .3)) % (w + 120)) - w / 2 - 60, py = (by - .5) * (h - 70);
+    ctx.save(); ctx.translate(px, py); ctx.rotate(bp * 3 + t * (1 - thick)); ellipse(ctx, 0, 0, 34, 24); fillStroke(ctx, '#e0303e', 5); ellipse(ctx, 0, 0, 15, 9); ctx.fillStyle = '#b81f2c'; ctx.fill(); ctx.restore();
+  }
+  ctx.restore(); rrect(ctx, -w / 2, -h / 2, w, h, h / 2); fillStroke(ctx, null, 8); ctx.restore();
+}
+function mixC(a, b, k) { const p = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)); const A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(lerp(v, B[i], k)).toString(16).padStart(2, '0')).join(''); }
+function thermo(ctx, x, y, h, level) {
+  ctx.save(); ctx.translate(x, y);
+  rrect(ctx, -26, -h, 52, h, 26); fillStroke(ctx, '#fff', 7);
+  rrect(ctx, -12, -h * level, 24, h * level, 12); ctx.fillStyle = RED; ctx.fill();
+  circle(ctx, 0, 20, 44); fillStroke(ctx, RED, 7); ctx.restore();
+}
+function peeChart(ctx, x, y, k, mark, t) {
+  const C = ['#fbf8dc', '#f8ef9e', '#f2d75a', '#e2b13a', '#c58423'];
+  C.forEach((c, i) => popAt(ctx, x + (i - 2) * 150, y, pk(k, i * .12), c2 => { rrect(c2, -62, -90, 124, 180, 40); fillStroke(c2, c, 7); }));
+  if (k > .9) { label(ctx, 'good', x - 225, y + 140, 40, '#2f8a43'); label(ctx, 'drink!', x + 225, y + 140, 40, RED); }
+  if (mark != null) { const mx = x + (mark - 2) * 150; ctx.save(); ctx.translate(mx, y - 140 + Math.sin(t * 6) * 8); ctx.beginPath(); ctx.moveTo(-26, -30); ctx.lineTo(26, -30); ctx.lineTo(0, 8); ctx.closePath(); ctx.lineJoin = 'round'; fillStroke(ctx, YEL, 7); ctx.restore(); }
+}
+function pot(ctx, x, y, s, t) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  for (let i = -1; i <= 1; i++) { const f = 1 + Math.sin(t * 14 + i * 2) * .12; ctx.beginPath(); ctx.moveTo(i * 60 - 34, 120); ctx.quadraticCurveTo(i * 60 - 30, 60, i * 60, 120 - 90 * f); ctx.quadraticCurveTo(i * 60 + 30, 60, i * 60 + 34, 120); ctx.closePath(); fillStroke(ctx, '#ff9f1c', 6); }
+  rrect(ctx, -170, -60, 340, 170, 46); fillStroke(ctx, '#8a95a5', 8);
+  rrect(ctx, -195, -80, 390, 44, 22); fillStroke(ctx, '#a7b1bf', 8);
+  for (let i = 0; i < 6; i++) { const ph = (t * .9 + i * .17) % 1; circle(ctx, -120 + i * 48, -110 - ph * 180, 14 + ph * 16); ctx.save(); ctx.globalAlpha = 1 - ph; fillStroke(ctx, '#e8f7ff', 5); ctx.restore(); }
+  ctx.restore();
+}
+function sunIcon(ctx, x, y, r, t) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(t * .4);
+  for (let i = 0; i < 8; i++) { ctx.save(); ctx.rotate(i * TAU / 8); rrect(ctx, -r * .13, -r * 1.55, r * .26, r * .45, r * .13); fillStroke(ctx, '#ffb72b', 6); ctx.restore(); }
+  circle(ctx, 0, 0, r); fillStroke(ctx, '#ffd23a', 7); ctx.restore(); cuteFace(ctx, x, y, r * .8, { mood: 'happy' }, t);
+}
+function puffy(ctx, x, y, s, seed, fill, lw = 8, stroke = INK) { cloudShape(ctx, x, y, s, seed); ctx.lineWidth = lw * 2; ctx.strokeStyle = stroke; ctx.lineJoin = 'round'; ctx.stroke(); cloudShape(ctx, x, y, s, seed); ctx.fillStyle = fill; ctx.fill(); }
+function fog(ctx, x, y, s, t, a = 1) { ctx.save(); ctx.globalAlpha = a; for (let i = 0; i < 3; i++) { const dx = Math.sin(t * .8 + i * 2) * 30; ctx.save(); ctx.globalAlpha = a * .7; cloudShape(ctx, x + (i - 1) * s * .6 + dx, y - s * .25 + (i % 2) * s * .2, s * .6, i + 3); ctx.fillStyle = '#eef0f6'; ctx.fill(); ctx.restore(); } ctx.restore(); }
+function starsAround(ctx, x, y, r, t, n = 4) { for (let i = 0; i < n; i++) { const a = t * 3 + i * TAU / n; star5(ctx, x + Math.cos(a) * r, y + Math.sin(a) * r * .35, 26, a, '#ffe14d'); } }
+function sugarCube(ctx, x, y, s) { rrect(ctx, x - s / 2, y - s / 2, s, s, s * .2); fillStroke(ctx, '#fff', 6); for (let i = 0; i < 4; i++) { circle(ctx, x - s * .2 + (i % 2) * s * .4, y - s * .2 + (i > 1) * s * .4, s * .05); ctx.fillStyle = '#ddd'; ctx.fill(); } }
+function shaker(ctx, x, y, s) { rrect(ctx, x - s * .35, y - s * .4, s * .7, s * .9, s * .2); fillStroke(ctx, '#fff', 6); ctx.beginPath(); ctx.ellipse(x, y - s * .4, s * .35, s * .22, 0, Math.PI, 0); ctx.closePath(); fillStroke(ctx, '#b9c2cc', 6); for (let i = -1; i <= 1; i++) { circle(ctx, x + i * s * .12, y - s * .5, s * .03); ctx.fillStyle = INK; ctx.fill(); } }
+function spoon(ctx, x, y, s, n) { ctx.save(); ctx.translate(x, y); ctx.rotate(-.5); rrect(ctx, -s * .05, 0, s * .1, s * .8, s * .05); fillStroke(ctx, '#c9d2dc', 5); ellipse(ctx, 0, -s * .05, s * .18, s * .24); fillStroke(ctx, '#c9d2dc', 6); ctx.restore(); }

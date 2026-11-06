@@ -274,7 +274,7 @@ function layout() {
   T = { pres: .35, sq: .8, ex: 1.1, step: .13 };
   T.lab0 = T.ex + (n - 1) * T.step + .35;
   LABELS = [];
-  LAYERS.forEach((L, i) => { if (L.name) LABELS.push({ layer: i, name: L.name, note: L.note, t0: T.lab0 + LABELS.length * .17 }); });
+  LAYERS.forEach((L, i) => { if (L.name) LABELS.push({ layer: i, name: L.name, note: L.note, t0: T.lab0 + LABELS.length * (SPEC.labelStep || .17) }); });
   T.end = (LABELS.length ? LABELS[LABELS.length - 1].t0 + .6 : T.lab0) + .1;
   DUR = Math.max(4.8, T.end + 1.6);
   // label rows: level with each layer's anchor, pushed apart so cards never touch

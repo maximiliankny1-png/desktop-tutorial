@@ -1,0 +1,11 @@
+stills/
+sheet.jpg
+bd/*.mp4
+bd/*.snaps/
+bd/*.sheet.jpg
+bd/f_*/
+vo/
+seg/
+*.mp4
+audio.wav
+vo.log
