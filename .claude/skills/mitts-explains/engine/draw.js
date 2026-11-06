@@ -11,6 +11,7 @@ function studio(ctx, t, o = {}) {
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = o.bg || BG; ctx.fillRect(0, 0, W, H);
   const g = ctx.createRadialGradient(540, 820, 200, 540, 900, 1300); g.addColorStop(0, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
   ctx.beginPath(); ctx.moveTo(-1500, FLOOR + 30); ctx.quadraticCurveTo(540, FLOOR - 30, 2600, FLOOR + 30); ctx.lineTo(2600, 3500); ctx.lineTo(-1500, 3500); ctx.closePath(); ctx.fillStyle = o.floor || 'rgba(214,190,120,.28)'; ctx.fill();
+  if (o.motes !== false) motes(ctx, t);
 }
 // Mitts with water inside him: drawn offscreen, then the water is painted only over his own pixels (source-atop)
 const OFF = document.createElement('canvas'); OFF.width = W; OFF.height = H; const octx = OFF.getContext('2d');
@@ -193,3 +194,24 @@ function starsAround(ctx, x, y, r, t, n = 4) { for (let i = 0; i < n; i++) { con
 function sugarCube(ctx, x, y, s) { rrect(ctx, x - s / 2, y - s / 2, s, s, s * .2); fillStroke(ctx, '#fff', 6); for (let i = 0; i < 4; i++) { circle(ctx, x - s * .2 + (i % 2) * s * .4, y - s * .2 + (i > 1) * s * .4, s * .05); ctx.fillStyle = '#ddd'; ctx.fill(); } }
 function shaker(ctx, x, y, s) { rrect(ctx, x - s * .35, y - s * .4, s * .7, s * .9, s * .2); fillStroke(ctx, '#fff', 6); ctx.beginPath(); ctx.ellipse(x, y - s * .4, s * .35, s * .22, 0, Math.PI, 0); ctx.closePath(); fillStroke(ctx, '#b9c2cc', 6); for (let i = -1; i <= 1; i++) { circle(ctx, x + i * s * .12, y - s * .5, s * .03); ctx.fillStyle = INK; ctx.fill(); } }
 function spoon(ctx, x, y, s, n) { ctx.save(); ctx.translate(x, y); ctx.rotate(-.5); rrect(ctx, -s * .05, 0, s * .1, s * .8, s * .05); fillStroke(ctx, '#c9d2dc', 5); ellipse(ctx, 0, -s * .05, s * .18, s * .24); fillStroke(ctx, '#c9d2dc', 6); ctx.restore(); }
+// ---------- screen-space helpers: graphics live in SCREEN space so Mitts can be framed big ----------
+// world point -> screen point under the current camera (call before ui())
+function toScr(ctx, p) { const q = ctx.getTransform().transformPoint(new DOMPoint(p[0], p[1])); return [q.x, q.y]; }
+function ui(ctx) { ctx.setTransform(1, 0, 0, 1, 0, 0); }
+// soft glow behind a graphic (Kurzgesagt-style bloom)
+function glow(ctx, x, y, r, col = 'rgba(255,255,255,.7)') { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); }
+// drifting dust motes so the frame is never static
+function motes(ctx, t, n = 18, col = 'rgba(255,255,255,.55)') { ctx.save(); ui(ctx); for (let i = 0; i < n; i++) { const R = rng(i + 90); const x = (R() * 1200 + t * (8 + R() * 14)) % 1200 - 60, y = (R() * 2000 - t * (10 + R() * 20) % 2000 + 2000) % 2000 - 40; circle(ctx, x, y, 3 + R() * 5); ctx.fillStyle = col; ctx.fill(); } ctx.restore(); }
+// pulsing chevron arrows (forces, flow, direction): dir angle in radians, n chevrons marching outward
+function chevrons(ctx, x, y, dir, t, col = '#ffffff', n = 3, size = 34) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(dir);
+  for (let i = 0; i < n; i++) { const ph = (t * 1.6 + i / n) % 1; ctx.save(); ctx.globalAlpha = Math.sin(ph * Math.PI); ctx.translate(ph * size * 2.4, 0);
+    ctx.beginPath(); ctx.moveTo(-size * .4, -size * .55); ctx.lineTo(size * .2, 0); ctx.lineTo(-size * .4, size * .55); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = size * .32; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = size * .18; ctx.strokeStyle = col; ctx.stroke(); ctx.restore(); }
+  ctx.restore();
+}
+// split-screen comparison panel that slides in from the right (k 0..1); draw(c, w, h) paints its contents
+function splitPanel(ctx, k, label, fill, draw, x0 = 540) {
+  if (k <= 0) return; ui(ctx); const x = lerp(1100, x0, easeOut(clamp(k)));
+  ctx.save(); rrect(ctx, x, 230, 1080 - x0 - 30, 1000, 40); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke(); ctx.clip(); ctx.translate(x, 230); draw(ctx, 1080 - x0 - 30, 1000); ctx.restore();
+  if (label) badge(ctx, label, x + (1080 - x0 - 30) / 2, 1180, 36, INK);
+}

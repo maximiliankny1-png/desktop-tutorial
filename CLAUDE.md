@@ -51,6 +51,10 @@ The user asked on 4 Nov 2026 for a zombie series in the city, picking up from th
 
 Cartoon, **quick but clean transitions**: one simple stage, no hard cuts; scenes change by in-shot transformations (shatter into flat shards, pop/bounce entrances with overshoot, fast zoom match-cuts on a fixed centre, diagrams and pointer lines that build beside the character), a new illustrated beat every 0.5-1.5 s synced to the words, transitions 0.2-0.35 s with no blur, shake or flashes. Full breakdown: `mitts-survives/EDIT_STYLE.md`. Use it for every new video (story parts and Mitts Explains); channel rules (characters, voice, clock, captions) still apply.
 
+## Mitts Explains skill (6 Nov 2026)
+
+**Use `/mitts-explains` (`.claude/skills/mitts-explains/`) for every Mitts Explains video.** The user sent two reference shorts (a flat-cartoon chemo story and a glowing space explainer) and wants a style "almost identical": Mitts framed BIG, no hard cuts, transformations in place (bursts, pop-ins, zoom match-cuts, morphs, split screens, pulsing arrows), labels/charts building on the spoken word with red pointer lines from his body. The setting doesn't matter to them. `/cartoon-breakdown` is only a helper for one beat, not the engine. Narrator: a warm **human** voice ("capturing, sounds human"): Chatterbox's built-in voice saved as `dead-city/source/voices/human_ref.wav`, warm settings, -1 semitone resample. Rejected for this: the am_michael clone (not deep/human enough), a deep Kokoro am_onyx clone (synthetic). Episode 1 (dehydration, ~3 min) is in `mitts-survives/mitts-explains/ep1_dehydration/`.
+
 ## Mitts Explains (idea, 6 Nov 2026)
 
 The user wants an educational spin-off in which Mitts explains how things work, combining `/stick-figure` with a cartoon `/breakdown`-style exploded view. Start it as a series on the main channel. Nothing has been built yet. The full plan, format and pilot idea ("What's actually inside a gas mask?") are in `mitts-survives/mitts-explains/MITTS_EXPLAINS.md`. Read it before making any Mitts Explains video.

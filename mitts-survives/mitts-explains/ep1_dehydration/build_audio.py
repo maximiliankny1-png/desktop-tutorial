@@ -3,15 +3,23 @@ import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "dead-city", "source"))
 import zaudio
+import numpy as np
 from zaudio import *  # noqa
 # calm, captivating delivery: low exaggeration + low cfg = slower, softer, warmer read
-# calm, deep, attention-grabbing narrator (user, 6 Nov): Chatterbox cloned from a Kokoro am_onyx reference (voices/deep_ref.wav)
-zaudio.REFS["am_michael"] = "deep_ref.wav"
+# human, engaging narrator (user, 6 Nov): Chatterbox's own built-in voice (from a real recording), saved as voices/human_ref.wav,
+# warm delivery, then lowered 1 semitone with the resample trick (deeper + a touch slower; no phase vocoder)
+zaudio.REFS["am_michael"] = "human_ref.wav"
 def calm_style(speed, voice):
-    if speed >= 1.08: return .5, .3
-    if speed <= .96: return .42, .22
-    return .45, .25
+    if speed >= 1.08: return .65, .42
+    if speed <= .96: return .55, .35
+    return .6, .4
 zaudio.cb_style = calm_style
+_cb = zaudio.tts_cb
+R = 2 ** (1 / 12)
+def deeper(text, speed, semis, path, voice="am_michael"):
+    x = _cb(text, speed, semis, path, voice)
+    return np.interp(np.arange(int(len(x) * R)) / R, np.arange(len(x)), x)
+zaudio.tts_cb = deeper
 SCENES = [
     dict(id="hook", lead=.3, vo=[
         ("Your body is about sixty percent water.", 1.0, 0),

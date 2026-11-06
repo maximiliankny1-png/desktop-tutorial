@@ -9,6 +9,6 @@ for s in tl["scenes"]:
 print(",".join(f"{t:.2f}" for t in ts))
 P
 )
-rm -rf stills; node ../../dead-city/source/render.js stills $T 2>&1 | grep -v "^$" | head -5
+rm -rf stills; node "$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)/mitts-survives/dead-city/source/render.js" stills $T 2>&1 | grep -v "^$" | head -5
 ls stills/*.jpg | wc -l
 ffmpeg -v error -y -pattern_type glob -i 'stills/*.jpg' -vf "scale=270:480,drawtext=text='%{n}':x=6:y=6:fontsize=22:fontcolor=red,tile=10x5" -frames:v 1 sheet.jpg
