@@ -4,6 +4,8 @@ This repo holds **Mitts Survives**, a TikTok / YouTube Shorts / Reels channel of
 
 The user is the channel owner. They write short, casual messages and want finished, ready-to-post results, not options. Make sensible calls and deliver; only ask when it's genuinely ambiguous.
 
+**Token saving:** for every task in this repo, use the `lean-context` skill (`.claude/skills/lean-context/`) and follow its fast paths: `mindmap.py show/query` instead of searching, `failctx.py` for failing commands, trimmed output, the fewest turns, terse replies. For generic promos and decks, `motion.py` + its auto QA sheet. Channel videos keep their own pipeline in `mitts-survives/`.
+
 ---
 
 ## The channel
