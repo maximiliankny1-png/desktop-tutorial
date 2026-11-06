@@ -93,3 +93,13 @@ New stories every week. Subscribe so Mitts doesn't have to survive alone.
 
 #animation #zombies #survival #storytime #mittssurvives
 ```
+
+## Tags
+**YouTube tags (full video, comma-separated, under 500 characters):**
+```
+mitts survives, dead city, zombie survival, stickman survival, stickman zombie story, zombie apocalypse animation, animated survival story, survival story, post apocalyptic, beanie survives, zombie animation, stick figure animation, survival shorts, mrs okafor, biscuit the dog, the pale, zombie series, full story
+```
+**Reels / Shorts hashtags (after the caption's #fyp #stories):**
+```
+#zombies #survival #stickman #animation #apocalypse #mittssurvives
+```
