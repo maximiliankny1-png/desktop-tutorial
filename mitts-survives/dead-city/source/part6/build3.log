@@ -1,0 +1,15 @@
+loaded PerthNet (Implicit) at step 250,000
+  cb 03_4.wav try 0: match 0.50
+  cb 03_4.wav try 1: match 0.50
+  cb 03_4.wav try 2: match 0.50
+  cb 03_4.wav try 3: match 0.40
+recap         0.00   7.72
+title         7.72   2.80
+fight        10.52  16.62
+street       27.14  16.28
+map          43.42   8.50
+door         51.92  22.12
+theo         74.04  23.25
+cliff        97.30  18.62
+end         115.92   7.00
+total 122.92s

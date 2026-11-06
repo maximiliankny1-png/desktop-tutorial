@@ -59,7 +59,9 @@ def tts_cb(text, speed, semis, path, voice="am_michael"):
             S = set(norm(text)); last = 0
             for x in ws:
                 if norm(x.word) and norm(x.word)[0] in S: last = x.end
-            end = min(len(w), int((last + .28) * _CB.sr)) if last else len(w)
+            # only cut after the last heard word when the take transcribed cleanly; otherwise an unusual name
+            # the checker can't hear (e.g. Okafor) would get cut off
+            end = min(len(w), int((last + .28) * _CB.sr)) if (last and score >= .9) else len(w)
             w = w[:end]; w[-int(.05 * _CB.sr):] *= np.linspace(1, 0, int(.05 * _CB.sr))
             w, _ = librosa.effects.trim(w, top_db=40)
             if best is None or score > best[0]: best = (score, w)
