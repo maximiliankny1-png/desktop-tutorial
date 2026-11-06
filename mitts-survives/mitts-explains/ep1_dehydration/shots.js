@@ -32,7 +32,7 @@ function METER(t) {
 const LVL = t => .6 - (100 - PCT(t)) * .025;
 function tagCard(ctx, x, y, k, title, note, col = INK, w = 330) { popAt(ctx, x, y, k, c => { card(c, 0, 0, w, note ? 130 : 100, '#fff'); label(c, title, 0, note ? -18 : 6, 40, col); if (note) label(c, note, 0, 34, 30, '#6a6470'); }); }
 const DRAW = {};
-window.TIP_END = { fix: () => SCN('fix').start + Lt(SCN('fix'), 3) };
+window.TIP_END = { fix: () => SCN('fix').start + Lt(SCN('fix'), 2) };
 
 // =========== HOOK: close-up face -> zoom out ===========
 DRAW.hook = (ctx, lt, t, S) => {
@@ -103,6 +103,8 @@ DRAW.leak = (ctx, lt, t, S) => {
   if (lt > a1 && lt < a2 + .3) {
     if (lt > wb) { ctx.save(); ctx.globalAlpha = clamp(1.5 - (lt - wb)); puffy(ctx, HEAD[0] + 170 + (lt - wb) * 120, HEAD[1] + 30, 50 + (lt - wb) * 30, 2, '#e8f6ff', 5); ctx.restore(); }
     burstDrops(ctx, HEAD[0], HEAD[1] - 100, lt - ws, 14, 7);
+    // pulsing chevrons: water flowing out of him
+    ctx.save(); ctx.globalAlpha = fi(lt, a1, .3) * (1 - fi(lt, a2, .3)); chevrons(ctx, MX + 150, 1250, -.3, t, '#7fcff5', 3, 40); chevrons(ctx, MX - 150, 1250, Math.PI + .3, t, '#7fcff5', 3, 40); ctx.restore();
   }
   ui(ctx);
   if (lt > a1 && lt < a2 + .3) { const out = 1 - fi(lt, a2, .3);
@@ -145,7 +147,7 @@ DRAW.blood = (ctx, lt, t, S) => {
   const bpm = Math.round(lerp(70, 115, fi(lt, a2 + .4, 2))), b = Math.pow(Math.abs(Math.sin(t * Math.PI * bpm / 60)), 8), o2 = 1 - fi(lt, a3, .2);
   if (lt > a2 && lt < a3 + .2) popAt(ctx, CHEST[0] + 5, CHEST[1] - 25, pk(lt, a2 + .1) * o2 * (1 + b * .25), c => heart(c, 0, 0, 52, bpm > 100 ? 'worried' : 'o', t));
   const ch = toScr(ctx, [CHEST[0] + 50, CHEST[1] - 30]); ui(ctx);
-  if (lt < a2 + .2) popAt(ctx, RX, 520, pk(lt, .1) * (1 - fi(lt, a2, .2)), c => { vessel(c, 0, 0, 480, 240, th, t); badge(c, 'BLOOD', -130, -150, 40, RED); });
+  if (lt < a2 + .2) popAt(ctx, RX, 520, pk(lt, .1) * (1 - fi(lt, a2, .2)), c => { vessel(c, 0, 0, 480, 240, th, t); badge(c, 'BLOOD', -130, -150, 40, RED); chevrons(c, 120, 170, 0, t * (1 - th * .7), '#ff8a8a', 3, 30); });
   if (lt > a1 && lt < a2 + .2) popAt(ctx, RX, 790, pk(lt, a1 + .3) * (1 - fi(lt, a2, .2)), c => { card(c, 0, 0, 460, 140, '#fff'); label(c, 'less water =', 0, -20, 44); label(c, 'thicker, slower', 0, 32, 44, RED); });
   if (lt > a2 && lt < a3 + .2) { pointer(ctx, ch[0], ch[1], RX - 120, 640, fi(lt, a2 + .3, .3) * o2); popAt(ctx, RX, 620, pk(lt, a2 + .55) * o2, c => badge(c, `${bpm} BPM`, 0, 0, 64, RED)); }
   if (lt > a3) {
@@ -215,9 +217,12 @@ DRAW.fix = (ctx, lt, t, S) => {
     popAt(ctx, RX, 620, pk(lt, Wt(S, /small/i) - .05) * o, c => { card(c, 0, 0, 420, 130, '#fff'); label(c, 'small sips', 34, 6, 46); check(c, -150, 0, 36, true); });
     popAt(ctx, RX, 800, pk(lt, Wt(S, /big/i) - .05) * o, c => { card(c, 0, 0, 420, 130, '#fff'); label(c, 'big gulps', 34, 6, 46); check(c, -150, 0, 36, false); }); }
   if (lt > a2 && lt < a3 + .2) { const o = 1 - fi(lt, a3, .2);
-    popAt(ctx, RX - 110, 640, pk(lt, a2 + .3) * o, c => drop(c, 0, 0, 70, '#7fcff5'));
-    popAt(ctx, RX + 110, 640, pk(lt, Wt(S, /salt/i) - .1) * o, c => shaker(c, 0, 0, 150));
-    popAt(ctx, RX, 860, pk(lt, Wt(S, /salt/i)) * o, c => badge(c, 'water + salt', 0, 0, 46, BLUE)); }
+    // split screen: what sweat really takes out of you
+    const ws2 = Wt(S, /salt/i);
+    splitPanel(ctx, fi(lt, a2 + .15, .35) * o, 'sweat = water + salt', '#dff3ff', (c, w, h) => {
+      drop(c, w / 2, h * .32, 90 * pk(lt, a2 + .4), '#5cc0f2');
+      text(c, '+', w / 2, h * .52, 90 * pk(lt, ws2 - .2), INK, '#fff', 10);
+      shaker(c, w / 2, h * .72, 170 * pk(lt, ws2 - .1)); }, 590); }
   if (lt > a3) {
     const rows = [[/litre/i, 0, c => jug(c, 0, 0, 120, 170, .9, '1 L'), '1 L clean water'], [/sugar/i, 0, c => { sugarCube(c, -24, -16, 66); sugarCube(c, 24, 26, 66); }, '6 tsp sugar'], [/salt/i, 1, c => shaker(c, 0, 0, 105), '½ tsp salt']];
     rows.forEach(([re, n, icon, str], i) => popAt(ctx, RX, 390 + i * 230, pk(lt, Wt(S, re, n) - .1), c => { card(c, 0, 0, 470, 200, '#fff'); c.save(); c.translate(-150, 0); icon(c); c.restore(); label(c, str, 70, 6, 38, INK); }));
