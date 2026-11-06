@@ -14,6 +14,8 @@ The user's idea (6 Nov 2026): an educational spin-off where **Mitts explains how
 - Mitts's character makes this work: he "has watched every survival video ever made".
 
 ## Format: stick-figure + breakdown combined
+**The `/cartoon-breakdown` skill (in `.claude/skills/`) is this combination:** a 2D cartoon exploded view in the stick-figure style, with a big-head stick figure pointing at numbered labels. Use it for the breakdown shots, with Mitts as the figure (keep our Mitts and Biscuit designs).
+
 The user asked whether `/stick-figure` and `/breakdown` could be combined. The chosen approach:
 - **Build a 2D cartoon exploded view into our own engine** (the Dead City canvas engine, `mitts-survives/dead-city/source/engine/`), rather than splicing in the 3D `/breakdown` render.
   - An object floats in the shot and comes apart layer by layer.
