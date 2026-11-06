@@ -23,7 +23,7 @@ const duskAt = t => clamp(t / TL.total) * .9;
 // a car is s*CAR_K, Biscuit s*DOG_K, the Pale are people (same s), a door ~1.15 s, a lamppost ~3 s.
 // Things further back stand higher on screen and get smaller (ROAD(y) gives the person size at ground y).
 const CAR_K = .004, DOG_K = .42;
-const ROAD = y => 330 * (y - 700) / 700;
+const ROAD = y => PEOPLE_K * 330 * (y - 700) / 700;
 
 // ---------- reusable setups ----------
 function hillBG(ctx, t, cam, o = {}) {
@@ -549,7 +549,7 @@ scene('alarm', [
     list.sort((a, b) => a[1] - b[1]).forEach(([x, u, sd], i) => {
       const k = clamp(lt / d * (.7 + u * .5));
       const y = lerp(1190, 2150, k * k), s = ROAD(y);
-      person(ctx, { kind: 'pale', seed: sd, x: lerp(x, 540 + (x - 540) * 1.4, k), y, s, flip: x > 540 ? -1 : 1, t, pose: walkPose(t * 11 + i, 1, 1), face: { open: 1 } });
+      person(ctx, { kind: 'pale', seed: sd, x: lerp(x, 540 + (x - 540) * 1.4, k), y, s, flip: x > 540 ? 1 : -1, t, pose: walkPose(t * 11 + i, 1, 1), face: { open: 1 } });
     });
     if (on) overlay(ctx, '#ff3020', .14);
   }],

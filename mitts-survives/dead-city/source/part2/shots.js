@@ -19,7 +19,7 @@ const CLOCK = t => ({ label: 'DARK IN', secs: 13 * 60 - t * (10 * 60 / TL.total)
 window.CLOCK_PULSE = t => kf(t - SC('map').start - 8.5, [[0, 0], [.3, 1], [1.8, 0]]);
 // WORLD SCALE: person s px tall -> car s*CAR_K, Biscuit s*DOG_K, the Pale = s; ROAD(y) on the street, ALLEY(y) in the deep alley
 const CAR_K = .004, DOG_K = .42;
-const ROAD = y => 330 * (y - 700) / 700;
+const ROAD = y => PEOPLE_K * 330 * (y - 700) / 700;
 const RUN = (ph, amp = 1) => walkPose(ph, amp, 1);
 function streetCars(ctx, hz, list) { list.forEach(([x, dy, s, col, flip, seed]) => car(ctx, x, hz + dy, s, { col, flip, seed, flat: seed % 2 })); }
 
@@ -50,7 +50,7 @@ scene('recap', [
     for (let i = 0; i < 8; i++) list.push([R() * 900 - 60, R(), Math.floor(R() * 5)]);
     list.sort((a, b) => a[1] - b[1]).forEach(([x, u, sd], i) => {
       const k = clamp(lt / d * (.7 + u * .5)); const y = lerp(1190, 2050, k * k);
-      person(ctx, { kind: 'pale', seed: sd, x: lerp(x, 540 + (x - 540) * 1.4, k), y, s: ROAD(y), flip: x > 540 ? -1 : 1, t, pose: RUN(t * 11 + i), face: { open: 1 } });
+      person(ctx, { kind: 'pale', seed: sd, x: lerp(x, 540 + (x - 540) * 1.4, k), y, s: ROAD(y), flip: x > 540 ? 1 : -1, t, pose: RUN(t * 11 + i), face: { open: 1 } });
     });
     if (on) overlay(ctx, '#ff3020', .12);
   }],

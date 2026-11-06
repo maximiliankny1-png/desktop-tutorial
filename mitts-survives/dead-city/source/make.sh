@@ -11,9 +11,11 @@ for ((w = 0; w < WORKERS; w++)); do node ../render.js range $((w * per)) $(((w +
 for p in "${pids[@]}"; do wait "$p"; done
 for ((w = 0; w < WORKERS; w++)); do echo "file '$PWD/$SEG/c$w.mp4'"; done > $SEG/list.txt
 ffmpeg -v error -y -f concat -safe 0 -i $SEG/list.txt -c copy $SEG/silent.mp4
-if [ "${WIDE:-0}" = 1 ]; then  # story only (no end card): trim the audio where the picture stops, with a short fade
-  DUR=$(python3 -c "print($TOTAL/30)"); FO=$(python3 -c "print(max(0,$TOTAL/30-.6))")
-  ffmpeg -v error -y -i $SEG/silent.mp4 -i audio.wav -map 0:v -map 1:a -c:v copy -af "atrim=0:$DUR,afade=t=out:st=$FO:d=0.6" -c:a pcm_s16le -t "$DUR" "$OUT"
+if [ "${WIDE:-0}" = 1 ]; then  # story only: drop the recap ("last time"), the title card and the end card, picture and sound together
+  KEEP=$(WIDE=1 node ../render.js keep)
+  SEL=$(python3 -c "import json;print('+'.join(f'between(t,{a:.4f},{b-1/60:.4f})' for a,b in json.loads('$KEEP')))")
+  KD=$(python3 -c "import json;print(sum(b-a for a,b in json.loads('$KEEP')))"); FO=$(python3 -c "print(max(0,$KD-.6))")
+  ffmpeg -v error -y -i $SEG/silent.mp4 -i audio.wav -filter_complex "[0:v]select='$SEL',setpts=N/30/TB[v];[1:a]aselect='$SEL',asetpts=N/SR/TB,afade=t=out:st=$FO:d=0.6[a]" -map "[v]" -map "[a]" -c:v libx264 -preset medium -crf 14 -pix_fmt yuv420p -r 30 -c:a pcm_s16le "$OUT"
 else
   ffmpeg -v error -y -i $SEG/silent.mp4 -i audio.wav -map 0:v -map 1:a -c:v copy -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart "$OUT"
 fi

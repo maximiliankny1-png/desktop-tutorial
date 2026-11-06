@@ -144,8 +144,18 @@ function okaforHouse(ctx, x, F, o = {}) {
 }
 // ---- the basement: stone walls, steps, shelves of supplies, the heavy door, a small high window ----
 const BS_F = 1340;
-// ground height on the basement stairs: the landing (x < 100) at the top, 7 steps of 110 px down to the floor at x 870
-const stairY = x => x < 100 ? BS_F - 770 : x >= 870 ? BS_F : BS_F - 770 + (Math.floor((x - 100) / 110) + 1) * 110;
+// ground height on the basement stairs: the landing (x < 210, the first step is level with it) at the top,
+// then a 110 px drop at every step edge (x 210, 320, ... 760) down to the floor (x >= 760). Matches the drawn treads.
+const stairY = x => x < 210 ? BS_F - 770 : x >= 760 ? BS_F : BS_F - 770 + (Math.floor((x - 210) / 110) + 1) * 110;
+// the same, but with a short smooth drop over each edge, for walking up/down
+const stairYs = x => { const u = (x - 210) / 110; if (u < 0) return BS_F - 770; const i = Math.min(6, Math.floor(u)), f = u - i; return BS_F - 770 + 110 * (i + 1) - 110 * (1 - ease(clamp(f / .35))); };
+// the shelf barricade in front of the heavy door (door x -560..-220 on the landing) + three bolts across it
+const SHELF_X = -540;
+function barricade(ctx, shake = 0, bolts = 3) {
+  const F = BS_F - 770; barricadeShelf(ctx, SHELF_X, F, shake);
+  for (const bx of [SHELF_X - 110, -110]) for (const h of [500, 330, 160]) { rrect(ctx, bx + shake, F - h - 26, 46, 52, 6); fillStroke(ctx, '#3a3d42', 5); }
+  [500, 330, 160].forEach((h, i) => { const k = clamp(bolts - i); if (k <= 0) return; const x1 = -70 + shake, x0 = lerp(x1, SHELF_X - 100 + shake, k); rrect(ctx, x0, F - h - 14, x1 - x0, 28, 10); fillStroke(ctx, '#7c8288', 6); });
+}
 function basement(ctx, t, cam, o = {}) {
   applyCam(ctx, cam, 1); const F = BS_F;
   bricks(ctx, -2600, -1200, 6400, F + 1200, '#5a5450', '#3a3632', 120, 50);
@@ -155,7 +165,7 @@ function basement(ctx, t, cam, o = {}) {
   // steps coming down on the left, ending at the heavy door at their top
   rrect(ctx, -2600, F - 770, 2700, 770, 0); fillStroke(ctx, '#6a645e', 5); // landing in front of the door
   for (let i = 0; i < 7; i++) { rrect(ctx, 100 + i * 110, F - 110 * (6 - i) - 110, 110, 110 * (7 - i), 0); fillStroke(ctx, '#6a645e', 4); }
-  if (o.door !== false) { const dx = -560, dy = F - 770 - 700; rrect(ctx, dx, dy, 340, 700, 6); fillStroke(ctx, '#4a3a2e', 7); for (const hy of [dy + 120, dy + 580]) rrect(ctx, dx + 10, hy, 120, 30, 6), fillStroke(ctx, '#2a2a2e', 4); if (o.gap) { path(ctx, [[dx + 340, dy + 60], [dx + 340 + 40 * o.gap, dy + 120], [dx + 340 + 40 * o.gap, dy + 640], [dx + 340, dy + 700]]); ctx.fillStyle = '#0a0a0c'; ctx.fill(); } }
+  if (o.door !== false) { const dx = -560, dy = F - 770 - 700; rrect(ctx, dx, dy, 340, 700, 6); fillStroke(ctx, '#4a3a2e', 7); for (const hy of [dy + 120, dy + 580]) rrect(ctx, dx + 10, hy, 120, 30, 6), fillStroke(ctx, '#2a2a2e', 4); if (o.gap) { path(ctx, [[dx, dy + 60], [dx - 40 * o.gap, dy + 120], [dx - 40 * o.gap, dy + 640], [dx, dy + 700]]); ctx.fillStyle = '#0a0a0c'; ctx.fill(); } }
   shelves(ctx, 1150, F - 760, 900, 760, t, o.glow || 0);
   ctx.fillStyle = '#3a3430'; ctx.fillRect(-2600, F, 6400, 900); line(ctx, -2600, F, 3800, F, 6);
   // lantern light (warm) where Mrs. Okafor set it down

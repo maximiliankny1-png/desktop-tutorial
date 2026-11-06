@@ -1,3 +1,5 @@
+// people are drawn 1.3x bigger against the scenery (user, 6 Nov: "people bigger so they are not small to the background")
+const PEOPLE_K = 1.3;
 // ---------- core helpers ----------
 const W = 1080, H = 1920, FPS = 30;
 const INK = '#221c22';

@@ -5,14 +5,21 @@ const buf = document.createElement('canvas'); buf.width = W; buf.height = H; con
 // WIDE (?wide=1): a 16:9 frame for the long YouTube cut. The portrait composition stays in the middle and the
 // scenery simply continues to the left and right (no blur): every setTransform is mapped into the wide frame.
 const WIDE = /wide=1/.test(location.search);
-const KW = WIDE ? 1080 / 1920 : 1, OXW = WIDE ? (1920 / KW - W) / 2 : 0;
-window.SX0 = -OXW; window.SWD = W + 2 * OXW;
+// The story is shown zoomed in (KW .74: the 1080x1460 middle band of the portrait world, y 230..1690) so the people
+// read big in the 16:9 frame; HUD, captions, maps and cards keep the whole-frame mapping (KH) so nothing gets cut.
+const KH = WIDE ? 1080 / 1920 : 1, OXH = WIDE ? (1920 / KH - W) / 2 : 0;
+const KW = WIDE ? .74 : 1, OXW = WIDE ? (1920 / KW - W) / 2 : 0, OYW = WIDE ? 230 : 0;
+window.SX0 = -Math.max(OXW, OXH); window.SWD = W + 2 * Math.max(OXW, OXH);
 const MAP_BG = '#b7b09a'; // the map render's ground colour, used to extend it sideways in WIDE
 if (WIDE) { canvas.width = buf.width = 1920; canvas.height = buf.height = 1080; }
 function widen(c) {
   const raw = c.setTransform.bind(c); c._raw = raw;
   if (!WIDE) return;
-  c.setTransform = function (a, b, cc, d, e, f) { if (typeof a !== 'number') { raw(KW, 0, 0, KW, OXW * KW, 0); return; } raw(a * KW, b * KW, cc * KW, d * KW, (e + OXW) * KW, f * KW); };
+  c.setTransform = function (a, b, cc, d, e, f) {
+    if (typeof a !== 'number') { a = 1; b = 0; cc = 0; d = 1; e = 0; f = 0; }
+    if (c._full) raw(a * KH, b * KH, cc * KH, d * KH, (e + OXH) * KH, f * KH);
+    else raw(a * KW, b * KW, cc * KW, d * KW, (e + OXW) * KW, (f - OYW) * KW);
+  };
   c.resetTransform = () => c.setTransform(1, 0, 0, 1, 0, 0);
   c.setTransform(1, 0, 0, 1, 0, 0);
 }
@@ -53,6 +60,7 @@ function drawCaption(ctx, t) {
 }
 
 // ---------- HUD ----------
+const FULLFRAME = ['title', 'map', 'end', 'okafor'];
 const SCENE = id => TL.scenes.find(s => s.id === id);
 const sceneAt = t => TL.scenes.find(s => t >= s.start && t < s.start + s.dur) || TL.scenes[TL.scenes.length - 1];
 function pill(ctx, x, y, w, h, fill, r = h / 2) { rrect(ctx, x, y, w, h, r); fillStroke(ctx, fill, 6, '#111'); }
@@ -100,7 +108,8 @@ function renderShot(ctx, i, t) {
   const s = SHOTS[i];
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
   ctx.fillStyle = '#000'; ctx.fillRect(SX0, 0, SWD, H);
-  ctx.save(); s.draw(ctx, t - s.start, t); ctx.restore();
+  ctx._full = WIDE && FULLFRAME.includes(sceneAt(t).id); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.save(); s.draw(ctx, t - s.start, t); ctx.restore(); ctx._full = false;
 }
 function blit(src, dx, blur) {
   const n = blur > 2 ? 9 : 1;
@@ -130,8 +139,7 @@ function renderFrame(f) {
   out.globalCompositeOperation = 'overlay'; out.globalAlpha = .07; const pat = out.createPattern(grains[f % 4], 'repeat'); out.fillStyle = pat; out.translate((f * 37) % 256, (f * 91) % 256); out.fillRect(SX0 - 256, -256, SWD + 512, H + 512);
   out.restore();
   if (fade > 0) overlay(out, '#000', fade);
-  drawHUD(out, t);
-  drawCaption(out, t);
+  out._full = true; drawHUD(out, t); drawCaption(out, t); out._full = false;
 }
 window.renderFrame = renderFrame; window.TOTAL_FRAMES = TOTAL_FRAMES; window.DUR = DUR;
 window.grab = (q = .93) => canvas.toDataURL('image/jpeg', q);

@@ -31,6 +31,9 @@ const fs = require('fs');
     }
     ff.stdin.end(); await new Promise(r => ff.on('close', r));
   } else if (mode === 'storyend') { console.log('story end frame', await page.evaluate(() => Math.round((TL.scenes.find(s => s.id === 'end') || { start: DUR }).start * 30))); }
+  else if (mode === 'keep') { // story time ranges for the long cut: no recap ("last time"), no title cards, no end card
+    console.log(JSON.stringify(await page.evaluate(() => { const r = []; for (const s of TL.scenes) { if (['recap', 'title', 'end'].includes(s.id)) continue; const a = s.start, b = s.start + s.dur; if (r.length && Math.abs(r[r.length - 1][1] - a) < .01) r[r.length - 1][1] = b; else r.push([a, b]); } return r; })));
+  }
   else console.log('total frames', total);
   await browser.close();
 })();

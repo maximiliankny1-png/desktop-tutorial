@@ -17,7 +17,7 @@ const SC = id => TL.scenes.find(s => s.id === id);
 const L = (id, i) => SC(id).lines[i];
 // WORLD SCALE: person s px tall -> car s*CAR_K, Biscuit s*DOG_K, the Pale = s; ROAD(y) = person size on the street at ground y
 const CAR_K = .004, DOG_K = .42;
-const ROAD = y => 330 * (y - 700) / 700;
+const ROAD = y => PEOPLE_K * 330 * (y - 700) / 700;
 const RUN = (ph, amp = 1) => walkPose(ph, amp, 1);
 function streetCars(ctx, hz, list) { list.forEach(([x, dy, s, col, flip, seed]) => car(ctx, x, hz + dy, s, { col, flip, seed, flat: seed % 2 })); }
 function runners(ctx, t, x, y, s, o = {}) {
