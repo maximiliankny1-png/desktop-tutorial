@@ -80,7 +80,13 @@ Mitts, his rescue dog Biscuit and Theo, a stranger with secrets, crawl out of a 
 All 7 parts of Dead City in one video, with a real survival tip in every chapter.
 
 Chapters:
-(pasted from dead-city/dead_city_full.chapters.txt)
+0:00 Part 1: The Streets
+2:21 Part 2: The Pharmacy
+4:28 Part 3: The Bridge
+6:32 Part 4: The Signal
+8:27 Part 5: Theo's Secret
+10:20 Part 6: The Door
+12:16 Part 7: Dawn
 
 New stories every week. Subscribe so Mitts doesn't have to survive alone.
 @mitts_survives
