@@ -1,0 +1,12 @@
+<!doctype html><html><body style="margin:0"><canvas id=c width=1080 height=1920></canvas>
+<script src="../../../../mitts-survives/dead-city/source/engine/lib.js"></script>
+<script src="../../../../.claude/skills/mitts-explains/engine/mitts_vector.js"></script>
+<script>
+const c=document.getElementById('c'),ctx=c.getContext('2d');
+window.shot=(k)=>{ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#FFF8C0';ctx.fillRect(0,0,1080,1920);
+ if(k==0){vMitts(ctx,{x:540,y:2900,s:2300,t:.3,face:{eyes:'dot',mouth:'flat'}});}
+ if(k==1){vMitts(ctx,{x:540,y:2900,s:2300,t:.3,face:{eyes:'tired',brows:1,mouth:'worried'}});}
+ if(k==2){vMitts(ctx,{x:540,y:1650,s:1200,t:.3,pose:{L:[.5,.4],R:[2.2,.6]},face:{eyes:'open',mouth:'smile',look:[.6,0]}});}
+ if(k==3){const o=vMitts(ctx,{x:540,y:1650,s:1200,t:.3,diagram:1,pose:{L:[.5,.2],R:[.5,.2]}}); [[ -.0,-.6],[.06,-.5],[-.05,-.47]].forEach(([x,y])=>organDot(ctx,540+x*1200,1650+y*1200,16));}
+ return c.toDataURL('image/jpeg',.9);};
+</script></body></html>
