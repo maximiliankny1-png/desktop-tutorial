@@ -1,3 +1,14 @@
+# Ep 1 (dehydration): DONE 7 Nov 2026
+
+Rendered `ep1_dehydration.mp4` (2:48, 1080x1920, git-ignored; rebuild: `python3 build_audio.py && bash ../../../.claude/skills/mitts-explains/engine/make.sh ep1_dehydration.mp4`) in the reference art style with the Fable voice, sent to the user with the caption:
+```
+Your brain starts slipping at just 2% 😨 | Mitts Explains #1 | How long could YOU last without water? comment below 👇
+#fyp #stories
+```
+
+---
+(history below)
+
 # Ep 1 (dehydration): paused 6 Nov 2026, resume when the weekly limit resets
 
 ## User's new direction (6 Nov, latest, overrides earlier looks)
