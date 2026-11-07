@@ -5,20 +5,12 @@ const Le = (S, i) => S.lines[i].end - S.start;
 const Wt = (S, re, n = 0) => { const h = TL.words.filter(w => w.s >= S.start && w.s < S.start + S.dur && re.test(w.w)); return h.length ? h[Math.min(n, h.length - 1)].s - S.start : 1e9; };
 function camK(ctx, lt, keys) { const v = kf(lt, keys, t => easeOut(t)); camAt(ctx, v[0], v[1], v[2], v[3] || 0); }
 const ZT = .28, MX = 540;
-const HEAD = [550, 1093], CHEST = [538, 1285], BELLY = [535, 1370], LEG = [548, 1500];
+const HEAD = [540, 1023], CHEST = [540, 1255], BELLY = [540, 1350], LEG = [548, 1480];
 // framings: BIG_L = Mitts big on the left (graphics on the right), BIG_C = big and centred, FACE = close-up
-const BIG_L = [666, 1250, 1.55], BIG_C = [540, 1250, 1.55], FACE = [560, 1140, 2.4];
+const BIG_L = [666, 1250, 1.55], BIG_C = [540, 1250, 1.55], FACE = [540, 1090, 2.4];
 const RX = 820; // centre of the right-hand graphics column
 
-// ---- /cartoon-breakdown clip for the water filter; cards land on the narration ----
-const BD = { filter: [] };
-for (let i = 1; i <= 233; i++) { const im = new Image(); im.src = `bd/f_filter/f_${String(i).padStart(3, '0')}.jpg`; BD.filter.push(im); }
-window.READY = Promise.all(BD.filter.map(im => im.decode().catch(() => 0)));
-function bdClip(ctx, name, S, lt, first, n) {
-  let c = Math.min(lt, 1.95);
-  for (let i = 0; i < n; i++) { const L0 = Lt(S, first + i) - .1; if (lt >= L0) c = 1.97 + .8 * i + Math.min(lt - L0, .75); }
-  ui(ctx); ctx.drawImage(BD[name][clamp(Math.floor(c * 30), 0, BD[name].length - 1)], 0, 0, W, H);
-}
+window.READY = Promise.resolve();
 // ---- BODY WATER meter and the water level inside Mitts ----
 function PCT(t) {
   const at = id => SCN(id).start, fx = SCN('fix');
@@ -82,7 +74,7 @@ DRAW.inside = (ctx, lt, t, S) => {
   camK(ctx, lt, [[0, FACE], [.15, FACE], [.15 + ZT, BIG_C], [S.dur, [540, 1255, 1.6]]]);
   studio(ctx, t);
   const ln = S.lines.findIndex((L, i) => lt >= Lt(S, i) && (i === S.lines.length - 1 || lt < Lt(S, i + 1)));
-  mitts(ctx, { x: MX, t, pose: P.stand, face: { look: ln > 0 ? [ORG[Math.min(4, ln - 1)][3][0] < 540 ? -.3 : .7, -.2] : [.6, 0] } });
+  mitts(ctx, { x: MX, t, pose: { L: [.45, .15], R: [.45, .15] }, diagram: lt > .5 ? 1 : 0, face: { look: ln > 0 ? [ORG[Math.min(4, ln - 1)][3][0] < 540 ? -.6 : .6, 0] : [0, 0] } });
   const pts = ORG.map(o => toScr(ctx, o[2])); ui(ctx);
   popAt(ctx, 540, 300, pk(lt, .4), c => badge(c, 'WHERE IS THE WATER?', 0, 0, 46, BLUE));
   ORG.forEach(([title, note, , [x1, y1]], i) => {
@@ -229,13 +221,28 @@ DRAW.fix = (ctx, lt, t, S) => {
     if (lt > a4) popAt(ctx, RX, 1100, pk(lt, a4 + .3), c => badge(c, 'REHYDRATION DRINK', 0, 0, 36, '#53c46a'));
   }
 };
-// =========== FILTER: /cartoon-breakdown clip, then boil it ===========
+// =========== FILTER: a cut bottle filling layer by layer on each word, then boil it ===========
+const LAYERS = [['cloth', 'catches big bits', '#ECE4D2'], ['fine sand', 'traps fine dirt', '#F2D48A'], ['charcoal', 'absorbs smells', '#3F3C46'], ['coarse sand', 'holds the layers', '#D9A35A'], ['gravel', 'lets water drain', '#A39D93']];
 DRAW.filter = (ctx, lt, t, S) => {
   const a6 = Lt(S, 6);
   if (lt < a6) {
-    bdClip(ctx, 'filter', S, lt, 1, 5);
-    const ln = S.lines.findIndex((L, i) => lt >= Lt(S, i) && (i === S.lines.length - 1 || lt < Lt(S, i + 1)));
-    mitts(ctx, { x: 880, y: 2030, s: 580, flip: -1, t, pose: ln >= 1 ? P.point(2.35 + Math.sin(t * 3) * .05) : P.explain(t), face: { look: [.6, -.7] } });
+    camK(ctx, lt, [[0, BIG_L], [S.dur, [666, 1250, 1.6]]]); studio(ctx, t);
+    mitts(ctx, { x: MX, t, pose: lt > Lt(S, 1) ? P.point(1.75) : P.explain(t), face: { look: [.6, 0] } });
+    ui(ctx);
+    const bx = RX - 170, top = 360, bw = 230, lh = 120;
+    popAt(ctx, RX, 270, pk(lt, .2), c => badge(c, 'DIY WATER FILTER', 0, 0, 40, BLUE));
+    glow(ctx, bx, top + 330, 330 * pk(lt, .3), 'rgba(140,210,255,.35)');
+    popAt(ctx, bx, top + 320, pk(lt, .3), c => {
+      // cut plastic bottle, upside down: neck at the bottom drips into a cup
+      rrect(c, -bw / 2, -320, bw, 640, 46); c.fillStyle = 'rgba(225,244,255,.75)'; c.fill();
+      LAYERS.forEach(([n, , col], i) => { const k = pk(lt, Lt(S, i + 1) - .05, .4); if (k <= 0) return; c.save(); rrect(c, -bw / 2, -320, bw, 640, 46); c.clip(); c.translate(0, -300 + i * lh + lh / 2); c.scale(1, Math.min(1, k)); rrect(c, -bw / 2 + 10, -lh / 2 + 6, bw - 20, lh - 12, 20); fillStroke(c, col, 5); if (i === 4 || i === 2) { for (let q = 0; q < 6; q++) { circle(c, -100 + q * 40, (q % 2) * 18 - 9, 14); c.fillStyle = shadeHex(col, i === 2 ? 1.3 : .8); c.fill(); } } c.restore(); });
+      rrect(c, -bw / 2, -320, bw, 640, 46); c.lineWidth = 5; c.strokeStyle = 'rgba(80,140,190,.6)'; c.stroke();
+      ellipse(c, -bw / 2 + 40, -200, 14, 90); c.fillStyle = 'rgba(255,255,255,.6)'; c.fill();
+      rrect(c, -40, 320, 80, 50, 16); fillStroke(c, '#CFE9F7', 5);
+      const dk = clamp((lt - Lt(S, 5)) / .4); if (dk > 0) for (let q = 0; q < 2; q++) { const ph = (lt * 1.4 + q * .5) % 1; drop(c, 0, 390 + ph * 70, 14, '#5cc0f2'); }
+    });
+    LAYERS.forEach(([n, note], i) => { const a = Lt(S, i + 1); if (lt < a - .1) return; const y = top + 20 + i * lh + lh / 2;
+      tagCard(ctx, 910, y, pk(lt, a + .15), n, note, INK, 280); pointer(ctx, bx + bw / 2 - 20, y, 770, y, fi(lt, a, .3)); });
     return;
   }
   const l = lt - a6; camK(ctx, l, [[0, [666, 1250, 1.8]], [ZT, BIG_L]]); studio(ctx, t);
@@ -263,11 +270,11 @@ DRAW.outro = (ctx, lt, t, S) => {
 };
 // =========== END CARD ===========
 DRAW.end = (ctx, lt, t) => {
-  camAt(ctx, 600, 1250, 1.3); studio(ctx, t);
+  camAt(ctx, 600, 1170, 1.3); studio(ctx, t);
   biscuit(ctx, { x: 860, y: FLOOR, s: 620 * .42, t, sit: 1, flip: -1, tongue: true, wag: 1.5 });
   mitts(ctx, { x: 520, t, pose: P.wave(t), face: { look: [.6, 0] } });
   ui(ctx);
-  popAt(ctx, 540, 270, pk(lt, .1), c => badge(c, 'MITTS EXPLAINS', 0, 0, 64, YEL, INK));
-  popAt(ctx, 540, 410, pk(lt, .3), c => { rrect(c, -320, -62, 640, 124, 62); fillStroke(c, RED, 9); text(c, 'FOLLOW FOR MORE', 0, 6, 54, '#fff', INK, 0); });
-  popAt(ctx, 540, 540, pk(lt, .6), c => { card(c, 0, 0, 700, 100, '#fff'); label(c, 'next: is rainwater safe?', 0, 6, 42); });
+  popAt(ctx, 540, 250, pk(lt, .1), c => badge(c, 'MITTS EXPLAINS', 0, 0, 64, YEL, INK));
+  popAt(ctx, 540, 385, pk(lt, .3), c => { rrect(c, -320, -62, 640, 124, 62); fillStroke(c, RED, 9); text(c, 'FOLLOW FOR MORE', 0, 6, 54, '#fff', INK, 0); });
+  popAt(ctx, 540, 505, pk(lt, .6), c => { card(c, 0, 0, 700, 100, '#fff'); label(c, 'next: is rainwater safe?', 0, 6, 42); });
 };

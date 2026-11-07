@@ -10,26 +10,29 @@ const DUR = TL.total, TOTAL_FRAMES = Math.round(DUR * FPS);
 const SCN = id => TL.scenes.find(s => s.id === id);
 const sceneIdx = t => { let i = TL.scenes.findIndex(s => t >= s.start && t < s.start + s.dur); return i < 0 ? TL.scenes.length - 1 : i; };
 
-// captions: word-timed 1-3 word chunks, lowercase Poppins Bold (channel rule)
+// captions (ART BIBLE, like both references): sentence case, white, on a dark translucent rounded box,
+// phrase by phrase (up to ~7 words, broken at punctuation), 1-2 lines, timed by the word timings
 const CHUNKS = (() => {
   const ch = []; let cur = null; const Wd = TL.words;
   Wd.forEach((w, i) => {
     const prev = Wd[i - 1];
-    const brk = !cur || cur.words.length >= 3 || (cur.text + ' ' + w.w).length > 15 || /[.,?!:]$/.test(prev ? prev.w : '') || (prev && prev.line !== w.line);
+    const brk = !cur || cur.words.length >= 7 || (prev && /[.?!]$/.test(prev.w)) || (cur.words.length >= 4 && /[,;:]$/.test(prev ? prev.w : '')) || (prev && prev.line !== w.line);
     if (brk) { cur = { words: [w], text: w.w, s: w.s, e: w.e }; ch.push(cur); } else { cur.words.push(w); cur.text += ' ' + w.w; cur.e = w.e; }
   });
-  ch.forEach((c, i) => { const n = ch[i + 1]; c.e = n && n.s - c.e < .6 ? n.s : Math.min(c.e + .3, n ? n.s : 1e9); });
+  ch.forEach((c, i) => { const n = ch[i + 1]; c.e = n && n.s - c.e < .8 ? n.s : Math.min(c.e + .4, n ? n.s : 1e9); });
   return ch;
 })();
-const capText = s => s.toLowerCase().replace(/[-–—]/g, ' ').replace(/[^\p{L}\p{N}%' ]/gu, '').replace(/\s+/g, ' ').trim();
 function drawCaption(ctx, t) {
   const c = CHUNKS.find(c => t >= c.s && t < c.e); if (!c) return;
-  const k = clamp((t - c.s) / .1); const sc = .82 + .18 * backOut(k); const str = capText(c.text);
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 1345); ctx.scale(sc, sc);
-  ctx.font = '700 74px Poppins'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 5;
-  ctx.lineWidth = 14; ctx.strokeStyle = '#111'; ctx.lineJoin = 'round'; ctx.strokeText(str, 0, 0);
-  ctx.shadowColor = 'transparent'; ctx.fillStyle = '#fff'; ctx.fillText(str, 0, 0); ctx.restore();
+  const str = c.text.replace(/\s+/g, ' ').trim();
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.font = '500 50px "Helvetica Neue", Arial, "Liberation Sans", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const words = str.split(' '), lines = []; let ln = '';
+  for (const w of words) { const tt = ln ? ln + ' ' + w : w; if (ctx.measureText(tt).width > 860 && ln) { lines.push(ln); ln = w; } else ln = tt; } lines.push(ln);
+  const lh = 64, y0 = 1335 - (lines.length - 1) * lh / 2;
+  lines.forEach((l, i) => { const w = ctx.measureText(l).width + 36; rrect(ctx, 540 - w / 2, y0 + i * lh - lh / 2, w, lh, 10); ctx.fillStyle = 'rgba(30,30,36,.62)'; ctx.fill(); });
+  ctx.fillStyle = '#fff'; lines.forEach((l, i) => ctx.fillText(l, 540, y0 + i * lh + 2));
+  ctx.restore();
 }
 // HUD: series tag + BODY WATER meter (retention widget) + tip box
 function tag(ctx) { rrect(ctx, 50, 112, 330, 74, 37); fillStroke(ctx, YEL, 6, '#111'); text(ctx, 'MITTS EXPLAINS', 215, 150, 34, '#111', '#111', 0); }

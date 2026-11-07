@@ -54,7 +54,7 @@ function mitts(ctx, o) {
   person(ctx, Object.assign({ kind: 'mitts', s: 620, y: FLOOR, wind: .3 }, o, { face }));
 }
 // poses (angles from vertical: + = forward; second number = elbow bend)
-const P = {
+let P = {
   stand: STAND,
   explain: t => ({ legs: STAND.legs, arms: { B: [.15, .3], F: [1.25 + Math.sin(t * 2.2) * .12, .55] } }),
   point: (a = 2.1) => ({ legs: STAND.legs, arms: { B: [.12, .3], F: [a, .08] } }),
@@ -215,3 +215,84 @@ function splitPanel(ctx, k, label, fill, draw, x0 = 540) {
   ctx.save(); rrect(ctx, x, 230, 1080 - x0 - 30, 1000, 40); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke(); ctx.clip(); ctx.translate(x, 230); draw(ctx, 1080 - x0 - 30, 1000); ctx.restore();
   if (label) badge(ctx, label, x + (1080 - x0 - 30) / 2, 1180, 36, INK);
 }
+
+// =====================================================================================================
+// ART BIBLE layer (6-7 Nov 2026): everything below overrides the older stick-figure / ink-outline look.
+// =====================================================================================================
+// 1) Ref B outlines: thin COLOURED outlines (a darker shade of the fill), never black ink.
+function shadeHex(c, k) { // k<1 darker, k>1 lighter
+  if (typeof c !== 'string' || c[0] !== '#' || c.length < 7) return 'rgba(40,30,70,.35)';
+  const p = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+  return '#' + p.map(v => Math.max(0, Math.min(255, Math.round(k < 1 ? v * k : v + (255 - v) * (k - 1))))).map(v => v.toString(16).padStart(2, '0')).join('');
+}
+const _fillStroke = fillStroke;
+fillStroke = function (ctx, fill, lw = 6, stroke = INK) {
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  const col = stroke === INK || stroke === '#111' ? (fill && fill[0] === '#' ? shadeHex(fill, .72) : 'rgba(40,30,70,.3)') : stroke;
+  ctx.lineWidth = lw * .5; ctx.strokeStyle = col; ctx.lineJoin = 'round'; ctx.stroke();
+};
+// cards: white with a soft tinted rim, no hard shadow
+card = function (ctx, x, y, w, h, fill = '#ffffff', lw = 7, r = 28) { rrect(ctx, x - w / 2, y - h / 2, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(80,60,120,.18)'; ctx.stroke(); };
+// 2) Ref A pointer: thin red line + red ring marker with black centre
+pointer = function (ctx, x0, y0, x1, y1, k) {
+  if (k <= 0) return; const e = easeOut(clamp(k));
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineWidth = 5; ctx.strokeStyle = '#E0201C'; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(lerp(x0, x1, e), lerp(y0, y1, e)); ctx.stroke(); ctx.restore();
+  organDot(ctx, x0, y0, 13, Math.min(1, k * 3));
+};
+// 3) Mitts = the vector character (mitts_vector.js); the old stick poses map onto vector arm poses
+P = {
+  stand: { L: [.18, .1], R: [.18, .1] },
+  explain: t => ({ L: [.18, .1], R: [.55, 1.35 + Math.sin(t * 2.2) * .18] }),
+  point: (a = 2.1) => ({ L: [.18, .1], R: [a, .05] }),
+  wave: t => ({ L: [.18, .1], R: [2.5, .45 + Math.sin(t * 11) * .4] }),
+  hold: { L: [.18, .1], R: [.6, 1.8] },
+  drink: { L: [.18, .1], R: [1.0, 2.0] },
+  head: { L: [.18, .1], R: [2.6, 1.6] },
+  cup: { L: [.3, -1.9], R: [.3, -1.9] },
+  walk: t => ({ L: [.18 + Math.sin(t * 6) * .2, .2], R: [.18 - Math.sin(t * 6) * .2, .2] }),
+};
+mitts = function (ctx, o) {
+  const t = o.t, f = o.face || {};
+  const eyes = { wide: 'wide', squint: 'tired', spiral: 'wide', shut: 'shut', normal: 'open' }[f.eye] || 'open';
+  let mouth = f.mouth || (talking(t) ? 'talk' : ({ wobble: 'worried', frown: 'worried' }[o.rest] || o.rest || 'smile'));
+  if (talking(t) && f.mouth === undefined) mouth = 'talk';
+  mouth = { wobble: 'worried', frown: 'worried' }[mouth] || mouth;
+  const look = f.eye === 'spiral' ? [Math.cos(t * 9), Math.sin(t * 9)] : (f.look ? [f.look[0] * .6, f.look[1] * .8] : [0, 0]);
+  const s = o.s || 620, x = o.x, y = o.y || FLOOR;
+  const pose = (o.pose && o.pose.L) ? o.pose : P.stand;
+  vMitts(ctx, { x, y, s, t, pose, prop: o.prop, diagram: o.diagram, face: { eyes, brows: (f.browAng || 0) > 0 ? 1 : 0, mouth, look } });
+  if (f.sweat) drop(ctx, x - s * .19, y - s * 1.06, s * .025, '#8fd8ff');
+};
+// 4) Biscuit in Ref B mascot construction: chubby, rounded, glossy highlights, no black outlines (sitting, front-ish)
+biscuit = function (ctx, o) {
+  const s = (o.s || 260) * 1.05, t = o.t || 0, fl = o.flip || 1, wag = Math.sin(t * (o.wag ? 14 : 8)) * (o.wag || .6);
+  const B = '#D9944F', B2 = '#B87634', B3 = '#A8693A', CR = '#F2D5A8';
+  ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s * fl, s);
+  ellipse(ctx, 0, 0, .42, .05); ctx.fillStyle = 'rgba(60,40,60,.14)'; ctx.fill();
+  // tail
+  ctx.save(); ctx.translate(-.3, -.18); ctx.rotate(-.9 + wag * .5); rrect(ctx, -.045, -.32, .09, .34, .045); ctx.fillStyle = B2; ctx.fill(); ctx.restore();
+  // body (pear) + belly + back legs
+  ctx.beginPath(); ctx.ellipse(-.02, -.3, .3, .3, 0, 0, TAU); ctx.fillStyle = B; ctx.fill();
+  ctx.beginPath(); ctx.ellipse(.06, -.27, .15, .2, 0, 0, TAU); ctx.fillStyle = CR; ctx.fill();
+  ellipse(ctx, -.18, -.08, .14, .09); ctx.fillStyle = B2; ctx.fill();
+  [.0, .17].forEach((x, i) => { rrect(ctx, x - .045, -.32, .09, .32, .045); ctx.fillStyle = i ? B : B2; ctx.fill(); ellipse(ctx, x + .01, -.015, .065, .035); ctx.fillStyle = i ? CR : B; ctx.fill(); });
+  // collar + gold B tag
+  rrect(ctx, -.12, -.56, .3, .055, .027); ctx.fillStyle = '#E8333A'; ctx.fill();
+  circle(ctx, .05, -.49, .04); ctx.fillStyle = '#F2C62E'; ctx.fill(); text(ctx, 'B', .05, -.485, .045, '#8a5a10', '#000', 0);
+  // head
+  const hx = .04, hy = -.74 + Math.sin(t * 2) * .006;
+  ctx.beginPath(); ctx.ellipse(hx, hy, .23, .2, 0, 0, TAU); ctx.fillStyle = B; ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.ellipse(hx, hy, .23, .2, 0, 0, TAU); ctx.clip(); ctx.beginPath(); ctx.ellipse(hx + .05, hy + .05, .23, .2, 0, 0, TAU); ctx.ellipse(hx, hy, .26, .23, 0, 0, TAU, true); ctx.fillStyle = B2; ctx.fill('evenodd'); ctx.restore();
+  ellipse(ctx, hx + .06, hy + .08, .12, .08); ctx.fillStyle = CR; ctx.fill();
+  ellipse(ctx, hx + .07, hy + .04, .045, .032); ctx.fillStyle = '#3a2418'; ctx.fill();
+  ellipse(ctx, hx + .055, hy + .03, .014, .009); ctx.fillStyle = '#fff'; ctx.fill();
+  if (o.tongue) { rrect(ctx, hx + .045, hy + .11, .05, .07, .025); ctx.fillStyle = '#F48FA6'; ctx.fill(); }
+  // eyes: big shiny
+  [-.06, .12].forEach(ex => { ellipse(ctx, hx + ex, hy - .04, .038, .045); ctx.fillStyle = '#2a1a14'; ctx.fill(); circle(ctx, hx + ex + .012, hy - .056, .013); ctx.fillStyle = '#fff'; ctx.fill(); });
+  // floppy ear + perky ear
+  ctx.save(); ctx.translate(hx - .17, hy - .12); ctx.rotate(.35 + Math.sin(t * 3) * .05); ctx.beginPath(); ctx.ellipse(0, .1, .07, .14, 0, 0, TAU); ctx.fillStyle = B3; ctx.fill(); ctx.restore();
+  ctx.save(); ctx.translate(hx + .16, hy - .15); ctx.rotate(-.4); ctx.beginPath(); ctx.ellipse(0, 0, .06, .1, 0, 0, TAU); ctx.fillStyle = B3; ctx.fill(); ctx.restore();
+  // glossy highlight
+  ellipse(ctx, hx - .1, hy - .1, .05, .025, -.5); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fill();
+  ctx.restore();
+};
