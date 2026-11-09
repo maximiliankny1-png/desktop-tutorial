@@ -1,0 +1,9 @@
+mitts-survives/haven/vo/*.wav
+mitts-survives/haven/seg/
+mitts-survives/haven/audio.wav
+mitts-survives/haven/stills/
+mitts-survives/haven/*.log
+mitts-survives/haven/events.json
+mitts-survives/haven/__pycache__/
+mitts-survives/haven/lint*.json
+mitts-survives/haven/*.mp4

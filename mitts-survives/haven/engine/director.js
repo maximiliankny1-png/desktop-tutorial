@@ -1,0 +1,270 @@
+// ---------- director: timeline -> cast motion, camera, shot cuts, transitions, captions, HUD ----------
+const TLN = window.TL, SC = TLN.scenes, DUR = TLN.total, TOTAL_FRAMES = Math.round(DUR * FPS);
+const cv = document.getElementById('c'); cv.width = W; cv.height = H; const X = cv.getContext('2d');
+const bufA = document.createElement('canvas'); bufA.width = W; bufA.height = H; const A = bufA.getContext('2d');
+const bufB = document.createElement('canvas'); bufB.width = W; bufB.height = H; const B2 = bufB.getContext('2d');
+const SZ = { M: 520, T: 545, O: 478, P: 540, B: 236 }, KIND = { M: 'mitts', T: 'theo', O: 'okafor', P: 'pell' };
+const FORM = {
+  field: { M: [800, 'stand'], T: [540, 'stand'], O: [1080, 'stand'], B: [940, 'stand'], P: [1380, 'stand'] },
+  infirmary: { T: [1610, 'lie'], M: [720, 'stand'], O: [980, 'stand'], B: [480, 'stand'], P: [2020, 'stand'] },
+  stadium: { M: [700, 'stand'], T: [450, 'stand'], O: [960, 'stand'], B: [810, 'stand'], P: [1800, 'stand'] },
+};
+const ENTER = { hook: 'black', title: 'amber', wake: 'iris', radio: 'whip', sun: 'blackiris', rest: 'whip', under: 'slam', haven: 'white', gen: 'tunnel', depot: 'tunnel', dusk: 'slam', night: 'fade', signal: 'blackiris', end: 'zoomout' };
+const REVEAL = { 'under:underpass': [1750, 700], 'haven:stadium': [1800, 390], 'depot:depot': [3000, 720], 'dusk:field': [3600, 700], 'signal:field': [3600, 700], 'sun:street': [1775, 700] };
+const SPEAKER = { M: 'M', T: 'T', O: 'O', P: 'P' };
+const clockMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const SETSEQ = {}; // per scene: [{t, set}]
+// ---------- 1. cast simulation: piecewise segments per character ----------
+function simulate() {
+  SC.forEach((S, si) => {
+    S.chars = {}; S.setSeq = [{ t: S.start, set: S.set }]; let cur = S.set;
+    const seg = (id, o) => { const a = S.chars[id]; if (a.length) { const l = a[a.length - 1]; l.t1 = Math.min(l.t1, o.t0); } a.push(Object.assign({ t1: 1e9 }, o)); };
+    for (const id in S.cast) { const [x, pose] = S.cast[id]; S.chars[id] = []; seg(id, { t0: S.start - 1, x0: x, x1: x, pose, flip: 1 }); }
+    const last = id => S.chars[id][S.chars[id].length - 1];
+    S.lines.forEach(L => {
+      if (L.set2 && L.set2 !== cur) { cur = L.set2; S.setSeq.push({ t: L.start - .06, set: cur });
+        for (const id in S.chars) { const f = FORM[cur] && FORM[cur][id]; if (f) seg(id, { t0: L.start - .06, x0: f[0], x1: f[0], pose: f[1], flip: id === 'P' ? -1 : 1 }); } }
+      L.set = cur;
+      if (L.act) L.act.split(';').forEach(tok => {
+        const m = tok.trim().match(/^(\w):(\w+)(?:\s+(-?\d+))?$/); if (!m) return; const [, id, pose, tx] = m; if (!S.chars[id]) return;
+        const l = last(id), t0 = L.start - .1;
+        // position of the character right now (end of the previous segment if it was moving)
+        const nowX = l.x1;
+        if (tx != null && (pose === 'walk' || pose === 'run' || pose === 'push')) {
+          const dur = Math.max(L.end - L.start + .4, 1.4), x1 = +tx; seg(id, { t0, t1: t0 + dur, x0: nowX, x1, pose, flip: x1 >= nowX ? 1 : -1, moving: true });
+          seg(id, { t0: t0 + dur, x0: x1, x1, pose: pose === 'push' ? 'push' : 'stand', flip: x1 >= nowX ? 1 : -1, still: pose === 'push' });
+        } else { seg(id, { t0, x0: nowX, x1: nowX, pose, flip: l.flip, revert: pose === 'cough' ? 1.8 : 0 }); if (pose === 'cough') seg(id, { t0: t0 + 1.8, x0: nowX, x1: nowX, pose: 'stand', flip: l.flip }); }
+      });
+      if (S.chars.B && /growl/i.test(L.t)) seg('B', { t0: L.start, x0: last('B').x1, x1: last('B').x1, pose: 'growl', flip: last('B').flip }), seg('B', { t0: L.end + .4, x0: last('B').x1, x1: last('B').x1, pose: 'stand', flip: last('B').flip });
+    });
+  });
+}
+simulate();
+function sceneAt(t) { let i = 0; for (; i < SC.length - 1; i++) if (t < SC[i + 1].start) break; return i; }
+function setAt(S, t) { let s = S.setSeq[0].set; for (const q of S.setSeq) if (t >= q.t) s = q.set; return s; }
+function lineAt(S, t) { for (const L of S.lines) if (t >= L.start - .02 && t <= L.end + .05) return L; return null; }
+function mark(S, re) { const L = S.lines.find(l => re.test(l.t)); return L ? L.start : 1e9; }
+function charState(si, id, t) {
+  const S = SC[si], a = S.chars[id]; if (!a) return null; let g = a[0];
+  for (const q of a) if (t >= q.t0) g = q; else break;
+  const moving = !!g.moving && t < g.t1, k = moving ? clamp((t - g.t0) / (g.t1 - g.t0)) : 1, x = lerp(g.x0, g.x1, k);
+  let pose = moving ? g.pose : (g.pose === 'walk' || g.pose === 'run' ? 'stand' : g.pose), flip = g.flip;
+  const set = setAt(S, t), sz = id === 'B' ? SZ.B : SZ[id], dist = Math.abs(x - g.x0), stride = (pose === 'run' ? 1.25 : .68) * sz;
+  let ph = 0.3 + (moving ? dist / stride * Math.PI * 2 : 0); if (g.still || pose === 'push') ph = moving ? ph : 0.5;
+  // idle characters turn toward whoever is talking; the talker turns toward the nearest listener
+  const L = lineAt(S, t), sp = L && SPEAKER[L.w];
+  if (!moving && L && sp) { if (sp !== id) { const o = charStateRaw(si, sp, t); if (o && Math.abs(o.x - x) < 1100 && Math.abs(o.x - x) > 20) flip = o.x > x ? 1 : -1; } else { let best = null; for (const j in S.chars) if (j !== id) { const o = charStateRaw(si, j, t); if (o && (!best || Math.abs(o.x - x) < Math.abs(best.x - x))) best = o; } if (best && Math.abs(best.x - x) < 1100 && Math.abs(best.x - x) > 20) flip = best.x > x ? 1 : -1; } }
+  const so = SETS[set] || SETS.street, y = so.ground(x, pose);
+  return { id, x, y, pose, flip, ph, moving, set, s: sz };
+}
+function charStateRaw(si, id, t) { const S = SC[si], a = S.chars[id]; if (!a) return null; let g = a[0]; for (const q of a) if (t >= q.t0) g = q; else break; const moving = !!g.moving && t < g.t1; return { x: lerp(g.x0, g.x1, moving ? clamp((t - g.t0) / (g.t1 - g.t0)) : 1) }; }
+// ---------- 2. shots ----------
+const SHOTS = [], EV = [];
+const ALT = { wide: ['wide', 'med', 'wide'], med: ['med', 'close', 'two'], two: ['two', 'close', 'wide'], close: ['close', 'two', 'med'], follow: ['follow', 'med', 'follow'], shadows: ['shadows', 'shadows', 'wide'], reveal: ['reveal', 'reveal', 'wide'], low: ['low', 'med', 'wide'], insert: ['insert', 'insert', 'insert'] };
+function buildShots() {
+  let n = 0;
+  SC.forEach((S, si) => {
+    if (['hook', 'title', 'end'].includes(S.id)) { SHOTS.push({ si, t0: S.start, t1: S.start + S.dur, special: S.id, trans: ENTER[S.id] }); EV.push({ t: S.start, type: 'trans', name: ENTER[S.id] }); return; }
+    S.lines.forEach((L, li) => {
+      const next = S.lines[li + 1], t1 = next ? next.start - .06 : S.start + S.dur, t0 = li === 0 ? S.start : L.start - .06;
+      const parts = (L.cam || 'wide').split(' '), base = parts[0], who = parts[1] || (SPEAKER[L.w] || null);
+      // chunk by punctuation / length so the picture changes about every 2-4 s
+      const cuts = [t0]; const ws = L.words || [];
+      for (let i = 1; i < ws.length; i++) { const prev = ws[i - 1].w, since = ws[i].s - cuts[cuts.length - 1]; if ((/[,.;:!?—-]$/.test(prev) && since > 1.7) || since > 3.7) cuts.push(ws[i].s - .06); }
+      if (L.hold) { cuts.length = 1; }
+      cuts.forEach((c0, k) => {
+        const c1 = k < cuts.length - 1 ? cuts[k + 1] : t1; if (c1 - c0 < .25) return;
+        const kind = ALT[base] ? ALT[base][k % 3] : 'wide', first = k === 0 && li === 0;
+        let trans = first ? ENTER[S.id] : 'cut'; if (!first) { if (++n % 7 === 0) trans = 'whip'; else if (L.mood === 'panic' && k === 0) trans = 'punch'; }
+        SHOTS.push({ si, li, k, t0: c0, t1: c1, cam: kind, who: who && kind !== 'wide' && kind !== 'shadows' && kind !== 'reveal' ? who : (who || null), base, trans, insert: base === 'insert' ? (parts[1] || 'radio') : null, set: L.set, mood: L.mood });
+        if (trans !== 'cut') EV.push({ t: c0, type: 'trans', name: trans });
+      });
+      if (L.card) EV.push({ t: L.start, type: 'card', name: L.card });
+      if (L.fx) EV.push({ t: L.start, type: 'fx', name: L.fx });
+    });
+    // footsteps from walking/running segments
+    for (const id in S.chars) for (const g of S.chars[id]) if (g.moving) { const run = g.pose === 'run', dt = run ? .27 : .46; for (let t = g.t0 + .2; t < Math.min(g.t1, S.start + S.dur); t += dt) EV.push({ t, type: 'step', who: id, run: run ? 1 : 0, set: setAt(S, t) }); }
+  });
+  SHOTS.sort((a, b) => a.t0 - b.t0);
+  // make the shot list contiguous
+  for (let i = 0; i < SHOTS.length - 1; i++) SHOTS[i].t1 = SHOTS[i + 1].t0; SHOTS[SHOTS.length - 1].t1 = DUR;
+}
+buildShots();
+window.EVENTS = EV; window.SHOTS = SHOTS;
+// ---------- 3. camera ----------
+function camFor(sh, t) {
+  const S = SC[sh.si], set = setAt(S, t), so = SETS[set] || SETS.street, chars = {}; for (const id in S.chars) chars[id] = charState(sh.si, id, t);
+  const ids = Object.keys(chars), G = so.ground(960, 'stand'); const u = clamp((t - sh.t0) / Math.max(.1, sh.t1 - sh.t0));
+  const meanAt = tt => { let m = 0, n = 0; for (const id in S.chars) { const q = charStateRaw(sh.si, id, tt); if (q) { m += q.x; n++; } } return n ? m / n : 960; };
+  const smooth = () => { let m = 0; for (let i = -2; i <= 2; i++) m += meanAt(t + i * .3); return m / 5; };
+  let cam = { x: 960, y: 540, z: 1 };
+  const who = sh.who && chars[sh.who] ? chars[sh.who] : null;
+  const pick = () => who || chars[ids.find(i => i !== 'B')] || chars[ids[0]];
+  switch (sh.cam) {
+    case 'wide': cam = { x: so.wideX || (so.follow ? Math.max(960, smooth() + 260) : 960), y: 580, z: .86 }; break;
+    case 'follow': { const f = who || pick(); cam = { x: f.x + 230, y: G - 300, z: 1.28 }; break; }
+    case 'med': { const f = pick(); cam = { x: f.x + 60 * f.flip, y: G - 300, z: 1.75 }; break; }
+    case 'two': { const f = pick(); let best = null; for (const id of ids) if (chars[id] !== f && id !== 'B' && (!best || Math.abs(chars[id].x - f.x) < Math.abs(best.x - f.x))) best = chars[id]; const mx = best && Math.abs(best.x - f.x) < 800 ? (f.x + best.x) / 2 : f.x; cam = { x: mx, y: G - 290, z: best ? Math.min(2.0, 1500 / Math.max(500, Math.abs(best.x - f.x) + 480)) : 2.0 }; break; }
+    case 'close': { const f = pick(); const hs = f.pose === 'sit' || f.pose === 'lie' ? .38 : f.pose === 'crouch' ? .62 : .8; cam = { x: f.x + 50 * f.flip, y: f.y - f.s * hs, z: f.id === 'B' ? 3.2 : 2.35 }; if (f.pose === 'lie') cam.y = f.y - f.s * .15; break; }
+    case 'shadows': { const sp = so.spots && so.spots.shadows && so.spots.shadows.length ? so.spots.shadows : null; if (!sp) { cam = { x: 960, y: 540, z: 1 }; break; } const q = sp[(sh.li + sh.k) % sp.length]; cam = { x: q[0] + Math.sin(u * 2) * 40, y: q[1] - 120, z: 1.5 + u * .15 }; break; }
+    case 'reveal': { const rv = REVEAL[SC[sh.si].id + ':' + set] || (so.spots && so.spots.reveal) || [960, 640]; const w0 = so.wideX || (so.follow ? Math.max(960, smooth() + 260) : 960); cam = { x: lerp(w0, rv[0], eio(u * 1.4)), y: lerp(580, rv[1], eio(u * 1.4)), z: lerp(.86, 1.5, eio(u * 1.3)) }; break; }
+    case 'low': { const f = who && who.id !== 'B' ? who : chars.M || pick(); cam = { x: f.x + 90, y: f.y - 150, z: 2.3 }; break; }
+  }
+  const sh2 = shake(t, .9); cam.x += sh2[0] / cam.z; cam.y += sh2[1] / cam.z; cam.z *= 1 + .035 * u; return cam;
+}
+// ---------- 4. per-set options (time-driven) ----------
+function setOpts(sh, set, t) {
+  const S = SC[sh.si], o = { t };
+  const o2 = (S.id === 'sun' || S.id === 'rest') && set === 'street'; if (set === 'street') { o.variant = S.id === 'rest' ? 'school' : null; if (S.id === 'rest') o.ruinX = 2000; o.tod = 'day'; }
+  if (set === 'underpass') { const tD = mark(S, /cloud slides/), tH = mark(S, /Every pale head turns/); o.dark = clamp((t - tD) / .5); o.alert = clamp((t - tH) / 1.4); }
+  if (set === 'depot') o.sun = eio(clamp((t - S.start) / S.dur)) * .9 + .05;
+  if (set === 'stadium') { o.tod = S.id === 'dusk' ? (t > mark(S, /blaze on/) ? 'night' : 'dusk') : S.id === 'end' ? 'night' : 'day'; const tG = mark(S, /Chains rattle/); o.gate = S.id === 'haven' ? eio(clamp((t - tG + 1.5) / 2.5)) : 1; o.edge = false; }
+  if (set === 'field') { o.night = ['night', 'signal', 'dusk'].includes(S.id) ? 1 : 0; o.edge = S.id === 'signal' || S.id === 'dusk'; }
+  if (set === 'infirmary') o.night = S.id === 'night' ? .6 : 0;
+  if (set === 'gen') { o.low = 1; }
+  if (set === 'basement') o.dawn = S.id === 'wake' ? clamp(.5 + (t - S.start) / 20) : .8;
+  return o;
+}
+// ---------- 5. drawing a shot ----------
+const MOODC = { ominous: '#e8483f', panic: '#e8483f', tense: '#e8483f', calm: '#f2b14a', warm: '#f2b14a', glad: '#f2b14a', whisper: '#5fd4c8', weak: '#5fd4c8' };
+function drawChars(c, sh, t, cam) {
+  const S = SC[sh.si], set = setAt(S, t), L = lineAt(S, t); const list = [];
+  for (const id in S.chars) list.push(charState(sh.si, id, t));
+  list.sort((a, b) => a.y - b.y || a.x - b.x);
+  layer(c, cam, 1, () => {
+    const extras = extrasFor(sh, S, set, t);
+    for (const e of extras.behind) paleFig(c, e);
+    for (const q of list) {
+      const talk = L && SPEAKER[L.w] === q.id ? (() => { const w = L.words.find(w => t >= w.s - .03 && t <= w.e + .05); return w ? .45 + .55 * Math.abs(Math.sin(t * 21)) : 0; })() : 0;
+      const mood = L && SPEAKER[L.w] === q.id ? L.mood : '', face = { eye: mood === 'panic' ? 'wide' : 'normal', brow: mood === 'panic' ? .9 : mood === 'tense' ? .45 : mood === 'weak' ? -.5 : 0, mouth: mood === 'glad' ? 'smile' : mood === 'weak' ? 'frown' : 'flat', look: [.6, 0] };
+      if (q.id === 'B') { biscuit(c, { x: q.x, y: q.y, s: q.s, t, pose: q.pose === 'push' ? 'walk' : q.pose, flip: q.flip, wag: q.pose === 'stand' || q.pose === 'sit' ? 8 : 14, eye: mood === 'panic' ? 'wide' : '' }); continue; }
+      const sick = q.id === 'T' && sickAt(S);
+      const pose = q.pose === 'push' ? 'push' : q.pose;
+      human(c, { kind: KIND[q.id], id: q.id, x: q.x, y: q.y, s: q.s, t, pose, flip: q.flip, ph: q.ph, talk, face, sick, sleep: q.pose === 'lie' && q.id === 'T', pack: q.id === 'M' && packAt(S, t), cane: q.id === 'O', torn: q.id === 'O' && tornAt(sh.si, t), slump: q.pose === 'sit' && (q.id === 'T' && sick) });
+      if (q.pose === 'push') cartW(c, q.x, q.y, q.s, q.flip, cartCans(S, t), q.ph);
+    }
+    for (const e of extras.front) paleFig(c, e);
+  });
+}
+function sickAt(S) { return !['dusk', 'night', 'signal'].includes(S.id); }
+function packAt(S, t) { return !(S.id === 'wake') && !(S.id === 'radio' && t < mark(S, /packs the bag/)); }
+function tornAt(si, t) { const ui = SC.findIndex(s => s.id === 'under'); if (si > ui) return true; if (si < ui) return false; return t > mark(SC[ui], /Not the cardigan/); }
+function cartCans(S, t) { if (S.id !== 'depot') return 0; const tt = mark(S, /Six cans/); const n = Math.floor((t - mark(S, /One can/)) / 1.6) + 1; return t > mark(S, /One can/) ? clamp(n, 0, 6) : 0; }
+function cartW(c, x, y, s, flip, n, ph) {
+  c.save(); c.translate(x, y); c.scale(s * flip, s);
+  cap(c, .33, -.36, .5, -.2, .022, '#5a5e64'); rr(c, .46, -.2, .64, .04, .012); fl(c, '#6a5a4a'); rr(c, .46, -.2, .02, .1, .005); fl(c, '#4a4a50'); rr(c, 1.08, -.26, .02, .1, .005); fl(c, '#4a4a50');
+  for (const wx of [.6, .96]) { circ(c, wx, -.066, .066); fl(c, '#2b2b32'); circ(c, wx, -.066, .028); fl(c, '#8a8e94'); }
+  for (let i = 0; i < n; i++) { const jx = .5 + (i % 3) * .19, jy = -.2 - Math.floor(i / 3) * .16; rr(c, jx, jy - .16, .15, .16, .02); fl(c, '#c8412d'); rr(c, jx + .035, jy - .2, .07, .04, .01); fl(c, '#8a2a1e'); }
+  c.restore();
+}
+function extrasFor(sh, S, set, t) {
+  const R = { behind: [], front: [] }, id = S.id;
+  if (id === 'under' && t > mark(S, /Every pale head turns/) && t < S.start + S.dur - 2) { // the horde: rises, then chases at the party's speed
+    const tR = mark(S, /Pale rise from the dark/), lead = charStateRaw(sh.si, 'M', t); if (t > tR - .3 && lead) for (let i = 0; i < 14; i++) { const k = clamp((t - tR + .3) / 1.0); const ex = Math.min(lead.x - 380 - i * 70 - (i % 3) * 40, 4180 - 90 * (i % 5)); R.behind.push({ x: ex, y: 868 + (i % 3) * 8, s: 500, pose: 'run', shade: true, seed: i, flip: 1, t, alpha: k }); }
+  }
+  if (id === 'depot') {
+    const tUp = mark(S, /pale figure stands up/), tSq = mark(S, /wheel squeals/), tCl = mark(S, /every single pale head turns/);
+    if (t > tUp && t < tCl + 3.5) { const n = t < tSq ? 1 : 5; for (let i = 0; i < n; i++) { const chase = t > tSq && t < tCl; const tank = 3300; let ex = chase ? lerp(2100 + i * 80, 2900 + i * 90, clamp((t - tSq) / 8)) : t > tCl ? lerp(2900 + i * 90, tank - 100 + i * 40, clamp((t - tCl) / 2.5)) : 2100; R.behind.push({ x: ex, y: 900, s: 500, pose: chase || t > tCl ? 'run' : 'stand', shade: true, seed: i + 3, flip: t > tCl ? 1 : (chase ? -1 : -1), t }); } }
+  }
+  return R;
+}
+function drawShot(c, sh, t) {
+  c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.shadowColor = 'transparent'; c.filter = 'none';
+  const S = SC[sh.si];
+  if (sh.special) return drawSpecial(c, sh, t);
+  if (sh.insert) { const L = lineAt(S, t) || S.lines[sh.li]; drawInsert(c, sh.insert, t - sh.t0, t, { active: true, top: S.set === 'basement' ? '#3a3026' : '#2a2f3e' }); return; }
+  const set = setAt(S, t), so = SETS[set] || SETS.street, cam = camFor(sh, t); window.CURCAM = { x: cam.x, y: cam.y, z: cam.z, cam: sh.cam, set };
+  so.draw(c, t, cam, setOpts(sh, set, t)); drawChars(c, sh, t, cam);
+  if (S.id === 'under' || set === 'gen' || set === 'radioroom') { /* ambient darkening handled by sets */ }
+  if (set === 'basement' || set === 'infirmary' || set === 'gen' || set === 'radioroom') glow(c, 960, 540, 1500, 'rgba(255,200,120,A)', 0);
+  const ph = sceneMood(S); if (ph) { c.fillStyle = ph; c.fillRect(0, 0, W, H); }
+}
+function sceneMood(S) { return S.mood === 'ominous' ? 'rgba(20,10,30,.12)' : null; }
+// ---------- special scenes: hook, title, end ----------
+function drawSpecial(c, sh, t) {
+  const S = SC[sh.si], lt = t - S.start, p = lt / S.dur;
+  if (sh.special === 'hook') return drawHook(c, p, lt, S);
+  if (sh.special === 'title') {
+    vgrad(c, 0, 0, W, H, [[0, '#10152e'], [1, '#2a1f33']]); const R = rng(4); for (let i = 0; i < 80; i++) { c.fillStyle = `rgba(255,255,255,${.1 + R() * .4})`; c.fillRect(R() * W, R() * 520, 3, 3); }
+    c.fillStyle = '#0a0c18'; skyBuildingsSil(c); glow(c, 960, 640, 900, GL_AMBER, .3 * Math.min(1, lt / .5));
+    c.save(); c.globalAlpha = clamp(lt / .3); label(c, 'MITTS SURVIVES', 960, 370, 54, '#e8483f', 'center'); c.restore();
+    const k = bo((lt - .15) / .4); c.save(); c.translate(960, 560); c.scale(k, k); label(c, 'THE HAVEN', 0, 0, 230, '#fff', 'center'); c.restore();
+    c.save(); c.globalAlpha = clamp((lt - .7) / .4); rr(c, 740, 700, 440, 100, 50); fl(c, 'rgba(10,12,24,.8)'); label(c, 'DAY TWO', 960, 752, 62, '#f2b14a', 'center'); c.restore(); return;
+  }
+  if (sh.special === 'end') { // night stadium, a lone pale figure watching the mast, then the sign-off
+    const cam = { x: 1500, y: 540, z: 1.06 + lt * .004 }; SETS.stadium.draw(c, t, cam, { tod: 'night', gate: 1 });
+    layer(c, cam, 1, () => { paleFig(c, { x: 560, y: 900, s: 500, pose: 'stand', shade: true, seed: 3, flip: 1, t }); glow(c, 560, 700, 220, GL_WHITE, .2); });
+    c.fillStyle = 'rgba(8,10,22,.6)'; c.fillRect(0, 0, W, H);
+    const a = clamp((lt - .5) / .6); c.save(); c.globalAlpha = a; label(c, 'WHAT HAPPENS NEXT?', 960, 330, 96, '#fff', 'center'); c.restore();
+    c.save(); c.globalAlpha = clamp((lt - 1.5) / .6); label(c, 'THE ROAD TO THE SEA', 960, 450, 70, '#f2b14a', 'center'); c.restore();
+    const k2 = bo((lt - 2.6) / .5); c.save(); c.translate(960, 640); c.scale(k2, k2); rr(c, -420, -60, 840, 120, 60); fl(c, '#e8483f'); label(c, 'SUBSCRIBE  ·  @mitts_survives', 0, 4, 46, '#fff', 'center'); c.restore();
+    c.save(); c.globalAlpha = clamp((lt - 3.6) / .6); label(c, 'NEW MITTS SURVIVES EVERY WEEK', 960, 780, 40, '#cfd6ec', 'center'); c.restore();
+  }
+}
+function skyBuildingsSil(c) { const R = rng(31); let x = -40; while (x < W) { const bw = 80 + R() * 120, bh = 160 + R() * 300; c.fillStyle = '#0a0c18'; c.fillRect(x, 900 - bh, bw, bh + 200); for (let wy = 900 - bh + 20; wy < 880; wy += 36) for (let wx = x + 12; wx < x + bw - 16; wx += 28) if (R() < .22) { c.fillStyle = '#e9a95a'; c.fillRect(wx, wy, 12, 18); } x += bw + 4; } }
+function drawHook(c, p, lt, S) { // dusk skyline: tilt up the burning tower, find one lit window, zoom through it
+  const tilt = eio(p / .76), oy = lerp(520, 0, tilt), z = Math.exp(Math.log(34) * ei((p - .78) / .22));
+  vgrad(c, 0, 0, W, H, [[0, '#12183a'], [.5, '#44304f'], [.82, '#c2693c'], [1, '#e8994e']]); const R0 = rng(5); for (let i = 0; i < 90; i++) { c.fillStyle = `rgba(255,255,255,${.15 + R0() * .35})`; c.fillRect(R0() * W, R0() * 600, 3, 3); }
+  const L = (d, fn) => { c.save(); c.translate(960, 540 + oy * d); const sc = 1 + (z - 1) * d; c.scale(sc, sc); c.translate(-960, 0); fn(); c.restore(); };
+  L(.25, () => { const R = rng(11); for (let i = 0; i < 26; i++) { const bx = -300 + i * 120, bh = 400 + R() * 800; c.fillStyle = mix('#4b4670', '#c2693c', .25); c.fillRect(bx, 350 - bh, 105, bh + 500); } });
+  L(.55, () => { const R = rng(21); for (let i = 0; i < 14; i++) { const bx = -300 + i * 170 + R() * 40, bw = 140 + R() * 50, bh = 600 + R() * 900; c.fillStyle = '#242a47'; c.fillRect(bx, 330 - bh, bw, bh + 700); for (let wy = 330 - bh + 30; wy < 330; wy += 44) for (let wx = bx + 14; wx < bx + bw - 20; wx += 34) if (R() < .38) { c.fillStyle = R() < .8 ? '#e9a95a' : '#f6d089'; c.fillRect(wx, wy, 16, 22); } } });
+  L(1, () => { c.fillStyle = '#161a31'; c.fillRect(786, -2600, 348, 3000); c.fillStyle = '#1d2240'; c.fillRect(786, -2600, 34, 3000); const R = rng(77);
+    for (let j = -30; j <= 6; j++) for (let k = -3; k <= 3; k++) { if (j === 0 && k === 0) continue; const wx = 942 + k * 48, wy = -24 + j * 64, r = R(); if (r < .46) { c.fillStyle = r < .38 ? '#e7a758' : '#f6d089'; c.fillRect(wx, wy, 36, 48); } else if (r < .52) { c.fillStyle = 'rgba(255,170,90,.35)'; c.fillRect(wx, wy, 36, 48); } }
+    c.fillStyle = '#f4b860'; c.fillRect(942, -24, 36, 48); glow(c, 960, 0, 120, GL_AMBER, .5); c.fillStyle = '#6b3a22'; c.fillRect(942, 20, 36, 4); c.fillStyle = '#2a1914'; circ(c, 957, -4, 7); c.fill(); c.fillRect(950, 3, 14, 18); c.fillStyle = '#d6403f'; c.fillRect(950, -8, 14, 3); });
+  c.save(); c.globalAlpha = 1 - clamp((p - .62) / .1); L(1.25, () => { const R = rng(3); c.fillStyle = '#0c0d1c'; for (let i = 0; i < 18; i++) { const bx = -400 + i * 150, bh = 80 + R() * 210; c.fillRect(bx, 130 - bh + 40, 130, bh + 400); } for (const fx of [700, 960, 1300, 420, 1500]) { const f2 = Math.sin(lt * 9 + fx) * .08; c.save(); c.translate(fx, 110); c.scale(1 + f2, 1 - f2); c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(-80, -40, -40, -130, 0, -190); c.bezierCurveTo(30, -120, 85, -60, 0, 0); fl(c, '#f08a2c'); c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(-42, -20, -20, -75, 0, -105); c.bezierCurveTo(16, -66, 46, -30, 0, 0); fl(c, '#ffd166'); c.restore(); glow(c, fx, 30, 420, GL_AMBER, .28); } }); c.restore();
+  if (z > 6) { c.fillStyle = '#f4b860'; c.globalAlpha = clamp((z - 6) / 24); c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
+}
+// ---------- 6. transitions ----------
+function tunnel(c, p, dt) { c.fillStyle = '#0a1224'; c.fillRect(0, 0, W, H); const spin = dt * 5, zin = 1 + ei((dt - .1) / .3) * 2.2;
+  for (let i = 14; i >= 0; i--) { const u = ((i / 15) + dt * 1.6) % 1, sz = (60 + Math.pow(u, 2.3) * 2500) * zin, a = .5 + .5 * u; c.save(); c.translate(960, 540); c.rotate(spin + i * .32 - u * 1.4); rr(c, -sz / 2, -sz / 2, sz, sz, sz * .16); c.lineWidth = Math.max(3, sz * .05); c.strokeStyle = i % 2 ? `rgba(232,72,63,${a})` : `rgba(80,120,190,${a * .8})`; c.stroke(); c.restore(); } }
+function composeTransition(sh, t, i) {
+  const dt = t - sh.t0, tr = sh.trans; let img = A; // A holds the new shot
+  const out = X; out.setTransform(1, 0, 0, 1, 0, 0);
+  const D = { iris: .75, blackiris: .85, tunnel: .85, slam: .3, white: .8, black: .9, amber: .6, fade: .8, zoomout: .9, whip: .22, punch: .16, cut: 0 }[tr] || 0;
+  if (!D || dt >= D) { out.drawImage(A.canvas, 0, 0); return; }
+  if (tr === 'iris' || tr === 'blackiris') { const t0 = tr === 'blackiris' ? .2 : 0, k = eo((dt - t0) / .5); out.fillStyle = '#000'; out.fillRect(0, 0, W, H); if (k > 0) { out.save(); out.beginPath(); out.arc(960, 540, k * 1250, 0, 7); out.clip(); out.drawImage(A.canvas, 0, 0); out.restore(); } }
+  else if (tr === 'tunnel') { out.save(); tunnel(out, 0, dt); out.restore(); const k = eo((dt - .38) / .4); if (k > 0) { out.save(); out.beginPath(); out.arc(960, 540, k * 1250, 0, 7); out.clip(); out.drawImage(A.canvas, 0, 0); out.restore(); } }
+  else if (tr === 'slam') { const k = 1 + (1 - clamp(dt / .18)) * .3; out.save(); out.translate(960, 540); out.scale(k, k); out.translate(-960, -540); out.drawImage(A.canvas, 0, 0); out.restore(); out.fillStyle = `rgba(255,255,255,${.7 * (1 - clamp(dt / .14))})`; out.fillRect(0, 0, W, H); }
+  else if (tr === 'punch') { const k = 1 + (1 - clamp(dt / .14)) * .1; out.save(); out.translate(960, 540); out.scale(k, k); out.translate(-960, -540); out.drawImage(A.canvas, 0, 0); out.restore(); }
+  else if (tr === 'white' || tr === 'amber' || tr === 'black' || tr === 'fade') { out.drawImage(A.canvas, 0, 0); const a = 1 - clamp(dt / D); out.fillStyle = tr === 'white' ? `rgba(255,252,236,${a})` : tr === 'amber' ? `rgba(244,184,96,${a})` : `rgba(0,0,0,${a})`; out.fillRect(0, 0, W, H); }
+  else if (tr === 'zoomout') { const k = 1 + (1 - eo(dt / D)) * .35; out.save(); out.translate(960, 540); out.scale(k, k); out.translate(-960, -540); out.drawImage(A.canvas, 0, 0); out.restore(); out.fillStyle = `rgba(0,0,0,${1 - clamp(dt / .6)})`; out.fillRect(0, 0, W, H); }
+  else if (tr === 'whip') { // previous shot slides out to the left with motion blur, new one comes in from the right
+    const prev = SHOTS[i - 1]; if (!prev) { out.drawImage(A.canvas, 0, 0); return; } drawShot(B2, prev, prev.t1 - 1e-3); const p = eio(dt / D); out.fillStyle = '#000'; out.fillRect(0, 0, W, H);
+    for (let k = 0; k < 6; k++) { out.globalAlpha = 1 / (k + 1); const off = (k - 2.5) * 26 * p; out.drawImage(bufB, -p * W + off, 0); out.drawImage(A.canvas, (1 - p) * W + off, 0); } out.globalAlpha = 1; }
+}
+// ---------- 7. captions + HUD ----------
+const CHUNKS = (() => { const ch = []; SC.forEach(S => S.lines.forEach(L => { let cur = null; (L.words || []).forEach((w, i) => { const prev = L.words[i - 1];
+  const brk = !cur || cur.words.length >= 4 || (cur.text + ' ' + w.w).length > 26 || (prev && /[,.;:!?—-]$/.test(prev.w)); if (brk) { cur = { words: [w], text: w.w, s: w.s, e: w.e, who: L.w, mood: L.mood, line: L }; ch.push(cur); } else { cur.words.push(w); cur.text += ' ' + w.w; cur.e = w.e; } }); })); ch.forEach((c, i) => { const n = ch[i + 1]; c.e = n && n.s - c.e < .7 ? n.s : Math.min(c.e + .35, n ? n.s : 1e9); }); return ch; })();
+const capText = s => s.toLowerCase().replace(/[-–—]/g, ' ').replace(/[^\p{L}\p{N}%' ?]/gu, '').replace(/\s+/g, ' ').trim();
+const KEYS = new Set('sun sunrise shadows shadow dark light lights names fuel generator pale radio haven infected medicine alive run now silence silent harbor sea listening names flare noise cloud gone'.split(' '));
+const WHO = { M: '#fff4d6', T: '#cfe3f5', O: '#ffd0da', P: '#bff0ea', R: '#bff0ea', H: '#bff0ea' };
+function drawCaption(c, t) {
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); const gg = c.createLinearGradient(0, 780, 0, 1080); gg.addColorStop(0, 'rgba(6,8,18,0)'); gg.addColorStop(1, 'rgba(6,8,18,.5)'); c.fillStyle = gg; c.fillRect(0, 780, W, 300); c.restore();
+  const ck = CHUNKS.find(q => t >= q.s - .03 && t < q.e); if (!ck) return; if (ck.line.card && false) return;
+  const k = bo((t - ck.s) / .14), dlg = ck.who !== 'N', words = capText(ck.text).split(' '), col = MOODC[ck.mood] || '#f2b14a';
+  let keyI = words.findIndex(w => KEYS.has(w)); if (keyI < 0 && !dlg && words.length > 1) keyI = -1;
+  c.save(); c.translate(960, 950 + (1 - clamp(k)) * 14); c.scale(.85 + .15 * clamp(k), .85 + .15 * clamp(k)); c.font = '700 64px Poppins'; c.textBaseline = 'middle'; c.textAlign = 'left';
+  const ws = words.map((w, i) => (dlg && i === 0 ? '“' : '') + w + (dlg && i === words.length - 1 ? '”' : '')), widths = ws.map(w => c.measureText(w + ' ').width), tot = widths.reduce((a, b) => a + b, 0) + (keyI >= 0 ? 36 : 0);
+  let x = -tot / 2; ws.forEach((w, i) => { const wd = c.measureText(w).width, key = i === keyI; if (key) { x += 18; rr(c, x - 18, -50, wd + 36, 100, 28); fl(c, col); }
+    c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = key ? 0 : 20; c.shadowOffsetY = key ? 0 : 5; c.fillStyle = key ? (col === '#f2b14a' ? '#1b1b24' : col === '#5fd4c8' ? '#0f2a2a' : '#fff') : (dlg ? WHO[ck.who] || '#fff' : '#fff'); c.font = `${dlg ? 'italic ' : ''}700 64px Poppins`; c.fillText(w, x, 4); c.shadowColor = 'transparent'; x += widths[i] + (key ? 18 : 0); });
+  c.restore();
+}
+function clockText(S, t) { const a = clockMin(S.clock[0]), b = clockMin(S.clock[1]), m = Math.round(lerp(a, b, clamp((t - S.start) / S.dur))); const h = Math.floor(m / 60) % 24, mm = m % 60, ap = h >= 12 ? 'PM' : 'AM'; return `DAY 2 · ${((h + 11) % 12) + 1}:${String(mm).padStart(2, '0')} ${ap}`; }
+function drawHUD(c, t, S) { if (S.id === 'title' || S.id === 'end') return; c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+  rr(c, 56, 44, 470, 56, 28); fl(c, '#e8483f'); c.fillStyle = '#fff'; c.font = '700 26px Poppins'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('MITTS SURVIVES · THE HAVEN', 291, 74);
+  rr(c, 56, 112, 340, 50, 25); fl(c, 'rgba(14,16,28,.8)'); circ(c, 92, 137, 9); fl(c, (Math.floor(t * 2) % 2) ? '#ff5a4a' : '#7a2a24'); c.fillStyle = '#fff'; c.font = '700 24px Poppins'; c.textAlign = 'left'; c.fillText(clockText(S, t), 114, 139); c.restore(); }
+// ---------- 8. frame ----------
+const grain = document.createElement('canvas'); grain.width = grain.height = 256; (() => { const g = grain.getContext('2d'), id = g.createImageData(256, 256), R = rng(5); for (let i = 0; i < id.data.length; i += 4) { const v = 128 + (R() - .5) * 150; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } g.putImageData(id, 0, 0); })();
+function renderFrame(f) {
+  const t = Math.min(f / FPS, DUR - 1e-3); let i = SHOTS.findIndex(s => t >= s.t0 && t < s.t1); if (i < 0) i = SHOTS.length - 1; const sh = SHOTS[i], S = SC[sh.si];
+  drawShot(A, sh, t);
+  // info card over the shot
+  if (!sh.special) { for (const L of S.lines) if (L.card) { const nxt = S.lines[L.idx + 1], end = Math.min(L.end + .85, nxt ? nxt.start - .05 : S.start + S.dur); if (t >= L.start && t < end) { A.setTransform(1, 0, 0, 1, 0, 0); if (L.card === 'haven') drawSplash(A, t - L.start, 'HAVEN', end - L.start); else drawCard(A, L.card, t - L.start, end - L.start); } } }
+  composeTransition(sh, t, i); X.setTransform(1, 0, 0, 1, 0, 0);
+  const v = X.createRadialGradient(960, 540, 560, 960, 540, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(6,6,16,.4)'); X.fillStyle = v; X.fillRect(0, 0, W, H);
+  X.save(); X.globalCompositeOperation = 'overlay'; X.globalAlpha = .07; X.translate((f * 37) % 256, (f * 91) % 256); X.fillStyle = X.createPattern(grain, 'repeat'); X.fillRect(-256, -256, W + 512, H + 512); X.restore();
+  drawHUD(X, t, S); drawCaption(X, t);
+}
+function drawSplash(c, p, name, dur) { const k = bo(p / .4), out = clamp((dur - p) / .3); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = `rgba(6,8,18,${.55 * Math.min(clamp(p / .3), out)})`; c.fillRect(0, 0, W, H); c.translate(960, 480); c.rotate(-.04); c.scale(k, k); c.globalAlpha = out; label(c, name, 0, 0, 260, '#fff', 'center'); label(c, 'POPULATION 400', 0, 150, 60, '#f2b14a', 'center'); c.restore(); }
+window.renderFrame = renderFrame; window.TOTAL_FRAMES = TOTAL_FRAMES; window.grab = (q = .93) => cv.toDataURL('image/jpeg', q);
+window.READY = document.fonts.load('700 40px Poppins').then(() => document.fonts.load('italic 700 40px Poppins'));
