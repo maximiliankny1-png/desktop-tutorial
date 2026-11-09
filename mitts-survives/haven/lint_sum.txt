@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/user/desktop-tutorial/mitts-survives/haven/lint.py", line 5, in <module>
+    d = json.load(open(sys.argv[1])); bad = []
+                       ~~~~~~~~^^^
+IndexError: list index out of range

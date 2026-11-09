@@ -64,10 +64,10 @@ scene("radio", "basement", "The radio", ("7:14", "7:48"), "tense", [
     L("N", "His forehead is on fire.", "tense", cam="close T"),
     L("M", "Okay. Okay okay okay. Think, Mitts.", "tense", cam="close M"),
     L("M", "A rule is a good thing. But I'm not letting somebody die for a rule.", "tense", cam="two O"),
-    L("N", "Mrs. Okafor looks at him for a long, long time. Then she picks up her cane.", "calm", cam="close O", act="O:walk 1380"),
+    L("N", "Mrs. Okafor looks at him for a long, long time. Then she picks up her cane.", "calm", cam="close O", act="O:walk 1290"),
     L("O", "Then we do this my way. Daylight only. Nobody talks. We walk where the sun walks. And when I say run, you don't ask why.", "tense", cam="close O"),
     L("M", "Deal.", "tense", cam="close M"),
-    L("N", "Mitts packs the bag in under a minute. The radio stays off. The mittens stay on.", "calm", cam="wide", act="M:walk 1450; B:walk 1300"),
+    L("N", "Mitts packs the bag in under a minute. The radio stays off. The mittens stay on.", "calm", cam="wide", act="M:walk 1450; B:walk 1300; O:walk 1710"),
     L("-", "", "calm", cam="wide", hold=2.2),
 ], cast={"M": (800, "stand"), "B": (950, "stand"), "T": (1560, "sit"), "O": (1130, "stand")})
 
@@ -122,7 +122,7 @@ scene("under", "underpass", "Under the highway", ("9:40", "10:20"), "ominous", [
     L("O", "Light to light. Never stand in the dark any longer than you have to.", "whisper", cam="close O"),
     L("N", "And between those pillars of light, Mitts sees them. Hundreds of pale shapes, sitting along the walls. Asleep.", "ominous", cam="reveal"),
     L("T", "There's so many.", "whisper", cam="close T"),
-    L("N", "Mitts takes his first step, and his shoe scrapes the gravel.", "tense", cam="low", act="M:walk 700"),
+    L("N", "Mitts takes his first step, and his shoe scrapes the gravel.", "tense", cam="low", act="M:walk 540"),
     L("N", "A hundred metres away, a pale head tilts, just a little. They hear everything.", "ominous", cam="shadows", card="noise"),
     L("N", "Mrs. Okafor tears a strip off her best cardigan, and wraps it around his shoe. It's the saddest sound Mitts has ever heard.", "warm", cam="two O", act="O:crouch"),
     L("N", "Light. Dark. Light. Dark. One soft step at a time.", "tense", cam="follow M", act="M:walk 1900; T:walk 1650; O:walk 2160; B:walk 2010"),
@@ -175,7 +175,7 @@ scene("haven", "stadium", "Haven", ("11:30", "12:41"), "calm", [
 scene("bedside", "infirmary", "The bedside", ("12:45", "13:10"), "calm", [
     L("N", "Hours pass. When Theo opens his eyes, the first thing he sees is a ceiling. A real ceiling, with a real light, and nothing breathing in the dark.", "calm", cam="wide"),
     L("T", "Am I dead? Because the bed is really nice.", "weak", cam="close T"),
-    L("M", "Not even a little. You slept for six hours, and you snored the whole time.", "glad", cam="close M"),
+    L("M", "Not even a little. You slept for six hours, and you snored the whole time.", "glad", cam="close M", act="B:sit 1740"),
     L("T", "Six weeks in a cave, and you tell me I snore.", "weak", cam="close T"),
     L("N", "Biscuit climbs onto the blanket, turns around three times, and lies down on Theo's good leg. Theo doesn't push him away.", "warm", cam="two T"),
     L("T", "Mitts. Back in the cave, when I said I didn't remember how I got in there.", "weak", cam="close T"),
