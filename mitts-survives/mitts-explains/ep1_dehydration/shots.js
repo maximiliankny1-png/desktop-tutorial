@@ -262,7 +262,7 @@ DRAW.filter = (ctx, lt, t, S) => {
   popAt(ctx, 930, 1560, pk(l, .1), c => pot(c, 0, 0, .75, t));
   mitts(ctx, { x: MX, t, pose: P.point(1.6), face: { look: [.6, .2] } });
   ui(ctx);
-  popAt(ctx, RX, 420, pk(l, .3), c => text(c, 'THEN BOIL IT', 0, 0, 82, RED, '#000', 0));
+  popAt(ctx, RX, 420, pk(l, .3), c => text(c, 'THEN BOIL IT', -40, 0, 66, RED, '#000', 0));
   popAt(ctx, RX, 620, pk(l, Wt(S, /germs/i) - a6 - .1), c => { card(c, 0, 0, 430, 120, '#fff'); label(c, 'kills the germs', 0, 6, 44); });
 };
 // =========== OUTRO ===========
