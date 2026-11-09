@@ -28,27 +28,40 @@ window.TIP_END = { fix: () => SCN('fix').start + Lt(SCN('fix'), 2) };
 
 // =========== HOOK: close-up face -> zoom out ===========
 DRAW.hook = (ctx, lt, t, S) => {
-  const a1 = Lt(S, 1), a2 = Lt(S, 2);
-  camK(ctx, lt, [[0, FACE], [a1 - .05, [560, 1140, 2.5]], [a1 - .05 + ZT, BIG_L], [S.dur, [666, 1250, 1.6]]]);
-  studio(ctx, t, lt > a2 ? { bg: mixC('#FFF5C8', '#FFD2C2', fi(lt, a2, .5)) } : {});
-  const lvl = lt < a1 ? .6 * fi(lt, .4, 1.2) : lt < a2 ? lerp(.6, .55, fi(lt, a1 + .4, .8)) : lerp(.55, .38, fi(lt, a2 + .2, 1));
-  const worried = lt > a1 + .3;
-  mittsW(ctx, { x: MX, t, pose: lt < a1 ? P.stand : lt < a2 ? P.explain(t) : P.stand, face: { eye: lt > a2 ? 'wide' : 'normal', look: lt < a1 ? [.7, .1] : [.6, -.3], sweat: lt > a2 ? 1 : 0, browAng: worried ? .25 : 0 }, rest: worried ? 'wobble' : 'smile' }, lvl, t);
-  if (lt > a2) { burstDrops(ctx, HEAD[0], HEAD[1] - 60, lt - a2 - .1, 16, 3); burstDrops(ctx, CHEST[0], CHEST[1], lt - a2 - .25, 12, 5); }
+  // L0 the question over a glossy hero drop, which bursts on the last word -> match-cut to Mitts's face
+  const a1 = Lt(S, 1), a2 = Lt(S, 2), a3 = Lt(S, 3);
+  if (lt < a1) {
+    camAt(ctx, 540, 960, 1 + lt * .03); studio(ctx, t);
+    ui(ctx); const pop = pk(lt, .05, .45), wob = 1 + Math.sin(lt * 7) * .03, burstAt = a1 - .35;
+    for (let i = 0; i < 6; i++) { const a = i * TAU / 6 + t * .4; sparkle(ctx, 540 + Math.cos(a) * 330, 900 + Math.sin(a) * 330, 26 * pop, t + i, '#7cc8ff'); }
+    if (lt < burstAt) { ctx.save(); ctx.translate(540, 900); ctx.scale(pop * wob, pop / wob); glossyDrop(ctx, 0, 0, 190, t, { mood: lt > burstAt - .6 ? 'worried' : 'o' }); ctx.restore(); }
+    burstDrops(ctx, 540, 860, (lt - burstAt) * 1.1, 30, 9, '#4fb6f2', 900, 26);
+    const qk = pk(lt, .15, .4); ctx.save(); ctx.globalAlpha = clamp(qk);
+    text(ctx, 'What happens when', 540, 470, 64, '#2b2a4a', '#000', 0); ctx.restore();
+    popAt(ctx, 540, 570, pk(lt, .35, .4), c => text(c, "you're dehydrating?", 0, 0, 84, '#1d7fd6', '#000', 0));
+    return;
+  }
+  const l = lt - a1;
+  camK(ctx, lt, [[a1, FACE], [a2 - .05, [540, 1090, 2.5]], [a2 - .05 + ZT, BIG_L], [S.dur, [666, 1250, 1.6]]]);
+  studio(ctx, t, lt > a3 ? { bg: mixC(PALE, '#FFD2C2', fi(lt, a3, .5)) } : {});
+  const lvl = lt < a2 ? .6 * fi(l, .2, 1.0) : lt < a3 ? lerp(.6, .55, fi(lt, a2 + .4, .8)) : lerp(.55, .38, fi(lt, a3 + .2, 1));
+  const worried = lt > a2 + .3;
+  mittsW(ctx, { x: MX, t, pose: lt < a2 ? P.stand : lt < a3 ? P.explain(t) : P.stand, face: { eye: lt > a3 ? 'wide' : 'normal', look: lt < a2 ? [0, 0] : [.6, -.3], sweat: lt > a3 ? 1 : 0, browAng: worried ? .25 : 0 }, rest: worried ? 'wobble' : 'smile' }, lvl, t);
+  if (lt > a3) { burstDrops(ctx, HEAD[0], HEAD[1] - 60, lt - a3 - .1, 16, 3); burstDrops(ctx, CHEST[0], CHEST[1], lt - a3 - .25, 12, 5); }
   const hs = toScr(ctx, [HEAD[0] + 60, HEAD[1] - 60]); ui(ctx);
-  if (lt < a1) popAt(ctx, 820, 330, pk(lt, .6), c => badge(c, '60% WATER', 0, 0, 52, BLUE));
-  if (lt > a1 && lt < a2 + .2) { const ob = 1 - fi(lt, a2, .2); pointer(ctx, hs[0], hs[1], RX - 60, 600, fi(lt, a1 + .5, .35) * ob); glow(ctx, RX, 560, 220 * ob, 'rgba(255,170,200,.5)'); popAt(ctx, RX, 560, ob * pk(lt, a1 + .45), c => brain(c, 0, 0, 130, 'worried', t)); popAt(ctx, RX, 360, ob * pk(lt, a1 + .7), c => badge(c, '-2%', 0, 0, 64, '#ff9f1c')); }
-  if (lt > a2) popAt(ctx, RX, 560, pk(lt, a2 + .35), c => { c.rotate(-.05); badge(c, '-10%', 0, 0, 120, RED); });
+  if (lt < a2) popAt(ctx, 820, 330, pk(l, .4), c => { text(c, '60%', 0, 0, 110, '#1d7fd6', '#000', 0); text(c, 'water', 0, 70, 40, '#5a6a86', '#000', 0); });
+  if (lt > a2 && lt < a3 + .2) { const ob = 1 - fi(lt, a3, .2); pointer(ctx, hs[0], hs[1], RX - 60, 600, fi(lt, a2 + .5, .35) * ob); glow(ctx, RX, 560, 220 * ob, 'rgba(255,170,200,.5)'); popAt(ctx, RX, 560, ob * pk(lt, a2 + .45), c => brain(c, 0, 0, 130, 'worried', t)); popAt(ctx, RX, 360, ob * pk(lt, a2 + .7), c => text(c, '-2%', 0, 0, 90, '#ff8a1c', '#000', 0)); }
+  if (lt > a3) { glow(ctx, RX, 560, 260, 'rgba(255,90,90,.35)'); popAt(ctx, RX, 560, pk(lt, a3 + .35), c => { c.rotate(-.05); text(c, '-10%', 0, 0, 150, '#E8333A', '#000', 0); }); }
 };
 // =========== TITLE ===========
 DRAW.title = (ctx, lt, t) => {
   camAt(ctx, 540, 960, 1 + lt * .02); studio(ctx, t);
-  for (let i = 0; i < 9; i++) { const R = rng(i + 3); drop(ctx, R() * 1080, ((lt * (300 + R() * 300) + R() * 1900) % 2100) - 150, 22 + R() * 14, '#8fd3f7'); }
-  popAt(ctx, 540, 560, pk(lt, .1), c => badge(c, 'MITTS EXPLAINS', 0, 0, 50, YEL, INK));
-  popAt(ctx, 540, 740, pk(lt, .3), c => text(c, 'WHAT HAPPENS', 0, 0, 96, '#fff', INK, 16));
-  popAt(ctx, 540, 860, pk(lt, .42), c => text(c, 'WHEN YOU', 0, 0, 96, '#fff', INK, 16));
-  popAt(ctx, 540, 1010, pk(lt, .55), c => { c.rotate(-.03); text(c, 'DEHYDRATE', 0, 0, 132, YEL, INK, 20); });
-  popAt(ctx, 540, 1560, pk(lt, .7), c => drop(c, 0, 0, 110, '#5cc0f2', { mood: 'sad' }, t));
+  for (let i = 0; i < 9; i++) { const R = rng(i + 3); drop(ctx, R() * 1080, ((lt * (300 + R() * 300) + R() * 1900) % 2100) - 150, 18 + R() * 12, '#8fd3f7'); }
+  ui(ctx);
+  popAt(ctx, 540, 640, pk(lt, .1), c => text(c, 'Mitts explains', 0, 0, 46, '#7a8496', '#000', 0));
+  popAt(ctx, 540, 760, pk(lt, .3), c => text(c, 'What happens when', 0, 0, 78, '#2b2a4a', '#000', 0));
+  popAt(ctx, 540, 900, pk(lt, .45), c => text(c, 'you dehydrate', 0, 0, 104, '#1d7fd6', '#000', 0));
+  glossyDrop(ctx, 540, 1300, 120 * pk(lt, .6), t, { mood: 'happy' });
 };
 // =========== INTRO ===========
 DRAW.intro = (ctx, lt, t, S) => {
@@ -76,7 +89,7 @@ DRAW.inside = (ctx, lt, t, S) => {
   const ln = S.lines.findIndex((L, i) => lt >= Lt(S, i) && (i === S.lines.length - 1 || lt < Lt(S, i + 1)));
   mitts(ctx, { x: MX, t, pose: { L: [.45, .15], R: [.45, .15] }, diagram: lt > .5 ? 1 : 0, face: { look: ln > 0 ? [ORG[Math.min(4, ln - 1)][3][0] < 540 ? -.6 : .6, 0] : [0, 0] } });
   const pts = ORG.map(o => toScr(ctx, o[2])); ui(ctx);
-  popAt(ctx, 540, 300, pk(lt, .4), c => badge(c, 'WHERE IS THE WATER?', 0, 0, 46, BLUE));
+  popAt(ctx, 540, 300, pk(lt, .4), c => text(c, 'WHERE IS THE WATER?', 0, 0, 56, BLUE, '#000', 0));
   ORG.forEach(([title, note, , [x1, y1]], i) => {
     const a = Lt(S, i + 1); if (lt < a - .15) return;
     pointer(ctx, pts[i][0], pts[i][1], x1 + (x1 < 540 ? 130 : -130), y1, fi(lt, a - .1, .35));
@@ -103,7 +116,7 @@ DRAW.leak = (ctx, lt, t, S) => {
     tagCard(ctx, 900, 520, pk(lt, wb) * out, 'breathe', null, BLUE, 280);
     tagCard(ctx, 180, 460, pk(lt, ws) * out, 'sweat', null, BLUE, 260);
     popAt(ctx, 180, 1100, pk(lt, wp) * out, c => { card(c, 0, 0, 260, 100, '#fff'); drop(c, -80, 8, 30, '#f2d75a'); label(c, 'pee', 30, 6, 40, '#c58423'); }); }
-  if (lt > a2 && lt < a3 + .2) popAt(ctx, RX, 640, pk(lt, a2 + .3) * (1 - fi(lt, a3, .2)), c => { jug(c, 0, 0, 280, 400, lerp(.95, .3, fi(lt, a2 + .6, a3 - a2 - .6)), '2.5 L'); badge(c, 'EVERY DAY', 0, 280, 44, BLUE); });
+  if (lt > a2 && lt < a3 + .2) popAt(ctx, RX, 640, pk(lt, a2 + .3) * (1 - fi(lt, a3, .2)), c => { jug(c, 0, 0, 280, 400, lerp(.95, .3, fi(lt, a2 + .6, a3 - a2 - .6)), '2.5 L'); text(c, 'EVERY DAY', 0, 280, 54, BLUE, '#000', 0); });
   if (lt > a3) { const k2 = fi(lt, a3 + 1.4, .55); if (k2 < 1) { ctx.save(); const s = lerp(1.8, 1, easeOut(k2)) * pk(lt, a3 + .15); ctx.translate(lerp(RX, 745, k2), lerp(560, 150, k2)); ctx.scale(s, s); ctx.translate(-745, -150); meter(ctx, t, { pct: 100 }); ctx.restore(); } }
 };
 // =========== THIRST ===========
@@ -139,14 +152,14 @@ DRAW.blood = (ctx, lt, t, S) => {
   const bpm = Math.round(lerp(70, 115, fi(lt, a2 + .4, 2))), b = Math.pow(Math.abs(Math.sin(t * Math.PI * bpm / 60)), 8), o2 = 1 - fi(lt, a3, .2);
   if (lt > a2 && lt < a3 + .2) popAt(ctx, CHEST[0] + 5, CHEST[1] - 25, pk(lt, a2 + .1) * o2 * (1 + b * .25), c => heart(c, 0, 0, 52, bpm > 100 ? 'worried' : 'o', t));
   const ch = toScr(ctx, [CHEST[0] + 50, CHEST[1] - 30]); ui(ctx);
-  if (lt < a2 + .2) popAt(ctx, RX, 520, pk(lt, .1) * (1 - fi(lt, a2, .2)), c => { vessel(c, 0, 0, 480, 240, th, t); badge(c, 'BLOOD', -130, -150, 40, RED); chevrons(c, 120, 170, 0, t * (1 - th * .7), '#ff8a8a', 3, 30); });
-  if (lt > a1 && lt < a2 + .2) popAt(ctx, RX, 790, pk(lt, a1 + .3) * (1 - fi(lt, a2, .2)), c => { card(c, 0, 0, 460, 140, '#fff'); label(c, 'less water =', 0, -20, 44); label(c, 'thicker, slower', 0, 32, 44, RED); });
-  if (lt > a2 && lt < a3 + .2) { pointer(ctx, ch[0], ch[1], RX - 120, 640, fi(lt, a2 + .3, .3) * o2); popAt(ctx, RX, 620, pk(lt, a2 + .55) * o2, c => badge(c, `${bpm} BPM`, 0, 0, 64, RED)); }
+  if (lt < a2 + .2) popAt(ctx, RX, 520, pk(lt, .1) * (1 - fi(lt, a2, .2)), c => { vessel(c, 0, 0, 480, 240, th, t); text(c, 'BLOOD', -130, -150, 50, RED, '#000', 0); chevrons(c, 120, 170, 0, t * (1 - th * .7), '#ff8a8a', 3, 30); });
+  if (lt > a1 && lt < a2 + .2) popAt(ctx, RX, 860, pk(lt, a1 + .3) * (1 - fi(lt, a2, .2)), c => { card(c, 0, 0, 460, 140, '#fff'); label(c, 'less water =', 0, -20, 44); label(c, 'thicker, slower', 0, 32, 44, RED); });
+  if (lt > a2 && lt < a3 + .2) { pointer(ctx, ch[0], ch[1], RX - 120, 640, fi(lt, a2 + .3, .3) * o2); popAt(ctx, RX, 620, pk(lt, a2 + .55) * o2, c => text(c, `${bpm} BPM`, 0, 0, 74, RED, '#000', 0)); }
   if (lt > a3) {
     const wo = Wt(S, /overheat/i), wsw = Wt(S, /sweat/i);
     popAt(ctx, 920, 640, pk(lt, wo - .3), c => thermo(c, 0, 160, 340, lerp(.3, .9, fi(lt, wo, 1.2))));
     popAt(ctx, 690, 560, pk(lt, wsw - .1), c => { drop(c, 0, 0, 64, '#5cc0f2'); line(c, -74, -94, 74, 62, 15, RED); });
-    popAt(ctx, 690, 760, pk(lt, wsw + .1), c => badge(c, 'less sweat', 0, 0, 38, BLUE));
+    popAt(ctx, 690, 760, pk(lt, wsw + .1), c => text(c, 'less sweat', 0, 0, 48, BLUE, '#000', 0));
   }
 };
 // =========== KIDNEYS ===========
@@ -158,7 +171,7 @@ DRAW.kidney = (ctx, lt, t, S) => {
   popAt(ctx, BELLY[0] - 10, BELLY[1] - 40, pk(lt, .2), c => { kidney(c, -26 + hug, 0, 26, -1, 'happy', t); kidney(c, 26 - hug, 0, 26, 1, 'happy', t); drop(c, 0, 10, 12, '#5cc0f2'); });
   const kb = toScr(ctx, [BELLY[0] + 30, BELLY[1] - 40]); ui(ctx);
   pointer(ctx, kb[0], kb[1], RX - 160, 900, fi(lt, .45, .3) * (1 - fi(lt, a1, .2)));
-  if (lt < a1 + .2) popAt(ctx, RX, 900, pk(lt, .7) * (1 - fi(lt, a1, .2)), c => badge(c, 'SAVING MODE', 0, 0, 48, YEL, INK));
+  if (lt < a1 + .2) popAt(ctx, RX, 900, pk(lt, .7) * (1 - fi(lt, a1, .2)), c => text(c, 'SAVING MODE', 0, 0, 58, '#2b2a4a', '#000', 0));
   if (lt > a1) { const pale = Wt(S, /pale/i), apple = Wt(S, /apple/i);
     ctx.save(); ctx.translate(RX, 560); ctx.scale(.72, .72); peeChart(ctx, 0, 0, lt - Wt(S, /dark/i) + .2, lt > apple ? 4 : lt > pale ? 0 : null, t); ctx.restore();
     popAt(ctx, RX - 160, 800, pk(lt, pale + .2), c => check(c, 0, 0, 38, true)); popAt(ctx, RX + 160, 800, pk(lt, apple + .2), c => check(c, 0, 0, 38, false)); }
@@ -189,12 +202,12 @@ DRAW.danger = (ctx, lt, t, S) => {
   if (lt > a1 && lt < a2 + .2) { popAt(ctx, BELLY[0] - 10, BELLY[1] - 40, pk(lt, a1 + .2) * o, c => { kidney(c, -26, 0, 26, -1, 'sad', t); kidney(c, 26, 0, 26, 1, 'sad', t); circle(c, 0, 0, 60 + fl * 10); c.lineWidth = 6; c.strokeStyle = `rgba(232,51,58,${.4 + fl * .4})`; c.stroke(); });
     popAt(ctx, CHEST[0] + 5, CHEST[1] - 25, pk(lt, a1 + .9) * o, c => heart(c, 0, 0, 44, 'tired', t)); }
   const kb = toScr(ctx, [BELLY[0] + 40, BELLY[1] - 40]); ui(ctx);
-  if (lt < a1 + .2) popAt(ctx, RX, 560, pk(lt, .2) * (1 - fi(lt, a1, .2)) * (1 + Math.sin(t * 8) * .03), c => { badge(c, '-10%', 0, -70, 120, RED); badge(c, 'EMERGENCY', 0, 100, 52, INK, '#fff'); });
+  if (lt < a1 + .2) popAt(ctx, RX, 560, pk(lt, .2) * (1 - fi(lt, a1, .2)) * (1 + Math.sin(t * 8) * .03), c => { text(c, '-10%', 0, -70, 130, RED, '#000', 0); text(c, 'EMERGENCY', 0, 100, 62, '#2b2a4a', '#000', 0); });
   if (lt > a1 && lt < a2 + .2) { pointer(ctx, kb[0], kb[1], RX - 160, 820, fi(lt, a1 + .4, .3) * o); tagCard(ctx, RX, 820, pk(lt, a1 + .6) * o, 'kidneys', 'can start to fail', RED, 360); }
   if (lt > a2) {
     popAt(ctx, RX, 560, pk(lt, a2 + .3), c => { card(c, 0, 0, 440, 320); text(c, '~3 DAYS', 0, -45, 92, RED, INK, 12); label(c, 'without water', 0, 70, 42); });
     glow(ctx, RX, 930, 170 * pk(lt, Wt(S, /heat/i) - .1), 'rgba(255,200,80,.6)');
-    popAt(ctx, RX, 930, pk(lt, Wt(S, /heat/i) - .1), c => { sunIcon(c, 0, 0, 70, t); badge(c, 'even less', 0, 135, 40, '#ff9f1c'); });
+    popAt(ctx, RX, 930, pk(lt, Wt(S, /heat/i) - .1), c => { sunIcon(c, 0, 0, 70, t); text(c, 'even less', 0, 135, 50, '#ff9f1c', '#000', 0); });
   }
 };
 // =========== FIX ===========
@@ -204,7 +217,7 @@ DRAW.fix = (ctx, lt, t, S) => {
   const drinking = lt > a1 && lt < a2;
   mittsW(ctx, { x: MX, t, pose: drinking ? P.drink : lt < a1 || lt > a4 ? P.hold : P.stand, prop: (lt < a2 || lt > a4) ? bottleProp(lt > a4 ? .8 : 1, drinking ? -2.2 : 0) : null, face: { look: drinking ? [.6, -.3] : [.6, -.4], eye: drinking ? 'shut' : 'normal' }, rest: 'smile' }, LVL(S.start + lt), t);
   ui(ctx);
-  if (lt < a1 + .2) popAt(ctx, RX, 640, pk(lt, .25) * (1 - fi(lt, a1, .2)), c => badge(c, 'THE FIX', 0, 0, 90, '#53c46a'));
+  if (lt < a1 + .2) popAt(ctx, RX, 640, pk(lt, .25) * (1 - fi(lt, a1, .2)), c => text(c, 'THE FIX', 0, 0, 100, '#53c46a', '#000', 0));
   if (lt > a1 && lt < a2 + .2) { const o = 1 - fi(lt, a2, .2);
     popAt(ctx, RX, 620, pk(lt, Wt(S, /small/i) - .05) * o, c => { card(c, 0, 0, 420, 130, '#fff'); label(c, 'small sips', 34, 6, 46); check(c, -150, 0, 36, true); });
     popAt(ctx, RX, 800, pk(lt, Wt(S, /big/i) - .05) * o, c => { card(c, 0, 0, 420, 130, '#fff'); label(c, 'big gulps', 34, 6, 46); check(c, -150, 0, 36, false); }); }
@@ -218,7 +231,7 @@ DRAW.fix = (ctx, lt, t, S) => {
   if (lt > a3) {
     const rows = [[/litre/i, 0, c => jug(c, 0, 0, 120, 170, .9, '1 L'), '1 L clean water'], [/sugar/i, 0, c => { sugarCube(c, -24, -16, 66); sugarCube(c, 24, 26, 66); }, '6 tsp sugar'], [/salt/i, 1, c => shaker(c, 0, 0, 105), '½ tsp salt']];
     rows.forEach(([re, n, icon, str], i) => popAt(ctx, RX, 390 + i * 230, pk(lt, Wt(S, re, n) - .1), c => { card(c, 0, 0, 470, 200, '#fff'); c.save(); c.translate(-150, 0); icon(c); c.restore(); label(c, str, 70, 6, 38, INK); }));
-    if (lt > a4) popAt(ctx, RX, 1100, pk(lt, a4 + .3), c => badge(c, 'REHYDRATION DRINK', 0, 0, 36, '#53c46a'));
+    if (lt > a4) popAt(ctx, RX, 1100, pk(lt, a4 + .3), c => text(c, 'REHYDRATION DRINK', 0, 0, 46, '#53c46a', '#000', 0));
   }
 };
 // =========== FILTER: a cut bottle filling layer by layer on each word, then boil it ===========
@@ -230,7 +243,7 @@ DRAW.filter = (ctx, lt, t, S) => {
     mitts(ctx, { x: MX, t, pose: lt > Lt(S, 1) ? P.point(1.75) : P.explain(t), face: { look: [.6, 0] } });
     ui(ctx);
     const bx = RX - 170, top = 360, bw = 230, lh = 120;
-    popAt(ctx, RX, 270, pk(lt, .2), c => badge(c, 'DIY WATER FILTER', 0, 0, 40, BLUE));
+    popAt(ctx, RX, 270, pk(lt, .2), c => text(c, 'DIY WATER FILTER', 0, 0, 50, BLUE, '#000', 0));
     glow(ctx, bx, top + 330, 330 * pk(lt, .3), 'rgba(140,210,255,.35)');
     popAt(ctx, bx, top + 320, pk(lt, .3), c => {
       // cut plastic bottle, upside down: neck at the bottom drips into a cup
@@ -249,24 +262,20 @@ DRAW.filter = (ctx, lt, t, S) => {
   popAt(ctx, 930, 1560, pk(l, .1), c => pot(c, 0, 0, .75, t));
   mitts(ctx, { x: MX, t, pose: P.point(1.6), face: { look: [.6, .2] } });
   ui(ctx);
-  popAt(ctx, RX, 420, pk(l, .3), c => badge(c, 'THEN BOIL IT', 0, 0, 72, RED));
+  popAt(ctx, RX, 420, pk(l, .3), c => text(c, 'THEN BOIL IT', 0, 0, 82, RED, '#000', 0));
   popAt(ctx, RX, 620, pk(l, Wt(S, /germs/i) - a6 - .1), c => { card(c, 0, 0, 430, 120, '#fff'); label(c, 'kills the germs', 0, 6, 44); });
 };
 // =========== OUTRO ===========
 DRAW.outro = (ctx, lt, t, S) => {
   const a1 = Lt(S, 1), a2 = Lt(S, 2);
   camK(ctx, lt, [[0, [666, 1250, 1.62]], [a1 - .05, [666, 1250, 1.62]], [a1 - .05 + ZT, BIG_L]]);
-  studio(ctx, t, lt < a1 ? { bg: '#c9c6bd' } : {});
+  studio(ctx, t);
   biscuit(ctx, { x: 930, y: FLOOR, s: 620 * .42, t, sit: 1, flip: -1, tongue: true, wag: lt > a2 ? 1.4 : 1 });
-  mittsW(ctx, { x: MX, t, pose: lt < a1 ? P.cup : lt < a2 ? P.drink : P.wave(t), prop: lt > a1 && lt < a2 ? bottleProp(.8, -2.2) : null, face: { look: lt < a1 ? [.5, -.8] : [.6, 0], eye: lt > a1 && lt < a2 ? 'shut' : 'normal' } }, lt < a1 ? .4 : lerp(.4, .6, fi(lt, a1 + .3, 1.5)), t);
-  const hand = toScr(ctx, [MX + 150, 1290]); ui(ctx);
-  if (lt < a1) {
-    ctx.beginPath(); ctx.moveTo(-50, -50); ctx.lineTo(1130, -50); ctx.lineTo(1130, 330); ctx.quadraticCurveTo(800, 430, 560, 360); ctx.quadraticCurveTo(250, 300, -50, 400); ctx.closePath(); fillStroke(ctx, '#5d6168', 8);
-    for (let i = 0; i < 3; i++) { const ph = (lt * .9 + i / 3) % 1; drop(ctx, hand[0], lerp(370, hand[1] - 20, easeIn(ph)), 18, '#9fdcf0'); }
-    popAt(ctx, RX + 60, 520, pk(lt, .4), c => badge(c, 'THE CAVE', 0, 0, 50, INK));
-  }
-  if (lt > a1 && lt < a2) popAt(ctx, RX, 520, pk(lt, a1 + .5), c => { card(c, 0, 0, 440, 140, '#fff'); label(c, 'drink early', 0, 6, 56, BLUE); });
-  if (lt > a2) popAt(ctx, RX, 520, pk(lt, a2 + .5), c => { card(c, 0, 0, 480, 200, '#fff'); label(c, 'stay hydrated.', 0, -32, 52, BLUE); label(c, 'stay alive.', 0, 40, 52, RED); });
+  mittsW(ctx, { x: MX, t, pose: lt < a1 ? P.hold : lt < a2 ? P.drink : P.wave(t), prop: lt < a2 ? bottleProp(.8, lt > a1 ? -2.2 : 0) : null, face: { look: [.6, 0], eye: lt > a1 && lt < a2 ? 'shut' : 'normal' } }, lerp(.45, .6, fi(lt, .3, 2)), t);
+  ui(ctx);
+  if (lt < a1) { glow(ctx, RX, 520, 230, 'rgba(90,180,255,.35)'); popAt(ctx, RX, 520, pk(lt, .4), c => { text(c, '#1', 0, -40, 120, '#1d7fd6', '#000', 0); text(c, 'on every survival list', 0, 50, 34, '#5a6a86', '#000', 0); }); }
+  if (lt > a1 && lt < a2) popAt(ctx, RX, 520, pk(lt, a1 + .5), c => text(c, 'drink early', 0, 0, 64, '#1d7fd6', '#000', 0));
+  if (lt > a2) popAt(ctx, RX, 520, pk(lt, a2 + .5), c => { text(c, 'stay hydrated.', 0, -36, 56, '#1d7fd6', '#000', 0); text(c, 'stay alive.', 0, 36, 56, '#E8333A', '#000', 0); });
 };
 // =========== END CARD ===========
 DRAW.end = (ctx, lt, t) => {
@@ -274,7 +283,7 @@ DRAW.end = (ctx, lt, t) => {
   biscuit(ctx, { x: 860, y: FLOOR, s: 620 * .42, t, sit: 1, flip: -1, tongue: true, wag: 1.5 });
   mitts(ctx, { x: 520, t, pose: P.wave(t), face: { look: [.6, 0] } });
   ui(ctx);
-  popAt(ctx, 540, 250, pk(lt, .1), c => badge(c, 'MITTS EXPLAINS', 0, 0, 64, YEL, INK));
-  popAt(ctx, 540, 385, pk(lt, .3), c => { rrect(c, -320, -62, 640, 124, 62); fillStroke(c, RED, 9); text(c, 'FOLLOW FOR MORE', 0, 6, 54, '#fff', INK, 0); });
-  popAt(ctx, 540, 505, pk(lt, .6), c => { card(c, 0, 0, 700, 100, '#fff'); label(c, 'next: is rainwater safe?', 0, 6, 42); });
+  popAt(ctx, 540, 260, pk(lt, .1), c => text(c, 'Follow for more', 0, 0, 76, '#2b2a4a', '#000', 0));
+  popAt(ctx, 540, 360, pk(lt, .3), c => text(c, 'Mitts explains', 0, 0, 56, '#1d7fd6', '#000', 0));
+  popAt(ctx, 540, 470, pk(lt, .6), c => text(c, 'next: is rainwater safe to drink?', 0, 0, 38, '#7a8496', '#000', 0));
 };

@@ -83,7 +83,9 @@ function vMitts(ctx, o) {
   // hair cap (short, a few spiky clumps)
   ctx.beginPath(); ctx.moveTo(-rx - .01, hy - .05); ctx.quadraticCurveTo(-rx, hy - ry - .03, 0, hy - ry - .01); ctx.quadraticCurveTo(rx, hy - ry - .03, rx + .01, hy - .05); ctx.lineTo(rx + .01, hy - .11); ctx.lineTo(-rx - .01, hy - .11); ctx.closePath(); vfill(ctx, C('hair'));
   ctx.restore();
-  [[-.1, .005], [-.035, -.008], [.035, -.006], [.1, .008]].forEach(([x, h], i) => { ctx.beginPath(); ctx.moveTo(x - .05, hy - ry + .035); ctx.quadraticCurveTo(x - .02, hy - ry + h - .005, x + .025, hy - ry + h - .012); ctx.quadraticCurveTo(x + .015, hy - ry + .015, x + .05, hy - ry + .045); ctx.closePath(); vfill(ctx, C(i % 2 ? 'hair2' : 'hair')); });
+  // soft rounded hair volume (Ref A: one solid shape with a few ROUNDED clumps, no spikes) + a sheen swoop
+  ctx.beginPath(); [[-.12, .05, .05], [-.06, .03, .058], [0, .022, .06], [.06, .03, .058], [.12, .05, .05]].forEach(([x, dy, r]) => { ctx.moveTo(hx + x + r, hy - ry + .05 + dy); ctx.arc(hx + x, hy - ry + .05 + dy, r, 0, TAU); }); vfill(ctx, C('hair'));
+  ctx.beginPath(); ctx.moveTo(hx - .11, hy - ry + .05); ctx.quadraticCurveTo(hx - .03, hy - ry - .01, hx + .07, hy - ry + .03); ctx.quadraticCurveTo(hx - .02, hy - ry + .02, hx - .11, hy - ry + .07); ctx.closePath(); vfill(ctx, C('hair2'));
   // headband across the forehead + two flapping tails on his left
   ctx.save(); ctx.beginPath(); ctx.ellipse(hx, hy, rx + .004, ry + .004, 0, 0, TAU); ctx.clip();
   ctx.beginPath(); ctx.moveTo(-.2, hy - .085); ctx.quadraticCurveTo(0, hy - .115, .2, hy - .085); ctx.lineTo(.2, hy - .035); ctx.quadraticCurveTo(0, hy - .065, -.2, hy - .035); ctx.closePath(); vfill(ctx, C('band'));

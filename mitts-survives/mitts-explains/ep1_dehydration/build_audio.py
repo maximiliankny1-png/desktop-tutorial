@@ -22,6 +22,7 @@ def deeper(text, speed, semis, path, voice="am_michael"):
 zaudio.tts_cb = deeper
 SCENES = [
     dict(id="hook", lead=.3, vo=[
+        ("What happens when you're dehydrating?", 1.0, 0),
         ("Your body is about sixty percent water.", 1.0, 0),
         ("Lose just two percent of it, and your brain already starts to slip.", 1.0, 0),
         ("Lose ten percent, and you're in real trouble.", .95, 0)]),
@@ -78,7 +79,7 @@ SCENES = [
         ("And gravel at the bottom.", 1.0, 0),
         ("Then boil it. A filter catches the dirt, but not the germs.", 1.0, 0)]),
     dict(id="outro", vo=[
-        ("Back in the cave, I caught drips in my mittens. Now you know why.", 1.0, 0),
+        ("Water is the first thing on every survival list. Now you know why.", 1.0, 0),
         ("Drink before you're thirsty. Your brain will thank you.", 1.0, 0),
         ("I'm Mitts. Stay hydrated. Stay alive.", .95, 0)]),
     dict(id="end", min=5.5, vo=[

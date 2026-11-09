@@ -296,3 +296,37 @@ biscuit = function (ctx, o) {
   ellipse(ctx, hx - .1, hy - .1, .05, .025, -.5); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fill();
   ctx.restore();
 };
+
+// ---------- v2 (user, 9 Nov): very pale white stage, Ref B "stunning" polish, no AI-looking boxes ----------
+const PALE = '#FBFBF8';
+studio = function (ctx, t, o = {}) {
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const base = o.bg ? mixC(PALE, o.bg, .55) : PALE; ctx.fillStyle = base; ctx.fillRect(0, 0, W, H);
+  // soft coloured light pools that drift (cool blue + a warm one), like the glow fields in Ref B but on white
+  [[260 + Math.sin(t * .2) * 60, 520, 640, 'rgba(150,205,255,.22)'], [860, 1300 + Math.cos(t * .17) * 60, 700, 'rgba(255,214,170,.16)'], [540, 900, 900, 'rgba(255,255,255,.6)']].forEach(([x, y, r, c]) => glow(ctx, x, y, r, c));
+  ctx.restore();
+  // a barely-there floor so feet are grounded
+  ctx.beginPath(); ctx.moveTo(-1500, FLOOR + 30); ctx.quadraticCurveTo(540, FLOOR - 25, 2600, FLOOR + 30); ctx.lineTo(2600, 3500); ctx.lineTo(-1500, 3500); ctx.closePath(); ctx.fillStyle = 'rgba(170,190,215,.14)'; ctx.fill();
+  if (o.motes !== false) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); for (let i = 0; i < 22; i++) { const R = rng(i + 90); const x = (R() * 1200 + t * (8 + R() * 14)) % 1200 - 60, y = (R() * 2000 - t * (10 + R() * 20) % 2000 + 2000) % 2000 - 40; if (i % 4 === 0) sparkle(ctx, x, y, 7 + R() * 7, t + i, 'rgba(120,180,255,.55)'); else { circle(ctx, x, y, 2 + R() * 4); ctx.fillStyle = 'rgba(120,170,230,.22)'; ctx.fill(); } } ctx.restore(); }
+};
+// 4-point sparkle star (Ref B)
+function sparkle(ctx, x, y, r, t = 0, col = '#ffffff') {
+  const k = .75 + .25 * Math.sin(t * 3); ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.beginPath();
+  for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2; ctx.quadraticCurveTo(Math.cos(a + Math.PI / 4) * r * .18, Math.sin(a + Math.PI / 4) * r * .18, Math.cos(a + Math.PI / 2) * r, Math.sin(a + Math.PI / 2) * r); }
+  ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.restore();
+}
+// glossy hero drop (Ref B blob treatment: gradient body, coloured rim, big soft highlight, rim light, glow)
+function glossyDrop(ctx, x, y, r, t = 0, face = null) {
+  glow(ctx, x, y, r * 2.4, 'rgba(90,180,255,.35)');
+  ctx.save(); ctx.translate(x, y);
+  const path = () => { ctx.beginPath(); ctx.moveTo(0, -r * 1.5); ctx.bezierCurveTo(r * .25, -r * 1.05, r, -r * .55, r, r * .1); ctx.arc(0, r * .1, r, 0, Math.PI); ctx.bezierCurveTo(-r, -r * .55, -r * .25, -r * 1.05, 0, -r * 1.5); ctx.closePath(); };
+  const g = ctx.createLinearGradient(0, -r * 1.5, 0, r * 1.1); g.addColorStop(0, '#9be0ff'); g.addColorStop(.55, '#3fb2f2'); g.addColorStop(1, '#1d7fd6');
+  path(); ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = r * .045; ctx.strokeStyle = '#1767b8'; ctx.stroke();
+  ctx.save(); path(); ctx.clip(); ellipse(ctx, r * .35, r * .55, r * .8, r * .5, -.4); ctx.fillStyle = 'rgba(10,60,140,.18)'; ctx.fill(); ctx.restore();
+  ellipse(ctx, -r * .42, -r * .2, r * .2, r * .38, .35); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fill();
+  circle(ctx, -r * .2, -r * .62, r * .08); ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fill();
+  if (face) cuteFace(ctx, 0, r * .25, r * .8, face, t);
+  ctx.restore();
+}
+// labels without boxes (Ref A typography): bold title in a palette colour + a softer note line, small accent dot
+card = function () {};

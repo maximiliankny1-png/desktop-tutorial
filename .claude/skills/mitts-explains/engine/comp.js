@@ -37,31 +37,27 @@ function drawCaption(ctx, t) {
 // HUD: series tag + BODY WATER meter (retention widget) + tip box
 function tag(ctx) { rrect(ctx, 50, 112, 330, 74, 37); fillStroke(ctx, YEL, 6, '#111'); text(ctx, 'MITTS EXPLAINS', 215, 150, 34, '#111', '#111', 0); }
 function meter(ctx, t, m) {
-  const pulse = m.pulse || 0, pct = m.pct, lowc = pct < 92.5 ? RED : pct < 96.5 ? '#ff9f1c' : BLUE;
+  const pulse = m.pulse || 0, pct = m.pct, lowc = pct < 92.5 ? '#E8333A' : pct < 96.5 ? '#ff9f1c' : '#2f9bdc';
   ctx.save(); ctx.translate(745, 150); ctx.scale(1 + pulse * .1, 1 + pulse * .1);
-  rrect(ctx, -170, -44, 340, 88, 44); fillStroke(ctx, 'rgba(22,28,40,.9)', 6, '#111');
-  drop(ctx, -122, 6, 22, lowc);
-  text(ctx, 'BODY WATER', -88, -16, 24, '#9fdcf0', '#111', 0, 'Poppins', 700, 'left');
-  rrect(ctx, -88, 6, 170, 20, 10); ctx.fillStyle = '#3a4456'; ctx.fill();
-  rrect(ctx, -88, 6, 170 * clamp((pct - 85) / 15), 20, 10); ctx.fillStyle = lowc; ctx.fill();
-  text(ctx, `${pct.toFixed(0)}%`, 128, 17, 32, '#fff', '#111', 0);
+  glow(ctx, -122, 6, 70, lowc === '#2f9bdc' ? 'rgba(90,180,255,.35)' : 'rgba(255,120,90,.35)');
+  drop(ctx, -122, 10, 24, lowc);
+  text(ctx, `${pct.toFixed(0)}%`, -80, 2, 54, lowc, '#000', 0, 'Poppins', 700, 'left');
+  text(ctx, 'body water', -78, 44, 24, '#7a8496', '#000', 0, 'Poppins', 700, 'left');
   ctx.restore();
 }
 function tipBox(ctx, msg, k) {
   if (k <= 0) return;
-  ctx.save(); ctx.globalAlpha = clamp(k * 1.5); ctx.translate(540, 250 + (1 - easeOut(clamp(k))) * -50);
-  ctx.font = '700 36px Poppins'; const lines = []; let cl = ''; for (const w of msg.split(' ')) { const tt = cl ? cl + ' ' + w : w; if (ctx.measureText(tt).width > 800) { lines.push(cl); cl = w; } else cl = tt; } lines.push(cl);
-  rrect(ctx, -440, 0, 880, 100 + lines.length * 46, 30); fillStroke(ctx, YEL, 8, '#111');
-  drop(ctx, -385, 48, 18, '#5cc0f2');
-  text(ctx, 'MITTS TIP', -350, 48, 38, '#111', '#111', 0, 'Poppins', 700, 'left');
-  ctx.font = '700 36px Poppins'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#1a1a1a';
-  lines.forEach((l, i) => ctx.fillText(l, -405, 104 + i * 46));
+  ctx.save(); const x = lerp(-700, 0, easeOut(clamp(k)));
+  ctx.font = '700 34px Poppins'; const lines = []; let cl = ''; for (const w of msg.split(' ')) { const tt = cl ? cl + ' ' + w : w; if (ctx.measureText(tt).width > 660) { lines.push(cl); cl = w; } else cl = tt; } lines.push(cl);
+  rrect(ctx, x - 40, 240, 150, 54, 14); ctx.fillStyle = '#D9930F'; ctx.fill();
+  text(ctx, 'TIP', x + 35, 268, 32, '#fff', '#000', 0);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#3a3550';
+  lines.forEach((l, i) => ctx.fillText(l, x + 48, 330 + i * 44));
   ctx.restore();
 }
 function drawHUD(ctx, t) {
   const sc = TL.scenes[sceneIdx(t)];
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-  if (!['title', 'end'].includes(sc.id)) tag(ctx);
   const m = METER(t); if (m) meter(ctx, t, m);
   if (sc.tip) { const te = window.TIP_END && TIP_END[sc.id] ? TIP_END[sc.id]() : sc.start + sc.dur; const k = clamp((t - sc.start - .5) / .5) * clamp((te - t) / .4); tipBox(ctx, sc.tip, k); }
   ctx.restore();
