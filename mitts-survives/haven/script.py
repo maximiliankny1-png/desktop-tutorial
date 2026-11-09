@@ -196,11 +196,11 @@ scene("gen", "gen", "The lights", ("13:45", "14:20"), "ominous", [
 
 # ---------------------------------------------------------------- 6. PIER ROAD
 scene("depot", "depot", "Pier Road", ("15:30", "17:02"), "tense", [
-    L("N", "Pier Road. A graveyard of fuel tanks, throwing long black shadows across the concrete.", "ominous", cam="wide", act="M:walk 620; O:push 840; B:walk 520"),
+    L("N", "Pier Road. A graveyard of fuel tanks, throwing long black shadows across the concrete.", "ominous", cam="wide", act="M:walk 1560; O:push 1330; B:walk 1450"),
     L("N", "Mitts. Mrs. Okafor. Biscuit. And one squeaky little handcart.", "calm", cam="wide"),
     L("O", "Six cans. Fill them at the drum with the red cap. And never, ever stand in a tank's shadow longer than it takes to fill a can.", "tense", cam="close O"),
     L("N", "In the shade, the Pale are sleeping. Dozens of them, curled against the cold metal like cats.", "ominous", cam="shadows"),
-    L("N", "Mitts cranks the pump handle. It screams.", "panic", cam="med", act="M:push", fx="squeak"),
+    L("N", "Mitts cranks the pump handle. It screams.", "panic", cam="med", act="M:crouch", fx="squeak"),
     L("M", "Okay. That is not a quiet pump.", "panic", cam="close M"),
     L("N", "Mrs. Okafor pulls a little bottle out of her bag.", "calm", cam="close O"),
     L("O", "Cooking oil. Always carry cooking oil.", "warm", cam="close O"),
@@ -221,12 +221,12 @@ scene("depot", "depot", "Pier Road", ("15:30", "17:02"), "tense", [
     L("M", "Mrs. Okafor. Take the cart. Go. I'm going to make some noise.", "tense", cam="two O"),
     L("O", "Absolutely not.", "tense", cam="close O"),
     L("M", "That wasn't a question. I know the rules now!", "panic", cam="close M"),
-    L("N", "Mitts climbs the old storage tank, grabs a wrench, and hammers the metal as loud as he can.", "panic", cam="wide", act="M:run 3000"),
+    L("N", "Mitts grabs a wrench, and hammers the side of the nearest tank as loud as he can.", "panic", cam="wide", act="M:point"),
     L("N", "The sound rolls across the whole depot. And every single pale head turns toward the ringing tank, and away from the road.", "ominous", cam="reveal", fx="clang"),
-    L("N", "Mitts leaps off the sunny side, hits the ground running, and Biscuit leads him straight to Mrs. Okafor and the cart.", "panic", cam="follow M", act="M:run 4550; O:push 4750; B:run 4650"),
+    L("N", "Then he drops the wrench, hits the ground running, and Biscuit leads him straight to Mrs. Okafor and the cart.", "panic", cam="follow M", act="M:run 4550; O:push 4750; B:run 4650"),
     L("O", "That was the stupidest, bravest thing I have ever seen. Don't ever do it again.", "tense", cam="two O"),
     L("M", "Okay. Noted.", "glad", cam="close M"),
-], cast={"M": (360, "stand"), "O": (520, "stand"), "B": (460, "stand")})
+], cast={"M": (480, "stand"), "O": (700, "stand"), "B": (590, "stand")})
 
 # ---------------------------------------------------------------- 7. LIGHTS ON
 scene("dusk", "stadium", "Lights on", ("17:10", "18:20"), "warm", [

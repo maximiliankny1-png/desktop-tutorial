@@ -162,9 +162,9 @@ function extrasFor(sh, S, set, t) {
   if (id === 'under' && t > mark(S, /Every pale head turns/) && t < S.start + S.dur - 2) { // the horde: rises, then chases at the party's speed
     const tR = mark(S, /Pale rise from the dark/), lead = charStateRaw(sh.si, 'M', t); if (t > tR - .3 && lead) for (let i = 0; i < 14; i++) { const k = clamp((t - tR + .3) / 1.0); const ex = Math.min(lead.x - 380 - i * 70 - (i % 3) * 40, 4180 - 90 * (i % 5)); R.behind.push({ x: ex, y: 868 + (i % 3) * 8, s: 500, pose: 'run', shade: true, seed: i, flip: 1, t, alpha: k }); }
   }
-  if (id === 'depot') {
-    const tUp = mark(S, /pale figure stands up/), tSq = mark(S, /wheel squeals/), tCl = mark(S, /every single pale head turns/);
-    if (t > tUp && t < tCl + 3.5) { const n = t < tSq ? 1 : 5; for (let i = 0; i < n; i++) { const chase = t > tSq && t < tCl; const tank = 3300; let ex = chase ? lerp(2100 + i * 80, 2900 + i * 90, clamp((t - tSq) / 8)) : t > tCl ? lerp(2900 + i * 90, tank - 100 + i * 40, clamp((t - tCl) / 2.5)) : 2100; R.behind.push({ x: ex, y: 900, s: 500, pose: chase || t > tCl ? 'run' : 'stand', shade: true, seed: i + 3, flip: t > tCl ? 1 : (chase ? -1 : -1), t }); } }
+  if (id === 'depot') { // the Pale wake behind the party and chase it to the right, then gather at the tank Mitts is hammering
+    const tUp = mark(S, /pale figure stands up/), tSq = mark(S, /wheel squeals/), tCl = mark(S, /every single pale head turns/), tLeap = mark(S, /drops the wrench/);
+    if (t > tUp && t < tLeap + 3.5) { const n = t < tSq ? 1 : 5; for (let i = 0; i < n; i++) { let ex, pose = 'run'; if (t < tSq) { ex = 1250; pose = 'stand'; } else if (t < tCl) ex = lerp(1250 + i * 60, 2150 + i * 70, clamp((t - tSq) / Math.max(1, tCl - tSq))); else { const k = clamp((t - tCl) / 2.2); ex = lerp(2150 + i * 70, 2230 - i * 60, k); if (k >= 1) pose = 'stand'; } R.behind.push({ x: ex, y: 892, s: 500, pose, shade: true, seed: i + 3, flip: 1, t, id: 'chaser' }); } }
   }
   return R;
 }
@@ -259,7 +259,7 @@ function renderFrame(f) {
   const t = Math.min(f / FPS, DUR - 1e-3); let i = SHOTS.findIndex(s => t >= s.t0 && t < s.t1); if (i < 0) i = SHOTS.length - 1; const sh = SHOTS[i], S = SC[sh.si];
   drawShot(A, sh, t);
   // info card over the shot
-  if (!sh.special) { for (const L of S.lines) if (L.card) { const nxt = S.lines[L.idx + 1], end = Math.min(L.end + .85, nxt ? nxt.start - .05 : S.start + S.dur); if (t >= L.start && t < end) { A.setTransform(1, 0, 0, 1, 0, 0); if (L.card === 'haven') drawSplash(A, t - L.start, 'HAVEN', end - L.start); else drawCard(A, L.card, t - L.start, end - L.start); } } }
+  { for (const L of S.lines) if (L.card) { const nxt = S.lines[L.idx + 1], end = Math.min(L.end + .85, nxt ? nxt.start - .05 : S.start + S.dur); if (t >= L.start && t < end) { A.setTransform(1, 0, 0, 1, 0, 0); if (L.card === 'haven') drawSplash(A, t - L.start, 'HAVEN', end - L.start); else drawCard(A, L.card, t - L.start, end - L.start); } } }
   composeTransition(sh, t, i); X.setTransform(1, 0, 0, 1, 0, 0);
   const v = X.createRadialGradient(960, 540, 560, 960, 540, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(6,6,16,.4)'); X.fillStyle = v; X.fillRect(0, 0, W, H);
   X.save(); X.globalCompositeOperation = 'overlay'; X.globalAlpha = .07; X.translate((f * 37) % 256, (f * 91) % 256); X.fillStyle = X.createPattern(grain, 'repeat'); X.fillRect(-256, -256, W + 512, H + 512); X.restore();
