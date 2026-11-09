@@ -170,6 +170,41 @@ scene("haven", "stadium", "Haven", ("11:30", "12:41"), "calm", [
     L("P", "Mm. In a way, I was.", "calm", cam="close P"),
 ], cast={"M": (480, "stand"), "T": (230, "stand"), "O": (740, "stand"), "B": (590, "stand"), "P": (1800, "stand")})
 
+
+# ---------------------------------------------------------------- 4b. BEDSIDE
+scene("bedside", "infirmary", "The bedside", ("12:45", "13:10"), "calm", [
+    L("N", "Hours pass. When Theo opens his eyes, the first thing he sees is a ceiling. A real ceiling, with a real light, and nothing breathing in the dark.", "calm", cam="wide"),
+    L("T", "Am I dead? Because the bed is really nice.", "weak", cam="close T"),
+    L("M", "Not even a little. You slept for six hours, and you snored the whole time.", "glad", cam="close M"),
+    L("T", "Six weeks in a cave, and you tell me I snore.", "weak", cam="close T"),
+    L("N", "Biscuit climbs onto the blanket, turns around three times, and lies down on Theo's good leg. Theo doesn't push him away.", "warm", cam="two T"),
+    L("T", "Mitts. Back in the cave, when I said I didn't remember how I got in there.", "weak", cam="close T"),
+    L("M", "You said you woke up there.", "calm", cam="close M"),
+    L("T", "I did. And I've been trying to remember the room before that. White walls. A woman's voice. Counting.", "whisper", cam="close T"),
+    L("N", "In the doorway, a nurse in teal scrubs stops writing on her clipboard. Just for a second. Then she keeps writing.", "tense", cam="wide"),
+    L("M", "Counting what?", "whisper", cam="close M"),
+    L("T", "People. I think she was counting people.", "whisper", cam="close T"),
+    L("N", "Mitts looks at the clipboard. Then at Theo. Then at the clipboard again.", "tense", cam="close M"),
+    L("M", "Okay. Okay okay okay. Get some sleep, Theo. I'll be right outside.", "calm", cam="med"),
+    L("N", "He isn't going to sleep. And he is absolutely not going to stay outside.", "ominous", cam="wide"),
+], cast={"M": (720, "stand"), "T": (1610, "lie"), "O": (980, "stand"), "B": (480, "stand"), "P": (2020, "stand")})
+
+# ---------------------------------------------------------------- 4c. THE TOUR
+scene("tour", "field", "The rules of Haven", ("13:15", "13:44"), "calm", [
+    L("N", "Mrs. Okafor refuses to rest. She wants the tour, and she wants every rule written down.", "warm", cam="wide"),
+    L("P", "Rule one. Everyone works. Rule two. Nobody goes past the wall after the sun is down.", "warm", cam="two P"),
+    L("O", "That's what I said about my basement. It worked for three years.", "calm", cam="close O"),
+    L("P", "Rule three. If you hear the bell, you go inside, and you do not ask why.", "calm", cam="close P"),
+    L("M", "What happens if somebody asks why?", "tense", cam="close M"),
+    L("P", "Nobody ever has. That's rather the point.", "calm", cam="close P"),
+    L("N", "A little girl runs past with a paper crown on her head. She waves at Biscuit, and Biscuit wags so hard his whole back half wiggles.", "warm", cam="wide"),
+    L("N", "Mitts almost smiles. Almost. Because on the far wall, a man in a hard hat is painting a number in white paint. Four hundred and one.", "tense", cam="wide"),
+    L("M", "Four hundred and one. We were four.", "whisper", cam="close M"),
+    L("O", "Four hundred and four, if you count the dog twice.", "calm", cam="close O"),
+    L("P", "Biscuit counts once, Mrs. Okafor. Everybody counts once.", "warm", cam="close P"),
+    L("N", "It is a lovely thing to say. And Mitts can't stop thinking about how fast she said it.", "ominous", cam="close M"),
+], cast={"M": (700, "stand"), "O": (960, "stand"), "B": (820, "stand"), "P": (1220, "stand")})
+
 # ---------------------------------------------------------------- 5. THE LIGHTS
 scene("gen", "gen", "The lights", ("13:45", "14:20"), "ominous", [
     L("N", "Pell asks Mitts to walk with her. Down a concrete tunnel, into the belly of the stadium, to a room full of humming machines, and one enormous diesel generator.", "calm", cam="wide", act="M:walk 700; P:walk 900; B:walk 600"),

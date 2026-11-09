@@ -9,7 +9,7 @@ const FORM = {
   infirmary: { T: [1610, 'lie'], M: [720, 'stand'], O: [980, 'stand'], B: [480, 'stand'], P: [2020, 'stand'] },
   stadium: { M: [700, 'stand'], T: [450, 'stand'], O: [960, 'stand'], B: [810, 'stand'], P: [1800, 'stand'] },
 };
-const ENTER = { hook: 'black', title: 'amber', wake: 'iris', radio: 'whip', sun: 'blackiris', rest: 'whip', under: 'slam', haven: 'white', gen: 'tunnel', depot: 'tunnel', dusk: 'slam', night: 'fade', signal: 'blackiris', end: 'zoomout' };
+const ENTER = { hook: 'black', title: 'amber', wake: 'iris', radio: 'whip', sun: 'blackiris', rest: 'whip', under: 'slam', haven: 'white', bedside: 'iris', tour: 'whip', gen: 'tunnel', depot: 'tunnel', dusk: 'slam', night: 'fade', signal: 'blackiris', end: 'zoomout' };
 const REVEAL = { 'under:underpass': [1750, 700], 'haven:stadium': [1800, 390], 'depot:depot': [3000, 720], 'dusk:field': [3600, 700], 'signal:field': [3600, 700], 'sun:street': [1775, 700] };
 const SPEAKER = { M: 'M', T: 'T', O: 'O', P: 'P' };
 const clockMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
