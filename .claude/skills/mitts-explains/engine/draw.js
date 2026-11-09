@@ -330,3 +330,25 @@ function glossyDrop(ctx, x, y, r, t = 0, face = null) {
 }
 // labels without boxes (Ref A typography): bold title in a palette colour + a softer note line, small accent dot
 card = function () {};
+
+// ---------- v3 (user, 9 Nov): dark space-glow stage (Ref B), light text ----------
+studio = function (ctx, t, o = {}) {
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0B0424'); g.addColorStop(.55, '#170838'); g.addColorStop(1, '#22104A'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const warm = o.bg ? 1 : 0; // any tint request (danger beats) = a red glow
+  [[300 + Math.sin(t * .2) * 70, 560, 760, 'rgba(120,20,190,.38)'], [880, 1250 + Math.cos(t * .17) * 70, 820, 'rgba(70,40,200,.30)'], [540, 980, 700, warm ? 'rgba(230,50,70,.30)' : 'rgba(99,0,137,.30)']].forEach(([x, y, r, c]) => glow(ctx, x, y, r, c));
+  // stars + sparkles + dust drifting
+  for (let i = 0; i < 70; i++) { const R = rng(i + 300); const x = (R() * 1180 + t * (3 + R() * 6)) % 1180 - 50, y = (R() * 1980 - t * (2 + R() * 4) % 1980 + 1980) % 1980 - 30; const tw = .5 + .5 * Math.sin(t * (1 + R() * 3) + i);
+    if (i % 9 === 0) sparkle(ctx, x, y, 9 + R() * 9, t + i, `rgba(190,170,255,${.5 + .4 * tw})`); else { circle(ctx, x, y, .8 + R() * 2.2); ctx.fillStyle = `rgba(${R() > .7 ? '140,210,255' : '235,225,255'},${.25 + .5 * tw})`; ctx.fill(); } }
+  ctx.restore();
+  // a glowing ground line so feet stay grounded
+  ctx.beginPath(); ctx.moveTo(-1500, FLOOR + 30); ctx.quadraticCurveTo(540, FLOOR - 25, 2600, FLOOR + 30); ctx.lineTo(2600, 3500); ctx.lineTo(-1500, 3500); ctx.closePath(); ctx.fillStyle = 'rgba(90,50,170,.35)'; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-1500, FLOOR + 30); ctx.quadraticCurveTo(540, FLOOR - 25, 2600, FLOOR + 30); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(190,150,255,.45)'; ctx.stroke();
+};
+// text on dark: map the dark label colours to light ones
+const _text = text;
+text = function (ctx, str, x, y, size, fill = '#fff', stroke, sw, font, weight, align) {
+  const map = { '#2b2a4a': '#ffffff', '#221c22': '#ffffff', '#3a3550': '#f1ecff', '#5a6a86': '#c9bfe8', '#7a8496': '#b7aee0', '#6a6470': '#c9bfe8', '#1a1a1a': '#ffffff', '#111': '#ffffff', '#1d7fd6': '#62c4ff', '#2f9bdc': '#62c4ff', '#2f8a43': '#7be38d' };
+  ctx.save(); ctx.shadowColor = 'rgba(160,90,255,.55)'; ctx.shadowBlur = 18;
+  _text(ctx, str, x, y, size, map[fill] || fill, stroke, sw, font, weight, align); ctx.restore();
+};

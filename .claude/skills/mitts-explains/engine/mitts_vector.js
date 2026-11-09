@@ -8,7 +8,7 @@ const VM = {
   jeans: '#41506A', jeans2: '#334058', shoe: '#2A2A34', sole: '#E9E4D6', mit: '#F2C62E', mit2: '#D9A91E',
   iris: '#3A1E3A', mouth: '#7A1E3A', tongue: '#F48FA6', brow: '#3B2418', bag: '#C46BD8',
 };
-const DIAG = { body: '#4B2A9E', body2: '#3A1F82', body3: '#5E40B8', rim: '#D23BE8' };
+const DIAG = { body: '#7448E0', body2: '#5A2FC4', body3: '#9A72F5', rim: '#FF5AEB' };
 function vfill(ctx, col) { ctx.fillStyle = col; ctx.fill(); }
 function capsule(ctx, x1, y1, x2, y2, w1, w2) {  // tapered rounded limb
   const a = Math.atan2(y2 - y1, x2 - x1), nx = -Math.sin(a), ny = Math.cos(a);

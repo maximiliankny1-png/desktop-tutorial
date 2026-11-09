@@ -224,7 +224,7 @@ DRAW.fix = (ctx, lt, t, S) => {
   if (lt > a2 && lt < a3 + .2) { const o = 1 - fi(lt, a3, .2);
     // split screen: what sweat really takes out of you
     const ws2 = Wt(S, /salt/i);
-    splitPanel(ctx, fi(lt, a2 + .15, .35) * o, 'sweat = water + salt', '#dff3ff', (c, w, h) => {
+    splitPanel(ctx, fi(lt, a2 + .15, .35) * o, 'sweat = water + salt', 'rgba(110,70,210,.35)', (c, w, h) => {
       drop(c, w / 2, h * .32, 90 * pk(lt, a2 + .4), '#5cc0f2');
       text(c, '+', w / 2, h * .52, 90 * pk(lt, ws2 - .2), INK, '#fff', 10);
       shaker(c, w / 2, h * .72, 170 * pk(lt, ws2 - .1)); }, 590); }

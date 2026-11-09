@@ -36,6 +36,11 @@ The user: "I really want you to NOT [use] this stickman style", "the art style i
 - Subtitles: sentence case, white, regular-to-medium weight sans (system-UI look), on a **semi-transparent dark rounded box**, 1-2 lines, centred low (y ~1250-1420), phrase by phrase (not word pop). Use word timing to switch phrases.
 - On-screen labels: small rounded bold sans (Poppins Bold works) in a palette colour, no outline; chips are rounded rectangles in solid palette colours.
 
+## v3 (user, 9 Nov, latest): the pale white stage and the subtitle boxes are OUT
+- **Stage = dark space glow** (Ref B): deep indigo/purple gradient `#0B0424`→`#22104A`, big soft purple glows, twinkling stars, 4-point sparkles, a glowing floor line; danger beats add a red glow. All label text is light (white / lavender `#c9bfe8` / cyan `#62c4ff`) with a soft purple glow. Diagram-mode Mitts uses the brighter purple + hot-pink rim so he doesn't sink into the background.
+- **Captions = bold word-pop**: 1-3 words, lowercase Poppins Bold, white with a black outline, pop-in scale (like the story videos). No dark subtitle boxes.
+- Everything else in v2 still holds (no watermark, no white cards, no story references, smooth hair).
+
 ## v2 rules (user feedback, 9 Nov 2026) - these win over anything above
 - **Never reference Mitts Survives story episodes** (no cave, no Theo, no "back in the..."). Mitts's backstory line ("I've watched every survival video") is fine.
 - **No watermark / no AI-looking pop-ups:** no "MITTS EXPLAINS" pill, no white rounded cards with shadows, no badge chips. Labels are plain bold text in palette colours (Ref A typography), a thin red pointer + red ring marker, numbers big and coloured. Tip = a small ochre "TIP" flag on the left edge with dark text. Body-water meter = a drop + big coloured %, no dark pill.
