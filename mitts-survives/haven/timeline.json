@@ -10138,6 +10138,7 @@
      "t": "Not even a little. You slept for six hours, and you snored the whole time.",
      "mood": "glad",
      "cam": "close M",
+     "act": "B:sit 1740",
      "idx": 2,
      "wav": "vo/9e6b8442c42a.wav",
      "start": 602.599,
