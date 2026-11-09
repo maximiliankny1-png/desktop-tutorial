@@ -175,9 +175,9 @@ scene("haven", "stadium", "Haven", ("11:30", "12:41"), "calm", [
 scene("bedside", "infirmary", "The bedside", ("12:45", "13:10"), "calm", [
     L("N", "Hours pass. When Theo opens his eyes, the first thing he sees is a ceiling. A real ceiling, with a real light, and nothing breathing in the dark.", "calm", cam="wide"),
     L("T", "Am I dead? Because the bed is really nice.", "weak", cam="close T"),
-    L("M", "Not even a little. You slept for six hours, and you snored the whole time.", "glad", cam="close M", act="B:sit 1740"),
+    L("M", "Not even a little. You slept for six hours, and you snored the whole time.", "glad", cam="close M", act="B:walk 1740"),
     L("T", "Six weeks in a cave, and you tell me I snore.", "weak", cam="close T"),
-    L("N", "Biscuit climbs onto the blanket, turns around three times, and lies down on Theo's good leg. Theo doesn't push him away.", "warm", cam="two T"),
+    L("N", "Biscuit climbs onto the blanket, turns around three times, and lies down on Theo's good leg. Theo doesn't push him away.", "warm", cam="two T", act="B:sit"),
     L("T", "Mitts. Back in the cave, when I said I didn't remember how I got in there.", "weak", cam="close T"),
     L("M", "You said you woke up there.", "calm", cam="close M"),
     L("T", "I did. And I've been trying to remember the room before that. White walls. A woman's voice. Counting.", "whisper", cam="close T"),
