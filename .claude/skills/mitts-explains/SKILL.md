@@ -36,6 +36,14 @@ The user: "I really want you to NOT [use] this stickman style", "the art style i
 - Subtitles: sentence case, white, regular-to-medium weight sans (system-UI look), on a **semi-transparent dark rounded box**, 1-2 lines, centred low (y ~1250-1420), phrase by phrase (not word pop). Use word timing to switch phrases.
 - On-screen labels: small rounded bold sans (Poppins Bold works) in a palette colour, no outline; chips are rounded rectangles in solid palette colours.
 
+## v2 rules (user feedback, 9 Nov 2026) - these win over anything above
+- **Never reference Mitts Survives story episodes** (no cave, no Theo, no "back in the..."). Mitts's backstory line ("I've watched every survival video") is fine.
+- **No watermark / no AI-looking pop-ups:** no "MITTS EXPLAINS" pill, no white rounded cards with shadows, no badge chips. Labels are plain bold text in palette colours (Ref A typography), a thin red pointer + red ring marker, numbers big and coloured. Tip = a small ochre "TIP" flag on the left edge with dark text. Body-water meter = a drop + big coloured %, no dark pill.
+- **Stage:** very pale white (`PALE #FBFBF8`) with soft drifting light pools, pale-blue sparkles and dust (Ref B polish on white). Hero objects get Ref B gloss: gradient fill, coloured rim, big soft highlight, glow (`glossyDrop`, `sparkle`, `glow`).
+- **Hook:** one short strong question first ("What happens when you're dehydrating?") over a glossy hero object that bursts on the last word, then match-cut to Mitts's face. Zero leading silence.
+- **Hair:** smooth rounded short hair with a sheen swoop (no spikes).
+- **Voice tonality** (full research: `reports/Narration tonality for retention.md`): give every line a type and a Chatterbox delivery: hook (exaggeration .95, cfg .3), fact (.7/.4), calm (.45/.5), question (.65/.4), tension (.62/.3), warn (.85/.45), reveal (.7/.3), list (.55/.45), cta (.7/.4) (`STYLES`/`K()` in ep1 `build_audio.py`). Contrast between neighbouring lines is the point. Statements end falling; only real questions rise. One stressed word per sentence, late, set up with a comma or a contrast ("not X, Y"). No line under ~20 characters (Chatterbox garbles them). Keep gaps short (0.18-0.35 s); dead air loses viewers.
+
 ## The style (what both references do)
 **Ref A** (flat-cartoon chemo story) and **Ref B** (glowing space explainer about black holes) share one grammar:
 1. **The subject is BIG and stays put.** The character fills most of the frame (Ref A: face fills the screen, then a zoom-out to full body). Mitts's head should be about 1/3 of the frame width in normal shots (`BIG_L`/`BIG_C` framings, camera zoom ~1.55 on an s=620 rig), and the shot opens on a close-up (`FACE`).
