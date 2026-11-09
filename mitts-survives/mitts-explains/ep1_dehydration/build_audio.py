@@ -43,7 +43,7 @@ def styled(text, speed, semis, path, voice="am_michael"):
     ex, cfg = STYLES[KIND.get(text, "calm")]
     zaudio.cb_style = lambda sp, v: (ex, cfg)
     return deeper(text, speed, semis, path, voice)
-zaudio.tts_cb = styled
+# zaudio.tts_cb = styled  # user (9 Nov): put the old voice back -> per-line styles off, uniform warm read
 SCENES = [
     dict(id="hook", lead=.0, gap=.25, vo=[
         ("What happens when you're dehydrating?", 1.0, 0),
@@ -57,8 +57,8 @@ SCENES = [
         ("So let's look at what really happens, when you run dry.", 1.0, 0)]),
     dict(id="inside", gap=.35, vo=[
         ("First, where is all that water?", 1.0, 0),
-        ("Your brain and your heart? About three quarters, water.", 1.0, 0),
-        ("Your lungs? Even more. Around eighty percent!", 1.0, 0),
+        ("Your brain and your heart are about three quarters water.", 1.0, 0),
+        ("Your lungs, even more. Around eighty percent.", 1.0, 0),
         ("Your muscles and kidneys, nearly eighty.", 1.0, 0),
         ("Your skin, about two thirds.", 1.0, 0),
         ("Even your bones are almost a third water.", 1.0, 0)]),
@@ -69,7 +69,7 @@ SCENES = [
         ("So when the water stops coming in, the countdown starts.", .95, 0)]),
     dict(id="thirst", tip="Drink before you're thirsty. Thirst means you're already about 1-2% down.", vo=[
         ("At just one or two percent down, you feel thirsty.", 1.0, 0),
-        ("But here's the catch. By the time you're thirsty, you're already, behind.", 1.0, 0),
+        ("Here's the catch. By the time you're thirsty, you're already behind.", 1.0, 0),
         ("Your focus slips. Your mood drops. A headache creeps in.", 1.0, 0)]),
     dict(id="blood", vo=[
         ("At three to five percent, your blood starts to get thicker.", 1.0, 0),
@@ -96,10 +96,10 @@ SCENES = [
         ("That's a real rehydration drink. Doctors use it all over the world.", 1.0, 0)]),
     dict(id="filter", gap=.3, vo=[
         ("And if all you've got is dirty water? Build a filter.", 1.0, 0),
-        ("First, a layer of cloth on top.", 1.0, 0),
-        ("Then a layer of fine sand.", 1.0, 0),
-        ("Then crushed charcoal, the secret layer.", 1.0, 0),
-        ("After that, a layer of coarse sand.", 1.0, 0),
+        ("A cloth on top.", 1.0, 0),
+        ("Then fine sand.", 1.0, 0),
+        ("Crushed charcoal.", 1.0, 0),
+        ("Coarse sand.", 1.0, 0),
         ("And gravel at the bottom.", 1.0, 0),
         ("Then boil it. A filter catches the dirt, but not the germs.", 1.0, 0)]),
     dict(id="outro", vo=[
@@ -107,7 +107,7 @@ SCENES = [
         ("Drink before you're thirsty. Your brain will thank you.", 1.0, 0),
         ("I'm Mitts. Stay hydrated. Stay alive.", .95, 0)]),
     dict(id="end", min=5.5, vo=[
-        ("Follow, for more Mitts Explains!", 1.0, 0)]),
+        ("Follow for more Mitts Explains.", 1.0, 0)]),
 ]
 m = Mix(HERE, SCENES, part=1, voted=None, vote=None)
 if os.environ.get("VO_ONLY"): sys.exit()
