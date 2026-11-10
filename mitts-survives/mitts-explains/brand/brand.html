@@ -16,11 +16,17 @@ function bp(c, w, h) {
   [[w * .12, h * .2, h * .35], [w * .85, h * .85, h * .45], [w * .55, h * .05, h * .22]].forEach(([x, y, r]) => { circle(c, x, y, r); c.fillStyle = 'rgba(255,255,255,.06)'; c.fill(); circle(c, x, y, r * .7); c.fill(); });
 }
 function chip(c, x, y, r, draw) { glow(c, x, y, r * 2.2, 'rgba(160,220,255,.35)'); circle(c, x, y, r); c.fillStyle = 'rgba(255,255,255,.14)'; c.fill(); c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,.35)'; c.stroke(); draw(); }
+// general-knowledge topic icons (user, 10 Nov: "not a survival channel, explain all sorts of things")
+function bulb(c, x, y, r) { glow(c, x, y - r * .2, r * 2, 'rgba(255,230,120,.55)'); circle(c, x, y - r * .25, r); const gr = c.createRadialGradient(x - r * .3, y - r * .6, r * .1, x, y - r * .25, r); gr.addColorStop(0, '#FFF7C2'); gr.addColorStop(1, '#FFC93A'); c.fillStyle = gr; c.fill(); rrect(c, x - r * .42, y + r * .62, r * .84, r * .5, r * .12); c.fillStyle = '#9AA6B8'; c.fill(); ellipse(c, x - r * .35, y - r * .55, r * .18, r * .3, .4); c.fillStyle = 'rgba(255,255,255,.8)'; c.fill(); }
+function planet(c, x, y, r) { c.save(); c.translate(x, y); c.rotate(-.35); ellipse(c, 0, 0, r * 1.8, r * .45); c.lineWidth = r * .16; c.strokeStyle = '#FFB86B'; c.stroke(); circle(c, 0, 0, r); const gr = c.createLinearGradient(0, -r, 0, r); gr.addColorStop(0, '#FF8FB1'); gr.addColorStop(1, '#B04CE0'); c.fillStyle = gr; c.fill(); c.beginPath(); c.ellipse(0, 0, r * 1.8, r * .45, 0, 0, Math.PI); c.stroke(); ellipse(c, -r * .35, -r * .4, r * .25, r * .14, -.4); c.fillStyle = 'rgba(255,255,255,.6)'; c.fill(); c.restore(); }
+function atom(c, x, y, r) { c.save(); c.translate(x, y); c.lineWidth = r * .1; c.strokeStyle = '#7FE7FF'; for (let i = 0; i < 3; i++) { c.save(); c.rotate(i * Math.PI / 3); ellipse(c, 0, 0, r, r * .38); c.stroke(); c.restore(); } circle(c, 0, 0, r * .22); c.fillStyle = '#FF5A7A'; c.fill(); c.restore(); }
+function rocket(c, x, y, r) { c.save(); c.translate(x, y); c.rotate(.6); c.beginPath(); c.moveTo(0, -r); c.quadraticCurveTo(r * .55, -r * .3, r * .38, r * .6); c.lineTo(-r * .38, r * .6); c.quadraticCurveTo(-r * .55, -r * .3, 0, -r); c.fillStyle = '#F4F6FF'; c.fill(); circle(c, 0, -r * .2, r * .2); c.fillStyle = '#3FA2FF'; c.fill(); [-1, 1].forEach(sd => { c.beginPath(); c.moveTo(sd * r * .38, r * .2); c.lineTo(sd * r * .7, r * .8); c.lineTo(sd * r * .3, r * .6); c.fillStyle = '#E8333A'; c.fill(); }); c.beginPath(); c.moveTo(-r * .25, r * .62); c.quadraticCurveTo(0, r * 1.5, r * .25, r * .62); c.fillStyle = '#FFB13A'; c.fill(); c.restore(); }
+function coin(c, x, y, r) { circle(c, x, y, r); const gr = c.createRadialGradient(x - r * .3, y - r * .3, r * .1, x, y, r); gr.addColorStop(0, '#FFF0A0'); gr.addColorStop(1, '#E8A91A'); c.fillStyle = gr; c.fill(); circle(c, x, y, r * .72); c.lineWidth = r * .08; c.strokeStyle = 'rgba(160,100,10,.5)'; c.stroke(); c.save(); c.font = `700 ${r}px Poppins`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#B07A10'; c.fillText('$', x, y + r * .05); c.restore(); }
 window.pfp = () => {
   cv.width = cv.height = 1080; g.setTransform(1, 0, 0, 1, 0, 0); bp(g, 1080, 1080);
   glow(g, 540, 560, 520, 'rgba(140,210,255,.45)');
   vMitts(g, { x: 540, y: 1900, s: 1500, t: .3, pose: { L: [.2, .1], R: [.2, .1] }, face: { eyes: 'open', mouth: 'smile', look: [.2, -.1] } });
-  glossyDrop(g, 850, 300, 70, .3, { mood: 'happy' });
+  bulb(g, 850, 300, 75);
   sparkle(g, 230, 290, 32, 0, '#ffffff'); sparkle(g, 905, 560, 20, 1, '#ffffff');
   return cv.toDataURL('image/png');
 };
@@ -33,13 +39,14 @@ window.banner = () => {
   // title block inside the safe area (x 662-1897, y 551-889)
   word(g, 'MITTS', 870, 640, 150, '#FFFFFF', '#0B2A80');
   word(g, 'EXPLAINS', 1050, 775, 150, '#FFD23A', '#0B2A80');
-  g.save(); g.font = '700 44px Poppins'; g.textAlign = 'left'; g.fillStyle = 'rgba(255,255,255,.9)'; g.fillText('the science of staying alive', 690, 868); g.restore();
+  g.save(); g.font = '700 44px Poppins'; g.textAlign = 'left'; g.fillStyle = 'rgba(255,255,255,.9)'; g.fillText('how everything actually works', 690, 868); g.restore();
   // topic icons in glass chips around (extra on desktop/TV)
-  chip(g, 360, 420, 105, () => glossyDrop(g, 360, 430, 60, .2, { mood: 'happy' }));
-  chip(g, 300, 1020, 105, () => brain(g, 300, 1020, 70, 'happy', .2));
-  chip(g, 2300, 360, 100, () => heart(g, 2300, 365, 62, 'happy', .2));
-  chip(g, 2420, 760, 95, () => sunIcon(g, 2420, 760, 50, .2));
-  chip(g, 640, 1230, 80, () => kidney(g, 640, 1230, 42, 1, 'happy', .2));
+  chip(g, 360, 420, 105, () => bulb(g, 360, 440, 55));
+  chip(g, 300, 1020, 105, () => planet(g, 300, 1020, 48));
+  chip(g, 2300, 360, 100, () => atom(g, 2300, 360, 62));
+  chip(g, 2420, 760, 95, () => rocket(g, 2420, 760, 55));
+  chip(g, 640, 1230, 80, () => coin(g, 640, 1230, 44));
+  chip(g, 1250, 1180, 80, () => brain(g, 1250, 1180, 46, 'happy', .2));
   [[1300, 420], [2050, 520], [560, 700], [1500, 1180], [180, 680], [2480, 1240]].forEach(([x, y], i) => sparkle(g, x, y, 24, i, '#ffffff'));
   return cv.toDataURL('image/png');
 };

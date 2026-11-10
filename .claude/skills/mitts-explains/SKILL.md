@@ -22,6 +22,8 @@ The user's two reference videos (6 Nov 2026) define this format: **Ref A**, a fl
 - **No AI-looking pop-ups:** no watermark/pill tag, no white cards with shadows, no chips. Labels are plain bold text in light palette colours; a thin red pointer with a red ring marker; big coloured numbers; the tip is a small ochre TIP tab on the left edge; the body-water meter is a drop plus a big %.
 - **Captions:** bold word-pop (1-3 words, lowercase Poppins Bold, white, black outline, pop-in). Rejected: dark subtitle boxes. Hide them while big kinetic hook text is on screen (`window.NO_CAPS`).
 
+**Topics (user, 10 Nov): NOT a survival channel.** Mitts explains all sorts of things: science, space, the human body, tech, money, history, everyday "how does X work" and "what happens if". Don't frame episodes around survival; the tip at the end is a useful takeaway, not a survival tip. Captions/hashtags follow the topic (e.g. #explained #science #learnontiktok #fyp), never #survivaltips by default.
+
 **Structure**
 - **Hook (0-3 s):** a concrete, slightly scary promise with stakes, in big kinetic type word by word while the image shows it (ep1: "This is what three days without water does to your body." while the water drains out of Mitts, who then bursts into droplets). The user's earlier hook "What happens when you're dehydrating?" was too generic.
 - **Title screen:** the user wants one, after the hook, short (~2.7 s) and animated, never a static card (ep1: the word DEHYDRATION full of water drains dry and drips out of its letters, "what really happens in" above, "Mitts explains" below). The first, static title card was disliked.

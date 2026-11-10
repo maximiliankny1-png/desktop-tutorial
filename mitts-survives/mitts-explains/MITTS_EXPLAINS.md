@@ -1,3 +1,5 @@
+> **Update 10 Nov 2026:** the user doesn't want a survival channel. Mitts Explains explains all sorts of things (science, space, the body, tech, money, history, everyday "how does X work"). The survival-only topic list below is outdated.
+
 # Mitts Explains
 
 The user's idea (6 Nov 2026): an educational spin-off where **Mitts explains how things work**, to build a bigger audience while keeping the same character. Nothing has been made yet. Only build it when the user asks.
