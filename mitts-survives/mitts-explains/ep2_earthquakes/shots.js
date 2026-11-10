@@ -136,16 +136,17 @@ window.addEventListener('load', () => { meter = function (ctx, t, m) {
 
 // ================= HOOK (<= 5 s): Mitts on a sunny street, the camera sinks into the ground: the plates under him are moving... then it cracks =================
 DRAW.hook = (ctx, lt, t, S) => {
-  const a1 = Lt(S, 1), snap = Le(S, 1) - .45;
-  camK(ctx, lt, [[0, [540, 1250, 1.2]], [1.0, [540, 1290, 1.15]], [a1 + .2, [540, 2050, .95]], [S.dur, [540, 2000, 1.0]]]);
+  // just the question (user, 11 Nov): "WHY DO EARTHQUAKES HAPPEN?" word by word while the camera sinks to the fault under Mitts; it cracks on the last word
+  const d = S.dur, snap = Math.max(1.0, Le(S, 0) - .25);
+  camK(ctx, lt, [[0, [540, 1250, 1.2]], [.5, [540, 1290, 1.15]], [snap, [540, 2050, .95]], [d, [540, 2000, 1.0]]]);
   bgSkyDay(ctx, t); city(ctx, t, lt > snap ? 1 : 0);
-  underground(ctx, t, { fault: 1, fx: 560, crack: lt > a1 ? (lt - a1) / (snap - a1 + .01) : 0 });
-  mitts(ctx, { x: MX, t, pose: lt > snap ? P.head : P.stand, face: { eye: lt > a1 ? 'wide' : 'normal', look: lt > .8 ? [0, .8] : [0, 0], browAng: lt > a1 ? .3 : 0 }, rest: lt > a1 ? 'wobble' : 'smile' });
+  underground(ctx, t, { fault: 1, fx: 560, crack: clamp((lt - snap + .5) / .5) });
+  mitts(ctx, { x: MX, t, pose: lt > snap ? P.head : P.stand, face: { eye: lt > snap - .3 ? 'wide' : 'normal', look: lt > .6 ? [0, .8] : [0, 0], browAng: lt > snap ? .3 : 0 }, rest: lt > snap ? 'wobble' : 'smile' });
   if (lt > snap) { burstDrops(ctx, 560, FLOOR, lt - snap, 18, 4, '#8A5A3C', 600, 20); }
   const gy = toScr(ctx, [540, FLOOR])[1]; ui(ctx);
   const ws = TL.words.filter(w => w.s >= S.start && w.s < S.start + S.dur).map(w => w.s - S.start);
-  const rows = lt < a1 ? [['THE GROUND', 2, 210, 96, '#ffffff'], ['UNDER YOU', 5, 320, 96, '#ffffff'], ['IS MOVING', 8, 440, 110, '#FFD23A']] : [['ONE DAY', 9, 230, 100, '#ffffff'], ["IT'LL SNAP", 13, 370, 130, '#FF5A4A']];
-  const dy = Math.min(gy + 130, 1500) - 210;  // words ride just below the ground line (under Mitts's feet), so they never cover his face
+  const rows = [['WHY DO', 0, 210, 100, '#ffffff'], ['EARTHQUAKES', 2, 330, 112, '#FFD23A'], ['HAPPEN?', 3, 450, 110, '#ffffff']];
+  const dy = Math.min(gy + 130, 1500) - 210;  // words ride just below the ground line, never over Mitts's face
   rows.forEach(([str, wi, y, size, col]) => { const t0 = ws[Math.min(wi, ws.length - 1)] ?? .1; const k = pk(lt, t0 - .05, .25); if (k <= 0) return; ctx.save(); ctx.translate(540, y + dy); ctx.scale(k, k); lbl(ctx, str, 0, 0, size, col); ctx.restore(); });
 };
 // ================= TITLE: "EARTHQUAKES" splits along a glowing fault, the halves slip past each other =================
@@ -158,7 +159,6 @@ DRAW.title = (ctx, lt, t, S) => {
     ctx.translate(dir * split * 10, dir * split * 46 * (left ? 1 : 1)); ctx.translate(540, Y); ctx.scale(k, k); ctx.translate(-540, -Y);
     lbl(ctx, 'EARTHQUAKES', 540, Y, 118, '#FFD23A'); ctx.restore(); });
   if (lt > 1.0) { ctx.save(); ctx.lineWidth = 10; ctx.strokeStyle = '#FFD86B'; ctx.shadowColor = '#FF8A2A'; ctx.shadowBlur = 30; ctx.beginPath(); ctx.moveTo(520, Y - 120); ctx.lineTo(560, Y - 30); ctx.lineTo(515, Y + 40); ctx.lineTo(560, Y + 140); ctx.globalAlpha = clamp((lt - 1) / .3); ctx.stroke(); ctx.restore(); burstDrops(ctx, 540, Y, lt - 1.15, 16, 8, '#C88A5A', 500, 14); }
-  popAt(ctx, 540, Y - 190, pk(lt, .3, .35), c => lbl(c, 'why do we get', 0, 0, 56));
   popAt(ctx, 540, Y + 220, pk(lt, .6, .35), c => lbl(c, 'Mitts explains', 0, 0, 46, '#FFB46B'));
 };
 // ================= INTRO: Mitts on the street, talking to camera; then we dive underground =================

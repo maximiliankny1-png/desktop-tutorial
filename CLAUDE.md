@@ -57,6 +57,8 @@ Cartoon, **quick but clean transitions**: one simple stage, no hard cuts; scenes
 
 **Illustrations must be correct (user, 10 Nov):** "cartoon" doesn't mean unrealistic; errors like plate boundaries not rotating with a spinning Earth "scream AI". Real shapes/proportions/positions/motion, things attached to an object move with it, real geo data for globes (see the skill).
 
+**Hooks (user, 11 Nov):** just ask the question the video is about ("Why do earthquakes happen?"), no dramatic teaser hooks. The caption's first line is that question too.
+
 **Fill the frame (user, 11 Nov):** the biggest issue is empty space. Never put shapes/diagrams on an empty background (ep2's friction blocks on navy were the bad example; the full-frame detailed globe was the good one). Build a detailed scene around every diagram and fill the frame (rules in the skill).
 
 **Not a survival channel (user, 10 Nov):** Mitts Explains covers all sorts of topics (science, space, the body, tech, money, history, how things work). Channel kit (bold yellow pop pfp + banner, bio): `mitts-survives/mitts-explains/brand/`.

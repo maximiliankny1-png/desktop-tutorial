@@ -1,5 +1,5 @@
 {
- "total": 140.717,
+ "total": 138.449,
  "part": 2,
  "voted": null,
  "vote": null,
@@ -7,18 +7,12 @@
   {
    "id": "hook",
    "start": 0.0,
-   "dur": 4.764,
+   "dur": 2.495,
    "lines": [
     {
      "start": 0.0,
-     "end": 2.328,
-     "text": "Right now, the ground under your feet is moving.",
-     "who": null
-    },
-    {
-     "start": 2.528,
-     "end": 4.314,
-     "text": "And one day, it's going to snap.",
+     "end": 1.695,
+     "text": "Why do earthquakes happen?",
      "who": null
     }
    ],
@@ -26,25 +20,25 @@
   },
   {
    "id": "title",
-   "start": 4.764,
+   "start": 2.495,
    "dur": 2.7,
    "lines": [],
    "tip": null
   },
   {
    "id": "intro",
-   "start": 7.464,
+   "start": 5.195,
    "dur": 7.743,
    "lines": [
     {
-     "start": 7.684,
-     "end": 10.958,
+     "start": 5.415,
+     "end": 8.69,
      "text": "Hi, I'm Mitts. Let's find out why the Earth shakes.",
      "who": null
     },
     {
-     "start": 11.138,
-     "end": 14.777,
+     "start": 8.87,
+     "end": 12.508,
      "text": "To understand earthquakes, we need to go down. Way down.",
      "who": null
     }
@@ -53,30 +47,30 @@
   },
   {
    "id": "layers",
-   "start": 15.207,
+   "start": 12.938,
    "dur": 17.69,
    "lines": [
     {
-     "start": 15.427,
-     "end": 18.492,
+     "start": 13.158,
+     "end": 16.224,
      "text": "Earth is built in layers, a bit like a giant peach.",
      "who": null
     },
     {
-     "start": 18.792,
-     "end": 22.702,
+     "start": 16.524,
+     "end": 20.434,
      "text": "In the middle, a ball of iron, almost as hot as the surface of the Sun.",
      "who": null
     },
     {
-     "start": 23.002,
-     "end": 28.223,
+     "start": 20.734,
+     "end": 25.955,
      "text": "Around it, the mantle. Rock so hot it slowly flows, like thick syrup.",
      "who": null
     },
     {
-     "start": 28.523,
-     "end": 32.347,
+     "start": 26.255,
+     "end": 30.079,
      "text": "And on top, a thin skin of rock that we live on. The crust.",
      "who": null
     }
@@ -85,30 +79,30 @@
   },
   {
    "id": "plates",
-   "start": 32.897,
+   "start": 30.629,
    "dur": 14.295,
    "lines": [
     {
-     "start": 33.117,
-     "end": 35.783,
+     "start": 30.849,
+     "end": 33.514,
      "text": "But the crust isn't one solid shell.",
      "who": null
     },
     {
-     "start": 35.963,
-     "end": 39.644,
+     "start": 33.694,
+     "end": 37.376,
      "text": "It's cracked into giant pieces, called tectonic plates.",
      "who": null
     },
     {
-     "start": 39.824,
-     "end": 43.079,
+     "start": 37.556,
+     "end": 40.81,
      "text": "There are about a dozen big ones, and they never stop moving.",
      "who": null
     },
     {
-     "start": 43.259,
-     "end": 46.762,
+     "start": 40.99,
+     "end": 44.494,
      "text": "About as fast as your fingernails grow. A few centimetres a year.",
      "who": null
     }
@@ -117,24 +111,24 @@
   },
   {
    "id": "convect",
-   "start": 47.192,
+   "start": 44.924,
    "dur": 10.698,
    "lines": [
     {
-     "start": 47.412,
-     "end": 49.144,
+     "start": 45.144,
+     "end": 46.875,
      "text": "So what moves them? Heat.",
      "who": null
     },
     {
-     "start": 49.324,
-     "end": 54.545,
+     "start": 47.055,
+     "end": 52.276,
      "text": "Deep down, hot rock rises, cools, and sinks again, like soup in a pot.",
      "who": null
     },
     {
-     "start": 54.725,
-     "end": 57.46,
+     "start": 52.456,
+     "end": 55.191,
      "text": "That slow churning drags the plates along on top.",
      "who": null
     }
@@ -143,30 +137,30 @@
   },
   {
    "id": "edges",
-   "start": 57.89,
+   "start": 55.621,
    "dur": 11.88,
    "lines": [
     {
-     "start": 58.11,
-     "end": 60.661,
+     "start": 55.841,
+     "end": 58.392,
      "text": "Where two plates meet, things get interesting.",
      "who": null
     },
     {
-     "start": 60.961,
-     "end": 64.306,
+     "start": 58.692,
+     "end": 62.037,
      "text": "Some pull apart, and new rock wells up between them.",
      "who": null
     },
     {
-     "start": 64.606,
-     "end": 67.021,
+     "start": 62.337,
+     "end": 64.753,
      "text": "Some crash head on, and push up mountains.",
      "who": null
     },
     {
-     "start": 67.321,
-     "end": 69.22,
+     "start": 65.053,
+     "end": 66.951,
      "text": "And some grind right past each other.",
      "who": null
     }
@@ -175,24 +169,24 @@
   },
   {
    "id": "stuck",
-   "start": 69.77,
+   "start": 67.501,
    "dur": 12.04,
    "lines": [
     {
-     "start": 69.99,
-     "end": 73.674,
+     "start": 67.721,
+     "end": 71.406,
      "text": "But plates don't slide smoothly. Their edges are rough, so they get stuck.",
      "who": null
     },
     {
-     "start": 73.854,
-     "end": 78.013,
+     "start": 71.586,
+     "end": 75.744,
      "text": "The plates keep pushing, and the rock bends, like a ruler you're pressing on.",
      "who": null
     },
     {
-     "start": 78.193,
-     "end": 81.379,
+     "start": 75.924,
+     "end": 79.111,
      "text": "For years, sometimes centuries, the energy builds up.",
      "who": null
     }
@@ -201,18 +195,18 @@
   },
   {
    "id": "snap",
-   "start": 81.809,
+   "start": 79.541,
    "dur": 6.007,
    "lines": [
     {
-     "start": 82.029,
-     "end": 84.713,
+     "start": 79.761,
+     "end": 82.445,
      "text": "Until the rock can't take it anymore, and it snaps.",
      "who": null
     },
     {
-     "start": 84.893,
-     "end": 87.387,
+     "start": 82.625,
+     "end": 85.118,
      "text": "All that stored energy bursts out in seconds.",
      "who": null
     }
@@ -221,30 +215,30 @@
   },
   {
    "id": "waves",
-   "start": 87.817,
+   "start": 85.548,
    "dur": 16.279,
    "lines": [
     {
-     "start": 88.037,
-     "end": 91.783,
+     "start": 85.768,
+     "end": 89.514,
      "text": "It races through the ground as seismic waves, like ripples in a pond.",
      "who": null
     },
     {
-     "start": 91.963,
-     "end": 95.617,
+     "start": 89.694,
+     "end": 93.349,
      "text": "The spot underground where it breaks is called the focus.",
      "who": null
     },
     {
-     "start": 95.797,
-     "end": 98.371,
+     "start": 93.529,
+     "end": 96.103,
      "text": "The spot right above it, on the surface, is the epicentre.",
      "who": null
     },
     {
-     "start": 98.551,
-     "end": 103.666,
+     "start": 96.283,
+     "end": 101.398,
      "text": "When the waves reach a city, buildings sway, roads crack, and the ground shakes.",
      "who": null
     }
@@ -253,24 +247,24 @@
   },
   {
    "id": "magnitude",
-   "start": 104.096,
+   "start": 101.828,
    "dur": 10.864,
    "lines": [
     {
-     "start": 104.316,
-     "end": 106.78,
+     "start": 102.048,
+     "end": 104.511,
      "text": "We measure earthquakes on the magnitude scale.",
      "who": null
     },
     {
-     "start": 106.96,
-     "end": 109.853,
+     "start": 104.691,
+     "end": 107.584,
      "text": "Each step up releases about thirty two times more energy.",
      "who": null
     },
     {
-     "start": 110.033,
-     "end": 114.53,
+     "start": 107.764,
+     "end": 112.262,
      "text": "So a magnitude seven is about a thousand times stronger than a five.",
      "who": null
     }
@@ -279,18 +273,18 @@
   },
   {
    "id": "where",
-   "start": 114.96,
+   "start": 112.692,
    "dur": 10.3,
    "lines": [
     {
-     "start": 115.18,
-     "end": 119.746,
+     "start": 112.912,
+     "end": 117.478,
      "text": "Most big earthquakes happen along plate edges, like the Ring of Fire around the Pacific.",
      "who": null
     },
     {
-     "start": 119.926,
-     "end": 124.831,
+     "start": 117.658,
+     "end": 122.562,
      "text": "Japan sits right on it, and feels around fifteen hundred earthquakes every year.",
      "who": null
     }
@@ -299,18 +293,18 @@
   },
   {
    "id": "tip",
-   "start": 125.261,
+   "start": 122.992,
    "dur": 8.712,
    "lines": [
     {
-     "start": 125.481,
-     "end": 130.023,
+     "start": 123.212,
+     "end": 127.755,
      "text": "If you ever feel one, remember three words. Drop, cover, and hold on.",
      "who": null
     },
     {
-     "start": 130.203,
-     "end": 133.543,
+     "start": 127.935,
+     "end": 131.275,
      "text": "Get under a sturdy table, and stay away from windows.",
      "who": null
     }
@@ -319,18 +313,18 @@
   },
   {
    "id": "outro",
-   "start": 133.973,
+   "start": 131.705,
    "dur": 6.745,
    "lines": [
     {
-     "start": 134.193,
-     "end": 137.621,
+     "start": 131.925,
+     "end": 135.353,
      "text": "So the ground under your feet isn't still. It's just waiting.",
      "who": null
     },
     {
-     "start": 137.801,
-     "end": 140.287,
+     "start": 135.533,
+     "end": 138.019,
      "text": "I'm Mitts. Follow for more explained.",
      "who": null
     }
@@ -340,2718 +334,2634 @@
  ],
  "words": [
   {
-   "w": "Right",
+   "w": "Why",
    "s": 0.0,
-   "e": 0.38,
+   "e": 0.28,
    "line": "0_0",
    "who": null
   },
   {
-   "w": "now,",
-   "s": 0.38,
-   "e": 0.6,
+   "w": "do",
+   "s": 0.28,
+   "e": 0.46,
    "line": "0_0",
    "who": null
   },
   {
-   "w": "the",
-   "s": 0.6,
-   "e": 0.8,
+   "w": "earthquakes",
+   "s": 0.46,
+   "e": 0.88,
    "line": "0_0",
    "who": null
   },
   {
-   "w": "ground",
-   "s": 0.8,
-   "e": 0.98,
+   "w": "happen?",
+   "s": 0.88,
+   "e": 1.42,
    "line": "0_0",
-   "who": null
-  },
-  {
-   "w": "under",
-   "s": 0.98,
-   "e": 1.3,
-   "line": "0_0",
-   "who": null
-  },
-  {
-   "w": "your",
-   "s": 1.3,
-   "e": 1.44,
-   "line": "0_0",
-   "who": null
-  },
-  {
-   "w": "feet",
-   "s": 1.44,
-   "e": 1.62,
-   "line": "0_0",
-   "who": null
-  },
-  {
-   "w": "is",
-   "s": 1.62,
-   "e": 1.78,
-   "line": "0_0",
-   "who": null
-  },
-  {
-   "w": "moving.",
-   "s": 1.78,
-   "e": 2.02,
-   "line": "0_0",
-   "who": null
-  },
-  {
-   "w": "And",
-   "s": 2.528,
-   "e": 2.608,
-   "line": "0_1",
-   "who": null
-  },
-  {
-   "w": "one",
-   "s": 2.608,
-   "e": 2.768,
-   "line": "0_1",
-   "who": null
-  },
-  {
-   "w": "day,",
-   "s": 2.768,
-   "e": 3.008,
-   "line": "0_1",
-   "who": null
-  },
-  {
-   "w": "it's",
-   "s": 3.368,
-   "e": 3.608,
-   "line": "0_1",
-   "who": null
-  },
-  {
-   "w": "going",
-   "s": 3.608,
-   "e": 3.728,
-   "line": "0_1",
-   "who": null
-  },
-  {
-   "w": "to",
-   "s": 3.728,
-   "e": 3.888,
-   "line": "0_1",
-   "who": null
-  },
-  {
-   "w": "snap.",
-   "s": 3.888,
-   "e": 4.068,
-   "line": "0_1",
    "who": null
   },
   {
    "w": "Hi,",
-   "s": 7.684,
-   "e": 7.904,
+   "s": 5.415,
+   "e": 5.635,
    "line": "2_0",
    "who": null
   },
   {
    "w": "I'm",
-   "s": 8.204,
-   "e": 8.344,
+   "s": 5.935,
+   "e": 6.075,
    "line": "2_0",
    "who": null
   },
   {
    "w": "Mitts.",
-   "s": 8.344,
-   "e": 9.004,
+   "s": 6.075,
+   "e": 6.735,
    "line": "2_0",
    "who": null
   },
   {
    "w": "Let's",
-   "s": 9.004,
-   "e": 9.244,
+   "s": 6.735,
+   "e": 6.975,
    "line": "2_0",
    "who": null
   },
   {
    "w": "find",
-   "s": 9.244,
-   "e": 9.444,
+   "s": 6.975,
+   "e": 7.175,
    "line": "2_0",
    "who": null
   },
   {
    "w": "out",
-   "s": 9.444,
-   "e": 9.624,
+   "s": 7.175,
+   "e": 7.355,
    "line": "2_0",
    "who": null
   },
   {
    "w": "why",
-   "s": 9.624,
-   "e": 10.024,
+   "s": 7.355,
+   "e": 7.755,
    "line": "2_0",
    "who": null
   },
   {
    "w": "the",
-   "s": 10.024,
-   "e": 10.224,
+   "s": 7.755,
+   "e": 7.955,
    "line": "2_0",
    "who": null
   },
   {
    "w": "Earth",
-   "s": 10.224,
-   "e": 10.384,
+   "s": 7.955,
+   "e": 8.115,
    "line": "2_0",
    "who": null
   },
   {
    "w": "shakes.",
-   "s": 10.384,
-   "e": 10.624,
+   "s": 8.115,
+   "e": 8.355,
    "line": "2_0",
    "who": null
   },
   {
    "w": "To",
-   "s": 11.138,
-   "e": 11.278,
+   "s": 8.87,
+   "e": 9.01,
    "line": "2_1",
    "who": null
   },
   {
    "w": "understand",
-   "s": 11.278,
-   "e": 11.578,
+   "s": 9.01,
+   "e": 9.31,
    "line": "2_1",
    "who": null
   },
   {
    "w": "earthquakes,",
-   "s": 11.578,
-   "e": 12.078,
+   "s": 9.31,
+   "e": 9.81,
    "line": "2_1",
    "who": null
   },
   {
    "w": "we",
-   "s": 12.558,
-   "e": 12.618,
+   "s": 10.29,
+   "e": 10.35,
    "line": "2_1",
    "who": null
   },
   {
    "w": "need",
-   "s": 12.618,
-   "e": 12.778,
+   "s": 10.35,
+   "e": 10.51,
    "line": "2_1",
    "who": null
   },
   {
    "w": "to",
-   "s": 12.778,
-   "e": 12.958,
+   "s": 10.51,
+   "e": 10.69,
    "line": "2_1",
    "who": null
   },
   {
    "w": "go",
-   "s": 12.958,
-   "e": 13.098,
+   "s": 10.69,
+   "e": 10.83,
    "line": "2_1",
    "who": null
   },
   {
    "w": "down.",
-   "s": 13.098,
-   "e": 13.458,
+   "s": 10.83,
+   "e": 11.19,
    "line": "2_1",
    "who": null
   },
   {
    "w": "Way",
-   "s": 13.818,
-   "e": 14.078,
+   "s": 11.55,
+   "e": 11.81,
    "line": "2_1",
    "who": null
   },
   {
    "w": "down.",
-   "s": 14.078,
-   "e": 14.498,
+   "s": 11.81,
+   "e": 12.23,
    "line": "2_1",
    "who": null
   },
   {
    "w": "Earth",
-   "s": 15.427,
-   "e": 15.627,
+   "s": 13.158,
+   "e": 13.358,
    "line": "3_0",
    "who": null
   },
   {
    "w": "is",
-   "s": 15.627,
-   "e": 15.767,
+   "s": 13.358,
+   "e": 13.498,
    "line": "3_0",
    "who": null
   },
   {
    "w": "built",
-   "s": 15.767,
-   "e": 16.027,
+   "s": 13.498,
+   "e": 13.758,
    "line": "3_0",
    "who": null
   },
   {
    "w": "in",
-   "s": 16.027,
-   "e": 16.347,
+   "s": 13.758,
+   "e": 14.078,
    "line": "3_0",
    "who": null
   },
   {
    "w": "layers,",
-   "s": 16.347,
-   "e": 16.727,
+   "s": 14.078,
+   "e": 14.458,
    "line": "3_0",
    "who": null
   },
   {
    "w": "a",
-   "s": 17.027,
-   "e": 17.087,
+   "s": 14.758,
+   "e": 14.818,
    "line": "3_0",
    "who": null
   },
   {
    "w": "bit",
-   "s": 17.087,
-   "e": 17.227,
+   "s": 14.818,
+   "e": 14.958,
    "line": "3_0",
    "who": null
   },
   {
    "w": "like",
-   "s": 17.227,
-   "e": 17.427,
+   "s": 14.958,
+   "e": 15.158,
    "line": "3_0",
    "who": null
   },
   {
    "w": "a",
-   "s": 17.427,
-   "e": 17.527,
+   "s": 15.158,
+   "e": 15.258,
    "line": "3_0",
    "who": null
   },
   {
    "w": "giant",
-   "s": 17.527,
-   "e": 17.867,
+   "s": 15.258,
+   "e": 15.598,
    "line": "3_0",
    "who": null
   },
   {
    "w": "peach.",
-   "s": 17.867,
-   "e": 18.167,
+   "s": 15.598,
+   "e": 15.898,
    "line": "3_0",
    "who": null
   },
   {
    "w": "In",
-   "s": 18.792,
-   "e": 18.972,
+   "s": 16.524,
+   "e": 16.704,
    "line": "3_1",
    "who": null
   },
   {
    "w": "the",
-   "s": 18.972,
-   "e": 19.072,
+   "s": 16.704,
+   "e": 16.804,
    "line": "3_1",
    "who": null
   },
   {
    "w": "middle,",
-   "s": 19.072,
-   "e": 19.312,
+   "s": 16.804,
+   "e": 17.044,
    "line": "3_1",
    "who": null
   },
   {
    "w": "a",
-   "s": 19.652,
-   "e": 19.772,
+   "s": 17.384,
+   "e": 17.504,
    "line": "3_1",
    "who": null
   },
   {
    "w": "ball",
-   "s": 19.772,
-   "e": 19.972,
+   "s": 17.504,
+   "e": 17.704,
    "line": "3_1",
    "who": null
   },
   {
    "w": "of",
-   "s": 19.972,
-   "e": 20.152,
+   "s": 17.704,
+   "e": 17.884,
    "line": "3_1",
    "who": null
   },
   {
    "w": "iron,",
-   "s": 20.152,
-   "e": 20.332,
+   "s": 17.884,
+   "e": 18.064,
    "line": "3_1",
    "who": null
   },
   {
    "w": "almost",
-   "s": 20.332,
-   "e": 20.732,
+   "s": 18.064,
+   "e": 18.464,
    "line": "3_1",
    "who": null
   },
   {
    "w": "as",
-   "s": 20.732,
-   "e": 20.992,
+   "s": 18.464,
+   "e": 18.724,
    "line": "3_1",
    "who": null
   },
   {
    "w": "hot",
-   "s": 20.992,
-   "e": 21.252,
+   "s": 18.724,
+   "e": 18.984,
    "line": "3_1",
    "who": null
   },
   {
    "w": "as",
-   "s": 21.252,
-   "e": 21.472,
+   "s": 18.984,
+   "e": 19.204,
    "line": "3_1",
    "who": null
   },
   {
    "w": "the",
-   "s": 21.472,
-   "e": 21.632,
+   "s": 19.204,
+   "e": 19.364,
    "line": "3_1",
    "who": null
   },
   {
    "w": "surface",
-   "s": 21.632,
-   "e": 21.892,
+   "s": 19.364,
+   "e": 19.624,
    "line": "3_1",
    "who": null
   },
   {
    "w": "of",
-   "s": 21.892,
-   "e": 22.132,
+   "s": 19.624,
+   "e": 19.864,
    "line": "3_1",
    "who": null
   },
   {
    "w": "the",
-   "s": 22.132,
-   "e": 22.232,
+   "s": 19.864,
+   "e": 19.964,
    "line": "3_1",
    "who": null
   },
   {
    "w": "Sun.",
-   "s": 22.232,
-   "e": 22.432,
+   "s": 19.964,
+   "e": 20.164,
    "line": "3_1",
    "who": null
   },
   {
    "w": "Around",
-   "s": 23.002,
-   "e": 23.302,
+   "s": 20.734,
+   "e": 21.034,
    "line": "3_2",
    "who": null
   },
   {
    "w": "it,",
-   "s": 23.302,
-   "e": 23.522,
+   "s": 21.034,
+   "e": 21.254,
    "line": "3_2",
    "who": null
   },
   {
    "w": "the",
-   "s": 23.882,
-   "e": 23.982,
+   "s": 21.614,
+   "e": 21.714,
    "line": "3_2",
    "who": null
   },
   {
    "w": "mantle.",
-   "s": 23.982,
-   "e": 24.262,
+   "s": 21.714,
+   "e": 21.994,
    "line": "3_2",
    "who": null
   },
   {
    "w": "Rock",
-   "s": 25.042,
-   "e": 25.202,
+   "s": 22.774,
+   "e": 22.934,
    "line": "3_2",
    "who": null
   },
   {
    "w": "so",
-   "s": 25.202,
-   "e": 25.482,
+   "s": 22.934,
+   "e": 23.214,
    "line": "3_2",
    "who": null
   },
   {
    "w": "hot",
-   "s": 25.482,
-   "e": 25.842,
+   "s": 23.214,
+   "e": 23.574,
    "line": "3_2",
    "who": null
   },
   {
    "w": "it",
-   "s": 25.842,
-   "e": 26.062,
+   "s": 23.574,
+   "e": 23.794,
    "line": "3_2",
    "who": null
   },
   {
    "w": "slowly",
-   "s": 26.062,
-   "e": 26.442,
+   "s": 23.794,
+   "e": 24.174,
    "line": "3_2",
    "who": null
   },
   {
    "w": "flows,",
-   "s": 26.442,
-   "e": 26.862,
+   "s": 24.174,
+   "e": 24.594,
    "line": "3_2",
    "who": null
   },
   {
    "w": "like",
-   "s": 26.862,
-   "e": 27.282,
+   "s": 24.594,
+   "e": 25.014,
    "line": "3_2",
    "who": null
   },
   {
    "w": "thick",
-   "s": 27.282,
-   "e": 27.542,
+   "s": 25.014,
+   "e": 25.274,
    "line": "3_2",
    "who": null
   },
   {
    "w": "syrup.",
-   "s": 27.542,
-   "e": 27.922,
+   "s": 25.274,
+   "e": 25.654,
    "line": "3_2",
    "who": null
   },
   {
    "w": "And",
-   "s": 28.523,
-   "e": 28.623,
+   "s": 26.255,
+   "e": 26.355,
    "line": "3_3",
    "who": null
   },
   {
    "w": "on",
-   "s": 28.623,
-   "e": 28.723,
+   "s": 26.355,
+   "e": 26.455,
    "line": "3_3",
    "who": null
   },
   {
    "w": "top,",
-   "s": 28.723,
-   "e": 28.963,
+   "s": 26.455,
+   "e": 26.695,
    "line": "3_3",
    "who": null
   },
   {
    "w": "a",
-   "s": 28.963,
-   "e": 29.443,
+   "s": 26.695,
+   "e": 27.175,
    "line": "3_3",
    "who": null
   },
   {
    "w": "thin",
-   "s": 29.443,
-   "e": 29.663,
+   "s": 27.175,
+   "e": 27.395,
    "line": "3_3",
    "who": null
   },
   {
    "w": "skin",
-   "s": 29.663,
-   "e": 29.983,
+   "s": 27.395,
+   "e": 27.715,
    "line": "3_3",
    "who": null
   },
   {
    "w": "of",
-   "s": 29.983,
-   "e": 30.123,
+   "s": 27.715,
+   "e": 27.855,
    "line": "3_3",
    "who": null
   },
   {
    "w": "rock",
-   "s": 30.123,
-   "e": 30.343,
+   "s": 27.855,
+   "e": 28.075,
    "line": "3_3",
    "who": null
   },
   {
    "w": "that",
-   "s": 30.343,
-   "e": 30.583,
+   "s": 28.075,
+   "e": 28.315,
    "line": "3_3",
    "who": null
   },
   {
    "w": "we",
-   "s": 30.583,
-   "e": 30.743,
+   "s": 28.315,
+   "e": 28.475,
    "line": "3_3",
    "who": null
   },
   {
    "w": "live",
-   "s": 30.743,
-   "e": 30.943,
+   "s": 28.475,
+   "e": 28.675,
    "line": "3_3",
    "who": null
   },
   {
    "w": "on.",
-   "s": 30.943,
-   "e": 31.163,
+   "s": 28.675,
+   "e": 28.895,
    "line": "3_3",
    "who": null
   },
   {
    "w": "The",
-   "s": 31.623,
-   "e": 31.783,
+   "s": 29.355,
+   "e": 29.515,
    "line": "3_3",
    "who": null
   },
   {
    "w": "crust.",
-   "s": 31.783,
-   "e": 32.003,
+   "s": 29.515,
+   "e": 29.735,
    "line": "3_3",
    "who": null
   },
   {
    "w": "But",
-   "s": 33.117,
-   "e": 33.197,
+   "s": 30.849,
+   "e": 30.929,
    "line": "4_0",
    "who": null
   },
   {
    "w": "the",
-   "s": 33.197,
-   "e": 33.297,
+   "s": 30.929,
+   "e": 31.029,
    "line": "4_0",
    "who": null
   },
   {
    "w": "crust",
-   "s": 33.297,
-   "e": 33.537,
+   "s": 31.029,
+   "e": 31.269,
    "line": "4_0",
    "who": null
   },
   {
    "w": "isn't",
-   "s": 33.537,
-   "e": 34.357,
+   "s": 31.269,
+   "e": 32.089,
    "line": "4_0",
    "who": null
   },
   {
    "w": "one",
-   "s": 34.357,
-   "e": 34.597,
+   "s": 32.089,
+   "e": 32.329,
    "line": "4_0",
    "who": null
   },
   {
    "w": "solid",
-   "s": 34.597,
-   "e": 35.017,
+   "s": 32.329,
+   "e": 32.749,
    "line": "4_0",
    "who": null
   },
   {
    "w": "shell.",
-   "s": 35.017,
-   "e": 35.457,
+   "s": 32.749,
+   "e": 33.189,
    "line": "4_0",
    "who": null
   },
   {
    "w": "It's",
-   "s": 35.963,
-   "e": 36.123,
+   "s": 33.694,
+   "e": 33.854,
    "line": "4_1",
    "who": null
   },
   {
    "w": "cracked",
-   "s": 36.123,
-   "e": 36.403,
+   "s": 33.854,
+   "e": 34.134,
    "line": "4_1",
    "who": null
   },
   {
    "w": "into",
-   "s": 36.403,
-   "e": 36.723,
+   "s": 34.134,
+   "e": 34.454,
    "line": "4_1",
    "who": null
   },
   {
    "w": "giant",
-   "s": 36.723,
-   "e": 37.163,
+   "s": 34.454,
+   "e": 34.894,
    "line": "4_1",
    "who": null
   },
   {
    "w": "pieces,",
-   "s": 37.163,
-   "e": 37.703,
+   "s": 34.894,
+   "e": 35.434,
    "line": "4_1",
    "who": null
   },
   {
    "w": "called",
-   "s": 37.703,
-   "e": 38.343,
+   "s": 35.434,
+   "e": 36.074,
    "line": "4_1",
    "who": null
   },
   {
    "w": "tectonic",
-   "s": 38.343,
-   "e": 38.983,
+   "s": 36.074,
+   "e": 36.714,
    "line": "4_1",
    "who": null
   },
   {
    "w": "plates.",
-   "s": 38.983,
-   "e": 39.303,
+   "s": 36.714,
+   "e": 37.034,
    "line": "4_1",
    "who": null
   },
   {
    "w": "There",
-   "s": 39.824,
-   "e": 39.944,
+   "s": 37.556,
+   "e": 37.676,
    "line": "4_2",
    "who": null
   },
   {
    "w": "are",
-   "s": 39.944,
-   "e": 40.044,
+   "s": 37.676,
+   "e": 37.776,
    "line": "4_2",
    "who": null
   },
   {
    "w": "about",
-   "s": 40.044,
-   "e": 40.244,
+   "s": 37.776,
+   "e": 37.976,
    "line": "4_2",
    "who": null
   },
   {
    "w": "a",
-   "s": 40.244,
-   "e": 40.424,
+   "s": 37.976,
+   "e": 38.156,
    "line": "4_2",
    "who": null
   },
   {
    "w": "dozen",
-   "s": 40.424,
-   "e": 40.824,
+   "s": 38.156,
+   "e": 38.556,
    "line": "4_2",
    "who": null
   },
   {
    "w": "big",
-   "s": 40.824,
-   "e": 41.104,
+   "s": 38.556,
+   "e": 38.836,
    "line": "4_2",
    "who": null
   },
   {
    "w": "ones,",
-   "s": 41.104,
-   "e": 41.424,
+   "s": 38.836,
+   "e": 39.156,
    "line": "4_2",
    "who": null
   },
   {
    "w": "and",
-   "s": 41.424,
-   "e": 41.824,
+   "s": 39.156,
+   "e": 39.556,
    "line": "4_2",
    "who": null
   },
   {
    "w": "they",
-   "s": 41.824,
-   "e": 41.924,
+   "s": 39.556,
+   "e": 39.656,
    "line": "4_2",
    "who": null
   },
   {
    "w": "never",
-   "s": 41.924,
-   "e": 42.224,
+   "s": 39.656,
+   "e": 39.956,
    "line": "4_2",
    "who": null
   },
   {
    "w": "stop",
-   "s": 42.224,
-   "e": 42.504,
+   "s": 39.956,
+   "e": 40.236,
    "line": "4_2",
    "who": null
   },
   {
    "w": "moving.",
-   "s": 42.504,
-   "e": 42.844,
+   "s": 40.236,
+   "e": 40.576,
    "line": "4_2",
    "who": null
   },
   {
    "w": "About",
-   "s": 43.259,
-   "e": 43.459,
+   "s": 40.99,
+   "e": 41.19,
    "line": "4_3",
    "who": null
   },
   {
    "w": "as",
-   "s": 43.459,
-   "e": 43.599,
+   "s": 41.19,
+   "e": 41.33,
    "line": "4_3",
    "who": null
   },
   {
    "w": "fast",
-   "s": 43.599,
-   "e": 43.799,
+   "s": 41.33,
+   "e": 41.53,
    "line": "4_3",
    "who": null
   },
   {
    "w": "as",
-   "s": 43.799,
-   "e": 44.059,
+   "s": 41.53,
+   "e": 41.79,
    "line": "4_3",
    "who": null
   },
   {
    "w": "your",
-   "s": 44.059,
-   "e": 44.199,
+   "s": 41.79,
+   "e": 41.93,
    "line": "4_3",
    "who": null
   },
   {
    "w": "fingernails",
-   "s": 44.199,
-   "e": 44.679,
+   "s": 41.93,
+   "e": 42.41,
    "line": "4_3",
    "who": null
   },
   {
    "w": "grow.",
-   "s": 44.679,
-   "e": 44.959,
+   "s": 42.41,
+   "e": 42.69,
    "line": "4_3",
    "who": null
   },
   {
    "w": "A",
-   "s": 45.559,
-   "e": 45.639,
+   "s": 43.29,
+   "e": 43.37,
    "line": "4_3",
    "who": null
   },
   {
    "w": "few",
-   "s": 45.639,
-   "e": 45.799,
+   "s": 43.37,
+   "e": 43.53,
    "line": "4_3",
    "who": null
   },
   {
    "w": "centimetres",
-   "s": 45.799,
-   "e": 46.059,
+   "s": 43.53,
+   "e": 43.79,
    "line": "4_3",
    "who": null
   },
   {
    "w": "a",
-   "s": 46.059,
-   "e": 46.399,
+   "s": 43.79,
+   "e": 44.13,
    "line": "4_3",
    "who": null
   },
   {
    "w": "year.",
-   "s": 46.399,
-   "e": 46.739,
+   "s": 44.13,
+   "e": 44.47,
    "line": "4_3",
    "who": null
   },
   {
    "w": "So",
-   "s": 47.412,
-   "e": 47.552,
+   "s": 45.144,
+   "e": 45.284,
    "line": "5_0",
    "who": null
   },
   {
    "w": "what",
-   "s": 47.552,
-   "e": 47.692,
+   "s": 45.284,
+   "e": 45.424,
    "line": "5_0",
    "who": null
   },
   {
    "w": "moves",
-   "s": 47.692,
-   "e": 47.852,
+   "s": 45.424,
+   "e": 45.584,
    "line": "5_0",
    "who": null
   },
   {
    "w": "them?",
-   "s": 47.852,
-   "e": 48.192,
+   "s": 45.584,
+   "e": 45.924,
    "line": "5_0",
    "who": null
   },
   {
    "w": "Heat.",
-   "s": 48.692,
-   "e": 48.792,
+   "s": 46.424,
+   "e": 46.524,
    "line": "5_0",
    "who": null
   },
   {
    "w": "Deep",
-   "s": 49.324,
-   "e": 49.464,
+   "s": 47.055,
+   "e": 47.195,
    "line": "5_1",
    "who": null
   },
   {
    "w": "down,",
-   "s": 49.464,
-   "e": 49.764,
+   "s": 47.195,
+   "e": 47.495,
    "line": "5_1",
    "who": null
   },
   {
    "w": "hot",
-   "s": 50.024,
-   "e": 50.244,
+   "s": 47.755,
+   "e": 47.975,
    "line": "5_1",
    "who": null
   },
   {
    "w": "rock",
-   "s": 50.244,
-   "e": 50.484,
+   "s": 47.975,
+   "e": 48.215,
    "line": "5_1",
    "who": null
   },
   {
    "w": "rises,",
-   "s": 50.484,
-   "e": 51.084,
+   "s": 48.215,
+   "e": 48.815,
    "line": "5_1",
    "who": null
   },
   {
    "w": "cools,",
-   "s": 51.504,
-   "e": 52.164,
+   "s": 49.235,
+   "e": 49.895,
    "line": "5_1",
    "who": null
   },
   {
    "w": "and",
-   "s": 52.164,
-   "e": 52.444,
+   "s": 49.895,
+   "e": 50.175,
    "line": "5_1",
    "who": null
   },
   {
    "w": "sinks",
-   "s": 52.444,
-   "e": 52.664,
+   "s": 50.175,
+   "e": 50.395,
    "line": "5_1",
    "who": null
   },
   {
    "w": "again,",
-   "s": 52.664,
-   "e": 53.064,
+   "s": 50.395,
+   "e": 50.795,
    "line": "5_1",
    "who": null
   },
   {
    "w": "like",
-   "s": 53.064,
-   "e": 53.524,
+   "s": 50.795,
+   "e": 51.255,
    "line": "5_1",
    "who": null
   },
   {
    "w": "soup",
-   "s": 53.524,
-   "e": 53.877,
+   "s": 51.255,
+   "e": 51.608,
    "line": "5_1",
    "who": null
   },
   {
    "w": "in",
-   "s": 53.877,
-   "e": 54.053,
+   "s": 51.608,
+   "e": 51.785,
    "line": "5_1",
    "who": null
   },
   {
    "w": "a",
-   "s": 54.053,
-   "e": 54.142,
+   "s": 51.785,
+   "e": 51.873,
    "line": "5_1",
    "who": null
   },
   {
    "w": "pot.",
-   "s": 54.142,
-   "e": 54.495,
+   "s": 51.873,
+   "e": 52.226,
    "line": "5_1",
    "who": null
   },
   {
    "w": "That",
-   "s": 54.725,
-   "e": 54.905,
+   "s": 52.456,
+   "e": 52.636,
    "line": "5_2",
    "who": null
   },
   {
    "w": "slow",
-   "s": 54.905,
-   "e": 55.245,
+   "s": 52.636,
+   "e": 52.976,
    "line": "5_2",
    "who": null
   },
   {
    "w": "churning",
-   "s": 55.245,
-   "e": 55.785,
+   "s": 52.976,
+   "e": 53.516,
    "line": "5_2",
    "who": null
   },
   {
    "w": "drags",
-   "s": 55.785,
-   "e": 56.165,
+   "s": 53.516,
+   "e": 53.896,
    "line": "5_2",
    "who": null
   },
   {
    "w": "the",
-   "s": 56.165,
-   "e": 56.305,
+   "s": 53.896,
+   "e": 54.036,
    "line": "5_2",
    "who": null
   },
   {
    "w": "plates",
-   "s": 56.305,
-   "e": 56.465,
+   "s": 54.036,
+   "e": 54.196,
    "line": "5_2",
    "who": null
   },
   {
    "w": "along",
-   "s": 56.465,
-   "e": 56.805,
+   "s": 54.196,
+   "e": 54.536,
    "line": "5_2",
    "who": null
   },
   {
    "w": "on",
-   "s": 56.805,
-   "e": 57.005,
+   "s": 54.536,
+   "e": 54.736,
    "line": "5_2",
    "who": null
   },
   {
    "w": "top.",
-   "s": 57.005,
-   "e": 57.225,
+   "s": 54.736,
+   "e": 54.956,
    "line": "5_2",
    "who": null
   },
   {
    "w": "Where",
-   "s": 58.11,
-   "e": 58.33,
+   "s": 55.841,
+   "e": 56.061,
    "line": "6_0",
    "who": null
   },
   {
    "w": "two",
-   "s": 58.33,
-   "e": 58.51,
+   "s": 56.061,
+   "e": 56.241,
    "line": "6_0",
    "who": null
   },
   {
    "w": "plates",
-   "s": 58.51,
-   "e": 58.75,
+   "s": 56.241,
+   "e": 56.481,
    "line": "6_0",
    "who": null
   },
   {
    "w": "meet,",
-   "s": 58.75,
-   "e": 59.11,
+   "s": 56.481,
+   "e": 56.841,
    "line": "6_0",
    "who": null
   },
   {
    "w": "things",
-   "s": 59.49,
-   "e": 59.67,
+   "s": 57.221,
+   "e": 57.401,
    "line": "6_0",
    "who": null
   },
   {
    "w": "get",
-   "s": 59.67,
-   "e": 59.95,
+   "s": 57.401,
+   "e": 57.681,
    "line": "6_0",
    "who": null
   },
   {
    "w": "interesting.",
-   "s": 59.95,
-   "e": 60.23,
+   "s": 57.681,
+   "e": 57.961,
    "line": "6_0",
    "who": null
   },
   {
    "w": "Some",
-   "s": 60.961,
-   "e": 61.241,
+   "s": 58.692,
+   "e": 58.972,
    "line": "6_1",
    "who": null
   },
   {
    "w": "pull",
-   "s": 61.241,
-   "e": 61.461,
+   "s": 58.972,
+   "e": 59.192,
    "line": "6_1",
    "who": null
   },
   {
    "w": "apart,",
-   "s": 61.461,
-   "e": 61.701,
+   "s": 59.192,
+   "e": 59.432,
    "line": "6_1",
    "who": null
   },
   {
    "w": "and",
-   "s": 61.701,
-   "e": 62.341,
+   "s": 59.432,
+   "e": 60.072,
    "line": "6_1",
    "who": null
   },
   {
    "w": "new",
-   "s": 62.341,
-   "e": 62.561,
+   "s": 60.072,
+   "e": 60.292,
    "line": "6_1",
    "who": null
   },
   {
    "w": "rock",
-   "s": 62.561,
-   "e": 62.801,
+   "s": 60.292,
+   "e": 60.532,
    "line": "6_1",
    "who": null
   },
   {
    "w": "wells",
-   "s": 62.801,
-   "e": 63.141,
+   "s": 60.532,
+   "e": 60.872,
    "line": "6_1",
    "who": null
   },
   {
    "w": "up",
-   "s": 63.141,
-   "e": 63.441,
+   "s": 60.872,
+   "e": 61.172,
    "line": "6_1",
    "who": null
   },
   {
    "w": "between",
-   "s": 63.441,
-   "e": 63.761,
+   "s": 61.172,
+   "e": 61.492,
    "line": "6_1",
    "who": null
   },
   {
    "w": "them.",
-   "s": 63.761,
-   "e": 64.021,
+   "s": 61.492,
+   "e": 61.752,
    "line": "6_1",
    "who": null
   },
   {
    "w": "Some",
-   "s": 64.606,
-   "e": 64.766,
+   "s": 62.337,
+   "e": 62.497,
    "line": "6_2",
    "who": null
   },
   {
    "w": "crash",
-   "s": 64.766,
-   "e": 65.046,
+   "s": 62.497,
+   "e": 62.777,
    "line": "6_2",
    "who": null
   },
   {
    "w": "head",
-   "s": 65.046,
-   "e": 65.346,
+   "s": 62.777,
+   "e": 63.077,
    "line": "6_2",
    "who": null
   },
   {
    "w": "on,",
-   "s": 65.346,
-   "e": 65.506,
+   "s": 63.077,
+   "e": 63.237,
    "line": "6_2",
    "who": null
   },
   {
    "w": "and",
-   "s": 65.506,
-   "e": 65.866,
+   "s": 63.237,
+   "e": 63.597,
    "line": "6_2",
    "who": null
   },
   {
    "w": "push",
-   "s": 65.866,
-   "e": 66.126,
+   "s": 63.597,
+   "e": 63.857,
    "line": "6_2",
    "who": null
   },
   {
    "w": "up",
-   "s": 66.126,
-   "e": 66.326,
+   "s": 63.857,
+   "e": 64.057,
    "line": "6_2",
    "who": null
   },
   {
    "w": "mountains.",
-   "s": 66.326,
-   "e": 66.666,
+   "s": 64.057,
+   "e": 64.397,
    "line": "6_2",
    "who": null
   },
   {
    "w": "And",
-   "s": 67.321,
-   "e": 67.441,
+   "s": 65.053,
+   "e": 65.173,
    "line": "6_3",
    "who": null
   },
   {
    "w": "some",
-   "s": 67.441,
-   "e": 67.581,
+   "s": 65.173,
+   "e": 65.313,
    "line": "6_3",
    "who": null
   },
   {
    "w": "grind",
-   "s": 67.581,
-   "e": 67.841,
+   "s": 65.313,
+   "e": 65.573,
    "line": "6_3",
    "who": null
   },
   {
    "w": "right",
-   "s": 67.841,
-   "e": 68.221,
+   "s": 65.573,
+   "e": 65.953,
    "line": "6_3",
    "who": null
   },
   {
    "w": "past",
-   "s": 68.221,
-   "e": 68.501,
+   "s": 65.953,
+   "e": 66.233,
    "line": "6_3",
    "who": null
   },
   {
    "w": "each",
-   "s": 68.501,
-   "e": 68.781,
+   "s": 66.233,
+   "e": 66.513,
    "line": "6_3",
    "who": null
   },
   {
    "w": "other.",
-   "s": 68.781,
-   "e": 69.001,
+   "s": 66.513,
+   "e": 66.733,
    "line": "6_3",
    "who": null
   },
   {
    "w": "But",
-   "s": 69.99,
-   "e": 70.09,
+   "s": 67.721,
+   "e": 67.821,
    "line": "7_0",
    "who": null
   },
   {
    "w": "plates",
-   "s": 70.09,
-   "e": 70.33,
+   "s": 67.821,
+   "e": 68.061,
    "line": "7_0",
    "who": null
   },
   {
    "w": "don't",
-   "s": 70.33,
-   "e": 70.71,
+   "s": 68.061,
+   "e": 68.441,
    "line": "7_0",
    "who": null
   },
   {
    "w": "slide",
-   "s": 70.71,
-   "e": 70.91,
+   "s": 68.441,
+   "e": 68.641,
    "line": "7_0",
    "who": null
   },
   {
    "w": "smoothly.",
-   "s": 70.91,
-   "e": 71.27,
+   "s": 68.641,
+   "e": 69.001,
    "line": "7_0",
    "who": null
   },
   {
    "w": "Their",
-   "s": 71.27,
-   "e": 71.93,
+   "s": 69.001,
+   "e": 69.661,
    "line": "7_0",
    "who": null
   },
   {
    "w": "edges",
-   "s": 71.93,
-   "e": 72.09,
+   "s": 69.661,
+   "e": 69.821,
    "line": "7_0",
    "who": null
   },
   {
    "w": "are",
-   "s": 72.09,
-   "e": 72.31,
+   "s": 69.821,
+   "e": 70.041,
    "line": "7_0",
    "who": null
   },
   {
    "w": "rough,",
-   "s": 72.31,
-   "e": 72.53,
+   "s": 70.041,
+   "e": 70.261,
    "line": "7_0",
    "who": null
   },
   {
    "w": "so",
-   "s": 72.53,
-   "e": 72.87,
+   "s": 70.261,
+   "e": 70.601,
    "line": "7_0",
    "who": null
   },
   {
    "w": "they",
-   "s": 72.87,
-   "e": 72.97,
+   "s": 70.601,
+   "e": 70.701,
    "line": "7_0",
    "who": null
   },
   {
    "w": "get",
-   "s": 72.97,
-   "e": 73.09,
+   "s": 70.701,
+   "e": 70.821,
    "line": "7_0",
    "who": null
   },
   {
    "w": "stuck.",
-   "s": 73.09,
-   "e": 73.41,
+   "s": 70.821,
+   "e": 71.141,
    "line": "7_0",
    "who": null
   },
   {
    "w": "The",
-   "s": 73.854,
-   "e": 73.994,
+   "s": 71.586,
+   "e": 71.726,
    "line": "7_1",
    "who": null
   },
   {
    "w": "plates",
-   "s": 73.994,
-   "e": 74.234,
+   "s": 71.726,
+   "e": 71.966,
    "line": "7_1",
    "who": null
   },
   {
    "w": "keep",
-   "s": 74.234,
-   "e": 74.514,
+   "s": 71.966,
+   "e": 72.246,
    "line": "7_1",
    "who": null
   },
   {
    "w": "pushing,",
-   "s": 74.514,
-   "e": 74.914,
+   "s": 72.246,
+   "e": 72.646,
    "line": "7_1",
    "who": null
   },
   {
    "w": "and",
-   "s": 74.914,
-   "e": 75.354,
+   "s": 72.646,
+   "e": 73.086,
    "line": "7_1",
    "who": null
   },
   {
    "w": "the",
-   "s": 75.354,
-   "e": 75.494,
+   "s": 73.086,
+   "e": 73.226,
    "line": "7_1",
    "who": null
   },
   {
    "w": "rock",
-   "s": 75.494,
-   "e": 75.674,
+   "s": 73.226,
+   "e": 73.406,
    "line": "7_1",
    "who": null
   },
   {
    "w": "bends,",
-   "s": 75.674,
-   "e": 75.994,
+   "s": 73.406,
+   "e": 73.726,
    "line": "7_1",
    "who": null
   },
   {
    "w": "like",
-   "s": 75.994,
-   "e": 76.614,
+   "s": 73.726,
+   "e": 74.346,
    "line": "7_1",
    "who": null
   },
   {
    "w": "a",
-   "s": 76.614,
-   "e": 76.734,
+   "s": 74.346,
+   "e": 74.466,
    "line": "7_1",
    "who": null
   },
   {
    "w": "ruler",
-   "s": 76.734,
-   "e": 76.974,
+   "s": 74.466,
+   "e": 74.706,
    "line": "7_1",
    "who": null
   },
   {
    "w": "you're",
-   "s": 76.974,
-   "e": 77.194,
+   "s": 74.706,
+   "e": 74.926,
    "line": "7_1",
    "who": null
   },
   {
    "w": "pressing",
-   "s": 77.194,
-   "e": 77.474,
+   "s": 74.926,
+   "e": 75.206,
    "line": "7_1",
    "who": null
   },
   {
    "w": "on.",
-   "s": 77.474,
-   "e": 77.774,
+   "s": 75.206,
+   "e": 75.506,
    "line": "7_1",
    "who": null
   },
   {
    "w": "For",
-   "s": 78.193,
-   "e": 78.313,
+   "s": 75.924,
+   "e": 76.044,
    "line": "7_2",
    "who": null
   },
   {
    "w": "years,",
-   "s": 78.313,
-   "e": 78.553,
+   "s": 76.044,
+   "e": 76.284,
    "line": "7_2",
    "who": null
   },
   {
    "w": "sometimes",
-   "s": 78.993,
-   "e": 79.293,
+   "s": 76.724,
+   "e": 77.024,
    "line": "7_2",
    "who": null
   },
   {
    "w": "centuries,",
-   "s": 79.293,
-   "e": 79.793,
+   "s": 77.024,
+   "e": 77.524,
    "line": "7_2",
    "who": null
   },
   {
    "w": "the",
-   "s": 80.213,
-   "e": 80.253,
+   "s": 77.944,
+   "e": 77.984,
    "line": "7_2",
    "who": null
   },
   {
    "w": "energy",
-   "s": 80.253,
-   "e": 80.513,
+   "s": 77.984,
+   "e": 78.244,
    "line": "7_2",
    "who": null
   },
   {
    "w": "builds",
-   "s": 80.513,
-   "e": 80.853,
+   "s": 78.244,
+   "e": 78.584,
    "line": "7_2",
    "who": null
   },
   {
    "w": "up.",
-   "s": 80.853,
-   "e": 81.133,
+   "s": 78.584,
+   "e": 78.864,
    "line": "7_2",
    "who": null
   },
   {
    "w": "Until",
-   "s": 82.029,
-   "e": 82.229,
+   "s": 79.761,
+   "e": 79.961,
    "line": "8_0",
    "who": null
   },
   {
    "w": "the",
-   "s": 82.229,
-   "e": 82.349,
+   "s": 79.961,
+   "e": 80.081,
    "line": "8_0",
    "who": null
   },
   {
    "w": "rock",
-   "s": 82.349,
-   "e": 82.529,
+   "s": 80.081,
+   "e": 80.261,
    "line": "8_0",
    "who": null
   },
   {
    "w": "can't",
-   "s": 82.529,
-   "e": 82.909,
+   "s": 80.261,
+   "e": 80.641,
    "line": "8_0",
    "who": null
   },
   {
    "w": "take",
-   "s": 82.909,
-   "e": 83.089,
+   "s": 80.641,
+   "e": 80.821,
    "line": "8_0",
    "who": null
   },
   {
    "w": "it",
-   "s": 83.089,
-   "e": 83.209,
+   "s": 80.821,
+   "e": 80.941,
    "line": "8_0",
    "who": null
   },
   {
    "w": "anymore,",
-   "s": 83.209,
-   "e": 83.529,
+   "s": 80.941,
+   "e": 81.261,
    "line": "8_0",
    "who": null
   },
   {
    "w": "and",
-   "s": 83.529,
-   "e": 83.989,
+   "s": 81.261,
+   "e": 81.721,
    "line": "8_0",
    "who": null
   },
   {
    "w": "it",
-   "s": 83.989,
-   "e": 84.089,
+   "s": 81.721,
+   "e": 81.821,
    "line": "8_0",
    "who": null
   },
   {
    "w": "snaps.",
-   "s": 84.089,
-   "e": 84.349,
+   "s": 81.821,
+   "e": 82.081,
    "line": "8_0",
    "who": null
   },
   {
    "w": "All",
-   "s": 84.893,
-   "e": 85.053,
+   "s": 82.625,
+   "e": 82.785,
    "line": "8_1",
    "who": null
   },
   {
    "w": "that",
-   "s": 85.053,
-   "e": 85.273,
+   "s": 82.785,
+   "e": 83.005,
    "line": "8_1",
    "who": null
   },
   {
    "w": "stored",
-   "s": 85.273,
-   "e": 85.553,
+   "s": 83.005,
+   "e": 83.285,
    "line": "8_1",
    "who": null
   },
   {
    "w": "energy",
-   "s": 85.553,
-   "e": 85.913,
+   "s": 83.285,
+   "e": 83.645,
    "line": "8_1",
    "who": null
   },
   {
    "w": "bursts",
-   "s": 85.913,
-   "e": 86.253,
+   "s": 83.645,
+   "e": 83.985,
    "line": "8_1",
    "who": null
   },
   {
    "w": "out",
-   "s": 86.253,
-   "e": 86.573,
+   "s": 83.985,
+   "e": 84.305,
    "line": "8_1",
    "who": null
   },
   {
    "w": "in",
-   "s": 86.573,
-   "e": 86.753,
+   "s": 84.305,
+   "e": 84.485,
    "line": "8_1",
    "who": null
   },
   {
    "w": "seconds.",
-   "s": 86.753,
-   "e": 87.033,
+   "s": 84.485,
+   "e": 84.765,
    "line": "8_1",
    "who": null
   },
   {
    "w": "It",
-   "s": 88.037,
-   "e": 88.157,
+   "s": 85.768,
+   "e": 85.888,
    "line": "9_0",
    "who": null
   },
   {
    "w": "races",
-   "s": 88.157,
-   "e": 88.397,
+   "s": 85.888,
+   "e": 86.128,
    "line": "9_0",
    "who": null
   },
   {
    "w": "through",
-   "s": 88.397,
-   "e": 88.857,
+   "s": 86.128,
+   "e": 86.588,
    "line": "9_0",
    "who": null
   },
   {
    "w": "the",
-   "s": 88.857,
-   "e": 88.977,
+   "s": 86.588,
+   "e": 86.708,
    "line": "9_0",
    "who": null
   },
   {
    "w": "ground",
-   "s": 88.977,
-   "e": 89.177,
+   "s": 86.708,
+   "e": 86.908,
    "line": "9_0",
    "who": null
   },
   {
    "w": "as",
-   "s": 89.177,
-   "e": 89.357,
+   "s": 86.908,
+   "e": 87.088,
    "line": "9_0",
    "who": null
   },
   {
    "w": "seismic",
-   "s": 89.357,
-   "e": 89.677,
+   "s": 87.088,
+   "e": 87.408,
    "line": "9_0",
    "who": null
   },
   {
    "w": "waves,",
-   "s": 89.677,
-   "e": 90.077,
+   "s": 87.408,
+   "e": 87.808,
    "line": "9_0",
    "who": null
   },
   {
    "w": "like",
-   "s": 90.437,
-   "e": 90.637,
+   "s": 88.168,
+   "e": 88.368,
    "line": "9_0",
    "who": null
   },
   {
    "w": "ripples",
-   "s": 90.637,
-   "e": 90.977,
+   "s": 88.368,
+   "e": 88.708,
    "line": "9_0",
    "who": null
   },
   {
    "w": "in",
-   "s": 90.977,
-   "e": 91.217,
+   "s": 88.708,
+   "e": 88.948,
    "line": "9_0",
    "who": null
   },
   {
    "w": "a",
-   "s": 91.217,
-   "e": 91.277,
+   "s": 88.948,
+   "e": 89.008,
    "line": "9_0",
    "who": null
   },
   {
    "w": "pond.",
-   "s": 91.277,
-   "e": 91.477,
+   "s": 89.008,
+   "e": 89.208,
    "line": "9_0",
    "who": null
   },
   {
    "w": "The",
-   "s": 91.963,
-   "e": 92.103,
+   "s": 89.694,
+   "e": 89.834,
    "line": "9_1",
    "who": null
   },
   {
    "w": "spot",
-   "s": 92.103,
-   "e": 92.343,
+   "s": 89.834,
+   "e": 90.074,
    "line": "9_1",
    "who": null
   },
   {
    "w": "underground",
-   "s": 92.343,
-   "e": 92.723,
+   "s": 90.074,
+   "e": 90.454,
    "line": "9_1",
    "who": null
   },
   {
    "w": "where",
-   "s": 92.723,
-   "e": 93.223,
+   "s": 90.454,
+   "e": 90.954,
    "line": "9_1",
    "who": null
   },
   {
    "w": "it",
-   "s": 93.223,
-   "e": 93.383,
+   "s": 90.954,
+   "e": 91.114,
    "line": "9_1",
    "who": null
   },
   {
    "w": "breaks",
-   "s": 93.383,
-   "e": 93.583,
+   "s": 91.114,
+   "e": 91.314,
    "line": "9_1",
    "who": null
   },
   {
    "w": "is",
-   "s": 93.583,
-   "e": 94.163,
+   "s": 91.314,
+   "e": 91.894,
    "line": "9_1",
    "who": null
   },
   {
    "w": "called",
-   "s": 94.163,
-   "e": 94.443,
+   "s": 91.894,
+   "e": 92.174,
    "line": "9_1",
    "who": null
   },
   {
    "w": "the",
-   "s": 94.443,
-   "e": 95.043,
+   "s": 92.174,
+   "e": 92.774,
    "line": "9_1",
    "who": null
   },
   {
    "w": "focus.",
-   "s": 95.043,
-   "e": 95.283,
+   "s": 92.774,
+   "e": 93.014,
    "line": "9_1",
    "who": null
   },
   {
    "w": "The",
-   "s": 95.797,
-   "e": 95.877,
+   "s": 93.529,
+   "e": 93.609,
    "line": "9_2",
    "who": null
   },
   {
    "w": "spot",
-   "s": 95.877,
-   "e": 96.077,
+   "s": 93.609,
+   "e": 93.809,
    "line": "9_2",
    "who": null
   },
   {
    "w": "right",
-   "s": 96.077,
-   "e": 96.337,
+   "s": 93.809,
+   "e": 94.069,
    "line": "9_2",
    "who": null
   },
   {
    "w": "above",
-   "s": 96.337,
-   "e": 96.617,
+   "s": 94.069,
+   "e": 94.349,
    "line": "9_2",
    "who": null
   },
   {
    "w": "it,",
-   "s": 96.617,
-   "e": 96.837,
+   "s": 94.349,
+   "e": 94.569,
    "line": "9_2",
    "who": null
   },
   {
    "w": "on",
-   "s": 96.837,
-   "e": 97.077,
+   "s": 94.569,
+   "e": 94.809,
    "line": "9_2",
    "who": null
   },
   {
    "w": "the",
-   "s": 97.077,
-   "e": 97.237,
+   "s": 94.809,
+   "e": 94.969,
    "line": "9_2",
    "who": null
   },
   {
    "w": "surface,",
-   "s": 97.237,
-   "e": 97.517,
+   "s": 94.969,
+   "e": 95.249,
    "line": "9_2",
    "who": null
   },
   {
    "w": "is",
-   "s": 97.517,
-   "e": 97.877,
+   "s": 95.249,
+   "e": 95.609,
    "line": "9_2",
    "who": null
   },
   {
    "w": "the",
-   "s": 97.877,
-   "e": 98.057,
+   "s": 95.609,
+   "e": 95.789,
    "line": "9_2",
    "who": null
   },
   {
    "w": "epicentre.",
-   "s": 98.057,
-   "e": 98.321,
+   "s": 95.789,
+   "e": 96.053,
    "line": "9_2",
    "who": null
   },
   {
    "w": "When",
-   "s": 98.551,
-   "e": 98.651,
+   "s": 96.283,
+   "e": 96.383,
    "line": "9_3",
    "who": null
   },
   {
    "w": "the",
-   "s": 98.651,
-   "e": 98.771,
+   "s": 96.383,
+   "e": 96.503,
    "line": "9_3",
    "who": null
   },
   {
    "w": "waves",
-   "s": 98.771,
-   "e": 98.991,
+   "s": 96.503,
+   "e": 96.723,
    "line": "9_3",
    "who": null
   },
   {
    "w": "reach",
-   "s": 98.991,
-   "e": 99.331,
+   "s": 96.723,
+   "e": 97.063,
    "line": "9_3",
    "who": null
   },
   {
    "w": "a",
-   "s": 99.331,
-   "e": 99.531,
+   "s": 97.063,
+   "e": 97.263,
    "line": "9_3",
    "who": null
   },
   {
    "w": "city,",
-   "s": 99.531,
-   "e": 99.851,
+   "s": 97.263,
+   "e": 97.583,
    "line": "9_3",
    "who": null
   },
   {
    "w": "buildings",
-   "s": 99.851,
-   "e": 100.611,
+   "s": 97.583,
+   "e": 98.343,
    "line": "9_3",
    "who": null
   },
   {
    "w": "sway,",
-   "s": 100.611,
-   "e": 100.991,
+   "s": 98.343,
+   "e": 98.723,
    "line": "9_3",
    "who": null
   },
   {
    "w": "roads",
-   "s": 101.431,
-   "e": 101.691,
+   "s": 99.163,
+   "e": 99.423,
    "line": "9_3",
    "who": null
   },
   {
    "w": "crack,",
-   "s": 101.691,
-   "e": 102.131,
+   "s": 99.423,
+   "e": 99.863,
    "line": "9_3",
    "who": null
   },
   {
    "w": "and",
-   "s": 102.131,
-   "e": 102.631,
+   "s": 99.863,
+   "e": 100.363,
    "line": "9_3",
    "who": null
   },
   {
    "w": "the",
-   "s": 102.631,
-   "e": 102.731,
+   "s": 100.363,
+   "e": 100.463,
    "line": "9_3",
    "who": null
   },
   {
    "w": "ground",
-   "s": 102.731,
-   "e": 102.971,
+   "s": 100.463,
+   "e": 100.703,
    "line": "9_3",
    "who": null
   },
   {
    "w": "shakes.",
-   "s": 102.971,
-   "e": 103.351,
+   "s": 100.703,
+   "e": 101.083,
    "line": "9_3",
    "who": null
   },
   {
    "w": "We",
-   "s": 104.316,
-   "e": 104.416,
+   "s": 102.048,
+   "e": 102.148,
    "line": "10_0",
    "who": null
   },
   {
    "w": "measure",
-   "s": 104.416,
-   "e": 104.576,
+   "s": 102.148,
+   "e": 102.308,
    "line": "10_0",
    "who": null
   },
   {
    "w": "earthquakes",
-   "s": 104.576,
-   "e": 105.116,
+   "s": 102.308,
+   "e": 102.848,
    "line": "10_0",
    "who": null
   },
   {
    "w": "on",
-   "s": 105.116,
-   "e": 105.456,
+   "s": 102.848,
+   "e": 103.188,
    "line": "10_0",
    "who": null
   },
   {
    "w": "the",
-   "s": 105.456,
-   "e": 105.576,
+   "s": 103.188,
+   "e": 103.308,
    "line": "10_0",
    "who": null
   },
   {
    "w": "magnitude",
-   "s": 105.576,
-   "e": 105.996,
+   "s": 103.308,
+   "e": 103.728,
    "line": "10_0",
    "who": null
   },
   {
    "w": "scale.",
-   "s": 105.996,
-   "e": 106.476,
+   "s": 103.728,
+   "e": 104.208,
    "line": "10_0",
    "who": null
   },
   {
    "w": "Each",
-   "s": 106.96,
-   "e": 107.16,
+   "s": 104.691,
+   "e": 104.891,
    "line": "10_1",
    "who": null
   },
   {
    "w": "step",
-   "s": 107.16,
-   "e": 107.36,
+   "s": 104.891,
+   "e": 105.091,
    "line": "10_1",
    "who": null
   },
   {
    "w": "up",
-   "s": 107.36,
-   "e": 107.56,
+   "s": 105.091,
+   "e": 105.291,
    "line": "10_1",
    "who": null
   },
   {
    "w": "releases",
-   "s": 107.56,
-   "e": 107.9,
+   "s": 105.291,
+   "e": 105.631,
    "line": "10_1",
    "who": null
   },
   {
    "w": "about",
-   "s": 107.9,
-   "e": 108.24,
+   "s": 105.631,
+   "e": 105.971,
    "line": "10_1",
    "who": null
   },
   {
    "w": "thirty",
-   "s": 108.24,
-   "e": 108.48,
+   "s": 105.971,
+   "e": 106.211,
    "line": "10_1",
    "who": null
   },
   {
    "w": "two",
-   "s": 108.48,
-   "e": 108.6,
+   "s": 106.211,
+   "e": 106.331,
    "line": "10_1",
    "who": null
   },
   {
    "w": "times",
-   "s": 108.6,
-   "e": 108.98,
+   "s": 106.331,
+   "e": 106.711,
    "line": "10_1",
    "who": null
   },
   {
    "w": "more",
-   "s": 108.98,
-   "e": 109.26,
+   "s": 106.711,
+   "e": 106.991,
    "line": "10_1",
    "who": null
   },
   {
    "w": "energy.",
-   "s": 109.26,
-   "e": 109.52,
+   "s": 106.991,
+   "e": 107.251,
    "line": "10_1",
    "who": null
   },
   {
    "w": "So",
-   "s": 110.033,
-   "e": 110.193,
+   "s": 107.764,
+   "e": 107.924,
    "line": "10_2",
    "who": null
   },
   {
    "w": "a",
-   "s": 110.193,
-   "e": 110.293,
+   "s": 107.924,
+   "e": 108.024,
    "line": "10_2",
    "who": null
   },
   {
    "w": "magnitude",
-   "s": 110.293,
-   "e": 110.673,
+   "s": 108.024,
+   "e": 108.404,
    "line": "10_2",
    "who": null
   },
   {
    "w": "seven",
-   "s": 110.673,
-   "e": 111.233,
+   "s": 108.404,
+   "e": 108.964,
    "line": "10_2",
    "who": null
   },
   {
    "w": "is",
-   "s": 111.233,
-   "e": 111.513,
+   "s": 108.964,
+   "e": 109.244,
    "line": "10_2",
    "who": null
   },
   {
    "w": "about",
-   "s": 111.513,
-   "e": 111.733,
+   "s": 109.244,
+   "e": 109.464,
    "line": "10_2",
    "who": null
   },
   {
    "w": "a",
-   "s": 111.733,
-   "e": 111.953,
+   "s": 109.464,
+   "e": 109.684,
    "line": "10_2",
    "who": null
   },
   {
    "w": "thousand",
-   "s": 111.953,
-   "e": 112.473,
+   "s": 109.684,
+   "e": 110.204,
    "line": "10_2",
    "who": null
   },
   {
    "w": "times",
-   "s": 112.473,
-   "e": 112.853,
+   "s": 110.204,
+   "e": 110.584,
    "line": "10_2",
    "who": null
   },
   {
    "w": "stronger",
-   "s": 112.853,
-   "e": 113.133,
+   "s": 110.584,
+   "e": 110.864,
    "line": "10_2",
    "who": null
   },
   {
    "w": "than",
-   "s": 113.133,
-   "e": 113.733,
+   "s": 110.864,
+   "e": 111.464,
    "line": "10_2",
    "who": null
   },
   {
    "w": "a",
-   "s": 113.733,
-   "e": 113.853,
+   "s": 111.464,
+   "e": 111.584,
    "line": "10_2",
    "who": null
   },
   {
    "w": "five.",
-   "s": 113.853,
-   "e": 114.48,
+   "s": 111.584,
+   "e": 112.212,
    "line": "10_2",
    "who": null
   },
   {
    "w": "Most",
-   "s": 115.18,
-   "e": 115.42,
+   "s": 112.912,
+   "e": 113.152,
    "line": "11_0",
    "who": null
   },
   {
    "w": "big",
-   "s": 115.42,
-   "e": 115.66,
+   "s": 113.152,
+   "e": 113.392,
    "line": "11_0",
    "who": null
   },
   {
    "w": "earthquakes",
-   "s": 115.66,
-   "e": 115.88,
+   "s": 113.392,
+   "e": 113.612,
    "line": "11_0",
    "who": null
   },
   {
    "w": "happen",
-   "s": 115.88,
-   "e": 116.44,
+   "s": 113.612,
+   "e": 114.172,
    "line": "11_0",
    "who": null
   },
   {
    "w": "along",
-   "s": 116.44,
-   "e": 116.76,
+   "s": 114.172,
+   "e": 114.492,
    "line": "11_0",
    "who": null
   },
   {
    "w": "plate",
-   "s": 116.76,
-   "e": 117.1,
+   "s": 114.492,
+   "e": 114.832,
    "line": "11_0",
    "who": null
   },
   {
    "w": "edges,",
-   "s": 117.1,
-   "e": 117.5,
+   "s": 114.832,
+   "e": 115.232,
    "line": "11_0",
    "who": null
   },
   {
    "w": "like",
-   "s": 117.92,
-   "e": 118.08,
+   "s": 115.652,
+   "e": 115.812,
    "line": "11_0",
    "who": null
   },
   {
    "w": "the",
-   "s": 118.08,
-   "e": 118.24,
+   "s": 115.812,
+   "e": 115.972,
    "line": "11_0",
    "who": null
   },
   {
    "w": "Ring",
-   "s": 118.24,
-   "e": 118.38,
+   "s": 115.972,
+   "e": 116.112,
    "line": "11_0",
    "who": null
   },
   {
    "w": "of",
-   "s": 118.38,
-   "e": 118.54,
+   "s": 116.112,
+   "e": 116.272,
    "line": "11_0",
    "who": null
   },
   {
    "w": "Fire",
-   "s": 118.54,
-   "e": 118.78,
+   "s": 116.272,
+   "e": 116.512,
    "line": "11_0",
    "who": null
   },
   {
    "w": "around",
-   "s": 118.78,
-   "e": 119.14,
+   "s": 116.512,
+   "e": 116.872,
    "line": "11_0",
    "who": null
   },
   {
    "w": "the",
-   "s": 119.14,
-   "e": 119.26,
+   "s": 116.872,
+   "e": 116.992,
    "line": "11_0",
    "who": null
   },
   {
    "w": "Pacific.",
-   "s": 119.26,
-   "e": 119.44,
+   "s": 116.992,
+   "e": 117.172,
    "line": "11_0",
    "who": null
   },
   {
    "w": "Japan",
-   "s": 119.926,
-   "e": 120.186,
+   "s": 117.658,
+   "e": 117.918,
    "line": "11_1",
    "who": null
   },
   {
    "w": "sits",
-   "s": 120.186,
-   "e": 120.526,
+   "s": 117.918,
+   "e": 118.258,
    "line": "11_1",
    "who": null
   },
   {
    "w": "right",
-   "s": 120.526,
-   "e": 120.906,
+   "s": 118.258,
+   "e": 118.638,
    "line": "11_1",
    "who": null
   },
   {
    "w": "on",
-   "s": 120.906,
-   "e": 121.166,
+   "s": 118.638,
+   "e": 118.898,
    "line": "11_1",
    "who": null
   },
   {
    "w": "it,",
-   "s": 121.166,
-   "e": 121.306,
+   "s": 118.898,
+   "e": 119.038,
    "line": "11_1",
    "who": null
   },
   {
    "w": "and",
-   "s": 121.306,
-   "e": 121.766,
+   "s": 119.038,
+   "e": 119.498,
    "line": "11_1",
    "who": null
   },
   {
    "w": "feels",
-   "s": 121.766,
-   "e": 122.006,
+   "s": 119.498,
+   "e": 119.738,
    "line": "11_1",
    "who": null
   },
   {
    "w": "around",
-   "s": 122.006,
-   "e": 122.366,
+   "s": 119.738,
+   "e": 120.098,
    "line": "11_1",
    "who": null
   },
   {
    "w": "fifteen",
-   "s": 122.366,
-   "e": 122.686,
+   "s": 120.098,
+   "e": 120.418,
    "line": "11_1",
    "who": null
   },
   {
    "w": "hundred",
-   "s": 122.686,
-   "e": 123.006,
+   "s": 120.418,
+   "e": 120.738,
    "line": "11_1",
    "who": null
   },
   {
    "w": "earthquakes",
-   "s": 123.006,
-   "e": 123.766,
+   "s": 120.738,
+   "e": 121.498,
    "line": "11_1",
    "who": null
   },
   {
    "w": "every",
-   "s": 123.766,
-   "e": 124.186,
+   "s": 121.498,
+   "e": 121.918,
    "line": "11_1",
    "who": null
   },
   {
    "w": "year.",
-   "s": 124.186,
-   "e": 124.586,
+   "s": 121.918,
+   "e": 122.318,
    "line": "11_1",
    "who": null
   },
   {
    "w": "If",
-   "s": 125.481,
-   "e": 125.661,
+   "s": 123.212,
+   "e": 123.392,
    "line": "12_0",
    "who": null
   },
   {
    "w": "you",
-   "s": 125.661,
-   "e": 125.781,
+   "s": 123.392,
+   "e": 123.512,
    "line": "12_0",
    "who": null
   },
   {
    "w": "ever",
-   "s": 125.781,
-   "e": 125.981,
+   "s": 123.512,
+   "e": 123.712,
    "line": "12_0",
    "who": null
   },
   {
    "w": "feel",
-   "s": 125.981,
-   "e": 126.321,
+   "s": 123.712,
+   "e": 124.052,
    "line": "12_0",
    "who": null
   },
   {
    "w": "one,",
-   "s": 126.321,
-   "e": 126.561,
+   "s": 124.052,
+   "e": 124.292,
    "line": "12_0",
    "who": null
   },
   {
    "w": "remember",
-   "s": 126.801,
-   "e": 126.941,
+   "s": 124.532,
+   "e": 124.672,
    "line": "12_0",
    "who": null
   },
   {
    "w": "three",
-   "s": 126.941,
-   "e": 127.401,
+   "s": 124.672,
+   "e": 125.132,
    "line": "12_0",
    "who": null
   },
   {
    "w": "words.",
-   "s": 127.401,
-   "e": 127.841,
+   "s": 125.132,
+   "e": 125.572,
    "line": "12_0",
    "who": null
   },
   {
    "w": "Drop,",
-   "s": 128.201,
-   "e": 128.361,
+   "s": 125.932,
+   "e": 126.092,
    "line": "12_0",
    "who": null
   },
   {
    "w": "cover,",
-   "s": 128.681,
-   "e": 128.861,
+   "s": 126.412,
+   "e": 126.592,
    "line": "12_0",
    "who": null
   },
   {
    "w": "and",
-   "s": 128.861,
-   "e": 129.241,
+   "s": 126.592,
+   "e": 126.972,
    "line": "12_0",
    "who": null
   },
   {
    "w": "hold",
-   "s": 129.241,
-   "e": 129.501,
+   "s": 126.972,
+   "e": 127.232,
    "line": "12_0",
    "who": null
   },
   {
    "w": "on.",
-   "s": 129.501,
-   "e": 129.761,
+   "s": 127.232,
+   "e": 127.492,
    "line": "12_0",
    "who": null
   },
   {
    "w": "Get",
-   "s": 130.203,
-   "e": 130.363,
+   "s": 127.935,
+   "e": 128.095,
    "line": "12_1",
    "who": null
   },
   {
    "w": "under",
-   "s": 130.363,
-   "e": 130.603,
+   "s": 128.095,
+   "e": 128.335,
    "line": "12_1",
    "who": null
   },
   {
    "w": "a",
-   "s": 130.603,
-   "e": 130.743,
+   "s": 128.335,
+   "e": 128.475,
    "line": "12_1",
    "who": null
   },
   {
    "w": "sturdy",
-   "s": 130.743,
-   "e": 131.023,
+   "s": 128.475,
+   "e": 128.755,
    "line": "12_1",
    "who": null
   },
   {
    "w": "table,",
-   "s": 131.023,
-   "e": 131.583,
+   "s": 128.755,
+   "e": 129.315,
    "line": "12_1",
    "who": null
   },
   {
    "w": "and",
-   "s": 131.583,
-   "e": 132.143,
+   "s": 129.315,
+   "e": 129.875,
    "line": "12_1",
    "who": null
   },
   {
    "w": "stay",
-   "s": 132.143,
-   "e": 132.383,
+   "s": 129.875,
+   "e": 130.115,
    "line": "12_1",
    "who": null
   },
   {
    "w": "away",
-   "s": 132.383,
-   "e": 132.703,
+   "s": 130.115,
+   "e": 130.435,
    "line": "12_1",
    "who": null
   },
   {
    "w": "from",
-   "s": 132.703,
-   "e": 132.943,
+   "s": 130.435,
+   "e": 130.675,
    "line": "12_1",
    "who": null
   },
   {
    "w": "windows.",
-   "s": 132.943,
-   "e": 133.203,
+   "s": 130.675,
+   "e": 130.935,
    "line": "12_1",
    "who": null
   },
   {
    "w": "So",
-   "s": 134.193,
-   "e": 134.393,
+   "s": 131.925,
+   "e": 132.125,
    "line": "13_0",
    "who": null
   },
   {
    "w": "the",
-   "s": 134.393,
-   "e": 134.493,
+   "s": 132.125,
+   "e": 132.225,
    "line": "13_0",
    "who": null
   },
   {
    "w": "ground",
-   "s": 134.493,
-   "e": 134.693,
+   "s": 132.225,
+   "e": 132.425,
    "line": "13_0",
    "who": null
   },
   {
    "w": "under",
-   "s": 134.693,
-   "e": 134.993,
+   "s": 132.425,
+   "e": 132.725,
    "line": "13_0",
    "who": null
   },
   {
    "w": "your",
-   "s": 134.993,
-   "e": 135.213,
+   "s": 132.725,
+   "e": 132.945,
    "line": "13_0",
    "who": null
   },
   {
    "w": "feet",
-   "s": 135.213,
-   "e": 135.493,
+   "s": 132.945,
+   "e": 133.225,
    "line": "13_0",
    "who": null
   },
   {
    "w": "isn't",
-   "s": 135.493,
-   "e": 135.953,
+   "s": 133.225,
+   "e": 133.685,
    "line": "13_0",
    "who": null
   },
   {
    "w": "still.",
-   "s": 135.953,
-   "e": 136.213,
+   "s": 133.685,
+   "e": 133.945,
    "line": "13_0",
    "who": null
   },
   {
    "w": "It's",
-   "s": 136.513,
-   "e": 136.873,
+   "s": 134.245,
+   "e": 134.605,
    "line": "13_0",
    "who": null
   },
   {
    "w": "just",
-   "s": 136.873,
-   "e": 137.073,
+   "s": 134.605,
+   "e": 134.805,
    "line": "13_0",
    "who": null
   },
   {
    "w": "waiting.",
-   "s": 137.073,
-   "e": 137.313,
+   "s": 134.805,
+   "e": 135.045,
    "line": "13_0",
    "who": null
   },
   {
    "w": "I'm",
-   "s": 137.801,
-   "e": 138.021,
+   "s": 135.533,
+   "e": 135.753,
    "line": "13_1",
    "who": null
   },
   {
    "w": "Mitts.",
-   "s": 138.021,
-   "e": 138.741,
+   "s": 135.753,
+   "e": 136.473,
    "line": "13_1",
    "who": null
   },
   {
    "w": "Follow",
-   "s": 138.741,
-   "e": 138.941,
+   "s": 136.473,
+   "e": 136.673,
    "line": "13_1",
    "who": null
   },
   {
    "w": "for",
-   "s": 138.941,
-   "e": 139.221,
+   "s": 136.673,
+   "e": 136.953,
    "line": "13_1",
    "who": null
   },
   {
    "w": "more",
-   "s": 139.221,
-   "e": 139.361,
+   "s": 136.953,
+   "e": 137.093,
    "line": "13_1",
    "who": null
   },
   {
    "w": "explained.",
-   "s": 139.361,
-   "e": 139.761,
+   "s": 137.093,
+   "e": 137.493,
    "line": "13_1",
    "who": null
   }

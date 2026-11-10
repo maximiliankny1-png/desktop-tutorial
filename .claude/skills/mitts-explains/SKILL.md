@@ -45,7 +45,7 @@ The user's two reference videos (6 Nov 2026) define this format: **Ref A**, a fl
 e.g. `This is what 3 days without water does to you 😨` / `#explained #science #humanbody #learnontiktok #fyp`.
 
 **Structure**
-- **Hook (0-3 s):** a concrete, slightly scary promise with stakes, in big kinetic type word by word while the image shows it (ep1: "This is what three days without water does to your body." while the water drains out of Mitts, who then bursts into droplets). The user's earlier hook "What happens when you're dehydrating?" was too generic.
+- **Hook (0-3 s): just ask the question the video is about** (user, 11 Nov: "I don't want these 'good' hooks you make, just ask the question the video is about"): e.g. "Why do earthquakes happen?", "What happens when you're dehydrated?". No dramatic claims or teasers. Show it in big kinetic type word by word over a strong image of the topic.
 - **Title screen:** the user wants one, after the hook, short (~2.7 s) and animated, never a static card (ep1: the word DEHYDRATION full of water drains dry and drips out of its letters, "what really happens in" above, "Mitts explains" below). The first, static title card was disliked.
 - **Length:** the user prefers ~2 min or the full-length version (ep1 full = 2:48) over a 60-75 s cut.
 - Escalation with a payoff that answers the hook; a retention widget (body-water % counting down); one real tip; end on a strong line (loop-friendly).

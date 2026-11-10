@@ -23,7 +23,7 @@ def deeper(text, speed, semis, path, voice="am_michael"):
 zaudio.tts_cb = deeper
 L = lambda txt: (txt, 1.0, 0)
 SCENES = [
-    dict(id="hook", lead=.0, gap=.2, vo=[L("Right now, the ground under your feet is moving."), L("And one day, it's going to snap.")]),
+    dict(id="hook", lead=.0, gap=.2, tail=.6, vo=[L("Why do earthquakes happen?")]),  # hook = just the question (user, 11 Nov)
     dict(id="title", min=2.7, vo=[]),
     dict(id="intro", vo=[L("Hi, I'm Mitts. Let's find out why the Earth shakes."), L("To understand earthquakes, we need to go down. Way down.")]),
     dict(id="layers", gap=.3, vo=[L("Earth is built in layers, a bit like a giant peach."),
@@ -69,7 +69,7 @@ while t < m.total:
     for j in range(4): m.add(bell(CH[k % 4][(j * 3 + k) % 4] * 4, 1.6), t + j * 1.0 + .02, .03)
     t += BAR; k += 1
 for sc in [x["id"] for x in SCENES][1:]: m.add(whoosh(.4), S(sc) - .32, .14)
-m.add(rumble(2.5, 3, 300), S("hook") + .2, .5); m.add(crack(), m.at("hook", 1, .85), .7)
+m.add(rumble(2.5, 3, 300), S("hook") + .2, .5); m.add(crack(), m.at("hook", 0, .95), .7)
 for j, f in enumerate([220, 261.6, 329.6, 392, 523.3]): m.add(bell(f, 1.8), S("title") + .15 + j * .1, .12)
 m.add(crack(), S("title") + 1.3, .5)
 m.add(rumble(3.5, 2, 200), m.at("convect", 1), .35)
