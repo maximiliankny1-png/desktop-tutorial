@@ -9,28 +9,38 @@ function sky(c, w, h) { const gr = c.createLinearGradient(0, 0, 0, h); gr.addCol
 function stars(c, w, h, n, seed) { for (let i = 0; i < n; i++) { const R = rng(i + seed); const x = R() * w, y = R() * h * .8; if (i % 7 === 0) sparkle(c, x, y, 10 + R() * 12, i, 'rgba(255,215,180,.8)'); else { circle(c, x, y, 1 + R() * 2.5); c.fillStyle = 'rgba(255,235,220,.6)'; c.fill(); } } }
 function ground(c, w, y) { c.beginPath(); c.moveTo(-50, y + 30); c.quadraticCurveTo(w / 2, y - 30, w + 50, y + 30); c.lineTo(w + 50, y + 2000); c.lineTo(-50, y + 2000); c.closePath(); const gg = c.createLinearGradient(0, y - 20, 0, y + 500); gg.addColorStop(0, '#6A2552'); gg.addColorStop(1, '#2E0D2E'); c.fillStyle = gg; c.fill(); c.beginPath(); c.moveTo(-50, y + 30); c.quadraticCurveTo(w / 2, y - 30, w + 50, y + 30); c.lineWidth = 12; c.strokeStyle = '#FFAE85'; c.stroke(); }
 function word(c, str, x, y, size, col, outline = '#2B1055') { c.save(); c.font = `700 ${size}px Poppins`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.shadowColor = 'rgba(30,0,50,.5)'; c.shadowBlur = size * .25; c.shadowOffsetY = size * .08; c.lineWidth = size * .2; c.strokeStyle = outline; c.strokeText(str, x, y); c.shadowColor = 'transparent'; c.fillStyle = col; c.fillText(str, x, y); c.restore(); }
+// channel look (user, 10 Nov): NOT the video's sunset. Bold blue "blueprint" brand: blue gradient, faint grid, soft light circles.
+function bp(c, w, h) {
+  const gr = c.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#1238B8'); gr.addColorStop(.55, '#1F63E8'); gr.addColorStop(1, '#3FA2FF'); c.fillStyle = gr; c.fillRect(0, 0, w, h);
+  c.strokeStyle = 'rgba(255,255,255,.07)'; c.lineWidth = 2; for (let x = 0; x <= w; x += 80) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); } for (let y = 0; y <= h; y += 80) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+  [[w * .12, h * .2, h * .35], [w * .85, h * .85, h * .45], [w * .55, h * .05, h * .22]].forEach(([x, y, r]) => { circle(c, x, y, r); c.fillStyle = 'rgba(255,255,255,.06)'; c.fill(); circle(c, x, y, r * .7); c.fill(); });
+}
+function chip(c, x, y, r, draw) { glow(c, x, y, r * 2.2, 'rgba(160,220,255,.35)'); circle(c, x, y, r); c.fillStyle = 'rgba(255,255,255,.14)'; c.fill(); c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,.35)'; c.stroke(); draw(); }
 window.pfp = () => {
-  cv.width = cv.height = 1080; g.setTransform(1, 0, 0, 1, 0, 0); sky(g, 1080, 1080); stars(g, 1080, 1080, 40, 5);
-  glow(g, 540, 520, 560, 'rgba(255,170,110,.45)');
-  ground(g, 1080, 930);
-  // Mitts, head and shoulders, big and centred (circle-crop safe), one hand up explaining
+  cv.width = cv.height = 1080; g.setTransform(1, 0, 0, 1, 0, 0); bp(g, 1080, 1080);
+  glow(g, 540, 560, 520, 'rgba(140,210,255,.45)');
   vMitts(g, { x: 540, y: 1900, s: 1500, t: .3, pose: { L: [.2, .1], R: [.2, .1] }, face: { eyes: 'open', mouth: 'smile', look: [.2, -.1] } });
-  glossyDrop(g, 840, 330, 70, .3, { mood: 'happy' });
-  sparkle(g, 250, 300, 30, 0, '#FFE3C2'); sparkle(g, 900, 560, 20, 1, '#FFE3C2');
+  glossyDrop(g, 850, 300, 70, .3, { mood: 'happy' });
+  sparkle(g, 230, 290, 32, 0, '#ffffff'); sparkle(g, 905, 560, 20, 1, '#ffffff');
   return cv.toDataURL('image/png');
 };
 window.banner = () => {
-  cv.width = 2560; cv.height = 1440; g.setTransform(1, 0, 0, 1, 0, 0); sky(g, 2560, 1440); stars(g, 2560, 1440, 120, 9);
-  glow(g, 1280, 720, 1100, 'rgba(255,160,110,.35)'); glow(g, 900, 700, 500, 'rgba(255,200,140,.3)');
-  ground(g, 2560, 1010);
-  // safe area x 662-1897, y 551-889: Mitts's face + the title live inside it
-  vMitts(g, { x: 770, y: 1660, s: 1000, t: .3, pose: { L: [.25, .1], R: [2.2, .1] }, face: { eyes: 'open', mouth: 'smile', look: [.7, -.4] } });
-  biscuit(g, { x: 360, y: 1010, s: 300, t: .4, sit: 1, tongue: true, flip: 1 });
-  word(g, 'MITTS EXPLAINS', 1480, 650, 116, '#FFFFFF');
-  word(g, 'how survival really works', 1480, 780, 56, '#FFD23A');
-  // floating topic icons around (outside the safe area is fine: extra on desktop/TV)
-  glossyDrop(g, 2050, 520, 70, .2, { mood: 'happy' }); brain(g, 2250, 820, 90, 'happy', .2); heart(g, 340, 520, 80, 'happy', .2); sunIcon(g, 2380, 380, 70, .2);
-  [[1240, 470], [1980, 700], [640, 400], [2200, 1120], [300, 900]].forEach(([x, y], i) => sparkle(g, x, y, 22, i, '#FFE3C2'));
+  cv.width = 2560; cv.height = 1440; g.setTransform(1, 0, 0, 1, 0, 0); bp(g, 2560, 1440);
+  // Mitts (bust, bottom-cropped) on the right of the safe area, smiling, hand up like he's about to explain
+  glow(g, 1740, 760, 520, 'rgba(150,215,255,.5)');
+  vMitts(g, { x: 1730, y: 1640, s: 960, t: .3, pose: { L: [.25, .1], R: [2.5, .55] }, face: { eyes: 'open', mouth: 'smile', look: [-.6, -.1] } });
+  biscuit(g, { x: 2260, y: 1440, s: 360, t: .4, sit: 1, tongue: true, flip: -1 });
+  // title block inside the safe area (x 662-1897, y 551-889)
+  word(g, 'MITTS', 870, 640, 150, '#FFFFFF', '#0B2A80');
+  word(g, 'EXPLAINS', 1050, 775, 150, '#FFD23A', '#0B2A80');
+  g.save(); g.font = '700 44px Poppins'; g.textAlign = 'left'; g.fillStyle = 'rgba(255,255,255,.9)'; g.fillText('the science of staying alive', 690, 868); g.restore();
+  // topic icons in glass chips around (extra on desktop/TV)
+  chip(g, 360, 420, 105, () => glossyDrop(g, 360, 430, 60, .2, { mood: 'happy' }));
+  chip(g, 300, 1020, 105, () => brain(g, 300, 1020, 70, 'happy', .2));
+  chip(g, 2300, 360, 100, () => heart(g, 2300, 365, 62, 'happy', .2));
+  chip(g, 2420, 760, 95, () => sunIcon(g, 2420, 760, 50, .2));
+  chip(g, 640, 1230, 80, () => kidney(g, 640, 1230, 42, 1, 'happy', .2));
+  [[1300, 420], [2050, 520], [560, 700], [1500, 1180], [180, 680], [2480, 1240]].forEach(([x, y], i) => sparkle(g, x, y, 24, i, '#ffffff'));
   return cv.toDataURL('image/png');
 };
 </script></body></html>

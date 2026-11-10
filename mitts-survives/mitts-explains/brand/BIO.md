@@ -1,4 +1,5 @@
 # Mitts Explains: channel kit (10 Nov 2026)
+Look: bold blue "blueprint" brand (blue gradient, faint grid, glass icon chips), NOT the videos' sunset (user, 10 Nov).
 Files: `pfp.png` (1080x1080, circle-crop safe), `banner.png` (2560x1440; face + title inside YouTube's 1235x338 safe area). Rebuild: `node render.js` (draws `brand.html` with the /mitts-explains engine).
 
 ## Channel name
