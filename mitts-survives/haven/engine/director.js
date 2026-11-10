@@ -182,7 +182,7 @@ const MOODC = { ominous: '#e8483f', panic: '#e8483f', tense: '#e8483f', calm: '#
 function drawChars(c, sh, t, cam) {
   const S = SC[sh.si], set = setAt(S, t), L = lineAt(S, t); const list = [];
   for (const id in S.chars) { const q = charState(sh.si, id, t); if (q.pose !== 'off') list.push(q); }
-  list.sort((a, b) => a.y - b.y || a.x - b.x);
+  list.sort((a, b) => a.y - b.y || (a.id === 'M') - (b.id === 'M') || a.x - b.x);
   layer(c, cam, 1, () => {
     const extras = extrasFor(sh, S, set, t);
     for (const e of extras.behind) paleFig(c, e);

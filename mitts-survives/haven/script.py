@@ -94,7 +94,7 @@ scene("sun", "street", "The sun rule", ("8:05", "9:22"), "tense", [
     L("O", "Hm. That's a very friendly arrow.", "tense", cam="close O"),
     L("M", "Is that bad?", "tense", cam="close M"),
     L("O", "Friendly is the most expensive thing there is, Mitts. Keep walking.", "tense", cam="close O"),
-    L("N", "A block later, they pass a bakery. In its doorway, the shadows move.", "tense", cam="shadows"),
+    L("N", "A block later, they pass a bakery. In its doorway, the shadows move.", "tense", cam="at 1215 520 1.0"),
     L("N", "Two pale hands curl around the doorframe, and stop, exactly where the sunlight starts.", "ominous", cam="insert hands"),
     L("N", "Mitts steps sideways, into the light. Slowly. And the hands slide back into the dark.", "tense", cam="med"),
     L("M", "Okay. It works. It actually works.", "whisper", cam="close M"),
@@ -213,7 +213,7 @@ scene("tour", "field", "The rules of Haven", ("13:15", "13:44"), "calm", [
 
 # ---------------------------------------------------------------- 5. THE LIGHTS
 scene("gen", "gen", "The lights", ("13:45", "14:20"), "ominous", [
-    L("N", "Pell asks Mitts to walk with her. Down a concrete tunnel, into the belly of the stadium, to a room full of humming machines, and one enormous diesel generator.", "calm", cam="wide", act="M:walk 700; P:walk 900; B:walk 600"),
+    L("N", "Pell asks Mitts to walk with her. Down a concrete tunnel, into the belly of the stadium, to a room full of humming machines, and one enormous diesel generator.", "calm", cam="wide", act="M:walk 560; P:walk 1000; B:walk 440"),
     L("P", "This is Haven. Not the walls. Not the buses. This.", "calm", cam="close P"),
     L("N", "At night, the floodlights make a ring of white light around the whole stadium. And the Pale will not cross it.", "tense", cam="wide"),
     L("P", "Light is the one thing they respect. For three years, this machine has been the only reason four hundred people are alive.", "calm", cam="two P"),
@@ -233,7 +233,7 @@ scene("gen", "gen", "The lights", ("13:45", "14:20"), "ominous", [
     L("O", "No. ...Fine. But I push the cart. And you do exactly what I tell you. Both of us. Back before dark.", "tense", cam="close O"),
     L("T", "Mitts... don't let her pick the route.", "weak", cam="close T"),
     L("O", "I heard that, Theo.", "warm", cam="close O"),
-], cast={"M": (360, "stand"), "B": (240, "stand"), "P": (560, "stand"), "O": (0, "off"), "T": (0, "off")})
+], cast={"M": (300, "stand"), "B": (180, "stand"), "P": (700, "stand"), "O": (0, "off"), "T": (0, "off")})
 
 # ---------------------------------------------------------------- 6. PIER ROAD
 scene("depot", "depot", "Pier Road", ("15:30", "17:02"), "tense", [
@@ -290,7 +290,7 @@ scene("dusk", "stadium", "Lights on", ("17:10", "18:20"), "warm", [
 # ---------------------------------------------------------------- 7b. FIRELIGHT
 scene("night", "field", "Firelight", ("20:40", "21:30"), "warm", [
     L("N", "As night falls, Haven glows. Four hundred people gather around little cooking fires on the pitch, and for the first time in years, somebody sings.", "warm", cam="wide"),
-    L("N", "Mitts sits on the grass with Biscuit across his knees. Mrs. Okafor sits beside him, her cane across her lap.", "warm", cam="two O"),
+    L("N", "Mitts sits on the grass, Biscuit curled up at his side. Mrs. Okafor sits beside him, her cane across her lap.", "warm", cam="two O"),
     L("O", "Do you know why I never left that house, Mitts?", "calm", cam="close O"),
     L("M", "Because of the basement?", "calm", cam="close M"),
     L("O", "Because of Desmond. My husband. On the day of the bomb, he went out to find your grandmother, and bring her home. He promised he'd be back by dark.", "weak", cam="close O"),
@@ -302,7 +302,7 @@ scene("night", "field", "Firelight", ("20:40", "21:30"), "warm", [
     L("M", "Okay. Okay okay okay. Thank you for waiting.", "weak", cam="close M"),
     L("O", "Don't you dare make me cry in front of four hundred people.", "warm", cam="close O"),
     L("-", "", "warm", cam="wide", hold=2.5),
-], cast={"M": (620, "sit", 1), "B": (500, "sit", 1), "O": (1100, "sit", -1)})
+], cast={"M": (620, "sit", 1), "B": (420, "lie", 1), "O": (1100, "sit", -1)})
 
 # ---------------------------------------------------------------- 8. THE SIGNAL
 scene("signal", "radioroom", "The signal", ("22:30", "23:10"), "ominous", [

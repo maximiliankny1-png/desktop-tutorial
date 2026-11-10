@@ -113,7 +113,7 @@ SETS.field = {
       const Rg = rng(8); c.strokeStyle = mix('#7aaa58', '#2a4a34', night); c.lineWidth = 4; c.lineCap = 'round'; for (let i = 0; i < 160; i++) { const gx = -900 + Rg() * 5200, gy = G - 30 + Rg() * 300; c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx + 4, gy - 14); c.stroke(); }
       for (const gx of [650, 2450]) { cap(c, gx, G - 40, gx, G - 400, 12, '#e9e9e4'); cap(c, gx + 480, G - 40, gx + 480, G - 400, 12, '#e9e9e4'); cap(c, gx, G - 400, gx + 480, G - 400, 12, '#e9e9e4'); for (let k = 0; k < 6; k++) { rr(c, gx + 30 + k * 72, G - 390, 52, 80 + (k % 2) * 30, 4); fl(c, mix(['#e9e0c8', '#d6403f', '#3d7ab8', '#e9e0c8', '#f2c230', '#6a8f4f'][k], '#222a40', night * .6)); } cap(c, gx, G - 390, gx + 480, G - 386, 3, '#2a2a30'); }
       bunting(c, 300, 1400, G - 460, 30, t); bunting(c, 1500, 2600, G - 460, 36, t);
-      if (o.camp) { folk(c, 330, G - 14, 440, 2, t, 'sit', 1); folk(c, 1400, G - 14, 440, 4, t, 'sit', -1); campfire(c, 860, G + 40, .85, t); }
+      if (o.camp) { folk(c, 90, G - 14, 440, 2, t, 'sit', 1); folk(c, 1400, G - 14, 440, 4, t, 'sit', -1); campfire(c, 860, G + 40, .85, t); }
       if (o.girl != null && o.girl > 0 && o.girl < 1) { const gx = lerp(200, 1700, o.girl); folk(c, gx, G, 300, 6, t, 'run', 1); c.save(); c.translate(gx + 8, G + 20 - 300 * 1.11); poly(c, [[-40, 6], [-40, -26], [-20, -8], [0, -34], [20, -8], [40, -26], [40, 6]], '#f2c230'); c.restore(); }
       if (o.kids != null && o.kids > 0 && o.kids < 1) { const kx = lerp(-100, 2300, o.kids); biscuit(c, { x: kx + 260, y: G, s: 170, t, pose: 'run', ph: kx / 25, flip: 1 }); folk(c, kx, G, 320, 1, t, 'run', 1); folk(c, kx - 170, G, 300, 4, t, 'run', 1); }
     });
@@ -143,6 +143,18 @@ SETS.infirmary = {
       cap(c, 1866, G - 66, 1866, G - 230, 10, '#8a9aa2'); cap(c, 1866, G - 230, 1866, G - 236, 3, '#555'); rr(c, 1836, G - 228, 64, 92, 6); fl(c, '#8a5a34'); rr(c, 1842, G - 216, 52, 74, 3); fl(c, '#f4f2ea'); rr(c, 1856, G - 234, 24, 12, 3); fl(c, '#c0c4c8');
       for (let k = 0; k < 6; k++) cap(c, 1848, G - 206 + k * 11, 1884 - (k % 3) * 6, G - 206 + k * 11, 2, '#7a8088');
       cap(c, 1960, G, 1960, G - 440, 8, '#9aa6ae'); cap(c, 1930, G - 440, 2030, G - 440, 8, '#9aa6ae'); rr(c, 1980, G - 400, 36, 80, 12); fl(c, '#cfe6f2'); cap(c, 1998, G - 320, 1900, G - 150, 3, '#cfe6f2');
+      // ceiling strip lights, wall clock, hand-washing poster, oxygen panel + monitor over Theo's bed, glass medicine cabinet, steel sink, trolley, skirting
+      for (const lx of [-300, 500, 1300, 2100, 2900]) { rr(c, lx - 120, 18, 240, 26, 6); fl(c, '#d6dcd8'); rr(c, lx - 110, 40, 220, 10, 4); fl(c, mix('#fffbe8', '#9aa4ac', night)); glow(c, lx, 60, 420, GL_WHITE, .18 * (1 - night)); }
+      circ(c, 1080, 150, 46); fl(c, '#f4f4f0'); circ(c, 1080, 150, 46); c.lineWidth = 6; c.strokeStyle = '#5a6a72'; c.stroke(); cap(c, 1080, 150, 1080, 118, 5, '#2b2f34'); cap(c, 1080, 150, 1104, 162, 5, '#2b2f34');
+      rr(c, 1240, 140, 190, 250, 6); fl(c, '#f4f2ea'); rr(c, 1240, 140, 190, 40, 6); fl(c, '#3d7ab8'); label(c, 'WASH HANDS', 1335, 160, 20, '#fff', 'center'); for (let k = 0; k < 3; k++) { circ(c, 1290 + k * 45, 230, 16); fl(c, '#cfe6f2'); rr(c, 1272 + k * 45, 260, 36, 60, 8); fl(c, '#e9c7a8'); } label(c, '20 SEC', 1335, 360, 22, '#3d7ab8', 'center');
+      rr(c, 1460, G - 470, 300, 70, 8); fl(c, '#dfe6e2'); for (let k = 0; k < 4; k++) { circ(c, 1500 + k * 70, G - 435, 16); fl(c, ['#4a8a5a', '#3d7ab8', '#e0b13a', '#d6403f'][k]); }
+      rr(c, 1500, G - 640, 220, 140, 10); fl(c, '#2b2f34'); rr(c, 1512, G - 628, 196, 100, 6); fl(c, '#0e2a1e'); c.strokeStyle = '#5be89a'; c.lineWidth = 3; c.beginPath(); for (let k = 0; k <= 60; k++) { const ph = (k / 60 * 3 + t * .9) % 1, y = ph > .42 && ph < .46 ? -30 : ph > .46 && ph < .5 ? 22 : 0; const px = 1516 + k * 3.2, py = G - 580 + y; k ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke(); label(c, '72', 1690, G - 516, 18, '#5be89a', 'right'); cap(c, 1610, G - 500, 1610, G - 470, 6, '#5a6a72');
+      rr(c, 2280, G - 700, 320, 330, 8); fl(c, '#e9efe9'); rr(c, 2296, G - 684, 140, 298, 4); fl(c, 'rgba(180,215,225,.6)'); rr(c, 2444, G - 684, 140, 298, 4); fl(c, 'rgba(180,215,225,.6)');
+      for (let r = 0; r < 3; r++) { c.fillStyle = '#b8c4c0'; c.fillRect(2296, G - 590 + r * 100, 288, 6); for (let k = 0; k < 6; k++) { rr(c, 2306 + k * 46, G - 640 + r * 100, 24, 50, 5); fl(c, ['#e9e2d0', '#7fb2c6', '#c94b3b', '#e0b13a', '#ffffff', '#8aa86a'][(k + r) % 6]); } } cap(c, 2432, G - 560, 2432, G - 500, 5, '#8a9aa2'); cap(c, 2448, G - 560, 2448, G - 500, 5, '#8a9aa2');
+      rr(c, 640, G - 330, 260, 30, 6); fl(c, '#c0c8cc'); rr(c, 660, G - 300, 220, 120, 4); fl(c, '#d6dcde'); cap(c, 760, G - 330, 760, G - 400, 7, '#9aa6ae'); cap(c, 760, G - 400, 800, G - 400, 7, '#9aa6ae'); circ(c, 740, G - 390, 12); fl(c, '#d6403f'); circ(c, 790, G - 390, 12); fl(c, '#3d7ab8');
+      rr(c, 2080, G - 200, 160, 14, 5); fl(c, '#a8b4b8'); rr(c, 2090, G - 330, 140, 12, 5); fl(c, '#a8b4b8'); for (const tx of [2088, 2232]) cap(c, tx, G - 330, tx, G - 40, 6, '#8a9aa2'); circ(c, 2088, G - 26, 14); fl(c, '#3a3f44'); circ(c, 2232, G - 26, 14); fl(c, '#3a3f44');
+      for (let k = 0; k < 4; k++) { ell(c, 2110 + k * 34, G - 346, 15, 12); fl(c, '#f4f2ea'); } rr(c, 2100, G - 230, 70, 30, 6); fl(c, '#cfd6da'); rr(c, 2180, G - 240, 44, 40, 4); fl(c, '#e9efe9'); poly(c, [[2194, G - 226], [2210, G - 226], [2210, G - 214], [2194, G - 214]], '#d6403f');
+      c.fillStyle = mix('#9fb2a8', '#56626a', night); c.fillRect(-900, G - 24, 4200, 24);
       // curtain
       c.fillStyle = mix('#7fb2c6', '#3a4e5c', night); for (let i = 0; i < 10; i++) { rr(c, 2700 + i * 40, G - 640, 46, 620, 14); fl(c, i % 2 ? mix('#7fb2c6', '#3a4e5c', night) : mix('#8dc0d4', '#44586a', night)); }
       c.fillStyle = 'rgba(0,0,0,.08)'; c.fillRect(-900, G - 30, 4200, 30);
@@ -165,8 +177,23 @@ SETS.gen = {
       circ(c, 760, G - 560, 110); fl(c, '#2b2f34'); circ(c, 760, G - 560, 94); fl(c, '#e9e9e4'); for (let k = 0; k <= 8; k++) { const a = Math.PI * (1.1 + k * .1); cap(c, 760 + Math.cos(a) * 78, G - 560 + Math.sin(a) * 78, 760 + Math.cos(a) * 92, G - 560 + Math.sin(a) * 92, 4, k < 2 ? '#d6403f' : '#2b2f34'); }
       const na = Math.PI * (1.1 + low * .0 + .02 + (low > .5 ? 0 : 0)); cap(c, 760, G - 560, 760 + Math.cos(na + (1 - low) * 0) * 74, G - 560 + Math.sin(na) * 74, 6, '#d6403f'); circ(c, 760, G - 560, 12); fl(c, '#2b2f34');
       for (let i = 0; i < 3; i++) { rr(c, 380 + i * 90, G - 190, 80, 190, 10); fl(c, ['#b43a2a', '#4a6a8a', '#6a8f4f'][i]); rr(c, 392 + i * 90, G - 204, 56, 18, 6); fl(c, '#2a2a30'); }
+      // cage lamps, wall fan, fuel line, cables, control panel, hazard stripes, warning sign, extinguisher, tool shelf, oil stains
+      for (const lx of [300, 1000, 1700, 2500]) { cap(c, lx, -200, lx, 60, 4, '#2a2a2e'); poly(c, [[lx - 46, 60], [lx + 46, 60], [lx + 30, 30], [lx - 30, 30]], '#3a3f44'); circ(c, lx, 70, 18); fl(c, '#ffe2a8'); for (let k = -2; k <= 2; k++) cap(c, lx + k * 12, 60, lx + k * 10, 88, 2, '#3a3f44'); glow(c, lx, 90, 360, GL_AMBER, .22); }
+      circ(c, 60, G - 600, 110); fl(c, '#3a3f44'); circ(c, 60, G - 600, 96); fl(c, '#1c1f23'); c.save(); c.translate(60, G - 600); c.rotate(t * 9); for (let k = 0; k < 5; k++) { c.rotate(Math.PI * 2 / 5); ell(c, 0, -46, 20, 44); fl(c, '#5a5f66'); } c.restore(); circ(c, 60, G - 600, 16); fl(c, '#8a8e94'); for (let k = -3; k <= 3; k++) cap(c, 60 - 96, G - 600 + k * 26, 60 + 96, G - 600 + k * 26, 3, 'rgba(120,126,134,.6)');
+      cap(c, 640, G - 160, 640, G - 280, 14, '#6a6e74'); cap(c, 640, G - 280, 1250, G - 280, 14, '#6a6e74'); for (const vx of [800, 1100]) { circ(c, vx, G - 280, 20); fl(c, '#b43a2a'); cap(c, vx - 22, G - 300, vx + 22, G - 300, 6, '#b43a2a'); }
+      c.strokeStyle = '#141619'; c.lineWidth = 16; c.lineCap = 'round'; c.beginPath(); c.moveTo(2150, G - 60); c.quadraticCurveTo(2240, G + 30, 2330, G - 20); c.lineTo(2330, G - 320); c.stroke(); c.beginPath(); c.moveTo(2150, G - 90); c.quadraticCurveTo(2280, G - 60, 2400, G - 320); c.stroke();
+      rr(c, 2260, G - 620, 300, 320, 10); fl(c, '#5a6068'); rr(c, 2276, G - 604, 268, 288, 6); fl(c, '#3d434a');
+      for (let k = 0; k < 4; k++) { rr(c, 2296 + k * 62, G - 580, 40, 70, 6); fl(c, '#1c1f23'); cap(c, 2316 + k * 62, G - 560, 2316 + k * 62, G - 530 + (k % 2) * 20 - 10, 8, '#d9dce0'); }
+      for (let k = 0; k < 6; k++) { circ(c, 2310 + k * 42, G - 470, 11); fl(c, [run > .2 ? '#5be89a' : '#1f4a2e', '#ffb84a', '#5be89a', '#d6403f', '#5be89a', '#ffb84a'][k]); }
+      rr(c, 2300, G - 440, 220, 100, 6); fl(c, '#0e2a1e'); c.fillStyle = '#5be89a'; c.font = '700 26px Poppins'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('OUT 48.2 kW', 2316, G - 410); c.fillText('FUEL ' + Math.round(4 + (1 - low) * 0) + '%', 2316, G - 370);
+      for (let k = 0; k < 18; k++) { c.fillStyle = k % 2 ? '#f2c230' : '#1c1f23'; c.beginPath(); c.moveTo(1240 + k * 52, G + 6); c.lineTo(1280 + k * 52, G + 6); c.lineTo(1262 + k * 52, G + 40); c.lineTo(1222 + k * 52, G + 40); c.closePath(); c.fill(); }
+      poly(c, [[1800, G - 330], [1870, G - 210], [1730, G - 210]], '#f2c230'); c.lineWidth = 6; c.strokeStyle = '#1c1f23'; c.stroke(); label(c, '!', 1800, G - 244, 54, '#1c1f23', 'center'); rr(c, 1720, G - 200, 160, 46, 4); fl(c, '#f2c230'); label(c, 'HIGH VOLTAGE', 1800, G - 177, 17, '#1c1f23', 'center');
+      rr(c, 1166, G - 230, 46, 130, 16); fl(c, '#c8412d'); rr(c, 1172, G - 252, 34, 26, 6); fl(c, '#2b2f34'); cap(c, 1206, G - 240, 1230, G - 200, 5, '#2b2f34'); rr(c, 1150, G - 120, 80, 10, 3); fl(c, '#4a4e54');
+      for (const sy of [G - 520, G - 380]) { c.fillStyle = '#4a4036'; c.fillRect(-380, sy, 360, 12); } for (let k = 0; k < 4; k++) { rr(c, -360 + k * 86, G - 600, 60, 80, 6); fl(c, ['#c8412d', '#4a6a8a', '#c8412d', '#6a8f4f'][k]); } cap(c, -330, G - 400, -250, G - 450, 8, '#8a8e94'); cap(c, -200, G - 400, -120, G - 430, 10, '#c0392b'); rr(c, -100, G - 440, 70, 40, 6); fl(c, '#d9a92a');
+      for (const [ox, ow] of [[1500, 160], [1900, 110], [880, 90]]) { ell(c, ox, G + 70, ow, 18); fl(c, 'rgba(10,10,12,.35)'); }
+      cap(c, -900, G - 100, 3500, G - 100, 8, '#2e3237');
       // lanterns + blinking light
-      for (const lx of [220, 2300]) { rr(c, lx - 22, G - 360, 44, 74, 10); fl(c, '#ffd88a'); cap(c, lx, G - 360, lx, G - 440, 4, '#2a2a2e'); glow(c, lx, G - 330, 560, GL_AMBER, .35); }
+      for (const lx of [220, 2720]) { rr(c, lx - 22, G - 360, 44, 74, 10); fl(c, '#ffd88a'); cap(c, lx, G - 360, lx, G - 440, 4, '#2a2a2e'); glow(c, lx, G - 330, 560, GL_AMBER, .35); }
       circ(c, 1180, G - 700, 12); fl(c, Math.floor(t * 2) % 2 ? '#ff4a3a' : '#5a1a14'); glow(c, 1180, G - 700, 120, GL_RED, Math.floor(t * 2) % 2 ? .6 : .1);
     });
   },
@@ -182,9 +209,15 @@ SETS.radioroom = {
       // window wall with the mast outside
       const cd = o.citydark || 0, bo = o.blackout || 0, fk = o.cough != null && o.cough > 0 && o.cough < 2.4 ? (Math.sin(o.cough * 40) > .2 ? .35 : 0) : 0;
       c.fillStyle = '#2a2f3e'; c.fillRect(-900, -200, 4200, 1400); rr(c, 1500, 120, 760, 520, 12); fl(c, '#0d1228'); const R = rng(7); for (let i = 0; i < 40; i++) { const lx = 1520 + R() * 720, ly = 420 + R() * 200, col = R() < .5 ? '#e9a95a' : '#9fb0d8'; if (R() < cd * 1.1) continue; c.fillStyle = col; c.fillRect(lx, ly, 5, 5); }
+      c.save(); c.beginPath(); c.rect(1500, 120, 760, 520); c.clip();   // everything outside stays inside the window
       if (cd < .6) glow(c, 1880, 600, 500, GL_WHITE, .25 * (1 - cd / .6));   // the floodlight ring below the window
-      cap(c, 1880, 640, 1880, 40, 12, '#3a4050'); for (let i = 0; i < 6; i++) cap(c, 1850, 100 + i * 80, 1910, 160 + i * 80, 4, '#3a4050'); circ(c, 1880, 30, 12); fl(c, Math.floor(t * 1.2) % 2 ? '#ff4a3a' : '#5a1a14'); glow(c, 1880, 30, 200, GL_RED, Math.floor(t * 1.2) % 2 ? .5 : .1);
-      cap(c, 1500, 380, 2260, 380, 8, '#2a2f3e'); cap(c, 1880, 120, 1880, 640, 8, '#2a2f3e');
+      const mx = 2080, mt = 230; poly(c, [[mx - 22, 640], [mx + 22, 640], [mx + 5, mt], [mx - 5, mt]], '#1d2235'); c.strokeStyle = '#2c3350'; c.lineWidth = 3; for (let k = 0; k < 9; k++) { const y0 = 640 - k * 45, w0 = 22 - k * 1.9, w1 = 22 - (k + 1) * 1.9; c.beginPath(); c.moveTo(mx - w0, y0); c.lineTo(mx + w1, y0 - 45); c.moveTo(mx + w0, y0); c.lineTo(mx - w1, y0 - 45); c.stroke(); }
+      cap(c, mx - 30, 300, mx + 30, 300, 3, '#2c3350'); circ(c, mx + 34, 300, 9); fl(c, '#2c3350');
+      const on = Math.floor(t * 1.2) % 2; circ(c, mx, mt - 6, 7); fl(c, on ? '#ff4a3a' : '#5a1a14'); glow(c, mx, mt - 6, 120, GL_RED, on ? .45 : .08);
+      c.restore();
+      // window frame: sill, mullions, a little condensation
+      cap(c, 1500, 380, 2260, 380, 8, '#2a2f3e'); cap(c, 1880, 120, 1880, 640, 8, '#2a2f3e'); c.lineWidth = 16; c.strokeStyle = '#3a4152'; c.strokeRect(1500, 120, 760, 520); rr(c, 1480, 640, 800, 26, 6); fl(c, '#4a5266');
+      c.fillStyle = 'rgba(255,255,255,.04)'; c.fillRect(1510, 130, 360, 240);
       c.fillStyle = '#20242f'; c.fillRect(-900, G, 4200, 300);
       // desk with radio gear
       rr(c, 200, G - 260, 1000, 40, 8); fl(c, '#4a3a2e'); cap(c, 260, G - 220, 260, G, 20, '#3a2e24'); cap(c, 1140, G - 220, 1140, G, 20, '#3a2e24');
@@ -194,6 +227,17 @@ SETS.radioroom = {
       cap(c, 960, G - 260, 1040, G - 330, 6, '#2a2a30'); // mic arm
       for (const mx of [100, 340]) { rr(c, mx, 140, 180, 230, 6); fl(c, '#d9cfa8'); cap(c, mx + 20, 190, mx + 150, 260, 3, '#c0392b'); cap(c, mx + 20, 300, mx + 160, 200, 3, '#3d7ab8'); }
       glow(c, 700, G - 300, 800, GL_TEAL, .1);
+      // shelf of spare sets, frequency whiteboard, desk lamp, mug + papers, battery bank, cable runs, filing cabinet, wall clock, a camp cot with a blanket
+      c.fillStyle = '#4a3a2e'; c.fillRect(620, 380, 600, 14); for (let k = 0; k < 4; k++) { rr(c, 640 + k * 146, 300 + (k % 2) * 16, 124, 80 - (k % 2) * 16, 8); fl(c, ['#3d4a5a', '#5a5f66', '#2e3744', '#4a5a4a'][k]); circ(c, 670 + k * 146, 340 + (k % 2) * 8, 10); fl(c, '#d9dce0'); rr(c, 692 + k * 146, 320 + (k % 2) * 16, 54, 16, 3); fl(c, k % 2 ? '#3a2a14' : '#ffb84a'); }
+      rr(c, 1240, 150, 220, 250, 6); fl(c, '#e9ece8'); c.lineWidth = 6; c.strokeStyle = '#8a8e94'; c.strokeRect(1240, 150, 220, 250); label(c, 'FREQ LOG', 1350, 180, 22, '#2b2f34', 'center');
+      ['121.5  x', '146.0  x', '147.3  ?', '155.1  x', '162.4  x'].forEach((f, k) => label(c, f, 1262, 222 + k * 34, 22, k === 2 ? '#c0392b' : '#3d4a5a'));
+      ell(c, 250, G - 262, 40, 10); fl(c, '#2a2a30'); cap(c, 250, G - 262, 280, G - 330, 6, '#2a2a30'); cap(c, 280, G - 330, 240, G - 360, 6, '#2a2a30'); poly(c, [[210, G - 372], [262, G - 360], [250, G - 330], [205, G - 342]], '#3d7a5a'); glow(c, 230, G - 300, 260, GL_AMBER, .35);
+      rr(c, 1020, G - 300, 120, 40, 4); fl(c, '#f4f2ea'); rr(c, 1030, G - 312, 100, 40, 4); fl(c, '#e9e2d0'); rr(c, 960, G - 306, 40, 46, 8); fl(c, '#e9e2d0'); c.lineWidth = 6; c.strokeStyle = '#e9e2d0'; c.beginPath(); c.arc(1000, G - 284, 12, -1.2, 1.2); c.stroke();
+      for (let k = 0; k < 4; k++) { rr(c, 330 + k * 150, G - 110, 120, 110, 8); fl(c, '#2b2f34'); rr(c, 344 + k * 150, G - 124, 20, 16, 3); fl(c, '#d6403f'); rr(c, 420 + k * 150, G - 124, 20, 16, 3); fl(c, '#2b2f34'); circ(c, 390 + k * 150, G - 60, 8); fl(c, k === 3 ? '#d6403f' : '#5be89a'); }
+      c.strokeStyle = '#15181f'; c.lineWidth = 10; c.lineCap = 'round'; c.beginPath(); c.moveTo(560, G - 420); c.lineTo(560, 60); c.lineTo(1500, 60); c.stroke(); c.lineWidth = 7; c.beginPath(); c.moveTo(600, G - 420); c.lineTo(600, 78); c.lineTo(1500, 78); c.stroke(); for (let k = 0; k < 6; k++) cap(c, 640 + k * 150, 52, 640 + k * 150, 90, 4, '#4a5266');
+      rr(c, 1260, G - 330, 180, 330, 6); fl(c, '#4a5266'); for (let k = 0; k < 3; k++) { rr(c, 1274, G - 316 + k * 106, 152, 94, 4); fl(c, '#5a6276'); rr(c, 1324, G - 280 + k * 106, 52, 12, 4); fl(c, '#c0c4c8'); }
+      circ(c, 1100, 110, 40); fl(c, '#e9ece8'); c.lineWidth = 5; c.strokeStyle = '#4a5266'; c.stroke(); cap(c, 1100, 110, 1100, 84, 4, '#2b2f34'); cap(c, 1100, 110, 1080, 96, 4, '#2b2f34');
+      rr(c, 2700, G - 130, 520, 30, 10); fl(c, '#6a6e74'); cap(c, 2720, G - 100, 2720, G, 8, '#4a4e54'); cap(c, 3200, G - 100, 3200, G, 8, '#4a4e54'); rr(c, 2710, G - 170, 500, 50, 18); fl(c, '#6a7a5a'); rr(c, 2720, G - 190, 110, 40, 14); fl(c, '#e9e2d0');
       // the door on the right, the stairwell light behind it
       rr(c, 2380, G - 470, 230, 470, 6); fl(c, '#d9b878'); glow(c, 2495, G - 240, 400, GL_AMBER, .3 * (1 - bo)); rr(c, 2560, G - 470, 50, 470, 4); fl(c, '#4a3a2e'); cap(c, 2360, G - 480, 2630, G - 480, 14, '#20242f'); cap(c, 2370, G - 480, 2370, G, 14, '#20242f'); cap(c, 2620, G - 480, 2620, G, 14, '#20242f');
       if (fk) { c.fillStyle = `rgba(0,0,0,${fk})`; c.fillRect(-900, -200, 4200, 1400); }

@@ -163,19 +163,27 @@ function biscuit(c, o) {
     if (growl) { cap(c, .14, .1, .22, .095, .014, '#fff'); c.strokeStyle = '#3a2a24'; c.lineWidth = .012; c.beginPath(); c.moveTo(.12, .12); c.lineTo(.25, .11); c.stroke(); }
     else { c.strokeStyle = '#5a3a28'; c.lineWidth = .012; c.lineCap = 'round'; c.beginPath(); c.moveTo(.13, .11); c.quadraticCurveTo(.18, .14, .23, .11); c.stroke(); }
     c.beginPath(); c.moveTo(-.07, -.15); c.quadraticCurveTo(-.2, -.15, -.19, .05); c.quadraticCurveTo(-.17, .14, -.1, .1); c.quadraticCurveTo(-.06, -.02, -.02, -.12); c.closePath(); fl(c, B2);   // floppy ear
-    c.save(); c.translate(-.02, .17); c.rotate(-.35); rr(c, -.15, -.04, .27, .08, .04); fl(c, '#d6403f'); c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(-.15, .015, .27, .02); c.restore();   // red collar
-    circ(c, .03, .245, .042); fl(c, '#e8b94a'); circ(c, .03, .245, .042); c.lineWidth = .01; c.strokeStyle = '#b8892a'; c.stroke(); c.save(); c.translate(.03, .25); c.scale(.01, .01); c.fillStyle = '#8a5a14'; c.font = '700 6px Poppins'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('B', 0, 0); c.restore();   // gold "B" tag
     c.restore();
   };
+  // the collar sits on the neck: the neck is a thick stroke from the chest to the head, the collar band is exactly the neck's width and perpendicular to it,
+  // so it can never stick out past the outline; the gold tag hangs at the throat side and is drawn after the head (text un-mirrored when flipped)
+  let tagAt = null;
+  const neck = (nx, ny, hx, hy) => { const dx = hx - nx, dy = hy - ny, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, px = -uy, py = ux, NW = .105;
+    cap(c, nx, ny, hx, hy, NW * 2, B); const cx = nx + dx * .32, cy = ny + dy * .32;
+    c.lineCap = 'butt'; c.lineWidth = .095; c.strokeStyle = '#d6403f'; c.beginPath(); c.moveTo(cx - px * NW, cy - py * NW); c.lineTo(cx + px * NW, cy + py * NW); c.stroke();
+    c.lineWidth = .018; c.strokeStyle = '#a82a2a'; c.beginPath(); c.moveTo(cx - px * NW - ux * .028, cy - py * NW - uy * .028); c.lineTo(cx + px * NW - ux * .028, cy + py * NW - uy * .028); c.stroke(); c.lineCap = 'round';
+    tagAt = [cx + px * (NW - .01) - ux * .02, cy + py * (NW - .01) + .055]; };
+  const tag = () => { if (!tagAt) return; const [tx, ty] = tagAt; cap(c, tx, ty - .05, tx, ty - .03, .012, '#b8892a'); circ(c, tx, ty, .04); fl(c, '#e8b94a'); circ(c, tx, ty, .04); c.lineWidth = .01; c.strokeStyle = '#b8892a'; c.stroke();
+    c.save(); c.translate(tx, ty + .004); c.scale(.01 * flip, .01); c.fillStyle = '#8a5a14'; c.font = '700 6px Poppins'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('B', 0, 0); c.restore(); };
   if (sit) { // rump on the ground, straight front legs, chest up
     tail(-.2, -.06, 0); ell(c, -.12, -.17, .18, .16); fl(c, B2);
     c.save(); c.translate(.0, -.32); c.rotate(-.75); ell(c, 0, 0, .28, .16); fl(c, B); c.restore();
     cap(c, .14, -.36, .15, ANKD, legW, B2); cap(c, .24, -.38, .25, ANKD, legW, B); paw(.14, 0); paw(.24, 0); ell(c, .02, -.03, .09, .035); fl(c, B2);
-    head(.27, -.7);
+    neck(.09, -.43, .27, -.7); head(.27, -.7); tag();
   } else if (lie) { // body low, front paws forward, head up
     tail(-.36, -.12, .1); ell(c, -.04, -.15, .4, .14); fl(c, B); ell(c, -.24, -.14, .15, .12); fl(c, B2);
     cap(c, .22, -.06, .5, -.035, legW, B2); cap(c, .28, -.05, .56, -.03, legW, B); paw(.52, 0); paw(.58, .005);
-    head(.42, -.36);
+    neck(.22, -.15, .42, -.36); head(.42, -.36); tag();
   } else {
     const bob = walk ? -Math.abs(Math.cos(ph)) * (run ? .035 : .015) : 0;
     c.translate(0, bob); tail(-.33, -.5, walk ? .6 : .9);
@@ -183,7 +191,7 @@ function biscuit(c, o) {
     for (const [lx, col, k] of legs) { const sw = walk ? Math.sin(ph + k) * (run ? .16 : .09) : 0, lift = walk ? Math.max(0, Math.cos(ph + k)) * (run ? .08 : .045) : 0; cap(c, lx, -.36, lx + sw, ANKD - lift, legW, col); paw(lx + sw, -lift); }
     ell(c, -.01, -.43, .36, .17); fl(c, B); ell(c, -.24, -.42, .14, .15); fl(c, B2); circ(c, .22, -.46, .17); fl(c, B);
     c.save(); ell(c, -.01, -.43, .36, .17); c.clip(); c.fillStyle = 'rgba(40,20,10,.12)'; c.fillRect(-.4, -.35, .8, .1); c.restore();
-    head(growl ? .47 : .42, growl ? -.62 : -.72, growl ? .15 : run ? .1 : 0);
+    const hx = growl ? .47 : .42, hy = growl ? -.62 : -.72; neck(.2, -.44, hx, hy); head(hx, hy, growl ? .15 : run ? .1 : 0); tag();
   }
   c.restore();
 }
