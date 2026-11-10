@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Poppins;font-weight:700;src:url(../../dead-city/source/engine/fonts/Poppins-Bold.ttf)}body{margin:0}</style></head><body>
+<canvas id="c"></canvas>
+<script>window.TL = { words: [], scenes: [], total: 1 }; window.THEME = 'sunset';</script>
+<script src="../../dead-city/source/engine/lib.js"></script><script src="../../dead-city/source/engine/city.js"></script><script src="../../dead-city/source/engine/cast.js"></script>
+<script src="../../../.claude/skills/mitts-explains/engine/mitts_vector.js"></script><script src="../../../.claude/skills/mitts-explains/engine/draw.js"></script>
+<script>
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+function sky(c, w, h) { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2B1055'); gr.addColorStop(.55, '#7A2A7F'); gr.addColorStop(1, '#F0715A'); c.fillStyle = gr; c.fillRect(0, 0, w, h); }
+function stars(c, w, h, n, seed) { for (let i = 0; i < n; i++) { const R = rng(i + seed); const x = R() * w, y = R() * h * .8; if (i % 7 === 0) sparkle(c, x, y, 10 + R() * 12, i, 'rgba(255,215,180,.8)'); else { circle(c, x, y, 1 + R() * 2.5); c.fillStyle = 'rgba(255,235,220,.6)'; c.fill(); } } }
+function ground(c, w, y) { c.beginPath(); c.moveTo(-50, y + 30); c.quadraticCurveTo(w / 2, y - 30, w + 50, y + 30); c.lineTo(w + 50, y + 2000); c.lineTo(-50, y + 2000); c.closePath(); const gg = c.createLinearGradient(0, y - 20, 0, y + 500); gg.addColorStop(0, '#6A2552'); gg.addColorStop(1, '#2E0D2E'); c.fillStyle = gg; c.fill(); c.beginPath(); c.moveTo(-50, y + 30); c.quadraticCurveTo(w / 2, y - 30, w + 50, y + 30); c.lineWidth = 12; c.strokeStyle = '#FFAE85'; c.stroke(); }
+function word(c, str, x, y, size, col, outline = '#2B1055') { c.save(); c.font = `700 ${size}px Poppins`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.shadowColor = 'rgba(30,0,50,.5)'; c.shadowBlur = size * .25; c.shadowOffsetY = size * .08; c.lineWidth = size * .2; c.strokeStyle = outline; c.strokeText(str, x, y); c.shadowColor = 'transparent'; c.fillStyle = col; c.fillText(str, x, y); c.restore(); }
+window.pfp = () => {
+  cv.width = cv.height = 1080; g.setTransform(1, 0, 0, 1, 0, 0); sky(g, 1080, 1080); stars(g, 1080, 1080, 40, 5);
+  glow(g, 540, 520, 560, 'rgba(255,170,110,.45)');
+  ground(g, 1080, 930);
+  // Mitts, head and shoulders, big and centred (circle-crop safe), one hand up explaining
+  vMitts(g, { x: 540, y: 1900, s: 1500, t: .3, pose: { L: [.2, .1], R: [.2, .1] }, face: { eyes: 'open', mouth: 'smile', look: [.2, -.1] } });
+  glossyDrop(g, 840, 330, 70, .3, { mood: 'happy' });
+  sparkle(g, 250, 300, 30, 0, '#FFE3C2'); sparkle(g, 900, 560, 20, 1, '#FFE3C2');
+  return cv.toDataURL('image/png');
+};
+window.banner = () => {
+  cv.width = 2560; cv.height = 1440; g.setTransform(1, 0, 0, 1, 0, 0); sky(g, 2560, 1440); stars(g, 2560, 1440, 120, 9);
+  glow(g, 1280, 720, 1100, 'rgba(255,160,110,.35)'); glow(g, 900, 700, 500, 'rgba(255,200,140,.3)');
+  ground(g, 2560, 1010);
+  // safe area x 662-1897, y 551-889: Mitts's face + the title live inside it
+  vMitts(g, { x: 770, y: 1660, s: 1000, t: .3, pose: { L: [.25, .1], R: [2.2, .1] }, face: { eyes: 'open', mouth: 'smile', look: [.7, -.4] } });
+  biscuit(g, { x: 360, y: 1010, s: 300, t: .4, sit: 1, tongue: true, flip: 1 });
+  word(g, 'MITTS EXPLAINS', 1480, 650, 116, '#FFFFFF');
+  word(g, 'how survival really works', 1480, 780, 56, '#FFD23A');
+  // floating topic icons around (outside the safe area is fine: extra on desktop/TV)
+  glossyDrop(g, 2050, 520, 70, .2, { mood: 'happy' }); brain(g, 2250, 820, 90, 'happy', .2); heart(g, 340, 520, 80, 'happy', .2); sunIcon(g, 2380, 380, 70, .2);
+  [[1240, 470], [1980, 700], [640, 400], [2200, 1120], [300, 900]].forEach(([x, y], i) => sparkle(g, x, y, 22, i, '#FFE3C2'));
+  return cv.toDataURL('image/png');
+};
+</script></body></html>
