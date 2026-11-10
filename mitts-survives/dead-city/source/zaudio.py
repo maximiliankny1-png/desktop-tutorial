@@ -61,9 +61,12 @@ def tts_cb(text, speed, semis, path, voice="am_michael"):
                 if norm(x.word) and norm(x.word)[0] in S: last = x.end
             # only cut after the last heard word when the take transcribed cleanly; otherwise an unusual name
             # the checker can't hear (e.g. Okafor) would get cut off
-            end = min(len(w), int((last + .28) * _CB.sr)) if (last and score >= .9) else len(w)
-            w = w[:end]; w[-int(.05 * _CB.sr):] *= np.linspace(1, 0, int(.05 * _CB.sr))
-            w, _ = librosa.effects.trim(w, top_db=40)
+            # never cut inside the last word: the end is at least the end of real sound (energy) + a short tail
+            fr = int(.02 * _CB.sr); rms = np.sqrt(np.convolve(w ** 2, np.ones(fr) / fr, 'same')); thr = rms.max() * .06
+            loud = np.nonzero(rms > thr)[0]; e_end = (loud[-1] if len(loud) else len(w)) + int(.15 * _CB.sr)
+            end = min(len(w), max(int((last + .45) * _CB.sr), e_end)) if (last and score >= .9) else len(w)
+            w = w[:end]; w[-int(.08 * _CB.sr):] *= np.linspace(1, 0, int(.08 * _CB.sr))
+            w, _ = librosa.effects.trim(w, top_db=50)
             if best is None or score > best[0]: best = (score, w)
             print(f"  cb {os.path.basename(path)} try {attempt}: match {score:.2f}")
             if score >= .9: break
