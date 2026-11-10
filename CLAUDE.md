@@ -53,7 +53,7 @@ Cartoon, **quick but clean transitions**: one simple stage, no hard cuts; scenes
 
 ## Mitts Explains skill (6 Nov 2026)
 
-**Not a survival channel (user, 10 Nov):** Mitts Explains covers all sorts of topics (science, space, the body, tech, money, history, how things work). Channel kit (blue "blueprint" pfp, banner, bio): `mitts-survives/mitts-explains/brand/`.
+**Not a survival channel (user, 10 Nov):** Mitts Explains covers all sorts of topics (science, space, the body, tech, money, history, how things work). Channel kit (bold yellow pop pfp + banner, bio): `mitts-survives/mitts-explains/brand/`.
 
 **Latest (6 Nov): NO stickman style for Mitts Explains.** The user wants the art itself to be very similar to their two references (or a combination): a flat-vector Mitts with a real body and face like Ref A, with Ref B's Kurzgesagt-like polish (gradients, glow, highlights, particles). Keep his identity (headband, olive hoodie, mittens, Biscuit). The full art bible (palettes, shapes, faces, captions in a dark translucent box like the references, which overrides the outlined-caption rule for this format) is in the skill. Ep 1 (dehydration, 2:48) was finished and sent on 7 Nov. **The user prefers that first version's voice/tonality** (9 Nov: "Tonality is worse than it was in the first vid. Just get the old one back" after the per-line-style re-voice and later edits); the first version was rebuilt from commit `ab2cd78` and re-sent. Don't use the per-line `STYLES` re-voice again unless asked; see `mitts-survives/mitts-explains/ep1_dehydration/RESUME.md`.
 
