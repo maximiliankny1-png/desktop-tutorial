@@ -298,3 +298,68 @@ DRAW.end = (ctx, lt, t) => {
   popAt(ctx, 540, 470, pk(lt, .6), c => text(c, 'next: is rainwater safe to drink?', 0, 0, 38, '#7a8496', '#000', 0));
 };
 window.NO_CAPS = t => t < SCN('hook').start + Lt(SCN('hook'), 1) - .05; // the hook's kinetic type replaces the captions
+
+// ======================================================================================================
+// v4 (user, 10 Nov): more on screen, more reference-style transitions, Mitts not in every frame.
+// Full-screen infographic beats (no Mitts) cut into the scenes with zoom / iris / slide transitions.
+// ======================================================================================================
+const W2 = (S, re, n) => Wt(S, re, n);
+const big = (c, str, x, y, size, col = '#ffffff') => text(c, str, x, y, size, col, '#000', 0);
+// leak, line 2: a giant jug draining, "2.5 litres, every day"
+const FS_JUG = (ctx, lt, t, S) => fsFrame(ctx, lt - Lt(S, 2), t, c => {
+  const l = lt - Lt(S, 2), lv = lerp(.95, .25, clamp(l / Math.max(.5, Lt(S, 3) - Lt(S, 2))));
+  glow(c, 540, 860, 520, 'rgba(90,180,255,.35)');
+  popAt(c, 540, 860, pk(l, .05, .4), cc => jug(cc, 0, 0, 470, 680, lv, '2.5 L'));
+  for (let i = 0; i < 4; i++) { const ph = (l * 1.3 + i / 4) % 1; drop(c, 540 + (i - 1.5) * 40, 1230 + ph * 220, 18, '#5cc0f2'); }
+  chevrons(c, 540, 1290, Math.PI / 2, t, '#9fdcff', 3, 40);
+  popAt(c, 540, 380, pk(l, .25), cc => big(cc, 'gone. every. day.', 0, 0, 72));
+});
+// blood, lines 0-1: a huge vessel filling the frame, cells crowding as water drops
+const FS_VESSEL = (ctx, lt, t, S) => fsFrame(ctx, lt, t, c => {
+  const th = clamp(lt / Math.max(.6, Lt(S, 2) - .3)) * .9;
+  c.save(); c.translate(540, 860); c.rotate(-.18); vessel(c, 0, 0, 1500, 560, th, t); c.restore();
+  chevrons(c, 760, 1180, -.18, t * (1 - th * .7), '#ffb3a8', 3, 46);
+  popAt(c, 540, 380, pk(lt, .1), cc => big(cc, 'your blood', 0, 0, 84));
+  if (lt > Lt(S, 1)) popAt(c, 540, 1360, pk(lt, Lt(S, 1) + .1), cc => { big(cc, 'less water =', 0, -48, 58); big(cc, 'thicker + slower', 0, 30, 70, '#FFD23A'); });
+});
+// kidney, lines 1-2: the pee colour chart, big
+const FS_PEE = (ctx, lt, t, S) => fsFrame(ctx, lt, t, c => {
+  const pale = Wt(S, /pale/i), apple = Wt(S, /apple/i);
+  popAt(c, 540, 330, pk(lt, Lt(S, 1) + .1), cc => big(cc, 'check your pee', 0, 70, 76));
+  c.save(); c.translate(540, 820); c.scale(1.1, 1.1); peeChart(c, 0, 0, lt - Lt(S, 1) - .2, lt > apple ? 4 : lt > pale ? 0 : null, t); c.restore();
+  popAt(c, 540 - 220, 1100, pk(lt, pale + .2), cc => check(cc, 0, 0, 52, true)); popAt(c, 540 + 220, 1100, pk(lt, apple + .2), cc => check(cc, 0, 0, 52, false));
+});
+// brain, line 0: a giant glossy brain fogging over
+const FS_BRAIN = (ctx, lt, t, S) => fsFrame(ctx, lt, t, c => {
+  glow(c, 540, 820, 560, 'rgba(255,140,200,.4)');
+  popAt(c, 540, 820, pk(lt, .05, .45) * (1 + Math.sin(t * 3) * .02), cc => brain(cc, 0, 0, 290, lt > .9 ? 'worried' : 'o', t));
+  fog(c, 540, 700, 330, t, .65 * fi(lt, .6, 1.4));
+  popAt(c, 540, 360, pk(lt, .2), cc => big(cc, '-6 to 8%', 0, 0, 96, '#FFD23A'));
+  for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + t * .5; sparkle(c, 540 + Math.cos(a) * 420, 820 + Math.sin(a) * 380, 18, t + i, 'rgba(255,220,240,.8)'); }
+});
+// danger, line 2: "3 DAYS" with a burning sun
+const FS_DAYS = (ctx, lt, t, S) => fsFrame(ctx, lt - Lt(S, 2), t, c => {
+  const l = lt - Lt(S, 2), heat = Wt(S, /heat/i) - Lt(S, 2);
+  [0, 1, 2].forEach(i => popAt(c, 300 + i * 240, 820, pk(l, .1 + i * .18), cc => { rrect(cc, -95, -120, 190, 240, 30); cc.fillStyle = '#FFF4EC'; cc.fill(); rrect(cc, -95, -120, 190, 60, 30); cc.fillStyle = '#E8333A'; cc.fill(); cc.fillRect(-95, -90, 190, 30); big(cc, `${i + 1}`, 0, 30, 110, '#3a1030'); }));
+  popAt(c, 540, 380, pk(l, .1), cc => big(cc, 'about 3 days', 0, 0, 92));
+  if (l > heat - .1) { glow(c, 540, 1240, 340, 'rgba(255,170,60,.55)'); popAt(c, 540, 1180, pk(l, heat - .1), cc => sunIcon(cc, 0, 0, 120, t)); popAt(c, 540, 1420, pk(l, heat + .1), cc => big(cc, 'in the heat: less', 0, 0, 58, '#FFD23A')); }
+});
+// fix, lines 3-4: the recipe falls into a big glossy jug
+const FS_RECIPE = (ctx, lt, t, S) => fsFrame(ctx, lt - Lt(S, 3), t, c => {
+  const items = [[/litre/i, 0, '1 litre clean water'], [/sugar/i, 0, '6 tsp sugar'], [/salt/i, 1, '½ tsp salt']];
+  glow(c, 540, 1050, 460, 'rgba(90,200,255,.35)');
+  popAt(c, 540, 1060, pk(lt, Lt(S, 3), .4), cc => jug(cc, 0, 0, 420, 560, .35 + .2 * (lt > Wt(S, /sugar/i) ? 1 : 0) + .2 * (lt > Wt(S, /salt/i, 1) ? 1 : 0), ''));
+  items.forEach(([re, n, str], i) => { const w = Wt(S, re, n); if (lt < w - .1) return; const f = clamp((lt - w) / .6);
+    const y = lerp(420, 900, easeIn(f)), a = 1 - clamp((lt - w - .5) / .2);
+    c.save(); c.globalAlpha = Math.max(0, a); if (i === 0) drop(c, 540, y, 50, '#5cc0f2'); else if (i === 1) { sugarCube(c, 510, y, 70); sugarCube(c, 570, y + 20, 70); } else shaker(c, 540, y, 120); c.restore();
+    popAt(c, 540, 330 + i * 70, pk(lt, w), cc => big(cc, str, 0, 0, 50, i === 0 ? '#9fdcff' : '#ffffff')); });
+  if (lt > Lt(S, 4)) { popAt(c, 540, 1460, pk(lt, Lt(S, 4) + .2), cc => big(cc, 'rehydration drink', 0, 0, 74, '#7be38d')); for (let i = 0; i < 6; i++) sparkle(c, 540 + Math.cos(i + t) * 300, 1050 + Math.sin(i * 2 + t) * 300, 22, t + i, '#ffffff'); }
+});
+
+const _base = Object.assign({}, DRAW);
+DRAW.leak = (ctx, lt, t, S) => beats(ctx, lt, t, S, [[0, _base.leak], [Lt(S, 2) - .1, FS_JUG, 'zoom'], [Lt(S, 3) - .1, _base.leak, 'iris', 540, 700]]);
+DRAW.blood = (ctx, lt, t, S) => beats(ctx, lt, t, S, [[0, FS_VESSEL], [Lt(S, 2) - .1, _base.blood, 'zoom']]);
+DRAW.kidney = (ctx, lt, t, S) => beats(ctx, lt, t, S, [[0, _base.kidney], [Lt(S, 1) - .1, FS_PEE, 'slide']]);
+DRAW.brain = (ctx, lt, t, S) => beats(ctx, lt, t, S, [[0, FS_BRAIN], [Lt(S, 1) - .1, _base.brain, 'iris', 560, 760]]);
+DRAW.danger = (ctx, lt, t, S) => beats(ctx, lt, t, S, [[0, _base.danger], [Lt(S, 2) - .1, FS_DAYS, 'zoom']]);
+DRAW.fix = (ctx, lt, t, S) => beats(ctx, lt, t, S, [[0, _base.fix], [Lt(S, 3) - .1, FS_RECIPE, 'slide'], [Lt(S, 4) + 1.4, _base.fix, 'iris', 540, 1000]]);

@@ -47,7 +47,7 @@ def styled(text, speed, semis, path, voice="am_michael"):
 # zaudio.tts_cb = styled  # user (9 Nov): put the old voice back -> per-line styles off, uniform warm read
 SCENES = [
     dict(id="hook", lead=.0, gap=.25, vo=[
-        ("What happens when you're dehydrating?", 1.18, 0),
+        ("What happens when you're dehydrating?", 1.0, 0),
         ("Your body is about sixty percent water.", 1.0, 0),
         ("Lose just two percent of it, and your brain already starts to slip.", 1.0, 0),
         ("Lose ten percent, and you're in real trouble.", .95, 0)]),

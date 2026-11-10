@@ -36,7 +36,14 @@ The user: "I really want you to NOT [use] this stickman style", "the art style i
 - Subtitles: sentence case, white, regular-to-medium weight sans (system-UI look), on a **semi-transparent dark rounded box**, 1-2 lines, centred low (y ~1250-1420), phrase by phrase (not word pop). Use word timing to switch phrases.
 - On-screen labels: small rounded bold sans (Poppins Bold works) in a palette colour, no outline; chips are rounded rectangles in solid palette colours.
 
-## v3 (user, 9 Nov, latest): the pale white stage and the subtitle boxes are OUT
+## v4 (user, 10 Nov, latest)
+- **Voice:** the first video's tonality (uniform warm Fable read, `calm_style`); no strong/styled re-voices.
+- **Ground is SOLID:** opaque gradient slab with a lit top edge, a darker lip and pebbles on the surface (`GROUND` per theme in draw.js).
+- **Mittens:** knitted shape (ribbed red cuff, rounded palm with shading, separate thumb) and they stay yellow above the water fill (`mitOnly` redraw).
+- **More on screen + more transitions, Mitts not in every frame:** cut full-screen infographic beats (no Mitts) into scenes with `beats()` and the reference transitions: `zoom` (push-through), `iris` (circle reveal from a point, Ref A morph), `slide` (Ref B split-screen push). Build them with `fsFrame()`; ep1 has a giant draining jug, a full-frame blood vessel, a big pee chart, a giant fogging brain, a 3-day calendar with a sun, and a recipe falling into a jug.
+- **No title card:** go straight from the hook into the intro. Hook = big kinetic word-by-word question while Mitts's water drains, captions hidden (`window.NO_CAPS`).
+
+## v3 (user, 9 Nov): the pale white stage and the subtitle boxes are OUT
 - **Stage theme = SUNSET** (user pick, 10 Nov; `window.THEME = "sunset"` in the episode index.html; other themes: space, cream, sky, ocean, mint). Older note: **Stage = dark space glow** (Ref B): deep indigo/purple gradient `#0B0424`→`#22104A`, big soft purple glows, twinkling stars, 4-point sparkles, a glowing floor line; danger beats add a red glow. All label text is light (white / lavender `#c9bfe8` / cyan `#62c4ff`) with a soft purple glow. Diagram-mode Mitts uses the brighter purple + hot-pink rim so he doesn't sink into the background.
 - **Captions = bold word-pop**: 1-3 words, lowercase Poppins Bold, white with a black outline, pop-in scale (like the story videos). No dark subtitle boxes.
 - Everything else in v2 still holds (no watermark, no white cards, no story references, smooth hair).

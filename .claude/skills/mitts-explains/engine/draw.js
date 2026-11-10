@@ -26,6 +26,7 @@ function mittsW(ctx, o, level, t) {
     octx.beginPath(); for (let i = 0; i <= 24; i++) { const xx = x - s * .5 + i * s / 24; const yy = wy + Math.sin(i * .9 + t * 5) * s * .008; i ? octx.lineTo(xx, yy) : octx.moveTo(xx, yy); } octx.lineWidth = s * .012; octx.strokeStyle = 'rgba(255,255,255,.85)'; octx.stroke();
     for (let i = 0; i < 5; i++) { const ph = (t * .5 + i * .2) % 1; circle(octx, x - s * .08 + i * s * .04, lerp(y0 - s * .1, wy, ph), s * .008); octx.fillStyle = 'rgba(255,255,255,.7)'; octx.fill(); }
     octx.restore();
+    mitts(octx, Object.assign({}, o, { mitOnly: true }));  // mittens stay yellow above the water
   }
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(OFF, 0, 0); ctx.restore();
 }
@@ -247,7 +248,7 @@ P = {
   wave: t => ({ L: [.18, .1], R: [2.5, .45 + Math.sin(t * 11) * .4] }),
   hold: { L: [.18, .1], R: [.6, 1.8] },
   drink: { L: [.18, .1], R: [1.0, 2.0] },
-  head: { L: [.18, .1], R: [2.6, 1.6] },
+  head: { L: [.18, .1], R: [2.7, .97] },  // hand on the side of the head, never over the face
   cup: { L: [.3, -1.9], R: [.3, -1.9] },
   walk: t => ({ L: [.18 + Math.sin(t * 6) * .2, .2], R: [.18 - Math.sin(t * 6) * .2, .2] }),
 };
@@ -260,8 +261,8 @@ mitts = function (ctx, o) {
   const look = f.eye === 'spiral' ? [Math.cos(t * 9), Math.sin(t * 9)] : (f.look ? [f.look[0] * .6, f.look[1] * .8] : [0, 0]);
   const s = o.s || 620, x = o.x, y = o.y || FLOOR;
   const pose = (o.pose && o.pose.L) ? o.pose : P.stand;
-  vMitts(ctx, { x, y, s, t, pose, prop: o.prop, diagram: o.diagram, face: { eyes, brows: (f.browAng || 0) > 0 ? 1 : 0, mouth, look } });
-  if (f.sweat) drop(ctx, x - s * .19, y - s * 1.06, s * .025, '#8fd8ff');
+  vMitts(ctx, { x, y, s, t, pose, prop: o.prop, diagram: o.diagram, mitOnly: o.mitOnly, face: { eyes, brows: (f.browAng || 0) > 0 ? 1 : 0, mouth, look } });
+  if (f.sweat && !o.mitOnly) drop(ctx, x - s * .19, y - s * 1.06, s * .025, '#8fd8ff');
 };
 // 4) Biscuit in Ref B mascot construction: chubby, rounded, glossy highlights, no black outlines (sitting, front-ish)
 biscuit = function (ctx, o) {
@@ -371,8 +372,19 @@ studio = function (ctx, t, o = {}) {
   for (let i = 0; i < 60; i++) { const R = rng(i + 300); const x = (R() * 1180 + t * (3 + R() * 6)) % 1180 - 50, y = (R() * 1980 - t * (2 + R() * 4) % 1980 + 1980) % 1980 - 30; const tw = .5 + .5 * Math.sin(t * (1 + R() * 3) + i);
     if (i % 9 === 0) sparkle(ctx, x, y, 9 + R() * 9, t + i, T.spark.replace('A', (.4 + .4 * tw).toFixed(2))); else { circle(ctx, x, y, .8 + R() * 2.2); ctx.fillStyle = T.dots.replace('A', (.2 + .45 * tw).toFixed(2)); ctx.fill(); } }
   ctx.restore();
-  ctx.beginPath(); ctx.moveTo(-1500, FLOOR + 30); ctx.quadraticCurveTo(540, FLOOR - 25, 2600, FLOOR + 30); ctx.lineTo(2600, 3500); ctx.lineTo(-1500, 3500); ctx.closePath(); ctx.fillStyle = T.floor; ctx.fill();
-  ctx.beginPath(); ctx.moveTo(-1500, FLOOR + 30); ctx.quadraticCurveTo(540, FLOOR - 25, 2600, FLOOR + 30); ctx.lineWidth = 4; ctx.strokeStyle = T.line; ctx.stroke();
+  // SOLID ground (user, 10 Nov): opaque gradient slab with a lit top edge, a darker lip and a few rounded pebbles on its surface
+  const G = GROUND[(new URLSearchParams(location.search)).get('theme') || window.THEME || 'space'] || GROUND.space;
+  const edge = () => { ctx.beginPath(); ctx.moveTo(-1500, FLOOR + 30); ctx.quadraticCurveTo(540, FLOOR - 25, 2600, FLOOR + 30); };
+  edge(); ctx.lineTo(2600, 3500); ctx.lineTo(-1500, 3500); ctx.closePath();
+  const gg = ctx.createLinearGradient(0, FLOOR - 20, 0, FLOOR + 600); gg.addColorStop(0, G[0]); gg.addColorStop(1, G[1]); ctx.fillStyle = gg; ctx.fill();
+  edge(); ctx.lineWidth = 10; ctx.strokeStyle = G[2]; ctx.stroke();
+  ctx.save(); edge(); ctx.lineTo(2600, 3500); ctx.lineTo(-1500, 3500); ctx.closePath(); ctx.clip();
+  ctx.beginPath(); ctx.moveTo(-1500, FLOOR + 60); ctx.quadraticCurveTo(540, FLOOR + 5, 2600, FLOOR + 60); ctx.lineWidth = 26; ctx.strokeStyle = G[3]; ctx.stroke(); ctx.restore();
+  [[-260, 70, 26], [160, 120, 16], [880, 80, 22], [1240, 140, 18], [420, 210, 12], [700, 260, 20]].forEach(([x, dy, r]) => { const yy = FLOOR + dy + (Math.abs(x - 540) / 1000) * 20; ellipse(ctx, x, yy, r * 1.6, r * .8); ctx.fillStyle = G[3]; ctx.fill(); ellipse(ctx, x - r * .3, yy - r * .3, r * .7, r * .25); ctx.fillStyle = G[2]; ctx.fill(); });
+};
+const GROUND = { // top, bottom, lit edge, shade
+  space: ['#3A1F70', '#1A0B3A', '#B58CFF', '#2A1458'], cream: ['#E8C97A', '#C9A458', '#FFF1B8', '#B88F45'], sky: ['#6FBF5A', '#3E8B3B', '#B6EE8C', '#4E9A44'],
+  sunset: ['#6A2552', '#2E0D2E', '#FFAE85', '#4A1640'], ocean: ['#1C5E7A', '#0A2E44', '#7FD8F0', '#134A62'], mint: ['#7FCFA8', '#4E9E7A', '#D4FBE6', '#5FB08A'],
 };
 text = function (ctx, str, x, y, size, fill = '#fff', stroke, sw, font, weight, align) {
   const T = TH();
@@ -380,3 +392,32 @@ text = function (ctx, str, x, y, size, fill = '#fff', stroke, sw, font, weight, 
   ctx.save(); if (T.dark) { ctx.shadowColor = 'rgba(20,0,60,.55)'; ctx.shadowBlur = 16; }
   _text(ctx, str, x, y, size, map[fill] || fill, stroke, sw, font, weight, align); ctx.restore();
 };
+
+// ---------- beats + reference-style transitions inside a scene (user, 10 Nov: "more transitions like the videos I sent",
+// "you don't need Mitts in every frame"). beats: [[localStart, drawFn(ctx, lt, t, S), 'zoom'|'iris'|'slide'], ...]
+const _BA = document.createElement('canvas'), _BB = document.createElement('canvas'); _BA.width = _BB.width = W; _BA.height = _BB.height = H;
+const _ca = _BA.getContext('2d'), _cb = _BB.getContext('2d');
+const TRB = .4;
+function beats(ctx, lt, t, S, list) {
+  let i = 0; for (let k = 0; k < list.length; k++) if (lt >= list[k][0]) i = k;
+  const [st, fn, tr] = list[i], p = (lt - st) / TRB;
+  if (i === 0 || p >= 1) { fn(ctx, lt, t, S); return; }
+  const prev = list[i - 1][1];
+  [_ca, _cb].forEach(c => { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); c.globalAlpha = 1; });
+  prev(_ca, lt, t, S); fn(_cb, lt, t, S);
+  const e = easeOut(clamp(p)); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (tr === 'iris') {           // Ref A morph: the new beat opens as a growing circle from the centre of interest
+    ctx.drawImage(_BA, 0, 0); ctx.beginPath(); ctx.arc(list[i][3] || 540, list[i][4] || 900, 1300 * easeIn(clamp(p * 1.1)) + 1, 0, TAU); ctx.clip(); ctx.drawImage(_BB, 0, 0);
+  } else if (tr === 'slide') {   // Ref B split-screen style push: new panel slides in from the right
+    ctx.drawImage(_BA, -W * .35 * e, 0); ctx.drawImage(_BB, W * (1 - e), 0); ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fillRect(W * (1 - e) - 3, 0, 6, H);
+  } else {                       // zoom-through: old beat pushes in and fades, new one settles from a slight zoom-out
+    ctx.translate(540, 900); ctx.scale(1 + .5 * e, 1 + .5 * e); ctx.translate(-540, -900); ctx.globalAlpha = 1; ctx.drawImage(_BA, 0, 0);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = e; const z = .82 + .18 * backOut(clamp(p)); ctx.translate(540, 900); ctx.scale(z, z); ctx.translate(-540, -900); ctx.drawImage(_BB, 0, 0);
+  }
+  ctx.restore();
+}
+// full-screen infographic frame: theme stage with a slow push-in; draw(c) paints in screen space around (540, 900)
+function fsFrame(ctx, lt, t, draw, push = .012) {
+  camAt(ctx, 540, 960, 1); studio(ctx, t); ui(ctx);
+  ctx.save(); const z = 1 + lt * push; ctx.translate(540, 900); ctx.scale(z, z); ctx.translate(-540, -900); draw(ctx); ctx.restore();
+}

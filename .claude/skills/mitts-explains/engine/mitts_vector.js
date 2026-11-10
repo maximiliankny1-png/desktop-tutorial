@@ -23,31 +23,37 @@ function vMitts(ctx, o) {
   ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s, s);
   const bob = Math.sin(t * 2.2) * .004;
   // soft ground shadow
-  ellipse(ctx, 0, 0, .2, .025); vfill(ctx, 'rgba(60,40,60,.14)');
+  const MO = o.mitOnly;
+  if (!MO) { ellipse(ctx, 0, 0, .2, .025); vfill(ctx, 'rgba(60,40,60,.14)'); }
   const drawBody = (rim) => {
     const fillOr = c => rim ? rim : c;
     // legs
-    [[-1, 'jeans2'], [1, 'jeans']].forEach(([sd, k]) => { capsule(ctx, sd * .065, -.37, sd * .072, -.05, .058, .048); vfill(ctx, fillOr(C(k))); });
+    if (!MO) [[-1, 'jeans2'], [1, 'jeans']].forEach(([sd, k]) => { capsule(ctx, sd * .065, -.37, sd * .072, -.05, .058, .048); vfill(ctx, fillOr(C(k))); });
     // shoes
-    [-1, 1].forEach(sd => { ctx.beginPath(); ctx.ellipse(sd * .08, -.03, .075, .04, 0, Math.PI, 0); ctx.lineTo(sd * .08 + .075, -.005); ctx.lineTo(sd * .08 - .075, -.005); ctx.closePath(); vfill(ctx, fillOr(C('shoe'))); if (!rim) { rrect(ctx, sd * .08 - .077, -.018, .154, .018, .009); vfill(ctx, C('sole')); } });
+    if (!MO) [-1, 1].forEach(sd => { ctx.beginPath(); ctx.ellipse(sd * .08, -.03, .075, .04, 0, Math.PI, 0); ctx.lineTo(sd * .08 + .075, -.005); ctx.lineTo(sd * .08 - .075, -.005); ctx.closePath(); vfill(ctx, fillOr(C('shoe'))); if (!rim) { rrect(ctx, sd * .08 - .077, -.018, .154, .018, .009); vfill(ctx, C('sole')); } });
     ctx.save(); ctx.translate(0, bob);
     // arms (behind torso edges)
     const arm = (sd, a, b) => {
       const sx = sd * .175, sy = -.68, l1 = .17, l2 = .16;
       const ex = sx + sd * Math.sin(a) * l1, ey = sy + Math.cos(a) * l1, a2 = a + b;
       const hx = ex + sd * Math.sin(a2) * l2, hy = ey + Math.cos(a2) * l2;
-      capsule(ctx, sx, sy, ex, ey, .045, .036); vfill(ctx, fillOr(C(sd < 0 ? 'hood2' : 'hood')));
-      capsule(ctx, ex, ey, hx, hy, .036, .03); vfill(ctx, fillOr(C(sd < 0 ? 'hood2' : 'hood')));
+      if (!MO) { capsule(ctx, sx, sy, ex, ey, .045, .036); vfill(ctx, fillOr(C(sd < 0 ? 'hood2' : 'hood')));
+      capsule(ctx, ex, ey, hx, hy, .036, .03); vfill(ctx, fillOr(C(sd < 0 ? 'hood2' : 'hood'))); }
       // mitten: blob + thumb blob
       ctx.save(); ctx.translate(hx, hy); ctx.rotate(-sd * a2);
-      ellipse(ctx, 0, .035, .046, .056); vfill(ctx, fillOr(C('mit')));
-      ellipse(ctx, sd * .04, .012, .02, .03, sd * .5); vfill(ctx, fillOr(C('mit2')));
-      if (!rim) { rrect(ctx, -.044, -.01, .088, .022, .011); vfill(ctx, C('mit2')); }
+      // knitted mitten: ribbed cuff at the wrist, a rounded palm (darker on the far side) and a separate thumb
+      ctx.save(); ctx.translate(sd * .042, .03); ctx.rotate(sd * -.55); rrect(ctx, -.017, -.03, .034, .062, .017); vfill(ctx, fillOr(C('mit2'))); ctx.restore();
+      rrect(ctx, -.042, .006, .084, .088, .04); vfill(ctx, fillOr(C('mit')));
+      if (!rim) { ctx.save(); rrect(ctx, -.042, .006, .084, .088, .04); ctx.clip(); ctx.fillStyle = C('mit2'); ctx.fillRect(sd < 0 ? .012 : -.06, 0, .05, .1); ctx.restore();
+        ellipse(ctx, -sd * .016, .03, .009, .016); vfill(ctx, 'rgba(255,255,255,.45)');
+        rrect(ctx, -.047, -.016, .094, .028, .012); vfill(ctx, '#C9472F'); for (let r = -2; r <= 2; r++) { rrect(ctx, r * .017 - .003, -.013, .006, .022, .003); vfill(ctx, '#A8382A'); } }
       ctx.restore();
+      if (o.prop && sd === 1 && !MO) o.prop(ctx, hx, hy, a2);
       return [hx, hy];
     };
     const hL = arm(-1, ...pose.L), hR = arm(1, ...pose.R);
     o._hands = { L: hL, R: hR };
+    if (MO) { ctx.restore(); return; }
     // torso: rounded trapezoid hoodie
     ctx.beginPath(); ctx.moveTo(-.2, -.66); ctx.quadraticCurveTo(-.205, -.73, -.13, -.745); ctx.lineTo(.13, -.745); ctx.quadraticCurveTo(.205, -.73, .2, -.66);
     ctx.lineTo(.165, -.38); ctx.quadraticCurveTo(.16, -.34, .12, -.34); ctx.lineTo(-.12, -.34); ctx.quadraticCurveTo(-.16, -.34, -.165, -.38); ctx.closePath();
@@ -65,8 +71,9 @@ function vMitts(ctx, o) {
     ctx.restore();
   };
   // diagram mode: glowing magenta rim (the only outline in Ref A): draw the silhouette fat in rim colour first
-  if (D) { ctx.save(); ctx.shadowColor = DIAG.rim; ctx.shadowBlur = 18 / s * s; ctx.lineJoin = 'round'; const sc = 1.0; drawRim(ctx, drawBody, bob); ctx.restore(); }
+  if (D && !MO) { ctx.save(); ctx.shadowColor = DIAG.rim; ctx.shadowBlur = 18 / s * s; ctx.lineJoin = 'round'; const sc = 1.0; drawRim(ctx, drawBody, bob); ctx.restore(); }
   drawBody(null);
+  if (MO) { ctx.restore(); return o; }
   // neck + head
   ctx.save(); ctx.translate(0, bob);
   rrect(ctx, -.045, -.8, .09, .08, .03); vfill(ctx, C('skin2'));
