@@ -118,10 +118,11 @@ DRAW.hook = (ctx, lt, t, S) => {
   underground(ctx, t, { fault: 1, fx: 560, crack: lt > a1 ? (lt - a1) / (snap - a1 + .01) : 0 });
   mitts(ctx, { x: MX, t, pose: lt > snap ? P.head : P.stand, face: { eye: lt > a1 ? 'wide' : 'normal', look: lt > .8 ? [0, .8] : [0, 0], browAng: lt > a1 ? .3 : 0 }, rest: lt > a1 ? 'wobble' : 'smile' });
   if (lt > snap) { burstDrops(ctx, 560, FLOOR, lt - snap, 18, 4, '#8A5A3C', 600, 20); }
-  ui(ctx);
+  const gy = toScr(ctx, [540, FLOOR])[1]; ui(ctx);
   const ws = TL.words.filter(w => w.s >= S.start && w.s < S.start + S.dur).map(w => w.s - S.start);
   const rows = lt < a1 ? [['THE GROUND', 2, 210, 96, '#ffffff'], ['UNDER YOU', 5, 320, 96, '#ffffff'], ['IS MOVING', 8, 440, 110, '#FFD23A']] : [['ONE DAY', 9, 230, 100, '#ffffff'], ["IT'LL SNAP", 13, 370, 130, '#FF5A4A']];
-  rows.forEach(([str, wi, y, size, col]) => { const t0 = ws[Math.min(wi, ws.length - 1)] ?? .1; const k = pk(lt, t0 - .05, .25); if (k <= 0) return; ctx.save(); ctx.translate(540, y); ctx.scale(k, k); lbl(ctx, str, 0, 0, size, col); ctx.restore(); });
+  const dy = Math.min(gy + 130, 1500) - 210;  // words ride just below the ground line (under Mitts's feet), so they never cover his face
+  rows.forEach(([str, wi, y, size, col]) => { const t0 = ws[Math.min(wi, ws.length - 1)] ?? .1; const k = pk(lt, t0 - .05, .25); if (k <= 0) return; ctx.save(); ctx.translate(540, y + dy); ctx.scale(k, k); lbl(ctx, str, 0, 0, size, col); ctx.restore(); });
 };
 // ================= TITLE: "EARTHQUAKES" splits along a glowing fault, the halves slip past each other =================
 DRAW.title = (ctx, lt, t, S) => {
