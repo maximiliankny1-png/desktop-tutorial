@@ -1,0 +1,1620 @@
+{
+ "total": 74.609,
+ "part": 1,
+ "voted": null,
+ "vote": null,
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "dur": 13.41,
+   "lines": [
+    {
+     "start": 0.0,
+     "end": 3.503,
+     "text": "This is what three days without water does to your body.",
+     "who": null
+    },
+    {
+     "start": 3.753,
+     "end": 5.968,
+     "text": "Your body is about sixty percent water.",
+     "who": null
+    },
+    {
+     "start": 6.218,
+     "end": 10.219,
+     "text": "Lose just two percent of it, and your brain already starts to slip.",
+     "who": null
+    },
+    {
+     "start": 10.469,
+     "end": 12.91,
+     "text": "Lose ten percent, and you're in real trouble.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "thirst",
+   "start": 13.41,
+   "dur": 11.576,
+   "lines": [
+    {
+     "start": 13.63,
+     "end": 16.312,
+     "text": "At just one or two percent down, you feel thirsty.",
+     "who": null
+    },
+    {
+     "start": 16.492,
+     "end": 20.104,
+     "text": "Here's the catch. By the time you're thirsty, you're already behind.",
+     "who": null
+    },
+    {
+     "start": 20.284,
+     "end": 24.556,
+     "text": "Your focus slips. Your mood drops. A headache creeps in.",
+     "who": null
+    }
+   ],
+   "tip": "Drink before you're thirsty. Thirst means you're already about 1-2% down."
+  },
+  {
+   "id": "blood",
+   "start": 24.986,
+   "dur": 13.741,
+   "lines": [
+    {
+     "start": 25.206,
+     "end": 28.606,
+     "text": "At three to five percent, your blood starts to get thicker.",
+     "who": null
+    },
+    {
+     "start": 28.786,
+     "end": 31.193,
+     "text": "There's less water in it, so it flows slower.",
+     "who": null
+    },
+    {
+     "start": 31.373,
+     "end": 34.094,
+     "text": "Your heart has to beat faster, just to push it around.",
+     "who": null
+    },
+    {
+     "start": 34.274,
+     "end": 38.297,
+     "text": "Your mouth goes dry. You sweat less, so you start to overheat.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "brain",
+   "start": 38.727,
+   "dur": 11.384,
+   "lines": [
+    {
+     "start": 38.947,
+     "end": 42.676,
+     "text": "At around six to eight percent, your brain starts to struggle.",
+     "who": null
+    },
+    {
+     "start": 42.856,
+     "end": 46.156,
+     "text": "You get dizzy. You stand up, and the whole world tilts.",
+     "who": null
+    },
+    {
+     "start": 46.336,
+     "end": 49.681,
+     "text": "Your hands tingle. Your thinking turns slow and foggy.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "danger",
+   "start": 50.111,
+   "dur": 12.955,
+   "lines": [
+    {
+     "start": 50.331,
+     "end": 52.456,
+     "text": "Past ten percent, it's an emergency.",
+     "who": null
+    },
+    {
+     "start": 52.636,
+     "end": 56.704,
+     "text": "Your kidneys can start to fail, and your organs struggle to keep going.",
+     "who": null
+    },
+    {
+     "start": 56.884,
+     "end": 62.636,
+     "text": "Without any water, most people only last about three days. In the heat, even less.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "outro",
+   "start": 63.066,
+   "dur": 11.542,
+   "lines": [
+    {
+     "start": 63.286,
+     "end": 67.965,
+     "text": "Water is the first thing on every survival list. Now you know why.",
+     "who": null
+    },
+    {
+     "start": 68.145,
+     "end": 71.015,
+     "text": "Drink before you're thirsty. Your brain will thank you.",
+     "who": null
+    },
+    {
+     "start": 71.195,
+     "end": 74.179,
+     "text": "I'm Mitts. Stay hydrated. Stay alive.",
+     "who": null
+    }
+   ],
+   "tip": null
+  }
+ ],
+ "words": [
+  {
+   "w": "This",
+   "s": 0.0,
+   "e": 0.28,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 0.28,
+   "e": 0.56,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "what",
+   "s": 0.56,
+   "e": 0.74,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "three",
+   "s": 0.74,
+   "e": 1.0,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "days",
+   "s": 1.0,
+   "e": 1.26,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "without",
+   "s": 1.26,
+   "e": 1.56,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "water",
+   "s": 1.56,
+   "e": 2.02,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "does",
+   "s": 2.02,
+   "e": 2.54,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 2.54,
+   "e": 2.86,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 2.86,
+   "e": 3.02,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "body.",
+   "s": 3.02,
+   "e": 3.22,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "Your",
+   "s": 3.753,
+   "e": 3.873,
+   "line": "0_1",
+   "who": null
+  },
+  {
+   "w": "body",
+   "s": 3.873,
+   "e": 4.153,
+   "line": "0_1",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 4.153,
+   "e": 4.373,
+   "line": "0_1",
+   "who": null
+  },
+  {
+   "w": "about",
+   "s": 4.373,
+   "e": 4.533,
+   "line": "0_1",
+   "who": null
+  },
+  {
+   "w": "sixty",
+   "s": 4.533,
+   "e": 4.858,
+   "line": "0_1",
+   "who": null
+  },
+  {
+   "w": "percent",
+   "s": 4.858,
+   "e": 5.313,
+   "line": "0_1",
+   "who": null
+  },
+  {
+   "w": "water.",
+   "s": 5.313,
+   "e": 5.653,
+   "line": "0_1",
+   "who": null
+  },
+  {
+   "w": "Lose",
+   "s": 6.218,
+   "e": 6.458,
+   "line": "0_2",
+   "who": null
+  },
+  {
+   "w": "just",
+   "s": 6.458,
+   "e": 6.678,
+   "line": "0_2",
+   "who": null
+  },
+  {
+   "w": "two",
+   "s": 6.678,
+   "e": 6.858,
+   "line": "0_2",
+   "who": null
+  },
+  {
+   "w": "percent",
+   "s": 6.858,
+   "e": 7.278,
+   "line": "0_2",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 7.278,
+   "e": 7.478,
+   "line": "0_2",
+   "who": null
+  },
+  {
+   "w": "it,",
+   "s": 7.478,
+   "e": 7.618,
+   "line": "0_2",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 7.618,
+   "e": 8.098,
+   "line": "0_2",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 8.098,
+   "e": 8.218,
+   "line": "0_2",
+   "who": null
+  },
+  {
+   "w": "brain",
+   "s": 8.218,
+   "e": 8.558,
+   "line": "0_2",
+   "who": null
+  },
+  {
+   "w": "already",
+   "s": 8.558,
+   "e": 9.098,
+   "line": "0_2",
+   "who": null
+  },
+  {
+   "w": "starts",
+   "s": 9.098,
+   "e": 9.398,
+   "line": "0_2",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 9.398,
+   "e": 9.658,
+   "line": "0_2",
+   "who": null
+  },
+  {
+   "w": "slip.",
+   "s": 9.658,
+   "e": 9.898,
+   "line": "0_2",
+   "who": null
+  },
+  {
+   "w": "Lose",
+   "s": 10.469,
+   "e": 10.649,
+   "line": "0_3",
+   "who": null
+  },
+  {
+   "w": "ten",
+   "s": 10.649,
+   "e": 10.774,
+   "line": "0_3",
+   "who": null
+  },
+  {
+   "w": "percent,",
+   "s": 10.774,
+   "e": 11.109,
+   "line": "0_3",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 11.109,
+   "e": 11.649,
+   "line": "0_3",
+   "who": null
+  },
+  {
+   "w": "you're",
+   "s": 11.649,
+   "e": 11.909,
+   "line": "0_3",
+   "who": null
+  },
+  {
+   "w": "in",
+   "s": 11.909,
+   "e": 12.009,
+   "line": "0_3",
+   "who": null
+  },
+  {
+   "w": "real",
+   "s": 12.009,
+   "e": 12.229,
+   "line": "0_3",
+   "who": null
+  },
+  {
+   "w": "trouble.",
+   "s": 12.229,
+   "e": 12.569,
+   "line": "0_3",
+   "who": null
+  },
+  {
+   "w": "At",
+   "s": 13.63,
+   "e": 13.71,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "just",
+   "s": 13.71,
+   "e": 13.89,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "one",
+   "s": 13.89,
+   "e": 14.17,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "or",
+   "s": 14.17,
+   "e": 14.29,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "two",
+   "s": 14.29,
+   "e": 14.428,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "percent",
+   "s": 14.428,
+   "e": 14.75,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "down,",
+   "s": 14.75,
+   "e": 15.09,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 15.09,
+   "e": 15.49,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "feel",
+   "s": 15.49,
+   "e": 15.67,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "thirsty.",
+   "s": 15.67,
+   "e": 15.99,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "Here's",
+   "s": 16.492,
+   "e": 16.792,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 16.792,
+   "e": 16.892,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "catch.",
+   "s": 16.892,
+   "e": 17.192,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "By",
+   "s": 17.732,
+   "e": 17.752,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 17.752,
+   "e": 17.852,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "time",
+   "s": 17.852,
+   "e": 18.012,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "you're",
+   "s": 18.012,
+   "e": 18.232,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "thirsty,",
+   "s": 18.232,
+   "e": 18.492,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "you're",
+   "s": 19.032,
+   "e": 19.132,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "already",
+   "s": 19.132,
+   "e": 19.512,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "behind.",
+   "s": 19.512,
+   "e": 19.772,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "Your",
+   "s": 20.284,
+   "e": 20.424,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "focus",
+   "s": 20.424,
+   "e": 20.784,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "slips.",
+   "s": 20.784,
+   "e": 21.184,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "Your",
+   "s": 21.744,
+   "e": 21.804,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "mood",
+   "s": 21.804,
+   "e": 22.064,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "drops.",
+   "s": 22.064,
+   "e": 22.424,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "A",
+   "s": 22.904,
+   "e": 23.004,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "headache",
+   "s": 23.004,
+   "e": 23.444,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "creeps",
+   "s": 23.444,
+   "e": 23.944,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "in.",
+   "s": 23.944,
+   "e": 24.264,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "At",
+   "s": 25.206,
+   "e": 25.326,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "three",
+   "s": 25.326,
+   "e": 25.666,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 25.666,
+   "e": 25.826,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "five",
+   "s": 25.826,
+   "e": 26.073,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "percent,",
+   "s": 26.073,
+   "e": 26.566,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 26.566,
+   "e": 26.866,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "blood",
+   "s": 26.866,
+   "e": 27.106,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "starts",
+   "s": 27.106,
+   "e": 27.406,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 27.406,
+   "e": 27.666,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "get",
+   "s": 27.666,
+   "e": 27.786,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "thicker.",
+   "s": 27.786,
+   "e": 28.026,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "There's",
+   "s": 28.786,
+   "e": 29.006,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "less",
+   "s": 29.006,
+   "e": 29.166,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "water",
+   "s": 29.166,
+   "e": 29.506,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "in",
+   "s": 29.506,
+   "e": 29.746,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "it,",
+   "s": 29.746,
+   "e": 29.866,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "so",
+   "s": 30.086,
+   "e": 30.226,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "it",
+   "s": 30.226,
+   "e": 30.306,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "flows",
+   "s": 30.306,
+   "e": 30.506,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "slower.",
+   "s": 30.506,
+   "e": 30.866,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "Your",
+   "s": 31.373,
+   "e": 31.473,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "heart",
+   "s": 31.473,
+   "e": 31.693,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "has",
+   "s": 31.693,
+   "e": 31.893,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 31.893,
+   "e": 32.053,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "beat",
+   "s": 32.053,
+   "e": 32.213,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "faster,",
+   "s": 32.213,
+   "e": 32.593,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "just",
+   "s": 32.593,
+   "e": 33.073,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 33.073,
+   "e": 33.253,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "push",
+   "s": 33.253,
+   "e": 33.413,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "it",
+   "s": 33.413,
+   "e": 33.553,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "around.",
+   "s": 33.553,
+   "e": 33.793,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "Your",
+   "s": 34.274,
+   "e": 34.394,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "mouth",
+   "s": 34.394,
+   "e": 34.694,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "goes",
+   "s": 34.694,
+   "e": 34.934,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "dry.",
+   "s": 34.934,
+   "e": 35.334,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "You",
+   "s": 36.034,
+   "e": 36.094,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "sweat",
+   "s": 36.094,
+   "e": 36.354,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "less,",
+   "s": 36.354,
+   "e": 36.614,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "so",
+   "s": 36.614,
+   "e": 37.114,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 37.114,
+   "e": 37.214,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "start",
+   "s": 37.214,
+   "e": 37.454,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 37.454,
+   "e": 37.654,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "overheat.",
+   "s": 37.654,
+   "e": 38.034,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "At",
+   "s": 38.947,
+   "e": 39.047,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "around",
+   "s": 39.047,
+   "e": 39.227,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "six",
+   "s": 39.227,
+   "e": 39.42,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 39.42,
+   "e": 39.549,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "eight",
+   "s": 39.549,
+   "e": 39.871,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "percent,",
+   "s": 39.871,
+   "e": 40.387,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 40.387,
+   "e": 40.807,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "brain",
+   "s": 40.807,
+   "e": 41.147,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "starts",
+   "s": 41.147,
+   "e": 41.627,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 41.627,
+   "e": 41.867,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "struggle.",
+   "s": 41.867,
+   "e": 42.147,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "You",
+   "s": 42.856,
+   "e": 42.936,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "get",
+   "s": 42.936,
+   "e": 43.076,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "dizzy.",
+   "s": 43.076,
+   "e": 43.616,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "You",
+   "s": 43.836,
+   "e": 43.876,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "stand",
+   "s": 43.876,
+   "e": 44.156,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "up,",
+   "s": 44.156,
+   "e": 44.496,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 44.496,
+   "e": 44.896,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 44.896,
+   "e": 44.996,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "whole",
+   "s": 44.996,
+   "e": 45.156,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "world",
+   "s": 45.156,
+   "e": 45.456,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "tilts.",
+   "s": 45.456,
+   "e": 46.016,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "Your",
+   "s": 46.336,
+   "e": 46.476,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "hands",
+   "s": 46.476,
+   "e": 46.716,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "tingle.",
+   "s": 46.716,
+   "e": 47.116,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "Your",
+   "s": 47.696,
+   "e": 47.776,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "thinking",
+   "s": 47.776,
+   "e": 48.096,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "turns",
+   "s": 48.096,
+   "e": 48.416,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "slow",
+   "s": 48.416,
+   "e": 48.816,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 48.816,
+   "e": 49.056,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "foggy.",
+   "s": 49.056,
+   "e": 49.576,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "Past",
+   "s": 50.331,
+   "e": 50.491,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "ten",
+   "s": 50.491,
+   "e": 50.688,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "percent,",
+   "s": 50.688,
+   "e": 51.211,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "it's",
+   "s": 51.211,
+   "e": 51.551,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "an",
+   "s": 51.551,
+   "e": 51.631,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "emergency.",
+   "s": 51.631,
+   "e": 51.831,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "Your",
+   "s": 52.636,
+   "e": 52.756,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "kidneys",
+   "s": 52.756,
+   "e": 53.056,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "can",
+   "s": 53.056,
+   "e": 53.496,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "start",
+   "s": 53.496,
+   "e": 53.776,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 53.776,
+   "e": 53.936,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "fail,",
+   "s": 53.936,
+   "e": 54.196,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 54.196,
+   "e": 54.756,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 54.756,
+   "e": 54.876,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "organs",
+   "s": 54.876,
+   "e": 55.196,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "struggle",
+   "s": 55.196,
+   "e": 55.576,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 55.576,
+   "e": 55.916,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "keep",
+   "s": 55.916,
+   "e": 56.096,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "going.",
+   "s": 56.096,
+   "e": 56.436,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "Without",
+   "s": 56.884,
+   "e": 57.044,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "any",
+   "s": 57.044,
+   "e": 57.304,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "water,",
+   "s": 57.304,
+   "e": 57.644,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "most",
+   "s": 58.024,
+   "e": 58.224,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "people",
+   "s": 58.224,
+   "e": 58.564,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "only",
+   "s": 58.564,
+   "e": 58.904,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "last",
+   "s": 58.904,
+   "e": 59.204,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "about",
+   "s": 59.204,
+   "e": 59.564,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "three",
+   "s": 59.564,
+   "e": 59.844,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "days.",
+   "s": 59.844,
+   "e": 60.164,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "In",
+   "s": 60.904,
+   "e": 60.964,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 60.964,
+   "e": 61.084,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "heat,",
+   "s": 61.084,
+   "e": 61.324,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "even",
+   "s": 61.744,
+   "e": 62.044,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "less.",
+   "s": 62.044,
+   "e": 62.304,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "Water",
+   "s": 63.286,
+   "e": 63.566,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 63.566,
+   "e": 64.066,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 64.066,
+   "e": 64.206,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "first",
+   "s": 64.206,
+   "e": 64.566,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "thing",
+   "s": 64.566,
+   "e": 64.906,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "on",
+   "s": 64.906,
+   "e": 65.166,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "every",
+   "s": 65.166,
+   "e": 65.526,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "survival",
+   "s": 65.526,
+   "e": 65.986,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "list.",
+   "s": 65.986,
+   "e": 66.406,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "Now",
+   "s": 66.946,
+   "e": 66.966,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 66.966,
+   "e": 67.206,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "know",
+   "s": 67.206,
+   "e": 67.386,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "why.",
+   "s": 67.386,
+   "e": 67.646,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "Drink",
+   "s": 68.145,
+   "e": 68.345,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "before",
+   "s": 68.345,
+   "e": 68.585,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "you're",
+   "s": 68.585,
+   "e": 68.845,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "thirsty.",
+   "s": 68.845,
+   "e": 69.225,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "Your",
+   "s": 69.685,
+   "e": 69.805,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "brain",
+   "s": 69.805,
+   "e": 70.105,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "will",
+   "s": 70.105,
+   "e": 70.345,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "thank",
+   "s": 70.345,
+   "e": 70.565,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "you.",
+   "s": 70.565,
+   "e": 70.825,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "I'm",
+   "s": 71.195,
+   "e": 71.435,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "Mitts.",
+   "s": 71.435,
+   "e": 72.335,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "Stay",
+   "s": 72.335,
+   "e": 72.335,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "hydrated.",
+   "s": 72.335,
+   "e": 72.935,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "Stay",
+   "s": 73.355,
+   "e": 73.475,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "alive.",
+   "s": 73.475,
+   "e": 73.795,
+   "line": "5_2",
+   "who": null
+  }
+ ]
+}
