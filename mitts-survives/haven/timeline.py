@@ -9,7 +9,7 @@ VO = os.path.join(HERE, "vo")
 EST = "--est" in sys.argv
 def key(l): return hashlib.md5(f'{l["w"]}|{l["t"]}|{l["mood"]}'.encode()).hexdigest()[:12]
 wj = os.path.join(VO, "words.json"); WORDS = json.load(open(wj)) if os.path.exists(wj) and not EST else {}
-GAP = {"N": .30, "M": .28, "T": .30, "O": .28, "P": .28, "R": .28, "H": .3}
+GAP = {"N": .30, "M": .28, "T": .30, "O": .28, "P": .28, "R": .28, "H": .3, "X": .5}
 t = 0.0; scenes = []; voiced = missing = 0
 for sc in script.S:
     start = t; cur = t + (.55 if sc["id"] not in ("title", "end") else 0); lines = []

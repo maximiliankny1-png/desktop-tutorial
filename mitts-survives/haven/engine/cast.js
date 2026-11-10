@@ -24,51 +24,68 @@ function human(c, o) {
   const moving = pose === 'walk' || pose === 'run' || pose === 'push';
   const ph = (o.ph != null ? o.ph : t * (pose === 'run' ? 11 : 7.2)) + (o.seed || 0) * 1.3;
   c.save(); c.translate(x, y); c.scale(s * flip, s); if (shade) { c.shadowColor = 'rgba(235,225,245,.5)'; c.shadowBlur = 9; }
+  if (o.alpha != null) c.globalAlpha *= clamp(o.alpha);
   if (window.LINT) window.LINT.push({ kind, x, y, s, pose, id: o.id, cam: window.CURCAM || null });
-  // pose frame
-  let lean = o.lean || 0, hipY = -.40, rot = 0, headTilt = o.headTilt || 0;
-  let footB = [-.05, -.03], footF = [.05, -.03], bobY = 0;
-  let handB = null, handF = null, sitting = false, lying = false;
-  const A = pose === 'run' ? .30 : .17, lift = pose === 'run' ? .16 : .08;
+  // ---- body proportions (units of s; origin = ground under the feet; +x = facing direction) ----
+  const TH = .2, SH = .2, LEG = TH + SH, ANK = -.04, UA = .17, FA = .16;
+  // ---- pose: hip position, ankle targets, hand targets (relative to the shoulder, in the torso frame), lean ----
+  let lean = o.lean || 0, hipX = 0, hipY = ANK - LEG, headTilt = o.headTilt || 0, lying = false, sitting = false;
+  let footF = [.04, ANK], footB = [-.04, ANK], handF = [.03, .31], handB = [-.03, .31], toeF = 0, toeB = 0;
   if (moving) {
-    const sw = Math.sin(ph); footF = [sw * A, -.03 - Math.max(0, Math.cos(ph)) * lift]; footB = [-sw * A, -.03 - Math.max(0, -Math.cos(ph)) * lift];
-    bobY = -Math.abs(Math.cos(ph)) * (pose === 'run' ? .03 : .014); lean = (pose === 'run' ? .2 : pose === 'push' ? .22 : .04) + lean;
-    hipY = -.385; handF = [-sw * (pose === 'run' ? .22 : .12) + .04, pose === 'run' ? .2 : .27]; handB = [sw * (pose === 'run' ? .22 : .12) + .04, pose === 'run' ? .2 : .27];
-    if (pose === 'push') { handF = [.3, .2]; handB = [.28, .22]; }
+    const run = pose === 'run', A = run ? .25 : .16, lift = run ? .2 : .09, sw = Math.sin(ph), cw = Math.cos(ph);
+    // a foot swings forward (lifted, knee bent) while cos > 0 and is planted (moving back, leg straight) otherwise
+    footF = [sw * A, ANK - Math.max(0, cw) * lift]; footB = [-sw * A, ANK - Math.max(0, -cw) * lift];
+    toeF = cw > 0 ? -.25 * cw : 0; toeB = cw < 0 ? .25 * cw : 0;
+    const stanceX = cw > 0 ? footB[0] : footF[0];                       // the planted foot carries the hip (inverted pendulum)
+    hipY = ANK - Math.sqrt(Math.max(.01, LEG * LEG - stanceX * stanceX)) * (run ? .93 : .995);
+    lean += run ? .16 : pose === 'push' ? .26 : .05;
+    if (run) { handF = [-sw * .2 + .07, .16]; handB = [sw * .2 + .07, .16]; }
+    else { handF = [-sw * .13 + .03, .3]; handB = [sw * .13 + .03, .3]; }
+    if (pose === 'push') { handF = [.31, .1]; handB = [.29, .12]; }
   } else if (pose === 'sit') {
-    sitting = true; hipY = -.075; footF = [.40, -.04]; footB = [.34, -.02]; lean = lean + (o.slump ? .22 : .04); handF = [.2, .17]; handB = [.24, .19];
-  } else if (pose === 'lie') { lying = true; rot = -Math.PI / 2; hipY = -.075; footF = [.03, -.04]; footB = [-.02, -.03]; handF = [.02, .3]; handB = [-.02, .3]; }
-  else if (pose === 'crouch') { hipY = -.2; footF = [.12, -.03]; footB = [-.06, -.03]; lean = .35 + lean; handF = [.3, .15]; handB = [.26, .18]; }
-  else if (pose === 'point') { handF = [.33, 0]; handB = [.0, .3]; }
-  else if (pose === 'shush') { handF = [.145, -.13]; handB = [.0, .3]; lean = .03; }
-  else if (pose === 'cough') { lean = .32; handF = [.15, -.1]; handB = [.1, .25]; hipY = -.37; }
-  else { const br = Math.sin(t * 2.2) * .004; bobY = br; handF = [.02, .3]; handB = [-.03, .3]; }
+    sitting = true; const seat = o.seat || 0; hipX = -.03;
+    if (seat > .05) { hipY = -seat; footF = [.19, ANK]; footB = [.14, ANK]; }               // on a chair: thighs forward, shins down to the floor
+    else if (o.bed) { hipY = -.075; footF = [.40, -.06]; footB = [.37, -.05]; }             // in bed: legs out along the mattress
+    else { hipY = -.075; footF = [.30, ANK]; footB = [.25, ANK]; }                          // on the ground: knees up
+    lean += o.slump ? .22 : -.02; handF = [.2, .2]; handB = [.17, .22];
+  } else if (pose === 'lie') { lying = true; handF = [.04, .31]; handB = [-.02, .31]; }
+  else if (pose === 'crouch') { hipY = -.24; hipX = -.04; footF = [.12, ANK]; footB = [-.1, ANK]; lean += .42; handF = [.26, .2]; handB = [.22, .24]; }
+  else if (pose === 'jump') { hipY = ANK - LEG + .02; footF = [.08, ANK + .1]; footB = [-.12, ANK + .06]; lean += .1; handF = [.12, -.22]; handB = [-.1, -.2]; }
+  else if (pose === 'point') { handF = [.32, .03]; }
+  else if (pose === 'hammer') { const k = Math.abs(Math.sin(t * 7.5)); handF = [.27 - k * .06, .15 - k * .32]; handB = [.1, .28]; lean += .04; }
+  else if (pose === 'pump') { const a = t * 5.5; handF = [.25 + Math.cos(a) * .06, .13 + Math.sin(a) * .06]; handB = [.22 + Math.cos(a) * .06, .15 + Math.sin(a) * .06]; lean += .12; }
+  else if (pose === 'cover') { handF = [.17, -.15]; handB = [.13, -.12]; lean -= .08; headTilt -= .1; }
+  else if (pose === 'shush') { handF = [.16, -.12]; lean += .03; }
+  else if (pose === 'cough') { lean += .32; handF = [.17, -.08]; hipY += .01; }
+  let bob = 0; if (!moving && !lying && pose !== 'sit') bob = Math.sin(t * 2.2 + (o.seed || 0)) * .003;
   c.save();
-  if (lying) { c.translate(0, -.1); c.rotate(rot); c.translate(0, .075); }
-  c.translate(0, bobY);
-  const hipX = sitting ? -.03 : 0;
-  // ----- legs (two-bone IK, knees bend forward) -----
-  const leg = (f, col, dirK) => { const j = ik2(hipX, hipY, f[0] + (sitting ? 0 : 0), f[1], .21, .21, sitting ? -1 : 1); c.beginPath(); c.moveTo(hipX, hipY); c.lineTo(j[0], j[1]); c.lineTo(j[2], j[3]); c.lineCap = c.lineJoin = 'round'; c.lineWidth = .085; c.strokeStyle = col; c.stroke();
-    const ang = Math.atan2(j[3] - j[1], j[2] - j[0]); c.fillStyle = L.shoe; c.save(); c.translate(j[2], j[3] + .01); if (sitting || lying) c.rotate(-.5); ell(c, .035, 0, .065, .034); c.fill(); c.restore(); };
-  // ----- torso frame -----
-  const torsoFrame = fn => { c.save(); c.translate(hipX, hipY); c.rotate(lean); fn(); c.restore(); };
-  const shoulder = [0, -.28];
-  const arm = (h, col, front) => { // h = hand offset from the shoulder, in the torso frame
-    const sh = [0, -.28], tgt = [sh[0] + h[0], sh[1] + h[1]];
-    const j = ik2(sh[0], sh[1], tgt[0], tgt[1], .16, .16, -1);
-    c.beginPath(); c.moveTo(sh[0], sh[1]); c.lineTo(j[0], j[1]); c.lineTo(j[2], j[3]); c.lineCap = c.lineJoin = 'round'; c.lineWidth = .06; c.strokeStyle = (o.torn && front && K === 'okafor') ? L.skin : col; c.stroke();
-    if (K === 'mitts') { c.fillStyle = L.hand; circ(c, j[2], j[3], .044); c.fill(); c.fillStyle = '#d9a920'; circ(c, j[2] + .022, j[3] - .03, .019); c.fill(); }
-    else if (K === 'theo' && front) { c.fillStyle = '#f4f0e6'; circ(c, j[2], j[3], .046); c.fill(); c.fillStyle = '#c4423f'; circ(c, j[2] + .006, j[3] + .004, .016); c.fill(); }
-    else { c.fillStyle = L.hand; circ(c, j[2], j[3], .03); c.fill(); }
-    if (front && o.cane && K === 'okafor') { c.save(); c.translate(j[2], j[3]); cap(c, 0, -.02, .04, .4, .026, '#6a4a30'); c.beginPath(); c.arc(-.02, -.02, .05, Math.PI * 1.1, Math.PI * 2.1); c.lineWidth = .026; c.strokeStyle = '#6a4a30'; c.stroke(); c.restore(); }
-    return [j[2], j[3]];
+  // lying: the standing body turned onto its back (face up), hip at the origin, the back resting on the surface
+  if (lying) { c.translate(-(ANK - LEG), -.13); c.rotate(-Math.PI / 2); }
+  c.translate(0, bob);
+  const leg = (f, col, toe) => {
+    const j = ik2(hipX, hipY, f[0], f[1], TH, SH, -1);                                       // knees bend forward
+    c.beginPath(); c.moveTo(hipX, hipY); c.lineTo(j[0], j[1]); c.lineTo(j[2], j[3]); c.lineCap = c.lineJoin = 'round'; c.lineWidth = .086; c.strokeStyle = col; c.stroke();
+    c.save(); c.translate(j[2], j[3]); c.rotate(toe + (sitting && !(o.seat > .05) ? -.35 : 0)); rr(c, -.035, -.022, .105, .05, .022); fl(c, L.shoe); if (!shade) { c.fillStyle = 'rgba(255,255,255,.22)'; c.fillRect(-.03, .02, .095, .008); } c.restore();
   };
-  // back arm + back leg
-  torsoFrame(() => arm(handB || [0, .3], L.top2, false)); leg(footB, L.leg2);
-  // torso
+  const torsoFrame = fn => { c.save(); c.translate(hipX, hipY); c.rotate(lean); fn(); c.restore(); };
+  const SHO = [0, -.3];
+  let handPos = null;
+  const arm = (h, col, front) => { // h = hand offset from the shoulder, in the torso frame; elbows bend backward
+    const tgt = [SHO[0] + h[0], SHO[1] + h[1]], j = ik2(SHO[0], SHO[1], tgt[0], tgt[1], UA, FA, 1);
+    c.beginPath(); c.moveTo(SHO[0], SHO[1]); c.lineTo(j[0], j[1]); c.lineTo(j[2], j[3]); c.lineCap = c.lineJoin = 'round'; c.lineWidth = .062; c.strokeStyle = (o.torn && front && K === 'okafor') ? L.skin : col; c.stroke();
+    if (front) handPos = [hipX + j[2] * Math.cos(lean) - j[3] * Math.sin(lean), hipY + j[2] * Math.sin(lean) + j[3] * Math.cos(lean)];
+    drawHand(j[2], j[3], front); return [j[2], j[3]];
+  };
+  const drawHand = (hx, hy, front) => {
+    if (K === 'mitts') { c.fillStyle = L.hand; circ(c, hx, hy, .045); c.fill(); c.fillStyle = '#d9a920'; circ(c, hx + .024, hy - .028, .019); c.fill(); }
+    else if (K === 'theo' && front) { c.fillStyle = '#f4f0e6'; circ(c, hx, hy, .046); c.fill(); c.fillStyle = 'rgba(196,66,63,.75)'; circ(c, hx + .006, hy + .004, .014); c.fill(); }
+    else { c.fillStyle = L.hand; circ(c, hx, hy, .032); c.fill(); }
+  };
+  // back arm, back leg, torso, front leg, head, front arm
+  torsoFrame(() => arm(handB, L.top2, false)); leg(footB, L.leg2, toeB);
   torsoFrame(() => {
-    rr(c, -.115, -.34, .23, .34, .1); fl(c, L.top);
-    c.save(); rr(c, -.115, -.34, .23, .34, .1); c.clip(); c.fillStyle = 'rgba(10,12,20,.2)'; c.fillRect(-.12, -.36, .09, .4); c.fillStyle = L.top2; c.fillRect(-.12, -.04, .25, .05);
+    rr(c, -.115, -.34, .23, .36, .1); fl(c, L.top);
+    c.save(); rr(c, -.115, -.34, .23, .36, .1); c.clip(); c.fillStyle = 'rgba(10,12,20,.2)'; c.fillRect(-.12, -.36, .09, .4); c.fillStyle = L.top2; c.fillRect(-.12, -.03, .25, .05);
     if (K === 'okafor') { c.fillStyle = '#e8d9b0'; for (let i = 0; i < 3; i++) { circ(c, .06, -.27 + i * .08, .012); c.fill(); } }
     if (K === 'pell') { rr(c, .04, -.25, .05, .07, .01); fl(c, '#fff'); c.fillStyle = '#2f3a50'; c.fillRect(.05, -.24, .03, .012); }
     if (K === 'theo') { c.fillStyle = L.top2; c.fillRect(.06, -.36, .06, .12); }
@@ -76,15 +93,20 @@ function human(c, o) {
     if (K === 'mitts') { cap(c, .05, -.28, .05, -.2, .012, '#e8e1cf'); cap(c, .085, -.28, .085, -.22, .012, '#e8e1cf'); rr(c, -.01, -.14, .1, .06, .02); fl(c, L.top2); c.beginPath(); c.moveTo(-.1, -.3); c.quadraticCurveTo(-.14, -.4, -.03, -.38); c.quadraticCurveTo(-.01, -.33, -.05, -.28); c.closePath(); fl(c, L.top2); }
     if (o.pack) { rr(c, -.19, -.32, .09, .24, .03); fl(c, '#8a5a34'); rr(c, -.18, -.26, .07, .05, .015); fl(c, '#6a4326'); }
   });
-  leg(footF, L.leg);
-  // head
+  leg(footF, L.leg, toeF);
   torsoFrame(() => {
     c.save(); c.translate(.025, -.5); c.rotate(headTilt);
     const hr = .18, g = c.createRadialGradient(-.06, -.07, .02, 0, 0, hr * 1.1); g.addColorStop(0, shade ? '#0b0709' : mix(L.skin, '#ffffff', .6)); g.addColorStop(1, L.skin2); circ(c, 0, 0, hr); fl(c, g);
     if (K === 'mitts') { c.save(); circ(c, 0, 0, hr); c.clip(); c.fillStyle = '#d6403f'; c.fillRect(-.2, -.085, .45, .06); c.restore(); const fw = Math.sin(t * 7) * .02; c.beginPath(); c.moveTo(-.14, -.06); c.quadraticCurveTo(-.24, -.09 + fw, -.32, -.03 + fw * 2); c.lineTo(-.31, .01 + fw * 2); c.quadraticCurveTo(-.22, -.04 + fw, -.14, -.02); c.closePath(); fl(c, '#d6403f'); }
-    if (K === 'theo') { c.fillStyle = '#3a2f2a'; c.beginPath(); c.moveTo(-.16, -.05); c.quadraticCurveTo(-.15, -.19, .02, -.19); c.quadraticCurveTo(.15, -.17, .14, -.1); c.quadraticCurveTo(.0, -.12, -.1, -.03); c.closePath(); c.fill(); }
+    if (K === 'theo') { // dark hair: a cap over the crown and back, a side-swept fringe, two short locks flicking backward
+      c.fillStyle = '#3a2f2a'; c.beginPath(); c.moveTo(-.176, .06); c.quadraticCurveTo(-.205, -.13, -.07, -.185); c.quadraticCurveTo(.06, -.215, .14, -.14);
+      c.quadraticCurveTo(.175, -.1, .168, -.045); c.quadraticCurveTo(.13, -.09, .07, -.085); c.quadraticCurveTo(.02, -.08, -.04, -.11); c.quadraticCurveTo(-.1, -.06, -.105, .04); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(-.14, -.15); c.quadraticCurveTo(-.22, -.17, -.25, -.11); c.quadraticCurveTo(-.2, -.13, -.16, -.11); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(-.17, -.08); c.quadraticCurveTo(-.24, -.07, -.255, -.02); c.quadraticCurveTo(-.21, -.05, -.17, -.03); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.09)'; ell(c, .0, -.17, .08, .018, -.15); c.fill(); }
     if (K === 'okafor') { circ(c, -.12, -.17, .075); fl(c, '#b9b8bf'); c.save(); circ(c, 0, 0, hr); c.clip(); c.fillStyle = '#c9c8d0'; c.fillRect(-.2, -.2, .4, .1); c.restore(); }
     if (K === 'pell') { c.fillStyle = '#1b1620'; c.beginPath(); c.moveTo(-.18, .12); c.lineTo(-.19, -.04); c.quadraticCurveTo(-.17, -.2, .0, -.2); c.quadraticCurveTo(.17, -.18, .16, -.02); c.quadraticCurveTo(.02, -.09, -.06, -.02); c.lineTo(-.05, .12); c.closePath(); c.fill(); cap(c, .02, -.03, .15, .12, .012, '#6a707a'); circ(c, .16, .12, .02); fl(c, '#3a3f48'); }
+    if (o.cloth) { rr(c, -.03, -.13, .19, .07, .03); fl(c, '#e9f0f4'); c.fillStyle = 'rgba(120,170,200,.35)'; c.fillRect(0, -.08, .13, .01); }
     // face
     const f = o.face || {}, lk = f.look || [.5, 0], talk = o.talk || 0, sleepy = f.eye === 'shut' || (o.sleep && !talk);
     if (shade || K === 'pale') {
@@ -93,9 +115,9 @@ function human(c, o) {
       c.fillStyle = shade ? '#0b0709' : '#26201f'; ell(c, .11, .09, .03, .018 + talk * .03 + (f.mouth === 'o' ? .02 : 0)); c.fill();
     } else {
       if (sleepy) { c.strokeStyle = '#2a2a30'; c.lineWidth = .014; c.lineCap = 'round'; c.beginPath(); c.arc(.105, .0, .03, .2, Math.PI - .2); c.stroke(); }
-      else { const ew = f.eye === 'wide' ? 1.25 : 1, blink = (Math.sin(t * 1.3 + (o.seed || 0)) > .985) ? .15 : 1; c.fillStyle = '#24242c'; ell(c, .105 + lk[0] * .008, .005 + lk[1] * .008, .027 * ew, .042 * ew * blink); c.fill(); c.fillStyle = '#fff'; circ(c, .113 + lk[0] * .008, -.01 + lk[1] * .008, .01 * ew); c.fill(); if (K === 'theo' && o.sick) { c.fillStyle = L.skin; c.fillRect(.07, -.05, .075, .045); cap(c, .068, -.005, .145, -.01, .012, '#2a2a30'); } }
+      else { const ew = f.eye === 'wide' ? 1.25 : 1, blink = (Math.sin(t * 1.3 + (o.seed || 0)) > .985) ? .15 : 1; c.fillStyle = '#24242c'; ell(c, .105 + lk[0] * .008, .005 + lk[1] * .008, .027 * ew, .042 * ew * blink); c.fill(); c.fillStyle = '#fff'; circ(c, .113 + lk[0] * .008, -.01 + lk[1] * .008, .01 * ew); c.fill();
+        if (K === 'theo' && o.sick) { c.fillStyle = L.skin; c.fillRect(.07, -.052, .075, .043); cap(c, .068, -.008, .145, -.012, .012, '#2a2a30'); } }
       cap(c, .07, -.05 - (f.brow || 0) * .02, .14, -.065 + (f.brow || 0) * .03, .014, '#2a2a30');
-      if (K === 'theo' && o.sick) { c.strokeStyle = 'rgba(90,70,80,.5)'; c.lineWidth = .01; c.beginPath(); c.arc(.1, .05, .035, .3, 2.8); c.stroke(); }
       if (K === 'okafor') { c.strokeStyle = '#3a3a44'; c.lineWidth = .014; circ(c, .105, .0, .06); c.stroke(); cap(c, .045, -.005, -.12, -.03, .012, '#3a3a44'); }
       c.strokeStyle = '#2a2a30'; c.lineWidth = .012; c.lineCap = 'round';
       if (talk > .05 || f.mouth === 'o') { c.fillStyle = '#2a2a30'; ell(c, .13, .085, .016 + talk * .006, .014 + talk * .026 + (f.mouth === 'o' ? .012 : 0)); c.fill(); }
@@ -103,40 +125,58 @@ function human(c, o) {
     }
     c.restore();
   });
-  // front arm last (hand goes over the body); cart for 'push'
-  if (pose === 'push') torsoFrame(() => {});
-  torsoFrame(() => { const hnd = arm(handF || [.02, .3], L.top, true); if (o.prop) o.prop(c, hnd); });
+  torsoFrame(() => { const hnd = arm(handF, L.top, true); if (o.prop) o.prop(c, hnd); });
+  // Mrs. Okafor's cane: one piece, a hooked handle in her hand and the tip on the floor (across her lap when she sits)
+  if (o.cane && K === 'okafor' && pose !== 'push' && handPos) {
+    const [hx, hy] = handPos; c.beginPath(); c.lineCap = c.lineJoin = 'round'; c.lineWidth = .028; c.strokeStyle = '#6a4a30';
+    if (sitting) { c.moveTo(hx - .3, hy + .03); c.lineTo(hx + .06, hy - .01); c.quadraticCurveTo(hx + .14, hy - .03, hx + .13, hy - .09); }
+    else { const tip = [hx + .07, ANK + .035]; c.moveTo(tip[0], tip[1]); c.lineTo(hx + .005, hy - .005); c.quadraticCurveTo(hx - .015, hy - .085, hx + .045, hy - .085); c.quadraticCurveTo(hx + .1, hy - .08, hx + .09, hy - .03); }
+    c.stroke(); c.save(); c.translate(hx, hy); drawHand(0, 0, true); c.restore();
+  }
   c.restore();
-  if (!lying) { /* soft contact shadow */ }
   c.restore();
-  c.save(); c.translate(x, y); c.fillStyle = 'rgba(0,0,0,.22)'; ell(c, lying ? 0 : .02 * s * flip, 0, (lying ? .5 : .24) * s, .028 * s); c.fill(); c.restore();
+  c.save(); c.translate(x, y); if (o.alpha != null) c.globalAlpha *= clamp(o.alpha); c.fillStyle = 'rgba(0,0,0,.22)'; ell(c, lying ? -.1 * s * flip : .02 * s * flip, 0, (lying ? .62 : sitting ? .34 : .24) * s, .028 * s); c.fill(); c.restore();
 }
+// ---------- Biscuit: small brown rescue dog, floppy ear, red collar + gold tag. Origin = ground under him, unit = s, faces +x ----------
 function biscuit(c, o) {
   const { x, y, s } = o, t = o.t || 0, pose = o.pose || 'stand', flip = o.flip || 1;
   c.save(); c.translate(x, y); c.scale(s * flip, s); if (window.LINT) window.LINT.push({ kind: 'biscuit', x, y, s, pose, id: 'B', cam: window.CURCAM || null });
-  c.fillStyle = 'rgba(0,0,0,.25)'; ell(c, 0, 0, .5, .05); c.fill();
-  const B = '#b9794a', B2 = '#96603a', run = pose === 'run', walk = pose === 'walk' || run, sit = pose === 'sit', lie = pose === 'lie', growl = pose === 'growl';
-  const ph = t * (run ? 14 : 8) + (o.seed || 0), sw = walk ? Math.sin(ph) : 0;
-  let by = -.55, hd = [.46, -.8], lowerBody = 0;
-  if (sit) { by = -.42; lowerBody = .12; hd = [.4, -.88]; }
-  if (lie) { by = -.22; hd = [.5, -.34]; }
-  if (growl) { hd = [.52, -.66]; }
-  const legs = [[-.28, B2, 0], [.3, B2, Math.PI], [-.14, B, Math.PI], [.42, B, 0]];
-  if (!sit && !lie) for (const [lx, col, k] of legs) { const sx = walk ? Math.sin(ph + k) * (run ? .2 : .1) : 0; cap(c, lx, -.4, lx + sx, -.03 - (walk ? Math.max(0, Math.cos(ph + k)) * .06 : 0), .1, col); }
-  if (sit) { cap(c, -.32, -.2, -.2, -.02, .12, B2); cap(c, .3, -.4, .32, -.03, .1, B); cap(c, .4, -.4, .42, -.03, .1, B2); }
-  if (lie) { cap(c, -.2, -.16, .1, -.04, .1, B2); cap(c, .28, -.12, .55, -.05, .09, B); }
-  const tw = Math.sin(t * (o.wag || (growl ? 0 : 14))) * .18, ty = sit || lie ? -.15 : -.6;
-  c.beginPath(); c.moveTo(-.45, sit ? -.2 : ty); c.quadraticCurveTo(-.65, (sit ? -.1 : -.72) + tw, -.62 + tw, sit || lie ? -.3 : -.95); c.lineWidth = .075; c.lineCap = 'round'; c.strokeStyle = B2; c.stroke();
-  c.save(); if (sit) { c.translate(-.1, by + .22); c.rotate(-.45); c.translate(.1, -(by + .22)); }
-  ell(c, -.04, by, .46, .26); fl(c, B); c.save(); ell(c, -.04, by, .46, .26); c.clip(); c.fillStyle = 'rgba(40,20,10,.18)'; c.fillRect(-.5, by + .1, 1, .3); c.restore(); c.restore();
-  const bob = growl ? Math.sin(t * 40) * .004 : 0;
-  c.save(); c.translate(hd[0], hd[1] + bob); circ(c, 0, 0, .22); fl(c, B); ell(c, .16, .07, .14, .1); fl(c, '#e6c79a'); circ(c, .27, .05, .03); fl(c, '#24242c');
-  c.fillStyle = '#24242c'; ell(c, .04, -.04, .033, o.eye === 'wide' ? .055 : .045); c.fill(); c.fillStyle = '#fff'; circ(c, .05, -.055, .012); c.fill();
-  if (growl) { c.strokeStyle = '#fff'; c.lineWidth = .014; cap(c, .2, .12, .24, .09, .015, '#fff'); }
-  c.beginPath(); c.moveTo(-.06, -.15); c.quadraticCurveTo(-.26, -.18, -.24, .06); c.quadraticCurveTo(-.16, .1, -.08, -.05); c.closePath(); fl(c, B2);
-  c.save(); c.translate(-.19, .18); c.rotate(.15); rr(c, -.05, -.04, .1, .08, .03); fl(c, '#d6403f'); c.restore(); circ(c, -.19, .24, .028); fl(c, '#e8b94a'); c.restore();
+  const B = '#b9794a', B2 = '#9a6038', BL = '#e6c79a', run = pose === 'run', walk = pose === 'walk' || run, sit = pose === 'sit', lie = pose === 'lie', growl = pose === 'growl';
+  const ph = o.ph != null ? o.ph : t * (run ? 14 : 8), wag = Math.sin(t * (o.wag || (growl ? 0 : 12)));
+  c.fillStyle = 'rgba(0,0,0,.22)'; ell(c, .05, 0, sit ? .32 : lie ? .5 : .46, .045); c.fill();
+  const legW = .095, paw = (px, py) => { ell(c, px + .025, py - .022, .05, .026); fl(c, B2); };
+  const tail = (bx, by, up) => { c.beginPath(); c.moveTo(bx, by); c.quadraticCurveTo(bx - .16, by - .02 - up * .1 + wag * .04, bx - .2 + wag * .05, by - up * .26 + wag * .03); c.lineWidth = .07; c.lineCap = 'round'; c.strokeStyle = B2; c.stroke(); };
+  const head = (hx, hy, tilt = 0) => { // round head, snout, nose, eye, floppy ear, collar + tag
+    c.save(); c.translate(hx, hy); c.rotate(tilt);
+    rr(c, -.1, .06, .2, .07, .03); fl(c, '#d6403f'); circ(c, .0, .17, .032); fl(c, '#e8b94a');                     // collar + "B" tag
+    circ(c, 0, 0, .19); fl(c, B); ell(c, .15, .05, .12, .085); fl(c, BL); circ(c, .26, .02, .036); fl(c, '#24242c');
+    c.fillStyle = '#24242c'; ell(c, .06, -.04, .028, o.eye === 'wide' ? .05 : .04); c.fill(); c.fillStyle = '#fff'; circ(c, .07, -.055, .011); c.fill();
+    if (growl) { cap(c, .14, .1, .22, .095, .014, '#fff'); c.strokeStyle = '#3a2a24'; c.lineWidth = .012; c.beginPath(); c.moveTo(.12, .12); c.lineTo(.25, .11); c.stroke(); }
+    else { c.strokeStyle = '#5a3a28'; c.lineWidth = .012; c.lineCap = 'round'; c.beginPath(); c.moveTo(.13, .11); c.quadraticCurveTo(.18, .14, .23, .11); c.stroke(); }
+    c.beginPath(); c.moveTo(-.07, -.15); c.quadraticCurveTo(-.2, -.15, -.19, .05); c.quadraticCurveTo(-.17, .14, -.1, .1); c.quadraticCurveTo(-.06, -.02, -.02, -.12); c.closePath(); fl(c, B2);   // floppy ear
+    c.restore();
+  };
+  if (sit) { // rump on the ground, straight front legs, chest up
+    tail(-.2, -.06, 0); ell(c, -.12, -.17, .18, .16); fl(c, B2);
+    c.save(); c.translate(.0, -.32); c.rotate(-.75); ell(c, 0, 0, .28, .16); fl(c, B); c.restore();
+    cap(c, .14, -.36, .15, ANKD, legW, B2); cap(c, .24, -.38, .25, ANKD, legW, B); paw(.14, 0); paw(.24, 0); ell(c, .02, -.03, .09, .035); fl(c, B2);
+    head(.27, -.7);
+  } else if (lie) { // body low, front paws forward, head up
+    tail(-.36, -.12, .1); ell(c, -.04, -.15, .4, .14); fl(c, B); ell(c, -.24, -.14, .15, .12); fl(c, B2);
+    cap(c, .22, -.06, .5, -.035, legW, B2); cap(c, .28, -.05, .56, -.03, legW, B); paw(.52, 0); paw(.58, .005);
+    head(.42, -.36);
+  } else {
+    const bob = walk ? -Math.abs(Math.cos(ph)) * (run ? .035 : .015) : 0;
+    c.translate(0, bob); tail(-.33, -.5, walk ? .6 : .9);
+    const legs = [[-.24, B2, 0], [.22, B2, Math.PI], [-.14, B, Math.PI], [.32, B, 0]];
+    for (const [lx, col, k] of legs) { const sw = walk ? Math.sin(ph + k) * (run ? .16 : .09) : 0, lift = walk ? Math.max(0, Math.cos(ph + k)) * (run ? .08 : .045) : 0; cap(c, lx, -.36, lx + sw, ANKD - lift, legW, col); paw(lx + sw, -lift); }
+    ell(c, -.01, -.43, .36, .17); fl(c, B); ell(c, -.24, -.42, .14, .15); fl(c, B2); circ(c, .22, -.46, .17); fl(c, B);
+    c.save(); ell(c, -.01, -.43, .36, .17); c.clip(); c.fillStyle = 'rgba(40,20,10,.12)'; c.fillRect(-.4, -.35, .8, .1); c.restore();
+    head(growl ? .47 : .42, growl ? -.62 : -.72, growl ? .15 : run ? .1 : 0);
+  }
   c.restore();
 }
+const ANKD = -.04;
 // a hand-cart with jerrycans (pushed by 'push'); drawn with its handle at the person's hand
 function cart(c, hand, s, n = 0, t = 0) {
   c.save(); c.translate(hand[0], hand[1]); c.scale(1, 1);

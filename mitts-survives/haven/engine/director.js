@@ -6,7 +6,8 @@ const bufB = document.createElement('canvas'); bufB.width = W; bufB.height = H; 
 const SZ = { M: 520, T: 545, O: 478, P: 540, B: 236 }, KIND = { M: 'mitts', T: 'theo', O: 'okafor', P: 'pell' };
 const FORM = {
   field: { M: [800, 'stand'], T: [540, 'stand'], O: [1080, 'stand'], B: [940, 'stand'], P: [1380, 'stand'] },
-  infirmary: { T: [1610, 'lie'], M: [720, 'stand'], O: [980, 'stand'], B: [480, 'stand'], P: [2020, 'stand'] },
+  infirmary: { T: [1610, 'lie'], M: [760, 'stand'], O: [1090, 'sit'], B: [540, 'stand'], P: [2020, 'stand'] },
+  radioroom: { M: [1000, 'stand'], P: [620, 'stand'], B: [1130, 'stand'], O: [1300, 'stand'], T: [1560, 'stand'] },
   stadium: { M: [700, 'stand'], T: [450, 'stand'], O: [960, 'stand'], B: [810, 'stand'], P: [1800, 'stand'] },
 };
 const ENTER = { hook: 'black', title: 'amber', wake: 'iris', radio: 'whip', sun: 'blackiris', rest: 'whip', under: 'slam', haven: 'white', bedside: 'iris', tour: 'whip', gen: 'tunnel', depot: 'tunnel', dusk: 'slam', night: 'fade', signal: 'blackiris', end: 'zoomout' };
@@ -23,7 +24,8 @@ function simulate() {
     const last = id => S.chars[id][S.chars[id].length - 1];
     S.lines.forEach(L => {
       if (L.set2 && L.set2 !== cur) { cur = L.set2; S.setSeq.push({ t: L.start - .06, set: cur });
-        for (const id in S.chars) { const f = FORM[cur] && FORM[cur][id]; if (f) seg(id, { t0: L.start - .06, x0: f[0], x1: f[0], pose: f[1], flip: id === 'P' ? -1 : 1 }); } }
+        const hide = (L.hide || '').split(/[ ,]+/).filter(Boolean);
+        for (const id in S.chars) { const f = FORM[cur] && FORM[cur][id]; if (f && !hide.includes(id)) seg(id, { t0: L.start - .06, x0: f[0], x1: f[0], pose: f[1], flip: id === 'P' ? -1 : 1 }); else seg(id, { t0: L.start - .06, x0: last(id).x1, x1: last(id).x1, pose: 'off', flip: 1 }); } }
       L.set = cur;
       if (L.act) L.act.split(';').forEach(tok => {
         const m = tok.trim().match(/^(\w):(\w+)(?:\s+(-?\d+))?$/); if (!m) return; const [, id, pose, tx] = m; if (!S.chars[id]) return;
@@ -53,30 +55,42 @@ function charState(si, id, t) {
   let ph = 0.3 + (moving ? dist / stride * Math.PI * 2 : 0); if (g.still || pose === 'push') ph = moving ? ph : 0.5;
   // idle characters turn toward whoever is talking; the talker turns toward the nearest listener
   const L = lineAt(S, t), sp = L && SPEAKER[L.w];
-  if (!moving && L && sp) { if (sp !== id) { const o = charStateRaw(si, sp, t); if (o && Math.abs(o.x - x) < 1100 && Math.abs(o.x - x) > 20) flip = o.x > x ? 1 : -1; } else { let best = null; for (const j in S.chars) if (j !== id) { const o = charStateRaw(si, j, t); if (o && (!best || Math.abs(o.x - x) < Math.abs(best.x - x))) best = o; } if (best && Math.abs(best.x - x) < 1100 && Math.abs(best.x - x) > 20) flip = best.x > x ? 1 : -1; } }
+  if (!moving && L && sp && g.pose !== 'lie') { const lis = listenerOf(si, L, t);
+    if (sp !== id) { const o = charStateRaw(si, sp, t); if (o && !o.off && Math.abs(o.x - x) < 1600 && Math.abs(o.x - x) > 20) flip = o.x > x ? 1 : -1; }
+    else if (lis) { const o = charStateRaw(si, lis, t); if (o && Math.abs(o.x - x) > 20) flip = o.x > x ? 1 : -1; } }
   const so = SETS[set] || SETS.street, y = so.ground(x, pose);
-  return { id, x, y, pose, flip, ph, moving, set, s: sz };
+  const seat = pose === 'sit' && so.seat ? so.seat(x) / sz : 0, bed = pose === 'sit' && so.bed ? so.bed(x) : false;
+  return { id, x, y, pose, flip, ph, moving, set, s: sz, seat, bed };
 }
-function charStateRaw(si, id, t) { const S = SC[si], a = S.chars[id]; if (!a) return null; let g = a[0]; for (const q of a) if (t >= q.t0) g = q; else break; const moving = !!g.moving && t < g.t1; return { x: lerp(g.x0, g.x1, moving ? clamp((t - g.t0) / (g.t1 - g.t0)) : 1) }; }
+function charStateRaw(si, id, t) { const S = SC[si], a = S.chars[id]; if (!a) return null; let g = a[0]; for (const q of a) if (t >= q.t0) g = q; else break; const moving = !!g.moving && t < g.t1; return { x: lerp(g.x0, g.x1, moving ? clamp((t - g.t0) / (g.t1 - g.t0)) : 1), off: g.pose === 'off' && !moving }; }
+// who the speaker of line L is talking to: whoever spoke the line before or after (if present), else the nearest person (never the dog)
+function listenerOf(si, L, t) {
+  const S = SC[si], sp = SPEAKER[L.w]; if (!sp) return null; const me = charStateRaw(si, sp, t); if (!me) return null;
+  const ok = id => id && id !== sp && id !== 'B' && S.chars[id] && !charStateRaw(si, id, t).off;
+  for (let d = 1; d < 4; d++) for (const j of [L.idx - d, L.idx + d]) { const q = S.lines[j]; if (q && ok(SPEAKER[q.w])) return SPEAKER[q.w]; }
+  let best = null; for (const id in S.chars) if (ok(id)) { const o = charStateRaw(si, id, t); if (!best || Math.abs(o.x - me.x) < Math.abs(charStateRaw(si, best, t).x - me.x)) best = id; } return best;
+}
 // ---------- 2. shots ----------
 const SHOTS = [], EV = [];
 const ALT = { wide: ['wide', 'med', 'wide'], med: ['med', 'close', 'two'], two: ['two', 'close', 'wide'], close: ['close', 'two', 'med'], follow: ['follow', 'med', 'follow'], shadows: ['shadows', 'shadows', 'wide'], reveal: ['reveal', 'reveal', 'wide'], low: ['low', 'med', 'wide'], insert: ['insert', 'insert', 'insert'] };
 function buildShots() {
   let n = 0;
   SC.forEach((S, si) => {
-    if (['hook', 'title', 'end'].includes(S.id)) { SHOTS.push({ si, t0: S.start, t1: S.start + S.dur, special: S.id, trans: ENTER[S.id] }); EV.push({ t: S.start, type: 'trans', name: ENTER[S.id] }); return; }
+    if (['title', 'end'].includes(S.id)) { SHOTS.push({ si, t0: S.start, t1: S.start + S.dur, special: S.id, trans: ENTER[S.id] }); EV.push({ t: S.start, type: 'trans', name: ENTER[S.id] }); return; }
     S.lines.forEach((L, li) => {
       const next = S.lines[li + 1], t1 = next ? next.start - .06 : S.start + S.dur, t0 = li === 0 ? S.start : L.start - .06;
-      const parts = (L.cam || 'wide').split(' '), base = parts[0], who = parts[1] || (SPEAKER[L.w] || null);
+      let parts = (L.cam || 'wide').split(' '), base = parts[0], who = parts[1] || (SPEAKER[L.w] || null);
+      const dlg = !!SPEAKER[L.w] && (base === 'close' || base === 'two' || base === 'med') && (!parts[1] || parts[1] === SPEAKER[L.w]);
+      if (dlg) { base = 'talk'; who = SPEAKER[L.w]; }
       // chunk by punctuation / length so the picture changes about every 2-4 s
       const cuts = [t0]; const ws = L.words || [];
       for (let i = 1; i < ws.length; i++) { const prev = ws[i - 1].w, since = ws[i].s - cuts[cuts.length - 1]; if ((/[,.;:!?—-]$/.test(prev) && since > 1.7) || since > 3.7) cuts.push(ws[i].s - .06); }
-      if (L.hold) { cuts.length = 1; }
+      if (L.hold || dlg || base === 'at' || base === 'insert') { cuts.length = 1; }
       cuts.forEach((c0, k) => {
         const c1 = k < cuts.length - 1 ? cuts[k + 1] : t1; if (c1 - c0 < .25) return;
-        const kind = ALT[base] ? ALT[base][k % 3] : 'wide', first = k === 0 && li === 0;
-        let trans = first ? ENTER[S.id] : 'cut'; if (!first) { if (++n % 7 === 0) trans = 'whip'; else if (L.mood === 'panic' && k === 0) trans = 'punch'; }
-        SHOTS.push({ si, li, k, t0: c0, t1: c1, cam: kind, who: who && kind !== 'wide' && kind !== 'shadows' && kind !== 'reveal' ? who : (who || null), base, trans, insert: base === 'insert' ? (parts[1] || 'radio') : null, set: L.set, mood: L.mood });
+        const kind = base === 'talk' || base === 'at' ? base : ALT[base] ? ALT[base][k % 3] : 'wide', first = k === 0 && li === 0;
+        let trans = first ? ENTER[S.id] : 'cut';
+        SHOTS.push({ si, li, k, t0: c0, t1: c1, cam: kind, who: who || null, base, trans, insert: base === 'insert' ? (parts[1] || 'radio') : null, at: base === 'at' ? parts.slice(1).map(Number) : null, dlg, set: L.set, mood: L.mood });
         if (trans !== 'cut') EV.push({ t: c0, type: 'trans', name: trans });
       });
       if (L.card) EV.push({ t: L.start, type: 'card', name: L.card });
@@ -94,42 +108,57 @@ window.EVENTS = EV; window.SHOTS = SHOTS;
 // ---------- 3. camera ----------
 function camFor(sh, t) {
   const S = SC[sh.si], set = setAt(S, t), so = SETS[set] || SETS.street, chars = {}; for (const id in S.chars) chars[id] = charState(sh.si, id, t);
-  const ids = Object.keys(chars), G = so.ground(960, 'stand'); const u = clamp((t - sh.t0) / Math.max(.1, sh.t1 - sh.t0));
-  const meanAt = tt => { let m = 0, n = 0; for (const id in S.chars) { const q = charStateRaw(sh.si, id, tt); if (q) { m += q.x; n++; } } return n ? m / n : 960; };
+  let ids = Object.keys(chars); const G = so.ground(960, 'stand'); const u = clamp((t - sh.t0) / Math.max(.1, sh.t1 - sh.t0));
+  const meanAt = tt => { let m = 0, n = 0; for (const id in S.chars) { const q = charStateRaw(sh.si, id, tt); if (q && !q.off) { m += q.x; n++; } } return n ? m / n : 960; };
+  for (const id of Object.keys(chars)) if (chars[id].pose === 'off') delete chars[id];
   const smooth = () => { let m = 0; for (let i = -2; i <= 2; i++) m += meanAt(t + i * .3); return m / 5; };
   let cam = { x: 960, y: 540, z: 1 };
   const who = sh.who && chars[sh.who] ? chars[sh.who] : null;
-  const pick = () => who || chars[ids.find(i => i !== 'B')] || chars[ids[0]];
+  ids = Object.keys(chars); const pick = () => who || chars[ids.find(i => i !== 'B')] || chars[ids[0]] || { x: 960, y: G, s: 500, flip: 1, pose: 'stand', id: '-' };
   switch (sh.cam) {
-    case 'wide': cam = { x: so.wideX || (so.follow ? Math.max(960, smooth() + 260) : 960), y: 580, z: .86 }; break;
+    case 'wide': cam = { x: so.wideX || (so.follow ? Math.max(so.minX != null ? so.minX : 960, smooth() + 260) : 960), y: 580, z: .86 }; break;
     case 'follow': { const f = who || pick(); cam = { x: f.x + 230, y: G - 300, z: 1.28 }; break; }
     case 'med': { const f = pick(); cam = { x: f.x + 60 * f.flip, y: G - 300, z: 1.75 }; break; }
     case 'two': { const f = pick(); let best = null; for (const id of ids) if (chars[id] !== f && id !== 'B' && (!best || Math.abs(chars[id].x - f.x) < Math.abs(best.x - f.x))) best = chars[id]; const mx = best && Math.abs(best.x - f.x) < 800 ? (f.x + best.x) / 2 : f.x; cam = { x: mx, y: G - 290, z: best ? Math.min(2.0, 1500 / Math.max(500, Math.abs(best.x - f.x) + 480)) : 2.0 }; break; }
     case 'close': { const f = pick(); const hs = f.pose === 'sit' || f.pose === 'lie' ? .38 : f.pose === 'crouch' ? .62 : .8; cam = { x: f.x + 50 * f.flip, y: f.y - f.s * hs, z: f.id === 'B' ? 3.2 : 2.35 }; if (f.pose === 'lie') cam.y = f.y - f.s * .15; break; }
     case 'shadows': { const sp = so.spots && so.spots.shadows && so.spots.shadows.length ? so.spots.shadows : null; if (!sp) { cam = { x: 960, y: 540, z: 1 }; break; } const q = sp[(sh.li + sh.k) % sp.length]; cam = { x: q[0] + Math.sin(u * 2) * 40, y: q[1] - 120, z: 1.5 + u * .15 }; break; }
     case 'reveal': { const rv = REVEAL[SC[sh.si].id + ':' + set] || (so.spots && so.spots.reveal) || [960, 640]; const w0 = so.wideX || (so.follow ? Math.max(960, smooth() + 260) : 960); cam = { x: lerp(w0, rv[0], eio(u * 1.4)), y: lerp(580, rv[1], eio(u * 1.4)), z: lerp(.86, 1.5, eio(u * 1.3)) }; break; }
+    case 'at': cam = { x: sh.at[0], y: sh.at[1], z: sh.at[2] || 1.4 }; break;
+    case 'talk': { // a steady two-shot: the speaker and the person they talk to, facing each other; a single close-up if alone
+      const f = pick(), L = SC[sh.si].lines[sh.li], lid = listenerOf(sh.si, L, t), l = lid && chars[lid];
+      const hy = q => q.y - q.s * (q.pose === 'sit' ? .62 : q.pose === 'lie' ? .2 : .95);
+      if (l && Math.abs(l.x - f.x) < 1300) { const lo = Math.min(f.x, l.x), hi = Math.max(f.x, l.x), z = clamp(1600 / (hi - lo + 640), 1.05, 2.0); cam = { x: lerp(l.x, f.x, .55), y: (hy(f) + hy(l)) / 2 + 150 / z, z }; }
+      else { const hs = f.pose === 'sit' ? .45 : f.pose === 'lie' ? .15 : .8; cam = { x: f.x + 40 * f.flip, y: f.y - f.s * hs, z: 2.2 }; }
+      break; }
     case 'low': { const f = who && who.id !== 'B' ? who : chars.M || pick(); cam = { x: f.x + 90, y: f.y - 150, z: 2.3 }; break; }
   }
-  const sh2 = shake(t, .9); cam.x += sh2[0] / cam.z; cam.y += sh2[1] / cam.z; cam.z *= 1 + .035 * u; return cam;
+  if (!sh.dlg && sh.cam !== 'talk') cam.z *= 1 + .02 * u;   // a slow push-in on narration only; dialogue shots hold perfectly still
+  return cam;
 }
 // ---------- 4. per-set options (time-driven) ----------
 function setOpts(sh, set, t) {
   const S = SC[sh.si], o = { t };
-  const o2 = (S.id === 'sun' || S.id === 'rest') && set === 'street'; if (set === 'street') { o.variant = S.id === 'rest' ? 'school' : null; if (S.id === 'rest') o.ruinX = 2000; o.tod = 'day'; }
+  const L = lineAt(S, t) || S.lines[sh.li] || {}, tx = L.t || '';
+  if (set === 'street') { o.variant = S.id === 'rest' ? 'school' : null; if (S.id === 'rest') o.ruinX = 2400; o.tod = S.id === 'hook' ? 'dawn' : 'day'; o.arrow = S.id === 'sun'; }
   if (set === 'underpass') { const tD = mark(S, /cloud slides/), tH = mark(S, /Every pale head turns/); o.dark = clamp((t - tD) / .5); o.alert = clamp((t - tH) / 1.4); }
-  if (set === 'depot') o.sun = eio(clamp((t - S.start) / S.dur)) * .9 + .05;
+  if (set === 'depot') { o.sun = eio(clamp((t - S.start) / S.dur)) * .9 + .05; const m = charState(sh.si, 'M', t); o.crank = m && m.pose === 'pump' ? t * 5.5 : .5; o.clang = t - mark(S, /hammers the side/); }
   if (set === 'stadium') { o.tod = S.id === 'dusk' ? (t > mark(S, /blaze on/) ? 'night' : 'dusk') : S.id === 'end' ? 'night' : 'day'; const tG = mark(S, /Chains rattle/); o.gate = S.id === 'haven' ? eio(clamp((t - tG + 1.5) / 2.5)) : 1; o.edge = false; }
-  if (set === 'field') { o.night = ['night', 'signal', 'dusk'].includes(S.id) ? 1 : 0; o.edge = S.id === 'signal' || S.id === 'dusk'; }
+  if (set === 'field') { o.night = ['night', 'signal', 'dusk'].includes(S.id) ? 1 : 0; o.edge = S.id === 'signal' || S.id === 'dusk';
+    o.camp = S.id === 'night'; o.crowd = /people|four hundred|kids|everyone|tour/i.test(tx) && ['wide', 'at', 'reveal'].includes(sh.cam); o.paint = S.id === 'tour' && t >= mark(S, /painting a number/);
+    const lg = S.lines.find(l => /little girl runs past/.test(l.t)); if (lg && S.id === 'tour') o.girl = (t - lg.start - .3) / 4.2;
+    const lk = S.lines.find(l => /Kids chasing/.test(l.t)); if (lk) o.kids = (t - lk.start - 2.2) / 5;
+    if (S.id === 'signal') { o.lightsOut = clamp((t - mark(S, /floodlights begin to die/) - .6) / 4); o.heads = clamp((t - mark(S, /pale heads lift/)) / 1.5); if (t >= mark(S, /floodlights begin to die/)) o.edge = true; } }
   if (set === 'infirmary') o.night = S.id === 'night' ? .6 : 0;
   if (set === 'gen') { o.low = 1; }
   if (set === 'basement') o.dawn = S.id === 'wake' ? clamp(.5 + (t - S.start) / 20) : .8;
+  if (set === 'radioroom') { o.cough = t - mark(S, /generator coughs/); o.blackout = clamp((t - mark(S, /last light in Haven/) - .8) / 1.6); o.citydark = clamp((t - mark(S, /floodlights begin to die/)) / 4); }
   return o;
 }
 // ---------- 5. drawing a shot ----------
 const MOODC = { ominous: '#e8483f', panic: '#e8483f', tense: '#e8483f', calm: '#f2b14a', warm: '#f2b14a', glad: '#f2b14a', whisper: '#5fd4c8', weak: '#5fd4c8' };
 function drawChars(c, sh, t, cam) {
   const S = SC[sh.si], set = setAt(S, t), L = lineAt(S, t); const list = [];
-  for (const id in S.chars) list.push(charState(sh.si, id, t));
+  for (const id in S.chars) { const q = charState(sh.si, id, t); if (q.pose !== 'off') list.push(q); }
   list.sort((a, b) => a.y - b.y || a.x - b.x);
   layer(c, cam, 1, () => {
     const extras = extrasFor(sh, S, set, t);
@@ -140,16 +169,20 @@ function drawChars(c, sh, t, cam) {
       if (q.id === 'B') { biscuit(c, { x: q.x, y: q.y, s: q.s, t, pose: q.pose === 'push' ? 'walk' : q.pose, flip: q.flip, wag: q.pose === 'stand' || q.pose === 'sit' ? 8 : 14, eye: mood === 'panic' ? 'wide' : '' }); continue; }
       const sick = q.id === 'T' && sickAt(S);
       const pose = q.pose === 'push' ? 'push' : q.pose;
-      human(c, { kind: KIND[q.id], id: q.id, x: q.x, y: q.y, s: q.s, t, pose, flip: q.flip, ph: q.ph, talk, face, sick, sleep: q.pose === 'lie' && q.id === 'T', pack: q.id === 'M' && packAt(S, t), cane: q.id === 'O', torn: q.id === 'O' && tornAt(sh.si, t), slump: q.pose === 'sit' && (q.id === 'T' && sick) });
+      human(c, { kind: KIND[q.id], id: q.id, x: q.x, y: q.y, s: q.s, t, pose, flip: q.flip, ph: q.ph, talk, face, sick, sleep: q.pose === 'lie' && q.id === 'T', pack: q.id === 'M' && packAt(S, t), cane: q.id === 'O', torn: q.id === 'O' && tornAt(sh.si, t), slump: q.pose === 'sit' && q.id === 'T' && sick && !q.bed, seat: q.seat, bed: q.bed,
+        cloth: q.id === 'T' && set === 'infirmary' && ['gen', 'dusk'].includes(S.id), prop: q.id === 'M' && q.pose === 'hammer' ? wrench : q.id === 'T' && S.id === 'dusk' && q.pose === 'sit' ? soup : null });
       if (q.pose === 'push') cartW(c, q.x, q.y, q.s, q.flip, cartCans(S, t), q.ph);
     }
     for (const e of extras.front) paleFig(c, e);
+    if (set === 'street' && S.id === 'rest') { const mx = 2400 + 160, g = c.createLinearGradient(mx, 0, mx + 380, 0); g.addColorStop(0, 'rgba(10,12,14,0)'); g.addColorStop(1, 'rgba(10,12,14,.96)'); c.fillStyle = g; c.fillRect(mx, 452, 380, 432); c.fillStyle = 'rgba(10,12,14,.96)'; c.fillRect(mx + 380, 452, 2000, 432); }
   });
 }
-function sickAt(S) { return !['dusk', 'night', 'signal'].includes(S.id); }
+function sickAt(S) { return !['night', 'signal'].includes(S.id); }
+function wrench(c, h) { c.save(); c.translate(h[0], h[1]); c.rotate(-.9); cap(c, 0, 0, .2, 0, .03, '#8a9096'); c.beginPath(); c.arc(.22, 0, .035, .6, 5.7); c.lineWidth = .025; c.strokeStyle = '#8a9096'; c.stroke(); c.restore(); }
+function soup(c, h) { c.save(); c.translate(h[0] + .02, h[1] + .01); c.beginPath(); c.moveTo(-.07, -.02); c.quadraticCurveTo(0, .08, .07, -.02); c.closePath(); fl(c, '#e9e3d6'); ell(c, 0, -.02, .07, .015); fl(c, '#d9a24a'); c.restore(); }
 function packAt(S, t) { return !(S.id === 'wake') && !(S.id === 'radio' && t < mark(S, /packs the bag/)); }
 function tornAt(si, t) { const ui = SC.findIndex(s => s.id === 'under'); if (si > ui) return true; if (si < ui) return false; return t > mark(SC[ui], /Not the cardigan/); }
-function cartCans(S, t) { if (S.id !== 'depot') return 0; const tt = mark(S, /Six cans/); const n = Math.floor((t - mark(S, /One can/)) / 1.6) + 1; return t > mark(S, /One can/) ? clamp(n, 0, 6) : 0; }
+function cartCans(S, t) { if (S.id === 'dusk') return 6; if (S.id !== 'depot') return 0; const tt = mark(S, /Six cans/); const n = Math.floor((t - mark(S, /One can/)) / 1.6) + 1; return t > mark(S, /One can/) ? clamp(n, 0, 6) : 0; }
 function cartW(c, x, y, s, flip, n, ph) {
   c.save(); c.translate(x, y); c.scale(s * flip, s);
   cap(c, .33, -.36, .5, -.2, .022, '#5a5e64'); rr(c, .46, -.2, .64, .04, .012); fl(c, '#6a5a4a'); rr(c, .46, -.2, .02, .1, .005); fl(c, '#4a4a50'); rr(c, 1.08, -.26, .02, .1, .005); fl(c, '#4a4a50');
@@ -159,12 +192,20 @@ function cartW(c, x, y, s, flip, n, ph) {
 }
 function extrasFor(sh, S, set, t) {
   const R = { behind: [], front: [] }, id = S.id;
-  if (id === 'under' && t > mark(S, /Every pale head turns/) && t < S.start + S.dur - 2) { // the horde: rises, then chases at the party's speed
-    const tR = mark(S, /Pale rise from the dark/), lead = charStateRaw(sh.si, 'M', t); if (t > tR - .3 && lead) for (let i = 0; i < 14; i++) { const k = clamp((t - tR + .3) / 1.0); const ex = Math.min(lead.x - 380 - i * 70 - (i % 3) * 40, 4180 - 90 * (i % 5)); R.behind.push({ x: ex, y: 868 + (i % 3) * 8, s: 500, pose: 'run', shade: true, seed: i, flip: 1, t, alpha: k }); }
+  if (id === 'hook') { // dawn: the sunlight sweeps the street, the Pale back away from it into the dark doorways
+    const k = clamp((t - S.start - .4) / 4.6); [[700, 575, 1], [1080, 1215, 2], [1560, 1215, 3], [1980, 1775, 4], [2260, 2415, 5]].forEach(([x0, x1, sd], i) => { const kk = clamp(k * 1.25 - i * .06), ex = lerp(x0, x1, eio(kk)); if (kk < 1) R.behind.push({ x: ex, y: 884, s: 500, pose: kk > 0 && kk < 1 ? 'walk' : 'stand', ph: Math.abs(ex - x0) / 340 * 6.28, shade: false, seed: sd, flip: x1 > x0 ? 1 : -1, t, alpha: 1 - clamp((kk - .8) / .2), headTilt: .25 }); });
   }
-  if (id === 'depot') { // the Pale wake behind the party and chase it to the right, then gather at the tank Mitts is hammering
-    const tUp = mark(S, /pale figure stands up/), tSq = mark(S, /wheel squeals/), tCl = mark(S, /every single pale head turns/), tLeap = mark(S, /drops the wrench/);
-    if (t > tUp && t < tLeap + 3.5) { const n = t < tSq ? 1 : 5; for (let i = 0; i < n; i++) { let ex, pose = 'run'; if (t < tSq) { ex = 1250; pose = 'stand'; } else if (t < tCl) ex = lerp(1250 + i * 60, 2150 + i * 70, clamp((t - tSq) / Math.max(1, tCl - tSq))); else { const k = clamp((t - tCl) / 2.2); ex = lerp(2150 + i * 70, 2230 - i * 60, k); if (k >= 1) pose = 'stand'; } R.behind.push({ x: ex, y: 892, s: 500, pose, shade: true, seed: i + 3, flip: 1, t, id: 'chaser' }); } }
+  if (id === 'under' && t > mark(S, /Every pale head turns/)) { // the horde: rises, then chases at the party's speed, and stops dead at the sunlit mouth
+    const tR = mark(S, /Pale rise from the dark/), lead = charStateRaw(sh.si, 'M', t); if (t > tR - .3 && lead) for (let i = 0; i < 14; i++) { const k = clamp((t - tR + .3) / 1.0); const edge = UP_OUT - 110 - 75 * (i % 5) - Math.floor(i / 5) * 25, ex = Math.min(lead.x - 380 - i * 70 - (i % 3) * 40, edge); R.behind.push({ x: ex, y: 868 + (i % 3) * 8, s: 500, pose: ex >= edge - 1 ? 'cover' : 'run', shade: true, seed: i, flip: 1, t, alpha: k }); }
+  }
+  if (id === 'depot') { // one Pale stands up behind them; the squeal wakes the rest, who follow; the clang pulls them all to the ringing tank
+    const tUp = mark(S, /pale figure stands up/), tSq = mark(S, /wheel squeals/), tHam = mark(S, /hammers the side/), tLeap = mark(S, /drops the wrench/);
+    if (t > tUp - .2) { const n = t < tSq ? 1 : 5; for (let i = 0; i < n; i++) { let ex, pose = 'walk'; const x0 = 1250 + i * 70;
+      if (t < tSq) { ex = x0; pose = 'stand'; }
+      else if (t < tHam) ex = lerp(x0, 1650 + i * 50, clamp((t - tSq) / Math.max(1, tHam - tSq)));
+      else if (t < tLeap) { ex = lerp(1650 + i * 50, 1900 + i * 40, clamp((t - tHam) / Math.max(1, tLeap - tHam))); pose = 'run'; }
+      else { const k = clamp((t - tLeap) / 2.4); ex = lerp(1900 + i * 40, 2130 + i * 55, k); pose = k < 1 ? 'run' : 'stand'; }
+      R.behind.push({ x: ex, y: 892, s: 500, pose, ph: ex / 50, shade: true, seed: i + 3, flip: 1, t, id: 'chaser' }); } }
   }
   return R;
 }
@@ -178,25 +219,25 @@ function drawShot(c, sh, t) {
   if (S.id === 'under' || set === 'gen' || set === 'radioroom') { /* ambient darkening handled by sets */ }
   if (set === 'basement' || set === 'infirmary' || set === 'gen' || set === 'radioroom') glow(c, 960, 540, 1500, 'rgba(255,200,120,A)', 0);
   const ph = sceneMood(S); if (ph) { c.fillStyle = ph; c.fillRect(0, 0, W, H); }
+  if (S.id === 'signal') { const k = clamp((t - mark(S, /last light in Haven/) - .8) / 1.6); if (k > 0) { c.fillStyle = `rgba(0,0,0,${k})`; c.fillRect(0, 0, W, H); } }
 }
 function sceneMood(S) { return S.mood === 'ominous' ? 'rgba(20,10,30,.12)' : null; }
 // ---------- special scenes: hook, title, end ----------
 function drawSpecial(c, sh, t) {
   const S = SC[sh.si], lt = t - S.start, p = lt / S.dur;
-  if (sh.special === 'hook') return drawHook(c, p, lt, S);
+
   if (sh.special === 'title') {
-    vgrad(c, 0, 0, W, H, [[0, '#10152e'], [1, '#2a1f33']]); const R = rng(4); for (let i = 0; i < 80; i++) { c.fillStyle = `rgba(255,255,255,${.1 + R() * .4})`; c.fillRect(R() * W, R() * 520, 3, 3); }
-    c.fillStyle = '#0a0c18'; skyBuildingsSil(c); glow(c, 960, 640, 900, GL_AMBER, .3 * Math.min(1, lt / .5));
+    SETS.street.draw(c, t, { x: 1300 + lt * 40, y: 560, z: .9 }, { tod: 'dawn', t }); c.fillStyle = 'rgba(8,10,22,.62)'; c.fillRect(0, 0, W, H); glow(c, 960, 640, 900, GL_AMBER, .3 * Math.min(1, lt / .5));
     c.save(); c.globalAlpha = clamp(lt / .3); label(c, 'MITTS SURVIVES', 960, 370, 54, '#e8483f', 'center'); c.restore();
     const k = bo((lt - .15) / .4); c.save(); c.translate(960, 560); c.scale(k, k); label(c, 'THE HAVEN', 0, 0, 230, '#fff', 'center'); c.restore();
     c.save(); c.globalAlpha = clamp((lt - .7) / .4); rr(c, 740, 700, 440, 100, 50); fl(c, 'rgba(10,12,24,.8)'); label(c, 'DAY TWO', 960, 752, 62, '#f2b14a', 'center'); c.restore(); return;
   }
   if (sh.special === 'end') { // night stadium, a lone pale figure watching the mast, then the sign-off
-    const cam = { x: 1500, y: 540, z: 1.06 + lt * .004 }; SETS.stadium.draw(c, t, cam, { tod: 'night', gate: 1 });
-    layer(c, cam, 1, () => { paleFig(c, { x: 560, y: 900, s: 500, pose: 'stand', shade: true, seed: 3, flip: 1, t }); glow(c, 560, 700, 220, GL_WHITE, .2); });
-    c.fillStyle = 'rgba(8,10,22,.6)'; c.fillRect(0, 0, W, H);
-    const a = clamp((lt - .5) / .6); c.save(); c.globalAlpha = a; label(c, 'WHAT HAPPENS NEXT?', 960, 330, 96, '#fff', 'center'); c.restore();
-    c.save(); c.globalAlpha = clamp((lt - 1.5) / .6); label(c, 'THE ROAD TO THE SEA', 960, 450, 70, '#f2b14a', 'center'); c.restore();
+    const cam = { x: 3700, y: 640, z: 1.1 + lt * .004 }; SETS.field.draw(c, t, cam, { night: 1, lightsOut: 1, edge: true, heads: 1 });
+
+    c.fillStyle = `rgba(0,0,0,${1 - clamp(lt / 2.5) * .4})`; c.fillRect(0, 0, W, H);
+    const a = clamp((lt - .3) / .5); c.save(); c.globalAlpha = a; label(c, 'TO BE CONTINUED', 960, 300, 110, '#e8483f', 'center'); c.restore();
+    c.save(); c.globalAlpha = clamp((lt - 1.4) / .6); label(c, 'WHO TURNED OFF THE LIGHTS?', 960, 430, 64, '#fff', 'center'); label(c, 'NEXT: THE ROAD TO THE SEA', 960, 520, 46, '#f2b14a', 'center'); c.restore();
     const k2 = bo((lt - 2.6) / .5); c.save(); c.translate(960, 640); c.scale(k2, k2); rr(c, -420, -60, 840, 120, 60); fl(c, '#e8483f'); label(c, 'SUBSCRIBE  ·  @mitts_survives', 0, 4, 46, '#fff', 'center'); c.restore();
     c.save(); c.globalAlpha = clamp((lt - 3.6) / .6); label(c, 'NEW MITTS SURVIVES EVERY WEEK', 960, 780, 40, '#cfd6ec', 'center'); c.restore();
   }

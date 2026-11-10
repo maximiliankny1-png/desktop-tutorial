@@ -27,7 +27,7 @@ def put(buf, t0, x, g=1.0):
     if i >= N or i + len(x) <= 0: return
     a = max(0, -i); x = x[a:]; i = max(0, i); x = x[: N - i]; buf[i:i + len(x)] += x * g
 # ------------------------------------------------------------------ voices
-VG = {"N": 1.0, "M": 1.0, "T": .95, "O": 1.0, "P": 1.0, "R": .9, "H": .85}
+VG = {"N": 1.0, "M": 1.0, "T": .95, "O": 1.0, "P": 1.0, "R": .9, "H": .85, "X": .9}
 voice_env = np.zeros(N)
 for sc in TL["scenes"]:
     for l in sc["lines"]:
@@ -36,6 +36,9 @@ for sc in TL["scenes"]:
         y = librosa.resample(y, orig_sr=sr, target_sr=SR)
         if l["w"] == "R": y = np.tanh(bp(y, 380, 3300) * 2.6) * .85 + .012 * noise(len(y) / SR)       # small-speaker radio
         if l["w"] == "H": q = np.round(bp(y, 300, 3600) * 14) / 14; y = np.tanh(q * 2.2) * .8 * (1 + .25 * np.sin(2 * np.pi * 55 * tt(len(y) / SR))) + .02 * noise(len(y) / SR)  # automatic message
+        if l["w"] == "X":   # the Pale through the radio: a little lower (resample trick, -1.4 st), thin speaker, a cold echo
+            y = librosa.resample(y, orig_sr=SR, target_sr=int(SR * 2 ** (1.4 / 12))); y = np.tanh(bp(y, 300, 2800) * 2.2) * .8
+            e = np.zeros(len(y) + int(.32 * SR)); e[:len(y)] += y; e[int(.32 * SR):] += .38 * y; y = e + .02 * hp(noise(len(e) / SR), 2000)
         put(mix_voc, l["start"], y, VG.get(l["w"], 1)); a = int(l["start"] * SR); voice_env[a:a + len(y)] = np.maximum(voice_env[a:a + len(y)], 1)
 duck = 1 - .45 * lp(voice_env, 3, 1).clip(0, 1)
 # ------------------------------------------------------------------ ambience per set
@@ -106,6 +109,10 @@ for e in EV:
         elif nm == "dark": put(mix_sfx, t, thump(40, 1.5, .5), .7); put(mix_sfx, t, whoosh(1.2, 1500, 200), .25)
         elif nm == "squeak": put(mix_sfx, t, squeak(), .5)
         elif nm == "lights": put(mix_sfx, t, whoosh(1.5, 200, 3000), .4); put(mix_sfx, t + .2, thump(55, 1, .3), .6)
+        elif nm == "lightsout":   # four floodlight banks die one after another, the hum winding down
+            for k in range(4): put(mix_sfx, t + .6 + k * 1.0, thump(48, 1.0, .3), .7); put(mix_sfx, t + .6 + k * 1.0, hp(noise(.12), 2500) * env(.12, .001, .03), .3)
+            d = 4.6; f = np.linspace(120, 30, int(d * SR)); put(mix_sfx, t, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.linspace(.6, 0, int(d * SR)), .25)
+        elif nm == "blackout": put(mix_sfx, t + .8, thump(38, 2.5, .8), .9); put(mix_sfx, t + .8, whoosh(1.6, 1200, 100), .3)
     elif ty == "step":
         sf_ = "cloth" if e.get("set") == "underpass" else "gravel" if e.get("set") in ("street", "depot") else "stone"
         put(mix_sfx, t, step(e["run"], sf_), .3 if e["who"] != "B" else .12)
@@ -120,7 +127,10 @@ for sc in TL["scenes"]:
         if "growl" in tx: put(mix_sfx, word_t(l, "growl"), growl(), .5)
         if "cough" in tx: put(mix_sfx, word_t(l, "cough"), lp(noise(.35), 900) * env(.35, .01, .08) * (1 + 3 * sine(190, .35)), .6)
         if "hammer" in tx: [put(mix_sfx, word_t(l, "hammer") + .5 + k * .45, clang(), .45 - k * .03) for k in range(5)]
-        if "generator coughs" in tx: [put(mix_sfx, word_t(l, "coughs") + k * .35, thump(75, .3, .08), .6) for k in range(3)]; put(mix_sfx, word_t(l, "roars"), (sine(60, 3) + .5 * sine(120, 3) + lp(noise(3), 800) * .6) * swell(3, .1), .55)
+        if "generator coughs" in tx:
+            [put(mix_sfx, word_t(l, "coughs") + k * .35, thump(75, .3, .08), .6) for k in range(3)]
+            if "roars" in tx: put(mix_sfx, word_t(l, "roars"), (sine(60, 3) + .5 * sine(120, 3) + lp(noise(3), 800) * .6) * swell(3, .1), .55)
+            else: [put(mix_sfx, word_t(l, "twice") + k * .5, thump(68, .4, .1), .55) for k in range(2)]
         if "scrapes" in tx: put(mix_sfx, word_t(l, "scrapes"), hp(lp(noise(.5), 3500), 800) * env(.5, .03, .15), .35)
         if "squeal" in tx: put(mix_sfx, word_t(l, "squeal"), squeak(.5), .45)
         if "screams" in tx: put(mix_sfx, word_t(l, "screams"), squeak(.6), .5)

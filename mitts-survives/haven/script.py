@@ -14,10 +14,10 @@ def scene(id, set, title, clock, mood, lines, cast=None, **kw):
 def L(w, t, mood="calm", **kw): return dict(w=w, t=t, mood=mood, **kw)
 
 # ---------------------------------------------------------------- COLD OPEN
-scene("hook", "skyline", "Cold open", ("5:58", "6:11"), "ominous", [
-    L("N", "If the only thing keeping the monsters away is the sunrise... how many hours do you actually have?", "ominous", cam="wide"),
+scene("hook", "street", "Cold open", ("5:58", "6:11"), "ominous", [
+    L("N", "If the only thing keeping the monsters away is the sunrise... how many hours do you actually have?", "ominous", cam="at 1100 560 .86", act="M:walk 380; T:walk 130; O:walk 640; B:walk 490"),
     L("N", "Eleven. And the clock is already running.", "ominous", cam="wide", card="eleven"),
-])
+], cast={"M": (-700, "stand"), "T": (-950, "stand"), "O": (-440, "stand"), "B": (-590, "stand")})
 scene("title", "title", "Title", ("6:11", "6:12"), "ominous", [], hold=3.0)
 
 # ---------------------------------------------------------------- 1. DAY TWO (basement)
@@ -29,13 +29,13 @@ scene("wake", "basement", "Day Two", ("6:12", "7:02"), "warm", [
     L("O", "Forty-one cans. Eleven jugs of water. Three blankets. And four mouths. That's two weeks, Mitts. Two weeks, if nobody gets greedy.", "calm", cam="close O"),
     L("M", "Nobody's greedy. Biscuit is a little greedy.", "glad", cam="med"),
     L("N", "Biscuit thumps his tail, and does not deny it.", "warm", cam="close B"),
-    L("N", "But in the corner, Theo hasn't moved.", "tense", cam="wide", act="M:walk 1400"),
+    L("N", "But in the corner, Theo hasn't moved.", "tense", cam="wide", act="M:walk 580"),
     L("N", "He's shaking under two blankets, grey as old paper, his bandaged hand lying on his chest like it belongs to someone else.", "tense", cam="close T"),
     L("M", "Theo? Hey. Theo. How are you feeling?", "tense", cam="two T"),
     L("T", "Fine. Just cold. It's just cold down here.", "weak", cam="close T"),
     L("N", "Mitts unwraps the bandage, very slowly.", "tense", cam="close T", act="M:crouch"),
     L("N", "Red lines. Crawling up Theo's wrist like roots under the skin.", "ominous", cam="insert hand", card="infect"),
-    L("O", "That isn't cold. That's the glass from the pharmacy. It's gone bad.", "calm", cam="med", act="O:walk 1170"),
+    L("O", "That isn't cold. That's the glass from the pharmacy. It's gone bad.", "calm", cam="med", act="O:walk 830"),
     L("T", "How long?", "weak", cam="close T"),
     L("O", "Without medicine? Two days. Maybe three.", "tense", cam="close O"),
     L("M", "Then we find medicine. Today.", "tense", cam="close M", act="M:stand"),
@@ -46,7 +46,7 @@ scene("wake", "basement", "Day Two", ("6:12", "7:02"), "warm", [
     L("O", "An old lady with a cane, who has kept every one of you alive since midnight. Remember that.", "tense", cam="close O"),
     L("T", "I'm right here, you know. I can hear everything.", "weak", cam="close T"),
     L("M", "Sorry, Theo.", "glad", cam="close M"),
-], cast={"M": (700, "lie"), "B": (820, "lie"), "T": (1560, "sit"), "O": (1130, "stand")})
+], cast={"M": (900, "lie"), "B": (1020, "lie"), "T": (250, "sit"), "O": (1820, "stand")})
 
 scene("radio", "basement", "The radio", ("7:14", "7:48"), "tense", [
     L("N", "Then, from the bottom of Mitts's backpack, the old police radio crackles to life.", "tense", cam="insert radio", fx="static"),
@@ -59,17 +59,17 @@ scene("radio", "basement", "The radio", ("7:14", "7:48"), "tense", [
     L("O", "A kind voice that knows your name is worse than a Pale. At least a Pale is honest about what it wants.", "tense", cam="close O"),
     L("N", "Mitts's thumb hovers over the button. To say no. To say yes. He honestly has no idea which.", "tense", cam="insert radio"),
     L("O", "Don't answer. Not ever. Every word you send out is a flare, and they are very good at seeing flares.", "tense", cam="two O", card="answer"),
-    L("N", "Then Theo's eyes roll back, and he slides sideways off the wall.", "panic", cam="wide", act="T:lie; M:run 1500"),
+    L("N", "Then Theo's eyes roll back, and he slides sideways off the wall.", "panic", cam="wide", act="T:lie; M:run 560"),
     L("M", "Theo! Theo! Hey!", "panic", cam="close M"),
     L("N", "His forehead is on fire.", "tense", cam="close T"),
     L("M", "Okay. Okay okay okay. Think, Mitts.", "tense", cam="close M"),
     L("M", "A rule is a good thing. But I'm not letting somebody die for a rule.", "tense", cam="two O"),
-    L("N", "Mrs. Okafor looks at him for a long, long time. Then she picks up her cane.", "calm", cam="close O", act="O:walk 1290"),
+    L("N", "Mrs. Okafor looks at him for a long, long time. Then she picks up her cane.", "calm", cam="close O", act="O:walk 820"),
     L("O", "Then we do this my way. Daylight only. Nobody talks. We walk where the sun walks. And when I say run, you don't ask why.", "tense", cam="close O"),
     L("M", "Deal.", "tense", cam="close M"),
-    L("N", "Mitts packs the bag in under a minute. The radio stays off. The mittens stay on.", "calm", cam="wide", act="M:walk 1450; B:walk 1300; O:walk 1710"),
+    L("N", "Mitts packs the bag in under a minute. The radio stays off. The mittens stay on.", "calm", cam="wide", act="M:walk 640; B:walk 780; O:walk 900"),
     L("-", "", "calm", cam="wide", hold=2.2),
-], cast={"M": (800, "stand"), "B": (950, "stand"), "T": (1560, "sit"), "O": (1130, "stand")})
+], cast={"M": (800, "stand"), "B": (950, "stand"), "T": (250, "sit"), "O": (1100, "stand")})
 
 # ---------------------------------------------------------------- 2. THE SUN RULE (street)
 scene("sun", "street", "The sun rule", ("8:05", "9:22"), "tense", [
@@ -97,7 +97,7 @@ scene("sun", "street", "The sun rule", ("8:05", "9:22"), "tense", [
 
 
 scene("rest", "street", "The schoolyard", ("9:05", "9:38"), "calm", [
-    L("N", "Halfway there, Theo's legs give out. Mrs. Okafor steers them into the sunny yard of an old school, where a rusty merry-go-round sits perfectly still in the light.", "calm", cam="wide", act="M:walk 900; T:walk 650; O:walk 1160; B:walk 1010"),
+    L("N", "Halfway there, Theo's legs give out. Mrs. Okafor steers them into the sunny yard of an old school, where a rusty merry-go-round sits perfectly still in the light.", "calm", cam="wide", act="M:walk 1050; T:walk 650; O:walk 1310; B:walk 1160"),
     L("N", "Theo sits in the sunshine with his eyes closed, and for one minute, it almost feels like a normal Tuesday.", "warm", cam="close T", act="T:sit; M:sit; O:stand"),
     L("T", "Mitts. Can I tell you something? I never told you what the Pale really were.", "weak", cam="close T"),
     L("M", "Theo, you don't have to.", "warm", cam="close M"),
@@ -109,16 +109,17 @@ scene("rest", "street", "The schoolyard", ("9:05", "9:38"), "calm", [
     L("O", "Then that radio. Saying our names.", "whisper", cam="close O"),
     L("N", "Nobody says it out loud. But all three of them are thinking the same thing.", "ominous", cam="wide"),
     L("-", "", "ominous", cam="wide", hold=2.0),
-    L("N", "But up ahead, the street disappears. A highway has collapsed across the whole avenue, and the only way through is underneath it.", "tense", cam="wide", act="M:walk 1500; T:walk 1250; O:walk 1760; B:walk 1610"),
+    L("N", "But up ahead, the street disappears. A highway has collapsed across the whole avenue, and the only way through is underneath it.", "tense", cam="at 2300 560 .82", act="M:walk 1500; T:walk 1250; O:walk 1760; B:walk 1610"),
     L("M", "Can we go around?", "tense", cam="med"),
     L("O", "Nine kilometres around. We don't have that much daylight. Not with him like this.", "tense", cam="two O"),
     L("M", "How dark is it under there?", "tense", cam="close M"),
     L("O", "Three hundred metres. And not one single street lamp.", "ominous", cam="close O"),
+    L("-", "", "ominous", cam="at 2500 560 .82", hold=4.6, act="M:walk 2950; T:walk 2700; O:walk 3210; B:walk 3060"),
 ], cast={"M": (700, "stand"), "T": (450, "stand"), "O": (960, "stand"), "B": (810, "stand")})
 
 # ---------------------------------------------------------------- 3. UNDER THE HIGHWAY
 scene("under", "underpass", "Under the highway", ("9:40", "10:20"), "ominous", [
-    L("N", "Under the highway, the world turns to concrete and shadow. Light falls through the cracks in the ceiling in a few thin golden pillars, like stepping stones across a black river.", "ominous", cam="wide"),
+    L("N", "Under the highway, the world turns to concrete and shadow. Light falls through the cracks in the ceiling in a few thin golden pillars, like stepping stones across a black river.", "ominous", cam="wide", act="M:walk 480; T:walk 230; O:walk 740; B:walk 590"),
     L("O", "Light to light. Never stand in the dark any longer than you have to.", "whisper", cam="close O"),
     L("N", "And between those pillars of light, Mitts sees them. Hundreds of pale shapes, sitting along the walls. Asleep.", "ominous", cam="reveal"),
     L("T", "There's so many.", "whisper", cam="close T"),
@@ -132,18 +133,18 @@ scene("under", "underpass", "Under the highway", ("9:40", "10:20"), "ominous", [
     L("N", "And above them, a cloud slides over the sun. The golden pillars flicker, and go out.", "panic", cam="wide", fx="dark"),
     L("M", "Mrs. Okafor. The light is gone.", "panic", cam="close M"),
     L("O", "Then we run. Now!", "panic", cam="close O"),
-    L("N", "The Pale rise from the dark everywhere, like a tide, faster in the shadows than anyone should be.", "panic", cam="follow M", act="M:run 3900; T:run 3650; O:run 4160; B:run 4010"),
+    L("N", "The Pale rise from the dark everywhere, like a tide, faster in the shadows than anyone should be.", "panic", cam="follow M", act="M:run 4300; T:run 4050; O:run 4560; B:run 4410"),
     L("N", "Mitts drags Theo. And Mrs. Okafor, seventy years old, swings her cane at the thing that grabs her sleeve.", "panic", cam="med"),
     L("O", "Not the cardigan!", "panic", cam="close O"),
-    L("N", "Ahead, a white rectangle of sky. The exit. The Pale reach it, and stop. Right at the edge of the sun, hissing, with their fingers over their faces.", "tense", cam="wide"),
-    L("N", "Mitts collapses onto the warm concrete, in the daylight, laughing and shaking at the same time.", "warm", cam="med", act="M:lie; T:sit; O:stand"),
+    L("N", "Ahead, a white rectangle of sky. The exit. The Pale reach it, and stop. Right at the edge of the sun, hissing, with their fingers over their faces.", "tense", cam="at 4560 600 .95", act="M:run 4950; T:run 4700; O:run 5210; B:run 5060"),
+    L("N", "Mitts collapses onto the warm concrete, in the daylight, laughing and shaking at the same time.", "warm", cam="at 4980 640 1.3", act="M:lie; T:sit; O:stand"),
     L("M", "I really, really hate shadows.", "glad", cam="close M"),
-    L("N", "Behind them, the dark is full of shapes, pressed against the edge of the sunlight like people pressed against a window.", "ominous", cam="shadows"),
+    L("N", "Behind them, the dark is full of shapes, pressed against the edge of the sunlight like people pressed against a window.", "ominous", cam="at 4500 600 1.25"),
     L("N", "Mrs. Okafor looks sadly at her cardigan. One sleeve is gone.", "calm", cam="close O"),
     L("O", "Desmond bought me that.", "calm", cam="close O"),
     L("M", "Oh no. I am so sorry!", "panic", cam="close M"),
     L("O", "He had terrible taste. I'm thrilled.", "warm", cam="close O"),
-], cast={"M": (480, "stand"), "T": (230, "stand"), "O": (740, "stand"), "B": (590, "stand")})
+], cast={"M": (-420, "stand"), "T": (-670, "stand"), "O": (-160, "stand"), "B": (-310, "stand")})
 
 # ---------------------------------------------------------------- 4. HAVEN
 scene("haven", "stadium", "Haven", ("11:30", "12:41"), "calm", [
@@ -175,19 +176,19 @@ scene("haven", "stadium", "Haven", ("11:30", "12:41"), "calm", [
 scene("bedside", "infirmary", "The bedside", ("12:45", "13:10"), "calm", [
     L("N", "Hours pass. When Theo opens his eyes, the first thing he sees is a ceiling. A real ceiling, with a real light, and nothing breathing in the dark.", "calm", cam="wide"),
     L("T", "Am I dead? Because the bed is really nice.", "weak", cam="close T"),
-    L("M", "Not even a little. You slept for six hours, and you snored the whole time.", "glad", cam="close M", act="B:walk 1740"),
+    L("M", "Not even a little. You slept for six hours, and you snored the whole time.", "glad", cam="close M", act="B:walk 1760"),
     L("T", "Six weeks in a cave, and you tell me I snore.", "weak", cam="close T"),
     L("N", "Biscuit climbs onto the blanket, turns around three times, and lies down on Theo's good leg. Theo doesn't push him away.", "warm", cam="two T", act="B:sit"),
     L("T", "Mitts. Back in the cave, when I said I didn't remember how I got in there.", "weak", cam="close T"),
     L("M", "You said you woke up there.", "calm", cam="close M"),
     L("T", "I did. And I've been trying to remember the room before that. White walls. A woman's voice. Counting.", "whisper", cam="close T"),
-    L("N", "In the doorway, a nurse in teal scrubs stops writing on her clipboard. Just for a second. Then she keeps writing.", "tense", cam="wide"),
     L("M", "Counting what?", "whisper", cam="close M"),
     L("T", "People. I think she was counting people.", "whisper", cam="close T"),
-    L("N", "Mitts looks at the clipboard. Then at Theo. Then at the clipboard again.", "tense", cam="close M"),
+    L("N", "On the end of Theo's bed hangs a clipboard. Names. Numbers. Little ticks. And at the very bottom, in fresh ink: Theo. Returned.", "ominous", cam="insert clipboard"),
+    L("N", "Mitts looks at the clipboard. Then at Theo. Then at the clipboard again.", "tense", cam="two T"),
     L("M", "Okay. Okay okay okay. Get some sleep, Theo. I'll be right outside.", "calm", cam="med"),
     L("N", "He isn't going to sleep. And he is absolutely not going to stay outside.", "ominous", cam="wide"),
-], cast={"M": (720, "stand"), "T": (1610, "lie"), "O": (980, "stand"), "B": (480, "stand"), "P": (2020, "stand")})
+], cast={"M": (980, "stand"), "T": (1610, "lie"), "B": (720, "stand")})
 
 # ---------------------------------------------------------------- 4c. THE TOUR
 scene("tour", "field", "The rules of Haven", ("13:15", "13:44"), "calm", [
@@ -198,7 +199,7 @@ scene("tour", "field", "The rules of Haven", ("13:15", "13:44"), "calm", [
     L("M", "What happens if somebody asks why?", "tense", cam="close M"),
     L("P", "Nobody ever has. That's rather the point.", "calm", cam="close P"),
     L("N", "A little girl runs past with a paper crown on her head. She waves at Biscuit, and Biscuit wags so hard his whole back half wiggles.", "warm", cam="wide"),
-    L("N", "Mitts almost smiles. Almost. Because on the far wall, a man in a hard hat is painting a number in white paint. Four hundred and one.", "tense", cam="wide"),
+    L("N", "Mitts almost smiles. Almost. Because on the far wall, a man in a hard hat is painting a number in white paint. Four hundred and one.", "tense", cam="at 2150 520 1.25"),
     L("M", "Four hundred and one. We were four.", "whisper", cam="close M"),
     L("O", "Four hundred and four, if you count the dog twice.", "calm", cam="close O"),
     L("P", "Biscuit counts once, Mrs. Okafor. Everybody counts once.", "warm", cam="close P"),
@@ -220,48 +221,48 @@ scene("gen", "gen", "The lights", ("13:45", "14:20"), "ominous", [
     L("P", "I told you the kind half of the truth. We have walls. We have a doctor. And without fuel, none of it matters. There's a depot on Pier Road. Six jerrycans. That's all I'm asking.", "calm", cam="close P"),
     L("M", "And if I say no?", "tense", cam="close M"),
     L("P", "Then you say no, and Theo keeps his bed. I don't take medicine away from the sick. I'm not that.", "warm", cam="close P"),
-    L("N", "Mitts walks back through the stadium, and finds Mrs. Okafor sitting beside Theo's bed with her cane across her knees.", "calm", cam="wide", set2="infirmary", act="O:sit; M:walk 780"),
+    L("N", "Mitts walks back through the stadium, and finds Mrs. Okafor sitting beside Theo's bed with her cane across her knees.", "calm", cam="wide", set2="infirmary", hide="P", act="M:walk 700"),
     L("M", "There's a fuel depot on Pier Road. They need six jerrycans, before dark.", "tense", cam="two O"),
     L("O", "No.", "tense", cam="close O"),
     L("M", "It's two kilometres. It's daylight. And I know the rules now.", "tense", cam="close M"),
     L("O", "No. ...Fine. But I push the cart. And you do exactly what I tell you. Both of us. Back before dark.", "tense", cam="close O"),
     L("T", "Mitts... don't let her pick the route.", "weak", cam="close T"),
     L("O", "I heard that, Theo.", "warm", cam="close O"),
-], cast={"M": (360, "stand"), "B": (240, "stand"), "P": (560, "stand")})
+], cast={"M": (360, "stand"), "B": (240, "stand"), "P": (560, "stand"), "O": (0, "off"), "T": (0, "off")})
 
 # ---------------------------------------------------------------- 6. PIER ROAD
 scene("depot", "depot", "Pier Road", ("15:30", "17:02"), "tense", [
-    L("N", "Pier Road. A graveyard of fuel tanks, throwing long black shadows across the concrete.", "ominous", cam="wide", act="M:walk 1560; O:push 1330; B:walk 1450"),
-    L("N", "Mitts. Mrs. Okafor. Biscuit. And one squeaky little handcart.", "calm", cam="wide"),
+    L("N", "Pier Road. A graveyard of fuel tanks, throwing long black shadows across the concrete.", "ominous", cam="wide", act="M:walk 1600; O:push 2050; B:walk 2700"),
+    L("N", "Mitts. Mrs. Okafor. Biscuit. And one squeaky little handcart.", "calm", cam="at 1500 640 1.15"),
     L("O", "Six cans. Fill them at the drum with the red cap. And never, ever stand in a tank's shadow longer than it takes to fill a can.", "tense", cam="close O"),
     L("N", "In the shade, the Pale are sleeping. Dozens of them, curled against the cold metal like cats.", "ominous", cam="shadows"),
-    L("N", "Mitts cranks the pump handle. It screams.", "panic", cam="med", act="M:crouch", fx="squeak"),
+    L("N", "Mitts cranks the pump handle. It screams.", "panic", cam="at 1720 620 1.6", act="M:pump", fx="squeak"),
     L("M", "Okay. That is not a quiet pump.", "panic", cam="close M"),
     L("N", "Mrs. Okafor pulls a little bottle out of her bag.", "calm", cam="close O"),
     L("O", "Cooking oil. Always carry cooking oil.", "warm", cam="close O"),
-    L("N", "She drips it onto the crank. Silence. The best silence of Mitts's life.", "warm", cam="med"),
-    L("M", "Mrs. Okafor, can I ask you something?", "calm", cam="two O"),
+    L("N", "She drips it onto the crank. Silence. The best silence of Mitts's life.", "warm", cam="at 1720 620 1.6", act="M:pump"),
+    L("M", "Mrs. Okafor, can I ask you something?", "calm", cam="two O", act="M:pump"),
     L("O", "Not while you're pumping.", "tense", cam="close O"),
     L("M", "Why did you come? You could have stayed with Theo.", "calm", cam="close M"),
     L("O", "Because I waited three years in a basement for someone to knock on my door. I'm not waiting for anyone, ever again.", "warm", cam="close O"),
-    L("N", "One can. Two cans. Three. And the sun slides lower, and the shadows grow long, black fingers across the ground.", "tense", cam="wide", card="cans"),
-    L("M", "Mrs. Okafor. The shadow is reaching the cart.", "tense", cam="close M"),
+    L("N", "One can. Two cans. Three. And the sun slides lower, and the shadows grow long, black fingers across the ground.", "tense", cam="at 1500 640 1.15", card="cans", act="M:pump"),
+    L("M", "Mrs. Okafor. The shadow is reaching the cart.", "tense", cam="close M", act="M:stand"),
     L("O", "Then fill faster.", "tense", cam="close O"),
     L("N", "Five. Six. And Biscuit starts to growl.", "ominous", cam="close B"),
-    L("N", "Behind a tank, a pale figure stands up. And it isn't asleep.", "ominous", cam="reveal"),
-    L("N", "They push the cart, and the wheel squeals on every stone. And with every squeal, another pale head lifts out of the shade.", "panic", cam="follow M", act="M:run 2300; O:push 2500; B:run 2400"),
+    L("N", "Behind a tank, a pale figure stands up. And it isn't asleep.", "ominous", cam="at 1300 640 1.25"),
+    L("N", "They push the cart, and the wheel squeals on every stone. And with every squeal, another pale head lifts out of the shade.", "panic", cam="follow M", act="M:run 2500; O:push 3000; B:run 2700"),
     L("O", "Leave the cart!", "panic", cam="close O"),
     L("M", "We can't! That's two nights of light!", "panic", cam="close M"),
     L("N", "Okay. Okay okay okay. Think, Mitts. They chase the loudest thing.", "tense", cam="close M"),
     L("M", "Mrs. Okafor. Take the cart. Go. I'm going to make some noise.", "tense", cam="two O"),
     L("O", "Absolutely not.", "tense", cam="close O"),
-    L("M", "That wasn't a question. I know the rules now!", "panic", cam="close M"),
-    L("N", "Mitts grabs a wrench, and hammers the side of the nearest tank as loud as he can.", "panic", cam="wide", act="M:point"),
+    L("M", "That wasn't a question. I know the rules now!", "panic", cam="close M", act="O:push 3900"),
+    L("N", "Mitts grabs a wrench, and hammers the side of the nearest tank as loud as he can.", "panic", cam="at 2450 600 1.3", act="M:hammer"),
     L("N", "The sound rolls across the whole depot. And every single pale head turns toward the ringing tank, and away from the road.", "ominous", cam="reveal", fx="clang"),
-    L("N", "Then he drops the wrench, hits the ground running, and Biscuit leads him straight to Mrs. Okafor and the cart.", "panic", cam="follow M", act="M:run 4550; O:push 4750; B:run 4650"),
+    L("N", "Then he drops the wrench, hits the ground running, and Biscuit leads him straight to Mrs. Okafor and the cart.", "panic", cam="follow M", act="M:run 4500; O:push 4800; B:run 4650"),
     L("O", "That was the stupidest, bravest thing I have ever seen. Don't ever do it again.", "tense", cam="two O"),
     L("M", "Okay. Noted.", "glad", cam="close M"),
-], cast={"M": (480, "stand"), "O": (700, "stand"), "B": (590, "stand")})
+], cast={"M": (760, "stand"), "O": (1000, "push"), "B": (1350, "stand")})
 
 # ---------------------------------------------------------------- 7. LIGHTS ON
 scene("dusk", "stadium", "Lights on", ("17:10", "18:20"), "warm", [
@@ -272,13 +273,13 @@ scene("dusk", "stadium", "Lights on", ("17:10", "18:20"), "warm", [
     L("N", "A ring of white across the city. And beyond it, thousands of pale faces, gathered at the edge. Unable to cross.", "ominous", cam="reveal", set2="field"),
     L("M", "That's all it takes. Light.", "whisper", cam="close M"),
     L("P", "Light, and fuel. And somebody brave enough to go and fetch it.", "warm", cam="close P"),
-    L("N", "Mitts finds Theo sitting up in bed, fever broken, eating soup like it's the first food of his life.", "warm", cam="wide", set2="infirmary", act="T:sit; M:walk 1250"),
+    L("N", "Mitts finds Theo sitting up in bed, still burning with fever, but eating soup like it's the first food of his life.", "warm", cam="wide", set2="infirmary", hide="P", act="T:sit; M:walk 820"),
     L("T", "I thought you'd leave me. In the cave. On the girder. In the basement. Every single time, I thought: this is it. This is when he leaves me.", "weak", cam="close T"),
     L("M", "Theo. I'm anxious. I'm not stupid.", "glad", cam="close M"),
     L("N", "Theo laughs. It turns into a cough. And then it turns into something else, something he has been holding in for years.", "warm", cam="close T"),
     L("T", "Thank you, Mitts.", "weak", cam="close T"),
     L("N", "For the first time in a very long time, nobody is afraid of the dark.", "warm", cam="wide"),
-], cast={"M": (420, "stand"), "O": (620, "push"), "B": (500, "stand"), "P": (1400, "stand")})
+], cast={"M": (420, "stand"), "O": (620, "push"), "B": (500, "stand"), "P": (1400, "stand"), "T": (0, "off")})
 
 
 # ---------------------------------------------------------------- 7b. FIRELIGHT
@@ -296,7 +297,7 @@ scene("night", "field", "Firelight", ("20:40", "21:30"), "warm", [
     L("M", "Okay. Okay okay okay. Thank you for waiting.", "weak", cam="close M"),
     L("O", "Don't you dare make me cry in front of four hundred people.", "warm", cam="close O"),
     L("-", "", "warm", cam="wide", hold=2.5),
-], cast={"M": (700, "sit"), "B": (820, "sit"), "O": (1000, "sit")})
+], cast={"M": (620, "sit"), "B": (500, "sit"), "O": (1100, "sit")})
 
 # ---------------------------------------------------------------- 8. THE SIGNAL
 scene("signal", "radioroom", "The signal", ("22:30", "23:10"), "ominous", [
@@ -310,12 +311,23 @@ scene("signal", "radioroom", "The signal", ("22:30", "23:10"), "ominous", [
     L("P", "The coast. Eleven hundred kilometres. And I've been waiting for someone brave enough to ask me that.", "calm", cam="two P", card="harbor"),
     L("M", "Okay. Okay okay okay. Think, Mitts.", "tense", cam="close M"),
     L("M", "Mrs. Okafor will never make it eleven hundred kilometres.", "tense", cam="med"),
-    L("O", "Mrs. Okafor has been surviving since before you were born, little Mitts. When do we leave?", "warm", cam="two O", act="O:walk 1250"),
+    L("O", "Mrs. Okafor has been surviving since before you were born, little Mitts. When do we leave?", "warm", cam="two O", act="O:walk 1300"),
     L("N", "Biscuit barks, once. A happy bark. And from somewhere below, a hoarse voice calls out.", "warm", cam="close B"),
-    L("T", "I'm coming too. Somebody has to carry the bags.", "glad", cam="med"),
+    L("T", "I'm coming too. Somebody has to carry the bags.", "glad", cam="med T", act="T:walk 1560"),
     L("N", "A boy. A dog. A runaway with a guilty conscience. And an old woman with a cane.", "warm", cam="wide"),
-    L("N", "But out past the very last floodlight, one pale figure isn't looking at the stadium at all.", "ominous", cam="reveal", set2="field"),
+    L("N", "But out past the very last floodlight, one pale figure isn't looking at the stadium at all.", "ominous", cam="reveal", set2="field", hide="M T O B P"),
     L("N", "It's looking at the radio mast. And it's listening, too.", "ominous", cam="reveal"),
-], cast={"M": (1000, "stand"), "P": (620, "stand"), "B": (1130, "stand"), "O": (1880, "stand")})
+    L("N", "Its lips are moving. And on the desk, the radio crackles one more time.", "ominous", cam="insert radio", set2="radioroom", fx="static"),
+    L("X", "Mitts. Mitts. We remember you, Mitts.", "whisper", cam="insert radio"),
+    L("T", "That's not Harbor Station. That's them. That's how they whispered in the cave.", "whisper", cam="close T"),
+    L("P", "That's impossible. They can't use a radio. They can't use anything.", "tense", cam="close P"),
+    L("N", "Then, deep in the belly of the stadium, the generator coughs. Once. Twice.", "ominous", cam="wide", fx="cough"),
+    L("P", "That's not the fuel. We filled it an hour ago. Somebody has turned it off.", "panic", cam="close P"),
+    L("N", "And one by one, from the far side of the pitch, the floodlights begin to die.", "panic", cam="wide", set2="field", hide="M T O B P", fx="lightsout"),
+    L("N", "Out in the dark, ten thousand pale heads lift at the same time.", "ominous", cam="reveal"),
+    L("M", "Biscuit. Stay close.", "whisper", cam="close M", set2="radioroom"),
+    L("N", "And the last light in Haven goes out.", "ominous", cam="wide", fx="blackout"),
+    L("-", "", "ominous", cam="wide", hold=1.6),
+], cast={"M": (1000, "stand"), "P": (620, "stand"), "B": (1130, "stand"), "O": (2500, "off"), "T": (2500, "off")})
 
 scene("end", "end", "End card", ("23:10", "23:10"), "calm", [], hold=11.0)

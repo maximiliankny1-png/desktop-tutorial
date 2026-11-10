@@ -11,7 +11,8 @@ import script
 OLD = os.path.join(HERE, "..", "dead-city", "source", "voices")
 REF = {"N": os.path.join(OLD, "narrator_ref.wav"), "T": os.path.join(OLD, "theo_ref.wav"), "O": os.path.join(OLD, "okafor_ref.wav"),
        "P": os.path.join(OLD, "radio_ref.wav"), "R": os.path.join(OLD, "radio_ref.wav"), "H": os.path.join(OLD, "radio_ref.wav"),
-       "M": os.path.join(HERE, "voices", "mitts_ref.wav")}
+       "M": os.path.join(HERE, "voices", "mitts_ref.wav"),
+       "X": os.path.join(OLD, "theo_ref.wav")}   # X = the Pale whispering through the radio (Theo's timbre, filtered in sound.py)
 # mood -> (exaggeration, cfg_weight): fast/panicky = more exaggeration, ominous/slow = lower cfg (slower, deliberate)
 MOOD = {"calm": (.5, .5), "warm": (.55, .45), "tense": (.65, .4), "panic": (.8, .5), "ominous": (.6, .3), "weak": (.45, .45),
         "whisper": (.45, .3), "glad": (.7, .45)}
