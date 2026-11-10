@@ -363,3 +363,27 @@ DRAW.kidney = (ctx, lt, t, S) => beats(ctx, lt, t, S, [[0, _base.kidney], [Lt(S,
 DRAW.brain = (ctx, lt, t, S) => beats(ctx, lt, t, S, [[0, FS_BRAIN], [Lt(S, 1) - .1, _base.brain, 'iris', 560, 760]]);
 DRAW.danger = (ctx, lt, t, S) => beats(ctx, lt, t, S, [[0, _base.danger], [Lt(S, 2) - .1, FS_DAYS, 'zoom']]);
 DRAW.fix = (ctx, lt, t, S) => beats(ctx, lt, t, S, [[0, _base.fix], [Lt(S, 3) - .1, FS_RECIPE, 'slide'], [Lt(S, 4) + 1.4, _base.fix, 'iris', 540, 1000]]);
+
+// ---- new title screen (user, 10 Nov): the word DEHYDRATION is full of water and drains dry, drops fall out of the letters ----
+const _TT = document.createElement('canvas'); _TT.width = W; _TT.height = H; const _tt = _TT.getContext('2d');
+DRAW.title = (ctx, lt, t, S) => {
+  camAt(ctx, 540, 960, 1); studio(ctx, t); ui(ctx);
+  const d = S.dur, z = 1 + lt * .03, lvl = 1 - easeIn(clamp((lt - .45) / (d - .9)));   // water level inside the letters 1 -> 0
+  const WORD = 'DEHYDRATION', SIZE = 132, Y = 900, TOP = Y - SIZE * .46, BOT = Y + SIZE * .42;
+  glow(ctx, 540, Y, 620, 'rgba(255,170,110,.35)');
+  _tt.setTransform(1, 0, 0, 1, 0, 0); _tt.clearRect(0, 0, W, H); _tt.globalCompositeOperation = 'source-over';
+  _tt.font = `700 ${SIZE}px Poppins`; _tt.textAlign = 'center'; _tt.textBaseline = 'middle'; _tt.fillStyle = '#FFF1E2'; _tt.fillText(WORD, 540, Y);
+  _tt.globalCompositeOperation = 'source-atop'; const wy = lerp(BOT, TOP, lvl);
+  const g = _tt.createLinearGradient(0, TOP, 0, BOT); g.addColorStop(0, '#7fd4ff'); g.addColorStop(1, '#1d7fd6'); _tt.fillStyle = g;
+  _tt.beginPath(); _tt.moveTo(0, wy); for (let i = 0; i <= 40; i++) _tt.lineTo(i * 27, wy + Math.sin(i * .8 + t * 6) * 5); _tt.lineTo(W, BOT + 20); _tt.lineTo(0, BOT + 20); _tt.closePath(); _tt.fill();
+  ctx.save(); ctx.translate(540, Y); const k = pk(lt, .05, .4) * z; ctx.scale(k, k); ctx.translate(-540, -Y);
+  ctx.font = `700 ${SIZE}px Poppins`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 26; ctx.strokeStyle = '#2B1055';
+  ctx.shadowColor = 'rgba(30,0,50,.5)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12; ctx.strokeText(WORD, 540, Y); ctx.shadowColor = 'transparent';
+  ctx.drawImage(_TT, 0, 0);
+  // drops leaking out of the bottom of the letters
+  for (let i = 0; i < 9; i++) { const R = rng(i + 70); const ph = (lt * (1 + R() * .6) + R()) % 1; if (lt < .5) break; ctx.globalAlpha = 1 - ph; drop(ctx, 140 + i * 100 + R() * 30, BOT + 20 + easeIn(ph) * 520, 16 + R() * 8, '#5cc0f2'); } ctx.globalAlpha = 1;
+  ctx.restore();
+  popAt(ctx, 540, Y - 170, pk(lt, .25, .35), c => big(c, 'what really happens in', 0, 0, 54));
+  popAt(ctx, 540, Y + 190, pk(lt, .6, .35), c => big(c, 'Mitts explains', 0, 0, 46, '#FFD23A'));
+  for (let i = 0; i < 6; i++) { const a = i * TAU / 6 + t * .5; sparkle(ctx, 540 + Math.cos(a) * 470, Y + Math.sin(a) * 300, 20, t + i, 'rgba(255,230,200,.8)'); }
+};

@@ -51,6 +51,7 @@ SCENES = [
         ("Your body is about sixty percent water.", 1.0, 0),
         ("Lose just two percent of it, and your brain already starts to slip.", 1.0, 0),
         ("Lose ten percent, and you're in real trouble.", .95, 0)]),
+    dict(id="title", min=2.7, vo=[]),  # the draining DEHYDRATION title card (user, 10 Nov)
     dict(id="intro", vo=[
         ("Hi. I'm Mitts. I've watched every survival video ever made.", 1.0, 0),
         ("And out here, water is the thing that keeps you alive.", 1.0, 0),
@@ -130,7 +131,9 @@ while t < m.total:
 # ---- transitions / pops ----
 for sc in ["intro", "inside", "leak", "thirst", "blood", "kidney", "brain", "danger", "fix", "filter", "outro", "end"]:
     m.add(whoosh(.35), S(sc) - .3, .12)
-m.add(whoosh(.5), S("intro") - .35, .2)  # no title card (user, 10 Nov)
+m.add(whoosh(.5), S("title") - .35, .2)
+for j, f in enumerate([392, 523.3, 659.3, 784, 1046.5]): m.add(bell(f, 1.8), S("title") + .15 + j * .1, .12)
+for k2 in range(5): m.add(drip(), S("title") + 1.1 + k2 * .28, .12)
 def bloop(f=520): n = secs(.22); x = np.arange(n) / SR; return np.sin(2 * np.pi * (f + 900 * x) * x * 1.0) * np.exp(-x * 18)
 for sc in ["inside", "filter"]:
     for j in range(1, len(m.sc[sc]["lines"]) if sc == "inside" else 6): m.add(bloop(520 + 60 * j), m.at(sc, j) - .05, .18)
