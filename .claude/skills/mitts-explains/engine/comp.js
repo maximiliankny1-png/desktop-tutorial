@@ -48,7 +48,7 @@ function tipBox(ctx, msg, k) {
   ctx.font = '700 34px Poppins'; const lines = []; let cl = ''; for (const w of msg.split(' ')) { const tt = cl ? cl + ' ' + w : w; if (ctx.measureText(tt).width > 660) { lines.push(cl); cl = w; } else cl = tt; } lines.push(cl);
   rrect(ctx, x - 40, 240, 150, 54, 14); ctx.fillStyle = '#D9930F'; ctx.fill();
   text(ctx, 'TIP', x + 35, 268, 32, '#fff', '#000', 0);
-  ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#3a3550';
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = (typeof TH === 'function' && TH().dark) ? '#ffffff' : '#3a3550';
   lines.forEach((l, i) => ctx.fillText(l, x + 48, 330 + i * 44));
   ctx.restore();
 }
