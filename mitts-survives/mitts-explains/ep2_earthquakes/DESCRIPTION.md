@@ -1,7 +1,7 @@
 # Mitts Explains #2: Why earthquakes happen (2:21)
 
 ## Caption (TikTok / Shorts / Reels)
-The ground under you is moving right now 😨 | Mitts Explains #2 | Have you ever felt an earthquake? 👇
+The ground under you is moving right now 😨
 #explained #science #earthquake #learnontiktok #fyp
 
 ## YouTube title
