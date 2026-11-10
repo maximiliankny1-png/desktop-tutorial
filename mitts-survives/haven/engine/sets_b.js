@@ -11,34 +11,72 @@ function folk(c, x, y, s, seed, t, pose = 'stand', flip = 1) { // unvoiced resid
   human(c, { kind: 'folk' + seed, x, y, s, t, pose, flip, seed, id: 'extra' });
 }
 function bunting(c, x0, x1, y, sag, t, n = 14) { c.beginPath(); c.moveTo(x0, y); c.quadraticCurveTo((x0 + x1) / 2, y + sag, x1, y); c.lineWidth = 3; c.strokeStyle = '#2a2a30'; c.stroke(); for (let i = 1; i < n; i++) { const f = i / n, px = lerp(x0, x1, f), py = y + sag * 2 * f * (1 - f); poly(c, [[px - 14, py], [px + 14, py], [px, py + 36 + Math.sin(t * 2 + i) * 2]], ['#d6403f', '#f2c230', '#3d7ab8', '#e9e0c8'][i % 4]); } }
-// ===== STADIUM (outside): bus wall, sandbags, gate, floodlights; o.gate 0..1; o.tod day|dusk|night; Pell stands on the bus at x ~1800 =====
+// ===== STADIUM (outside): a big tiered stadium behind a wall of buses + containers. o.gate 0..1; o.tod day|dusk|night; o.lights 0..1 (towers on);
+// o.lightsOut 0..1 (towers die right to left); o.horde (the Pale outside the ring of light), o.heads 0..1 (they look up), o.lone 0..1 (one Pale watching the radio mast, lips moving)
+const STAD_TOWERS = [80, 1080, 2080, 3080], STAD_MAST = 560;
+function stadiumBuilding(c, t, night, towerOn, o) {
+  const B = 860, X0 = -320, X1 = 3420, nc = (a, b) => mix(a, b, night);
+  // roof towers + radio mast behind the canopy
+  STAD_TOWERS.forEach((fx, i) => { const on = towerOn(i); cap(c, fx, 300, fx, -150, 22, nc('#6b7378', '#151a2c')); for (let k = 0; k < 6; k++) cap(c, fx - 24, 280 - k * 70, fx + 24, 245 - k * 70, 5, nc('#6b7378', '#151a2c'));
+    rr(c, fx - 110, -230, 220, 100, 10); fl(c, nc('#4a5057', '#11152a')); for (let k = 0; k < 12; k++) { circ(c, fx - 82 + (k % 6) * 33, -205 + Math.floor(k / 6) * 44, 13); fl(c, on ? '#fffbe8' : nc('#8a9096', '#2a3048')); }
+    if (on) { glow(c, fx, -180, 520, GL_WHITE, .25 + night * .5); if (night > .3) { c.save(); c.globalCompositeOperation = 'screen'; poly(c, [[fx - 90, -140], [fx + 90, -140], [fx + 700, B + 200], [fx - 700, B + 200]]); fl(c, `rgba(255,252,225,${.06 * night})`); c.restore(); } } });
+  cap(c, STAD_MAST, 300, STAD_MAST, -330, 12, nc('#7a8086', '#1c2236')); for (let k = 0; k < 9; k++) { cap(c, STAD_MAST - 22, 290 - k * 68, STAD_MAST + 22, 256 - k * 68, 4, nc('#7a8086', '#1c2236')); }
+  ell(c, STAD_MAST + 40, -150, 34, 44, .5); fl(c, nc('#d9dcd8', '#3a4058')); const bl = Math.floor(t * 1.2) % 2; circ(c, STAD_MAST, -340, 12); fl(c, bl ? '#ff4a3a' : '#5a1a14'); if (bl) glow(c, STAD_MAST, -340, 160, GL_RED, .5);
+  // the bowl: rounded ends, upper rim, glass + concrete fins, the podium with its gates
+  c.fillStyle = nc('#a3aaa4', '#262c48'); c.beginPath(); c.moveTo(X0, B); c.lineTo(X0, 420); c.quadraticCurveTo(X0, 300, X0 + 160, 300); c.lineTo(X1 - 160, 300); c.quadraticCurveTo(X1, 300, X1, 420); c.lineTo(X1, B); c.closePath(); c.fill();
+  c.fillStyle = nc('#8f9690', '#1f2440'); c.fillRect(X0 + 40, 300, X1 - X0 - 80, 34);
+  const R = rng(17); for (let x = X0 + 60; x < X1 - 60; x += 74) { rr(c, x, 380, 46, 250, 4); fl(c, R() < night * .45 ? '#f0c27a' : nc('#5c6f78', '#141a30')); c.fillStyle = 'rgba(255,255,255,.08)'; c.fillRect(x + 4, 384, 8, 240); }
+  c.fillStyle = nc('#b6bcb5', '#2c3252'); c.fillRect(X0, 360, X1 - X0, 22); c.fillRect(X0, 628, X1 - X0, 24);
+  rr(c, 900, 410, 1200, 92, 12); fl(c, nc('#e9e6dc', '#202640')); label(c, 'CITY  STADIUM', 1500, 458, 74, night > .5 ? '#f2b14a' : '#2a3a5a', 'center');
+  c.fillStyle = nc('#9aa09a', '#232842'); c.fillRect(X0, 652, X1 - X0, B - 652);
+  for (let i = 0; i < 11; i++) { const gx = X0 + 120 + i * 340; rr(c, gx, 690, 170, 170, [85, 85, 0, 0]); fl(c, nc('#3c4246', '#0b0e1a')); for (let k = 1; k < 6; k++) cap(c, gx + k * 28, 700 + (k === 3 ? 0 : 10), gx + k * 28, B, 4, nc('#6a7076', '#1e2234'));
+    rr(c, gx + 40, 664, 90, 22, 4); fl(c, '#2f6fa8'); c.fillStyle = '#fff'; c.font = '700 14px Poppins'; c.textAlign = 'center'; c.fillText('GATE ' + (i + 1), gx + 85, 680); }
+  // banners, ivy, stains
+  [260, 760, 2240, 2740].forEach((bx, i) => { rr(c, bx, 395, 70, 220, 6); fl(c, mix(['#d6403f', '#2f9a94', '#f2c230', '#3d7ab8'][i], '#141830', night * .6)); c.fillStyle = 'rgba(255,255,255,.22)'; c.fillRect(bx + 10, 410, 50, 10); });
+  for (let i = 0; i < 26; i++) { const vx = X0 + R() * (X1 - X0), vy = 640 + R() * 200; ell(c, vx, vy, 30 + R() * 50, 18 + R() * 26); fl(c, nc('#6a9a4c', '#18301f')); }
+  for (let i = 0; i < 24; i++) { c.fillStyle = 'rgba(40,40,30,.12)'; c.fillRect(X0 + R() * (X1 - X0), 336, 10, 30 + R() * 120); }
+  // the roof canopy with its white truss
+  poly(c, [[X0 - 60, 300], [X1 + 60, 300], [X1 + 20, 262], [X0 - 20, 262]], nc('#4a5056', '#0f1324'));
+  c.strokeStyle = nc('#e6e8e4', '#3a4060'); c.lineWidth = 6; c.beginPath(); for (let x = X0; x < X1; x += 120) { c.moveTo(x, 262); c.lineTo(x + 60, 196); c.lineTo(x + 120, 262); } c.stroke(); cap(c, X0 + 20, 196, X1 - 20, 196, 7, nc('#e6e8e4', '#3a4060'));
+}
 SETS.stadium = {
   cx: 1500, ground: x => (x > 1630 && x < 1960) ? 620 : 880, spots: { reveal: [1800, 640], shadows: [] },
   draw(c, t, cam, o) {
-    const tod = o.tod || 'day', night = tod === 'night' ? 1 : tod === 'dusk' ? .45 : 0, G = 880;
-    layer(c, cam, 0, () => { vgrad(c, 0, 0, W, H, [[0, mix('#bcc9c7', '#10152e', night)], [.65, mix('#dbe2dc', '#4a3a58', night)], [1, mix('#e6ebe4', '#d98a5e', night * .8)]]); });
-    layer(c, cam, .25, () => skyBuildings(c, 66, -400, 4200, 780, 320, 360, mix('#a9b6b2', '#232b4a', night), mix('#9aa8a4', '#1c2440', night), night * .3, '#7fa87a'));
+    const tod = o.tod || 'day', night = tod === 'night' ? 1 : tod === 'dusk' ? .45 : 0, G = 880, lo = o.lightsOut || 0, lights = o.lights != null ? o.lights : 1;
+    const towerOn = i => lights > .5 && lo < .2 + (3 - i) * .22;
+    const lit = [0, 1, 2, 3].filter(towerOn).length / 4;
+    layer(c, cam, 0, () => { vgrad(c, 0, 0, W, H, [[0, mix('#bcc9c7', '#0c1128', night)], [.65, mix('#dbe2dc', '#2c2a4c', night)], [1, mix('#e6ebe4', '#8a5a5e', night * .6)]]);
+      if (night > .5) { const R0 = rng(5); for (let i = 0; i < 80; i++) { c.fillStyle = `rgba(255,255,255,${.15 + R0() * .35})`; c.fillRect(R0() * W, R0() * 520, 3, 3); } } });
+    layer(c, cam, .3, () => skyBuildings(c, 66, -900, 4600, 760, 300, 360, mix('#a9b6b2', '#1a2040', night), mix('#9aa8a4', '#151a34', night), night * .25 * lit, night > .3 ? null : '#7fa87a'));
+    layer(c, cam, .75, () => stadiumBuilding(c, t, night, towerOn, o));
     layer(c, cam, 1, () => {
-      // the stadium: a big curved concrete bowl with arches and floodlight towers
-      const sx = 900; c.fillStyle = mix('#9aa19c', '#2e3350', night); c.beginPath(); c.moveTo(sx, G); c.lineTo(sx, 330); c.quadraticCurveTo(sx + 1100, 120, sx + 2300, 330); c.lineTo(sx + 2300, G); c.closePath(); c.fill();
-      c.fillStyle = mix('#8b928d', '#272c46', night); for (let i = 0; i < 17; i++) { const ax = sx + 80 + i * 130; rr(c, ax, 470, 70, 330, 35); fl(c, mix('#6e7771', '#181c30', night)); } c.fillStyle = mix('#7d847f', '#222740', night); c.fillRect(sx, 420, 2300, 24);
-      c.fillStyle = mix('#b3bab4', '#3c4262', night); c.fillRect(sx, 330, 2300, 12);
-      floodTower(c, 1050, G, 740, true, t); floodTower(c, 3050, G, 760, true, t); floodTower(c, 2050, G - 20, 840, true, t);
-      // ground
-      c.fillStyle = mix('#8e918a', '#2d3036', night); c.fillRect(-900, G, 5000, 400); c.fillStyle = 'rgba(0,0,0,.1)'; for (let i = 0; i < 20; i++) c.fillRect(-900 + i * 270, G + 140 + (i % 3) * 70, 200, 6);
-      for (let i = 0; i < 40; i++) weeds(c, -900 + i * 120 + (i * 37 % 60), G + 8, .8, i);
-      // wall of buses + sandbags + razor wire (x 1250..2400) with a gate
+      // car park: asphalt, bay lines, cracks, weeds, a couple of dead cars
+      c.fillStyle = mix('#8e918a', '#22252e', night); c.fillRect(-1600, G - 30, 7000, 900); c.fillStyle = mix('#7d8079', '#1c1f27', night); c.fillRect(-1600, G - 30, 7000, 30);
+      c.fillStyle = `rgba(240,240,220,${.35 - night * .2})`; for (let i = -6; i < 26; i++) { c.save(); c.translate(i * 230, G + 200); c.transform(1, 0, -.6, 1, 0, 0); c.fillRect(0, 0, 10, 150); c.restore(); }
+      const Rc = rng(31); c.strokeStyle = 'rgba(20,22,26,.35)'; c.lineWidth = 3; for (let i = 0; i < 30; i++) { let cx = -1500 + Rc() * 6800, cy = G + 30 + Rc() * 500; c.beginPath(); c.moveTo(cx, cy); for (let k = 0; k < 4; k++) { cx += (Rc() - .3) * 80; cy += (Rc() - .5) * 30; c.lineTo(cx, cy); } c.stroke(); }
+      for (let i = 0; i < 46; i++) weeds(c, -1500 + i * 150 + (i * 37 % 60), G + 8 + (i % 4) * 60, .8, i);
+      // the wall: stacked shipping containers on the flanks, a line of buses in the middle with the gate, sandbags and razor wire
+      const cont = (x, y, w, col) => { rr(c, x, y - 130, w, 130, 4); fl(c, mix(col, '#10131f', night * .75)); c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = 4; for (let k = x + 16; k < x + w; k += 22) { c.beginPath(); c.moveTo(k, y - 124); c.lineTo(k, y - 6); c.stroke(); } c.fillStyle = 'rgba(255,255,255,.12)'; c.fillRect(x, y - 130, w, 8); };
+      [[-1100, '#b8452f'], [-680, '#2f6fa8'], [-260, '#4a7a5a'], [160, '#c9a23a'], [580, '#8a5a3a']].forEach(([x, col], i) => { cont(x, G, 400, col); if (i % 2 === 0) cont(x + 40, G - 130, 360, ['#4a7a5a', '#b8452f', '#2f6fa8'][i % 3]); });
+      [[2730, '#2f6fa8'], [3150, '#b8452f'], [3570, '#c9a23a'], [3990, '#4a7a5a']].forEach(([x, col], i) => { cont(x, G, 400, col); if (i % 2 === 1) cont(x + 30, G - 130, 360, '#8a5a3a'); });
       const gate = o.gate || 0;
-      const bus = (bx, col) => { rr(c, bx, G - 260, 360, 240, 20); fl(c, col); c.fillStyle = '#aebcc4'; for (let i = 0; i < 5; i++) c.fillRect(bx + 20 + i * 68, G - 232, 52, 70); for (const wx of [60, 290]) { circ(c, bx + wx, G - 12, 42); fl(c, '#23242a'); circ(c, bx + wx, G - 12, 18); fl(c, '#8a8e94'); } c.fillStyle = 'rgba(0,0,0,.14)'; c.fillRect(bx, G - 80, 360, 60); };
-      bus(1250, '#c9a23a'); bus(1610, '#b8452f'); bus(2000, '#4a7a9a'); bus(2360, '#9a8a3a');
-      for (let i = 0; i < 18; i++) { ell(c, 1240 + i * 80, G - 8, 52, 30); fl(c, '#b9a780'); c.fillStyle = 'rgba(0,0,0,.12)'; ell(c, 1240 + i * 80, G - 2, 52, 14); c.fill(); }
-      // gate (between the two middle buses), slides up
-      rr(c, 1500, G - 300 - gate * 280, 130, 280, 6); fl(c, '#6a727a'); for (let i = 0; i < 8; i++) cap(c, 1500, G - 300 - gate * 280 + i * 35, 1630, G - 300 - gate * 280 + i * 35, 5, '#4a5058');
-      c.strokeStyle = '#8a9096'; c.lineWidth = 3; c.beginPath(); for (let i = 0; i < 70; i++) { const x = 1240 + i * 18; c.arc(x, G - 292 + Math.sin(i) * 3, 12, 0, 6.3); } c.stroke();
-      // Pell's lookout on top of the bus
+      const bus = (bx, col) => { rr(c, bx, G - 260, 360, 240, 20); fl(c, mix(col, '#151826', night * .7)); c.fillStyle = mix('#aebcc4', '#2a3048', night); for (let i = 0; i < 5; i++) c.fillRect(bx + 20 + i * 68, G - 232, 52, 70); for (const wx of [60, 290]) { circ(c, bx + wx, G - 12, 42); fl(c, '#23242a'); circ(c, bx + wx, G - 12, 18); fl(c, '#8a8e94'); } c.fillStyle = 'rgba(0,0,0,.14)'; c.fillRect(bx, G - 80, 360, 60); };
+      { const gx = 1500 + gate * 150; rr(c, gx, G - 300, 130, 280, 6); fl(c, '#6a727a'); for (let i = 0; i < 8; i++) cap(c, gx, G - 300 + i * 35, gx + 130, G - 300 + i * 35, 5, '#4a5058'); }   // the gate slides behind the red bus
+      bus(990, '#4a7a9a'); bus(1250, '#c9a23a'); bus(1610, '#b8452f'); bus(2000, '#4a7a9a'); bus(2360, '#9a8a3a');
+      for (let i = 0; i < 24; i++) { ell(c, 1000 + i * 75, G - 8, 50, 30); fl(c, mix('#b9a780', '#3a3628', night * .7)); c.fillStyle = 'rgba(0,0,0,.12)'; ell(c, 1000 + i * 75, G - 2, 50, 14); c.fill(); }
+      c.strokeStyle = mix('#8a9096', '#4a5070', night); c.lineWidth = 3; c.beginPath(); for (let i = 0; i < 100; i++) { const x = 990 + i * 18; c.moveTo(x + 12, G - 292); c.arc(x, G - 292 + Math.sin(i) * 3, 12, 0, 6.3); } c.stroke();
       cap(c, 1700, G - 262, 1700, G - 300, 6, '#4a5058');
-      if (night > .3) { glow(c, 1500, 470, 800, GL_WHITE, .25 * night); }
+      // a guard tower made of scaffolding on the right, with a spotlight
+      for (const sx of [2780, 2900]) cap(c, sx, G - 130, sx, G - 520, 8, '#5a6068'); for (let k = 0; k < 4; k++) cap(c, 2780, G - 160 - k * 90, 2900, G - 220 - k * 90, 5, '#5a6068'); rr(c, 2750, G - 560, 180, 40, 6); fl(c, '#6a7078'); rr(c, 2900, G - 600, 40, 30, 6); fl(c, lights > .5 && lit > 0 ? '#fffbe8' : '#4a4e58');
+      if (night > .3 && lit > 0) { // the ring of light on the ground in front of the wall
+        c.save(); c.globalCompositeOperation = 'screen'; const g = c.createLinearGradient(0, G - 20, 0, G + 150); g.addColorStop(0, `rgba(255,250,225,${.45 * lit})`); g.addColorStop(1, 'rgba(255,250,225,0)'); c.fillStyle = g; c.fillRect(-1600, G - 20, 7000, 170); c.restore(); }
     });
+    if (o.horde) layer(c, cam, 1, () => { // the Pale, out past the edge of the light: rows further from the wall are nearer the camera and bigger
+      const rows = [[1040, 300, 34], [1100, 360, 28], [1170, 430, 22]], R = rng(91);
+      rows.forEach(([y, sz, n], r) => { for (let i = 0; i < n; i++) { const x = -1300 + i * (6400 / n) + R() * 120 + r * 70; if (o.lone && x > 300 && x < 1200 && r < 2) continue;
+        const hl = o.heads ? clamp(o.heads * 3 - R() * 1.5) : 0; paleFig(c, { x, y, s: sz, pose: 'stand', shade: true, seed: i + r * 7, t, flip: R() < .5 ? 1 : -1, headTilt: -.35 * hl, sleep: false }); } }); });
+    if (o.lone) layer(c, cam, 1, () => { const lx = 700; paleFig(c, { x: lx, y: 1080, s: 420, pose: 'stand', shade: true, seed: 3, t, flip: -1, headTilt: -.55, talk: .4 + .4 * Math.abs(Math.sin(t * 9)) * o.lone }); });
+    if (night > .5 && lit < 1) { c.fillStyle = `rgba(4,5,12,${(1 - lit) * .62})`; c.fillRect(0, 0, W, H); }
   },
 };
 // ===== FIELD (inside the stadium): ONE continuous lawn, goalposts + washing lines, stands behind with the floodlight ring.
@@ -75,7 +113,7 @@ SETS.field = {
       const Rg = rng(8); c.strokeStyle = mix('#7aaa58', '#2a4a34', night); c.lineWidth = 4; c.lineCap = 'round'; for (let i = 0; i < 160; i++) { const gx = -900 + Rg() * 5200, gy = G - 30 + Rg() * 300; c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx + 4, gy - 14); c.stroke(); }
       for (const gx of [650, 2450]) { cap(c, gx, G - 40, gx, G - 400, 12, '#e9e9e4'); cap(c, gx + 480, G - 40, gx + 480, G - 400, 12, '#e9e9e4'); cap(c, gx, G - 400, gx + 480, G - 400, 12, '#e9e9e4'); for (let k = 0; k < 6; k++) { rr(c, gx + 30 + k * 72, G - 390, 52, 80 + (k % 2) * 30, 4); fl(c, mix(['#e9e0c8', '#d6403f', '#3d7ab8', '#e9e0c8', '#f2c230', '#6a8f4f'][k], '#222a40', night * .6)); } cap(c, gx, G - 390, gx + 480, G - 386, 3, '#2a2a30'); }
       bunting(c, 300, 1400, G - 460, 30, t); bunting(c, 1500, 2600, G - 460, 36, t);
-      if (o.camp) { folk(c, 330, G - 14, 440, 2, t, 'sit', 1); folk(c, 1400, G - 14, 440, 4, t, 'sit', -1); folk(c, 860, G - 40, 400, 5, t, 'sit', 1); campfire(c, 860, G + 40, .85, t); }
+      if (o.camp) { folk(c, 330, G - 14, 440, 2, t, 'sit', 1); folk(c, 1400, G - 14, 440, 4, t, 'sit', -1); campfire(c, 860, G + 40, .85, t); }
       if (o.girl != null && o.girl > 0 && o.girl < 1) { const gx = lerp(200, 1700, o.girl); folk(c, gx, G, 300, 6, t, 'run', 1); c.save(); c.translate(gx + 8, G + 20 - 300 * 1.11); poly(c, [[-40, 6], [-40, -26], [-20, -8], [0, -34], [20, -8], [40, -26], [40, 6]], '#f2c230'); c.restore(); }
       if (o.kids != null && o.kids > 0 && o.kids < 1) { const kx = lerp(-100, 2300, o.kids); biscuit(c, { x: kx + 260, y: G, s: 170, t, pose: 'run', ph: kx / 25, flip: 1 }); folk(c, kx, G, 320, 1, t, 'run', 1); folk(c, kx - 170, G, 300, 4, t, 'run', 1); }
     });

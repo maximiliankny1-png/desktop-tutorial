@@ -1,5 +1,5 @@
 // node render.js stills 5,20,...          -> stills/s_<t>.jpg
-// node render.js range <f0> <f1> out.mp4  -> frames [f0,f1) to a silent mp4 (1920x1080, 30 fps)
+// node render.js range <f0> <f1> out.mp4  -> frames [f0,f1) to a silent mp4 (2560x1440, 30 fps)
 // node render.js events                   -> prints director events (transitions, cards, steps) as JSON
 // node render.js lint 2                   -> gravity/visual lint: samples every N seconds, reports characters not on the ground etc.
 const { chromium } = require('playwright'); const { spawn } = require('child_process'); const fs = require('fs');

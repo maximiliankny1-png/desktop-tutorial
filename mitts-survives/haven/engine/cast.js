@@ -53,10 +53,13 @@ function human(c, o) {
   else if (pose === 'jump') { hipY = ANK - LEG + .02; footF = [.08, ANK + .1]; footB = [-.12, ANK + .06]; lean += .1; handF = [.12, -.22]; handB = [-.1, -.2]; }
   else if (pose === 'point') { handF = [.32, .03]; }
   else if (pose === 'hammer') { const k = Math.abs(Math.sin(t * 7.5)); handF = [.27 - k * .06, .15 - k * .32]; handB = [.1, .28]; lean += .04; }
-  else if (pose === 'pump') { const a = t * 5.5; handF = [.25 + Math.cos(a) * .06, .13 + Math.sin(a) * .06]; handB = [.22 + Math.cos(a) * .06, .15 + Math.sin(a) * .06]; lean += .12; }
+  else if (pose === 'pump') { hipY = -.2; hipX = -.06; footF = [.1, ANK]; footB = [-.08, ANK]; lean += .32; const a = t * 5.5; handF = [.22 + Math.cos(a) * .06, .2 + Math.sin(a) * .06]; handB = [.2 + Math.cos(a) * .06, .22 + Math.sin(a) * .06]; }   // squatting at the pump
+  else if (pose === 'pour') { lean += .12; handF = [.3, .02]; handB = [.12, .2]; }
   else if (pose === 'cover') { handF = [.17, -.15]; handB = [.13, -.12]; lean -= .08; headTilt -= .1; }
   else if (pose === 'shush') { handF = [.16, -.12]; lean += .03; }
   else if (pose === 'cough') { lean += .32; handF = [.17, -.08]; hipY += .01; }
+  if (o.reach) { const bx = (o.reach[0] - x) / (s * flip), by = (o.reach[1] - y) / s, dx = bx - hipX, dy = by - hipY, cl = Math.cos(-lean), sl = Math.sin(-lean);
+    const qx = dx * cl - dy * sl, qy = dx * sl + dy * cl; handF = [qx - 0, qy + .3]; handB = [qx - .025, qy + .32]; }
   let bob = 0; if (!moving && !lying && pose !== 'sit') bob = Math.sin(t * 2.2 + (o.seed || 0)) * .003;
   c.save();
   // lying: the standing body turned onto its back (face up), hip at the origin, the back resting on the surface
@@ -105,7 +108,11 @@ function human(c, o) {
       c.beginPath(); c.moveTo(-.17, -.08); c.quadraticCurveTo(-.24, -.07, -.255, -.02); c.quadraticCurveTo(-.21, -.05, -.17, -.03); c.closePath(); c.fill();
       c.fillStyle = 'rgba(255,255,255,.09)'; ell(c, .0, -.17, .08, .018, -.15); c.fill(); }
     if (K === 'okafor') { circ(c, -.12, -.17, .075); fl(c, '#b9b8bf'); c.save(); circ(c, 0, 0, hr); c.clip(); c.fillStyle = '#c9c8d0'; c.fillRect(-.2, -.2, .4, .1); c.restore(); }
-    if (K === 'pell') { c.fillStyle = '#1b1620'; c.beginPath(); c.moveTo(-.18, .12); c.lineTo(-.19, -.04); c.quadraticCurveTo(-.17, -.2, .0, -.2); c.quadraticCurveTo(.17, -.18, .16, -.02); c.quadraticCurveTo(.02, -.09, -.06, -.02); c.lineTo(-.05, .12); c.closePath(); c.fill(); cap(c, .02, -.03, .15, .12, .012, '#6a707a'); circ(c, .16, .12, .02); fl(c, '#3a3f48'); }
+    if (K === 'pell') { // a glossy dark chin-length bob, side part, fringe swept across the forehead; headset over it
+      c.fillStyle = '#231a22'; c.beginPath(); c.moveTo(.13, -.12); c.quadraticCurveTo(.05, -.215, -.08, -.19); c.quadraticCurveTo(-.215, -.14, -.205, .02); c.quadraticCurveTo(-.2, .12, -.15, .175);
+      c.quadraticCurveTo(-.1, .2, -.055, .17); c.quadraticCurveTo(-.085, .09, -.06, .02); c.quadraticCurveTo(-.03, -.06, .04, -.085); c.quadraticCurveTo(.12, -.07, .175, -.035); c.quadraticCurveTo(.18, -.09, .13, -.12); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.16)'; c.lineWidth = .014; c.lineCap = 'round'; c.beginPath(); c.arc(-.05, -.02, .14, -2.4, -1.5); c.stroke(); c.beginPath(); c.moveTo(-.17, .03); c.quadraticCurveTo(-.17, .1, -.13, .15); c.stroke();
+      c.strokeStyle = '#3a3f48'; c.lineWidth = .016; c.beginPath(); c.arc(-.02, .0, .19, -2.2, -.9); c.stroke(); rr(c, -.07, -.025, .06, .075, .02); fl(c, '#3a3f48'); cap(c, -.03, .04, .13, .12, .011, '#6a707a'); circ(c, .14, .12, .019); fl(c, '#2a2e36'); }
     if (o.cloth) { rr(c, -.03, -.13, .19, .07, .03); fl(c, '#e9f0f4'); c.fillStyle = 'rgba(120,170,200,.35)'; c.fillRect(0, -.08, .13, .01); }
     // face
     const f = o.face || {}, lk = f.look || [.5, 0], talk = o.talk || 0, sleepy = f.eye === 'shut' || (o.sleep && !talk);
@@ -117,17 +124,20 @@ function human(c, o) {
       if (sleepy) { c.strokeStyle = '#2a2a30'; c.lineWidth = .014; c.lineCap = 'round'; c.beginPath(); c.arc(.105, .0, .03, .2, Math.PI - .2); c.stroke(); }
       else { const ew = f.eye === 'wide' ? 1.25 : 1, blink = (Math.sin(t * 1.3 + (o.seed || 0)) > .985) ? .15 : 1; c.fillStyle = '#24242c'; ell(c, .105 + lk[0] * .008, .005 + lk[1] * .008, .027 * ew, .042 * ew * blink); c.fill(); c.fillStyle = '#fff'; circ(c, .113 + lk[0] * .008, -.01 + lk[1] * .008, .01 * ew); c.fill();
         if (K === 'theo' && o.sick) { c.fillStyle = L.skin; c.fillRect(.07, -.052, .075, .043); cap(c, .068, -.008, .145, -.012, .012, '#2a2a30'); } }
-      cap(c, .07, -.05 - (f.brow || 0) * .02, .14, -.065 + (f.brow || 0) * .03, .014, '#2a2a30');
+      if (f.eye === 'half' && !sleepy) { c.fillStyle = L.skin; c.fillRect(.07, -.06, .075, .045); cap(c, .072, -.015, .142, -.017, .011, '#2a2a30'); }
+      const tl = f.tilt != null ? f.tilt : (f.brow || 0), ra = f.raise || 0; cap(c, .07, -.052 - ra * .028 - tl * .012, .14, -.064 - ra * .028 + tl * .024, .014, '#2a2a30');
       if (K === 'okafor') { c.strokeStyle = '#3a3a44'; c.lineWidth = .014; circ(c, .105, .0, .06); c.stroke(); cap(c, .045, -.005, -.12, -.03, .012, '#3a3a44'); }
       c.strokeStyle = '#2a2a30'; c.lineWidth = .012; c.lineCap = 'round';
       if (talk > .05 || f.mouth === 'o') { c.fillStyle = '#2a2a30'; ell(c, .13, .085, .016 + talk * .006, .014 + talk * .026 + (f.mouth === 'o' ? .012 : 0)); c.fill(); }
-      else { c.beginPath(); c.moveTo(.1, .09); c.quadraticCurveTo(.13, .09 + (f.mouth === 'smile' ? .022 : f.mouth === 'frown' ? -.02 : 0), .16, .08); c.stroke(); }
+      else if (f.mouth === 'open') { c.fillStyle = '#2a2a30'; ell(c, .13, .088, .022, .03); c.fill(); }
+      else if (f.mouth === 'grin') { c.fillStyle = '#2a2a30'; c.beginPath(); c.moveTo(.095, .075); c.quadraticCurveTo(.13, .13, .165, .068); c.closePath(); c.fill(); }
+      else { c.beginPath(); c.moveTo(.1, .09); c.quadraticCurveTo(.13, .09 + (f.mouth === 'smile' ? .026 : f.mouth === 'frown' ? -.022 : 0), .16, .08); c.stroke(); }
     }
     c.restore();
   });
   torsoFrame(() => { const hnd = arm(handF, L.top, true); if (o.prop) o.prop(c, hnd); });
   // Mrs. Okafor's cane: one piece, a hooked handle in her hand and the tip on the floor (across her lap when she sits)
-  if (o.cane && K === 'okafor' && pose !== 'push' && handPos) {
+  if (o.cane && K === 'okafor' && pose !== 'push' && pose !== 'pour' && handPos) {
     const [hx, hy] = handPos; c.beginPath(); c.lineCap = c.lineJoin = 'round'; c.lineWidth = .028; c.strokeStyle = '#6a4a30';
     if (sitting) { c.moveTo(hx - .3, hy + .03); c.lineTo(hx + .06, hy - .01); c.quadraticCurveTo(hx + .14, hy - .03, hx + .13, hy - .09); }
     else { const tip = [hx + .07, ANK + .035]; c.moveTo(tip[0], tip[1]); c.lineTo(hx + .005, hy - .005); c.quadraticCurveTo(hx - .015, hy - .085, hx + .045, hy - .085); c.quadraticCurveTo(hx + .1, hy - .08, hx + .09, hy - .03); }
@@ -148,12 +158,13 @@ function biscuit(c, o) {
   const tail = (bx, by, up) => { c.beginPath(); c.moveTo(bx, by); c.quadraticCurveTo(bx - .16, by - .02 - up * .1 + wag * .04, bx - .2 + wag * .05, by - up * .26 + wag * .03); c.lineWidth = .07; c.lineCap = 'round'; c.strokeStyle = B2; c.stroke(); };
   const head = (hx, hy, tilt = 0) => { // round head, snout, nose, eye, floppy ear, collar + tag
     c.save(); c.translate(hx, hy); c.rotate(tilt);
-    rr(c, -.1, .06, .2, .07, .03); fl(c, '#d6403f'); circ(c, .0, .17, .032); fl(c, '#e8b94a');                     // collar + "B" tag
     circ(c, 0, 0, .19); fl(c, B); ell(c, .15, .05, .12, .085); fl(c, BL); circ(c, .26, .02, .036); fl(c, '#24242c');
     c.fillStyle = '#24242c'; ell(c, .06, -.04, .028, o.eye === 'wide' ? .05 : .04); c.fill(); c.fillStyle = '#fff'; circ(c, .07, -.055, .011); c.fill();
     if (growl) { cap(c, .14, .1, .22, .095, .014, '#fff'); c.strokeStyle = '#3a2a24'; c.lineWidth = .012; c.beginPath(); c.moveTo(.12, .12); c.lineTo(.25, .11); c.stroke(); }
     else { c.strokeStyle = '#5a3a28'; c.lineWidth = .012; c.lineCap = 'round'; c.beginPath(); c.moveTo(.13, .11); c.quadraticCurveTo(.18, .14, .23, .11); c.stroke(); }
     c.beginPath(); c.moveTo(-.07, -.15); c.quadraticCurveTo(-.2, -.15, -.19, .05); c.quadraticCurveTo(-.17, .14, -.1, .1); c.quadraticCurveTo(-.06, -.02, -.02, -.12); c.closePath(); fl(c, B2);   // floppy ear
+    c.save(); c.translate(-.02, .17); c.rotate(-.35); rr(c, -.15, -.04, .27, .08, .04); fl(c, '#d6403f'); c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(-.15, .015, .27, .02); c.restore();   // red collar
+    circ(c, .03, .245, .042); fl(c, '#e8b94a'); circ(c, .03, .245, .042); c.lineWidth = .01; c.strokeStyle = '#b8892a'; c.stroke(); c.save(); c.translate(.03, .25); c.scale(.01, .01); c.fillStyle = '#8a5a14'; c.font = '700 6px Poppins'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('B', 0, 0); c.restore();   // gold "B" tag
     c.restore();
   };
   if (sit) { // rump on the ground, straight front legs, chest up

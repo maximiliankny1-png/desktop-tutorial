@@ -1,5 +1,5 @@
 // ---------- THE HAVEN engine core: 1920x1080, "Lamplight" style (flat shapes, no outlines, warm key light, soft glows, grain) ----------
-const W = 1920, H = 1080, FPS = 30;
+const W = 1920, H = 1080, FPS = 30, SS = 4 / 3; // logical 1920x1080, rendered at 2560x1440 (SS)
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t;
 const eo = t => 1 - Math.pow(1 - clamp(t), 3), ei = t => Math.pow(clamp(t), 3);
 const eio = t => { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };

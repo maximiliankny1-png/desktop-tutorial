@@ -42,15 +42,36 @@ SETS.basement = {
       // small high window with morning light
       const dw = o.dawn == null ? .8 : o.dawn; rr(c, 1380, 120, 300, 130, 8); fl(c, mix('#2a3048', '#f6d58a', dw)); cap(c, 1530, 120, 1530, 250, 6, '#3a3430');
       c.save(); c.globalCompositeOperation = 'screen'; poly(c, [[1380, 250], [1680, 250], [1330, F], [830, F]]); fl(c, `rgba(255,214,140,${.22 * dw})`); c.restore();
-      // stairs up on the left to the heavy door
-      for (let i = 0; i < 7; i++) { rr(c, -160 + i * 62, F - 62 * (i + 1), 62 * (7 - i) + 70, 62 * (i + 1), 0); fl(c, i % 2 ? '#6c665f' : '#736d66'); }
-      rr(c, -300, F - 560, 200, 500, 6); fl(c, '#4a3a2e'); cap(c, -280, F - 420, -130, F - 420, 10, '#2a2a2e'); cap(c, -280, F - 200, -130, F - 200, 10, '#2a2a2e');
+      // ceiling: joists, a water pipe and a cable, a bare bulb (off) on its cord
+      c.fillStyle = '#3a332d'; c.fillRect(-900, -500, 3900, 470); for (let k = 0; k < 22; k++) { rr(c, -880 + k * 180, -40, 60, 70, 4); fl(c, '#4a4038'); } cap(c, -900, 60, 3000, 60, 22, '#6a6e72'); cap(c, -900, 54, 3000, 54, 5, 'rgba(255,255,255,.15)');
+      for (let k = 0; k < 8; k++) cap(c, -700 + k * 480, 50, -700 + k * 480, 72, 10, '#4a4e52'); c.beginPath(); c.moveTo(-900, 96); for (let x = -900; x < 3000; x += 160) c.quadraticCurveTo(x + 80, 120, x + 160, 96); c.lineWidth = 5; c.strokeStyle = '#1e1e22'; c.stroke();
+      cap(c, 700, 30, 700, 220, 3, '#1e1e22'); rr(c, 686, 220, 28, 22, 4); fl(c, '#3a3a3e'); ell(c, 700, 262, 22, 28); fl(c, 'rgba(230,230,210,.55)');
+      // the staircase up to the street door: seven solid steps with nosings, a stringer, a handrail and balusters
+      const SX = 400, RUN = 62, RISE = 50, NS = 7, LAND = F - NS * RISE;
+      c.fillStyle = '#211c18'; poly(c, [[SX, F], [SX - NS * RUN, LAND], [SX - NS * RUN, F]]); c.fill();
+      for (let i = 0; i < 4; i++) { rr(c, SX - 330 + i * 70, F - 80 - (i % 2) * 40, 64, 80 + (i % 2) * 40, 4); fl(c, '#5a4632'); }   // boxes under the stairs
+      for (let k = 0; k < NS; k++) { const x0 = SX - (k + 1) * RUN, top = F - (k + 1) * RISE; rr(c, x0, top, RUN + 8, RISE, 0); fl(c, k % 2 ? '#6c665f' : '#736d66'); c.fillStyle = '#8a837a'; c.fillRect(x0 - 4, top, RUN + 12, 9); c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(x0, top + 9, RUN + 8, 6); }
+      rr(c, -560, LAND, SX - NS * RUN + 560, 14, 2); fl(c, '#8a837a'); c.fillStyle = '#5e5852'; c.fillRect(-560, LAND + 14, SX - NS * RUN + 560, F - LAND - 14);                                  // landing
+      cap(c, SX + 6, F - 8, SX - NS * RUN - 6, LAND - 8, 18, '#4a3a2e');                                                                                                                         // stringer
+      for (let k = 0; k <= NS; k++) { const bx = SX - k * RUN - 20, by = F - k * RISE; cap(c, bx, by - 6, bx, by - 230, 7, '#3a2e24'); } cap(c, SX - 20, F - 236, SX - NS * RUN - 20, LAND - 236, 12, '#5a4632'); cap(c, SX - NS * RUN - 20, LAND - 236, -520, LAND - 236, 12, '#5a4632');
+      // the heavy door on the landing: planks, iron straps, three bolts, a crossbar in its brackets, the daylight leaking underneath
+      const DX = -330, DW = 230, DT = LAND - 560; rr(c, DX - 26, DT - 26, DW + 52, 586, 6); fl(c, '#3a2e24');
+      rr(c, DX, DT, DW, 560, 4); fl(c, '#6a4a30'); for (let k = 1; k < 5; k++) cap(c, DX + k * DW / 5, DT + 6, DX + k * DW / 5, DT + 554, 3, '#4e3622');
+      for (const yy of [DT + 70, DT + 270, DT + 470]) { rr(c, DX - 8, yy, DW + 8, 22, 4); fl(c, '#2e2e32'); circ(c, DX + 30, yy + 11, 5); fl(c, '#6a6a70'); circ(c, DX + DW - 30, yy + 11, 5); fl(c, '#6a6a70'); }
+      for (const yy of [DT + 160, DT + 330, DT + 400]) { rr(c, DX + DW - 70, yy, 60, 18, 4); fl(c, '#c9a23a'); rr(c, DX + DW - 6, yy - 6, 30, 30, 4); fl(c, '#2e2e32'); }
+      rr(c, DX - 40, DT + 230, DW + 80, 30, 4); fl(c, '#5a4632'); for (const bx of [DX - 50, DX + DW + 10]) { rr(c, bx, DT + 222, 40, 46, 4); fl(c, '#2e2e32'); }
+      circ(c, DX + DW / 2, DT + 120, 9); fl(c, '#1a1a1e'); c.save(); c.globalCompositeOperation = 'screen'; c.fillStyle = `rgba(255,220,150,${.5 * (o.dawn == null ? .8 : o.dawn)})`; c.fillRect(DX, LAND - 6, DW, 6); c.restore(); glow(c, DX + DW / 2, LAND, 220, GL_AMBER, .18 * (o.dawn == null ? .8 : o.dawn));
+      // fuse box, calendar with crossed-off days, a coat on a hook
+      rr(c, 520, 330, 120, 160, 6); fl(c, '#7a8088'); rr(c, 532, 342, 96, 136, 4); fl(c, '#6a7078'); cap(c, 580, 490, 580, 900, 6, '#2a2a2e');
+      rr(c, 820, 360, 170, 210, 4); fl(c, '#e9e2d0'); rr(c, 820, 360, 170, 46, 4); fl(c, '#c94b3b'); for (let r = 0; r < 4; r++) for (let k = 0; k < 6; k++) { const cx2 = 836 + k * 26, cy2 = 424 + r * 36; cap(c, cx2, cy2, cx2 + 16, cy2 + 16, 3, '#6a3a30'); cap(c, cx2 + 16, cy2, cx2, cy2 + 16, 3, '#6a3a30'); }
+      circ(c, 1290, 380, 8); fl(c, '#2e2e32'); c.beginPath(); c.moveTo(1290, 380); c.quadraticCurveTo(1230, 470, 1250, 620); c.lineTo(1340, 620); c.quadraticCurveTo(1350, 470, 1290, 380); fl(c, '#4a5a6a');
       // shelves of supplies
       rr(c, 1700, F - 640, 560, 640, 6); fl(c, '#6b4a30'); for (let r = 1; r < 4; r++) cap(c, 1700, F - 640 + r * 160, 2260, F - 640 + r * 160, 12, '#4a3220');
       const R = rng(6); for (let r = 0; r < 4; r++) for (let q = 0; q < 8; q++) { const cx = 1720 + q * 66; rr(c, cx, F - 640 + r * 160 + 70, 50, 84, 8); fl(c, ['#c94b3b', '#e0b13a', '#4f86c6', '#6a8f4f'][(q + r + (R() < .3 ? 1 : 0)) % 4]); }
       for (let i = 0; i < 6; i++) { rr(c, 1000 + i * 54, F - 170, 46, 170, 10); fl(c, i % 2 ? '#7fb2c6' : '#9cc6d6'); rr(c, 1010 + i * 54, F - 190, 26, 24, 4); fl(c, '#5d8ea2'); }
       c.fillStyle = '#3e3834'; c.fillRect(-900, F, 3900, 400); cap(c, -900, F, 3000, F, 5, '#2e2a27');
       for (let i = 0; i < 12; i++) { c.fillStyle = 'rgba(0,0,0,.14)'; c.fillRect(-900, F + 20 + i * 36 + i * i * 2, 3900, 3); }
+      rr(c, 480, F + 6, 1300, 60, 20); fl(c, '#6a3a34'); c.strokeStyle = '#8a5a3a'; c.lineWidth = 4; rr(c, 500, F + 14, 1260, 44, 16); c.stroke();
       // blankets
       rr(c, 560, F - 22, 330, 24, 12); fl(c, '#7a8c68'); rr(c, 1380, F - 20, 330, 22, 11); fl(c, '#8a6a58');
       // lantern
@@ -95,15 +116,21 @@ SETS.street = {
         const mx = 1560; ell(c, mx, G + 4, 175, 16); fl(c, 'rgba(0,0,0,.2)'); cap(c, mx, G, mx, G - 40, 16, '#4a5056'); rr(c, mx - 170, G - 64, 340, 26, 12); fl(c, '#3d7ab8'); rr(c, mx - 170, G - 64, 340, 9, 5); fl(c, '#5a9ad0');
         for (const hx of [-120, -40, 40, 120]) { c.beginPath(); c.moveTo(mx + hx - 18, G - 64); c.lineTo(mx + hx - 18, G - 130); c.quadraticCurveTo(mx + hx, G - 150, mx + hx + 18, G - 130); c.lineTo(mx + hx + 18, G - 64); c.lineWidth = 7; c.strokeStyle = hx < 0 ? '#c8412d' : '#e0b13a'; c.stroke(); }
       }
-      if (o.arrow) { const ax = 2860, ay = G - 600; c.save(); c.translate(ax, ay); c.rotate(-.03); c.fillStyle = '#f2c230'; poly(c, [[-170, -30], [60, -30], [60, -80], [170, 0], [60, 80], [60, 30], [-170, 30]], '#f2c230'); c.restore();
-        label(c, 'HAVEN', ax - 20, ay + 120, 64, '#f2c230', 'center'); c.save(); c.translate(ax + 150, ay + 120); c.fillStyle = '#e8483f'; c.beginPath(); c.moveTo(0, 20); c.bezierCurveTo(-40, -10, -20, -40, 0, -18); c.bezierCurveTo(20, -40, 40, -10, 0, 20); c.fill(); c.restore(); }
-      if (o.ruinX != null) { const rx = o.ruinX, dk = G - 470;
-        c.fillStyle = '#0d0f11'; c.fillRect(rx + 140, dk + 40, 1700, G - dk - 40); vgrad(c, rx + 140, dk + 40, 900, G - dk - 40, [[0, 'rgba(40,44,46,.6)'], [1, 'rgba(10,12,14,0)']]);
-        rr(c, rx + 300, dk - 80, 1600, 120, 6); fl(c, '#8e9289'); c.fillStyle = 'rgba(0,0,0,.15)'; c.fillRect(rx + 300, dk + 10, 1600, 30); for (let i = 0; i < 8; i++) cap(c, rx + 330 + i * 200, dk - 80, rx + 330 + i * 200, dk - 120, 6, '#5a5e5a');
-        poly(c, [[rx + 310, dk - 80], [rx + 300, dk + 40], [rx - 120, G + 40], [rx - 260, G + 40]], '#7d8178'); poly(c, [[rx - 260, G + 40], [rx - 120, G + 40], [rx - 140, G + 10], [rx - 300, G + 20]], '#6a6d66');
-        for (const px of [rx + 160, rx + 900, rx + 1600]) { rr(c, px, dk + 40, 90, G - dk - 40, 4); fl(c, '#6f736c'); c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(px + 60, dk + 40, 30, G - dk - 40); }
-        for (let i = 0; i < 6; i++) cap(c, rx + 150 + i * 60, dk + 40, rx + 140 + i * 66, dk + 120 + (i % 3) * 40, 5, '#3a3c3a');
-        for (let i = 0; i < 6; i++) { ell(c, rx + 380 + i * 260, dk - 82, 40, 12); fl(c, '#5f9a46'); } }
+      if (o.arrow) { // painted high on a clean stretch of wall, well above everyone's heads
+        const ax = 2840, ay = G - 860; rr(c, ax - 300, ay - 140, 600, 330, 10); fl(c, mix('#8d9c97', '#76666e', amb)); c.fillStyle = 'rgba(0,0,0,.06)'; for (let k = 0; k < 6; k++) c.fillRect(ax - 300, ay - 140 + k * 55, 600, 3);
+        c.save(); c.translate(ax, ay); c.rotate(-.03); poly(c, [[-200, -34], [70, -34], [70, -90], [200, 0], [70, 90], [70, 34], [-200, 34]], '#f2c230'); c.restore();
+        label(c, 'HAVEN', ax - 30, ay + 140, 76, '#f2c230', 'center'); c.save(); c.translate(ax + 160, ay + 138); c.scale(1.3, 1.3); c.fillStyle = '#e8483f'; c.beginPath(); c.moveTo(0, 20); c.bezierCurveTo(-40, -10, -20, -40, 0, -18); c.bezierCurveTo(20, -40, 40, -10, 0, 20); c.fill(); c.restore();
+        for (let k = 0; k < 5; k++) cap(c, ax - 150 + k * 70, ay + 40, ax - 150 + k * 70, ay + 60 + (k % 3) * 22, 5, 'rgba(242,194,48,.7)'); }
+      if (o.ruinX != null) { // a collapsed elevated highway: a deck high above the street on big columns, one span fallen as a ramp, the dark underneath
+        const rx = o.ruinX, dk = G - 800, D = 150;
+        c.fillStyle = '#0d0f11'; c.fillRect(rx + 140, dk + D, 2400, G - dk - D); vgrad(c, rx + 140, dk + D, 900, G - dk - D, [[0, 'rgba(40,44,46,.55)'], [1, 'rgba(10,12,14,0)']]);
+        rr(c, rx + 260, dk, 2400, D, 6); fl(c, '#8e9289'); c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(rx + 260, dk + D - 40, 2400, 40); c.fillStyle = 'rgba(255,255,255,.12)'; c.fillRect(rx + 260, dk, 2400, 12);
+        for (let i = 0; i < 12; i++) cap(c, rx + 290 + i * 200, dk, rx + 290 + i * 200, dk - 50, 7, '#5a5e5a'); cap(c, rx + 260, dk - 46, rx + 2660, dk - 46, 8, '#5a5e5a');
+        rr(c, rx + 520, dk - 120, 280, 70, 8); fl(c, '#2f7a4a'); label(c, 'I-90  EAST', rx + 660, dk - 85, 34, '#f4f2ea', 'center'); cap(c, rx + 560, dk - 50, rx + 560, dk, 6, '#4a4e4a'); cap(c, rx + 760, dk - 50, rx + 760, dk, 6, '#4a4e4a');
+        poly(c, [[rx + 270, dk], [rx + 260, dk + D], [rx - 160, G + 40], [rx - 330, G + 40]], '#7d8178'); poly(c, [[rx - 330, G + 40], [rx - 160, G + 40], [rx - 190, G + 6], [rx - 380, G + 18]], '#6a6d66');
+        for (let i = 0; i < 7; i++) cap(c, rx + 270 - i * 4, dk + D, rx + 250 - i * 60, dk + D + 80 + (i % 3) * 50, 5, '#3a3c3a');
+        for (const px of [rx + 200, rx + 1000, rx + 1800]) { rr(c, px, dk + D, 130, G - dk - D, 6); fl(c, '#6f736c'); c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(px + 90, dk + D, 40, G - dk - D); rr(c, px - 30, dk + D - 4, 190, 40, 6); fl(c, '#7d8178'); }
+        for (let i = 0; i < 8; i++) { ell(c, rx + 400 + i * 280, dk - 6, 46, 14); fl(c, '#5f9a46'); } for (let i = 0; i < 5; i++) cap(c, rx + 420 + i * 430, dk + D, rx + 430 + i * 430, dk + D + 120 + (i % 2) * 90, 6, '#4a7a3a'); }
     });
     if (tod === 'day') { layer(c, cam, 1, () => sunShafts(c, .1, 6, -300, 5600, 880)); }
   },
@@ -128,12 +155,12 @@ SETS.underpass = {
     const dark = o.dark || 0, alert = o.alert || 0, G = 860;
     layer(c, cam, 0, () => { c.fillStyle = '#16191c'; c.fillRect(0, 0, W, H); });
     layer(c, cam, 1, () => {
-      vgrad(c, UP_IN, 0, UP_OUT - UP_IN, G, [[0, '#2a2e31'], [1, '#3b4044']]); c.fillStyle = '#34383b'; c.fillRect(UP_IN, G, UP_OUT - UP_IN, 400);
-      c.fillStyle = '#1d2023'; c.fillRect(UP_IN, 0, UP_OUT - UP_IN, 150); for (let i = 0; i < 8; i++) { c.fillStyle = '#23272a'; c.fillRect(300 + i * 560, 140, 90, G - 140); c.fillStyle = 'rgba(255,255,255,.05)'; c.fillRect(300 + i * 560, 140, 14, G - 140); }
+      const BK = G - 110; vgrad(c, UP_IN, 0, UP_OUT - UP_IN, BK, [[0, '#2a2e31'], [1, '#3b4044']]); vgrad(c, UP_IN, BK, UP_OUT - UP_IN, 520, [[0, '#2c3033'], [.3, '#34383b'], [1, '#3a3e41']]); cap(c, UP_IN, BK, UP_OUT, BK, 4, '#202326');
+      c.fillStyle = '#1d2023'; c.fillRect(UP_IN, 0, UP_OUT - UP_IN, 150); for (let i = 0; i < 8; i++) { c.fillStyle = '#23272a'; c.fillRect(300 + i * 560, 140, 90, BK - 140); c.fillStyle = 'rgba(255,255,255,.05)'; c.fillRect(300 + i * 560, 140, 14, BK - 140); }
       const R = rng(12); for (let i = 0; i < 30; i++) { c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 3; c.beginPath(); let cx = 100 + R() * 4200, cy = 150; c.moveTo(cx, cy); for (let k = 0; k < 6; k++) { cx += (R() - .5) * 50; cy += 90; c.lineTo(cx, cy); } c.stroke(); }
       for (let i = 0; i < 12; i++) cap(c, 120 + i * 360, 150, 160 + i * 360, 230 + (i % 3) * 60, 5, '#111');
       // sleepers along the back wall, in the shade between the shafts
-      const Rs = rng(77); for (let i = 0; i < 46; i++) { const sx = 250 + Rs() * 3950, near = UP_SHAFTS.some(u => Math.abs(sx - u) < 190); if (near) continue; paleFig(c, { x: sx, y: G + 10 + Rs() * 20, s: 500, pose: alert > .5 && Rs() < alert ? 'stand' : 'sit', shade: true, seed: i, flip: Rs() < .5 ? -1 : 1, t, sleep: alert < .3, ph: 0 }); }
+      const Rs = rng(77); for (let i = 0; i < 46; i++) { const sx = 250 + Rs() * 3950, near = UP_SHAFTS.some(u => Math.abs(sx - u) < 190); if (near) continue; paleFig(c, { x: sx, y: BK + 22 + Rs() * 16, s: 360, pose: alert > .5 && Rs() < alert ? 'stand' : 'sit', shade: true, seed: i, flip: Rs() < .5 ? -1 : 1, t, sleep: alert < .3, ph: 0 }); }
       for (const [cx2, col, f, sd] of [[800, '#5a6a50', 1, 5], [2300, '#6a5a50', -1, 6], [3900, '#4a5a6a', 1, 7]]) wreck(c, cx2, G + 60, 410, col, f, sd);
       if (dark < 1) { c.save(); c.globalCompositeOperation = 'screen'; for (const u of UP_SHAFTS) { const g = c.createLinearGradient(u, 140, u - 120, G); g.addColorStop(0, `rgba(255,222,150,${.5 * (1 - dark)})`); g.addColorStop(1, `rgba(255,222,150,${.22 * (1 - dark)})`); c.fillStyle = g; poly(c, [[u - 50, 140], [u + 50, 140], [u + 80, G], [u - 150, G]]); c.fill(); ell(c, u - 35, G + 8, 120, 16); c.fillStyle = `rgba(255,236,190,${.55 * (1 - dark)})`; c.fill(); } c.restore(); }
       if (dark > 0) { c.fillStyle = `rgba(6,8,12,${.55 * dark})`; c.fillRect(UP_IN, 0, UP_OUT - UP_IN, 1200); }
@@ -145,6 +172,7 @@ SETS.underpass = {
     });
   },
 };
+const DEPOT_CRANK = [1770, 750, 40];
 // ===== DEPOT: Pier Road fuel tanks by the water; o.sun 0..1 = how long the shadows are; o.crank (pump turning), o.clang (seconds since the tank was hit) =====
 function fuelTank(c, tx, th, G, warm, n, seed) {
   const tw = 520, R = rng(seed);
@@ -158,7 +186,7 @@ function fuelTank(c, tx, th, G, warm, n, seed) {
   rr(c, tx - tw / 2 + 40, G - 70, 70, 70, 6); fl(c, '#5a5e64'); circ(c, tx - tw / 2 + 75, G - 95, 26); c.lineWidth = 6; c.strokeStyle = '#c8412d'; c.stroke(); cap(c, tx - tw / 2 + 49, G - 95, tx - tw / 2 + 101, G - 95, 5, '#c8412d');
 }
 SETS.depot = {
-  cx: 960, ground: () => 880, spots: { shadows: [[1250, 760], [2150, 760]], reveal: [1700, 740] },
+  cx: 960, ground: () => 880, spots: { shadows: [[1180, 760], [2100, 760]], reveal: [1700, 740] },
   draw(c, t, cam, o) {
     const sun = o.sun || 0, warm = .25 + sun * .5, G = 880;
     layer(c, cam, 0, () => { vgrad(c, 0, 0, W, H, [[0, mix('#c3cfd0', '#5a4a72', warm * .6)], [.65, mix('#e2e6dc', '#e98a52', warm)], [1, mix('#eceee2', '#f6b46a', warm)]]); glow(c, 400 + sun * 160, 760 - sun * 80, 560, GL_AMBER, .35 + sun * .35); });
@@ -185,11 +213,14 @@ SETS.depot = {
       cap(c, 300, G - 40, 5200, G - 40, 22, '#6a6e74'); cap(c, 300, G - 46, 5200, G - 46, 5, 'rgba(255,255,255,.18)'); for (const [tx] of tanks) { cap(c, tx - 200, G - 40, tx - 200, G - 110, 22, '#6a6e74'); circ(c, tx - 200, G - 40, 22); fl(c, '#5a5e64'); }
       tanks.forEach(([tx, th], i) => fuelTank(c, tx, th, G, warm, i + 1, i + 3));
       tanks.forEach(([tx, th]) => { const tw = 520, sl = 360 + sun * 1100; c.save(); c.globalAlpha = .55; poly(c, [[tx - tw / 2, G], [tx + tw / 2, G], [tx + tw / 2 + sl, G + 90], [tx - tw / 2 + sl, G + 90]], '#1a1a22'); c.restore(); });
-      for (const sx of [1250, 2150, 3050, 3950]) for (let k = 0; k < 3; k++) paleFig(c, { x: sx + k * 85 + 20, y: G - 8 + k * 4, s: 430, pose: 'sit', shade: true, seed: k + sx, sleep: true, t, flip: k % 2 ? -1 : 1, headTilt: .55 });
+      // the sleepers: curled up deep in the tank shadows, further back than the road, so smaller (heads lift one by one as the cart squeals)
+      for (const sx of [1080, 2000, 2950, 3800, 4650]) for (let k = 0; k < 4; k++) { const id = sx / 10 + k, up = o.wake != null && (id * 7 % 10) / 10 < o.wake;
+        paleFig(c, { x: sx + k * 64 + 20, y: G - 52 + (k % 2) * 6, s: 330, pose: 'sit', shade: true, seed: k + sx, sleep: !up, t, flip: o.turn ? 1 : k % 2 ? -1 : 1, headTilt: up ? -.1 : .55 }); }
       // pump station with a crank, and the drum with the red cap
       rr(c, 1760, G - 230, 240, 230, 10); fl(c, '#5d7186'); rr(c, 1790, G - 200, 110, 70, 6); fl(c, '#22282e'); label(c, 'FUEL', 1845, G - 166, 30, '#f2c230', 'center'); c.fillStyle = 'rgba(0,0,0,.2)'; c.fillRect(1760, G - 40, 240, 40);
-      cap(c, 2000, G - 120, 2080, G - 120, 12, '#3a3a40'); cap(c, 2080, G - 120, 2080, G - 20, 8, '#2b2b32');                                                   // hose
-      const ca = o.crank != null ? o.crank : .5; circ(c, 1770, G - 130, 18); fl(c, '#3a3a40'); cap(c, 1770, G - 130, 1770 + Math.cos(ca) * 60, G - 130 + Math.sin(ca) * 60, 10, '#3a3a40'); circ(c, 1770 + Math.cos(ca) * 60, G - 130 + Math.sin(ca) * 60, 12); fl(c, '#c8412d');
+      c.beginPath(); c.moveTo(2000, G - 120); c.quadraticCurveTo(2160, G - 150, 2250, G - 80); c.lineWidth = 12; c.strokeStyle = '#2b2b32'; c.stroke();                         // hose to the cart
+      const [kx, ky, kr] = DEPOT_CRANK, ca = o.crank != null ? o.crank : .5; circ(c, kx, ky, 16); fl(c, '#3a3a40'); cap(c, kx, ky, kx + Math.cos(ca) * kr, ky + Math.sin(ca) * kr, 10, '#3a3a40'); circ(c, kx + Math.cos(ca) * kr, ky + Math.sin(ca) * kr, 11); fl(c, '#c8412d');
+      if (o.oil > 0) { c.save(); c.globalCompositeOperation = 'screen'; ell(c, kx, ky, 26, 10); c.fillStyle = `rgba(255,220,120,${.35 * o.oil})`; c.fill(); c.restore(); }
       rr(c, 2100, G - 180, 90, 180, 14); fl(c, '#3d6a8a'); for (const yy of [G - 140, G - 60]) cap(c, 2100, yy, 2190, yy, 6, 'rgba(0,0,0,.2)'); rr(c, 2120, G - 196, 50, 20, 8); fl(c, '#d6403f');
       rr(c, 160, G - 330, 300, 90, 8); fl(c, '#e9e4d2'); label(c, 'PIER RD', 310, G - 300, 40, '#2a3a5a', 'center'); label(c, 'FUEL DEPOT', 310, G - 262, 28, '#b8412d', 'center'); cap(c, 200, G, 200, G - 240, 10, '#5a5e64'); cap(c, 420, G, 420, G - 240, 10, '#5a5e64');
       for (let i = 0; i < 12; i++) weeds(c, -900 + i * 520 + (i * 53 % 200), G + 6, .8, i);

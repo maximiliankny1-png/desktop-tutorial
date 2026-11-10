@@ -54,7 +54,7 @@ const CARDS = {
 };
 function drawCard(c, name, p, dur) {
   const k = bo(p / .4), out = clamp((dur - p) / .3);
-  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = `rgba(8,10,20,${.45 * Math.min(clamp(p / .3), out)})`; c.fillRect(0, 0, W, H);
+  c.save(); c.setTransform(SS, 0, 0, SS, 0, 0); c.fillStyle = `rgba(8,10,20,${.45 * Math.min(clamp(p / .3), out)})`; c.fillRect(0, 0, W, H);
   c.translate(960, 480 + (1 - clamp(k)) * 220); const sc = (.9 + .1 * clamp(k)) * (.9 + .1 * out); c.scale(sc, sc); c.globalAlpha = Math.min(1, clamp(p / .2) * out);
   c.translate(-680, -360); c.fillStyle = 'rgba(0,0,0,.3)'; rr(c, 10, 18, 1360, 720, 40); c.fill(); rr(c, 0, 0, 1360, 720, 40); fl(c, CREAM);
   const R = rng(2); for (let i = 0; i < 260; i++) { c.fillStyle = `rgba(120,90,50,${R() * .05})`; c.fillRect(R() * 1360, R() * 720, 2, 2); }
@@ -62,11 +62,39 @@ function drawCard(c, name, p, dur) {
 }
 // ---------- inserts: full-frame close-ups ----------
 function drawInsert(c, name, lt, t, o) {
-  c.setTransform(1, 0, 0, 1, 0, 0); vgrad(c, 0, 0, W, H, [[0, o.top || '#2a2f3e'], [1, o.bot || '#14171f']]); const R = rng(8); for (let i = 0; i < 60; i++) { c.fillStyle = 'rgba(255,255,255,.04)'; circ(c, R() * W, R() * H, 6 + R() * 30); c.fill(); }
-  const z = 1 + lt * .025; c.save(); c.translate(960, 540); c.scale(z, z); c.translate(-960, -540);
+  c.setTransform(SS, 0, 0, SS, 0, 0); vgrad(c, 0, 0, W, H, [[0, o.top || '#2a2f3e'], [1, o.bot || '#14171f']]); const R = rng(8); for (let i = 0; i < 60; i++) { c.fillStyle = 'rgba(255,255,255,.04)'; circ(c, R() * W, R() * H, 6 + R() * 30); c.fill(); }
+  const z = 1; c.save(); c.translate(960, 540); c.scale(z, z); c.translate(-960, -540);
   if (name === 'radio') { const x = 560, y = 250; rr(c, x, y, 800, 520, 40); fl(c, '#4a5a6a'); rr(c, x + 40, y + 50, 720, 300, 24); fl(c, '#1d2630'); for (let i = 0; i < 28; i++) { const hgt = 30 + Math.abs(Math.sin(t * 6 + i * .7)) * 200 * (o.active ? 1 : .15); c.fillStyle = '#5be89a'; c.fillRect(x + 70 + i * 24, y + 340 - hgt, 16, hgt - 10); }
     circ(c, x + 150, y + 430, 44); fl(c, '#d9dce0'); cap(c, x + 150, y + 430, x + 168, y + 400, 6, '#d6403f'); circ(c, x + 280, y + 430, 44); fl(c, '#d9dce0'); cap(c, x + 280, y + 430, x + 262, y + 396, 6, '#d6403f'); rr(c, x + 540, y + 400, 190, 60, 12); fl(c, '#2a3038'); circ(c, x + 700, y + 430, 10); fl(c, Math.floor(t * 3) % 2 ? '#ff5a4a' : '#5a1a14');
     cap(c, x + 700, y, x + 800, y - 220, 12, '#9aa0a6'); for (let i = 0; i < 4; i++) { c.strokeStyle = `rgba(120,255,190,${.5 - i * .1})`; c.lineWidth = 6; c.beginPath(); c.arc(x + 810, y - 230, 40 + ((t * 80 + i * 40) % 160), -1.2, .6); c.stroke(); } glow(c, x + 400, y + 200, 700, 'rgba(90,255,160,A)', .22); }
+  else if (name === 'backpack') { // Mitts's backpack, flap open on the basement floor, the old police walkie-talkie sticking out of it
+    vgrad(c, 0, 640, W, 440, [[0, '#4a4038'], [1, '#2e2722']]); c.fillStyle = 'rgba(0,0,0,.25)'; ell(c, 900, 900, 560, 60); c.fill();
+    rr(c, 470, 430, 860, 480, 90); fl(c, '#8a5a34'); rr(c, 470, 430, 860, 120, 60); fl(c, '#7a4e2c'); rr(c, 600, 640, 600, 200, 40); fl(c, '#7a4e2c'); cap(c, 640, 700, 1160, 700, 8, '#5a3820');
+    for (const bx of [560, 1220]) { rr(c, bx, 520, 40, 330, 18); fl(c, '#6a4326'); } rr(c, 820, 760, 160, 40, 10); fl(c, '#c0a060');
+    c.save(); c.translate(1050, 470); c.rotate(.18); // the walkie-talkie
+    cap(c, 70, -40, 110, -330, 22, '#2a2a2e'); circ(c, 110, -335, 16); fl(c, '#3a3a40');
+    rr(c, -40, -60, 220, 400, 34); fl(c, '#2c2f34'); rr(c, -40, -60, 40, 400, 20); fl(c, '#3a3e44');
+    rr(c, 0, 0, 150, 90, 12); fl(c, '#0e2a1e'); c.fillStyle = '#5be89a'; c.font = '700 34px Poppins'; c.textAlign = 'center'; c.fillText('CH 9', 75, 58);
+    for (let r = 0; r < 5; r++) for (let k = 0; k < 6; k++) { circ(c, 15 + k * 24, 130 + r * 26, 7); fl(c, '#1a1c20'); }
+    circ(c, 140, -30, 12); fl(c, Math.floor(t * 3) % 2 ? '#ff5a4a' : '#5a1a14'); rr(c, -60, 40, 24, 110, 8); fl(c, '#1a1c20');
+    c.restore();
+    for (let i = 0; i < 4; i++) { c.strokeStyle = `rgba(120,255,190,${.55 - i * .12})`; c.lineWidth = 7; c.beginPath(); c.arc(1180, 160, 50 + ((t * 90 + i * 45) % 180), -1.4, .2); c.stroke(); }
+    c.save(); c.translate(400, 860); c.rotate(-.3); c.beginPath(); c.moveTo(-90, -50); c.quadraticCurveTo(70, -80, 90, 0); c.quadraticCurveTo(90, 70, -90, 60); c.closePath(); fl(c, '#f2c230'); rr(c, -120, -54, 44, 118, 12); fl(c, '#d9a920'); c.restore();
+    glow(c, 1150, 520, 600, 'rgba(90,255,160,A)', .18); glow(c, 900, 600, 900, GL_AMBER, .15); }
+  else if (name === 'bigradio') { // Haven's base station on Pell's desk: a big rack transceiver, frequency dial, VU meters, desk microphone
+    vgrad(c, 0, 760, W, 320, [[0, '#3a2e24'], [1, '#2a2019']]);
+    rr(c, 240, 260, 1180, 520, 26); fl(c, '#b8bcc0'); rr(c, 240, 260, 1180, 40, 20); fl(c, '#d4d8dc'); rr(c, 270, 300, 1120, 450, 16); fl(c, '#9ea3a8');
+    rr(c, 310, 330, 560, 170, 14); fl(c, '#201a12'); const fq = (147.3 + Math.sin(t * .7) * .02).toFixed(3); c.fillStyle = '#ffb347'; c.font = '700 110px Poppins'; c.textAlign = 'center'; c.fillText(fq, 590, 455); glow(c, 590, 415, 360, GL_AMBER, .25);
+    for (let m = 0; m < 2; m++) { const mx = 930 + m * 230; rr(c, mx, 330, 200, 170, 12); fl(c, '#f4e2b0'); c.strokeStyle = '#3a3020'; c.lineWidth = 4; c.beginPath(); c.arc(mx + 100, 480, 110, -2.5, -.64); c.stroke(); for (let k = 0; k < 7; k++) { const a = -2.5 + k * .31; cap(c, mx + 100 + Math.cos(a) * 100, 480 + Math.sin(a) * 100, mx + 100 + Math.cos(a) * 116, 480 + Math.sin(a) * 116, 3, k > 4 ? '#d6403f' : '#3a3020'); }
+      const v = -2.4 + (.6 + .5 * Math.abs(Math.sin(t * (5 + m * 2.3)))) * 1.2; cap(c, mx + 100, 480, mx + 100 + Math.cos(v) * 100, 480 + Math.sin(v) * 100, 5, '#c0392b'); c.fillStyle = '#3a3020'; c.font = '700 22px Poppins'; c.fillText('VU', mx + 100, 365); }
+    circ(c, 470, 640, 80); fl(c, '#2a2d32'); circ(c, 470, 640, 64); fl(c, '#3e4248'); const da = t * .4; cap(c, 470, 640, 470 + Math.cos(da) * 56, 640 + Math.sin(da) * 56, 8, '#e9e9e4');
+    for (let k = 0; k < 5; k++) { circ(c, 640 + k * 110, 640, 34); fl(c, '#2a2d32'); cap(c, 640 + k * 110, 640, 640 + k * 110 + Math.cos(k * 1.3) * 24, 640 + Math.sin(k * 1.3) * 24, 5, '#e9e9e4'); }
+    for (let k = 0; k < 4; k++) { circ(c, 1230 + (k % 2) * 70, 600 + Math.floor(k / 2) * 80, 14); fl(c, k === 0 ? (Math.floor(t * 2) % 2 ? '#5be89a' : '#1a4a2a') : '#5a1a14'); }
+    rr(c, 300, 520, 300, 40, 8); fl(c, '#202428'); c.fillStyle = '#c8ccd0'; c.font = '700 26px Poppins'; c.fillText('HAVEN BASE', 450, 549);
+    cap(c, 1600, 900, 1600, 640, 14, '#2a2a30'); cap(c, 1600, 640, 1520, 520, 10, '#2a2a30'); rr(c, 1460, 440, 110, 150, 50); fl(c, '#3a3d44'); for (let k = 0; k < 6; k++) cap(c, 1474, 470 + k * 20, 1556, 470 + k * 20, 4, '#55595f'); ell(c, 1600, 905, 120, 22); fl(c, '#2a2a30');
+    c.lineWidth = 22; c.strokeStyle = '#1e2026'; c.beginPath(); c.arc(1680, 820, 130, 3.4, 6.0); c.stroke(); ell(c, 1560, 860, 50, 34); fl(c, '#1e2026'); ell(c, 1800, 860, 50, 34); fl(c, '#1e2026');
+    glow(c, 820, 500, 900, GL_AMBER, .14); }
+  else if (name === 'earlier') { c.fillStyle = '#000'; c.fillRect(-200, -200, W + 400, H + 400); const txt = 'ELEVEN HOURS EARLIER', n = Math.floor(clamp(lt / .9) * txt.length); label(c, txt.slice(0, n), 960, 540, 96, '#f4f2ea', 'center'); if (n < txt.length && Math.floor(t * 4) % 2) { c.fillStyle = '#f4f2ea'; c.fillRect(960, 500, 0, 0); } }
   else if (name === 'hand') { c.translate(960, 560); rr(c, -620, -90, 900, 180, 90); fl(c, '#e8cfa8'); rr(c, -620, -90, 900, 50, 25); fl(c, '#f2dcba'); rr(c, 20, -130, 320, 260, 70); fl(c, '#f4f0e6'); for (let i = 0; i < 8; i++) cap(c, 40, -100 + i * 32, 330, -100 + i * 32, 4, '#d9d2c2'); circ(c, 200, 10, 38); fl(c, '#c4423f');
     const k = clamp(lt / 2.2); for (let i = 0; i < 7; i++) { c.beginPath(); c.moveTo(10, -70 + i * 22); c.quadraticCurveTo(-120 - k * 160, -70 + i * 22 + Math.sin(i) * 26, -20 - k * (260 + i * 60), -60 + i * 22 + Math.sin(i * 2) * 18); c.lineWidth = 10; c.strokeStyle = '#d6403f'; c.lineCap = 'round'; c.stroke(); } glow(c, 160, 0, 500, GL_RED, .18); }
   else if (name === 'hands') { c.fillStyle = '#e8ecea'; c.fillRect(1180, 0, 740, 1080); c.fillStyle = '#9aa0a0'; c.fillRect(1180, 880, 740, 200); c.fillStyle = '#07090b'; c.fillRect(0, 0, 1180, 1080); c.fillStyle = '#3a4646'; c.fillRect(1150, 0, 60, 1080);
