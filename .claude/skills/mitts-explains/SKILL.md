@@ -14,6 +14,12 @@ The user's two reference videos (6 Nov 2026) define this format: **Ref A**, a fl
 - A new visual beat every 0.5-1.5 s, synced to the words. Nothing static: idle motion, drifting particles, slow camera drift.
 - **Mitts doesn't need to be in every frame.** Mix shots of Mitts (framed BIG) with full-screen infographic shots (`fsFrame`) of the object being explained.
 
+**Get the illustrations RIGHT (user, 10 Nov: "minor errors like these scream AI!!")**
+- Cartoon style is not an excuse to be unrealistic. Draw real things correctly: real shapes, real proportions, real positions, real motion.
+- Things that belong together move together: if the Earth spins, its coastlines AND its plate boundaries AND any markers on it rotate on the same projection (ep2: plates were drawn fixed on a spinning globe; rejected). Arrows sit ON the object they describe and follow it.
+- Use real data where it exists: the globe uses real coastlines (Natural Earth 110m) and real plate boundaries (PB2002) in an orthographic projection with hemisphere clipping (`ep2_earthquakes/geo.js`, `earth()`/`ortho()`/`earthPt()` in its shots.js). Cutaways are to scale (Earth: crust thin, outer core ~55%, inner core ~19% of the radius). Places sit at their real coordinates (Japan at 138E 36N).
+- Before rendering, check every diagram for physical sense: directions of motion, what's attached to what, scale, what should rotate/move with what, nothing floating or sliding that shouldn't.
+
 **Look**
 - **Art:** NOT the stick figure. Flat-vector Mitts with a real body and face (`mitts_vector.js`, Ref A construction), Ref B polish (gradients, glossy highlights, soft glow, sparkles). No black ink outlines; thin outlines in a darker shade of the fill.
 - **Stage:** the **sunset** theme (`window.THEME = "sunset"` in the episode's index.html; others: space, cream, sky, ocean, mint). Rejected: the very pale white stage.

@@ -49,26 +49,50 @@ function underground(c, t, o = {}) {
   if (o.crack > 0) { c.save(); c.lineWidth = 18; c.strokeStyle = '#FFD86B'; c.shadowColor = '#FF8A2A'; c.shadowBlur = 30; c.lineJoin = 'round'; c.beginPath(); const fx = o.fx || 560; const pts = []; for (let i = 0; i <= 10; i++) pts.push([fx + (i % 2 ? 40 : -40), top + 1300 - i * 130]); const n = Math.max(2, Math.ceil(pts.length * clamp(o.crack))); pts.slice(0, n).forEach(([x, yy], i) => i ? c.lineTo(x, yy) : c.moveTo(x, yy)); c.stroke(); c.restore(); }
 }
 // ================= props =================
+// ---- a REAL globe (user, 10 Nov: "get it right... make the borders of the plates rotate with it") ----
+// orthographic projection of real coastlines (LAND) and real plate boundaries (PLATES), both rotating together with the planet
+const D2R = Math.PI / 180;
+function ortho(lon, lat, lon0, lat0) {
+  const l = (lon - lon0) * D2R, p = lat * D2R, p0 = lat0 * D2R;
+  const cosc = Math.sin(p0) * Math.sin(p) + Math.cos(p0) * Math.cos(p) * Math.cos(l);
+  let x = Math.cos(p) * Math.sin(l), y = Math.cos(p0) * Math.sin(p) - Math.sin(p0) * Math.cos(p) * Math.cos(l);
+  if (cosc < 0) { const n = Math.hypot(x, y) || 1; x /= n; y /= n; }   // far side: pinned to the limb, so filled shapes stay closed
+  return [x, -y, cosc];
+}
+function globeLon(t, o) { return (o.lon0 != null ? o.lon0 : 10) - t * (o.spin != null ? o.spin : 8); }  // degrees; spins west->east like the real Earth
 function earth(c, x, y, r, t, o = {}) {
-  // glossy globe; o.cut (0..1) opens a wedge showing the layers; o.plates (0..1) draws the plate cracks
+  // o.cut (0..1) opens a wedge showing the layers; o.plates (0..1) draws the real plate boundaries (on the same rotation as the land)
+  const lon0 = globeLon(t, o), lat0 = o.lat0 != null ? o.lat0 : 15;
   glow(c, x, y, r * 1.7, 'rgba(90,160,255,.35)');
   c.save(); c.translate(x, y);
-  circle(c, 0, 0, r); const g = c.createRadialGradient(-r * .4, -r * .4, r * .1, 0, 0, r); g.addColorStop(0, '#5EC4FF'); g.addColorStop(1, '#1B5FC2'); c.fillStyle = g; c.fill();
-  c.save(); circle(c, 0, 0, r); c.clip(); const rot = t * 18;
-  [[-.4, -.3, .5, .32], [.35, .1, .42, .5], [-.1, .55, .35, .2], [.6, -.55, .3, .2], [-.75, .35, .25, .3]].forEach(([u, v, a, b], i) => { ellipse(c, ((u * r + rot + i * 40) % (2.6 * r)) - 1.3 * r + r * .3, v * r, a * r, b * r, i); c.fillStyle = i % 2 ? '#62C46A' : '#7FD36E'; c.fill(); });
-  ellipse(c, r * .3, r * .45, r * 1.1, r * .9); c.fillStyle = 'rgba(10,30,80,.22)'; c.fill();
-  if (o.plates > 0) { c.lineWidth = r * .022; c.strokeStyle = `rgba(255,190,90,${clamp(o.plates)})`; c.shadowColor = '#FF9A3A'; c.shadowBlur = 18;
-    [[[-1, -.2], [-.4, -.1], [-.1, -.5], [.2, -1]], [[-.1, -.5], [.3, .1], [1, .2]], [[.3, .1], [.1, .6], [.3, 1]], [[-.4, -.1], [-.5, .5], [-.2, 1]], [[-.5, .5], [-1, .6]]].forEach(seg => { c.beginPath(); seg.slice(0, Math.max(2, Math.ceil(seg.length * clamp(o.plates * 1.3)))).forEach(([u, v], i) => i ? c.lineTo(u * r, v * r) : c.moveTo(u * r, v * r)); c.stroke(); }); c.shadowBlur = 0; }
+  circle(c, 0, 0, r); const g = c.createRadialGradient(-r * .4, -r * .4, r * .1, 0, 0, r); g.addColorStop(0, '#4FB3F5'); g.addColorStop(1, '#1650B0'); c.fillStyle = g; c.fill();
+  c.save(); circle(c, 0, 0, r); c.clip();
+  // land, properly clipped to the visible hemisphere: hidden stretches are replaced by the shortest arc along the limb
+  LAND.forEach(poly => { if (poly.some(q => q[1] < -60)) return;
+    const P = poly.map(([lo, la]) => ortho(lo, la, lon0, lat0)); const vi = P.findIndex(q => q[2] > 0); if (vi < 0) return;
+    const n = P.length, R = P.slice(vi).concat(P.slice(0, vi)); c.beginPath(); let hidden = false, exitA = 0;
+    R.forEach(([px, py, cc], k) => { if (cc > 0) { if (hidden) { let a2 = Math.atan2(py, px), d = a2 - exitA; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU; c.arc(0, 0, r, exitA, exitA + d, d < 0); hidden = false; } k ? c.lineTo(px * r, py * r) : c.moveTo(px * r, py * r); }
+      else if (!hidden) { hidden = true; exitA = Math.atan2(py, px); c.lineTo(Math.cos(exitA) * r, Math.sin(exitA) * r); } });
+    if (hidden) { const [px, py] = R[0]; let a2 = Math.atan2(py, px), d = a2 - exitA; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU; c.arc(0, 0, r, exitA, exitA + d, d < 0); }
+    c.closePath(); c.fillStyle = '#5DBE62'; c.fill(); c.lineWidth = r * .006; c.strokeStyle = '#3F9A4A'; c.stroke(); });
+  if (o.plates > 0) { c.lineCap = 'round'; c.lineJoin = 'round';
+    PLATES.forEach(([pa, line], k) => { const shown = Math.ceil(line.length * clamp(o.plates * 1.4 - (k % 7) * .05)); if (shown < 2) return; c.beginPath(); let pen = false;
+      for (let i = 0; i < shown; i++) { const [lo, la] = line[i]; const [px, py, cc] = ortho(lo, la, lon0, lat0); if (cc <= .02 || (i && Math.abs(lo - line[i - 1][0]) > 180)) { pen = false; continue; } if (!pen) { c.moveTo(px * r, py * r); pen = true; } else c.lineTo(px * r, py * r); }
+      const ring = o.ring && pa; c.lineWidth = r * (ring ? .02 : .012); c.strokeStyle = ring ? '#FF8A3A' : 'rgba(255,200,110,.9)'; c.shadowColor = '#FF9A3A'; c.shadowBlur = ring ? 22 : 10; c.stroke(); c.shadowBlur = 0; }); }
+  // terminator shading on the night side + rim light, so it reads as a sphere
+  const sh = c.createRadialGradient(-r * .35, -r * .35, r * .3, 0, 0, r * 1.05); sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(5,15,60,.45)'); c.fillStyle = sh; c.fillRect(-r, -r, 2 * r, 2 * r);
   c.restore();
-  if (o.cut > 0) { // wedge cutaway (top-right quarter) revealing crust / mantle / outer core / inner core
+  circle(c, 0, 0, r); c.lineWidth = r * .02; c.strokeStyle = 'rgba(160,220,255,.6)'; c.stroke();
+  if (o.cut > 0) { // wedge cutaway (top-right quarter) revealing crust / mantle / outer core / inner core, to scale
     const a0 = -Math.PI / 2, a1 = a0 + Math.PI / 2 * easeOut(clamp(o.cut));
-    const ring = (rr, col, glowCol) => { c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, rr, a0, a1); c.closePath(); c.fillStyle = col; c.fill(); };
-    ring(r, '#8A5A3C'); ring(r * .94, '#E8662E'); ring(r * .55, '#F7A23A'); ring(r * .3, '#FFF2A8');
-    glow(c, 0, 0, r * .45, 'rgba(255,240,150,.55)');
+    const ring = (rr, col) => { c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, rr, a0, a1); c.closePath(); c.fillStyle = col; c.fill(); };
+    ring(r, '#8A5A3C'); ring(r * .985, '#E8662E'); ring(r * .55, '#F7A23A'); ring(r * .19, '#FFF2A8');   // crust ~0.5%, outer core 55%, inner core 19% of the radius
+    glow(c, 0, 0, r * .35, 'rgba(255,240,150,.55)');
   }
-  ellipse(c, -r * .45, -r * .5, r * .22, r * .12, -.6); c.fillStyle = 'rgba(255,255,255,.45)'; c.fill();
+  ellipse(c, -r * .45, -r * .5, r * .2, r * .1, -.6); c.fillStyle = 'rgba(255,255,255,.35)'; c.fill();
   c.restore();
 }
+const earthPt = (x, y, r, t, o, lon, lat) => { const p = ortho(lon, lat, globeLon(t, o), o.lat0 != null ? o.lat0 : 15); return [x + p[0] * r, y + p[1] * r, p[2]]; };
 function peach(c, x, y, r, t) { c.save(); c.translate(x, y); glow(c, 0, 0, r * 1.6, 'rgba(255,170,120,.35)'); circle(c, 0, 0, r); c.fillStyle = '#FF9A6B'; c.fill(); circle(c, 0, 0, r * .9); c.fillStyle = '#FFD08A'; c.fill(); ellipse(c, 0, 0, r * .38, r * .48); c.fillStyle = '#B5552E'; c.fill(); ellipse(c, -r * .1, -r * .15, r * .1, r * .16); c.fillStyle = 'rgba(255,255,255,.25)'; c.fill(); c.save(); c.translate(r * .3, -r * .98); c.rotate(.5); ellipse(c, 0, 0, r * .3, r * .12); c.fillStyle = '#5DBB63'; c.fill(); c.restore(); c.restore(); }
 function finger(c, x, y, s, grow) { // a fingertip with a growing nail
   c.save(); c.translate(x, y); c.scale(s, s);
@@ -157,11 +181,12 @@ DRAW.layers = (ctx, lt, t, S) => beats(ctx, lt, t, S, [
 ]);
 // ================= PLATES: the shell cracks into plates that drift; as slow as fingernails grow =================
 DRAW.plates = (ctx, lt, t, S) => beats(ctx, lt, t, S, [
-  [0, (c, lt, t) => { bgSpace(c, t); ui(c); const pl = clamp((lt - Lt(S, 1)) / 1.2); const jig = lt > Lt(S, 2) ? Math.sin(t * 2) * 6 : 0;
-    earth(c, 540 + jig, 820, 400, t, { plates: pl });
+  [0, (c, lt, t) => { bgSpace(c, t); ui(c); const pl = clamp((lt - Lt(S, 1)) / 1.2); 
+    earth(c, 540, 820, 400, t, { plates: pl });
     if (lt < Lt(S, 1)) popAt(c, 540, 300, pk(lt, .2), cc => lbl(cc, 'one solid shell?', 0, 0, 64));
     else popAt(c, 540, 300, pk(lt, Lt(S, 1) + .3), cc => lbl(cc, 'tectonic plates', 0, 0, 72, '#FFB46B'));
-    if (lt > Lt(S, 2)) { [[330, 600, -2.4], [760, 650, -.6], [420, 1080, 2.2], [760, 1050, .8]].forEach(([x, y, a]) => chevrons(c, x, y, a, t, '#FFE2B0', 2, 36)); popAt(c, 540, 1180, pk(lt, Lt(S, 2) + .2), cc => lbl(cc, '~12 big ones, always moving', 0, 0, 44)); } }],
+    if (lt > Lt(S, 2)) { // arrows ON the plates, in their real directions of motion, rotating with the globe
+      [[-140, 20, -1, .6], [-100, 45, -1, -.2], [20, 5, .6, 1], [80, 50, 1, .1], [110, -25, .3, 1], [-60, -25, -.2, -.4], [-15, 40, -.5, .3]].forEach(([lo, la, dl, dp]) => { const p1 = earthPt(540, 820, 400, t, {}, lo, la), p2 = earthPt(540, 820, 400, t, {}, lo + dl * 6, la + dp * 6); if (p1[2] < .25) return; c.save(); c.globalAlpha = clamp((p1[2] - .25) * 3); chevrons(c, p1[0], p1[1], Math.atan2(p2[1] - p1[1], p2[0] - p1[0]), t, '#FFE2B0', 2, 30); c.restore(); }); popAt(c, 540, 1180, pk(lt, Lt(S, 2) + .2), cc => lbl(cc, '~12 big ones, always moving', 0, 0, 44)); } }],
   [Lt(S, 3) - .1, (c, lt, t) => { bgNavy(c, t); ui(c); const l = lt - Lt(S, 3), gr = clamp(l / 3);
     glow(c, 360, 860, 420, 'rgba(255,200,170,.25)'); finger(c, 360, 760, 1.15, gr);
     c.save(); c.lineWidth = 10; c.strokeStyle = '#FFD23A'; c.lineCap = 'round'; c.beginPath(); c.moveTo(560, 660); c.lineTo(560, 660 - 80 * gr); c.stroke(); c.restore();
@@ -237,14 +262,12 @@ DRAW.magnitude = (ctx, lt, t, S) => { bgNavy(ctx, t); ui(ctx);
 };
 // ================= WHERE: the Ring of Fire around the Pacific; Japan pulses =================
 DRAW.where = (ctx, lt, t, S) => { bgSpace(ctx, t); ui(ctx);
-  const a1 = Lt(S, 1), z = 1 + lt * .02; ctx.save(); ctx.translate(540, 860); ctx.scale(z, z); ctx.translate(-540, -860);
-  glow(ctx, 540, 860, 640, 'rgba(90,160,255,.35)'); circle(ctx, 540, 860, 420); const g = ctx.createRadialGradient(400, 700, 50, 540, 860, 420); g.addColorStop(0, '#5EC4FF'); g.addColorStop(1, '#1B5FC2'); ctx.fillStyle = g; ctx.fill();
-  ctx.save(); circle(ctx, 540, 860, 420); ctx.clip(); [[200, 560, 150, 220, .4], [190, 1050, 110, 160, -.2], [900, 620, 140, 200, -.3], [920, 1120, 120, 90, .2], [560, 1290, 160, 60, 0]].forEach(([x, y, a, b, r]) => { ellipse(ctx, x, y, a, b, r); ctx.fillStyle = '#6CC86A'; ctx.fill(); }); ctx.restore();
-  const N = 34; for (let i = 0; i < N; i++) { const a = i / N * TAU, rr = 300 + Math.sin(i * 1.7) * 20; const k = clamp((lt - .3) * 3 - i / N * 2); if (k <= 0) continue; const x = 540 + Math.cos(a) * rr, y = 860 + Math.sin(a) * rr * .95; glow(ctx, x, y, 34 * k, 'rgba(255,140,60,.7)'); circle(ctx, x, y, 11 * k); ctx.fillStyle = '#FFB46B'; ctx.fill(); }
-  ctx.restore();
+  const a1 = Lt(S, 1), o = { lon0: -175 + 0, spin: 2, lat0: 12, plates: clamp((lt - .2) / 1.2), ring: 1 }, R = 430, X = 540, Y = 860;
+  const z = 1 + lt * .015; ctx.save(); ctx.translate(X, Y); ctx.scale(z, z); ctx.translate(-X, -Y); earth(ctx, X, Y, R, lt, o); ctx.restore();
   popAt(ctx, 540, 300, pk(lt, Wt(S, /ring/i) - .1), c => lbl(c, 'the Ring of Fire', 0, 0, 72, '#FF9A5A'));
-  if (lt > a1) { const jx = 800, jy = 640; for (let i = 0; i < 3; i++) { const r = ((lt * 90 + i * 40) % 120); ctx.save(); ctx.globalAlpha = 1 - r / 120; ctx.lineWidth = 6; ctx.strokeStyle = '#FFFFFF'; circle(ctx, jx, jy, r); ctx.stroke(); ctx.restore(); } organDot(ctx, jx, jy, 14);
-    pointer(ctx, jx, jy, 880, 1150, fi(lt, a1 + .2, .3)); popAt(ctx, 880, 1180, pk(lt, a1 + .4), c => { lbl(c, 'Japan', 0, -30, 54, '#FFD23A'); lbl(c, '~1,500 a year', 0, 34, 46); }); }
+  if (lt > a1) { let [jx, jy] = earthPt(X, Y, R, lt, o, 138.5, 36.5); jx = X + (jx - X) * z; jy = Y + (jy - Y) * z;
+    for (let i = 0; i < 3; i++) { const r = ((lt * 90 + i * 40) % 120); ctx.save(); ctx.globalAlpha = 1 - r / 120; ctx.lineWidth = 6; ctx.strokeStyle = '#FFFFFF'; circle(ctx, jx, jy, r); ctx.stroke(); ctx.restore(); } organDot(ctx, jx, jy, 14);
+    pointer(ctx, jx, jy, 300, 1170, fi(lt, a1 + .2, .3)); popAt(ctx, 300, 1200, pk(lt, a1 + .4), c => { lbl(c, 'Japan', 0, -30, 54, '#FFD23A'); lbl(c, '~1,500 a year', 0, 34, 46); }); }
 };
 // ================= TIP: drop, cover, hold on (indoors) =================
 function room(c) { bgGrad(c, ['#F4E1C8', '#EBCFAE', '#E2C29C']); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.restore(); }
