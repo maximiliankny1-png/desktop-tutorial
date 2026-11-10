@@ -37,7 +37,7 @@ The user: "I really want you to NOT [use] this stickman style", "the art style i
 - On-screen labels: small rounded bold sans (Poppins Bold works) in a palette colour, no outline; chips are rounded rectangles in solid palette colours.
 
 ## v3 (user, 9 Nov, latest): the pale white stage and the subtitle boxes are OUT
-- **Stage = dark space glow** (Ref B): deep indigo/purple gradient `#0B0424`→`#22104A`, big soft purple glows, twinkling stars, 4-point sparkles, a glowing floor line; danger beats add a red glow. All label text is light (white / lavender `#c9bfe8` / cyan `#62c4ff`) with a soft purple glow. Diagram-mode Mitts uses the brighter purple + hot-pink rim so he doesn't sink into the background.
+- **Stage theme = SUNSET** (user pick, 10 Nov; `window.THEME = "sunset"` in the episode index.html; other themes: space, cream, sky, ocean, mint). Older note: **Stage = dark space glow** (Ref B): deep indigo/purple gradient `#0B0424`→`#22104A`, big soft purple glows, twinkling stars, 4-point sparkles, a glowing floor line; danger beats add a red glow. All label text is light (white / lavender `#c9bfe8` / cyan `#62c4ff`) with a soft purple glow. Diagram-mode Mitts uses the brighter purple + hot-pink rim so he doesn't sink into the background.
 - **Captions = bold word-pop**: 1-3 words, lowercase Poppins Bold, white with a black outline, pop-in scale (like the story videos). No dark subtitle boxes.
 - Everything else in v2 still holds (no watermark, no white cards, no story references, smooth hair).
 
