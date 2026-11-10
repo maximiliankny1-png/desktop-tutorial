@@ -66,7 +66,7 @@ function renderScene(ctx, i, t) {
   const fn = DRAW[s.id]; ctx.save(); if (fn) fn(ctx, t - s.start, t, s); ctx.restore();
 }
 // transition between scenes: the old scene zooms in and fades while the new one settles from a slight zoom-out (0.3 s, no blur)
-const TR = .3;
+const TR = .5;  // smoother scene transitions (user, 10 Nov)
 function renderFrame(f) {
   const t = Math.min(f / FPS, DUR - 1e-3), i = sceneIdx(t), s = TL.scenes[i];
   out.setTransform(1, 0, 0, 1, 0, 0);

@@ -43,7 +43,7 @@ DRAW.hook = (ctx, lt, t, S) => {
     // pulse vignette on each word
     const hit = Math.max(0, ...wq.map(w => kf(lt - w, [[0, 0], [.04, 1], [.35, 0]])));
     if (hit > 0) { const g = ctx.createRadialGradient(540, 960, 500, 540, 960, 1200); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(120,0,30,${.45 * hit})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
-    const rows = [['WHAT HAPPENS', 0, 200, 92, '#ffffff'], ['WHEN YOU\'RE', 2, 310, 92, '#ffffff'], ['DEHYDRATING?', 4, 440, 128, '#FFD23A']];
+    const rows = [['THIS IS WHAT', 0, 190, 88, '#ffffff'], ['3 DAYS WITHOUT WATER', 3, 300, 76, '#FFD23A'], ['DOES TO YOU', 7, 420, 104, '#ffffff']];
     rows.forEach(([str, wi, y, size, col]) => { const t0 = wq[Math.min(wi, wq.length - 1)] ?? .1; const k = pk(lt, t0 - .02, .28); if (k <= 0) return;
       ctx.save(); ctx.translate(540, y); ctx.scale(k, k); ctx.rotate(wi === 4 ? -.04 : 0);
       ctx.font = `700 ${size}px Poppins`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
@@ -52,7 +52,7 @@ DRAW.hook = (ctx, lt, t, S) => {
     return;
   }
   const l = lt - a1;
-  camK(ctx, lt, [[a1, FACE], [a2 - .05, [540, 1090, 2.5]], [a2 - .05 + ZT, BIG_L], [S.dur, [666, 1250, 1.6]]]);
+  camK(ctx, lt, [[a1, [540, 1060, 2.6]], [a1 + .5, FACE], [a2 - .05, [540, 1090, 2.5]], [a2 + .5, BIG_L], [S.dur, [666, 1250, 1.6]]]);
   studio(ctx, t, lt > a3 ? { bg: mixC(PALE, '#FFD2C2', fi(lt, a3, .5)) } : {});
   const lvl = lt < a2 ? .6 * fi(l, .2, 1.0) : lt < a3 ? lerp(.6, .55, fi(lt, a2 + .4, .8)) : lerp(.55, .38, fi(lt, a3 + .2, 1));
   const worried = lt > a2 + .3;

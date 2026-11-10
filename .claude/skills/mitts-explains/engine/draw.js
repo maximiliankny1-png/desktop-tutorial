@@ -397,7 +397,7 @@ text = function (ctx, str, x, y, size, fill = '#fff', stroke, sw, font, weight, 
 // "you don't need Mitts in every frame"). beats: [[localStart, drawFn(ctx, lt, t, S), 'zoom'|'iris'|'slide'], ...]
 const _BA = document.createElement('canvas'), _BB = document.createElement('canvas'); _BA.width = _BB.width = W; _BA.height = _BB.height = H;
 const _ca = _BA.getContext('2d'), _cb = _BB.getContext('2d');
-const TRB = .4;
+const TRB = .55;
 function beats(ctx, lt, t, S, list) {
   let i = 0; for (let k = 0; k < list.length; k++) if (lt >= list[k][0]) i = k;
   const [st, fn, tr] = list[i], p = (lt - st) / TRB;
