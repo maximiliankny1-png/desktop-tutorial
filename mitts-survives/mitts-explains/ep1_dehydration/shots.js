@@ -319,8 +319,8 @@ const FS_VESSEL = (ctx, lt, t, S) => fsFrame(ctx, lt, t, c => {
   const th = clamp(lt / Math.max(.6, Lt(S, 2) - .3)) * .9;
   c.save(); c.translate(540, 860); c.rotate(-.18); vessel(c, 0, 0, 1500, 560, th, t); c.restore();
   chevrons(c, 760, 1180, -.18, t * (1 - th * .7), '#ffb3a8', 3, 46);
-  popAt(c, 540, 380, pk(lt, .1), cc => big(cc, 'your blood', 0, 0, 84));
-  if (lt > Lt(S, 1)) popAt(c, 540, 1360, pk(lt, Lt(S, 1) + .1), cc => { big(cc, 'less water =', 0, -48, 58); big(cc, 'thicker + slower', 0, 30, 70, '#FFD23A'); });
+  popAt(c, 540, 380, pk(lt, .1) * (1 - fi(lt, Lt(S, 1), .2)), cc => big(cc, 'your blood', 0, 0, 84));
+  if (lt > Lt(S, 1)) popAt(c, 540, 560, pk(lt, Lt(S, 1) + .1), cc => { big(cc, 'less water =', 0, -48, 58); big(cc, 'thicker + slower', 0, 30, 70, '#FFD23A'); });
 });
 // kidney, lines 1-2: the pee colour chart, big
 const FS_PEE = (ctx, lt, t, S) => fsFrame(ctx, lt, t, c => {
