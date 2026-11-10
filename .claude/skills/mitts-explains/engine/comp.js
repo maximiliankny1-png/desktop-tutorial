@@ -23,6 +23,7 @@ const CHUNKS = (() => {
 })();
 const capText = s => s.toLowerCase().replace(/[-–—]/g, ' ').replace(/[^\p{L}\p{N}%' ]/gu, '').replace(/\s+/g, ' ').trim();
 function drawCaption(ctx, t) {
+  if (window.NO_CAPS && window.NO_CAPS(t)) return;
   const c = CHUNKS.find(c => t >= c.s && t < c.e); if (!c) return;
   const k = clamp((t - c.s) / .1), sc = .82 + .18 * backOut(k), str = capText(c.text);
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 1345); ctx.scale(sc, sc);

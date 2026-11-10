@@ -10,6 +10,7 @@ from zaudio import *  # noqa
 # warm delivery, then lowered 1 semitone with the resample trick (deeper + a touch slower; no phase vocoder)
 zaudio.REFS["am_michael"] = "british_ref.wav"  # British narrator (user, 6 Nov): Chatterbox clone of a bm_fable reference (user picked Fable)
 def calm_style(speed, voice):
+    if speed >= 1.15: return .9, .3   # the hook: strong, punchy
     if speed >= 1.08: return .65, .42
     if speed <= .96: return .55, .35
     return .6, .4
@@ -46,11 +47,10 @@ def styled(text, speed, semis, path, voice="am_michael"):
 # zaudio.tts_cb = styled  # user (9 Nov): put the old voice back -> per-line styles off, uniform warm read
 SCENES = [
     dict(id="hook", lead=.0, gap=.25, vo=[
-        ("What happens when you're dehydrating?", 1.0, 0),
+        ("What happens when you're dehydrating?", 1.18, 0),
         ("Your body is about sixty percent water.", 1.0, 0),
         ("Lose just two percent of it, and your brain already starts to slip.", 1.0, 0),
         ("Lose ten percent, and you're in real trouble.", .95, 0)]),
-    dict(id="title", min=2.8, vo=[]),
     dict(id="intro", vo=[
         ("Hi. I'm Mitts. I've watched every survival video ever made.", 1.0, 0),
         ("And out here, water is the thing that keeps you alive.", 1.0, 0),
@@ -130,7 +130,7 @@ while t < m.total:
 # ---- transitions / pops ----
 for sc in ["intro", "inside", "leak", "thirst", "blood", "kidney", "brain", "danger", "fix", "filter", "outro", "end"]:
     m.add(whoosh(.35), S(sc) - .3, .12)
-for j, f in enumerate([523.3, 659.3, 784, 1046.5]): m.add(bell(f, 2.0), S("title") + .1 + j * .12, .12)
+m.add(whoosh(.5), S("intro") - .35, .2)  # no title card (user, 10 Nov)
 def bloop(f=520): n = secs(.22); x = np.arange(n) / SR; return np.sin(2 * np.pi * (f + 900 * x) * x * 1.0) * np.exp(-x * 18)
 for sc in ["inside", "filter"]:
     for j in range(1, len(m.sc[sc]["lines"]) if sc == "inside" else 6): m.add(bloop(520 + 60 * j), m.at(sc, j) - .05, .18)

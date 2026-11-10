@@ -1,31 +1,4 @@
 {
-"00_0|What happens when you're dehydrating?|1.0|0|am_michael": [
-[
-"What",
-0.0,
-0.18
-],
-[
-"happens",
-0.18,
-0.48
-],
-[
-"when",
-0.48,
-0.7
-],
-[
-"you're",
-0.7,
-0.84
-],
-[
-"dehydrating?",
-0.84,
-1.6
-]
-],
 "00_1|Your body is about sixty percent water.|1.0|0|am_michael": [
 [
 "Your",
@@ -172,7 +145,7 @@
 2.1
 ]
 ],
-"02_0|Hi. I'm Mitts. I've watched every survival video ever made.|1.0|0|am_michael": [
+"01_0|Hi. I'm Mitts. I've watched every survival video ever made.|1.0|0|am_michael": [
 [
 "Hi.",
 0.0,
@@ -224,7 +197,7 @@
 4.1
 ]
 ],
-"02_1|And out here, water is the thing that keeps you alive.|1.0|0|am_michael": [
+"01_1|And out here, water is the thing that keeps you alive.|1.0|0|am_michael": [
 [
 "And",
 0.0,
@@ -281,7 +254,7 @@
 2.66
 ]
 ],
-"02_2|So let's look at what really happens, when you run dry.|1.0|0|am_michael": [
+"01_2|So let's look at what really happens, when you run dry.|1.0|0|am_michael": [
 [
 "So",
 0.0,
@@ -338,7 +311,7 @@
 2.34
 ]
 ],
-"03_0|First, where is all that water?|1.0|0|am_michael": [
+"02_0|First, where is all that water?|1.0|0|am_michael": [
 [
 "First,",
 0.0,
@@ -370,7 +343,7 @@
 2.3
 ]
 ],
-"03_1|Your brain and your heart are about three quarters water.|1.0|0|am_michael": [
+"02_1|Your brain and your heart are about three quarters water.|1.0|0|am_michael": [
 [
 "Your",
 0.0,
@@ -422,7 +395,7 @@
 2.88
 ]
 ],
-"03_2|Your lungs, even more. Around eighty percent.|1.0|0|am_michael": [
+"02_2|Your lungs, even more. Around eighty percent.|1.0|0|am_michael": [
 [
 "Your",
 0.0,
@@ -459,7 +432,7 @@
 2.843015873015873
 ]
 ],
-"03_3|Your muscles and kidneys, nearly eighty.|1.0|0|am_michael": [
+"02_3|Your muscles and kidneys, nearly eighty.|1.0|0|am_michael": [
 [
 "Your",
 0.0,
@@ -491,7 +464,7 @@
 2.7073922902494334
 ]
 ],
-"03_4|Your skin, about two thirds.|1.0|0|am_michael": [
+"02_4|Your skin, about two thirds.|1.0|0|am_michael": [
 [
 "Your",
 0.0,
@@ -518,7 +491,7 @@
 1.32
 ]
 ],
-"03_5|Even your bones are almost a third water.|1.0|0|am_michael": [
+"02_5|Even your bones are almost a third water.|1.0|0|am_michael": [
 [
 "Even",
 0.0,
@@ -560,7 +533,7 @@
 1.72
 ]
 ],
-"04_0|And you're leaking it, all day long.|1.0|0|am_michael": [
+"03_0|And you're leaking it, all day long.|1.0|0|am_michael": [
 [
 "And",
 0.0,
@@ -597,7 +570,7 @@
 1.64
 ]
 ],
-"04_1|You breathe it out. You sweat it out. You pee it out.|1.0|0|am_michael": [
+"03_1|You breathe it out. You sweat it out. You pee it out.|1.0|0|am_michael": [
 [
 "You",
 0.0,
@@ -659,7 +632,7 @@
 3.34
 ]
 ],
-"04_2|That's around two and a half litres, gone, every single day.|1.0|0|am_michael": [
+"03_2|That's around two and a half litres, gone, every single day.|1.0|0|am_michael": [
 [
 "That's",
 0.0,
@@ -716,7 +689,7 @@
 3.1
 ]
 ],
-"04_3|So when the water stops coming in, the countdown starts.|0.95|0|am_michael": [
+"03_3|So when the water stops coming in, the countdown starts.|0.95|0|am_michael": [
 [
 "So",
 0.0,
@@ -768,7 +741,7 @@
 2.88
 ]
 ],
-"05_0|At just one or two percent down, you feel thirsty.|1.0|0|am_michael": [
+"04_0|At just one or two percent down, you feel thirsty.|1.0|0|am_michael": [
 [
 "At",
 0.0,
@@ -820,7 +793,7 @@
 2.36
 ]
 ],
-"05_1|Here's the catch. By the time you're thirsty, you're already behind.|1.0|0|am_michael": [
+"04_1|Here's the catch. By the time you're thirsty, you're already behind.|1.0|0|am_michael": [
 [
 "Here's",
 0.0,
@@ -877,7 +850,7 @@
 3.28
 ]
 ],
-"05_2|Your focus slips. Your mood drops. A headache creeps in.|1.0|0|am_michael": [
+"04_2|Your focus slips. Your mood drops. A headache creeps in.|1.0|0|am_michael": [
 [
 "Your",
 0.0,
@@ -929,7 +902,7 @@
 3.98
 ]
 ],
-"06_0|At three to five percent, your blood starts to get thicker.|1.0|0|am_michael": [
+"05_0|At three to five percent, your blood starts to get thicker.|1.0|0|am_michael": [
 [
 "At",
 0.0,
@@ -986,7 +959,7 @@
 2.82
 ]
 ],
-"06_1|There's less water in it, so it flows slower.|1.0|0|am_michael": [
+"05_1|There's less water in it, so it flows slower.|1.0|0|am_michael": [
 [
 "There's",
 0.0,
@@ -1033,7 +1006,7 @@
 2.08
 ]
 ],
-"06_2|Your heart has to beat faster, just to push it around.|1.0|0|am_michael": [
+"05_2|Your heart has to beat faster, just to push it around.|1.0|0|am_michael": [
 [
 "Your",
 0.0,
@@ -1090,7 +1063,7 @@
 2.42
 ]
 ],
-"06_3|Your mouth goes dry. You sweat less, so you start to overheat.|1.0|0|am_michael": [
+"05_3|Your mouth goes dry. You sweat less, so you start to overheat.|1.0|0|am_michael": [
 [
 "Your",
 0.0,
@@ -1152,7 +1125,7 @@
 3.76
 ]
 ],
-"07_0|Meanwhile, your kidneys switch into saving mode.|1.0|0|am_michael": [
+"06_0|Meanwhile, your kidneys switch into saving mode.|1.0|0|am_michael": [
 [
 "Meanwhile,",
 0.0,
@@ -1189,7 +1162,7 @@
 2.54
 ]
 ],
-"07_1|They hold on to every drop they can. That's why your pee turns dark.|1.0|0|am_michael": [
+"06_1|They hold on to every drop they can. That's why your pee turns dark.|1.0|0|am_michael": [
 [
 "They",
 0.0,
@@ -1261,7 +1234,7 @@
 4.1
 ]
 ],
-"07_2|Pale yellow is good. Dark, like apple juice? Drink something.|1.0|0|am_michael": [
+"06_2|Pale yellow is good. Dark, like apple juice? Drink something.|1.0|0|am_michael": [
 [
 "Pale",
 0.0,
@@ -1313,7 +1286,7 @@
 4.02
 ]
 ],
-"08_0|At around six to eight percent, your brain starts to struggle.|1.0|0|am_michael": [
+"07_0|At around six to eight percent, your brain starts to struggle.|1.0|0|am_michael": [
 [
 "At",
 0.0,
@@ -1370,7 +1343,7 @@
 3.2
 ]
 ],
-"08_1|You get dizzy. You stand up, and the whole world tilts.|1.0|0|am_michael": [
+"07_1|You get dizzy. You stand up, and the whole world tilts.|1.0|0|am_michael": [
 [
 "You",
 0.0,
@@ -1427,7 +1400,7 @@
 3.16
 ]
 ],
-"08_2|Your hands tingle. Your thinking turns slow and foggy.|0.95|0|am_michael": [
+"07_2|Your hands tingle. Your thinking turns slow and foggy.|0.95|0|am_michael": [
 [
 "Your",
 0.0,
@@ -1474,7 +1447,7 @@
 3.24
 ]
 ],
-"09_0|Past ten percent, it's an emergency.|0.95|0|am_michael": [
+"08_0|Past ten percent, it's an emergency.|0.95|0|am_michael": [
 [
 "Past",
 0.0,
@@ -1506,7 +1479,7 @@
 1.5
 ]
 ],
-"09_1|Your kidneys can start to fail, and your organs struggle to keep going.|1.0|0|am_michael": [
+"08_1|Your kidneys can start to fail, and your organs struggle to keep going.|1.0|0|am_michael": [
 [
 "Your",
 0.0,
@@ -1573,7 +1546,7 @@
 3.8
 ]
 ],
-"09_2|Without any water, most people only last about three days. In the heat, even less.|0.95|0|am_michael": [
+"08_2|Without any water, most people only last about three days. In the heat, even less.|0.95|0|am_michael": [
 [
 "Without",
 0.0,
@@ -1650,7 +1623,7 @@
 5.42
 ]
 ],
-"10_0|So, how do you fix it?|1.0|0|am_michael": [
+"09_0|So, how do you fix it?|1.0|0|am_michael": [
 [
 "So,",
 0.0,
@@ -1682,7 +1655,7 @@
 1.66
 ]
 ],
-"10_1|Small sips, not big gulps. Especially if you feel sick.|1.0|0|am_michael": [
+"09_1|Small sips, not big gulps. Especially if you feel sick.|1.0|0|am_michael": [
 [
 "Small",
 0.0,
@@ -1734,7 +1707,7 @@
 3.24
 ]
 ],
-"10_2|And water alone isn't everything. When you sweat, you lose salt too.|1.0|0|am_michael": [
+"09_2|And water alone isn't everything. When you sweat, you lose salt too.|1.0|0|am_michael": [
 [
 "And",
 0.0,
@@ -1796,7 +1769,7 @@
 3.9
 ]
 ],
-"10_3|One litre of clean water. Six teaspoons of sugar. Half a teaspoon of salt.|0.95|0|am_michael": [
+"09_3|One litre of clean water. Six teaspoons of sugar. Half a teaspoon of salt.|0.95|0|am_michael": [
 [
 "One",
 0.05,
@@ -1868,7 +1841,7 @@
 4.28
 ]
 ],
-"10_4|That's a real rehydration drink. Doctors use it all over the world.|1.0|0|am_michael": [
+"09_4|That's a real rehydration drink. Doctors use it all over the world.|1.0|0|am_michael": [
 [
 "That's",
 0.0,
@@ -1930,7 +1903,7 @@
 3.94
 ]
 ],
-"11_0|And if all you've got is dirty water? Build a filter.|1.0|0|am_michael": [
+"10_0|And if all you've got is dirty water? Build a filter.|1.0|0|am_michael": [
 [
 "And",
 0.0,
@@ -1987,7 +1960,7 @@
 2.8
 ]
 ],
-"11_1|A cloth on top.|1.0|0|am_michael": [
+"10_1|A cloth on top.|1.0|0|am_michael": [
 [
 "A",
 0.0,
@@ -2009,7 +1982,7 @@
 0.72
 ]
 ],
-"11_2|Then fine sand.|1.0|0|am_michael": [
+"10_2|Then fine sand.|1.0|0|am_michael": [
 [
 "Then",
 0.0,
@@ -2026,7 +1999,7 @@
 1.22
 ]
 ],
-"11_3|Crushed charcoal.|1.0|0|am_michael": [
+"10_3|Crushed charcoal.|1.0|0|am_michael": [
 [
 "Crushed",
 0.0,
@@ -2038,7 +2011,7 @@
 0.6
 ]
 ],
-"11_4|Coarse sand.|1.0|0|am_michael": [
+"10_4|Coarse sand.|1.0|0|am_michael": [
 [
 "Coarse",
 0.05,
@@ -2050,7 +2023,7 @@
 0.68
 ]
 ],
-"11_5|And gravel at the bottom.|1.0|0|am_michael": [
+"10_5|And gravel at the bottom.|1.0|0|am_michael": [
 [
 "And",
 0.0,
@@ -2077,7 +2050,7 @@
 1.02
 ]
 ],
-"11_6|Then boil it. A filter catches the dirt, but not the germs.|1.0|0|am_michael": [
+"10_6|Then boil it. A filter catches the dirt, but not the germs.|1.0|0|am_michael": [
 [
 "Then",
 0.0,
@@ -2139,7 +2112,7 @@
 3.64
 ]
 ],
-"12_0|Water is the first thing on every survival list. Now you know why.|1.0|0|am_michael": [
+"11_0|Water is the first thing on every survival list. Now you know why.|1.0|0|am_michael": [
 [
 "Water",
 0.0,
@@ -2206,7 +2179,7 @@
 4.36
 ]
 ],
-"12_1|Drink before you're thirsty. Your brain will thank you.|1.0|0|am_michael": [
+"11_1|Drink before you're thirsty. Your brain will thank you.|1.0|0|am_michael": [
 [
 "Drink",
 0.0,
@@ -2253,7 +2226,7 @@
 2.68
 ]
 ],
-"12_2|I'm Mitts. Stay hydrated. Stay alive.|0.95|0|am_michael": [
+"11_2|I'm Mitts. Stay hydrated. Stay alive.|0.95|0|am_michael": [
 [
 "I'm",
 0.0,
@@ -2285,7 +2258,7 @@
 2.6
 ]
 ],
-"13_0|Follow for more Mitts Explains.|1.0|0|am_michael": [
+"12_0|Follow for more Mitts Explains.|1.0|0|am_michael": [
 [
 "Follow",
 0.0,
@@ -2310,6 +2283,33 @@
 "Explains.",
 1.6,
 2.0
+]
+],
+"00_0|What happens when you're dehydrating?|1.18|0|am_michael": [
+[
+"What",
+0.0,
+0.12
+],
+[
+"happens",
+0.12,
+0.44
+],
+[
+"when",
+0.44,
+0.8
+],
+[
+"you're",
+0.8,
+0.96
+],
+[
+"dehydrating?",
+0.96,
+1.76
 ]
 ]
 }

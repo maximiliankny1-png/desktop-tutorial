@@ -31,14 +31,24 @@ DRAW.hook = (ctx, lt, t, S) => {
   // L0 the question over a glossy hero drop, which bursts on the last word -> match-cut to Mitts's face
   const a1 = Lt(S, 1), a2 = Lt(S, 2), a3 = Lt(S, 3);
   if (lt < a1) {
-    camAt(ctx, 540, 960, 1 + lt * .03); studio(ctx, t);
-    ui(ctx); const pop = pk(lt, .05, .45), wob = 1 + Math.sin(lt * 7) * .03, burstAt = a1 - .35;
-    for (let i = 0; i < 6; i++) { const a = i * TAU / 6 + t * .4; sparkle(ctx, 540 + Math.cos(a) * 330, 900 + Math.sin(a) * 330, 26 * pop, t + i, '#7cc8ff'); }
-    if (lt < burstAt) { ctx.save(); ctx.translate(540, 900); ctx.scale(pop * wob, pop / wob); glossyDrop(ctx, 0, 0, 190, t, { mood: lt > burstAt - .6 ? 'worried' : 'o' }); ctx.restore(); }
-    burstDrops(ctx, 540, 860, (lt - burstAt) * 1.1, 30, 9, '#4fb6f2', 900, 26);
-    const qk = pk(lt, .15, .4); ctx.save(); ctx.globalAlpha = clamp(qk);
-    text(ctx, 'What happens when', 540, 470, 64, '#2b2a4a', '#000', 0); ctx.restore();
-    popAt(ctx, 540, 570, pk(lt, .35, .4), c => text(c, "you're dehydrating?", 0, 0, 84, '#1d7fd6', '#000', 0));
+    // HOOK v3 (user, 10 Nov): no mascot drop. Extreme close-up on Mitts as the water drains out of him; the question
+    // slams in word by word in big kinetic type; on the last word he bursts into droplets -> zoom out to the facts.
+    const wq = TL.words.filter(w => w.s >= S.start && w.s < S.start + a1).map(w => w.s - S.start);
+    const last = wq.length ? wq[wq.length - 1] : a1 - .5;
+    camAt(ctx, 540, 1060, 2.55 + lt * .12);
+    studio(ctx, t, lt > last ? { bg: '#FF4040' } : {});
+    mittsW(ctx, { x: MX, t, pose: P.head, face: { eye: lt > last ? 'wide' : 'normal', look: [0, -.2], sweat: 1, browAng: .3 }, rest: 'wobble' }, lerp(.78, .12, easeIn(clamp(lt / (a1 - .1)))), t);
+    burstDrops(ctx, HEAD[0], HEAD[1] - 40, lt - last - .05, 26, 11, '#5cc0f2', 650, 16);
+    ui(ctx);
+    // pulse vignette on each word
+    const hit = Math.max(0, ...wq.map(w => kf(lt - w, [[0, 0], [.04, 1], [.35, 0]])));
+    if (hit > 0) { const g = ctx.createRadialGradient(540, 960, 500, 540, 960, 1200); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(120,0,30,${.45 * hit})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+    const rows = [['WHAT HAPPENS', 0, 200, 92, '#ffffff'], ['WHEN YOU\'RE', 2, 310, 92, '#ffffff'], ['DEHYDRATING?', 4, 440, 128, '#FFD23A']];
+    rows.forEach(([str, wi, y, size, col]) => { const t0 = wq[Math.min(wi, wq.length - 1)] ?? .1; const k = pk(lt, t0 - .02, .28); if (k <= 0) return;
+      ctx.save(); ctx.translate(540, y); ctx.scale(k, k); ctx.rotate(wi === 4 ? -.04 : 0);
+      ctx.font = `700 ${size}px Poppins`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+      ctx.shadowColor = 'rgba(40,0,40,.6)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8; ctx.lineWidth = size * .2; ctx.strokeStyle = '#2B1055'; ctx.strokeText(str, 0, 0);
+      ctx.shadowColor = 'transparent'; ctx.fillStyle = col; ctx.fillText(str, 0, 0); ctx.restore(); });
     return;
   }
   const l = lt - a1;
@@ -287,3 +297,4 @@ DRAW.end = (ctx, lt, t) => {
   popAt(ctx, 540, 360, pk(lt, .3), c => text(c, 'Mitts explains', 0, 0, 56, '#1d7fd6', '#000', 0));
   popAt(ctx, 540, 470, pk(lt, .6), c => text(c, 'next: is rainwater safe to drink?', 0, 0, 38, '#7a8496', '#000', 0));
 };
+window.NO_CAPS = t => t < SCN('hook').start + Lt(SCN('hook'), 1) - .05; // the hook's kinetic type replaces the captions
