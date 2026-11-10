@@ -50,4 +50,41 @@ window.banner = () => {
   [[1300, 420], [2050, 520], [560, 700], [1500, 1180], [180, 680], [2480, 1240]].forEach(([x, y], i) => sparkle(g, x, y, 24, i, '#ffffff'));
   return cv.toDataURL('image/png');
 };
+
+// ===== three new directions (user, 10 Nov: "change the banner and pfp") =====
+function gear(c, x, y, r, teeth, col, lw, rot) { c.save(); c.translate(x, y); c.rotate(rot); c.beginPath(); for (let i = 0; i < teeth * 2; i++) { const a = i * Math.PI / teeth, rr = i % 2 ? r : r * 1.18; c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } c.closePath(); c.lineWidth = lw; c.strokeStyle = col; c.lineJoin = 'round'; c.stroke(); circle(c, 0, 0, r * .35); c.stroke(); c.restore(); }
+function lineAtom(c, x, y, r, col, lw) { c.save(); c.translate(x, y); c.lineWidth = lw; c.strokeStyle = col; for (let i = 0; i < 3; i++) { c.save(); c.rotate(i * Math.PI / 3); ellipse(c, 0, 0, r, r * .36); c.stroke(); c.restore(); } circle(c, 0, 0, r * .12); c.fillStyle = col; c.fill(); c.restore(); }
+function linePlanet(c, x, y, r, col, lw) { c.save(); c.translate(x, y); c.lineWidth = lw; c.strokeStyle = col; circle(c, 0, 0, r); c.stroke(); c.rotate(-.3); ellipse(c, 0, 0, r * 1.7, r * .4); c.stroke(); c.restore(); }
+function arrowCurve(c, x1, y1, x2, y2, col, lw) { c.save(); c.lineWidth = lw; c.strokeStyle = col; c.lineCap = 'round'; c.setLineDash([lw * 2, lw * 2]); c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo((x1 + x2) / 2, Math.min(y1, y2) - 120, x2, y2); c.stroke(); c.restore(); }
+// A) CHALKBOARD: deep navy board, white hand-drawn science doodles, chalk title
+function boardBg(c, w, h) { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#16253F'); gr.addColorStop(1, '#0E1A2E'); c.fillStyle = gr; c.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { const R = rng(i + 3); circle(c, R() * w, R() * h, R() * 1.6); c.fillStyle = 'rgba(255,255,255,.05)'; c.fill(); } }
+function doodles(c, w, h, sc) { const col = 'rgba(235,240,255,.55)', lw = 5 * sc;
+  lineAtom(c, w * .12, h * .25, 110 * sc, col, lw); gear(c, w * .2, h * .78, 80 * sc, 10, col, lw, .2); gear(c, w * .27, h * .68, 50 * sc, 8, col, lw, .5); linePlanet(c, w * .9, h * .22, 70 * sc, col, lw);
+  c.save(); c.font = `700 ${46 * sc}px Poppins`; c.fillStyle = col; c.fillText('E = mc²', w * .78, h * .82); c.fillText('H₂O', w * .08, h * .52); c.fillText('?', w * .62, h * .2); c.restore();
+  arrowCurve(c, w * .7, h * .55, w * .86, h * .4, col, lw); }
+window.pfpA = () => { cv.width = cv.height = 1080; g.setTransform(1, 0, 0, 1, 0, 0); boardBg(g, 1080, 1080); doodles(g, 1080, 1080, .9);
+  vMitts(g, { x: 540, y: 1900, s: 1500, t: .3, pose: { L: [.2, .1], R: [.2, .1] }, face: { eyes: 'open', mouth: 'smile', look: [.2, -.1] } }); return cv.toDataURL('image/png'); };
+window.bannerA = () => { cv.width = 2560; cv.height = 1440; g.setTransform(1, 0, 0, 1, 0, 0); boardBg(g, 2560, 1440); doodles(g, 2560, 1440, 1.3);
+  vMitts(g, { x: 1720, y: 1640, s: 960, t: .3, pose: { L: [.25, .1], R: [2.3, .1] }, face: { eyes: 'open', mouth: 'smile', look: [-.7, -.3] } });
+  biscuit(g, { x: 2200, y: 1440, s: 340, t: .4, sit: 1, tongue: true, flip: -1 });
+  word(g, 'MITTS EXPLAINS', 1080, 680, 112, '#FFFFFF', '#0E1A2E'); c2(g, 'how everything actually works', 1080, 800, 48, '#FFD23A'); return cv.toDataURL('image/png'); };
+function c2(c, str, x, y, size, col) { c.save(); c.font = `700 ${size}px Poppins`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(str, x, y); c.restore(); }
+// B) BOLD POP: solid sunny yellow, black type, Mitts big and peeking in, simple and high-contrast
+function popBg(c, w, h) { c.fillStyle = '#FFD23A'; c.fillRect(0, 0, w, h); for (let i = 0; i < 14; i++) { c.save(); c.translate(w * .72, h * .55); c.rotate(i * TAU / 14 + .1); c.beginPath(); c.moveTo(0, 0); c.lineTo(w, -w * .12); c.lineTo(w, w * .12); c.closePath(); c.fillStyle = 'rgba(255,255,255,.18)'; c.fill(); c.restore(); } }
+window.pfpB = () => { cv.width = cv.height = 1080; g.setTransform(1, 0, 0, 1, 0, 0); popBg(g, 1080, 1080);
+  vMitts(g, { x: 540, y: 1900, s: 1500, t: .3, pose: { L: [.2, .1], R: [.2, .1] }, face: { eyes: 'wide', mouth: 'o', look: [.3, -.2] } });
+  c2(g, '?', 880, 260, 260, '#1B1B2F'); return cv.toDataURL('image/png'); };
+window.bannerB = () => { cv.width = 2560; cv.height = 1440; g.setTransform(1, 0, 0, 1, 0, 0); popBg(g, 2560, 1440);
+  vMitts(g, { x: 1750, y: 1680, s: 1000, t: .3, pose: { L: [.25, .1], R: [2.4, .3] }, face: { eyes: 'wide', mouth: 'smile', look: [-.7, -.2] } });
+  g.save(); g.font = '700 150px Poppins'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#1B1B2F'; g.fillText('MITTS', 690, 640); g.fillText('EXPLAINS', 690, 780); g.font = '700 46px Poppins'; g.fillStyle = '#1B1B2F'; g.fillText('how everything actually works', 700, 870); g.restore();
+  c2(g, '?', 2250, 420, 240, '#1B1B2F'); c2(g, '!', 420, 1000, 220, '#1B1B2F'); return cv.toDataURL('image/png'); };
+// C) COSMIC: Kurzgesagt-style deep space, glowing planets, Mitts floating among them
+function spaceBg(c, w, h) { const gr = c.createRadialGradient(w * .6, h * .5, 50, w * .6, h * .5, w * .8); gr.addColorStop(0, '#2A1A6E'); gr.addColorStop(1, '#070420'); c.fillStyle = gr; c.fillRect(0, 0, w, h); for (let i = 0; i < 260; i++) { const R = rng(i + 77); const x = R() * w, y = R() * h; if (i % 13 === 0) sparkle(c, x, y, 8 + R() * 12, i, 'rgba(200,220,255,.9)'); else { circle(c, x, y, R() * 2.2); c.fillStyle = `rgba(255,255,255,${.3 + R() * .6})`; c.fill(); } } }
+window.pfpC = () => { cv.width = cv.height = 1080; g.setTransform(1, 0, 0, 1, 0, 0); spaceBg(g, 1080, 1080); planet(g, 860, 240, 80); glow(g, 540, 600, 520, 'rgba(120,120,255,.35)');
+  vMitts(g, { x: 540, y: 1900, s: 1500, t: .3, pose: { L: [.2, .1], R: [.2, .1] }, face: { eyes: 'open', mouth: 'smile', look: [.4, -.4] } }); return cv.toDataURL('image/png'); };
+window.bannerC = () => { cv.width = 2560; cv.height = 1440; g.setTransform(1, 0, 0, 1, 0, 0); spaceBg(g, 2560, 1440);
+  planet(g, 2250, 380, 150); glow(g, 330, 1150, 400, 'rgba(255,160,90,.35)'); circle(g, 330, 1150, 170); g.fillStyle = '#FF9A4A'; g.fill(); atom(g, 420, 380, 90); rocket(g, 2380, 1050, 90);
+  glow(g, 1720, 780, 520, 'rgba(130,140,255,.4)');
+  vMitts(g, { x: 1720, y: 1640, s: 960, t: .3, pose: { L: [.6, .4], R: [2.2, .4] }, face: { eyes: 'open', mouth: 'smile', look: [-.7, -.3] } });
+  word(g, 'MITTS EXPLAINS', 1080, 680, 112, '#FFFFFF', '#1A0F55'); c2(g, 'how everything actually works', 1080, 800, 48, '#9FD8FF'); return cv.toDataURL('image/png'); };
 </script></body></html>
