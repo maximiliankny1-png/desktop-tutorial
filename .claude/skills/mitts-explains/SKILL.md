@@ -20,6 +20,13 @@ The user's two reference videos (6 Nov 2026) define this format: **Ref A**, a fl
 - Use real data where it exists: the globe uses real coastlines (Natural Earth 110m) and real plate boundaries (PB2002) in an orthographic projection with hemisphere clipping (`ep2_earthquakes/geo.js`, `earth()`/`ortho()`/`earthPt()` in its shots.js). Cutaways are to scale (Earth: crust thin, outer core ~55%, inner core ~19% of the radius). Places sit at their real coordinates (Japan at 138E 36N).
 - Before rendering, check every diagram for physical sense: directions of motion, what's attached to what, scale, what should rotate/move with what, nothing floating or sliding that shouldn't.
 
+**FILL THE FRAME. No shapes floating on empty space (user, 11 Nov: "your biggest issue is that you leave a lot of empty space in frames")**
+- The globe shots in ep2 were right: one rich, detailed object fills the frame, lit, textured, in a real setting. The friction/"stuck" shots were wrong: two flat brown blocks and arrows on an empty navy background.
+- Every diagram lives in a real, detailed SCENE instead of a void. Show where the thing actually is: a fault is a cliff/canyon cross-section with layered rock strata, soil and grass on top, a fence or road crossing it, roots, pebbles, a house or tree on the surface; a blood vessel sits inside an arm with skin and muscle around it; a kidney sits in a body cross-section.
+- The subject fills roughly 70-90% of the frame (bleed off the edges if needed); no big empty bands top or bottom except the caption band. If a shot looks sparse, zoom in, add the surroundings, add depth layers (foreground, midground, background), texture (strata, cracks, grain, highlights), atmosphere (dust, particles, light, glow).
+- Flat primitives (plain rectangles, plain circles) are only building blocks: always add the details that make them read as the real thing (rock strata and fractures on a plate, ridges on a fingernail, rim/handles/steam on a pot).
+- Before rendering, look at each still and ask "is anything here just a shape on empty space?" If yes, build the scene around it.
+
 **Look**
 - **Art:** NOT the stick figure. Flat-vector Mitts with a real body and face (`mitts_vector.js`, Ref A construction), Ref B polish (gradients, glossy highlights, soft glow, sparkles). No black ink outlines; thin outlines in a darker shade of the fill.
 - **Stage:** the **sunset** theme (`window.THEME = "sunset"` in the episode's index.html; others: space, cream, sky, ocean, mint). Rejected: the very pale white stage.
