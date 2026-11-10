@@ -352,3 +352,31 @@ text = function (ctx, str, x, y, size, fill = '#fff', stroke, sw, font, weight, 
   ctx.save(); ctx.shadowColor = 'rgba(160,90,255,.55)'; ctx.shadowBlur = 18;
   _text(ctx, str, x, y, size, map[fill] || fill, stroke, sw, font, weight, align); ctx.restore();
 };
+
+// ---------- themes (user, 10 Nov: try several backgrounds) : window.THEME = space | cream | sky | sunset | ocean | mint ----------
+const THEMES = {
+  space: { stops: ['#0B0424', '#170838', '#22104A'], glows: ['rgba(120,20,190,.38)', 'rgba(70,40,200,.30)', 'rgba(99,0,137,.30)'], dark: 1, floor: 'rgba(90,50,170,.35)', line: 'rgba(190,150,255,.45)', dots: 'rgba(235,225,255,A)', spark: 'rgba(190,170,255,A)' },
+  cream: { stops: ['#FFF8C0', '#FFF4B8', '#FBEBA6'], glows: ['rgba(255,255,255,.55)', 'rgba(255,210,150,.25)', 'rgba(255,255,255,.4)'], dark: 0, floor: 'rgba(214,190,120,.30)', line: 'rgba(200,170,100,.0)', dots: 'rgba(230,180,90,A)', spark: 'rgba(255,190,90,A)' },
+  sky: { stops: ['#3EA6E8', '#5EC2F0', '#A8E3F7'], glows: ['rgba(255,255,255,.35)', 'rgba(140,230,255,.35)', 'rgba(255,255,255,.25)'], dark: 1, floor: 'rgba(255,255,255,.25)', line: 'rgba(255,255,255,.55)', dots: 'rgba(255,255,255,A)', spark: 'rgba(255,255,255,A)' },
+  sunset: { stops: ['#2B1055', '#7A2A7F', '#F0715A'], glows: ['rgba(255,120,90,.35)', 'rgba(255,190,90,.30)', 'rgba(200,60,140,.30)'], dark: 1, floor: 'rgba(60,10,60,.35)', line: 'rgba(255,190,140,.55)', dots: 'rgba(255,230,210,A)', spark: 'rgba(255,210,160,A)' },
+  ocean: { stops: ['#04203F', '#063C66', '#0B5E8A'], glows: ['rgba(40,170,230,.35)', 'rgba(20,120,200,.30)', 'rgba(60,220,220,.22)'], dark: 1, floor: 'rgba(10,40,80,.45)', line: 'rgba(120,220,255,.45)', dots: 'rgba(190,240,255,A)', spark: 'rgba(160,230,255,A)' },
+  mint: { stops: ['#E6FBF4', '#CDF3E6', '#A8E6D2'], glows: ['rgba(255,255,255,.6)', 'rgba(120,220,190,.25)', 'rgba(255,255,255,.4)'], dark: 0, floor: 'rgba(60,150,120,.18)', line: 'rgba(60,150,120,.0)', dots: 'rgba(60,170,140,A)', spark: 'rgba(80,190,160,A)' },
+};
+const TH = () => THEMES[(new URLSearchParams(location.search)).get('theme') || window.THEME || 'space'] || THEMES.space;
+studio = function (ctx, t, o = {}) {
+  const T = TH();
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const g = ctx.createLinearGradient(0, 0, 0, H); T.stops.forEach((c, i) => g.addColorStop(i / (T.stops.length - 1), c)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  [[300 + Math.sin(t * .2) * 70, 560, 760, T.glows[0]], [880, 1250 + Math.cos(t * .17) * 70, 820, T.glows[1]], [540, 980, 700, o.bg ? 'rgba(230,50,70,.30)' : T.glows[2]]].forEach(([x, y, r, c]) => glow(ctx, x, y, r, c));
+  for (let i = 0; i < 60; i++) { const R = rng(i + 300); const x = (R() * 1180 + t * (3 + R() * 6)) % 1180 - 50, y = (R() * 1980 - t * (2 + R() * 4) % 1980 + 1980) % 1980 - 30; const tw = .5 + .5 * Math.sin(t * (1 + R() * 3) + i);
+    if (i % 9 === 0) sparkle(ctx, x, y, 9 + R() * 9, t + i, T.spark.replace('A', (.4 + .4 * tw).toFixed(2))); else { circle(ctx, x, y, .8 + R() * 2.2); ctx.fillStyle = T.dots.replace('A', (.2 + .45 * tw).toFixed(2)); ctx.fill(); } }
+  ctx.restore();
+  ctx.beginPath(); ctx.moveTo(-1500, FLOOR + 30); ctx.quadraticCurveTo(540, FLOOR - 25, 2600, FLOOR + 30); ctx.lineTo(2600, 3500); ctx.lineTo(-1500, 3500); ctx.closePath(); ctx.fillStyle = T.floor; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-1500, FLOOR + 30); ctx.quadraticCurveTo(540, FLOOR - 25, 2600, FLOOR + 30); ctx.lineWidth = 4; ctx.strokeStyle = T.line; ctx.stroke();
+};
+text = function (ctx, str, x, y, size, fill = '#fff', stroke, sw, font, weight, align) {
+  const T = TH();
+  const map = T.dark ? { '#2b2a4a': '#ffffff', '#221c22': '#ffffff', '#3a3550': '#f1ecff', '#5a6a86': '#e3dcff', '#7a8496': '#d6cff5', '#6a6470': '#e3dcff', '#1a1a1a': '#ffffff', '#111': '#ffffff', '#1d7fd6': '#ffffff', '#2f9bdc': '#ffffff', '#2f8a43': '#7be38d' } : {};
+  ctx.save(); if (T.dark) { ctx.shadowColor = 'rgba(20,0,60,.55)'; ctx.shadowBlur = 16; }
+  _text(ctx, str, x, y, size, map[fill] || fill, stroke, sw, font, weight, align); ctx.restore();
+};
