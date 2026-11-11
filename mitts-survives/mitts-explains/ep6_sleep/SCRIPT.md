@@ -37,11 +37,29 @@ In deep sleep, your brain waves slow down, your body repairs tissue, and growth 
 In REM sleep, your eyes dart around, your brain becomes almost as active as when you're awake, and most of your vivid dreams happen.
 To stop you acting them out, your body switches off most of your muscles. You're basically paralysed every night, and you don't even notice.
 
+## Why we dream
+Everybody dreams, every night, even people who swear they don't.
+Most dreams are simply forgotten within minutes of waking up.
+Nobody knows for sure why we dream. One idea is that dreams help us process emotions and practise for real situations.
+Another is that they're a side effect of the brain sorting and storing memories. It might be a bit of both.
+
+## Stuck between worlds
+Sometimes, the switch that paralyses your muscles stays on for a moment after you wake up.
+You're awake, you can see your room, but you can't move. This is called sleep paralysis.
+Because your brain is still half dreaming, people often feel a presence in the room, or see shapes that aren't there.
+It's terrifying, but harmless, and it usually passes within a minute. Around one in thirteen people experience it at least once.
+
 ## Cleaning the brain
 While you sleep, your brain also takes out the trash.
 In experiments with mice, scientists found that during sleep, fluid flows through the brain much faster, washing away waste that builds up during the day.
 One of those waste products is a protein linked to Alzheimer's disease.
 Your brain also uses sleep to sort through the day, strengthening important memories and letting go of the rest.
+
+## Why we yawn
+Mitts is yawning already. And there's a good chance you just yawned too.
+Yawning is contagious. Even reading or hearing about it can set it off.
+Scientists still argue about why we yawn. One idea is that it helps cool the brain down.
+Whatever the reason, it's one of the first signs your body wants to sleep.
 
 ## Hour 16 to 24
 So, back to Mitts. For the first sixteen hours or so, everything is fine. That's a normal day.
@@ -92,6 +110,18 @@ Dolphins sleep with only half of their brain at a time, so they can keep swimmin
 Some birds, like frigatebirds, can sleep while flying, in short naps of just a few seconds.
 Wild elephants sleep only about two hours a day, one of the shortest sleep times ever recorded in a mammal.
 And brown bats sleep for around twenty hours a day. Honestly, relatable.
+
+## The power of a nap
+If you can't get enough sleep at night, a short nap can help.
+In a famous NASA study, pilots who took a nap of about twenty six minutes were much more alert afterwards.
+The trick is to keep it short, under about twenty minutes, so you wake up before falling into deep sleep.
+Wake up in the middle of deep sleep, and you'll feel groggy for a while. Scientists call that sleep inertia.
+
+## Teenagers aren't lazy
+And if you're a teenager who can't fall asleep before midnight, it's not entirely your fault.
+During puberty, the body clock shifts later, by up to two hours.
+So teenagers naturally feel awake late at night, and struggle to get up early for school.
+Some schools that moved their start times later saw students sleep more, and get better grades.
 
 ## How to sleep better
 So, how do you actually get better sleep?
