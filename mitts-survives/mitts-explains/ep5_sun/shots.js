@@ -650,7 +650,7 @@ function shotStars(t) {
   if (t < l(2)) { screen(() => {
       fillBg(['#03021A', '#0A0638', '#1A0A4E']); starField(t);
       radial(W * .5, H * .52, W * .6, 'rgba(70,40,170,.25)');
-      const k = ease(clamp((t - S0('stars')) / 3)), sc = (WIDEF ? .95 : .75) * lerp(.85, 1, k), [sx, sy] = milkyWay(W * .5, H * .52, sc, .44, t * .012, fin(t, S0('stars'), .8));
+      const k = ease(clamp((t - S0('stars')) / 3)), sc = (WIDEF ? 1.05 : .8) * lerp(.85, 1, k), [sx, sy] = milkyWay(W * .5, H * .52, sc, .41, t * .012, fin(t, S0('stars'), .8));
       // foreground: a few big soft stars drifting in front of the galaxy
       for (let i = 0; i < 9; i++) { const R = rng(4200 + i), x = ((R() * (W + 300) - t * (14 + R() * 20)) % (W + 300) + W + 300) % (W + 300) - 150, y = R() * H; c.save(); c.filter = 'blur(3px)'; c.globalAlpha = .55; glow(c, x, y, 26 + R() * 30, 'rgba(200,210,255,.6)'); c.restore(); }
       // "You are here": a pulsing marker on the Sun's real place, with a leader line
@@ -658,8 +658,8 @@ function shotStars(t) {
         const lx = sx + 120, ly = sy - 120; cap(sx, sy, lerp(sx, lx, km), lerp(sy, ly, km), 4, 'rgba(255,255,255,.85)'); }
     });
     pill(540, 215, 'The Milky Way', '#2A33E0', 50, pop(t, l(0) + .3)); pill(540, 1340 - 40, 'Hundreds of billions of stars', '#FF8F1F', 40, pop(t, l(0) + 1.4));
-    if (t >= l(1)) { const kk = pop(t, l(1) + .5); screen(() => { const k2 = ease(clamp((t - S0('stars')) / 3)), [sx, sy] = milkyWay(W * .5, H * .52, (WIDEF ? .95 : .75) * lerp(.85, 1, k2), .44, t * .012, 0); pill(sx + 230, sy - 150, 'You are here', '#FF8F1F', 34 / STK, kk * STK); }); }
-  } else { screen(() => { fillBg(['#03021A', '#0A0638', '#1A0A4E']); starField(t); milkyWay(W * .5, H * .58, WIDEF ? 1.0 : .85, .44, t * .012, .35); });
+    if (t >= l(1)) { const kk = pop(t, l(1) + .5); screen(() => { const k2 = ease(clamp((t - S0('stars')) / 3)), [sx, sy] = milkyWay(W * .5, H * .52, (WIDEF ? 1.05 : .8) * lerp(.85, 1, k2), .41, t * .012, 0); pill(sx + 230, sy - 150, 'You are here', '#FF8F1F', 34 / STK, kk * STK); }); }
+  } else { screen(() => { fillBg(['#03021A', '#0A0638', '#1A0A4E']); starField(t); milkyWay(W * .5, H * .58, WIDEF ? 1.0 : .85, .41, t * .012, .35); });
     const kb = pop(t, l(2) + .2), kr = pop(t, l(3) + .2); if (kb > .01) { c.save(); c.translate(320, 760); c.scale(kb, kb); sunR(0, 0, 210, t, { k: -.9, prom: 1 }); c.restore(); pill(320, 1060, 'Big star', '#2A33E0', 42, kb); pill(320, 1150, 'a few million years', '#18A8E8', 36, kb); }
     if (kr > .01) { c.save(); c.translate(820, 820); c.scale(kr, kr); sunR(0, 0, 70, t, { k: .9 }); c.restore(); pill(820, 1060, 'Red dwarf', '#F0264E', 42, kr); pill(820, 1150, 'trillions of years', '#FF8F1F', 36, kr); } }
 }

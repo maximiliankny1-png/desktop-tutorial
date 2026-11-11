@@ -696,9 +696,10 @@ function meadowL(t, wind, o = {}) {
 // star dots scattered over everything. It turns slowly (rot). x, y = centre, R = outer radius, tilt = squash (~.5).
 // o: {a (alpha), here: [angle, radius 0..1] -> returns the screen point of that spot (e.g. our Sun), dots, wisps}
 const GAL = (() => { const R = rng(9090), rings = [], dots = [], wisps = [];
-  for (let i = 0; i < 46; i++) { const u = Math.pow(R(), .8) * .96 + .04; rings.push({ u, a0: R() * TAU, len: 1.4 + R() * 3.8, w: .02 + R() * .045 * (.4 + u), wob: R() * 6, amp: .01 + R() * .03, sh: R() }); }
+  // rings sit in ~9 bands with clear dark gaps between them (user, 11 Nov: "ring spacing is too close"); each band has 2-3 long strokes
+  const NB = 9; for (let b = 0; b < NB; b++) { const u0 = .2 + b / (NB - 1) * .8, n = 2 + (b % 2); for (let j = 0; j < n; j++) rings.push({ u: u0 + (R() - .5) * .06, a0: R() * TAU, len: 1.8 + R() * 4, w: .022 + R() * .045 * (.6 + u0), wob: R() * 6, amp: .015 + R() * .03, sh: R(), sk: (R() - .5) * .08, ox: (R() - .5) * .03 }); }
   rings.sort((A, B) => B.u - A.u);
-  for (let i = 0; i < 170; i++) { const a = R() * TAU, u = Math.pow(R(), .7) * 1.25; dots.push([a, u, 2.2 + R() * 3.4, R()]); }
+  for (let i = 0; i < 280; i++) { const a = R() * TAU, u = Math.pow(R(), .6) * 1.3; dots.push([a, u, 2.6 + R() * 4, R()]); }
   for (let i = 0; i < 9; i++) wisps.push([R() * TAU, 1.02 + R() * .22, .25 + R() * .35, R()]);
   return { rings, dots, wisps }; })();
 function galaxyR(x, y, R, tilt, rot, o = {}) {
@@ -706,18 +707,18 @@ function galaxyR(x, y, R, tilt, rot, o = {}) {
     for (let i = 1; i < st.length; i++) if (u <= st[i][0]) return mixA(st[i - 1][1], st[i][1], (u - st[i - 1][0]) / (st[i][0] - st[i - 1][0])); return hexA('#8A2FC0'); };
   c.save(); c.globalAlpha *= a; c.translate(x, y);
   // outer wisps: soft purple cloud strokes beyond the disc
-  if (o.wisps !== 0) GAL.wisps.forEach(([an, u, len, k]) => { c.save(); c.scale(1, tilt); c.beginPath(); const r0 = R * u; for (let s2 = 0; s2 <= 1; s2 += .05) { const t2 = an + rot * .8 + s2 * len * 2, rr = r0 * (1 + .06 * Math.sin(s2 * 9 + k * 5)); s2 ? c.lineTo(Math.cos(t2) * rr, Math.sin(t2) * rr) : c.moveTo(Math.cos(t2) * rr, Math.sin(t2) * rr); }
+  if (o.wisps !== 0) GAL.wisps.forEach(([an, u, len, k]) => { u = 1.06 + (u - 1.02) * .6; c.save(); c.scale(1, tilt); c.beginPath(); const r0 = R * u; for (let s2 = 0; s2 <= 1; s2 += .05) { const t2 = an + rot * .8 + s2 * len * 2, rr = r0 * (1 + .06 * Math.sin(s2 * 9 + k * 5)); s2 ? c.lineTo(Math.cos(t2) * rr, Math.sin(t2) * rr) : c.moveTo(Math.cos(t2) * rr, Math.sin(t2) * rr); }
     c.lineWidth = R * (.05 + k * .06); c.lineCap = 'round'; c.strokeStyle = `rgba(150,60,200,${.18 + k * .12})`; c.stroke(); c.restore(); });
   // a soft disc glow under the rings
-  c.save(); c.scale(1, tilt); glow(c, 0, 0, R * 1.05, 'rgba(110,70,230,.45)'); glow(c, 0, 0, R * .55, 'rgba(120,200,255,.35)'); c.restore();
+  c.save(); c.scale(1, tilt); const dg = c.createRadialGradient(0, 0, 0, 0, 0, R * 1.04); dg.addColorStop(0, 'rgba(120,200,255,.55)'); dg.addColorStop(.35, 'rgba(70,110,230,.5)'); dg.addColorStop(.75, 'rgba(80,50,190,.45)'); dg.addColorStop(1, 'rgba(70,30,150,0)'); c.fillStyle = dg; circle(c, 0, 0, R * 1.04); c.fill(); c.restore();
   // the rings: brush strokes along ellipses, each a slightly wobbly arc in the colour of its radius
-  GAL.rings.forEach(g => { const col = colAt(g.u), rr = R * g.u, sp = rot * (1.6 - g.u); c.save(); c.scale(1, tilt); c.beginPath();
-    for (let s2 = 0; s2 <= 1.0001; s2 += .02) { const t2 = g.a0 + sp + s2 * g.len, r2 = rr * (1 + g.amp * Math.sin(t2 * 3 + g.wob)); s2 ? c.lineTo(Math.cos(t2) * r2, Math.sin(t2) * r2) : c.moveTo(Math.cos(t2) * r2, Math.sin(t2) * r2); }
+  GAL.rings.forEach(g => { const col = colAt(g.u), rr = R * g.u, sp = rot * (1.6 - g.u); c.save(); c.scale(1, tilt); c.translate(g.ox * R, 0); c.rotate(g.sk); c.beginPath();
+    for (let s2 = 0; s2 <= 1.0001; s2 += .02) { const t2 = g.a0 + sp + s2 * g.len, r2 = rr * (1 + g.amp * Math.sin(t2 * 2 + g.wob) + g.amp * .5 * Math.sin(t2 * 5 + g.wob * 2)); s2 ? c.lineTo(Math.cos(t2) * r2, Math.sin(t2) * r2) : c.moveTo(Math.cos(t2) * r2, Math.sin(t2) * r2); }
     c.lineWidth = R * g.w; c.lineCap = 'round'; c.strokeStyle = `rgba(${col.join(',')},${.55 + g.sh * .4})`; c.stroke(); c.restore(); });
   // the core: a pale halo ellipse, then a white-hot centre with a little dome of light above it
   c.save(); c.scale(1, tilt); glow(c, 0, 0, R * .32, 'rgba(230,255,245,.8)'); ellipse(c, 0, 0, R * .2, R * .17); c.fillStyle = 'rgba(225,250,235,.75)'; c.fill(); ellipse(c, 0, 0, R * .12, R * .1); c.fillStyle = '#FFFFFF'; c.fill(); c.restore();
   c.beginPath(); c.ellipse(0, -R * .03 * tilt * 2, R * .075, R * .07, 0, Math.PI, 0); c.fillStyle = 'rgba(255,255,255,.75)'; c.fill(); glow(c, 0, 0, R * .16, 'rgba(255,255,255,.6)');
-  // star dots, scattered over the disc and a little beyond
+  // star dots, scattered over the disc and a little beyond (the disc is flat: they follow the same squash)
   if (o.dots !== 0) GAL.dots.forEach(([an, u, r2, k]) => { const t2 = an + rot * (1.4 - Math.min(1, u)), px = Math.cos(t2) * R * u, py = Math.sin(t2) * R * u * tilt; circle(c, px, py, r2 * (R / 600)); c.fillStyle = `rgba(${k < .7 ? '235,250,255' : '200,230,255'},${.75 + .25 * Math.sin(k * 20)})`; c.fill(); });
   c.restore();
   if (o.here) { const [an, u] = o.here, t2 = an + rot * (1.6 - u); return [x + Math.cos(t2) * R * u, y + Math.sin(t2) * R * u * tilt]; }
