@@ -28,11 +28,14 @@ SCENES = [
         ("But the air and the oceans keep their old speed.", 1.0, 0)]),
     dict(id="wind", lead=.25, gap=.25, vo=[
         ("From where you stand, the whole sky rushes west at seventeen hundred kilometres an hour.", 1.0, 0),
-        ("That's about five times faster than the strongest hurricane winds ever recorded.", 1.0, 0)]),
+        ("That's about five times faster than the strongest hurricane winds ever recorded.", 1.0, 0),
+        ("Anything not bolted down goes with it.", 1.0, 0)]),
     dict(id="ocean", lead=.25, gap=.25, vo=[
-        ("The oceans follow, and smash into every east facing coast.", 1.0, 0)]),
+        ("The oceans follow, and smash into every east facing coast.", 1.0, 0),
+        ("Cities like New York and Rio would be hit by walls of water.", 1.0, 0)]),
     dict(id="day", lead=.2, gap=.25, vo=[
-        ("If you survive that, a day now lasts just twelve hours.", 1.0, 0)]),
+        ("If you survive that, a day now lasts just twelve hours.", 1.0, 0),
+        ("Six hours of sunlight, then six of night.", 1.0, 0)]),
     dict(id="mitts", lead=.25, gap=.2, min=4.2, vo=[
         ("Mitts would barely finish breakfast before the Sun set again.", 1.0, 0)]),
     dict(id="weight", lead=.3, gap=.25, vo=[
@@ -44,7 +47,8 @@ SCENES = [
     dict(id="storm", lead=.25, gap=.25, vo=[
         ("Storms get worse too, because the force that twists hurricanes doubles.", 1.0, 0)]),
     dict(id="sat", lead=.25, gap=.3, vo=[
-        ("And satellites that used to hover over one spot now drift across the sky.", 1.0, 0)]),
+        ("And satellites that used to hover over one spot now drift across the sky.", 1.0, 0),
+        ("Say goodbye to satellite TV.", 1.0, 0)]),
     dict(id="end", lead=.3, gap=.2, min=4.0, tail=1.3, vo=[
         ("On the bright side, Biscuit now gets dinner twice a day.", 1.0, 0)]),
 ]
@@ -77,14 +81,15 @@ for sc in ["today", "wind", "ocean", "mitts", "bulge", "storm", "sat", "end"]: m
 for j, w in enumerate(["equator", "seventeen", "air", "oceans"]): m.add(bloop(560 + 70 * j), W_("today", w), .18)
 td = W_("switch", "double"); m.add(click(), td - .05, .5); ticks(td, td + 1.3); m.add(bloop(520), W_("switch", "keep"), .18)
 n = secs(E("wind") - S("wind")); m.bed(lp(bp(noise(n), 200, 2500), 1500) * (1 + .3 * np.sin(np.arange(n) / SR * 2 * np.pi * .7)), S("wind"), E("wind"), .25, .5)
-ticks(W_("wind", "rushes"), W_("wind", "seventeen") + .5); m.add(bloop(500), W_("wind", "hurricane") - .6, .18); m.add(bloop(800), W_("wind", "five"), .2)
+ticks(W_("wind", "rushes"), W_("wind", "seventeen") + .5); m.add(bloop(500), W_("wind", "hurricane") - .6, .18); m.add(bloop(800), W_("wind", "five"), .2); m.add(whoosh(.6), W_("wind", "bolted"), .3)
 m.add(lp(noise(secs(1.4)), 900) * env(secs(1.4), .05, 1.1), W_("ocean", "smash") - .1, .28)
-for d in (0, .35): m.add(bloop(600 + 200 * d), W_("ocean", "east") + d, .16)
-ticks(W_("day", "day"), W_("day", "twelve") + .2); m.add(bloop(760), W_("day", "twelve"), .2); m.add(bloop(540), W_("day", "twelve") + .45, .2)
+for j, w in enumerate(["York", "Rio"]): m.add(bloop(600 + 90 * j), W_("ocean", w), .16)
+m.add(lp(noise(secs(1.2)), 900) * env(secs(1.2), .05, 1.0), W_("ocean", "walls"), .22)
+ticks(W_("day", "day"), W_("day", "twelve") + .2); m.add(bloop(760), W_("day", "sunlight"), .2); m.add(bloop(540), W_("day", "night"), .2)
 m.add(whoosh(.9), W_("mitts", "Sun") - .4, .12); m.add(bloop(880), E("mitts") - 1.3, .22)
 ticks(W_("weight", "equator"), W_("weight", "percent") + .2, .1, .08); m.add(bloop(500), W_("weight", "percent"), .2)
 m.add(bloop(640), W_("bulge", "drown"), .18); m.add(bloop(760), W_("bulge", "new"), .18)
 m.add(whoosh(1.2), S("storm") + .1, .15); m.add(click(), W_("storm", "doubles") - .05, .4); m.add(bloop(800), W_("storm", "doubles"), .2)
-m.add(bloop(500), W_("sat", "drift"), .15); m.add(bloop(380), W_("sat", "drift") + .6, .2)
+m.add(bloop(500), W_("sat", "drift"), .15); m.add(bloop(380), W_("sat", "goodbye"), .2)
 m.add(bloop(700), W_("end", "dinner"), .18); m.add(bloop(900), W_("end", "twice"), .22); m.add(bloop(880), E("end") - 1.7, .2)
 m.finish()

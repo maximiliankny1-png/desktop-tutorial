@@ -125,13 +125,13 @@ function shotWind(t) {
   if (kg > .001) { c.save(); c.translate(540, 480); c.scale(kg, kg); gauge(0, 0, 175, .1 + .78 * g, num(1670 * g)); c.restore(); }
   pill(290, 690, 'Hurricane record: 345 km/h', '#FF8F1F', 38, vis(t, tH - .6, eWd + .3));
   pill(190, 800, '×5', '#F01FB8', 76, vis(t, tF, eWd + .3));
-  bubble(440, 870, ['!?'], vis(t, sWd + 1.2, eWd + .3), [.25, 1]);
+  bubble(440, 870, ['!?'], vis(t, Wd('wind', /bolted/), eWd + .3), [.25, 1]);
 }
 
 // ---------- SHOT: the oceans (the Atlantic slides west into east-facing coasts) ----------
 const inLand = (lo, la) => LAND.some(p => { let ins = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, yi] = p[i], [xj, yj] = p[j]; if ((yi > la) !== (yj > la) && lo < (xj - xi) * (la - yi) / (yj - yi) + xi) ins = !ins; } return ins; });
 const SEA = []; for (let lo = -60; lo <= -15; lo += 9) for (let la = -38; la <= 45; la += 10) if (!inLand(lo, la) && !inLand(lo - 5, la)) SEA.push([lo, la]);
-const CITIES = [[-74, 40.7, 'New York', 0], [-43.2, -22.9, 'Rio', .35]];
+const CITIES = [[-74, 40.7, 'New York', /York/], [-43.2, -22.9, 'Rio', /Rio/]];
 function shotOcean(t, earthOn = true) {
   space(t); const [x, y, r] = E2, lon = lonAt(t), sO = S0('ocean'), eO = SE('ocean');
   if (earthOn) earthR(x, y, r, lon);
@@ -142,8 +142,7 @@ function shotOcean(t, earthOn = true) {
       c.save(); c.translate(p[0] * r, p[1] * r); c.rotate(ang); c.beginPath(); c.moveTo(-s, -s); c.lineTo(s * .4, 0); c.lineTo(-s, s); c.lineWidth = s * .55; c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = `rgba(255,255,255,${.9 * ka})`; c.stroke(); c.restore(); });
     c.restore(); }
   pill(540, 220, 'Oceans rush west', '#2A33E0', 48, vis(t, sO + .3, eO));
-  const tE = Wd('ocean', /east/);
-  CITIES.forEach(([lo, la, nm, dl]) => { const tt = tE + dl, kp = vis(t, tt, eO); if (kp <= .001) return;
+  CITIES.forEach(([lo, la, nm, re]) => { const tt = Wd('ocean', re), kp = vis(t, tt, eO); if (kp <= .001) return;
     const p = ortho(lo, la, lon, 18); if (p[2] <= 0) return; const px = x + p[0] * r, py = y + p[1] * r, pulse = (t - tt) % 1;
     circle(c, px, py, 16 + pulse * 40); c.lineWidth = 6; c.strokeStyle = `rgba(240,38,78,${(1 - pulse) * kp})`; c.stroke();
     circle(c, px, py, 14 * kp); c.fillStyle = '#F0264E'; c.fill(); circle(c, px, py, 6 * kp); c.fillStyle = '#fff'; c.fill();
@@ -166,10 +165,10 @@ function shotDayLen(t, earthOn = true) {
   const sD = S0('day'), eD = SE('day'), tS = Wd('day', /day/), tT = Wd('day', /twelve/), k = ease(clamp((t - tS) / (tT + .15 - tS)));
   pill(540, 215, 'Day length', '#2A33E0', 46, vis(t, sD + .15, eD + 1));
   const kg = vis(t, sD + .3, eD + 1); if (kg > .001) { c.save(); c.translate(540, 480); c.scale(kg, kg); gauge(0, 0, 175, .82 - .55 * k, `${Math.round(24 - 12 * k)} h`); c.restore(); }
-  const tN = tT + .35, base = Math.atan2(-.55, -.75);
+  const tL = Wd('day', /sunlight/), tN = Wd('day', /night/), base = Math.atan2(-.55, -.75);
   const ring = (t0, a0, col) => { const p = fin(t, t0, .45); if (p <= 0) return; c.beginPath(); c.arc(x, y, r + 42, a0, a0 + Math.PI * p); c.lineWidth = 24; c.lineCap = 'round'; c.strokeStyle = col; c.stroke(); };
-  ring(tT - .05, base - Math.PI / 2 + .06, '#FFC42E'); ring(tN, base + Math.PI / 2 + .06, '#7B4BFF');
-  pill(225, 880, '6 h day', '#FF8F1F', 44, pop(t, tT)); pill(860, 1170, '6 h night', '#5B2BE8', 44, pop(t, tN + .1));
+  ring(tL - .05, base - Math.PI / 2 + .06, '#FFC42E'); ring(tN - .05, base + Math.PI / 2 + .06, '#7B4BFF');
+  pill(225, 880, '6 h day', '#FF8F1F', 44, pop(t, tL)); pill(860, 1170, '6 h night', '#5B2BE8', 44, pop(t, tN));
 }
 const shotOceanDay = t => t < S0('day') ? shotOcean(t) : shotDayLen(t);
 
@@ -262,11 +261,11 @@ function shotSat(t) {
   pill(540, 215, 'Satellite orbit', '#2A33E0', 46, vis(t, sS + .3, eS + .3));
   pill(540, 320, 'Drifting!', '#F01FB8', 48, vis(t, tD, eS + .3));
   // a round dish on the ground that has lost its satellite
-  const kd = vis(t, tD + .2, eS + .3);
+  const tG = Wd('sat', /goodbye/), kd = vis(t, tG - .15, eS + .3);
   if (kd > .001) { c.save(); c.translate(790, 1640); c.scale(kd, kd); ellipse(c, 0, 118, 90, 20); c.fillStyle = '#3A2A9A'; c.fill(); cap(0, 20, 0, 110, 26, '#5B2BE8');
     c.save(); c.rotate(-.45); ellipse(c, 0, -30, 130, 96); c.fillStyle = '#B9B2F0'; c.fill(); ellipse(c, 0, -38, 112, 78); c.fillStyle = '#EDEAFF'; c.fill();
     [-1, 1].forEach(sd => { c.beginPath(); c.arc(sd * 36, -38, 16, 1.15 * Math.PI, 1.85 * Math.PI); c.lineWidth = 9; c.lineCap = 'round'; c.strokeStyle = '#2A0A5E'; c.stroke(); }); ellipse(c, 0, -4, 14, 9); c.fillStyle = '#2A0A5E'; c.fill(); c.restore(); c.restore(); }
-  bubble(560, 1500, ['No signal'], vis(t, tD + .6, eS + .3), [.3, 1]);
+  bubble(560, 1500, ['No signal'], vis(t, tG + .35, eS + .3), [.3, 1]);
 }
 
 // ---------- SHOT: the end (Biscuit's two dinners) ----------
