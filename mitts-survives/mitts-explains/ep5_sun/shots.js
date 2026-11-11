@@ -642,35 +642,15 @@ function shotFuture(t) {
 }
 
 // ---------- stars: a galaxy of fusion reactors ----------
-// the Milky Way: a barred spiral seen at an angle (pre-rendered once into an offscreen canvas, then turned slowly)
-// layers, back to front: halo glow, faint disc, outer star haze, arms of blue young stars, pink star-forming nebulae,
-// dark dust lanes on the inner edge of each arm, the bar, the warm bulge, then a scatter of bright foreground stars
-const MW = (() => { const S = 2000, cv = document.createElement('canvas'); cv.width = cv.height = S; const g = cv.getContext('2d'), C = S / 2, R0 = S * .37, Rn = rng(777);
-  // softer and glowier (user, 11 Nov: "more glowy and a BIT less detailed"): broad glowing arms, a few big soft nebulae, fewer stars, no hard dust lanes
-  const rad = (x, y, r, col) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); };
-  rad(C, C, R0 * 1.3, 'rgba(120,80,230,.3)'); rad(C, C, R0 * .8, 'rgba(170,120,255,.25)');
-  const arm = (th, k) => { const d = R0 * Math.exp(.25 * th) * .1; return [C + Math.cos(th + k * Math.PI) * d, C + Math.sin(th + k * Math.PI) * d, d]; };
-  g.globalCompositeOperation = 'lighter';
-  for (let k = 0; k < 4; k++) for (let th = 2.4; th < 9.2; th += .025) { const [x, y, d] = arm(th, k / 2), w = (k % 2 ? .75 : 1) * (40 + d * .26);
-    rad(x, y, w * 2, k % 2 ? 'rgba(110,100,255,.035)' : 'rgba(90,150,255,.05)'); rad(x, y, w, k % 2 ? 'rgba(190,140,255,.05)' : 'rgba(150,215,255,.075)'); }
-  for (let k = 0; k < 4; k++) for (let th = 3; th < 8.8; th += .5) { const [x, y] = arm(th + Rn() * .3, k / 2); rad(x + (Rn() - .5) * 40, y + (Rn() - .5) * 40, 50 + Rn() * 50, 'rgba(255,90,190,.22)'); }
-  g.globalCompositeOperation = 'source-over';
-  for (let k = 0; k < 4; k++) for (let th = 2.6; th < 9.2; th += .03) { const [x, y, d] = arm(th, k / 2), sp = 18 + d * .14; g.fillStyle = `rgba(220,235,255,${.4 + Rn() * .4})`; g.beginPath(); g.arc(x + (Rn() - .5) * sp * 2, y + (Rn() - .5) * sp * 2, 1.4 + Rn() * 2, 0, TAU); g.fill(); }
-  rad(C, C, R0 * .38, 'rgba(255,190,120,.6)'); rad(C, C, R0 * .18, 'rgba(255,230,180,.9)'); rad(C, C, R0 * .07, 'rgba(255,255,240,1)');
-  g.save(); g.translate(C, C); g.rotate(.5); g.filter = 'blur(10px)'; g.fillStyle = 'rgba(255,220,170,.5)'; g.beginPath(); g.ellipse(0, 0, R0 * .26, R0 * .06, 0, 0, TAU); g.fill(); g.restore();
-  for (let i = 0; i < 40; i++) { const a = Rn() * TAU, d = Math.pow(Rn(), .5) * R0, x = C + Math.cos(a) * d, y = C + Math.sin(a) * d; rad(x, y, 14, 'rgba(255,255,255,.4)'); g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, 2.4, 0, TAU); g.fill(); }
-  return { cv, S, R0 }; })();
-const SUN_IN_MW = [.56, .2];   // our Sun: about 26,000 light-years out (~0.52 of the disc radius), in the Orion Spur between two major arms
-function milkyWay(cx, cy, scale, tilt, rot, a = 1) {
-  c.save(); c.globalAlpha *= a; c.translate(cx, cy); c.scale(scale, scale * tilt); c.rotate(rot); c.drawImage(MW.cv, -MW.S / 2, -MW.S / 2); c.restore();
-  const ang = Math.atan2(SUN_IN_MW[1], SUN_IN_MW[0]) + rot, d = Math.hypot(...SUN_IN_MW) * MW.R0 * scale; return [cx + Math.cos(ang) * d, cy + Math.sin(ang) * d * tilt];
-}
+// the Milky Way, drawn with the kit's galaxyR() in the user's reference style; our Sun sits about half way out
+const SUN_IN_MW = [.9, .55];   // [angle, radius 0..1] in galaxyR's disc
+function milkyWay(cx, cy, scale, tilt, rot, a = 1) { return galaxyR(cx, cy, 760 * scale, tilt, rot, { a, here: SUN_IN_MW }); }
 function shotStars(t) {
   const l = i => LT('stars', i), e = SE('stars');
   if (t < l(2)) { screen(() => {
       fillBg(['#03021A', '#0A0638', '#1A0A4E']); starField(t);
-      radial(W * .5, H * .52, W * .55, 'rgba(90,60,200,.22)');
-      const k = ease(clamp((t - S0('stars')) / 3)), sc = (WIDEF ? 1.15 : .75) * lerp(.85, 1, k), [sx, sy] = milkyWay(W * .5, H * .52, sc, .5, t * .012, fin(t, S0('stars'), .8));
+      radial(W * .5, H * .52, W * .6, 'rgba(70,40,170,.25)');
+      const k = ease(clamp((t - S0('stars')) / 3)), sc = (WIDEF ? .95 : .75) * lerp(.85, 1, k), [sx, sy] = milkyWay(W * .5, H * .52, sc, .44, t * .012, fin(t, S0('stars'), .8));
       // foreground: a few big soft stars drifting in front of the galaxy
       for (let i = 0; i < 9; i++) { const R = rng(4200 + i), x = ((R() * (W + 300) - t * (14 + R() * 20)) % (W + 300) + W + 300) % (W + 300) - 150, y = R() * H; c.save(); c.filter = 'blur(3px)'; c.globalAlpha = .55; glow(c, x, y, 26 + R() * 30, 'rgba(200,210,255,.6)'); c.restore(); }
       // "You are here": a pulsing marker on the Sun's real place, with a leader line
@@ -678,8 +658,8 @@ function shotStars(t) {
         const lx = sx + 120, ly = sy - 120; cap(sx, sy, lerp(sx, lx, km), lerp(sy, ly, km), 4, 'rgba(255,255,255,.85)'); }
     });
     pill(540, 215, 'The Milky Way', '#2A33E0', 50, pop(t, l(0) + .3)); pill(540, 1340 - 40, 'Hundreds of billions of stars', '#FF8F1F', 40, pop(t, l(0) + 1.4));
-    if (t >= l(1)) { const kk = pop(t, l(1) + .5); screen(() => { const sc = (WIDEF ? 1.15 : .75), ang = Math.atan2(SUN_IN_MW[1], SUN_IN_MW[0]) + t * .012, d = Math.hypot(...SUN_IN_MW) * MW.R0 * sc, sx = W * .5 + Math.cos(ang) * d, sy = H * .52 + Math.sin(ang) * d * .5; pill(sx + 120 + 110, sy - 150, 'You are here', '#FF8F1F', 34 / STK, kk * STK); }); }
-  } else { screen(() => { fillBg(['#03021A', '#0A0638', '#1A0A4E']); starField(t); milkyWay(W * .5, H * .58, WIDEF ? 1.1 : .9, .5, t * .012, .35); });
+    if (t >= l(1)) { const kk = pop(t, l(1) + .5); screen(() => { const k2 = ease(clamp((t - S0('stars')) / 3)), [sx, sy] = milkyWay(W * .5, H * .52, (WIDEF ? .95 : .75) * lerp(.85, 1, k2), .44, t * .012, 0); pill(sx + 230, sy - 150, 'You are here', '#FF8F1F', 34 / STK, kk * STK); }); }
+  } else { screen(() => { fillBg(['#03021A', '#0A0638', '#1A0A4E']); starField(t); milkyWay(W * .5, H * .58, WIDEF ? 1.0 : .85, .44, t * .012, .35); });
     const kb = pop(t, l(2) + .2), kr = pop(t, l(3) + .2); if (kb > .01) { c.save(); c.translate(320, 760); c.scale(kb, kb); sunR(0, 0, 210, t, { k: -.9, prom: 1 }); c.restore(); pill(320, 1060, 'Big star', '#2A33E0', 42, kb); pill(320, 1150, 'a few million years', '#18A8E8', 36, kb); }
     if (kr > .01) { c.save(); c.translate(820, 820); c.scale(kr, kr); sunR(0, 0, 70, t, { k: .9 }); c.restore(); pill(820, 1060, 'Red dwarf', '#F0264E', 42, kr); pill(820, 1150, 'trillions of years', '#FF8F1F', 36, kr); } }
 }

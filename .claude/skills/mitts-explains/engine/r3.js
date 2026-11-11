@@ -690,6 +690,38 @@ function meadowL(t, wind, o = {}) {
   fgLeaves(t, { wind: wind * .5, col: '#063F2E', rib: '#0E6A44' });
   airMotes(t, .7);
 }
+// ---------- a galaxy in the user's reference style (ref/R4_galaxy.webp, 11 Nov: "make smt like this") ----------
+// flat and painterly, NOT a realistic spiral: loose concentric brush-stroke rings in a tilted ellipse, colours running from a
+// white-hot core through pale cyan and blue to violet and magenta at the rim, wispy purple clouds outside, and round white
+// star dots scattered over everything. It turns slowly (rot). x, y = centre, R = outer radius, tilt = squash (~.5).
+// o: {a (alpha), here: [angle, radius 0..1] -> returns the screen point of that spot (e.g. our Sun), dots, wisps}
+const GAL = (() => { const R = rng(9090), rings = [], dots = [], wisps = [];
+  for (let i = 0; i < 46; i++) { const u = Math.pow(R(), .8) * .96 + .04; rings.push({ u, a0: R() * TAU, len: 1.4 + R() * 3.8, w: .02 + R() * .045 * (.4 + u), wob: R() * 6, amp: .01 + R() * .03, sh: R() }); }
+  rings.sort((A, B) => B.u - A.u);
+  for (let i = 0; i < 170; i++) { const a = R() * TAU, u = Math.pow(R(), .7) * 1.25; dots.push([a, u, 2.2 + R() * 3.4, R()]); }
+  for (let i = 0; i < 9; i++) wisps.push([R() * TAU, 1.02 + R() * .22, .25 + R() * .35, R()]);
+  return { rings, dots, wisps }; })();
+function galaxyR(x, y, R, tilt, rot, o = {}) {
+  const a = o.a == null ? 1 : o.a, colAt = u => { const st = [[0, '#F6FFF4'], [.14, '#BFF6EC'], [.28, '#6FD4F2'], [.45, '#4C8CF0'], [.62, '#5B5BE8'], [.78, '#7A44E0'], [.92, '#9A3CD8'], [1.1, '#8A2FC0']];
+    for (let i = 1; i < st.length; i++) if (u <= st[i][0]) return mixA(st[i - 1][1], st[i][1], (u - st[i - 1][0]) / (st[i][0] - st[i - 1][0])); return hexA('#8A2FC0'); };
+  c.save(); c.globalAlpha *= a; c.translate(x, y);
+  // outer wisps: soft purple cloud strokes beyond the disc
+  if (o.wisps !== 0) GAL.wisps.forEach(([an, u, len, k]) => { c.save(); c.scale(1, tilt); c.beginPath(); const r0 = R * u; for (let s2 = 0; s2 <= 1; s2 += .05) { const t2 = an + rot * .8 + s2 * len * 2, rr = r0 * (1 + .06 * Math.sin(s2 * 9 + k * 5)); s2 ? c.lineTo(Math.cos(t2) * rr, Math.sin(t2) * rr) : c.moveTo(Math.cos(t2) * rr, Math.sin(t2) * rr); }
+    c.lineWidth = R * (.05 + k * .06); c.lineCap = 'round'; c.strokeStyle = `rgba(150,60,200,${.18 + k * .12})`; c.stroke(); c.restore(); });
+  // a soft disc glow under the rings
+  c.save(); c.scale(1, tilt); glow(c, 0, 0, R * 1.05, 'rgba(110,70,230,.45)'); glow(c, 0, 0, R * .55, 'rgba(120,200,255,.35)'); c.restore();
+  // the rings: brush strokes along ellipses, each a slightly wobbly arc in the colour of its radius
+  GAL.rings.forEach(g => { const col = colAt(g.u), rr = R * g.u, sp = rot * (1.6 - g.u); c.save(); c.scale(1, tilt); c.beginPath();
+    for (let s2 = 0; s2 <= 1.0001; s2 += .02) { const t2 = g.a0 + sp + s2 * g.len, r2 = rr * (1 + g.amp * Math.sin(t2 * 3 + g.wob)); s2 ? c.lineTo(Math.cos(t2) * r2, Math.sin(t2) * r2) : c.moveTo(Math.cos(t2) * r2, Math.sin(t2) * r2); }
+    c.lineWidth = R * g.w; c.lineCap = 'round'; c.strokeStyle = `rgba(${col.join(',')},${.55 + g.sh * .4})`; c.stroke(); c.restore(); });
+  // the core: a pale halo ellipse, then a white-hot centre with a little dome of light above it
+  c.save(); c.scale(1, tilt); glow(c, 0, 0, R * .32, 'rgba(230,255,245,.8)'); ellipse(c, 0, 0, R * .2, R * .17); c.fillStyle = 'rgba(225,250,235,.75)'; c.fill(); ellipse(c, 0, 0, R * .12, R * .1); c.fillStyle = '#FFFFFF'; c.fill(); c.restore();
+  c.beginPath(); c.ellipse(0, -R * .03 * tilt * 2, R * .075, R * .07, 0, Math.PI, 0); c.fillStyle = 'rgba(255,255,255,.75)'; c.fill(); glow(c, 0, 0, R * .16, 'rgba(255,255,255,.6)');
+  // star dots, scattered over the disc and a little beyond
+  if (o.dots !== 0) GAL.dots.forEach(([an, u, r2, k]) => { const t2 = an + rot * (1.4 - Math.min(1, u)), px = Math.cos(t2) * R * u, py = Math.sin(t2) * R * u * tilt; circle(c, px, py, r2 * (R / 600)); c.fillStyle = `rgba(${k < .7 ? '235,250,255' : '200,230,255'},${.75 + .25 * Math.sin(k * 20)})`; c.fill(); });
+  c.restore();
+  if (o.here) { const [an, u] = o.here, t2 = an + rot * (1.6 - u); return [x + Math.cos(t2) * R * u, y + Math.sin(t2) * R * u * tilt]; }
+}
 function resetCtx() { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.filter = 'none'; }
 window.TOTAL_FRAMES = TOTAL_FRAMES; window.DUR = DUR;
 window.grab = (q = .93) => canvas.toDataURL('image/jpeg', q);
