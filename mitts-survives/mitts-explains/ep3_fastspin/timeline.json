@@ -1,0 +1,2008 @@
+{
+ "total": 101.35,
+ "part": 0,
+ "voted": null,
+ "vote": null,
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "dur": 3.783,
+   "lines": [
+    {
+     "start": 0.35,
+     "end": 3.333,
+     "text": "What if the Earth suddenly spun twice as fast?",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "today",
+   "start": 3.783,
+   "dur": 13.892,
+   "lines": [
+    {
+     "start": 3.983,
+     "end": 7.725,
+     "text": "Right now, the Earth turns once every twenty four hours.",
+     "who": null
+    },
+    {
+     "start": 7.975,
+     "end": 12.812,
+     "text": "At the equator, the ground moves at about seventeen hundred kilometres an hour.",
+     "who": null
+    },
+    {
+     "start": 13.062,
+     "end": 17.176,
+     "text": "You don't feel a thing, because the air, the oceans and you all move with it.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "switch",
+   "start": 17.676,
+   "dur": 10.443,
+   "lines": [
+    {
+     "start": 17.876,
+     "end": 23.549,
+     "text": "Now, double it. The ground suddenly races at over three thousand kilometres an hour.",
+     "who": null
+    },
+    {
+     "start": 23.799,
+     "end": 27.618,
+     "text": "But the air and the oceans don't speed up. They keep their old speed.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "wind",
+   "start": 28.118,
+   "dur": 14.429,
+   "lines": [
+    {
+     "start": 28.368,
+     "end": 34.591,
+     "text": "So, compared to the ground, the whole sky rushes west, at up to seventeen hundred kilometres an hour.",
+     "who": null
+    },
+    {
+     "start": 34.841,
+     "end": 39.447,
+     "text": "That's about five times faster than the strongest hurricane winds ever recorded.",
+     "who": null
+    },
+    {
+     "start": 39.697,
+     "end": 42.047,
+     "text": "Anything not bolted down goes with it.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "ocean",
+   "start": 42.547,
+   "dur": 8.865,
+   "lines": [
+    {
+     "start": 42.797,
+     "end": 47.25,
+     "text": "The oceans rush west too, and crash into every east facing coast.",
+     "who": null
+    },
+    {
+     "start": 47.5,
+     "end": 50.913,
+     "text": "Cities like New York and Rio would be hit by walls of water.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "day",
+   "start": 51.413,
+   "dur": 8.476,
+   "lines": [
+    {
+     "start": 51.613,
+     "end": 55.952,
+     "text": "Once things calm down, a day lasts just twelve hours.",
+     "who": null
+    },
+    {
+     "start": 56.202,
+     "end": 59.389,
+     "text": "Six hours of sunlight, then six of night.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "mitts",
+   "start": 59.889,
+   "dur": 4.2,
+   "lines": [
+    {
+     "start": 60.139,
+     "end": 63.19,
+     "text": "Mitts would barely finish breakfast before the Sun set again.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "weight",
+   "start": 64.089,
+   "dur": 8.011,
+   "lines": [
+    {
+     "start": 64.389,
+     "end": 68.231,
+     "text": "Spinning faster also flings everything outward, just a little.",
+     "who": null
+    },
+    {
+     "start": 68.481,
+     "end": 71.6,
+     "text": "At the equator, you'd weigh about one percent less.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "bulge",
+   "start": 72.1,
+   "dur": 9.054,
+   "lines": [
+    {
+     "start": 72.35,
+     "end": 75.395,
+     "text": "Over time, the oceans would pile up around the equator.",
+     "who": null
+    },
+    {
+     "start": 75.645,
+     "end": 80.655,
+     "text": "The tropics would flood, while seas near the poles drain away, revealing new land.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "storm",
+   "start": 81.155,
+   "dur": 7.022,
+   "lines": [
+    {
+     "start": 81.405,
+     "end": 83.539,
+     "text": "Storms would spin harder too.",
+     "who": null
+    },
+    {
+     "start": 83.789,
+     "end": 87.676,
+     "text": "The force that twists hurricanes, the Coriolis effect, would double.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "sat",
+   "start": 88.176,
+   "dur": 7.827,
+   "lines": [
+    {
+     "start": 88.426,
+     "end": 93.273,
+     "text": "And satellites that hover over one spot would slowly drift across the sky.",
+     "who": null
+    },
+    {
+     "start": 93.573,
+     "end": 95.453,
+     "text": "Say goodbye to satellite TV.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "end",
+   "start": 96.003,
+   "dur": 5.347,
+   "lines": [
+    {
+     "start": 96.303,
+     "end": 99.95,
+     "text": "On the bright side, Biscuit now gets dinner twice a day.",
+     "who": null
+    }
+   ],
+   "tip": null
+  }
+ ],
+ "words": [
+  {
+   "w": "What",
+   "s": 0.35,
+   "e": 0.51,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "if",
+   "s": 0.51,
+   "e": 0.61,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 0.61,
+   "e": 0.77,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "Earth",
+   "s": 0.77,
+   "e": 0.97,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "suddenly",
+   "s": 0.97,
+   "e": 1.39,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "spun",
+   "s": 1.39,
+   "e": 1.81,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "twice",
+   "s": 1.81,
+   "e": 2.27,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "as",
+   "s": 2.27,
+   "e": 2.65,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "fast?",
+   "s": 2.65,
+   "e": 2.95,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "Right",
+   "s": 3.983,
+   "e": 4.203,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "now,",
+   "s": 4.203,
+   "e": 4.503,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 4.923,
+   "e": 5.003,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "Earth",
+   "s": 5.003,
+   "e": 5.243,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "turns",
+   "s": 5.243,
+   "e": 5.543,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "once",
+   "s": 5.543,
+   "e": 5.863,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "every",
+   "s": 5.863,
+   "e": 6.323,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "twenty",
+   "s": 6.323,
+   "e": 6.695,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "four",
+   "s": 6.695,
+   "e": 6.943,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "hours.",
+   "s": 6.943,
+   "e": 7.243,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "At",
+   "s": 7.975,
+   "e": 8.415,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 8.415,
+   "e": 8.555,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "equator,",
+   "s": 8.555,
+   "e": 8.955,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 9.395,
+   "e": 9.495,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "ground",
+   "s": 9.495,
+   "e": 9.735,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "moves",
+   "s": 9.735,
+   "e": 10.055,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "at",
+   "s": 10.055,
+   "e": 10.375,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "about",
+   "s": 10.375,
+   "e": 10.535,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "seventeen",
+   "s": 10.535,
+   "e": 10.944,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "hundred",
+   "s": 10.944,
+   "e": 11.262,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "kilometres",
+   "s": 11.262,
+   "e": 11.715,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "an",
+   "s": 11.715,
+   "e": 12.095,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "hour.",
+   "s": 12.095,
+   "e": 12.335,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "You",
+   "s": 13.062,
+   "e": 13.162,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "don't",
+   "s": 13.162,
+   "e": 13.342,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "feel",
+   "s": 13.342,
+   "e": 13.502,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 13.502,
+   "e": 13.622,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "thing,",
+   "s": 13.622,
+   "e": 13.882,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "because",
+   "s": 13.882,
+   "e": 14.322,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 14.322,
+   "e": 14.502,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "air,",
+   "s": 14.502,
+   "e": 14.782,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 15.082,
+   "e": 15.142,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "oceans",
+   "s": 15.142,
+   "e": 15.462,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 15.462,
+   "e": 15.782,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 15.782,
+   "e": 15.902,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "all",
+   "s": 15.902,
+   "e": 16.142,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "move",
+   "s": 16.142,
+   "e": 16.462,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "with",
+   "s": 16.462,
+   "e": 16.702,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "it.",
+   "s": 16.702,
+   "e": 16.922,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "Now,",
+   "s": 17.876,
+   "e": 18.196,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "double",
+   "s": 18.536,
+   "e": 18.756,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "it.",
+   "s": 18.756,
+   "e": 18.976,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "The",
+   "s": 19.716,
+   "e": 19.736,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "ground",
+   "s": 19.736,
+   "e": 19.976,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "suddenly",
+   "s": 19.976,
+   "e": 20.596,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "races",
+   "s": 20.596,
+   "e": 20.896,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "at",
+   "s": 20.896,
+   "e": 21.396,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "over",
+   "s": 21.396,
+   "e": 21.596,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "three",
+   "s": 21.596,
+   "e": 21.831,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "thousand",
+   "s": 21.831,
+   "e": 22.206,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "kilometres",
+   "s": 22.206,
+   "e": 22.676,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "an",
+   "s": 22.676,
+   "e": 23.116,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "hour.",
+   "s": 23.116,
+   "e": 23.316,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "But",
+   "s": 23.799,
+   "e": 23.999,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 23.999,
+   "e": 24.099,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "air",
+   "s": 24.099,
+   "e": 24.339,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 24.339,
+   "e": 24.539,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 24.539,
+   "e": 24.599,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "oceans",
+   "s": 24.599,
+   "e": 24.879,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "don't",
+   "s": 24.879,
+   "e": 25.379,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "speed",
+   "s": 25.379,
+   "e": 25.559,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "up.",
+   "s": 25.559,
+   "e": 25.779,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "They",
+   "s": 26.299,
+   "e": 26.319,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "keep",
+   "s": 26.319,
+   "e": 26.539,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "their",
+   "s": 26.539,
+   "e": 26.819,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "old",
+   "s": 26.819,
+   "e": 26.999,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "speed.",
+   "s": 26.999,
+   "e": 27.239,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "So,",
+   "s": 28.368,
+   "e": 28.588,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "compared",
+   "s": 28.888,
+   "e": 29.068,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 29.068,
+   "e": 29.368,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 29.368,
+   "e": 29.448,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "ground,",
+   "s": 29.448,
+   "e": 29.688,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 30.228,
+   "e": 30.328,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "whole",
+   "s": 30.328,
+   "e": 30.528,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "sky",
+   "s": 30.528,
+   "e": 30.868,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "rushes",
+   "s": 30.868,
+   "e": 31.248,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "west,",
+   "s": 31.248,
+   "e": 31.588,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "at",
+   "s": 31.588,
+   "e": 32.168,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "up",
+   "s": 32.168,
+   "e": 32.288,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 32.288,
+   "e": 32.428,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "seventeen",
+   "s": 32.428,
+   "e": 32.823,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "hundred",
+   "s": 32.823,
+   "e": 33.13,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "kilometres",
+   "s": 33.13,
+   "e": 33.568,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "an",
+   "s": 33.568,
+   "e": 34.008,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "hour.",
+   "s": 34.008,
+   "e": 34.228,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "That's",
+   "s": 34.841,
+   "e": 35.181,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "about",
+   "s": 35.181,
+   "e": 35.281,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "five",
+   "s": 35.281,
+   "e": 35.641,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "times",
+   "s": 35.641,
+   "e": 35.961,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "faster",
+   "s": 35.961,
+   "e": 36.301,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "than",
+   "s": 36.301,
+   "e": 36.761,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 36.761,
+   "e": 36.861,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "strongest",
+   "s": 36.861,
+   "e": 37.181,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "hurricane",
+   "s": 37.181,
+   "e": 37.641,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "winds",
+   "s": 37.641,
+   "e": 38.121,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "ever",
+   "s": 38.121,
+   "e": 38.541,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "recorded.",
+   "s": 38.541,
+   "e": 38.941,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "Anything",
+   "s": 39.697,
+   "e": 40.017,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "not",
+   "s": 40.017,
+   "e": 40.237,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "bolted",
+   "s": 40.237,
+   "e": 40.437,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "down",
+   "s": 40.437,
+   "e": 40.837,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "goes",
+   "s": 40.837,
+   "e": 41.197,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "with",
+   "s": 41.197,
+   "e": 41.537,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "it.",
+   "s": 41.537,
+   "e": 41.777,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "The",
+   "s": 42.797,
+   "e": 43.037,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "oceans",
+   "s": 43.037,
+   "e": 43.297,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "rush",
+   "s": 43.297,
+   "e": 43.717,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "west",
+   "s": 43.717,
+   "e": 44.017,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "too,",
+   "s": 44.017,
+   "e": 44.357,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 44.357,
+   "e": 44.877,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "crash",
+   "s": 44.877,
+   "e": 45.097,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "into",
+   "s": 45.097,
+   "e": 45.417,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "every",
+   "s": 45.417,
+   "e": 45.717,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "east",
+   "s": 45.717,
+   "e": 46.137,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "facing",
+   "s": 46.137,
+   "e": 46.397,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "coast.",
+   "s": 46.397,
+   "e": 46.857,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "Cities",
+   "s": 47.5,
+   "e": 47.76,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "like",
+   "s": 47.76,
+   "e": 48.0,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "New",
+   "s": 48.0,
+   "e": 48.18,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "York",
+   "s": 48.18,
+   "e": 48.4,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 48.4,
+   "e": 48.58,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "Rio",
+   "s": 48.58,
+   "e": 48.78,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "would",
+   "s": 48.78,
+   "e": 49.1,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "be",
+   "s": 49.1,
+   "e": 49.24,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "hit",
+   "s": 49.24,
+   "e": 49.42,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "by",
+   "s": 49.42,
+   "e": 49.6,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "walls",
+   "s": 49.6,
+   "e": 49.88,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 49.88,
+   "e": 50.14,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "water.",
+   "s": 50.14,
+   "e": 50.44,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "Once",
+   "s": 51.613,
+   "e": 52.073,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "things",
+   "s": 52.073,
+   "e": 52.333,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "calm",
+   "s": 52.333,
+   "e": 52.633,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "down,",
+   "s": 52.633,
+   "e": 53.253,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 53.473,
+   "e": 53.533,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "day",
+   "s": 53.533,
+   "e": 53.753,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "lasts",
+   "s": 53.753,
+   "e": 54.073,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "just",
+   "s": 54.073,
+   "e": 54.573,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "twelve",
+   "s": 54.573,
+   "e": 54.993,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "hours.",
+   "s": 54.993,
+   "e": 55.493,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "Six",
+   "s": 56.252,
+   "e": 56.642,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "hours",
+   "s": 56.642,
+   "e": 56.862,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 56.862,
+   "e": 57.022,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "sunlight,",
+   "s": 57.022,
+   "e": 57.362,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "then",
+   "s": 57.842,
+   "e": 58.002,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "six",
+   "s": 58.002,
+   "e": 58.302,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 58.302,
+   "e": 58.702,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "night.",
+   "s": 58.702,
+   "e": 58.962,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "Mitts",
+   "s": 60.189,
+   "e": 60.399,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "would",
+   "s": 60.399,
+   "e": 60.599,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "barely",
+   "s": 60.599,
+   "e": 60.819,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "finish",
+   "s": 60.819,
+   "e": 61.179,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "breakfast",
+   "s": 61.179,
+   "e": 61.459,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "before",
+   "s": 61.459,
+   "e": 61.859,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 61.859,
+   "e": 62.039,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "Sun",
+   "s": 62.039,
+   "e": 62.239,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "set",
+   "s": 62.239,
+   "e": 62.519,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "again.",
+   "s": 62.519,
+   "e": 62.879,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "Spinning",
+   "s": 64.389,
+   "e": 64.649,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "faster",
+   "s": 64.649,
+   "e": 65.129,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "also",
+   "s": 65.129,
+   "e": 65.549,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "flings",
+   "s": 65.549,
+   "e": 66.049,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "everything",
+   "s": 66.049,
+   "e": 66.389,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "outward,",
+   "s": 66.389,
+   "e": 66.829,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "just",
+   "s": 67.169,
+   "e": 67.369,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 67.369,
+   "e": 67.569,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "little.",
+   "s": 67.569,
+   "e": 67.809,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "At",
+   "s": 68.481,
+   "e": 68.661,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 68.661,
+   "e": 68.781,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "equator,",
+   "s": 68.781,
+   "e": 69.221,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "you'd",
+   "s": 69.781,
+   "e": 69.901,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "weigh",
+   "s": 69.901,
+   "e": 70.021,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "about",
+   "s": 70.021,
+   "e": 70.281,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "one",
+   "s": 70.281,
+   "e": 70.467,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "percent",
+   "s": 70.467,
+   "e": 70.901,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "less.",
+   "s": 70.901,
+   "e": 71.201,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "Over",
+   "s": 72.35,
+   "e": 72.53,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "time,",
+   "s": 72.53,
+   "e": 72.89,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 73.19,
+   "e": 73.25,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "oceans",
+   "s": 73.25,
+   "e": 73.43,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "would",
+   "s": 73.43,
+   "e": 73.69,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "pile",
+   "s": 73.69,
+   "e": 73.89,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "up",
+   "s": 73.89,
+   "e": 74.17,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "around",
+   "s": 74.17,
+   "e": 74.43,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 74.43,
+   "e": 74.61,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "equator.",
+   "s": 74.61,
+   "e": 74.99,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "The",
+   "s": 75.645,
+   "e": 75.845,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "tropics",
+   "s": 75.845,
+   "e": 76.245,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "would",
+   "s": 76.245,
+   "e": 76.385,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "flood,",
+   "s": 76.385,
+   "e": 76.685,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "while",
+   "s": 76.685,
+   "e": 77.285,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "seas",
+   "s": 77.285,
+   "e": 77.485,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "near",
+   "s": 77.485,
+   "e": 77.825,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 77.825,
+   "e": 77.905,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "poles",
+   "s": 77.905,
+   "e": 78.185,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "drain",
+   "s": 78.185,
+   "e": 78.565,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "away,",
+   "s": 78.565,
+   "e": 79.005,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "revealing",
+   "s": 79.205,
+   "e": 79.525,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "new",
+   "s": 79.525,
+   "e": 79.805,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "land.",
+   "s": 79.805,
+   "e": 80.165,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "Storms",
+   "s": 81.405,
+   "e": 82.185,
+   "line": "9_0",
+   "who": null
+  },
+  {
+   "w": "would",
+   "s": 82.185,
+   "e": 82.285,
+   "line": "9_0",
+   "who": null
+  },
+  {
+   "w": "spin",
+   "s": 82.285,
+   "e": 82.525,
+   "line": "9_0",
+   "who": null
+  },
+  {
+   "w": "harder",
+   "s": 82.525,
+   "e": 82.805,
+   "line": "9_0",
+   "who": null
+  },
+  {
+   "w": "too.",
+   "s": 82.805,
+   "e": 83.125,
+   "line": "9_0",
+   "who": null
+  },
+  {
+   "w": "The",
+   "s": 83.789,
+   "e": 83.869,
+   "line": "9_1",
+   "who": null
+  },
+  {
+   "w": "force",
+   "s": 83.869,
+   "e": 84.169,
+   "line": "9_1",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 84.169,
+   "e": 84.409,
+   "line": "9_1",
+   "who": null
+  },
+  {
+   "w": "twists",
+   "s": 84.409,
+   "e": 84.649,
+   "line": "9_1",
+   "who": null
+  },
+  {
+   "w": "hurricanes,",
+   "s": 84.649,
+   "e": 85.369,
+   "line": "9_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 85.849,
+   "e": 85.889,
+   "line": "9_1",
+   "who": null
+  },
+  {
+   "w": "Coriolis",
+   "s": 85.889,
+   "e": 86.409,
+   "line": "9_1",
+   "who": null
+  },
+  {
+   "w": "effect,",
+   "s": 86.409,
+   "e": 86.629,
+   "line": "9_1",
+   "who": null
+  },
+  {
+   "w": "would",
+   "s": 86.969,
+   "e": 87.049,
+   "line": "9_1",
+   "who": null
+  },
+  {
+   "w": "double.",
+   "s": 87.049,
+   "e": 87.309,
+   "line": "9_1",
+   "who": null
+  },
+  {
+   "w": "And",
+   "s": 88.426,
+   "e": 88.586,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "satellites",
+   "s": 88.586,
+   "e": 89.066,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 89.066,
+   "e": 89.326,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "hover",
+   "s": 89.326,
+   "e": 89.486,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "over",
+   "s": 89.486,
+   "e": 89.926,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "one",
+   "s": 89.926,
+   "e": 90.186,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "spot",
+   "s": 90.186,
+   "e": 90.626,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "would",
+   "s": 90.626,
+   "e": 91.106,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "slowly",
+   "s": 91.106,
+   "e": 91.506,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "drift",
+   "s": 91.506,
+   "e": 91.946,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "across",
+   "s": 91.946,
+   "e": 92.366,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 92.366,
+   "e": 92.566,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "sky.",
+   "s": 92.566,
+   "e": 92.846,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "Say",
+   "s": 93.573,
+   "e": 93.753,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "goodbye",
+   "s": 93.753,
+   "e": 93.953,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 93.953,
+   "e": 94.333,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "satellite",
+   "s": 94.333,
+   "e": 94.593,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "TV.",
+   "s": 94.593,
+   "e": 95.053,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "On",
+   "s": 96.303,
+   "e": 96.663,
+   "line": "11_0",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 96.663,
+   "e": 96.763,
+   "line": "11_0",
+   "who": null
+  },
+  {
+   "w": "bright",
+   "s": 96.763,
+   "e": 96.923,
+   "line": "11_0",
+   "who": null
+  },
+  {
+   "w": "side,",
+   "s": 96.923,
+   "e": 97.263,
+   "line": "11_0",
+   "who": null
+  },
+  {
+   "w": "Biscuit",
+   "s": 97.623,
+   "e": 97.943,
+   "line": "11_0",
+   "who": null
+  },
+  {
+   "w": "now",
+   "s": 97.943,
+   "e": 98.123,
+   "line": "11_0",
+   "who": null
+  },
+  {
+   "w": "gets",
+   "s": 98.123,
+   "e": 98.363,
+   "line": "11_0",
+   "who": null
+  },
+  {
+   "w": "dinner",
+   "s": 98.363,
+   "e": 98.603,
+   "line": "11_0",
+   "who": null
+  },
+  {
+   "w": "twice",
+   "s": 98.603,
+   "e": 98.983,
+   "line": "11_0",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 98.983,
+   "e": 99.223,
+   "line": "11_0",
+   "who": null
+  },
+  {
+   "w": "day.",
+   "s": 99.223,
+   "e": 99.383,
+   "line": "11_0",
+   "who": null
+  }
+ ]
+}
