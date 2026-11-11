@@ -55,6 +55,11 @@ def tts_cb(text, speed, semis, path, voice="am_michael"):
             ws = [x for sg in segs for x in sg.words]
             heard = " ".join(x.word for x in ws)
             score = difflib.SequenceMatcher(a=norm(text), b=norm(heard)).ratio()
+            # numbers: the script spells them out ("one point three million") while whisper writes digits ("1.3 million");
+            # compare once more without number words / digit tokens so a clean take isn't re-rolled for formatting
+            NUMW = set("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion trillion point and percent".split())
+            sa = [x for x in norm(text) if x not in NUMW]; sb = [x for x in norm(heard) if not any(ch.isdigit() for ch in x) and x not in NUMW]
+            score = max(score, difflib.SequenceMatcher(a=sa, b=sb).ratio())
             # cut after the last word that belongs to the script (drops trailing noise / babble)
             S = set(norm(text)); last = 0
             for x in ws:
