@@ -25,8 +25,8 @@ SCENES = [
         ("But what is actually going on in there?", 1.0, 0)]),
     dict(id="big", lead=0.55, gap=0.62, vo=[
         ("Every single second, the Sun releases more energy than humanity has used in its entire history.", 1.0, 0),
-        ("It's so big that you could fit about one point three million Earths inside.", 1.0, 0),
-        ("And it holds more than ninety percent of all the mass in the solar system.", 1.0, 0),
+        ("It's so big that you could fit about one point three million Earths inside it.", 1.0, 0),
+        ("And it holds more than ninety nine percent of all the mass in the solar system.", 1.0, 0),
         ("It's about a hundred and nine times wider than our planet.", 1.0, 0)]),
     dict(id="notfire", lead=0.55, gap=0.62, vo=[
         ("So what is it? Not fire. A Sun made of burning coal would have burned out within a few thousand years.", 1.0, 0),
@@ -71,7 +71,7 @@ SCENES = [
         ("Within seconds, it catches another proton and becomes helium three, releasing a burst of gamma rays.", 1.0, 0),
         ("Later, two helium three nuclei collide, become helium four, and throw two protons back into the soup.", 1.0, 0),
         ("Four protons in, one helium nucleus out. This is called the proton proton chain.", 1.0, 0),
-        ("There are other routes too, but in our Sun, this chain makes most of the energy.", 1.0, 0)]),
+        ("There are other routes too, but in our Sun, this chain makes about ninety nine percent of the energy.", 1.0, 0)]),
     dict(id="emc2", lead=0.55, gap=0.62, vo=[
         ("Now here comes the magic trick.", 1.0, 0),
         ("If you weigh the helium nucleus, it's about zero point seven percent lighter than the four protons that made it.", 1.0, 0),

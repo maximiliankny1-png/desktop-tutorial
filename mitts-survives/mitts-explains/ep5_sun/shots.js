@@ -50,6 +50,10 @@ function sunR(x, y, r, t, o = {}) {
     c.beginPath(); c.ellipse(p[0] * r, p[1] * r, s * r * p[2] * 1.5, s * r * 1.5, a, 0, TAU); c.fillStyle = 'rgba(150,50,10,.6)'; c.fill();
     c.beginPath(); c.ellipse(p[0] * r, p[1] * r, s * r * p[2] * .8, s * r * .8, a, 0, TAU); c.fillStyle = 'rgba(60,10,10,.85)'; c.fill(); });
   c.restore();
+  // active regions (bright plage patches) and a reddish chromosphere haze with spicules on the limb
+  if (r > 60 && k >= 0) { c.save(); circle(c, 0, 0, r); c.clip(); [[-40, 22, .16], [32, -14, .13], [120, 16, .12], [-150, -10, .14], [190, 30, .1]].forEach(([lo, la, s2]) => { const p = ortho(lo + lon0, la, 0, 0); if (p[2] <= .1) return; c.beginPath(); c.ellipse(p[0] * r, p[1] * r, s2 * r * p[2], s2 * r * .6, Math.atan2(p[1], p[0]), 0, TAU); c.fillStyle = 'rgba(255,250,220,.22)'; c.fill(); }); c.restore();
+    if (r > 120) { c.save(); c.lineCap = 'round'; for (let i = 0; i < 160; i++) { const R = rng(4000 + i), a = R() * TAU + t * .01, h = r * (.02 + R() * .035) * (1 + .3 * Math.sin(t * 2 + i)); cap(Math.cos(a) * r * .99, Math.sin(a) * r * .99, Math.cos(a) * (r + h), Math.sin(a) * (r + h), Math.max(1.5, r * .006), k > 0 ? 'rgba(255,120,90,.5)' : 'rgba(255,110,70,.55)'); } c.restore();
+      circle(c, 0, 0, r * 1.012); c.lineWidth = r * .02; c.strokeStyle = 'rgba(255,90,60,.35)'; c.stroke(); } }
   // bright rim + highlight
   circle(c, 0, 0, r * .995); c.lineWidth = r * .02; c.strokeStyle = k < 0 ? 'rgba(255,255,255,.6)' : 'rgba(255,240,170,.55)'; c.stroke();
   ellipse(c, -r * .35, -r * .4, r * .22, r * .12, -.6); c.fillStyle = 'rgba(255,255,255,.22)'; c.fill();
@@ -111,6 +115,9 @@ function plasmaBg0(t, o = {}) {
   PLB.forEach(([x, y, r, tone, ph], i) => { const xx = ((x * SXp + t * (8 + tone * 14) - dr * .3) % (W + 320) + (W + 320)) % (W + 320) - 160, yy = y * SYp + Math.sin(t * .5 + ph) * 30;
     radial(xx, yy, r * (1 + .1 * Math.sin(t + ph)), tone < .5 ? `rgba(255,${Math.round(180 + tone * 120)},90,${.14 * hot + .05})` : `rgba(255,70,40,${.12})`); });
   c.save(); c.globalAlpha = .9; texFill('#FFD27A', .12, 1.4); texFill('#3A0010', .14, .8); c.restore();
+  c.save(); c.lineCap = 'round'; for (let i = 0; i < 14; i++) { const R = rng(4100 + i), y0 = R() * H, amp = 40 + R() * 90, ph = R() * 6, sp = 6 + R() * 10; c.beginPath();
+    for (let x = -60; x <= W + 60; x += 30) { const yy = y0 + Math.sin(x / (180 + R() * 0) + t * .4 + ph) * amp + Math.sin(x / 70 + t * .9 + ph) * 12; x === -60 ? c.moveTo(x - (t * sp) % 60, yy) : c.lineTo(x - (t * sp) % 60, yy); }
+    c.lineWidth = 3 + (i % 3) * 3; c.strokeStyle = `rgba(255,${200 + (i % 3) * 20},${120 + (i % 2) * 60},${.07 + (i % 4) * .025})`; c.stroke(); } c.restore();
   // far particles (tiny, pale)
   PLP.forEach(([x, y, kind, d, ph]) => { if (d > .65) return; const xx = ((x * SXp + Math.sin(t * .7 + ph) * 40 + t * 20 * d - dr * d) % (W + 160) + (W + 160)) % (W + 160) - 80, yy = y * SYp + Math.cos(t * .6 + ph) * 34, r = 6 + d * 10;
     c.save(); c.globalAlpha = .35 + d * .3; circle(c, xx, yy, r); c.fillStyle = kind === 'p' ? '#FF7A8A' : kind === 'n' ? '#9AA8FF' : '#9FE0FF'; c.fill(); c.restore(); });
@@ -635,15 +642,48 @@ function shotFuture(t) {
 }
 
 // ---------- stars: a galaxy of fusion reactors ----------
+// the Milky Way: a barred spiral seen at an angle (pre-rendered once into an offscreen canvas, then turned slowly)
+// layers, back to front: halo glow, faint disc, outer star haze, arms of blue young stars, pink star-forming nebulae,
+// dark dust lanes on the inner edge of each arm, the bar, the warm bulge, then a scatter of bright foreground stars
+const MW = (() => { const S = 2000, cv = document.createElement('canvas'); cv.width = cv.height = S; const g = cv.getContext('2d'), C = S / 2, R0 = S * .37, Rn = rng(777);
+  const rad = (x, y, r, col) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); };
+  rad(C, C, R0 * 1.3, 'rgba(110,80,220,.22)'); rad(C, C, R0 * .75, 'rgba(160,120,255,.16)');
+  const arm = (th, k) => { const d = R0 * Math.exp(.25 * th) * .1; return [C + Math.cos(th + k * Math.PI) * d, C + Math.sin(th + k * Math.PI) * d, d]; };
+  for (let i = 0; i < 9000; i++) { const a = Rn() * TAU, d = Math.pow(Rn(), .6) * R0; g.fillStyle = `rgba(200,190,255,${.15 + Rn() * .35})`; g.fillRect(C + Math.cos(a) * d, C + Math.sin(a) * d, 1.5, 1.5); }
+  g.globalCompositeOperation = 'lighter';
+  for (let k = 0; k < 4; k++) for (let th = 2.4; th < 9.2; th += .02) { const [x, y, d] = arm(th, k / 2), w = (k % 2 ? .7 : 1) * (26 + d * .2); rad(x, y, w * 2.2, k % 2 ? 'rgba(90,110,255,.028)' : 'rgba(100,150,255,.04)'); rad(x, y, w, k % 2 ? 'rgba(170,130,255,.04)' : 'rgba(140,210,255,.06)'); }
+  g.globalCompositeOperation = 'source-over';
+  for (let k = 0; k < 4; k++) for (let th = 2.6; th < 9.2; th += .006) { const [x, y, d] = arm(th, k / 2), sp = 18 + d * .16;
+    if (Rn() < .9) { const ox = (Rn() - .5) * sp * 2, oy = (Rn() - .5) * sp * 2; g.fillStyle = `rgba(${150 + Rn() * 60},${190 + Rn() * 50},255,${.35 + Rn() * .5})`; g.beginPath(); g.arc(x + ox, y + oy, .8 + Rn() * 2.2, 0, TAU); g.fill(); }
+    if (Rn() < .1) rad(x + (Rn() - .5) * sp, y + (Rn() - .5) * sp, 10 + Rn() * 26, `rgba(${Rn() < .5 ? '255,80,200' : '255,120,170'},.55)`);
+    if (Rn() < .25) rad(x, y, sp * 1.4, 'rgba(120,160,255,.06)'); }
+  g.save(); g.globalCompositeOperation = 'multiply'; g.filter = 'blur(6px)'; g.lineCap = 'round'; for (let k = 0; k < 4; k++) { g.beginPath(); for (let th = 3.2; th < 8.4; th += .02) { const [x, y] = arm(th - .2, k / 2); th === 3.2 ? g.moveTo(x, y) : g.lineTo(x, y); } g.lineWidth = k % 2 ? 7 : 11; g.strokeStyle = 'rgba(70,40,110,.55)'; g.stroke(); } g.restore();
+  g.globalCompositeOperation = 'source-over';
+  g.save(); g.translate(C, C); g.rotate(.5); const bg = g.createLinearGradient(-R0 * .28, 0, R0 * .28, 0); bg.addColorStop(0, 'rgba(255,200,140,0)'); bg.addColorStop(.5, 'rgba(255,215,160,.7)'); bg.addColorStop(1, 'rgba(255,200,140,0)'); g.fillStyle = bg; g.beginPath(); g.ellipse(0, 0, R0 * .28, R0 * .07, 0, 0, TAU); g.fill(); g.restore();
+  rad(C, C, R0 * .3, 'rgba(255,200,130,.75)'); rad(C, C, R0 * .14, 'rgba(255,240,200,.95)'); rad(C, C, R0 * .05, 'rgba(255,255,240,1)');
+  for (let i = 0; i < 140; i++) { const a = Rn() * TAU, d = Math.pow(Rn(), .5) * R0; const x = C + Math.cos(a) * d, y = C + Math.sin(a) * d, r = 1.6 + Rn() * 2.4; rad(x, y, r * 5, 'rgba(255,255,255,.35)'); g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+  return { cv, S, R0 }; })();
+const SUN_IN_MW = [.56, .2];   // our Sun: about 26,000 light-years out (~0.52 of the disc radius), in the Orion Spur between two major arms
+function milkyWay(cx, cy, scale, tilt, rot, a = 1) {
+  c.save(); c.globalAlpha *= a; c.translate(cx, cy); c.scale(scale, scale * tilt); c.rotate(rot); c.drawImage(MW.cv, -MW.S / 2, -MW.S / 2); c.restore();
+  const ang = Math.atan2(SUN_IN_MW[1], SUN_IN_MW[0]) + rot, d = Math.hypot(...SUN_IN_MW) * MW.R0 * scale; return [cx + Math.cos(ang) * d, cy + Math.sin(ang) * d * tilt];
+}
 function shotStars(t) {
-  fillBg(['#050420', '#0E0945', '#2C1070']); screen(() => starField(t));
   const l = i => LT('stars', i), e = SE('stars');
-  if (t < l(2)) { c.save(); c.translate(540, 900); c.rotate(t * .03); c.scale(1, .55);
-    for (let i = 0; i < 900; i++) { const R = rng(3000 + i), arm = i % 2, d = 30 + R() * 440, a = arm * Math.PI + d / 110 + (R() - .5) * .6; circle(c, Math.cos(a) * d, Math.sin(a) * d, 2 + R() * 3); c.fillStyle = ['#FFFFFF', '#FFD8A0', '#A0C8FF', '#FFB0E0'][i % 4]; c.globalAlpha = .5 + R() * .5; c.fill(); }
-    c.globalAlpha = 1; glow(c, 0, 0, 180, 'rgba(255,230,180,.8)'); c.restore();
+  if (t < l(2)) { screen(() => {
+      fillBg(['#03021A', '#0A0638', '#1A0A4E']); starField(t);
+      radial(W * .5, H * .52, W * .55, 'rgba(90,60,200,.22)');
+      const k = ease(clamp((t - S0('stars')) / 3)), sc = (WIDEF ? 1.15 : .75) * lerp(.85, 1, k), [sx, sy] = milkyWay(W * .5, H * .52, sc, .5, t * .012, fin(t, S0('stars'), .8));
+      // foreground: a few big soft stars drifting in front of the galaxy
+      for (let i = 0; i < 9; i++) { const R = rng(4200 + i), x = ((R() * (W + 300) - t * (14 + R() * 20)) % (W + 300) + W + 300) % (W + 300) - 150, y = R() * H; c.save(); c.filter = 'blur(3px)'; c.globalAlpha = .55; glow(c, x, y, 26 + R() * 30, 'rgba(200,210,255,.6)'); c.restore(); }
+      // "You are here": a pulsing marker on the Sun's real place, with a leader line
+      const km = fin(t, l(1) + .3, .4); if (km > 0) { const pr = (t * 1.2) % 1; circle(c, sx, sy, 10 + pr * 40); c.lineWidth = 4; c.strokeStyle = `rgba(255,220,120,${(1 - pr) * km})`; c.stroke(); circle(c, sx, sy, 8 * km); c.fillStyle = '#FFE08A'; c.fill();
+        const lx = sx + 120, ly = sy - 120; cap(sx, sy, lerp(sx, lx, km), lerp(sy, ly, km), 4, 'rgba(255,255,255,.85)'); }
+    });
     pill(540, 215, 'The Milky Way', '#2A33E0', 50, pop(t, l(0) + .3)); pill(540, 1340 - 40, 'Hundreds of billions of stars', '#FF8F1F', 40, pop(t, l(0) + 1.4));
-    if (t >= l(1)) { const k = pop(t, l(1) + .3); c.save(); c.translate(820, 620); c.scale(k, k); sunR(0, 0, 70, t, { cut: 1, corona: 0 }); c.restore(); } }
-  else { const kb = pop(t, l(2) + .2), kr = pop(t, l(3) + .2); if (kb > .01) { c.save(); c.translate(320, 760); c.scale(kb, kb); sunR(0, 0, 210, t, { k: -.9, prom: 1 }); c.restore(); pill(320, 1060, 'Big star', '#2A33E0', 42, kb); pill(320, 1150, 'a few million years', '#18A8E8', 36, kb); }
+    if (t >= l(1)) { const kk = pop(t, l(1) + .5); screen(() => { const sc = (WIDEF ? 1.15 : .75), ang = Math.atan2(SUN_IN_MW[1], SUN_IN_MW[0]) + t * .012, d = Math.hypot(...SUN_IN_MW) * MW.R0 * sc, sx = W * .5 + Math.cos(ang) * d, sy = H * .52 + Math.sin(ang) * d * .5; pill(sx + 120 + 110, sy - 150, 'You are here', '#FF8F1F', 34 / STK, kk * STK); }); }
+  } else { screen(() => { fillBg(['#03021A', '#0A0638', '#1A0A4E']); starField(t); milkyWay(W * .5, H * .58, WIDEF ? 1.1 : .9, .5, t * .012, .35); });
+    const kb = pop(t, l(2) + .2), kr = pop(t, l(3) + .2); if (kb > .01) { c.save(); c.translate(320, 760); c.scale(kb, kb); sunR(0, 0, 210, t, { k: -.9, prom: 1 }); c.restore(); pill(320, 1060, 'Big star', '#2A33E0', 42, kb); pill(320, 1150, 'a few million years', '#18A8E8', 36, kb); }
     if (kr > .01) { c.save(); c.translate(820, 820); c.scale(kr, kr); sunR(0, 0, 70, t, { k: .9 }); c.restore(); pill(820, 1060, 'Red dwarf', '#F0264E', 42, kr); pill(820, 1150, 'trillions of years', '#FF8F1F', 36, kr); } }
 }
 
@@ -696,7 +736,17 @@ function renderFrame(f) {
   else { // a sub-shot change inside the scene: the frozen last frame of the old shot pushes away
     const cut = subs.map(j => LT(id, j)).filter(tc => t >= tc && t < tc + TD).pop();
     if (cut != null) push(t, cut, () => draw(cut - 1 / FPS), () => draw(t), false); else draw(t); }
-  resetCtx(); postFx(t, { bloom: bloomAt(t) }); captions(t, S0('intro'));
+  resetCtx(); if (!BRIGHT.includes(sceneId(t))) fgBokeh(t, sceneId(t));
+  postFx(t, { bloom: bloomAt(t) }); captions(t, S0('intro'));
+}
+const sceneId = t => (TL.scenes.find(s => t >= s.start && t < s.start + s.dur) || TL.scenes[TL.scenes.length - 1]).id;
+const HOTS = ['repel', 'tunnel', 'step1', 'chain', 'walk', 'convect'];
+function fgBokeh(t, id) {   // big blurred particles nearest the camera; plasma scenes get embers, space scenes get cool dust
+  const hot = HOTS.includes(id); c.save();
+  for (let i = 0; i < 12; i++) { const R = rng(4300 + i), r = 18 + R() * 46, sp = 18 + R() * 30, x = ((R() * (W + 400) - t * sp) % (W + 400) + W + 400) % (W + 400) - 200, y = ((R() * (H + 300) + Math.sin(t * .3 + i) * 40 - t * sp * .25) % (H + 300) + H + 300) % (H + 300) - 150;
+    if (x > W * .2 && x < W * .8 && y > H * .2 && y < H * .8) continue;   // keep the centre (the subject) clear
+    const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, hot ? 'rgba(255,200,120,.28)' : 'rgba(190,200,255,.2)'); g.addColorStop(.7, hot ? 'rgba(255,150,80,.12)' : 'rgba(150,160,255,.08)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
+  c.restore();
 }
 const BRIGHT = ['intro', 'end'], BLv = id => BRIGHT.includes(id) ? .14 : .3;
 const bloomAt = t => { let v = BLv(TL.scenes[0].id); for (let i = 1; i < TL.scenes.length; i++) v = lerp(v, BLv(TL.scenes[i].id), ease(clamp((t - TL.scenes[i].start + .3) / .6))); return v; };

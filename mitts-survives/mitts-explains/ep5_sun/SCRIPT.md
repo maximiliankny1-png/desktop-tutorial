@@ -1,6 +1,6 @@
-# How does the Sun actually make all of its energy? (script)
+# How does the Sun actually make all of its energy? (script, v2 for re-recording)
 
-Read it calm and matter-of-fact, with a little curiosity. Pause briefly between lines. The last line is deadpan.
+**How to record:** one take of the whole thing. If you trip up, pause for a second and restart the WHOLE line, not mid-sentence. Leave a short pause between lines. Read calm and curious; the last line is deadpan.
 
 ## Hook
 How does the Sun actually make all of its energy?
@@ -69,7 +69,7 @@ There are other routes too, but in our Sun, this chain makes about ninety nine p
 ## E = mc²
 Now here comes the magic trick.
 If you weigh the helium nucleus, it's about zero point seven percent lighter than the four protons that made it.
-That missing mass has turned into energy, just as Einstein's famous equation, E equals m c squared, says it should.
+That missing mass has turned into energy, just as Einstein's favourite equation, E equals m c squared, says it should.
 Because the speed of light is a huge number, a tiny bit of mass becomes an enormous amount of energy.
 Every second, the Sun turns about six hundred million tonnes of hydrogen into helium.
 And around four million tonnes of mass simply vanish, as pure energy.
@@ -135,13 +135,13 @@ A working fusion power plant, though, is still years away.
 
 ## The Sun's future
 The Sun is about four and a half billion years old, roughly halfway through its life.
-As it ages, it slowly gets brighter, about ten percent every billion years.
+And as it ages, it slowly gets brighter, about ten percent every billion years.
 In about a billion years, that extra heat could start to boil away Earth's oceans.
 In around five billion years, it will run out of hydrogen in its core and swell into a red giant, swallowing Mercury and Venus, and maybe Earth.
 In the end, it will shrink into a white dwarf, a dense, glowing ember about the size of Earth, slowly cooling for trillions of years.
 
 ## Other stars
-And our Sun is just one of hundreds of billions of stars in the Milky Way, all doing the same thing.
+And our Sun is just one of the hundreds of billions of stars in the Milky Way, all doing the exact same thing.
 Every one of them is a fusion reactor, held together by its own gravity.
 Big stars burn hotter and faster, and use up their fuel in just a few million years.
 Small red dwarfs sip their hydrogen so slowly that they can shine for trillions of years.
