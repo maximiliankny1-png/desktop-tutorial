@@ -15,10 +15,12 @@ def L(w, t, mood="calm", **kw): return dict(w=w, t=t, mood=mood, **kw)
 
 # ---------------------------------------------------------------- COLD OPEN: a flash-forward to tonight, then back to sunrise
 scene("flash", "stadium", "Tonight", ("23:04", "23:05"), "ominous", [
-    L("N", "Tonight, every light in Haven is going to die. And four hundred people are going to find out what's waiting in the dark.", "ominous", cam="at 1500 520 .62", fx="lightsout"),
-    L("X", "Mitts. Mitts. We remember you, Mitts.", "whisper", cam="insert bigradio"),
+    L("N", "Out in the dark, ten thousand pale heads lift at the same time.", "ominous", cam="at 1500 760 1.05", hide="M B", fx="lightsout"),
+    L("X", "Mitts. Mitts. We remember you, Mitts.", "whisper", cam="med", set2="radioroom", fx="static"),
+    L("M", "Biscuit. Stay close.", "whisper", cam="med"),
+    L("N", "Tonight, every light in Haven is going to die. And four hundred people are going to find out what's waiting in the dark.", "ominous", cam="at 1500 520 .62", set2="stadium", hide="M B"),
     L("-", "", "ominous", cam="insert earlier", hold=1.6),
-], cast={})
+], cast={"M": (1000, "stand", -1), "B": (1130, "stand", -1)})
 scene("hook", "street", "Cold open", ("5:58", "6:11"), "ominous", [
     L("N", "If the only thing keeping the monsters away is the sunrise... how many hours do you actually have?", "ominous", cam="at 1100 560 .86", act="M:walk 380; T:walk 130; O:walk 640; B:walk 490"),
     L("N", "Eleven. And the clock is already running.", "ominous", cam="wide", card="eleven"),

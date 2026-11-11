@@ -10,7 +10,7 @@ const FORM = {
   radioroom: { M: [1000, 'stand'], P: [620, 'stand'], B: [1130, 'stand'], O: [1300, 'stand'], T: [1560, 'stand'] },
   stadium: { M: [700, 'stand'], T: [450, 'stand'], O: [960, 'stand'], B: [810, 'stand'], P: [1800, 'stand'] },
 };
-const ENTER = { flash: 'black', hook: 'black', title: 'amber', wake: 'iris', radio: 'fade', sun: 'blackiris', rest: 'fade', under: 'black', haven: 'white', bedside: 'iris', tour: 'fade', gen: 'black', depot: 'black', dusk: 'fade', night: 'fade', signal: 'blackiris', end: 'black' };
+const ENTER = { flash: 'cut', hook: 'black', title: 'amber', wake: 'iris', radio: 'fade', sun: 'blackiris', rest: 'fade', under: 'black', haven: 'white', bedside: 'iris', tour: 'fade', gen: 'black', depot: 'black', dusk: 'fade', night: 'fade', signal: 'blackiris', end: 'black' };
 const REVEAL = { 'under:underpass': [1750, 700], 'haven:stadium': [1550, 450, 1.0], 'depot:depot': [3000, 720], 'dusk:field': [3600, 700], 'signal:field': [3600, 700], 'sun:street': [1775, 700] };
 const SPEAKER = { M: 'M', T: 'T', O: 'O', P: 'P' };
 const clockMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
@@ -30,7 +30,7 @@ function simulate() {
       if (L.set2 && L.set2 !== cur) { cur = L.set2; S.setSeq.push({ t: L.start - .06, set: cur });
         const hide = (L.hide || '').split(/[ ,]+/).filter(Boolean);
         for (const id in S.chars) { const f = FORM[cur] && FORM[cur][id]; if (f && !hide.includes(id)) seg(id, { t0: L.start - .06, x0: f[0], x1: f[0], pose: f[1], flip: f[2] || (id === 'P' ? -1 : 1), turn: true }); else seg(id, { t0: L.start - .06, x0: last(id).x1, x1: last(id).x1, pose: 'off', flip: 1 }); } }
-      else if (L.hide) for (const id of L.hide.split(/[ ,]+/)) if (S.chars[id]) { const l = last(id), hx = posAt(l, L.start); seg(id, { t0: L.start - .06, x0: hx, x1: hx, pose: 'off', flip: 1 }); }
+      else if (L.hide) for (const id of L.hide.split(/[ ,]+/)) if (S.chars[id]) { const l = last(id), hx = posAt(l, L.start); seg(id, { t0: L === S.lines[0] ? S.start - .5 : L.start - .06, x0: hx, x1: hx, pose: 'off', flip: 1 }); }
       if (L.place) for (const tok of L.place.split(';')) { const m = tok.trim().match(/^(\w):(-?\d+)$/); if (m && S.chars[m[1]]) seg(m[1], { t0: L.start - .06, x0: +m[2], x1: +m[2], pose: 'stand', flip: 1, turn: true }); }
       L.set = cur;
       if (L.act) L.act.split(';').forEach(tok => {
@@ -163,7 +163,7 @@ function setOpts(sh, set, t) {
     if (id === 'haven') o.tod = 'day';
     else if (id === 'dusk') { o.tod = t > tB ? 'night' : 'dusk'; o.lights = t > tB + .3 ? 1 : 0; o.horde = t > tB; }
     else { o.tod = 'night'; o.horde = true; }
-    if (id === 'flash') { o.lightsOut = clamp((t - S.start - 2.2) / 4.5); o.heads = clamp((t - S.start - 5.5) / 1.5); }
+    if (id === 'flash') { const tH = mark(S, /pale heads lift/); o.lightsOut = t < tH + 8 ? clamp((t - S.start) / 2.6) : 1; o.heads = clamp((t - tH - 1.2) / 1.2); }
     if (id === 'signal') { const tD = mark(S, /floodlights begin to die/); o.lightsOut = clamp((t - tD - .6) / 4); o.heads = clamp((t - mark(S, /pale heads lift/)) / 1.5); o.lone = t < tD ? 1 : 0; }
     if (id === 'end') { o.lightsOut = 1; o.heads = 1; } }
   if (set === 'field') { o.night = ['night', 'signal', 'dusk'].includes(S.id) ? 1 : 0; o.edge = S.id === 'signal' || S.id === 'dusk';
@@ -174,6 +174,7 @@ function setOpts(sh, set, t) {
   if (set === 'infirmary') o.night = S.id === 'night' ? .6 : 0;
   if (set === 'gen') { o.low = 1; }
   if (set === 'basement') o.dawn = S.id === 'wake' ? clamp(.5 + (t - S.start) / 20) : .8;
+  if (set === 'radioroom' && S.id === 'flash') { o.citydark = 1; o.blackout = .5; return o; }
   if (set === 'radioroom') { o.cough = t - mark(S, /generator coughs/); o.blackout = clamp((t - mark(S, /last light in Haven/) - .8) / 1.6); o.citydark = clamp((t - mark(S, /floodlights begin to die/)) / 4); }
   return o;
 }
@@ -210,6 +211,7 @@ const MOODFACE = {
 };
 function faceFor(S, L, q, t) {
   const sp = L && SPEAKER[L.w] === q.id, m = L ? L.mood : S.mood; let f = Object.assign({ eye: 'normal', raise: 0, tilt: 0, mouth: 'flat', look: [.6, 0] }, MOODFACE[m] || {});
+  if (S.id === 'flash') Object.assign(f, { eye: 'wide', raise: .75, tilt: -.6, mouth: sp ? 'open' : 'frown' });
   if (!sp) { f.raise *= .7; f.tilt *= .8; if (f.mouth === 'open') f.mouth = 'o'; if (f.mouth === 'grin') f.mouth = 'smile'; if (m === 'calm') f.mouth = q.id === 'O' ? 'flat' : 'smile'; }
   if (q.id === 'O' && (m === 'tense' || m === 'calm') && sp) { f.tilt = .5; f.mouth = 'flat'; }               // Okafor: stern
   if (q.id === 'P' && !['panic', 'weak', 'tense'].includes(m)) { f.mouth = 'smile'; f.tilt = 0; }             // Pell: always that smile

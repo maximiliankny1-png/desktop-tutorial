@@ -140,6 +140,8 @@ for sc in TL["scenes"]:
         if "barks" in tx: put(mix_sfx, word_t(l, "barks"), lp(noise(.18), 1800) * env(.18, .004, .05) * 2, .5)
         if "tears" in tx: put(mix_sfx, word_t(l, "tears"), hp(noise(.5), 1200) * env(.5, .02, .18), .3)
         if "knock" in tx: pass
+# ------------------------------------------------------------------ cold-open sting on frame one
+put(mix_sfx, 0.0, thump(40, 2.2, .7), 1.0); put(mix_sfx, 0.0, whoosh(1.4, 4000, 150), .35)
 # ------------------------------------------------------------------ hook riser into the lit window
 h = TL["scenes"][0]; put(mix_sfx, h["start"] + h["dur"] - 4.0, whoosh(4.0, 250, 5800), .5); put(mix_sfx, h["start"] + h["dur"] - 4.0, sine(110, 4.0) * np.linspace(0, 1, int(4 * SR)) ** 2, .18)
 tl_ = TL["scenes"][1]; put(mix_sfx, tl_["start"] + .15, thump(46, 1.6, .5), .9)
