@@ -646,22 +646,19 @@ function shotFuture(t) {
 // layers, back to front: halo glow, faint disc, outer star haze, arms of blue young stars, pink star-forming nebulae,
 // dark dust lanes on the inner edge of each arm, the bar, the warm bulge, then a scatter of bright foreground stars
 const MW = (() => { const S = 2000, cv = document.createElement('canvas'); cv.width = cv.height = S; const g = cv.getContext('2d'), C = S / 2, R0 = S * .37, Rn = rng(777);
+  // softer and glowier (user, 11 Nov: "more glowy and a BIT less detailed"): broad glowing arms, a few big soft nebulae, fewer stars, no hard dust lanes
   const rad = (x, y, r, col) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); };
-  rad(C, C, R0 * 1.3, 'rgba(110,80,220,.22)'); rad(C, C, R0 * .75, 'rgba(160,120,255,.16)');
+  rad(C, C, R0 * 1.3, 'rgba(120,80,230,.3)'); rad(C, C, R0 * .8, 'rgba(170,120,255,.25)');
   const arm = (th, k) => { const d = R0 * Math.exp(.25 * th) * .1; return [C + Math.cos(th + k * Math.PI) * d, C + Math.sin(th + k * Math.PI) * d, d]; };
-  for (let i = 0; i < 9000; i++) { const a = Rn() * TAU, d = Math.pow(Rn(), .6) * R0; g.fillStyle = `rgba(200,190,255,${.15 + Rn() * .35})`; g.fillRect(C + Math.cos(a) * d, C + Math.sin(a) * d, 1.5, 1.5); }
   g.globalCompositeOperation = 'lighter';
-  for (let k = 0; k < 4; k++) for (let th = 2.4; th < 9.2; th += .02) { const [x, y, d] = arm(th, k / 2), w = (k % 2 ? .7 : 1) * (26 + d * .2); rad(x, y, w * 2.2, k % 2 ? 'rgba(90,110,255,.028)' : 'rgba(100,150,255,.04)'); rad(x, y, w, k % 2 ? 'rgba(170,130,255,.04)' : 'rgba(140,210,255,.06)'); }
+  for (let k = 0; k < 4; k++) for (let th = 2.4; th < 9.2; th += .025) { const [x, y, d] = arm(th, k / 2), w = (k % 2 ? .75 : 1) * (40 + d * .26);
+    rad(x, y, w * 2, k % 2 ? 'rgba(110,100,255,.035)' : 'rgba(90,150,255,.05)'); rad(x, y, w, k % 2 ? 'rgba(190,140,255,.05)' : 'rgba(150,215,255,.075)'); }
+  for (let k = 0; k < 4; k++) for (let th = 3; th < 8.8; th += .5) { const [x, y] = arm(th + Rn() * .3, k / 2); rad(x + (Rn() - .5) * 40, y + (Rn() - .5) * 40, 50 + Rn() * 50, 'rgba(255,90,190,.22)'); }
   g.globalCompositeOperation = 'source-over';
-  for (let k = 0; k < 4; k++) for (let th = 2.6; th < 9.2; th += .006) { const [x, y, d] = arm(th, k / 2), sp = 18 + d * .16;
-    if (Rn() < .9) { const ox = (Rn() - .5) * sp * 2, oy = (Rn() - .5) * sp * 2; g.fillStyle = `rgba(${150 + Rn() * 60},${190 + Rn() * 50},255,${.35 + Rn() * .5})`; g.beginPath(); g.arc(x + ox, y + oy, .8 + Rn() * 2.2, 0, TAU); g.fill(); }
-    if (Rn() < .1) rad(x + (Rn() - .5) * sp, y + (Rn() - .5) * sp, 10 + Rn() * 26, `rgba(${Rn() < .5 ? '255,80,200' : '255,120,170'},.55)`);
-    if (Rn() < .25) rad(x, y, sp * 1.4, 'rgba(120,160,255,.06)'); }
-  g.save(); g.globalCompositeOperation = 'multiply'; g.filter = 'blur(6px)'; g.lineCap = 'round'; for (let k = 0; k < 4; k++) { g.beginPath(); for (let th = 3.2; th < 8.4; th += .02) { const [x, y] = arm(th - .2, k / 2); th === 3.2 ? g.moveTo(x, y) : g.lineTo(x, y); } g.lineWidth = k % 2 ? 7 : 11; g.strokeStyle = 'rgba(70,40,110,.55)'; g.stroke(); } g.restore();
-  g.globalCompositeOperation = 'source-over';
-  g.save(); g.translate(C, C); g.rotate(.5); const bg = g.createLinearGradient(-R0 * .28, 0, R0 * .28, 0); bg.addColorStop(0, 'rgba(255,200,140,0)'); bg.addColorStop(.5, 'rgba(255,215,160,.7)'); bg.addColorStop(1, 'rgba(255,200,140,0)'); g.fillStyle = bg; g.beginPath(); g.ellipse(0, 0, R0 * .28, R0 * .07, 0, 0, TAU); g.fill(); g.restore();
-  rad(C, C, R0 * .3, 'rgba(255,200,130,.75)'); rad(C, C, R0 * .14, 'rgba(255,240,200,.95)'); rad(C, C, R0 * .05, 'rgba(255,255,240,1)');
-  for (let i = 0; i < 140; i++) { const a = Rn() * TAU, d = Math.pow(Rn(), .5) * R0; const x = C + Math.cos(a) * d, y = C + Math.sin(a) * d, r = 1.6 + Rn() * 2.4; rad(x, y, r * 5, 'rgba(255,255,255,.35)'); g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+  for (let k = 0; k < 4; k++) for (let th = 2.6; th < 9.2; th += .03) { const [x, y, d] = arm(th, k / 2), sp = 18 + d * .14; g.fillStyle = `rgba(220,235,255,${.4 + Rn() * .4})`; g.beginPath(); g.arc(x + (Rn() - .5) * sp * 2, y + (Rn() - .5) * sp * 2, 1.4 + Rn() * 2, 0, TAU); g.fill(); }
+  rad(C, C, R0 * .38, 'rgba(255,190,120,.6)'); rad(C, C, R0 * .18, 'rgba(255,230,180,.9)'); rad(C, C, R0 * .07, 'rgba(255,255,240,1)');
+  g.save(); g.translate(C, C); g.rotate(.5); g.filter = 'blur(10px)'; g.fillStyle = 'rgba(255,220,170,.5)'; g.beginPath(); g.ellipse(0, 0, R0 * .26, R0 * .06, 0, 0, TAU); g.fill(); g.restore();
+  for (let i = 0; i < 40; i++) { const a = Rn() * TAU, d = Math.pow(Rn(), .5) * R0, x = C + Math.cos(a) * d, y = C + Math.sin(a) * d; rad(x, y, 14, 'rgba(255,255,255,.4)'); g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, 2.4, 0, TAU); g.fill(); }
   return { cv, S, R0 }; })();
 const SUN_IN_MW = [.56, .2];   // our Sun: about 26,000 light-years out (~0.52 of the disc radius), in the Orion Spur between two major arms
 function milkyWay(cx, cy, scale, tilt, rot, a = 1) {
