@@ -44,7 +44,7 @@ const capRing = (lat) => Array.from({ length: 73 }, (_, i) => [-180 + i * 5, lat
 const HIGH = [[13, 23, .16], [45, 24, .1], [133, -25, .13], [105, 43, .1], [88, 33, .1], [-110, 38, .09], [-68, -20, .08], [22, -23, .08], [60, 45, .08], [-45, -10, .06]];
 const LANDS = LAND.filter(p => !p.some(q => q[1] < -60)).map(p => ({ p, ice: p.reduce((a, q) => a + q[1], 0) / p.length > 62 }));
 function earthR(x, y, r, lon0, o = {}) {
-  const lat0 = 18, sun = o.sun || [-.75, -.55];
+  const lat0 = o.lat0 != null ? o.lat0 : 18, sun = o.sun || [-.75, -.55];
   radial(x, y, r * 1.55, 'rgba(80,170,255,.45)');
   c.save(); c.translate(x, y);
   circle(c, 0, 0, r); const g = c.createRadialGradient(-r * .35, -r * .4, r * .05, 0, 0, r); g.addColorStop(0, '#3FA2FF'); g.addColorStop(1, '#1747C2'); c.fillStyle = g; c.fill();
