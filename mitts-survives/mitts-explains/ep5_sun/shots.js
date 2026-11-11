@@ -7,6 +7,15 @@ const LT = (id, i) => { const s = SC(id); return s.lines[Math.min(i, s.lines.len
 const LE = (id, i) => { const s = SC(id); return s.lines[Math.min(i, s.lines.length - 1)].end; };
 const num = v => Math.round(v).toLocaleString('en');
 const easeIO = ease;
+// landscape stage (YouTube 1920x1080): the diagram board (portrait units) is drawn at STK, centred; screen() draws in real frame pixels
+const STK = WIDEF ? .76 : 1, STX = WIDEF ? 960 - 540 * STK : 0, STY = WIDEF ? 30 - 150 * STK : 0;
+const SXs = x => STX + x * STK, SYs = y => STY + y * STK;
+function clipScreen(x0, w) { screen(() => { c.beginPath(); c.rect(x0, -10, w, H + 20); }); c.clip(); }
+function screenLine(x) { screen(() => { c.fillStyle = 'rgba(255,255,255,.9)'; c.fillRect(x - 5, 0, 10, H); }); }
+function screen(fn) { c.save(); c.scale(1 / STK, 1 / STK); c.translate(-STX, -STY); fn(); c.restore(); }
+const spaceS = (t, gx = 540, gy = 960, o = {}) => screen(() => space(t, SXs(gx), SYs(gy), o));
+// world placement for beach / meadow characters (portrait design -> landscape frame)
+const WPx = x => WIDEF ? 960 + (x - 540) * 1.3 : x, WPy = y => WIDEF ? 960 + (y - 1668) * .78 : y, WPs = v => WIDEF ? v * .78 : v;
 
 // ================= the Sun =================
 // granules on a sphere (lon, lat, size, tone), sunspot groups, prominence anchors
@@ -95,24 +104,26 @@ function nucleus(x, y, parts, r = 30) {
 // the inside of the core: hot plasma, layers of glowing blobs and drifting particles (far = small, faint; near = big, soft)
 const PLB = (() => { const R = rng(55), L = []; for (let i = 0; i < 44; i++) L.push([R() * 1300 - 110, R() * 2100 - 90, 110 + R() * 260, R(), R() * 6]); return L; })();
 const PLP = (() => { const R = rng(56), L = []; for (let i = 0; i < 90; i++) L.push([R() * 1200, R() * 1950, R() < .55 ? 'p' : R() < .5 ? 'n' : 'e', .3 + R() * .7, R() * 6]); return L; })();
-function plasmaBg(t, o = {}) {
+function plasmaBg(t, o = {}) { screen(() => plasmaBg0(t, o)); }
+function plasmaBg0(t, o = {}) {
   const hot = o.hot == null ? 1 : o.hot, dr = driftX(t);
   fillBg([mixK('#5A0A2A', '#3A0A60', 1 - hot), mixK('#B8261A', '#6A1AA0', 1 - hot), mixK('#F06A1A', '#B04AC8', 1 - hot)]);
-  PLB.forEach(([x, y, r, tone, ph], i) => { const xx = ((x + t * (8 + tone * 14) - dr * .3) % 1400 + 1400) % 1400 - 160, yy = y + Math.sin(t * .5 + ph) * 30;
+  PLB.forEach(([x, y, r, tone, ph], i) => { const xx = ((x * SXp + t * (8 + tone * 14) - dr * .3) % (W + 320) + (W + 320)) % (W + 320) - 160, yy = y * SYp + Math.sin(t * .5 + ph) * 30;
     radial(xx, yy, r * (1 + .1 * Math.sin(t + ph)), tone < .5 ? `rgba(255,${Math.round(180 + tone * 120)},90,${.14 * hot + .05})` : `rgba(255,70,40,${.12})`); });
   c.save(); c.globalAlpha = .9; texFill('#FFD27A', .12, 1.4); texFill('#3A0010', .14, .8); c.restore();
   // far particles (tiny, pale)
-  PLP.forEach(([x, y, kind, d, ph]) => { if (d > .65) return; const xx = ((x + Math.sin(t * .7 + ph) * 40 + t * 20 * d - dr * d) % 1240 + 1240) % 1240 - 80, yy = y + Math.cos(t * .6 + ph) * 34, r = 6 + d * 10;
+  PLP.forEach(([x, y, kind, d, ph]) => { if (d > .65) return; const xx = ((x * SXp + Math.sin(t * .7 + ph) * 40 + t * 20 * d - dr * d) % (W + 160) + (W + 160)) % (W + 160) - 80, yy = y * SYp + Math.cos(t * .6 + ph) * 34, r = 6 + d * 10;
     c.save(); c.globalAlpha = .35 + d * .3; circle(c, xx, yy, r); c.fillStyle = kind === 'p' ? '#FF7A8A' : kind === 'n' ? '#9AA8FF' : '#9FE0FF'; c.fill(); c.restore(); });
-  if (o.near !== 0) PLP.forEach(([x, y, kind, d, ph], i) => { if (d <= .9 || i % 2) return; const xx = ((x + t * 60 * d - dr * 1.6) % 1300 + 1300) % 1300 - 110, yy = (y * .9 + 120) % 1950;
-    if (yy > 420 && yy < 1580 && xx > 120 && xx < 960) return; c.save(); c.globalAlpha = .5; c.filter = 'blur(6px)'; ballR(xx, yy, 60, kind === 'p' ? '#F0264E' : '#5B6FD8', 'rgba(255,220,230,.5)', 'rgba(60,0,40,.3)', null); c.restore(); });
+  if (o.near !== 0) PLP.forEach(([x, y, kind, d, ph], i) => { if (d <= .9 || i % 2) return; const xx = ((x * SXp + t * 60 * d - dr * 1.6) % (W + 220) + (W + 220)) % (W + 220) - 110, yy = ((y * .9 + 120) % 1950) * SYp;
+    if (yy > H * .22 && yy < H * .82 && xx > W * .11 && xx < W * .89) return; c.save(); c.globalAlpha = .5; c.filter = 'blur(6px)'; ballR(xx, yy, 60, kind === 'p' ? '#F0264E' : '#5B6FD8', 'rgba(255,220,230,.5)', 'rgba(60,0,40,.3)', null); c.restore(); });
 }
 // the radiative zone: denser, darker orange field of many particles, three depths
-function denseBg(t, o = {}) {
+function denseBg(t, o = {}) { screen(() => denseBg0(t, o)); }
+function denseBg0(t, o = {}) {
   fillBg(['#7A1A10', '#B23A12', '#E0661A']);
   c.save(); texFill('#FFD27A', .14, 1.2); c.restore();
   const R = rng(77); const dr = driftX(t);
-  for (let layer = 0; layer < 3; layer++) for (let i = 0; i < 70; i++) { const x = (R() * 1180 + t * (4 + layer * 6) - dr * (.3 + layer * .5)) % 1180 - 50, y = R() * 1960, r = 4 + layer * 5 + R() * 4;
+  for (let layer = 0; layer < 3; layer++) for (let i = 0; i < (WIDEF ? 90 : 70); i++) { const x = (R() * (W + 100) + t * (4 + layer * 6) - dr * (.3 + layer * .5)) % (W + 100) - 50, y = R() * (H + 40), r = 4 + layer * 5 + R() * 4;
     c.save(); c.globalAlpha = .25 + layer * .2; circle(c, x, y, r); c.fillStyle = R() < .5 ? '#FFB07A' : '#FFE0A0'; c.fill(); c.restore(); }
 }
 // a looping progress bar made of a pill (used as an inline "years" counter backdrop)
@@ -126,7 +137,7 @@ function shades(x, y, s, rot) {   // Mitts's round sunglasses
   c.restore();
 }
 function shotTitle(t, z = 1, fade = 1) {
-  space(t, 540, 640, { sun: 0, glow: 0, rocks: 0 });
+  spaceS(t, 540, 640, { sun: 0, glow: 0, rocks: 0 });
   radial(540, 640, 760, 'rgba(255,120,40,.45)'); radial(540, 640, 420, 'rgba(255,200,90,.4)');
   c.save(); c.globalAlpha = fade; c.translate(540, 640); c.scale(z, z); c.translate(-540, -640);
   const fl = Math.sin(t * 2) * 6;
@@ -137,7 +148,7 @@ function shotTitle(t, z = 1, fade = 1) {
   gradText('SUN', 540, 900 - fl * .5, 300, ['#FFE84A', '#FF8A2A', '#F02AC8'], 18, '#5A1AA8', 800, pop(t, .25));
   c.restore();
   // Mitts's mitten pops in with his sunglasses
-  const k = backOut(clamp((t - .6) / .5)); c.save(); c.globalAlpha = fade; c.translate(lerp(1250, 790, k) + (z - 1) * 300, lerp(1900, 1500, k) + (z - 1) * 500); c.rotate(-.35);
+  const k = backOut(clamp((t - .6) / .5)), MX = WIDEF ? 1260 : 790, MY = WIDEF ? 1160 : 1500; c.save(); c.globalAlpha = fade; c.translate(lerp(MX + 460, MX, k) + (z - 1) * 300, lerp(MY + 400, MY, k) + (z - 1) * 500); c.rotate(-.35);
   c.save(); c.rotate(.6); rrect(c, 20, 90, 520, 300, 150); c.fillStyle = '#5C7830'; c.fill(); rrect(c, 20, 90, 520, 90, 45); c.fillStyle = '#6E8B3D'; c.fill(); c.restore();
   shades(-10, -120, 1.25, .1);
   circle(c, 0, 40, 130); c.fillStyle = '#FFC928'; c.fill(); c.save(); circle(c, 0, 40, 130); c.clip(); circle(c, 60, 110, 120); c.fillStyle = 'rgba(214,140,10,.45)'; c.fill(); c.restore();
@@ -150,17 +161,17 @@ function shotTitle(t, z = 1, fade = 1) {
 const INTRO_SUN = Math.PI * 1.32;
 function shotIntro(t) {
   const s0 = S0('intro'), q = LT('intro', 1), shock = fin(t, q, .4);
-  beach(t, INTRO_SUN + (t - s0) * .004, { towel: true, top: true, mid: (sh, sun) => {
-    mittsR({ x: 470, y: 1668, s: 720, t, sun, light: -1, arms: { L: .3 + shock * .5, R: .4 }, eyes: shock > .5 ? 'wide' : 'happy', mouth: shock > .5 ? 'o' : 'smile', look: [-.6, -.9] });
-    biscuitR({ x: 860, y: 1668, s: 290, t, sun, flip: -1, wag: 1, tongue: true });
-  } });
+  screen(() => beach(t, INTRO_SUN + (t - s0) * .004, { towel: true, top: true, mid: (sh, sun) => {
+    mittsR({ x: WPx(470), y: WPy(1668), s: WPs(720), t, sun, light: -1, arms: { L: .3 + shock * .5, R: .4 }, eyes: shock > .5 ? 'wide' : 'happy', mouth: shock > .5 ? 'o' : 'smile', look: [-.6, -.9] });
+    biscuitR({ x: WPx(860), y: WPy(1668), s: WPs(290), t, sun, flip: -1, wag: 1, tongue: true });
+  } }));
   bubble(470, 640, ['?'], vis(t, q + .4, SE('intro') + .5), [-.1, 1]);
 }
 
 // ---------- big: how big and how powerful ----------
 const SB = [540, 930, 360];
 function shotBig(t, sunOn = true) {
-  space(t, SB[0], SB[1]);
+  spaceS(t, SB[0], SB[1]);
   const [x, y, r] = SB, e = SE('big'), l0 = LT('big', 0), l1 = LT('big', 1), l2 = LT('big', 2), l3 = LT('big', 3);
   if (sunOn) sunR(x, y, r, t, { prom: 1, spots: 1 });
   // energy: the Sun's one second beats all of human history
@@ -202,29 +213,29 @@ function stateIcon(x, y, kind, t, k) {
   c.restore();
 }
 function shotNotFire(t) {
-  space(t, 540, 860);
+  spaceS(t, 540, 860);
   const l0 = LT('notfire', 0), l1 = LT('notfire', 1), l2 = LT('notfire', 2), l3 = LT('notfire', 3), e = SE('notfire');
   const [x, y, r] = [540, 860, 330];
   if (t < l2) { // the coal Sun: wipe in, burn out, then the real Sun wipes back
     const coalK = clamp((t - l0 - .3) / .5), back = clamp((t - l1) / .5);
     const coal = () => coalBall(x, y, r, t, 1 - clamp((t - l0 - 1.8) / 2.6) * .85);
     const real = () => sunR(x, y, r, t, { prom: 1 });
-    if (back > 0) { coal(); c.save(); c.beginPath(); c.rect(0, 0, W * back, H); c.clip(); space(t, x, y); real(); c.restore(); if (back < 1) { c.fillStyle = 'rgba(255,255,255,.9)'; c.fillRect(W * back - 5, 0, 10, H); } }
-    else if (coalK > 0) { real(); c.save(); c.beginPath(); c.rect(0, 0, W * coalK, H); c.clip(); space(t, x, y); coal(); c.restore(); if (coalK < 1) { c.fillStyle = 'rgba(255,255,255,.9)'; c.fillRect(W * coalK - 5, 0, 10, H); } }
+    if (back > 0) { coal(); c.save(); clipScreen(0, W * back); spaceS(t, x, y); real(); c.restore(); if (back < 1) screenLine(W * back); }
+    else if (coalK > 0) { real(); c.save(); clipScreen(0, W * coalK); spaceS(t, x, y); coal(); c.restore(); if (coalK < 1) screenLine(W * coalK); }
     else real();
     const yrs = Math.round(5000 * clamp((t - l0 - 1.8) / 2.6));
     pill(540, 215, 'A Sun made of coal', '#5B2BE8', 46, vis(t, l0 + .4, l1));
     if (t < l1) { const kg = vis(t, l0 + .8, l1); if (kg > .001) { c.save(); c.translate(540, 1300); c.scale(kg, kg); pill(0, 0, `${num(yrs)} years… gone`, '#FF8F1F', 50, 1); c.restore(); } }
     pill(540, 215, 'The real Sun', '#2A33E0', 46, vis(t, l1 + .2, l2)); pill(540, 1300, '4,600,000,000 years', '#FF8F1F', 54, vis(t, l1 + .5, l2));
   } else if (t < l3) { // hydrogen atoms torn apart: electrons fly off their protons
-    sunR(x, y, r, t, { prom: 1 }); c.save(); c.fillStyle = `rgba(20,8,60,${.55 * fin(t, l2, .4)})`; c.fillRect(0, 0, W, H); c.restore();
+    sunR(x, y, r, t, { prom: 1 }); screen(() => { c.fillStyle = `rgba(20,8,60,${.55 * fin(t, l2, .4)})`; c.fillRect(0, 0, W, H); });
     const R = rng(31); for (let i = 0; i < 9; i++) { const ax = 170 + (i % 3) * 370 + R() * 40, ay = 560 + Math.floor(i / 3) * 300 + R() * 40, tear = clamp((t - l2 - .8 - i * .12) / .8);
       const ea = t * 3 + i, ed = 70 + tear * 600, ex = ax + Math.cos(ea * (1 - tear * .9) + i) * ed, ey = ay + Math.sin(ea * (1 - tear * .9) + i) * ed;
       if (tear < 1) { c.beginPath(); c.ellipse(ax, ay, 70, 70, 0, 0, TAU); c.setLineDash([8, 10]); c.lineWidth = 3; c.strokeStyle = `rgba(160,220,255,${.5 * (1 - tear)})`; c.stroke(); c.setLineDash([]); }
       proton(ax, ay, 30); electron(ex, ey, 13); }
     pill(300, 330, 'Hydrogen ~73%', '#F0264E', 44, vis(t, l2 + 2.2, l3 + .3)); pill(780, 330, 'Helium ~25%', '#5B2BE8', 44, vis(t, l2 + 2.7, l3 + .3)); pill(540, 215, 'Plasma', '#FF8F1F', 50, vis(t, Wd('notfire', /plasma/), l3 + .3));
   } else { // the four states of matter
-    sunR(x, y, r, t, { prom: 1 }); c.save(); c.fillStyle = 'rgba(20,8,60,.6)'; c.fillRect(0, 0, W, H); c.restore();
+    sunR(x, y, r, t, { prom: 1 }); screen(() => { c.fillStyle = 'rgba(20,8,60,.6)'; c.fillRect(0, 0, W, H); });
     ['Solid', 'Liquid', 'Gas', 'Plasma'].forEach((nm, i) => { const k = pop(t, l3 + .3 + i * .55), px = 160 + i * 253, py = 860 + (i % 2) * 70; stateIcon(px, py, i, t, k); pill(px, py + 160, nm, i === 3 ? '#FF8F1F' : '#2A33E0', 38, k); });
     pill(540, 215, '4th state of matter', '#F01FB8', 46, vis(t, l3 + .2, e + .5));
   }
@@ -240,7 +251,7 @@ function strata(t, x0, y0, w, h) {   // a rounded rock cross-section with layers
   c.restore();
 }
 function shotHistory(t) {
-  space(t, 540, 860);
+  spaceS(t, 540, 860);
   const l = i => LT('history', i), e = SE('history');
   const shrink = t < l(1) ? 1 : 1 - .3 * fin(t, l(1) + .4, 2.5) * (t < l(2) ? 1 : 1 - fin(t, l(2), .6));
   sunR(540, 860, 300 * shrink, t, { prom: 1 });
@@ -263,7 +274,7 @@ function shotHistory(t) {
 const SG = [540, 1010, 380];
 function chevron(x, y, ang, s, col, a) { c.save(); c.globalAlpha *= a; c.translate(x, y); c.rotate(ang); c.beginPath(); c.moveTo(-s * .6, -s * .7); c.lineTo(s * .3, 0); c.lineTo(-s * .6, s * .7); c.lineWidth = s * .42; c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = col; c.shadowColor = col; c.shadowBlur = 18; c.stroke(); c.restore(); }
 function shotGravity(t) {
-  space(t, SG[0], SG[1]);
+  spaceS(t, SG[0], SG[1]);
   const l = i => LT('gravity', i), e = SE('gravity');
   // wobble: collapse (gravity wins) and blow apart (heat wins), then settle
   const w5 = t >= l(5) && t < l(6) ? Math.sin(clamp((t - l(5)) / (l(6) - l(5))) * Math.PI * 2) * .1 : 0, th = t >= l(6) ? .03 * Math.sin((t - l(6)) * 4) * Math.exp(-(t - l(6)) * .5) : 0;
@@ -290,9 +301,9 @@ function racers(t, a = 1) { for (let i = 0; i < 9; i++) { const R = rng(90 + i),
 // the barrier: a glowing hill drawn as a smooth bump; a ball tries to climb it
 const BAR = { x: 540, y: 1160, w: 300, h: 420 };
 const barY = x => BAR.y - BAR.h * Math.exp(-Math.pow((x - BAR.x) / (BAR.w * .45), 2));
-function barrier(a = 1) { c.save(); c.globalAlpha *= a; c.beginPath(); c.moveTo(40, BAR.y); for (let x = 40; x <= 1040; x += 8) c.lineTo(x, barY(x)); c.lineTo(1040, BAR.y + 60); c.lineTo(40, BAR.y + 60); c.closePath();
+function barrier(a = 1) { c.save(); c.globalAlpha *= a; const XL = -STX / STK - 40, XR = (W - STX) / STK + 40; c.beginPath(); c.moveTo(XL, BAR.y); for (let x = XL; x <= XR; x += 8) c.lineTo(x, barY(x)); c.lineTo(XR, BAR.y + 260); c.lineTo(XL, BAR.y + 260); c.closePath();
   const g = c.createLinearGradient(0, BAR.y - BAR.h, 0, BAR.y); g.addColorStop(0, 'rgba(240,31,184,.85)'); g.addColorStop(1, 'rgba(120,40,220,.35)'); c.fillStyle = g; c.fill();
-  c.beginPath(); for (let x = 40; x <= 1040; x += 8) x === 40 ? c.moveTo(x, barY(x)) : c.lineTo(x, barY(x)); c.lineWidth = 10; c.strokeStyle = '#FF7AE0'; c.shadowColor = '#FF5AD0'; c.shadowBlur = 30; c.stroke(); c.restore(); }
+  c.beginPath(); for (let x = XL; x <= XR; x += 8) x === XL ? c.moveTo(x, barY(x)) : c.lineTo(x, barY(x)); c.lineWidth = 10; c.strokeStyle = '#FF7AE0'; c.shadowColor = '#FF5AD0'; c.shadowBlur = 30; c.stroke(); c.restore(); }
 function shotRepel(t) {
   plasmaBg(t);
   const l = i => LT('repel', i), e = SE('repel');
@@ -335,7 +346,7 @@ function shotTunnel(t) {
     const kz = fin(t, l(3), .5), snap = fin(t, l(3) + .8, .35), d = lerp(140, 44, snap);
     if (t < l(4)) { radial(540, 900, 300 * snap, 'rgba(255,240,160,.6)'); proton(540 - d, 900, 52); proton(540 + d, 900, 52); if (snap > 0) { cap(540 - d + 40, 900, 540 + d - 40, 900, 30 * snap, 'rgba(255,240,160,.9)'); }
       pill(540, 215, 'Strong nuclear force', '#FF8F1F', 46, vis(t, l(3) + .6, l(4))); }
-    else { const ks = fin(t, l(4), .6); c.save(); c.globalAlpha = ks; fillBg(['#050420', '#120A4E', '#2C1070']); starField(t); c.restore();
+    else { const ks = fin(t, l(4), .6); c.save(); c.globalAlpha = ks; fillBg(['#050420', '#120A4E', '#2C1070']); screen(() => starField(t)); c.restore();
       for (let i = 0; i < 9; i++) { const R = rng(140 + i), x = 120 + R() * 840, y = 300 + R() * 1000, on = fin(t, l(4) + .3 + i * .15, .3) * ks; if (on > 0) sunR(x, y, 18 + R() * 30, t, { k: R() < .3 ? -.6 : R() < .5 ? .6 : 0, corona: 1, rot: 0 }); }
       pill(540, 215, 'No tunnelling, no starlight', '#2A33E0', 44, vis(t, l(4) + .4, e + .5)); }
   }
@@ -359,12 +370,12 @@ function shotStep1(t) {
     const z = 1 - .7 * fin(t, l(3), 2.5); for (let i = 0; i < 260; i++) { const R = rng(1000 + i), x = 540 + (R() - .5) * 1900 * z * (1 + R()), y = 900 + (R() - .5) * 2600 * z * (1 + R()), r = 40 * z + 6; if (x < -60 || x > 1140 || y < -60 || y > 1980) continue; proton(x, y, r); }
     proton(540, 900, 70 * z + 12); pill(540, 215, 'Unimaginably many protons', '#F0264E', 46, pop(t, l(3) + .2));
   } else if (t < l(5)) { // a compost heap makes about as much heat per cubic metre as the core
-    meadow(t, 0, { mid: gy => { const hx = 360, hy = gy(360) + 60; c.beginPath(); c.ellipse(hx, hy, 230, 140, 0, Math.PI, 0); c.closePath(); c.fillStyle = '#6B3A1F'; c.fill(); c.save(); c.beginPath(); c.ellipse(hx, hy, 230, 140, 0, Math.PI, 0); c.clip(); texFill('#2A1408', .3, 1); [[-120, -40, '#7FB04A'], [40, -90, '#E89A2E'], [120, -30, '#C8401A'], [-30, -20, '#5E9A2E']].forEach(([dx, dy, col]) => { ellipse(c, hx + dx, hy + dy, 46, 22, .4); c.fillStyle = col; c.fill(); }); c.restore();
-      for (let i = 0; i < 3; i++) { const ph = (t * .5 + i / 3) % 1; c.save(); c.globalAlpha = Math.sin(ph * Math.PI) * .6; circle(c, hx - 60 + i * 60 + Math.sin(t + i) * 20, hy - 160 - ph * 200, 30 + ph * 30); c.fillStyle = '#fff'; c.fill(); c.restore(); }
-      mittsR({ x: 780, y: gy(780) + 60, s: 560, t, light: -1, eyes: 'wide', mouth: 'o', look: [-1, 0] }); } });
+    screen(() => meadow(t, 0, { mid: gy => { const hx = WIDEF ? 700 : 360, hy = gy(hx) + 60; const hk = WIDEF ? .8 : 1; c.save(); c.translate(hx, hy); c.scale(hk, hk); c.translate(-hx, -hy); c.beginPath(); c.ellipse(hx, hy, 230, 140, 0, Math.PI, 0); c.closePath(); c.fillStyle = '#6B3A1F'; c.fill(); c.save(); c.beginPath(); c.ellipse(hx, hy, 230, 140, 0, Math.PI, 0); c.clip(); texFill('#2A1408', .3, 1); [[-120, -40, '#7FB04A'], [40, -90, '#E89A2E'], [120, -30, '#C8401A'], [-30, -20, '#5E9A2E']].forEach(([dx, dy, col]) => { ellipse(c, hx + dx, hy + dy, 46, 22, .4); c.fillStyle = col; c.fill(); }); c.restore();
+      for (let i = 0; i < 3; i++) { const ph = (t * .5 + i / 3) % 1; c.save(); c.globalAlpha = Math.sin(ph * Math.PI) * .6; circle(c, hx - 60 + i * 60 + Math.sin(t + i) * 20, hy - 160 - ph * 200, 30 + ph * 30); c.fillStyle = '#fff'; c.fill(); c.restore(); } c.restore();
+      const mx = WIDEF ? 1180 : 780; mittsR({ x: mx, y: gy(mx) + 60, s: WPs(560), t, light: -1, eyes: 'wide', mouth: 'o', look: [-1, 0] }); } }));
     pill(540, 215, 'Same heat per m³', '#2A33E0', 46, pop(t, l(4) + .4)); pill(540, 330, '≈ 280 watts', '#FF8F1F', 44, pop(t, l(4) + 1.2));
     c.save(); c.translate(820, 640); const k = pop(t, l(4) + 2); c.scale(k, k); radial(0, 0, 150, 'rgba(255,220,120,.8)'); circle(c, 0, 0, 80); c.fillStyle = '#FFF3A0'; c.fill(); c.restore(); pill(820, 790, 'Sun core', '#FF8F1F', 36, pop(t, l(4) + 2.2));
-  } else { space(t, 540, 960); sunR(540, 960, 400, t, { cut: 1, prom: 1 }); const [cx, cy] = cutPt(540, 960, 400, .12); leader(cx, cy, 820, 470, fin(t, l(5) + .3, .4)); pill(820, 430, 'The core: enormous', '#FF8F1F', 42, pop(t, l(5) + .5)); }
+  } else { spaceS(t, 540, 960); sunR(540, 960, 400, t, { cut: 1, prom: 1 }); const [cx, cy] = cutPt(540, 960, 400, .12); leader(cx, cy, 820, 470, fin(t, l(5) + .3, .4)); pill(820, 430, 'The core: enormous', '#FF8F1F', 42, pop(t, l(5) + .5)); }
 }
 
 // ---------- chain: deuterium -> helium-3 -> helium-4 ----------
@@ -401,7 +412,7 @@ function whale(x, y, s, t) { c.save(); c.translate(x, y); c.scale(s, s); c.rotat
   c.beginPath(); c.moveTo(-150, -6); c.quadraticCurveTo(-210, -40 + Math.sin(t * 3) * 12, -240, -70 + Math.sin(t * 3) * 14); c.quadraticCurveTo(-210, -10, -240, 50 + Math.sin(t * 3) * 10); c.quadraticCurveTo(-200, 20, -150, 10); c.closePath(); c.fillStyle = '#3A6AD8'; c.fill();
   circle(c, 110, -16, 9); c.fillStyle = '#1A1470'; c.fill(); circle(c, 107, -19, 3); c.fillStyle = '#fff'; c.fill(); c.restore(); }
 function shotEmc2(t) {
-  space(t, 540, 900);
+  spaceS(t, 540, 900);
   const l = i => LT('emc2', i), e = SE('emc2');
   if (t < l(3)) { const w = fin(t, l(1) + 1.2, 1.2), tilt = -.08 * w;
     balance(t, tilt, () => [[-50, 40], [50, 40], [-50, -40], [50, -40]].forEach(([dx, dy]) => proton(dx, 110 + dy * .9, 34)), () => nucleus(0, 100, ['p', 'n', 'n', 'p'], 30));
@@ -418,9 +429,9 @@ function shotEmc2(t) {
 
 // ---------- neutrino: straight out, through everything ----------
 function superK(t, flash) {   // a giant round-ended tank of water deep underground, walls lined with golden light sensors
-  fillBg(['#3A2A1E', '#2A1E16', '#1A120E']);
-  for (let i = 0; i < 7; i++) { c.beginPath(); c.moveTo(-20, 120 + i * 260); for (let x = -20; x <= 1100; x += 60) c.lineTo(x, 120 + i * 260 + Math.sin(x / 160 + i) * 26); c.lineTo(1100, 2000); c.lineTo(-20, 2000); c.closePath(); c.fillStyle = ['#5A3A26', '#4A3020', '#6A4630', '#3E281C', '#563828', '#46301F', '#38241A'][i]; c.fill(); }
-  texFill('#000000', .25, 1.1); texFill('#C89A70', .12, 1.6);
+  fillBg(['#3A2A1E', '#2A1E16', '#1A120E']); screen(() => {
+  for (let i = 0; i < 7; i++) { const y0 = (120 + i * 260) * SYp; c.beginPath(); c.moveTo(-20, y0); for (let x = -20; x <= W + 60; x += 60) c.lineTo(x, y0 + Math.sin(x / 160 + i) * 20); c.lineTo(W + 60, H + 40); c.lineTo(-20, H + 40); c.closePath(); c.fillStyle = ['#5A3A26', '#4A3020', '#6A4630', '#3E281C', '#563828', '#46301F', '#38241A'][i]; c.fill(); }
+  texFill('#000000', .25, 1.1); texFill('#C89A70', .12, 1.6); });
   rrect(c, 140, 380, 800, 1120, 400); c.fillStyle = '#0A2A6A'; c.fill();
   c.save(); rrect(c, 140, 380, 800, 1120, 400); c.clip(); const g = c.createLinearGradient(0, 380, 0, 1500); g.addColorStop(0, '#1A4AA8'); g.addColorStop(1, '#06184A'); c.fillStyle = g; c.fillRect(140, 380, 800, 1120);
   for (let yy = 430; yy < 1480; yy += 52) for (let xx = 170; xx < 930; xx += 52) { const ed = Math.min(xx - 140, 940 - xx, yy - 380, 1500 - yy); if (ed > 90) continue; circle(c, xx, yy, 20); c.fillStyle = '#C8902A'; c.fill(); circle(c, xx - 5, yy - 5, 8); c.fillStyle = 'rgba(255,230,150,.7)'; c.fill(); }
@@ -429,12 +440,12 @@ function superK(t, flash) {   // a giant round-ended tank of water deep undergro
 }
 function shotNeutrino(t) {
   const l = i => LT('neutrino', i), e = SE('neutrino');
-  if (t < l(2)) { space(t, 540, 960, { sun: 0 }); sunR(-60, 900, 420, t, { prom: 1 }); earthR(900, 900, 90, -20 - t * 4);
+  if (t < l(2)) { spaceS(t, 540, 960, { sun: 0 }); sunR(-60, 900, 420, t, { prom: 1 }); earthR(900, 900, 90, -20 - t * 4);
     const k = fin(t, l(0) + .3, .5); for (let i = 0; i < 16; i++) { const R = rng(70 + i), ph = ((t * .4 + R()) % 1), y = 520 + R() * 760; neutrino(lerp(360, 1180, ph), y + (R() - .5) * 40, 1, 0, k); }
     pill(540, 215, 'Neutrinos', '#9A6BFF', 52, vis(t, l(0) + .4, l(2)));
     const tm = clamp((t - l(1) - .8) / 3); pill(900, 1110, `${Math.floor(tm * 8)} min ${String(Math.round((tm * 8 % 1) * 60)).padStart(2, '0')} s`, '#FF8F1F', 40, vis(t, l(1) + .8, l(2)));
   } else if (t < l(3)) { // ...through Mitts on the beach
-    beach(t, Math.PI * 1.4, { towel: true, top: true, mid: (sh, sun) => { mittsR({ x: 540, y: 1668, s: 760, t, sun, light: -1, eyes: 'open', mouth: 'flat', look: [-.6, -.2] }); biscuitR({ x: 880, y: 1668, s: 280, t, sun, flip: -1 }); } });
+    screen(() => beach(t, Math.PI * 1.4, { towel: true, top: true, mid: (sh, sun) => { mittsR({ x: WPx(540), y: WPy(1668), s: WPs(760), t, sun, light: -1, eyes: 'open', mouth: 'flat', look: [-.6, -.2] }); biscuitR({ x: WPx(880), y: WPy(1668), s: WPs(280), t, sun, flip: -1 }); } }));
     for (let i = 0; i < 30; i++) { const R = rng(170 + i), ph = ((t * .9 + R()) % 1), y = 700 + R() * 900; neutrino(lerp(-120, 1200, ph), y, 1, .05, .8); }
     pill(540, 215, '60,000,000,000', '#9A6BFF', 54, pop(t, l(2) + .4)); pill(540, 320, 'per cm² · per second', '#2A33E0', 40, pop(t, l(2) + 1.2));
     bubble(380, 760, ['I don\'t feel', 'a thing.'], pop(t, l(2) + 2.4), [.2, 1]);
@@ -448,7 +459,7 @@ function shotNeutrino(t) {
 const WALK = (() => { const R = rng(2024), P = [[540, 960]]; for (let i = 0; i < 300; i++) { const [x, y] = P[P.length - 1], a = R() * TAU, d = 40 + R() * 70; P.push([clamp(x + Math.cos(a) * d + (540 - x) * .02, 120, 960), clamp(y + Math.sin(a) * d - 3 + (900 - y) * .02, 360, 1300)]); } return P; })();
 function shotWalk(t) {
   const l = i => LT('walk', i), e = SE('walk');
-  if (t < l(1)) { space(t, 540, 960); sunR(540, 960, 400, t, { cut: 1, prom: 1 }); const [cx, cy] = cutPt(540, 960, 400, .47); leader(cx, cy, 860, 420, fin(t, l(0) + 1, .4)); pill(860, 380, 'Radiative zone', '#FF8F1F', 44, pop(t, l(0) + 1.2));
+  if (t < l(1)) { spaceS(t, 540, 960); sunR(540, 960, 400, t, { cut: 1, prom: 1 }); const [cx, cy] = cutPt(540, 960, 400, .47); leader(cx, cy, 860, 420, fin(t, l(0) + 1, .4)); pill(860, 380, 'Radiative zone', '#FF8F1F', 44, pop(t, l(0) + 1.2));
     photonWave(540, 960, ...cutPt(540, 960, 400, .23), t, '200,150,255', 10, 26, 6); return; }
   denseBg(t);
   const n = Math.min(WALK.length - 1, Math.floor(clamp((t - l(1)) / (e - l(1) - .6)) * 300)), u = n / 300;
@@ -463,8 +474,9 @@ function shotWalk(t) {
 }
 
 // ---------- convect: the Sun boils ----------
-const GRAN = (() => { const R = rng(31337), P = []; for (let y = -60; y < 2040; y += 120) for (let x = -60; x < 1180; x += 120) P.push([x + (R() - .5) * 70 + ((y / 120) % 2) * 60, y + (R() - .5) * 70, 58 + R() * 22, R() * 6]); return P; })();
-function granules(t, a = 1) {
+const GRAN = (() => { const R = rng(31337), P = []; for (let y = -60; y < Math.max(H, 1920) + 120; y += 120) for (let x = -60; x < Math.max(W, 1080) + 120; x += 120) P.push([x + (R() - .5) * 70 + ((y / 120) % 2) * 60, y + (R() - .5) * 70, 58 + R() * 22, R() * 6]); return P; })();
+function granules(t, a = 1) { screen(() => granules0(t, a)); }
+function granules0(t, a = 1) {
   fillBg(['#8A2A08', '#A63A0C', '#8A2A08']);
   GRAN.forEach(([x, y, r, ph]) => { const b = .5 + .5 * Math.sin(t * .6 + ph), rr = r * (.92 + .08 * Math.sin(t * .8 + ph * 2));
     c.beginPath(); for (let k = 0; k < 8; k++) { const an = k / 8 * TAU, w = rr * (1 + .12 * Math.sin(ph * 3 + k * 1.7 + t * .3)); k ? c.lineTo(x + Math.cos(an) * w, y + Math.sin(an) * w) : c.moveTo(x + Math.cos(an) * w, y + Math.sin(an) * w); } c.closePath();
@@ -474,7 +486,7 @@ function granules(t, a = 1) {
 function shotConvect(t) {
   const l = i => LT('convect', i), e = SE('convect');
   if (t < l(3)) { // a slice through the outer Sun: the convection zone's rolling cells under the surface
-    space(t, 540, 400, { sun: 0, rocks: 0 }); const cx = 540, cy = 2700, R0 = 2000, rz = R0 * .7;
+    spaceS(t, 540, 400, { sun: 0, rocks: 0 }); const cx = 540, cy = 2700, R0 = 2000, rz = R0 * .7;
     c.beginPath(); c.arc(cx, cy, R0, 0, TAU); c.fillStyle = '#E0601A'; c.fill(); radial(cx, cy - R0, 500, 'rgba(255,200,90,.4)');
     c.beginPath(); c.arc(cx, cy, rz, 0, TAU); c.fillStyle = '#FF9A2E'; c.fill(); c.save(); c.beginPath(); c.arc(cx, cy, rz, 0, TAU); c.clip(); texFill('#FFE0A0', .2, 1.2); c.restore();
     c.save(); c.beginPath(); c.arc(cx, cy, R0, 0, TAU); c.arc(cx, cy, rz, 0, TAU, true); c.clip(); texFill('#5A1000', .2, 1);
@@ -496,12 +508,12 @@ function shotConvect(t) {
 // ---------- surface: the photosphere, then 8 minutes to Earth ----------
 function shotSurface(t) {
   const l = i => LT('surface', i), e = SE('surface');
-  if (t < l(3)) { space(t, 540, 1700, { sun: 0 }); sunR(540, 1880, 980, t, { prom: 1, spots: 1, rot: t * 2 });
+  if (t < l(3)) { spaceS(t, 540, 1700, { sun: 0 }); sunR(540, 1880, 980, t, { prom: 1, spots: 1, rot: t * 2 });
     const esc = fin(t, l(2), .5); for (let i = 0; i < 9; i++) { const R = rng(910 + i), ph = ((t * .5 + R()) % 1), x0 = 140 + R() * 800; photonWave(x0, 960 + (1 - Math.abs(x0 - 540) / 540) * -60 + 40, x0 + (x0 - 540) * .3 * ph, 900 - ph * 760, t, '255,240,170', 8, 26, 5, esc * (1 - ph)); }
     pill(540, 215, 'Photosphere', '#FF8F1F', 52, pop(t, l(0) + .4));
     const kg = vis(t, l(1), l(2) + .2); if (kg > .001) { c.save(); c.translate(540, 520); c.scale(kg, kg); gauge(0, 0, 170, .35, '5,500 °C'); c.restore(); pill(540, 700, 'core: 15,000,000 °C', '#5B2BE8', 38, kg); }
     pill(540, 215, 'Light escapes!', '#F01FB8', 48, vis(t, l(2) + .3, l(3)));
-  } else { space(t, 540, 960, { sun: 0 }); sunR(-90, 960, 360, t, { prom: 1 }); earthR(930, 960, 70, -30 - t * 5);
+  } else { spaceS(t, 540, 960, { sun: 0 }); sunR(-90, 960, 360, t, { prom: 1 }); earthR(930, 960, 70, -30 - t * 5);
     const tt = clamp((t - l(3) - .4) / Math.max(1, (l(4) - l(3)) - .8)), bx = lerp(280, 860, tt);
     const g = c.createLinearGradient(280, 0, bx, 0); g.addColorStop(0, 'rgba(255,230,140,0)'); g.addColorStop(1, 'rgba(255,240,180,.9)'); if (tt > 0) cap(280, 960, bx, 960, 26, g); photonWave(Math.max(280, bx - 120), 960, bx, 960, t, '255,240,170', 10, 30, 6, tt > 0 && tt < 1 ? 1 : 0);
     const secs = tt * 500; pill(540, 760, `${Math.floor(secs / 60)} min ${String(Math.floor(secs % 60)).padStart(2, '0')} s`, '#FF8F1F', 54, vis(t, l(3) + .3, e + .5)); pill(540, 1180, '150,000,000 km', '#2A33E0', 44, vis(t, l(3) + .8, e + .5));
@@ -511,7 +523,7 @@ function shotSurface(t) {
 // ---------- spectrum: infrared, visible, ultraviolet ----------
 const RAIN = ['#FF2A4A', '#FF8A1F', '#FFE24A', '#4CD964', '#2AA8FF', '#5B5BFF', '#B04AFF'];
 function shotSpectrum(t) {
-  space(t, 540, 960, { sun: 0 });
+  spaceS(t, 540, 960, { sun: 0 });
   const l = i => LT('spectrum', i), e = SE('spectrum');
   if (t < l(2)) { // white light into a prism fans out; above it, how much energy sunlight carries at each wavelength
     sunR(90, 900, 150, t, {}); const k = fin(t, l(0) + .3, .6); cap(200, 960, 400, 1050, 26 * k, 'rgba(255,255,255,.95)');
@@ -528,7 +540,7 @@ function shotSpectrum(t) {
     pill(540, 215, 'Sunlight', '#2A33E0', 50, vis(t, l(0) + .3, l(1)));
     if (t >= l(1)) { pill(400, 300, 'Mostly visible light', '#2A33E0', 44, pop(t, l(1) + .3)); }
   } else { // a white Sun, a yellow-looking Sun
-    const half = fin(t, l(2) + 1, .6); sunR(540, 900, 320, t, { k: -.85, prom: 0 }); if (half > 0) { c.save(); c.beginPath(); c.rect(540, 0, 540 * half, H); c.clip(); sunR(540, 900, 320, t, {}); c.restore(); cap(540, 520, 540, 1280, 8 * half, 'rgba(255,255,255,.9)'); }
+    const half = fin(t, l(2) + 1, .6); sunR(540, 900, 320, t, { k: -.85, prom: 0 }); if (half > 0) { c.save(); c.beginPath(); c.rect(540, -600, 1400 * half, 3200); c.clip(); sunR(540, 900, 320, t, {}); c.restore(); cap(540, 520, 540, 1280, 8 * half, 'rgba(255,255,255,.9)'); }
     pill(330, 215, 'In space', '#2A33E0', 44, pop(t, l(2) + .3)); pill(760, 215, 'Through our air', '#FF8F1F', 44, pop(t, l(2) + 1.2));
     if (t >= l(3)) { const k = pop(t, l(3) + .3); c.save(); c.translate(540, 1620); c.scale(k, k); ellipse(c, 0, 0, 200, 120); c.fillStyle = '#FFFFFF'; c.fill(); circle(c, 0, 0, 90); c.fillStyle = '#3A9AF5'; c.fill(); circle(c, 0, 0, 48); c.fillStyle = '#1A1050'; c.fill(); circle(c, -26, -28, 20); c.fillStyle = '#fff'; c.fill(); c.restore(); }
   }
@@ -540,19 +552,19 @@ function magLoop(x1, x2, base, h, t, twist, col = '255,120,60') { c.save(); c.li
   c.restore(); }
 function shotMagnetic(t) {
   const l = i => LT('magnetic', i), e = SE('magnetic');
-  if (t < l(4)) { space(t, 540, 1500, { sun: 0 }); sunR(540, 2020, 1150, t, { spots: 1, rot: 10 + t * 2, prom: 0 });
+  if (t < l(4)) { spaceS(t, 540, 1500, { sun: 0 }); sunR(540, 2020, 1150, t, { spots: 1, rot: 10 + t * 2, prom: 0 });
     const tw = fin(t, l(0) + .6, 1.5); [[160, 420, 380], [520, 760, 520], [820, 990, 300]].forEach(([a, b, h], i) => magLoop(a, b, 900 + Math.abs(540 - (a + b) / 2) * .25, h * (.7 + .3 * tw), t + i, tw));
     pill(540, 215, 'Magnetic fields', '#F01FB8', 50, vis(t, l(0) + .3, l(1)));
     if (t >= l(1) && t < l(3)) { pill(540, 215, 'Sunspots', '#2A33E0', 50, pop(t, l(1) + .3)); earthR(800, 1180, 40, 0, { clouds: 0 }); pill(800, 1100, 'Earth, to scale', '#18A8E8', 34, pop(t, Wd('magnetic', /bigger/))); pill(540, 330, '~11-year cycle', '#5B2BE8', 40, pop(t, Wd('magnetic', /eleven/))); }
     if (t >= l(3)) { const f = clamp((t - Wd('magnetic', /snap/)) / .7); if (f > 0) { radial(640, 700, 700 * f, `rgba(255,255,220,${.8 * (1 - f * .6)})`); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU, d = 60 + f * 500; circle(c, 640 + Math.cos(a) * d, 700 + Math.sin(a) * d * .7, 14 * (1 - f) + 4); c.fillStyle = '#FFE8A0'; c.fill(); } }
       pill(540, 215, 'Solar flare', '#F0264E', 52, pop(t, l(3) + .6)); pill(540, 330, '= billions of nuclear bombs', '#FF8F1F', 38, pop(t, l(3) + 2)); }
-  } else if (t < l(6)) { space(t, 540, 960, { sun: 0 }); radial(540, 960, 900, 'rgba(160,200,255,.35)'); sunR(540, 960, 300, t, { prom: 1, spots: 1 });
+  } else if (t < l(6)) { spaceS(t, 540, 960, { sun: 0 }); radial(540, 960, 900, 'rgba(160,200,255,.35)'); sunR(540, 960, 300, t, { prom: 1, spots: 1 });
     c.save(); c.translate(540, 960); for (let i = 0; i < 18; i++) { const a = i / 18 * TAU + t * .02, len = 420 + 120 * Math.sin(t + i); c.save(); c.rotate(a); ellipse(c, 300 + len * .3, 0, len * .5, 26); c.fillStyle = 'rgba(200,225,255,.12)'; c.fill(); c.restore(); } c.restore();
     const k = vis(t, l(4) + .3, l(5)); if (k > .001) { c.save(); c.translate(540, 470); c.scale(k, k); gauge(0, 0, 170, .2 + .75 * fin(t, l(4) + .8, 1.4), fin(t, l(4) + .8, 1.4) > .5 ? '1,000,000 °C+' : '5,500 °C'); c.restore(); pill(540, 215, 'The corona', '#2A33E0', 50, k); pill(540, 1360 - 60, 'Why so hot? Still a mystery', '#5B2BE8', 38, pop(t, Wd('magnetic', /Scientists/))); }
     if (t >= l(5)) { for (let i = 0; i < 40; i++) { const R = rng(830 + i), a = R() * TAU, ph = ((t * .35 + R()) % 1), d = 320 + ph * 700; circle(c, 540 + Math.cos(a) * d, 960 + Math.sin(a) * d, 5 + R() * 4); c.fillStyle = `rgba(255,220,150,${1 - ph})`; c.fill(); }
       pill(540, 215, 'Solar wind', '#FF8F1F', 50, pop(t, l(5) + .3)); pill(540, 1300, '> 1,000,000 tonnes per second', '#2A33E0', 38, pop(t, l(5) + 1.4)); }
   } else { // Earth's magnetic field and the auroras
-    space(t, 540, 960); const [x, y, r] = [600, 960, 230];
+    spaceS(t, 540, 960); const [x, y, r] = [600, 960, 230];
     for (let i = 0; i < 26; i++) { const R = rng(930 + i), ph = ((t * .45 + R()) % 1), yy = 300 + R() * 1320, xx = lerp(-60, 1140, ph); const dy = yy - y, near = Math.abs(dy) < 520 && xx > x - 560 && xx < x + 100; circle(c, xx, near ? y + Math.sign(dy || 1) * Math.max(Math.abs(dy), 560 - (x - xx) * .4) : yy, 6); c.fillStyle = `rgba(255,220,150,${.8 * Math.sin(ph * Math.PI)})`; c.fill(); }
     c.save(); c.lineWidth = 5; for (let k = 1; k <= 4; k++) { const L = r * (1.3 + k * .5); c.beginPath(); for (let a = -Math.PI * .45; a <= Math.PI * .45; a += .04) { const rr = L * Math.cos(a) * Math.cos(a); c.lineTo(x - rr * Math.cos(a) * (1 - .25), y - rr * Math.sin(a)); } c.strokeStyle = `rgba(120,200,255,${.5 - k * .07})`; c.stroke(); c.beginPath(); for (let a = -Math.PI * .45; a <= Math.PI * .45; a += .04) { const rr = L * Math.cos(a) * Math.cos(a) * 1.8; c.lineTo(x + rr * Math.cos(a), y - rr * Math.sin(a)); } c.stroke(); } c.restore();
     earthR(x, y, r, -60 - t * 3, { lat0: 20 });
@@ -567,25 +579,26 @@ function sunflower(x, y, s, t, a = 0) { c.save(); c.translate(x, y); c.scale(s, 
   c.translate(0, -310); c.rotate(a); for (let i = 0; i < 14; i++) { c.save(); c.rotate(i / 14 * TAU); ellipse(c, 0, -58, 18, 36); c.fillStyle = i % 2 ? '#FFC928' : '#FFD84A'; c.fill(); c.restore(); } circle(c, 0, 0, 40); c.fillStyle = '#6B3A1F'; c.fill(); texFill('#2A1408', .3, .5); c.restore(); }
 function shotEarth(t) {
   const l = i => LT('earth', i), e = SE('earth');
-  if (t < l(2)) { space(t, 540, 1000, { sun: 0 }); sunR(-160, 420, 420, t, { prom: 1 }); earthR(640, 1000, 300, -40 - t * 4, { sun: [-.85, -.5] });
+  if (t < l(2)) { spaceS(t, 540, 1000, { sun: 0 }); sunR(-160, 420, 420, t, { prom: 1 }); earthR(640, 1000, 300, -40 - t * 4, { sun: [-.85, -.5] });
     const k = fin(t, l(0) + .3, .6); c.save(); c.globalAlpha = .18 * k; c.beginPath(); c.moveTo(150, 330); c.lineTo(340, 690); c.lineTo(340, 1310); c.lineTo(120, 760); c.closePath(); c.fillStyle = '#FFF2C0'; c.fill(); c.restore();
     pill(540, 215, 'Less than 1 billionth', '#2A33E0', 46, vis(t, l(0) + .6, l(1))); if (t >= l(1)) { pill(540, 215, '1.5 hours of sunlight', '#FF8F1F', 46, pop(t, l(1) + .3)); pill(540, 330, '= humanity\'s energy for a year', '#2A33E0', 38, pop(t, l(1) + 1.6)); }
-  } else if (t < l(3)) { space(t, 540, 960, { sun: 0 }); sunR(-160, 420, 420, t, {}); earthR(600, 1000, 360, -80 - t * 6, { sun: [-.85, -.5] }); [[400, 820], [720, 1180], [560, 1060]].forEach(([hx, hy], i) => hurricane(hx, hy, 46, -t * 2 - i, pop(t, l(2) + .4 + i * .4)));
+  } else if (t < l(3)) { spaceS(t, 540, 960, { sun: 0 }); sunR(-160, 420, 420, t, {}); earthR(600, 1000, 360, -80 - t * 6, { sun: [-.85, -.5] }); [[400, 820], [720, 1180], [560, 1060]].forEach(([hx, hy], i) => hurricane(hx, hy, 46, -t * 2 - i, pop(t, l(2) + .4 + i * .4)));
     pill(540, 215, 'Weather', '#2A33E0', 50, pop(t, l(2) + .3)); pill(300, 1460, 'Wind', '#18A8E8', 40, pop(t, Wd('earth', /winds/))); pill(540, 1460, 'Rain', '#2A33E0', 40, pop(t, Wd('earth', /rain/))); pill(800, 1460, 'Currents', '#5B2BE8', 40, pop(t, Wd('earth', /currents/)));
-  } else if (t < l(4)) { meadow(t, 0, { mid: gy => { [[180, 1.0], [330, .8], [890, 1.1]].forEach(([fx, s], i) => sunflower(fx, gy(fx) + 40, s, t, t * .1 + i)); const fx = 620;
-      mittsR({ x: fx, y: gy(fx) + 50, s: 620, t, light: -1, arms: { L: .3, R: 2.2 }, eyes: fin(t, Wd('earth', /bite/), .3) > .5 ? 'happy' : 'open', mouth: 'smile', hold: (hx, hy) => { circle(c, hx + .02, hy - .07, .07); c.fillStyle = '#F0264E'; c.fill(); cap(hx + .02, hy - .14, hx + .03, hy - .17, .015, '#6B3A1F'); ellipse(c, hx + .05, hy - .16, .03, .014, -.5); c.fillStyle = '#27A545'; c.fill(); circle(c, hx - .01, hy - .09, .018); c.fillStyle = 'rgba(255,255,255,.5)'; c.fill(); } }); } });
+  } else if (t < l(4)) { screen(() => meadow(t, 0, { mid: gy => { (WIDEF ? [[300, .8], [520, .65], [1480, .85], [1700, .7]] : [[180, 1.0], [330, .8], [890, 1.1]]).forEach(([fx, s], i) => sunflower(fx, gy(fx) + 40, s, t, t * .1 + i)); const fx = WIDEF ? 1000 : 620;
+      mittsR({ x: fx, y: gy(fx) + 50, s: WPs(620), t, light: -1, arms: { L: .3, R: 2.2 }, eyes: fin(t, Wd('earth', /bite/), .3) > .5 ? 'happy' : 'open', mouth: 'smile', hold: (hx, hy) => { circle(c, hx + .02, hy - .07, .07); c.fillStyle = '#F0264E'; c.fill(); cap(hx + .02, hy - .14, hx + .03, hy - .17, .015, '#6B3A1F'); ellipse(c, hx + .05, hy - .16, .03, .014, -.5); c.fillStyle = '#27A545'; c.fill(); circle(c, hx - .01, hy - .09, .018); c.fillStyle = 'rgba(255,255,255,.5)'; c.fill(); } }); } }));
     pill(540, 215, 'Food = stored sunlight', '#FF8F1F', 46, pop(t, Wd('earth', /stored/)));
   } else { // ancient plants, buried, turned into coal and oil
-    fillBg(['#12BDF5', '#6FE8FF']); const g0 = 520;
+    screen(() => { fillBg(['#12BDF5', '#6FE8FF']); const g0 = WIDEF ? 330 : 520, LH = WIDEF ? 150 : 260;
     c.fillStyle = '#35C650'; c.fillRect(0, g0 - 30, W, 60);
-    ['#8A5A3A', '#6E4A30', '#3A2A26', '#5A3A2A', '#2A1E1A'].forEach((col, i) => { c.beginPath(); c.moveTo(-20, g0 + i * 260); for (let x = -20; x <= 1100; x += 60) c.lineTo(x, g0 + i * 260 + Math.sin(x / 150 + i) * 22); c.lineTo(1100, 2000); c.lineTo(-20, 2000); c.closePath(); c.fillStyle = col; c.fill(); });
-    texFill('#000000', .2, 1.2);
-    [[260, 1180], [760, 1240]].forEach(([fx, fy], i) => { c.save(); c.translate(fx, fy); c.rotate(i ? .4 : -.3); cap(0, 60, 0, -160, 10, '#C8B08A'); for (let k = 0; k < 7; k++) { leafR(0, -k * 26 + 40, 70 - k * 6, 18, 1.2, 'rgba(210,190,150,.8)'); leafR(0, -k * 26 + 40, 70 - k * 6, 18, -1.2, 'rgba(210,190,150,.8)'); } c.restore(); });
-    for (let i = 0; i < 12; i++) { const R = rng(1500 + i), x = 140 + R() * 800, y = 1540 + R() * 300; c.beginPath(); c.moveTo(x, y - 30); c.bezierCurveTo(x + 18, y - 8, x + 22, y + 10, x, y + 18); c.bezierCurveTo(x - 22, y + 10, x - 18, y - 8, x, y - 30); c.fillStyle = '#121018'; c.fill(); }
-    meadowSkyline(t, g0); pill(540, 215, 'Coal and oil', '#2A33E0', 50, pop(t, l(4) + .4)); pill(300, 1500, 'Ancient ferns', '#4CD964', 38, pop(t, l(4) + 1.4)); pill(760, 1720, 'Oil', '#5B2BE8', 38, pop(t, l(4) + 2.2));
+    ['#8A5A3A', '#6E4A30', '#3A2A26', '#5A3A2A', '#2A1E1A'].forEach((col, i) => { c.beginPath(); c.moveTo(-20, g0 + i * LH); for (let x = -20; x <= W + 60; x += 60) c.lineTo(x, g0 + i * LH + Math.sin(x / 150 + i) * 18); c.lineTo(W + 60, H + 40); c.lineTo(-20, H + 40); c.closePath(); c.fillStyle = col; c.fill(); });
+    c.save(); c.beginPath(); c.rect(0, g0, W, H); c.clip(); texFill('#000000', .2, 1.2); c.restore();
+    (WIDEF ? [[420, 640], [1300, 700], [880, 560]] : [[260, 1180], [760, 1240]]).forEach(([fx, fy], i) => { c.save(); c.translate(fx, fy); c.rotate(i % 2 ? .4 : -.3); cap(0, 60, 0, -160, 10, '#C8B08A'); for (let k = 0; k < 7; k++) { leafR(0, -k * 26 + 40, 70 - k * 6, 18, 1.2, 'rgba(210,190,150,.8)'); leafR(0, -k * 26 + 40, 70 - k * 6, 18, -1.2, 'rgba(210,190,150,.8)'); } c.restore(); });
+    for (let i = 0; i < 16; i++) { const R = rng(1500 + i), x = 140 + R() * (W - 280), y = (WIDEF ? 860 : 1540) + R() * (WIDEF ? 150 : 300); c.beginPath(); c.moveTo(x, y - 30); c.bezierCurveTo(x + 18, y - 8, x + 22, y + 10, x, y + 18); c.bezierCurveTo(x - 22, y + 10, x - 18, y - 8, x, y - 30); c.fillStyle = '#121018'; c.fill(); }
+    meadowSkyline(t, g0); });
+    pill(540, 215, 'Coal and oil', '#2A33E0', 50, pop(t, l(4) + .4)); pill(300, 1100, 'Ancient ferns', '#4CD964', 38, pop(t, l(4) + 1.4)); pill(760, 1300, 'Oil', '#5B2BE8', 38, pop(t, l(4) + 2.2));
   }
 }
-function meadowSkyline(t, g0) { sunDisc(160, 230, 60, 0, { t }); cloudR(720, 220, .7); [[700, .9], [880, 1.1], [160, 1.0]].forEach(([x, s]) => { cap(x, g0 - 20, x, g0 - 120 * s, 18 * s, '#8A4A1E'); circle(c, x, g0 - 170 * s, 80 * s); c.fillStyle = '#1FA83E'; c.fill(); circle(c, x - 22 * s, g0 - 190 * s, 40 * s); c.fillStyle = '#27B845'; c.fill(); }); blades(t, { y0: g0 + 30, h: 90, n: 20 }); }
+function meadowSkyline(t, g0) { sunDisc(WIDEF ? 260 : 160, WIDEF ? 120 : 230, 60, 0, { t }); cloudR(WIDEF ? 1400 : 720, WIDEF ? 130 : 220, .7); (WIDEF ? [[1500, .8], [1700, 1.0], [260, .9], [420, .7]] : [[700, .9], [880, 1.1], [160, 1.0]]).forEach(([x, s]) => { cap(x, g0 - 20, x, g0 - 120 * s, 18 * s, '#8A4A1E'); circle(c, x, g0 - 170 * s, 80 * s); c.fillStyle = '#1FA83E'; c.fill(); circle(c, x - 22 * s, g0 - 190 * s, 40 * s); c.fillStyle = '#27B845'; c.fill(); }); blades(t, { y0: g0 + 30, h: 90, n: WIDEF ? 30 : 20 }); }
 
 // ---------- fusion: copying the Sun ----------
 function tokamak(x, y, s, t, on) { c.save(); c.translate(x, y); c.scale(s, s);
@@ -594,7 +607,7 @@ function tokamak(x, y, s, t, on) { c.save(); c.translate(x, y); c.scale(s, s);
   if (on > 0) { c.save(); c.globalAlpha = on; c.beginPath(); c.ellipse(0, -8, 300, 112, 0, 0, TAU); c.lineWidth = 40; c.strokeStyle = 'rgba(255,120,220,.85)'; c.shadowColor = '#FF5AD0'; c.shadowBlur = 50; c.stroke(); c.lineWidth = 12; c.strokeStyle = '#FFE0FF'; c.stroke(); c.restore(); }
   ellipse(c, -160, -90, 120, 30, -.2); c.fillStyle = 'rgba(255,255,255,.18)'; c.fill(); c.restore(); }
 function shotFusion(t) {
-  space(t, 540, 960, { sun: 0 });
+  spaceS(t, 540, 960, { sun: 0 });
   const l = i => LT('fusion', i), e = SE('fusion');
   if (t < l(3)) { tokamak(540, 1000, 1.1, t, fin(t, l(0) + .8, .8)); pill(540, 215, 'Fusion reactor', '#2A33E0', 50, pop(t, l(0) + .3));
     const kg = vis(t, l(1) + .6, l(3)); if (kg > .001) { const g = clamp((t - l(1) - .6) / 2); c.save(); c.translate(540, 520); c.scale(kg, kg); gauge(0, 0, 170, g * .97, `${num(150 * g)}M °C`); c.restore(); }
@@ -607,13 +620,13 @@ function shotFusion(t) {
 // ---------- future: brighter, a red giant, a white dwarf ----------
 const PLAN = [[.39, '#B0A8A0', 7], [.72, '#E8C890', 11], [1, '#3A9AF5', 12]];   // Mercury, Venus, Earth: orbit (AU), colour, size (not to scale)
 function shotFuture(t) {
-  space(t, 540, 960, { sun: 0 });
-  const l = i => LT('future', i), e = SE('future'), cx = 540, cy = 960, AU = 380;
+  spaceS(t, 540, 960, { sun: 0 });
+  const l = i => LT('future', i), e = SE('future'), cx = 540, cy = 960, AU = WIDEF ? 640 : 380, SK = WIDEF ? 1.7 : 1;
   const grow = fin(t, l(3) + .6, 3), shrink = fin(t, l(4) + .5, 1.6), age = clamp((t - l(0)) / (l(3) - l(0)));
-  const rSun = t < l(3) ? 40 + age * 6 : lerp(lerp(46, AU * .95, easeIO(grow)), 14, easeIO(shrink)), kk = t < l(3) ? 0 : shrink > 0 ? -shrink : grow;
+  const rSun = t < l(3) ? (40 + age * 6) * SK : lerp(lerp(46 * SK, AU * .95, easeIO(grow)), 14 * SK, easeIO(shrink)), kk = t < l(3) ? 0 : shrink > 0 ? -shrink : grow;
   PLAN.forEach(([au, col, s], i) => { c.beginPath(); c.ellipse(cx, cy, au * AU, au * AU * .3, 0, 0, TAU); c.lineWidth = 3; c.strokeStyle = 'rgba(160,150,255,.3)'; c.stroke(); });
   sunR(cx, cy, rSun, t, { k: kk, prom: rSun > 80 ? 1 : 0 });
-  PLAN.forEach(([au, col, s], i) => { const a = t * (.6 / au) + i * 2, px = cx + Math.cos(a) * au * AU, py = cy + Math.sin(a) * au * AU * .3; if (au * AU < rSun * .95) return; if (i === 2) earthR(px, py, 18, t * 20, { clouds: 0 }); else { circle(c, px, py, s); c.fillStyle = col; c.fill(); } });
+  PLAN.forEach(([au, col, s], i) => { const a = t * (.6 / au) + i * 2, px = cx + Math.cos(a) * au * AU, py = cy + Math.sin(a) * au * AU * .3; if (au * AU < rSun * .95) return; if (i === 2) earthR(px, py, 18 * SK, t * 20, { clouds: 0 }); else { circle(c, px, py, s * SK); c.fillStyle = col; c.fill(); } });
   pill(540, 215, '4.6 billion years old', '#2A33E0', 46, vis(t, l(0) + .3, l(1))); pill(540, 330, 'about halfway', '#FF8F1F', 40, vis(t, l(0) + 1.6, l(1)));
   const kb = vis(t, l(1) + .2, l(3)); if (kb > .001) { c.save(); c.translate(540, 1540); c.scale(kb, kb); gauge(0, 0, 160, .3 + .5 * clamp((t - l(1)) / 2.5), `+${Math.round(10 * clamp((t - l(1)) / 2.5))}% / bn yrs`); c.restore(); }
   if (t >= l(2) && t < l(3)) { pill(540, 215, 'In ~1 billion years', '#2A33E0', 44, pop(t, l(2) + .3)); bubble(760, 760, ['Hot hot hot!'], pop(t, l(2) + 1.6), [-.3, 1]); }
@@ -623,7 +636,7 @@ function shotFuture(t) {
 
 // ---------- stars: a galaxy of fusion reactors ----------
 function shotStars(t) {
-  fillBg(['#050420', '#0E0945', '#2C1070']); starField(t);
+  fillBg(['#050420', '#0E0945', '#2C1070']); screen(() => starField(t));
   const l = i => LT('stars', i), e = SE('stars');
   if (t < l(2)) { c.save(); c.translate(540, 900); c.rotate(t * .03); c.scale(1, .55);
     for (let i = 0; i < 900; i++) { const R = rng(3000 + i), arm = i % 2, d = 30 + R() * 440, a = arm * Math.PI + d / 110 + (R() - .5) * .6; circle(c, Math.cos(a) * d, Math.sin(a) * d, 2 + R() * 3); c.fillStyle = ['#FFFFFF', '#FFD8A0', '#A0C8FF', '#FFB0E0'][i % 4]; c.globalAlpha = .5 + R() * .5; c.fill(); }
@@ -638,13 +651,13 @@ function shotStars(t) {
 function sunscreen(x, y, s, sq) { c.save(); c.translate(x, y); c.scale(s, s); cap(0, 70, 0, -70, 110 - sq * 20, '#FF8F1F'); cap(0, -50, 0, -66, 110 - sq * 20, '#FFC928'); cap(0, -110, 0, -150, 36, '#FFFFFF'); circle(c, 0, 0, 30); c.fillStyle = '#FFE24A'; c.fill(); ellipse(c, -28, 10, 10, 40); c.fillStyle = 'rgba(255,255,255,.4)'; c.fill(); c.restore(); }
 function shotEnd(t) {
   const l = i => LT('end', i), e = SE('end'), a = Math.PI * (1.72 + .02 * clamp((t - S0('end')) / 8));
-  beach(t, a, { towel: true, top: true, mid: (sh, sun) => {
+  screen(() => beach(t, a, { towel: true, top: true, mid: (sh, sun) => {
     const sq = fin(t, l(2) + .6, .3) * (1 - fin(t, l(2) + 1.2, .3)), lotion = fin(t, l(2) + .7, .3);
-    mittsR({ x: 460, y: 1668, s: 740, t, sun, light: 1, arms: { L: .3, R: t >= l(2) ? 2.4 : .4 }, eyes: t >= l(2) ? 'open' : 'shut', mouth: t >= l(2) ? 'flat' : 'smile', look: [.2, -.2],
+    mittsR({ x: WPx(460), y: WPy(1668), s: WPs(740), t, sun, light: 1, arms: { L: .3, R: t >= l(2) ? 2.4 : .4 }, eyes: t >= l(2) ? 'open' : 'shut', mouth: t >= l(2) ? 'flat' : 'smile', look: [.2, -.2],
       hold: t >= l(2) ? (hx, hy) => sunscreen(hx, hy - .1, .0013, sq) : null });
-    if (lotion > 0) { circle(c, 460, 1668 - 740 * .66, 22 * lotion); c.fillStyle = '#FFFFFF'; c.fill(); }
-    if (t < l(2)) shades(460, 1668 - 740 * .71, .62, 0);
-    biscuitR({ x: 880, y: 1668, s: 290, t, sun, flip: -1, wag: 1, tongue: true }); } });
+    if (lotion > 0) { circle(c, WPx(460), WPy(1668) - WPs(740) * .66, 22 * lotion * WPs(1)); c.fillStyle = '#FFFFFF'; c.fill(); }
+    if (t < l(2)) shades(WPx(460), WPy(1668) - WPs(740) * .71, .62 * WPs(1), 0);
+    biscuitR({ x: WPx(880), y: WPy(1668), s: WPs(290), t, sun, flip: -1, wag: 1, tongue: true }); } }));
   if (t >= l(1) && t < l(2)) { const { x: sx, y: sy } = sunXY(a), u = clamp((t - l(1) - .3) / 3); const tx = lerp(sx, 470, u), ty = lerp(sy, 1180, u); photonWave(lerp(sx, 470, Math.max(0, u - .2)), lerp(sy, 1180, Math.max(0, u - .2)), tx, ty, t, '255,240,170', 10, 30, 6, u < 1 ? 1 : 0); }
   pill(540, 215, 'Born in the core', '#FF8F1F', 46, vis(t, l(0) + 1.2, l(1)));
 }
@@ -659,24 +672,26 @@ const SCN = [
   ['magnetic', shotMagnetic, [4, 6], 'push'], ['earth', shotEarth, [2, 3, 4], 'push'], ['fusion', shotFusion, [3, 4], 'iris'], ['future', shotFuture, [], 'push'],
   ['stars', shotStars, [2], 'push'], ['end', shotEnd, [], 'iris']];
 const TD = .5;   // push / fade length
+const onStage = fn => t => { c.save(); c.translate(STX, STY); c.scale(STK, STK); fn(t); c.restore(); };
+SCN.forEach(sc => { sc[1] = onStage(sc[1]); });
 function push(t, t0, A, B, fade) {   // A pushes in past the camera and fades, B settles in from slightly smaller
   const k = ease(clamp((t - t0) / TD));
   if (fade) { A(); c.save(); c.globalAlpha = k; B(); c.restore(); return; }
-  c.save(); c.translate(540, 960); const sb = lerp(.86, 1, k); c.scale(sb, sb); c.translate(-540, -960); B(); c.restore();
-  c.save(); c.globalAlpha = 1 - k; c.translate(540, 960); const sa = 1 + k * 1.4; c.scale(sa, sa); c.translate(-540, -960); A(); c.restore();
+  c.save(); c.translate(CW, CH2); const sb = lerp(.86, 1, k); c.scale(sb, sb); c.translate(-CW, -CH2); B(); c.restore();
+  c.save(); c.globalAlpha = 1 - k; c.translate(CW, CH2); const sa = 1 + k * 1.4; c.scale(sa, sa); c.translate(-CW, -CH2); A(); c.restore();
 }
 function renderFrame(f) {
   const t = f / FPS; resetCtx();
   let i = SCN.findIndex(s => t < S0(s[0]) + SC(s[0]).dur); if (i < 0) i = SCN.length - 1;
   const [id, draw, subs, tr] = SCN[i], s0 = S0(id), nxt = SCN[i + 1];
   // a transition INTO the next scene that starts before this scene ends (iris pops early)
-  if (nxt && nxt[3] === 'iris' && t >= S0(nxt[0]) - .6) { const n0 = S0(nxt[0]); insetGrow(t, { t0: n0 - .6, t1: n0 - .3, t2: n0 + .38, at: [540, 820], under: () => draw(Math.min(t, n0 + .3)), inside: () => nxt[1](t) }); }
-  else if (tr && t < s0 + .4 && tr === 'iris') { const prev = SCN[i - 1]; insetGrow(t, { t0: s0 - .6, t1: s0 - .3, t2: s0 + .38, at: [540, 820], under: () => prev[1](Math.min(t, s0 + .3)), inside: () => draw(t) }); }
+  if (nxt && nxt[3] === 'iris' && t >= S0(nxt[0]) - .6) { const n0 = S0(nxt[0]); insetGrow(t, { t0: n0 - .6, t1: n0 - .3, t2: n0 + .38, at: [SXs(540), SYs(820)], under: () => draw(Math.min(t, n0 + .3)), inside: () => nxt[1](t) }); }
+  else if (tr && t < s0 + .4 && tr === 'iris') { const prev = SCN[i - 1]; insetGrow(t, { t0: s0 - .6, t1: s0 - .3, t2: s0 + .38, at: [SXs(540), SYs(820)], under: () => prev[1](Math.min(t, s0 + .3)), inside: () => draw(t) }); }
   else if (tr && t < s0 + TD && tr !== 'iris') { const prev = SCN[i - 1], A = () => prev[1](t), B = () => draw(t);
     if (tr === 'pan') pan(t, s0, TD + .3, A, B, -1);
     else if (tr === 'sunzoom') { const { x: sx, y: sy } = sunXY(INTRO_SUN + (t - S0('intro')) * .004), k = ease(clamp((t - s0) / TD));
-      shotBig(t, false); c.save(); c.globalAlpha = 1 - k; c.translate(sx, sy); const z = 1 + k * 5; c.scale(z, z); c.translate(-sx, -sy); prev[1](t); c.restore();
-      sunR(lerp(sx, SB[0], k), lerp(sy, SB[1], k), lerp(62, SB[2], k), t, { prom: k > .5 ? 1 : 0, spots: 1 }); }
+      onStage(tt => shotBig(tt, false))(t); c.save(); c.globalAlpha = 1 - k; c.translate(sx, sy); const z = 1 + k * 5; c.scale(z, z); c.translate(-sx, -sy); prev[1](t); c.restore();
+      sunR(lerp(sx, SXs(SB[0]), k), lerp(sy, SYs(SB[1]), k), lerp(WIDEF ? 56 : 62, SB[2] * STK, k), t, { prom: k > .5 ? 1 : 0, spots: 1 }); }
     else push(t, s0, A, B, tr === 'fade'); }
   else { // a sub-shot change inside the scene: the frozen last frame of the old shot pushes away
     const cut = subs.map(j => LT(id, j)).filter(tc => t >= tc && t < tc + TD).pop();

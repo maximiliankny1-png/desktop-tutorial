@@ -1,5 +1,5 @@
 // ---------- core helpers ----------
-const W = 1080, H = 1920, FPS = 30;
+const W = (typeof window !== 'undefined' && window.R3_W) || 1080, H = (typeof window !== 'undefined' && window.R3_H) || 1920, FPS = 30;   // landscape episodes set window.R3_W / R3_H
 const INK = '#221c22';
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
