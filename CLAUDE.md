@@ -53,6 +53,8 @@ Cartoon, **quick but clean transitions**: one simple stage, no hard cuts; scenes
 
 ## Mitts Explains skill (6 Nov 2026)
 
+**HOUSE STYLE = REF 3 (user, 11 Nov: "make the /mitts-explains skill do THIS exactly. Perfect!").** After a frame-by-frame read of a "Let's make the Sun 30% cooler" short, the 11 s Mitts preview `mitts-explains/ref3_whatif/preview_ref3_whatif.mp4` ("What if the Earth spun twice as fast?") was approved. It's now the skill's default: flat vector with no outlines; navy-violet glow scenes alternating with cyan-sky world scenes; a gradient 3D title card carrying the question; pill labels; counting gauges; speech-bubble gags; small shadowed sentence-case captions; zoom-through / inset-circle / wipe / pan transitions (still no plain cuts); a light music bed; the Fable voice. The kit is `.claude/skills/mitts-explains/engine/r3.js`, and `ref3_whatif/` is the template. This overrides the older sunset stage, word-pop outlined captions and "no pill tags" notes below.
+
 **Mitts Explains posting caption (user, 10 Nov):** two lines only: `<hook line> 😨` then `#explained #science #<topic> #learnontiktok #fyp` (e.g. "This is what 3 days without water does to you 😨" / "#explained #science #humanbody #learnontiktok #fyp"). This replaces the Part/vote caption format for this channel.
 
 **Illustrations must be correct (user, 10 Nov):** "cartoon" doesn't mean unrealistic; errors like plate boundaries not rotating with a spinning Earth "scream AI". Real shapes/proportions/positions/motion, things attached to an object move with it, real geo data for globes (see the skill).

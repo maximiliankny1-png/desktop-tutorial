@@ -1,92 +1,68 @@
 ---
 name: mitts-explains
-description: Makes a "Mitts Explains" educational video (vertical 1080x1920) in the user's reference style - a polished flat-vector cartoon explainer where the IMAGES do the explaining, with smooth reference-style transitions between every beat (zoom-throughs, iris reveals, morphs, slides, never a hard cut), full-screen infographic shots that don't always need Mitts, big kinetic hook text, a sunset stage, word-pop captions and the British "Fable" narrator. Use for any Mitts Explains video, explainer with Mitts, or "make it like the reference" educational short.
+description: Makes a "Mitts Explains" educational video (vertical 1080x1920) in the user's approved "Ref 3" style (11 Nov 2026) - a "What if...?" / "Why...?" explainer in polished flat vector with no outlines, deep navy-violet and bright cyan scenes with big soft glows, a gradient 3D title card carrying the question, a new picture on every phrase, solid pill labels, counting gauges, white speech-bubble gags, small sentence-case shadowed captions, smooth reference transitions (zoom-through on the hero object, inset circle that grows into the next scene, wipe, pan), vector Mitts and Biscuit, and the British "Fable" narrator with a light music bed. Use for any Mitts Explains video, explainer with Mitts, or "make it like the reference" educational short.
 ---
 # /mitts-explains
 
-The user's two reference videos (6 Nov 2026) define this format: **Ref A**, a flat-vector "story" explainer (character close-up, hair shattering into pieces, organs marked on the body, a chart building), and **Ref B**, a glossy Kurzgesagt-like space explainer (squished glowing blobs, an inflating universe, pulsing chevrons, a sliding split screen). Frames are in `ref/`. The user wants something "very very similar" to them.
+**House style = Ref 3** (user, 11 Nov 2026: after the 11 s preview *"Amazing. Now make it so that the /mitts-explains skill does THIS exactly. Perfect!"*).
+The approved preview is the worked example: `mitts-survives/mitts-explains/ref3_whatif/` (`preview_ref3_whatif.mp4`, frame-by-frame notes in `REF3_NOTES.md`). Reference frames: `ref/R3_art_1.jpg`, `ref/R3_art_2.jpg`; the preview's stills: `ref/R3_mitts_preview.jpg`. Match these. Older Ref A/B looks (sunset stage, word-pop outlined captions, "no pill tags") are superseded wherever they differ.
 
-## THE RULES (everything the user has asked for, latest wins; read before every episode)
-**Explain through images, with smooth transitions (user, 10 Nov: "add more smooth transitions, really like the videos I sent. Explain through image.")**
-- Every idea gets a picture that SHOWS it: water draining out of a body, a vessel crowding with cells, a brain fogging over, a jug emptying, a calendar flipping, ingredients falling into a jug. Text on screen is only a short label or number; the image carries the meaning.
-- **No rough cuts, ever.** Every change between shots is a transition like the references: `zoom` push-through (old shot pushes in and fades while the new one settles), `iris` (new shot opens as a circle from the point of interest, Ref A morph), `slide` (Ref B split-screen push), or a camera move inside one continuous shot (`camK` eased over >= 0.5 s). Scene changes use the compositor's 0.5 s zoom-through (`TR`), beats inside scenes use `beats()` (0.55 s, `TRB`). Never cut straight from one framing to another, never jump the camera, and when cutting a shorter version don't just delete scenes: re-plan the transitions so every join is smooth (the 2-minute cut that just dropped scenes was rejected as "bad rough cuts").
-- Prefer transformations over replacements: the thing on screen morphs, fills, drains, bursts, inflates or zooms into the next thing, so the eye always follows one object.
-- A new visual beat every 0.5-1.5 s, synced to the words. Nothing static: idle motion, drifting particles, slow camera drift.
-- **Mitts doesn't need to be in every frame.** Mix shots of Mitts (framed BIG) with full-screen infographic shots (`fsFrame`) of the object being explained.
+## THE RULES (latest wins; read before every episode)
+**The Ref 3 look (copy it exactly)**
+- **Flat vector, NO outlines** on anything (backgrounds, props, globe, characters, text). Volume from tone shapes, soft gradients, a white specular oval, and big radial glows behind the hero object.
+- **Scenes:** two families, used alternately. (1) *Space/explainer:* deep navy-violet gradient (`#0C0A44` → `#1B1068` → `#0B0B3A`) with a large purple/magenta glow (`rgba(120,40,220,.6)`) behind the subject, a blue inner glow, drifting specks and 4-point sparkles (`specks()`, `star4()`). (2) *World/story:* bright cyan sky (`#1FC8F2` → `#9EF2FF`), flat white clouds with a pale-blue base, flat blue mountains (`#2E8EE8`), green hills/meadow, dark-green foreground grass blades (`#0E5A3E`/`#137A4A`), a purple blanket/towel accent. Sky can shift day → sunset (`#5A3BC8`/`#FF8A5A`) → night (`#1A1260`) with stars.
+- **Title card = the hook** (no separate title after it): a small cyan→green gradient line on top (e.g. "2× Faster", `gradText(..., ['#3BE4FF','#57F5A8'], 9, '#1E3FC8', 800, k, false)`), the glowing hero object in the middle, and the subject in HUGE yellow→orange→magenta 3D-extruded type below (`gradText('EARTH', 540, 905, 250, ['#FFE84A','#FF8A2A','#F02AC8'], 18, '#5A1AA8')`), overlapping the object's bottom. A Mitts prop interacts with it (his yellow knitted mitten on a mint remote whose LCD changes `1×` → `2×`). The question is voiced over this card; no caption on it.
+- **Labels:** solid rounded pills with white bold Poppins (`pill()`): blue `#2A33E0` for names ("Day length"), orange `#FF8F1F`, purple `#5B2BE8`, magenta `#F01FB8`, red `#F0264E` for values/categories. They pop in (backOut) on their word.
+- **Numbers that change** are shown by an instrument that counts: the semicircle gauge (`gauge()`: red→orange→yellow→white→blue band, navy centre, magenta pointer, big white readout), sliders, thermometers, counters. Count in sync with the narration (e.g. 24 h → 12 h between "single" and "twelve").
+- **Gags:** characters react in white rounded speech bubbles with navy (`#1A1470`) bold text and a tail (`bubble()`): "Night AGAIN?!", "This is fine!", "!?". One small joke per scene is the reference's charm; end the video on a deadpan joke.
+- **Captions:** small, white, sentence case with punctuation, Poppins SemiBold 56 px with a soft dark shadow, at y ≈ 1395, 1-3 words per phrase (`captions(t, from)` in `r3.js`). No box, no outline, no word-pop. Hidden on the title card.
+- **Characters:** vector Mitts (`vMitts()` from `mitts_vector.js`: headband, olive hoodie, knitted yellow mittens) and vector Biscuit (`biscuit()` from `draw.js`), framed big in world scenes, reacting with face swaps (smile → wide eyes + "o" mouth, brows up, looking at the action). Other characters (animals, objects with faces) are round and glossy with big eyes, no outlines.
+- **The Earth** (`earthR()`): real Natural Earth coastlines (orthographic, hemisphere-clipped), green land `#35B44A`, yellow highland/desert glows, white ice and polar caps, shallow-sea halo, blue ocean gradient, a night side away from a fixed Sun, blue glow. It spins west → east.
+
+**Editing (Ref 3)**
+- A new picture on almost every phrase (every 2-4 s), and motion inside every shot: things count, pop, spin, drift, react. Nothing static.
+- **Transitions: only the reference's smooth ones, never a plain cut** (the user's standing "no rough cuts" rule wins over the reference's cuts):
+  - `zoomThrough()` — the old shot scales up past the camera and fades while the hero object glides into its new size/place (title → globe close-up).
+  - `insetGrow()` — a circle window pops up showing the next shot zoomed in, then grows to fill the frame (globe → Mitts's garden; frog → atom in the reference).
+  - `wipe()` — a white line sweeps across for before/after of the same thing (yellow Sun → orange Sun).
+  - `pan()` — one continuous vertical camera move between stacked scenes (ocean → ice above it).
+  - Inside a scene, change things by transformation (sky darkens, Sun races, counter counts) rather than replacing the shot.
+- Escalation: premise → first effect → why → bigger effect → biggest effect → deadpan joke that loops to the opening image.
+
+**Narration (Ref 3 delivery, our voice)**
+- Calm, dry, matter-of-fact, ~2.7 words/s, short sentences, no hype; the joke is delivered flat.
+- **Hook: ask the question** (user, 11 Nov): "What if the Earth spun twice as fast?", "Why do earthquakes happen?". Voiced over the title card.
+- Voice: British **Fable** narrator: Chatterbox cloned from `dead-city/source/voices/british_ref.wav`, uniform warm read (`calm_style`: exaggeration .6, cfg .4) with a -1 semitone resample (see `ref3_whatif/build_audio.py`). **Keep that tonality**; the per-line `STYLES` re-voice was rejected. No line under ~20 characters. Facts must be true.
+- Sound: a light, bright music bed under everything (soft pad + plucky arpeggio, ducked under the voice), whooshes on transitions, bloops on label pops, ticks while a gauge counts, a click when a button is pressed.
 
 **Get the illustrations RIGHT (user, 10 Nov: "minor errors like these scream AI!!")**
-- Cartoon style is not an excuse to be unrealistic. Draw real things correctly: real shapes, real proportions, real positions, real motion.
-- Things that belong together move together: if the Earth spins, its coastlines AND its plate boundaries AND any markers on it rotate on the same projection (ep2: plates were drawn fixed on a spinning globe; rejected). Arrows sit ON the object they describe and follow it.
-- Use real data where it exists: the globe uses real coastlines (Natural Earth 110m) and real plate boundaries (PB2002) in an orthographic projection with hemisphere clipping (`ep2_earthquakes/geo.js`, `earth()`/`ortho()`/`earthPt()` in its shots.js). Cutaways are to scale (Earth: crust thin, outer core ~55%, inner core ~19% of the radius). Places sit at their real coordinates (Japan at 138E 36N).
-- Before rendering, check every diagram for physical sense: directions of motion, what's attached to what, scale, what should rotate/move with what, nothing floating or sliding that shouldn't.
+- Cartoon is not an excuse to be unrealistic: real shapes, proportions, positions and motion. Things attached to an object move with it (coastlines, markers and boundaries rotate with the globe). Light comes from where the Sun is; the night side faces away; the Sun sets behind the hills, not mid-air.
+- Use real data where it exists (Natural Earth coastlines `ep2_earthquakes/geo.js`, PB2002 plates, real coordinates). Cutaways to scale.
 
-**FILL THE FRAME. No shapes floating on empty space (user, 11 Nov: "your biggest issue is that you leave a lot of empty space in frames")**
-- The globe shots in ep2 were right: one rich, detailed object fills the frame, lit, textured, in a real setting. The friction/"stuck" shots were wrong: two flat brown blocks and arrows on an empty navy background.
-- Every diagram lives in a real, detailed SCENE instead of a void. Show where the thing actually is: a fault is a cliff/canyon cross-section with layered rock strata, soil and grass on top, a fence or road crossing it, roots, pebbles, a house or tree on the surface; a blood vessel sits inside an arm with skin and muscle around it; a kidney sits in a body cross-section.
-- The subject fills roughly 70-90% of the frame (bleed off the edges if needed); no big empty bands top or bottom except the caption band. If a shot looks sparse, zoom in, add the surroundings, add depth layers (foreground, midground, background), texture (strata, cracks, grain, highlights), atmosphere (dust, particles, light, glow).
-- Flat primitives (plain rectangles, plain circles) are only building blocks: always add the details that make them read as the real thing (rock strata and fractures on a plate, ridges on a fingernail, rim/handles/steam on a pot).
-- Before rendering, look at each still and ask "is anything here just a shape on empty space?" If yes, build the scene around it.
+**FILL THE FRAME (user, 11 Nov)**
+- No shapes floating on empty space. The hero object is big (globe r ≈ 330 in close-ups), sits in a real scene with depth layers (sky, far mountains, hills, ground, foreground grass) or in a glowing space backdrop with specks, sparkles and the Sun. If a frame looks sparse, add surroundings, clouds, glows, particles.
 
-**Look**
-- **Art:** NOT the stick figure. Flat-vector Mitts with a real body and face (`mitts_vector.js`, Ref A construction), Ref B polish (gradients, glossy highlights, soft glow, sparkles). No black ink outlines; thin outlines in a darker shade of the fill.
-- **Stage:** the **sunset** theme (`window.THEME = "sunset"` in the episode's index.html; others: space, cream, sky, ocean, mint). Rejected: the very pale white stage.
-- **Ground:** solid (opaque slab, lit top edge, pebbles), never see-through.
-- **Mitts:** smooth rounded hair (no spikes), knitted yellow mittens (ribbed cuff, palm, thumb) that stay yellow above the water fill, hands never over his face. Biscuit as a chubby glossy mascot with the red collar and gold B tag.
-- **No AI-looking pop-ups:** no watermark/pill tag, no white cards with shadows, no chips. Labels are plain bold text in light palette colours; a thin red pointer with a red ring marker; big coloured numbers; the tip is a small ochre TIP tab on the left edge; the body-water meter is a drop plus a big %.
-- **Captions:** bold word-pop (1-3 words, lowercase Poppins Bold, white, black outline, pop-in). Rejected: dark subtitle boxes. Hide them while big kinetic hook text is on screen (`window.NO_CAPS`).
+**Topics:** NOT a survival channel: science, space, the body, tech, money, history, how things work, "what if". Never reference Mitts Survives story episodes.
 
-**Topics (user, 10 Nov): NOT a survival channel.** Mitts explains all sorts of things: science, space, the human body, tech, money, history, everyday "how does X work" and "what happens if". Don't frame episodes around survival; the tip at the end is a useful takeaway, not a survival tip. Captions/hashtags follow the topic (e.g. #explained #science #learnontiktok #fyp), never #survivaltips by default.
-
-**Posting caption (user, 10 Nov): exactly this format, nothing else** (no episode number, no question, no "|" parts):
+**Posting caption (user, 10 Nov), exactly:**
 ```
-<hook line> 😨
+<the question> 😨
 #explained #science #<topic tag> #learnontiktok #fyp
 ```
-e.g. `This is what 3 days without water does to you 😨` / `#explained #science #humanbody #learnontiktok #fyp`.
 
-**Structure**
-- **Hook (0-3 s): just ask the question the video is about** (user, 11 Nov: "I don't want these 'good' hooks you make, just ask the question the video is about"): e.g. "Why do earthquakes happen?", "What happens when you're dehydrated?". No dramatic claims or teasers. Show it in big kinetic type word by word over a strong image of the topic.
-- **Title screen:** the user wants one, after the hook, short (~2.7 s) and animated, never a static card (ep1: the word DEHYDRATION full of water drains dry and drips out of its letters, "what really happens in" above, "Mitts explains" below). The first, static title card was disliked.
-- **Length:** the user prefers ~2 min or the full-length version (ep1 full = 2:48) over a 60-75 s cut.
-- Escalation with a payoff that answers the hook; a retention widget (body-water % counting down); one real tip; end on a strong line (loop-friendly).
-- **Never reference Mitts Survives story episodes** (no cave, Theo, etc.). Mitts's backstory line is fine.
+**Length:** the user prefers ~2 min (or full length) for real episodes; previews/tests as asked (the approved preview is 11 s).
 
-**Voice**
-- British **Fable** narrator: Chatterbox cloned from `dead-city/source/voices/british_ref.wav`, the first video's uniform warm read (`calm_style`: exaggeration .6, cfg .4) with a -1 semitone resample. **Keep that tonality.** The user rejected the per-line `STYLES` re-voice ("tonality is worse"). New lines are voiced with the same settings so they match the old takes; reuse cached takes where the text is unchanged.
-- No line under ~20 characters (Chatterbox garbles them). Short gaps. Facts must be true.
-
-## ART BIBLE (frame-by-frame read of both references, 6 Nov 2026)
-### Ref A: flat vector "story" style (character art)
-- **No outlines at all.** Every shape is a flat fill. Volume comes from 1-2 extra tone shapes, never from strokes: a darker crescent on one side of the head (top/left), darker ears with an even darker inner ear, a darker neck, a darker shirt side-panel. No gradients on characters.
-- **Proportions:** big, slightly egg-shaped head (~1/4 of full height), short wide neck, rounded-trapezoid torso with soft shoulders, tapered noodle arms with blob hands (a mitten blob + a thumb blob; perfect for Mitts's mittens), short tapered legs. Front-facing and symmetric for talking shots; the close-up crops at the collarbones.
-- **Face:** eyes are either plain dark plum circles (neutral) or white almond whites with a big plum iris and no highlight (emotional), with a lid shape cutting across the top; violet/magenta "bags" under the eyes for tired; thick rounded-bar eyebrows in a lighter tint of the skin (or hair colour); nose = a small darker rounded blob; mouth = a dark maroon rounded shape with a light-pink tongue/teeth bar inside. Expressions change by swapping these shapes (brows tilt, lids drop, mouth opens).
-- **Hair/beard:** one solid deep navy-indigo shape with a few spiky clumps; it shatters into **rounded capsule shards** (2 tones: navy + purple) that fly out and fall.
-- **Palette (sampled):** background cream `#FFF8C0`; skin hot pink `#F55889` with shade `#C95C84` and deep `#882E77`; hair `#190A6E`; shirt mint `#60C1AA` / `#80CCC2` with a darker teal panel; side character cyan `#1CADE9` + royal blue + orange beak; diagram body purple `#411B85` with a glowing magenta rim `#C21FD0`; accent ochre `#D9930F` (year flag); red `#E0201C` only for pointers and rings.
-- **"Diagram mode":** when explaining the body, the whole character recolours to one purple and gets a 6-8 px glowing magenta rim line (the ONLY outline in Ref A). Organs/points = red ring + black centre + thin black outer ring. A thin straight red line draws from the point to a chart. Charts are stacked dark-maroon/indigo blocks with thin light borders and Roman numerals; a small purple bold title above ("Testicular Cancer"); a coloured flag tag on the left edge ("2018").
-
-### Ref B: glossy space-explainer style (polish, objects, backgrounds)
-- **Outlines are thin and COLOURED**, a darker or more saturated version of the fill (orange rim on the yellow blob, light-lavender rim on purple asteroids), never black ink.
-- **Shading:** a base fill + a soft darker tone on the shadow side + **white/pale specular ovals** on glossy things (big soft highlight upper-left, small dot highlight, rim light on the edge). Asteroids: purple base, lighter rim highlight, crater circles in a darker tone with a light lip.
-- **Light:** radial glows behind every hero object (bloom), glowing neon rings (orange-white accretion ring with dashed streaks), neon magenta outlines with outer glow on the "important" object, **4-point sparkle stars** and dust specks scattered across dark backgrounds, small cyan/blue points of light.
-- **Backgrounds:** deep space = near-black purple `#02001A`-`#140031` with large soft purple glows `#4A0072`/`#630089`; interior = flat muted teal panels `#8AC0D8`/`#005691`/`#09437B` with simple framed posters (thin line drawings). Backdrops have no outlines and low contrast so the subject pops.
-- **Mascot:** a chubby rounded blue character (rounded-rect body, lighter-blue highlight panels, big white oval eyes without pupils, yellow beak, navy scarf) that interacts physically with big props (squeezing, pumping, pushing).
-- **Graphic devices:** glowing chevron arrows (`>>>`, white core + magenta glow) for forces; a split screen with a thin vertical divider and small rounded label chips at the bottom ("Pushing Out" / "Pushing In").
-
-
-## Engine (`engine/`; 2D canvas rendered by `mitts-survives/dead-city/source/render.js` with Playwright)
-- `mitts_vector.js`: `vMitts(ctx, {x, y, s, t, pose: {L: [shoulder, elbow], R: [...]}, face, diagram, prop, mitOnly})` front-view Mitts; `diagram: 1` = Ref A purple diagram mode with a hot-pink rim; `organDot()` red ring markers.
-- `draw.js`: `studio()` themed stage + solid `GROUND`; `mitts()` (talks while words play, blinks; maps old pose names to vector poses `P.*`), `mittsW()` (water level inside him), `biscuit()` (vector), props (`drop`, `glossyDrop`, `jug`, `heart`, `kidney`, `brain`, `vessel`, `thermo`, `peeChart`, `pot`, `sunIcon`, `fog`, `sugarCube`, `shaker`, `bottleProp`), effects (`burstDrops`, `pointer`, `glow`, `sparkle`, `chevrons`, `splitPanel`), camera (`camAt`, `camK` in shots, `toScr`, `ui()`), and **transitions**: `beats(ctx, lt, t, S, [[start, drawFn, 'zoom'|'iris'|'slide', x, y], ...])` + `fsFrame(ctx, lt, t, draw)` for full-screen infographic shots.
-- `comp.js`: scenes from `timeline.js`, 0.5 s zoom-through between scenes, word-pop captions, HUD (`METER(t)` widget, TIP tab, `TIP_END`, `NO_CAPS`).
-- `make.sh` (render in 4 chunks + loudnorm), `stills.sh` (contact sheet), `fake_tl.py` (timeline before the voice exists). Themes preview: render stills with `index.html?theme=NAME`.
+## Engine
+- `engine/r3.js` — the Ref 3 kit (load after `lib.js`, `timeline.js`, `geo.js`, `mitts_vector.js`, `draw.js`; then the episode's `shots.js` defines `renderFrame(f)`):
+  canvas `c`; timing `SC/S0/SE/WT(id, /word/)`, `pop()`, `fin()`; backgrounds `fillBg()`, `radial()`, `specks()`, `star4()`; `earthR(x, y, r, lon0, {sun})`; `pill()`, `bubble()`, `gradText()`, `gauge()`; `captions(t, from)`; transitions `zoomThrough()`, `insetGrow()`, `wipe()`, `pan()`; `resetCtx()`; exports `TOTAL_FRAMES`, `grab()`.
+- `engine/fonts/` — Poppins 500/600/800 (700 comes from `dead-city/source/engine/fonts/Poppins-Bold.ttf`). `window.READY` waits for them.
+- `mitts_vector.js` (`vMitts(ctx, {x, y, s, t, pose: {L: [shoulder, elbow], R: [...]}, face: {eyes, mouth, brows, look}, prop})`), `draw.js` (`biscuit()`, `glow()`, `sparkle()` and older props).
+- Render with `mitts-survives/dead-city/source/render.js` via `engine/make.sh` (`WORKERS=4 bash <skill>/engine/make.sh out.mp4`, adds loudnorm), stills with `node ../../dead-city/source/render.js stills 1.2,3.6,...`.
+- `comp.js`, `style_test.*`, the sunset `studio()` and word-pop captions are the old Ref A/B pipeline (ep1, ep2); don't use them for new episodes.
 
 ## Making an episode
-1. Copy `mitts-survives/mitts-explains/ep1_dehydration/` (index.html, build_audio.py, shots.js) to `epN_<topic>/`. Ep1 is the worked example (full length); `ep1_2min/` and `ep1_short/` are shorter cuts.
-2. Script `SCENES` in build_audio.py: hook, title (`dict(id="title", min=2.7, vo=[])`), 6-10 explanation scenes of 3-5 lines, a fix/tip scene, outro. Start the voice early in the background: `VO_ONLY=1 python3 build_audio.py` (~1 min per line on CPU). Install once: `pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu`, then `pip install chatterbox-tts faster-whisper`.
-3. Shots: for each scene plan the IMAGES first (what object shows the idea, how it transforms), then the transitions between them; build Mitts shots with `camK` + `mitts()`/`mittsW()` and full-screen shots with `fsFrame`, joined with `beats()`. Labels in screen space after `ui(ctx)`; time pops to words with `Wt(S, /word/)` and lines with `Lt(S, i)`.
-4. Check stills (`bash engine/stills.sh`) and transition frames: no hard cuts, nothing over the caption band (y 1250-1420) or the HUD (y < 200), nothing cut off at the edges, Mitts and labels readable on the sunset stage.
-5. `python3 build_audio.py`, `WORKERS=4 bash engine/make.sh out.mp4`, transcribe the audio with faster-whisper, check a few frames of the final file, send with `SendUserFile` + caption.
-
-## Taste
-- One subject at a time, framed big; each element arrives on its word and leaves when its idea is done.
-- Clean motion: ease-out / backOut, transitions 0.45-0.6 s; no blur smears, no shake, no flashes.
-- Rounded shapes; no tiny glitchy bits (sparkles and dust are the references' texture and are fine).
+1. Copy `mitts-survives/mitts-explains/ref3_whatif/` to `epN_<topic>/` (index.html, build_audio.py, shots.js, .gitignore). Keep the `index.html` script order.
+2. Script `SCENES` in `build_audio.py`: `hook` (the question, over the title card, `min` ≈ 2.9 s), then explanation scenes of 1-4 lines, escalating, ending on a deadpan joke. Install once: `pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu`, then `pip install chatterbox-tts faster-whisper soundfile librosa scipy`. Start voicing early in the background: `python3 build_audio.py`; until it's done, `python3 <skill>/engine/fake_tl.py` gives a rough timeline for stills.
+3. Plan each scene's PICTURE first (what object shows the idea, which scene family, which instrument counts, which gag), then the transition into the next one (zoom-through on a shared hero object, inset circle, wipe, pan). Write one `shotX(t)` per scene and join them in `renderFrame` with the `r3.js` transitions; time pops to words with `WT()`.
+4. Check stills (contact sheet) and frames around every transition: no plain cuts, nothing static, frame filled, nothing important under the caption (y ≈ 1350-1440), proportions and physics right, no outlines.
+5. Full build: `python3 build_audio.py`, `WORKERS=4 bash <skill>/engine/make.sh out.mp4`, transcribe the audio with faster-whisper (pass decoded samples), look at a few final frames, send with `SendUserFile` + the posting caption. Commit (build leftovers are git-ignored).
