@@ -9,4 +9,6 @@ for p in "${pids[@]}"; do wait "$p"; done
 for ((w = 0; w < WORKERS; w++)); do echo "file '$PWD/seg/c$w.mp4'"; done > seg/list.txt
 ffmpeg -v error -y -f concat -safe 0 -i seg/list.txt -c copy seg/silent.mp4
 ffmpeg -v error -y -i seg/silent.mp4 -i audio.wav -map 0:v -map 1:a -c:v copy -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart "$OUT"
+# the detail pass's film grain makes the stream very large (ep4: 269 MB for 90 s); CRF=25 re-encodes the result (ep4: 32 MB)
+if [ -n "${CRF:-}" ]; then ffmpeg -v error -y -i "$OUT" -c:v libx264 -preset slow -crf "$CRF" -pix_fmt yuv420p -c:a copy -movflags +faststart seg/crf.mp4 && mv seg/crf.mp4 "$OUT"; fi
 echo "done: $OUT"
