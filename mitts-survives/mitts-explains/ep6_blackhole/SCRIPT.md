@@ -17,11 +17,42 @@ When a giant star runs out of fuel, its core can collapse under its own gravity,
 The gravity becomes so strong that, past a certain point, not even light can escape.
 That point of no return is called the event horizon. It isn't a surface. It's just a line in space you can't come back from.
 
+## Not a cosmic vacuum cleaner
+There's a common myth that black holes suck everything in, like a giant vacuum cleaner.
+They don't. From far away, a black hole's gravity is no stronger than any other object with the same mass.
+You only get into trouble if you get very close.
+Most things that orbit a black hole will just keep orbiting it, the same way the Earth orbits the Sun.
+
+## The near miss
+Not every dead star becomes a black hole. If the collapsing core isn't heavy enough, it stops just short, as a neutron star.
+A neutron star packs more mass than the Sun into a ball about the size of a city.
+A single teaspoon of it would weigh billions of tonnes.
+A black hole is what happens when even that isn't enough to stop the collapse.
+
 ## How small
 To turn the Sun into a black hole, you'd have to squeeze it into a ball only about six kilometres across.
 For the Earth, you'd need to crush it down to the size of a marble, less than two centimetres wide.
 In 2019, astronomers took the first ever picture of a black hole, a glowing ring of hot gas around a dark shadow.
 And in 2022, they photographed the one at the centre of our own galaxy, Sagittarius A star.
+
+## The first one
+The first object widely accepted as a black hole was found in the early 1970s, a strong source of X rays called Cygnus X one.
+It's a black hole about twenty times the mass of the Sun, slowly eating gas from a giant blue companion star.
+Stephen Hawking even made a bet that it was not a black hole. He lost, and happily paid up.
+
+## Three kinds
+Black holes come in different sizes.
+Stellar black holes form when giant stars die. They weigh a few times to a few dozen times as much as the Sun.
+Supermassive black holes sit at the centres of galaxies, including ours. They can weigh millions, or even billions of Suns.
+And in between, there seem to be rarer, medium sized ones. How the biggest ones grew so huge, so early in the universe, is still one of the great mysteries in astronomy.
+
+## How do we find something invisible?
+If a black hole gives off no light, how do we even know they're there?
+One way is to watch what's around them. At the centre of our galaxy, astronomers tracked stars whipping around an invisible object for decades.
+Some of those stars reach speeds of thousands of kilometres per second. Only something incredibly heavy and incredibly small could swing them around like that.
+That work won a Nobel Prize in 2020.
+Another way is to listen. In 2015, detectors called LIGO picked up tiny ripples in space itself, made by two black holes crashing together more than a billion light years away.
+Those ripples stretched and squeezed the Earth by less than the width of a proton. And we measured it.
 
 ## The journey begins
 So let's drop Mitts into one. First, a small black hole, about ten times the mass of the Sun.
@@ -67,6 +98,24 @@ The black hole's gravity bends light around it, so the sky behind it gets warped
 Many black holes are wrapped in a glowing disc of gas, spiralling in at a good fraction of the speed of light, heated to millions of degrees.
 Those discs are some of the brightest things in the universe, even though the black hole itself is completely dark.
 
+## Jets
+Some black holes don't just swallow matter. They also throw it out.
+As gas spirals in, twisted magnetic fields can launch two narrow jets out of the poles, at nearly the speed of light.
+Some of these jets stretch for thousands of light years, longer than entire galaxies.
+So the darkest objects in the universe can power some of its brightest light shows.
+
+## Hovering near the edge
+Now imagine Mitts doesn't fall in, but hovers just outside the event horizon with a very powerful rocket.
+Because time runs slower close to a black hole, a few hours for him could be years for Biscuit back home.
+It's a real effect. Even on Earth, clocks on mountain tops tick slightly faster than clocks at sea level.
+GPS satellites have to correct for it every day, or your phone's map would drift off by kilometres.
+
+## Where does everything go?
+There's an even stranger problem. Physics says information can never truly be destroyed.
+But a black hole seems to swallow everything, Mitts included, and then slowly evaporate away.
+So where did all the information about Mitts go? Physicists call this the black hole information paradox.
+Some of the smartest people alive have argued about it for fifty years, and it's still not completely solved.
+
 ## Do black holes last forever?
 In the 1970s, Stephen Hawking realised that black holes should slowly leak a faint glow, now called Hawking radiation.
 Over unimaginably long times, they lose mass and shrink.
@@ -78,6 +127,16 @@ So, should we worry about falling into one?
 The nearest black hole we know of is more than fifteen hundred light years away. That's about fifteen thousand trillion kilometres.
 And if the Sun were magically replaced by a black hole with the same mass, the Earth would keep orbiting exactly as it does now.
 It would just be very dark, and very cold.
+
+## The biggest of them all
+The biggest black holes we know of are almost impossible to imagine.
+Some weigh tens of billions of Suns, and their event horizons would be larger than our entire solar system.
+Inside one of those, Mitts could fall for hours, maybe even days, before reaching the centre.
+
+## Could we make one on Earth?
+When the Large Hadron Collider in Switzerland switched on, some people worried it might create a black hole that would swallow the Earth.
+It can't. Cosmic rays from space have been hitting our atmosphere with far more energy for billions of years, and the Earth is still here.
+Even if a tiny black hole did form, it would be so small that it would evaporate almost instantly.
 
 ## Ending
 So that's what happens when you fall into a black hole. You get stretched, slowed down, and stuck in time, all at once.
