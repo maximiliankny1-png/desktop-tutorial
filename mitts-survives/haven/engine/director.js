@@ -17,7 +17,10 @@ const clockMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 +
 const SETSEQ = {}; // per scene: [{t, set}]
 // ---------- 1. cast simulation: piecewise segments per character ----------
 const SPEED = { walk: .95, run: 2.0, push: .8 };   // body heights per second
-function posAt(g, t) { return g.moving ? lerp(g.x0, g.x1, clamp((t - g.t0) / (g.t1 - g.t0))) : g.x1; }
+// travel eases in and out (trapezoid speed: ~0.3 s to get going and to stop); walk phase follows the distance, so feet never slide
+function travel(g, t) { const D = g.t1 - g.t0, tau = clamp(t - g.t0, 0, D), a = Math.min(.32, D * .3), v = 1 / (D - a);
+  return tau < a ? .5 * v * tau * tau / a : tau < D - a ? v * (tau - a / 2) : 1 - .5 * v * (D - tau) * (D - tau) / a; }
+function posAt(g, t) { return g.moving ? lerp(g.x0, g.x1, travel(g, t)) : g.x1; }
 function simulate() {
   SC.forEach((S, si) => {
     S.chars = {}; S.setSeq = [{ t: S.start, set: S.set }]; let cur = S.set;
@@ -71,15 +74,25 @@ function mark(S, re) { const L = S.lines.find(l => re.test(l.t)); return L ? L.s
 function charState(si, id, t) {
   const S = SC[si], a = S.chars[id]; if (!a) return null; let g = a[0];
   for (const q of a) if (t >= q.t0) g = q; else break;
-  const moving = !!g.moving && t < g.t1, k = moving ? clamp((t - g.t0) / (g.t1 - g.t0)) : 1, x = lerp(g.x0, g.x1, k);
+  const moving = !!g.moving && t < g.t1, k = moving ? travel(g, t) : 1, x = lerp(g.x0, g.x1, k);
   let pose = moving ? g.pose : (g.pose === 'walk' || g.pose === 'run' ? 'stand' : g.pose), flip = moving || g.pose === 'push' ? g.flip : faceAt(S, id, t, g.flip);
   const set = setAt(S, t), sz = id === 'B' ? SZ.B : SZ[id], dist = Math.abs(x - g.x0), stride = (pose === 'run' ? 1.4 : id === 'B' ? .55 : .8) * sz;
   let ph = 0.3 + (moving ? dist / stride * Math.PI * 2 : 0); if (g.still || pose === 'push') ph = moving ? ph : 0.5;
   const so = SETS[set] || SETS.street, y = so.ground(x, pose);
   const seat = pose === 'sit' && so.seat ? so.seat(x) / sz : 0, bed = pose === 'sit' && so.bed ? so.bed(x) : false;
-  return { id, x, y, pose, flip, ph, moving, set, s: sz, seat, bed };
+  // blend from the previous pose for 0.4 s (sit <-> stand, walk -> stop, crouch, point...)
+  let from = null, blend = 1, fromPh = null, fromSeat = null; const gi = a.indexOf(g), pg = gi > 0 ? a[gi - 1] : null;
+  if (pg && t - g.t0 < .4 && pg.pose !== 'off' && g.pose !== 'off') {
+    const pp = pg.moving ? pg.pose : (pg.pose === 'walk' || pg.pose === 'run' ? 'stand' : pg.pose), np = moving ? g.pose : pose;
+    if (pp !== np && pp !== 'lie' && np !== 'lie') { from = pp; blend = clamp((t - g.t0) / .4);
+      if (pg.moving) { const st = (pp === 'run' ? 1.4 : id === 'B' ? .55 : .8) * sz; fromPh = .3 + Math.abs(pg.x1 - pg.x0) / st * Math.PI * 2; }
+      const pso = SETS[set] || SETS.street; fromSeat = pp === 'sit' && pso.seat ? pso.seat(pg.x1) / sz : 0; } }
+  // turning takes 0.2 s
+  let turn = null; if (g.pose !== 'off') for (let d = 1; d <= 6; d++) { const tp = t - d / 30; if (tp < S.start) break; const gp = (() => { let q = a[0]; for (const z of a) if (tp >= z.t0) q = z; else break; return q; })();
+    const fp = (!!gp.moving && tp < gp.t1) || gp.pose === 'push' ? gp.flip : faceAt(S, id, tp, gp.flip); if (fp !== flip) { turn = (d - 1) / 6; break; } }
+  return { id, x, y, pose, flip, ph, moving, set, s: sz, seat, bed, from, blend, fromPh, fromSeat, turn };
 }
-function charStateRaw(si, id, t) { const S = SC[si], a = S.chars[id]; if (!a) return null; let g = a[0]; for (const q of a) if (t >= q.t0) g = q; else break; const moving = !!g.moving && t < g.t1; return { x: lerp(g.x0, g.x1, moving ? clamp((t - g.t0) / (g.t1 - g.t0)) : 1), off: g.pose === 'off' && !moving }; }
+function charStateRaw(si, id, t) { const S = SC[si], a = S.chars[id]; if (!a) return null; let g = a[0]; for (const q of a) if (t >= q.t0) g = q; else break; const moving = !!g.moving && t < g.t1; return { x: lerp(g.x0, g.x1, moving ? travel(g, t) : 1), off: g.pose === 'off' && !moving }; }
 // who the speaker of line L is talking to: whoever spoke the line before or after (if present), else the nearest person (never the dog)
 function listenerOf(si, L, t) {
   const S = SC[si], sp = SPEAKER[L.w]; if (!sp) return null; const me = charStateRaw(si, sp, t); if (!me) return null;
@@ -188,13 +201,13 @@ function drawChars(c, sh, t, cam) {
     const extras = extrasFor(sh, S, set, t);
     for (const e of extras.behind) paleFig(c, e);
     for (const q of list) {
-      const talk = L && SPEAKER[L.w] === q.id ? (() => { const w = L.words.find(w => t >= w.s - .03 && t <= w.e + .05); return w ? .45 + .55 * Math.abs(Math.sin(t * 21)) : 0; })() : 0;
+      const talk = L && SPEAKER[L.w] === q.id ? talkAt(L, t) : 0;
       const face = faceFor(S, L, q, t);
-      if (q.id === 'B') { biscuit(c, { x: q.x, y: q.y, s: q.s, t, pose: q.pose === 'push' ? 'walk' : q.pose, flip: q.flip, wag: q.pose === 'stand' || q.pose === 'sit' ? 8 : 14, eye: L && L.mood === 'panic' ? 'wide' : '' }); continue; }
+      if (q.id === 'B') { biscuit(c, { turn: q.turn, x: q.x, y: q.y, s: q.s, t, pose: q.pose === 'push' ? 'walk' : q.pose, flip: q.flip, wag: q.pose === 'stand' || q.pose === 'sit' ? 8 : 14, eye: L && L.mood === 'panic' ? 'wide' : '' }); continue; }
       const sick = q.id === 'T' && sickAt(S);
       const pose = q.pose === 'push' ? 'push' : q.pose;
       const reach = reachFor(S, set, q, t);
-      human(c, { reach, kind: KIND[q.id], id: q.id, x: q.x, y: q.y, s: q.s, t, pose, flip: q.flip, ph: q.ph, talk, face, sick, sleep: q.pose === 'lie' && q.id === 'T', pack: q.id === 'M' && packAt(S, t), cane: q.id === 'O', torn: q.id === 'O' && tornAt(sh.si, t), slump: q.pose === 'sit' && q.id === 'T' && sick && !q.bed, seat: q.seat, bed: q.bed,
+      human(c, { from: q.from, blend: q.blend, fromPh: q.fromPh, fromSeat: q.fromSeat, turn: q.turn, reach, kind: KIND[q.id], id: q.id, x: q.x, y: q.y, s: q.s, t, pose, flip: q.flip, ph: q.ph, talk, face, sick, sleep: q.pose === 'lie' && q.id === 'T', pack: q.id === 'M' && packAt(S, t), cane: q.id === 'O', torn: q.id === 'O' && tornAt(sh.si, t), slump: q.pose === 'sit' && q.id === 'T' && sick && !q.bed, seat: q.seat, bed: q.bed,
         cloth: q.id === 'T' && set === 'infirmary' && ['gen', 'dusk'].includes(S.id), prop: q.id === 'M' && q.pose === 'hammer' ? wrench : q.id === 'T' && S.id === 'dusk' && q.pose === 'sit' ? soup : q.id === 'O' && q.pose === 'pour' ? bottle : null });
       if (q.pose === 'push') cartW(c, q.x, q.y, q.s, q.flip, cartCans(S, t), q.ph);
       else if (q.id === 'O' && (set === 'depot' || set === 'stadium')) { const pk = parkedCart(sh.si, t); if (pk) cartW(c, pk.x, q.y, q.s, pk.flip, cartCans(S, t), .5); }
@@ -360,3 +373,10 @@ function renderFrame(f) {
 function drawSplash(c, p, name, dur) { const k = bo(p / .4), out = clamp((dur - p) / .3); c.save(); c.setTransform(SS, 0, 0, SS, 0, 0); c.fillStyle = `rgba(6,8,18,${.55 * Math.min(clamp(p / .3), out)})`; c.fillRect(0, 0, W, H); c.translate(960, 480); c.rotate(-.04); c.scale(k, k); c.globalAlpha = out; label(c, name, 0, 0, 260, '#fff', 'center'); label(c, 'POPULATION 400', 0, 150, 60, '#f2b14a', 'center'); c.restore(); }
 window.renderFrame = renderFrame; window.TOTAL_FRAMES = TOTAL_FRAMES; window.grab = (q = .93) => cv.toDataURL('image/jpeg', q);
 window.READY = document.fonts.load('700 40px Poppins').then(() => document.fonts.load('italic 700 40px Poppins'));
+
+// mouth opening while speaking: each word is split into syllables (~1 per 3 letters), each syllable opens and closes smoothly;
+// louder words (longer, or ending a phrase) open wider; between close words the mouth stays slightly parted
+function talkAt(L, t) { const ws = L.words || []; for (let i = 0; i < ws.length; i++) { const w = ws[i]; if (t < w.s - .02 || t > w.e + .04) continue;
+    const syl = Math.max(1, Math.round(w.w.replace(/[^a-z]/gi, '').length / 3)), p = clamp((t - w.s) / Math.max(.05, w.e - w.s)) * syl, f = p - Math.floor(Math.min(p, syl - 1e-6));
+    const amp = .55 + .3 * clamp((w.e - w.s) / .45) + (/[.!?,]$/.test(w.w) ? .15 : 0); return Math.max(.12, Math.pow(Math.sin(f * Math.PI), .8) * amp); }
+  for (let i = 1; i < ws.length; i++) if (t > ws[i - 1].e && t < ws[i].s && ws[i].s - ws[i - 1].e < .15) return .1; return 0; }
