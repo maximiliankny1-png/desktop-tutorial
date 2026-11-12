@@ -397,7 +397,11 @@ function mittsR(o) {
     circle(c, sd * .165, hy + .1, .034); c.fillStyle = 'rgba(255,90,120,.4)'; c.fill();
     if (e === 'shut' || e === 'happy') { c.beginPath(); c.arc(ex, eyy + (e === 'happy' ? .02 : -.02), .045, e === 'happy' ? Math.PI * 1.15 : .15 * Math.PI, e === 'happy' ? Math.PI * 1.85 : .85 * Math.PI); c.lineWidth = .024; c.lineCap = 'round'; c.strokeStyle = INK; c.stroke(); return; }
     const r = e === 'wide' ? .07 : .058; c.save(); c.translate(ex, eyy); c.scale(1, 1 - bl * .9); circle(c, 0, 0, r); c.fillStyle = INK; c.fill(); circle(c, 0, r * .25, r * .6); c.fillStyle = 'rgba(120,70,230,.55)'; c.fill(); circle(c, -r * .32, -r * .36, r * .36); c.fillStyle = '#fff'; c.fill(); circle(c, r * .3, r * .32, r * .15); c.fill(); c.restore();
-    if (e === 'wide') cap(ex - .04, eyy - .105 - sd * .012, ex + .04, eyy - .105 + sd * .012, .022, INK); });
+    if (e === 'wide') cap(ex - .04, eyy - .105 - sd * .012, ex + .04, eyy - .105 + sd * .012, .022, INK);
+    if (e === 'tired') {   // heavy lids + purple bags (ep6: the longer Mitts stays awake, the lower the lids: o.lid 0..1)
+      const lid = .35 + .4 * (o.lid || 0); c.save(); c.beginPath(); c.rect(ex - .08, eyy - .08, .16, .16 * lid); c.clip(); circle(c, ex, eyy, r * 1.08); c.fillStyle = '#FFF1D0'; c.fill(); c.restore();
+      cap(ex - r * .95, eyy - .08 + .16 * lid - .003, ex + r * .95, eyy - .08 + .16 * lid - .003, .014, INK);
+      c.beginPath(); c.arc(ex, eyy + r * .55, r * 1.05, .2 * Math.PI, .8 * Math.PI); c.lineWidth = .02; c.lineCap = 'round'; c.strokeStyle = 'rgba(150,80,200,.55)'; c.stroke(); } });
   const m = o.mouth || 'smile', my = hy + .12;
   if (m === 'o') { ellipse(c, 0, my + .005, .034, .044); c.fillStyle = INK; c.fill(); ellipse(c, 0, my + .022, .02, .018); c.fillStyle = '#E0264E'; c.fill(); }
   else if (m === 'flat') cap(-.035, my, .035, my, .022, INK);
