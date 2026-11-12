@@ -1,0 +1,93 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(../dead-city/source/engine/fonts/Poppins-Bold.ttf)}body{margin:0;background:#000}</style></head><body><canvas id="c"></canvas>
+<script src="../haven/engine/core.js"></script><script src="../haven/engine/cast.js"></script><script src="../haven/engine/sets_a.js"></script><script src="../haven/engine/cards.js"></script>
+<script>
+// STYLE TEST 2: "Lamplight, elevated". 10 s on the Haven street at dawn. ?plain=1 renders the same beats with the current pipeline for comparison.
+// Elevations (from the research notes in NOTES.md): 1 eased follow camera with lead + parallax foreground, 2 character lighting (rim on the sun side,
+// shade on the far side) + long soft cast shadows, 3 atmosphere (god rays, haze, drifting dust, blurred near-camera occluders = depth of field),
+// 4 film finish (bloom, colour grade, vignette, animated grain, 2-sample motion blur), 5 acting: anticipation, follow-through, overlapping action.
+const PLAIN = new URLSearchParams(location.search).has('plain'), DUR = 10, FPSX = 30;
+const cv = document.getElementById('c'); cv.width = W * SS; cv.height = H * SS; const X = cv.getContext('2d');
+const mk = () => { const o = document.createElement('canvas'); o.width = W * SS; o.height = H * SS; return [o, o.getContext('2d')]; };
+const [bufA, A] = mk(), [bufC, Cc] = mk(), [bufT, T2] = mk(), [bufS, S2] = mk();
+const G = 880, DOOR = 1775, LINE0 = 6.85;
+const WORDS = [['Okay.', 0.0, 0.26], ['Okay', 0.54, 0.82], ['okay', 1.1, 1.36], ['okay.', 1.36, 1.82], ['Think,', 2.1, 2.2], ['Mitts.', 2.34, 2.62]].map(([w, s, e]) => ({ w, s: s + LINE0, e: e + LINE0 }));
+// eased travel (trapezoid speed)
+const trav = (t, t0, t1, a = .45) => { const D = t1 - t0, tau = clamp(t - t0, 0, D), v = 1 / (D - a); return tau < a ? .5 * v * tau * tau / a : tau < D - a ? v * (tau - a / 2) : 1 - .5 * v * (D - tau) * (D - tau) / a; };
+function mitts(t) {
+  const x0 = 760, x1 = 1250, s = 520, k = trav(t, .35, 4.7), back = PLAIN ? 0 : eio(clamp((t - 6.25) / .35)) * -34;   // anticipation: a half step back when the eyes open
+  const x = lerp(x0, x1, k) + back, moving = t > .35 && t < 4.7, ph = .3 + (lerp(x0, x1, k) - x0) / (.8 * s) * Math.PI * 2;
+  let pose = moving ? 'walk' : 'stand', from = null, blend = 1, fromPh = null;
+  if (t >= 4.7 && t < 5.1) { from = 'walk'; blend = (t - 4.7) / .4; fromPh = .3 + (x1 - x0) / (.8 * s) * Math.PI * 2; }
+  if (t >= 6.25) { pose = 'cover'; if (t < 6.6) { from = 'stand'; blend = (t - 6.25) / .35; } }
+  if (t >= 8.3) { pose = 'stand'; if (t < 8.75) { from = 'cover'; blend = (t - 8.3) / .45; } }
+  const face = t < 5.25 ? { mouth: 'smile', look: [1, 0] } : t < 6.2 ? { raise: .4, tilt: -.3, mouth: 'flat', look: [1, .1], eye: 'normal' } : { eye: 'wide', raise: .8, tilt: -.6, mouth: 'open', look: [1, 0] };
+  const w = WORDS.find(q => t >= q.s - .02 && t <= q.e + .04); let talk = 0; if (w) { const syl = Math.max(1, Math.round(w.w.replace(/[^a-z]/gi, '').length / 3)), p = clamp((t - w.s) / Math.max(.05, w.e - w.s)) * syl; talk = Math.max(.12, Math.pow(Math.sin((p - Math.floor(Math.min(p, syl - 1e-6))) * Math.PI), .8) * .8); }
+  return { kind: 'mitts', id: 'M', x, y: G, s, t, pose, from, blend, fromPh, ph, flip: 1, face, talk, pack: true, seed: 0 };
+}
+function dog(t) { const x0 = 880, x1 = 1380, s = 236, k = trav(t, .2, 4.4, .5), x = lerp(x0, x1, k), moving = t > .2 && t < 4.4;
+  return { x, y: G, s, t, pose: moving ? 'walk' : t > 5.2 ? 'growl' : 'stand', ph: .3 + (x - x0) / (.55 * s) * Math.PI * 2, flip: 1, wag: 12, eye: t > 6.2 ? 'wide' : '' }; }
+// camera: critically damped follow with a lead toward where Mitts walks; settles between Mitts and the door
+const CAMX = (() => { const a = []; let x = 1200, v = 0; const dt = 1 / 240; for (let i = 0; i <= DUR * 240; i++) { const t = i * dt, m = mitts(t), tgt = t < 4.6 ? m.x + 300 : lerp(m.x + 300, (m.x + DOOR) / 2 + 40, eio(clamp((t - 4.6) / 2)));
+  const w = 2.4; v += (w * w * (tgt - x) - 2 * w * v) * dt; x += v * dt; if (i % 8 === 0) a.push(x); } return a; })();
+const camAt = t => PLAIN ? { x: mitts(t).x + 200, y: 560, z: .92 } : { x: CAMX[Math.min(CAMX.length - 1, Math.round(t * 30))], y: 560, z: .92 };
+// light: the dawn sun is low on the right (screen 1500,330 in the set's sky)
+const LT = { x: 1, y: -.35 };
+function drawFigs(c, t, cam) {
+  layer(c, cam, 1, () => { const m = mitts(t), d = dog(t);
+    // the Pale in the bakery doorway: eyes open at 6.0, hands curl around the frame at 6.4
+    const eo2 = clamp((t - 6.0) / .25); if (eo2 > 0) { c.save(); c.globalAlpha = eo2; for (const [ex, ey] of [[DOOR - 30, G - 470], [DOOR + 40, G - 455]]) { circ(c, ex, ey, 9); fl(c, '#ffe9d0'); circ(c, ex + 26, ey + 2, 8); fl(c, '#ffe9d0'); glow(c, ex + 13, ey, 70, 'rgba(255,230,200,A)', .35); } c.restore(); }
+    const hk = eio(clamp((t - 6.4) / .9)); if (hk > 0) for (const [hy, dl] of [[G - 390, 0], [G - 300, .15]]) { const k2 = clamp(hk * 1.2 - dl), bx = DOOR - 115, len = 60 * k2;
+      c.save(); c.beginPath(); c.rect(bx - 90, hy - 40, 220, 80); c.clip(); cap(c, bx + 40, hy, bx - len + 30, hy + 4, 30, '#a7b59e'); for (let f = 0; f < 4; f++) cap(c, bx - len + 30, hy - 12 + f * 8, bx - len + 30 - 26 * k2, hy - 8 + f * 8 + 10 * k2, 8, '#a7b59e'); c.restore(); }
+    biscuit(c, d); human(c, m); });
+}
+// lighting pass for the character layer: rim on the sun side, shade band on the far side, long soft cast shadow
+function lightPass(src, sx) { const w = src.width, h = src.height;
+  const band = (dx, dy, col, blur) => { T2.setTransform(1, 0, 0, 1, 0, 0); T2.globalCompositeOperation = 'source-over'; T2.filter = 'none'; T2.clearRect(0, 0, w, h); T2.drawImage(src, 0, 0); T2.globalCompositeOperation = 'destination-out'; T2.drawImage(src, dx, dy);
+    T2.globalCompositeOperation = 'source-in'; T2.fillStyle = col; T2.fillRect(0, 0, w, h); sx.save(); sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalCompositeOperation = 'source-atop'; if (blur) sx.filter = `blur(${blur}px)`; sx.drawImage(bufT, 0, 0); sx.restore(); };
+  const L = Math.hypot(LT.x, LT.y), ux = LT.x / L, uy = LT.y / L; band(ux * 22, uy * 22, 'rgba(60,40,80,.30)', 6); band(-ux * 6, -uy * 6, 'rgba(255,214,150,.85)', 1); }
+function castShadow(c, t, cam) { // a squashed, skewed silhouette of the characters on the ground, falling away from the sun (left and toward us)
+  S2.setTransform(1, 0, 0, 1, 0, 0); S2.clearRect(0, 0, bufS.width, bufS.height); S2.setTransform(SS, 0, 0, SS, 0, 0); drawFigsOnly(S2, t, cam);
+  S2.setTransform(1, 0, 0, 1, 0, 0); S2.globalCompositeOperation = 'source-in'; S2.fillStyle = '#1c1420'; S2.fillRect(0, 0, bufS.width, bufS.height); S2.globalCompositeOperation = 'source-over';
+  const g = (G - cam.y) * cam.z + 540, gy = g * SS, dx = 1.3, sl = .3; c.save(); c.setTransform(1, 0, dx, -sl, -dx * gy, (1 + sl) * gy); c.globalAlpha = .38; c.filter = `blur(${5 * SS}px)`; c.drawImage(bufS, 0, 0); c.restore(); }
+function drawFigsOnly(c, t, cam) { layer(c, cam, 1, () => { biscuit(c, dog(t)); human(c, mitts(t)); }); }
+// atmosphere
+const DUST = Array.from({ length: 70 }, (_, i) => { const r = rng(i + 7); return { x: r() * 2400 - 200, y: r() * 1080, z: .5 + r() * 1.1, s: 1.5 + r() * 3, sp: .2 + r() } });
+function atmosphere(c, t, cam) {
+  c.save(); c.globalCompositeOperation = 'screen'; const off = -(cam.x - 960) * .25; for (let i = 0; i < 7; i++) { const x0 = 300 + i * 280 + off + Math.sin(t * .4 + i) * 10, w0 = 60 + (i * 37 % 70), g = c.createLinearGradient(x0 + 400, 0, x0 - 300, 1080); g.addColorStop(0, 'rgba(255,200,140,.20)'); g.addColorStop(1, 'rgba(255,200,140,0)');
+    c.fillStyle = g; c.beginPath(); c.moveTo(x0 + 420, -20); c.lineTo(x0 + 420 + w0, -20); c.lineTo(x0 - 260 + w0 * 1.6, 1100); c.lineTo(x0 - 260, 1100); c.closePath(); c.fill(); } c.restore();
+  const hz = c.createLinearGradient(0, 520, 0, 900); hz.addColorStop(0, 'rgba(255,200,150,0)'); hz.addColorStop(.6, 'rgba(255,190,140,.07)'); hz.addColorStop(1, 'rgba(255,200,150,0)'); c.fillStyle = hz; c.fillRect(0, 520, W, 380);
+  for (const p of DUST) { const x = ((p.x - (cam.x - 960) * p.z + t * 18 * p.sp) % 2200 + 2200) % 2200 - 140, y = p.y + Math.sin(t * .8 + p.x) * 14 - t * 6 * p.sp; c.fillStyle = `rgba(255,236,200,${.18 + .25 * (p.z > 1 ? 1 : p.z)})`; circ(c, x, ((y % 1080) + 1080) % 1080, p.s * p.z); c.fill(); }
+}
+function foreground(c, t, cam) { // near-camera occluders, blurred (depth of field), moving faster than the street (parallax 1.5)
+  c.save(); c.filter = `blur(${7 * SS}px)`; layer(c, cam, 1.5, () => {
+    for (const [x, s] of [[700, 1], [2300, 1.2]]) { c.fillStyle = '#2e3a2c'; c.beginPath(); c.moveTo(x - 80 * s, 1200); c.quadraticCurveTo(x - 40 * s, 900, x + 10 * s, 820); c.quadraticCurveTo(x + 30 * s, 960, x + 120 * s, 1200); c.fill();
+      for (let k = 0; k < 9; k++) { ell(c, x - 60 * s + k * 22 * s, 900 + (k % 3) * 60, 40 * s, 22 * s, k); fl(c, k % 2 ? '#3e5a34' : '#2f4a2a'); } }
+  }); c.restore(); }
+function finish(c, f) {
+  // bloom: keep only the bright parts (contrast + darken), blur them, add back with screen
+  T2.setTransform(1, 0, 0, 1, 0, 0); T2.filter = 'none'; T2.globalCompositeOperation = 'source-over'; T2.clearRect(0, 0, bufT.width, bufT.height); T2.filter = `brightness(.55) contrast(2.6) blur(${16 * SS}px)`; T2.drawImage(cv, 0, 0); T2.filter = 'none';
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'screen'; c.globalAlpha = .28; c.drawImage(bufT, 0, 0); c.restore();
+  T2.clearRect(0, 0, bufT.width, bufT.height); T2.filter = 'saturate(1.18) contrast(1.08)'; T2.drawImage(cv, 0, 0); T2.filter = 'none'; c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(bufT, 0, 0); c.restore();
+  c.save(); c.setTransform(SS, 0, 0, SS, 0, 0); c.globalCompositeOperation = 'soft-light'; const gg = c.createLinearGradient(0, 0, 0, H); gg.addColorStop(0, 'rgba(255,160,100,.28)'); gg.addColorStop(1, 'rgba(50,60,110,.22)'); c.fillStyle = gg; c.fillRect(0, 0, W, H);
+  c.globalCompositeOperation = 'source-over'; const v = c.createRadialGradient(960, 520, 520, 960, 540, 1220); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(10,6,20,.5)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
+  c.globalCompositeOperation = 'overlay'; c.globalAlpha = .06; c.translate((f * 37) % 256, (f * 91) % 256); c.fillStyle = c.createPattern(GRAIN, 'repeat'); c.fillRect(-256, -256, W + 512, H + 512); c.restore(); }
+const GRAIN = (() => { const g = document.createElement('canvas'); g.width = g.height = 256; const x = g.getContext('2d'), d = x.createImageData(256, 256), r = rng(5); for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); return g; })();
+function caption(c, t) { const w0 = WORDS[0], wl = WORDS[WORDS.length - 1]; if (t < w0.s - .05 || t > wl.e + .5) return; c.save(); c.setTransform(SS, 0, 0, SS, 0, 0);
+  const gg = c.createLinearGradient(0, 780, 0, 1080); gg.addColorStop(0, 'rgba(6,8,18,0)'); gg.addColorStop(1, 'rgba(6,8,18,.5)'); c.fillStyle = gg; c.fillRect(0, 780, W, 300);
+  const txt = ['“okay okay okay”', '“think mitts”'][t < WORDS[4].s - .05 ? 0 : 1]; c.font = 'italic 700 64px Poppins'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 20; c.shadowOffsetY = 5; c.fillStyle = '#f4f2ea'; c.fillText(txt, 960, 950); c.restore(); }
+function scene(c, t) { const cam = camAt(t); c.setTransform(SS, 0, 0, SS, 0, 0); c.globalAlpha = 1; c.filter = 'none'; c.globalCompositeOperation = 'source-over';
+  SETS.street.draw(c, t, cam, { tod: 'dusk', t, lurk: false, cars: false });
+  if (PLAIN) { drawFigs(c, t, cam); return; }
+  castShadow(c, t, cam);
+  Cc.setTransform(1, 0, 0, 1, 0, 0); Cc.clearRect(0, 0, bufC.width, bufC.height); Cc.setTransform(SS, 0, 0, SS, 0, 0); drawFigs(Cc, t, cam); lightPass(bufC, Cc);
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(bufC, 0, 0); c.restore(); c.setTransform(SS, 0, 0, SS, 0, 0);
+  atmosphere(c, t, cam); foreground(c, t, cam); }
+window.renderFrame = f => { const t = f / FPSX;
+  if (PLAIN) { scene(X, t); }
+  else { scene(A, t + 1 / 120); scene(X, t - 1 / 120); X.save(); X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = .5; X.drawImage(bufA, 0, 0); X.restore(); finish(X, f); }   // 2-sample motion blur (180° shutter)
+  caption(X, t); const fade = Math.min(clamp(t / .4), clamp((DUR - t) / .5)); if (fade < 1) { X.save(); X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = `rgba(0,0,0,${1 - fade})`; X.fillRect(0, 0, cv.width, cv.height); X.restore(); }
+  return cv.toDataURL('image/jpeg', .93); };
+window.TOTAL = DUR * FPSX;
+window.READY = document.fonts.load('700 40px Poppins').then(() => document.fonts.load('italic 700 40px Poppins'));
+</script></body></html>

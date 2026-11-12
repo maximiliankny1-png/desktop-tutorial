@@ -115,7 +115,7 @@ SETS.street = {
       c.fillStyle = 'rgba(230,220,170,.35)'; for (let i = -4; i < 30; i++) c.fillRect(i * 240, G + 250, 130, 12);
       const Rw = rng(9); for (let i = 0; i < 70; i++) weeds(c, -900 + Rw() * 6200, G + (Rw() < .5 ? 72 : 100 + Rw() * 260), .7 + Rw() * .6, i);
       c.strokeStyle = 'rgba(25,28,30,.5)'; c.lineWidth = 3; for (let i = 0; i < 40; i++) { let cx = -900 + Rw() * 6200, cy = G + 100 + Rw() * 320; c.beginPath(); c.moveTo(cx, cy); for (let k = 0; k < 4; k++) { cx += (Rw() - .3) * 70; cy += (Rw() - .5) * 30; c.lineTo(cx, cy); } c.stroke(); }
-      for (const [cxx, col, f, sd] of [[420, '#8a4b3a', 1, 1], [1980, '#4a6a8a', -1, 2], [3300, '#8a7a3a', 1, 3], [4500, '#5a6a50', -1, 4]]) if ((!school || cxx > 3000) && !(tod === 'dawn' && cxx < 3000)) wreck(c, cxx, G + 26, 410, col, f, sd);
+      for (const [cxx, col, f, sd] of [[420, '#8a4b3a', 1, 1], [1980, '#4a6a8a', -1, 2], [3300, '#8a7a3a', 1, 3], [4500, '#5a6a50', -1, 4]]) if ((!school || cxx > 3000) && !(tod === 'dawn' && cxx < 3000) && !(o.cars === false && cxx > 1000 && cxx < 3000)) wreck(c, cxx, G + 26, 410, col, f, sd);
       if (!school) { lamppost(c, 1475, G + 70, 560); lamppost(c, 3150, G + 70, 560); }
       if (school) { // an old two-storey school with its yard fence, and the merry-go-round off to the side, still in the light
         const sx0 = -700, sx1 = 1900; bricks(c, sx0, G - 520, sx1 - sx0, 520, mix('#a86a52', '#8a5a5a', amb), 'rgba(60,30,20,.35)', 70, 30, 9); c.fillStyle = '#6e4a3c'; c.fillRect(sx0, G - 540, sx1 - sx0, 24);
