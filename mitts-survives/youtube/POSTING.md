@@ -3,29 +3,31 @@
 ## YouTube channel
 
 **Name:** Mitts Survives · **Handle:** @mittssurvives
-**Banner:** `banner.png` (2560×1440). An overgrown city at sunset with Mitts and Biscuit walking toward you down the middle of a cracked road, and pale figures shambling behind them. Mitts, Biscuit and the figures behind them sit inside YouTube's 1235×338 minimum safe area, so nothing important gets cropped on any device. Spare option: `banner_alt_letters.png`.
-**Profile picture:** `../pfp.png`
+**Banner:** `banner.png` (2560×1440), illustrated poster style (11 Nov 2026, from The Haven thumbnail): a sunset over an overgrown ruined city, Mitts and Biscuit walking toward you down the middle of a cracked road, the Pale shambling behind, wrecked cars, a chain-link fence and a floodlight, no text. Mitts, Biscuit and the Pale sit inside YouTube's 1235×338 minimum safe area. Source: `haven/tools/poster.html` (`node tools/posters.js <outdir> banner`).
+**Profile picture:** `../pfp.png` (1024×1024), same style: Mitts in profile with Biscuit sitting beside him, overgrown city under a grey, foggy sky. Source: `posters.js <outdir> pfp`.
 
 ### Channel description (About section)
 ```
-The world ended. Mitts and Biscuit didn't. New survival story every day.
+The world ended. Mitts and Biscuit didn't.
 
-Animated survival stories about one guy, his dog, and the worst luck on Earth.
+Animated survival stories about Mitts, an anxious guy who has watched every survival video ever made, and Biscuit, the best rescue dog left on Earth. 1,204 days after the bomb, the world is quiet, green and overgrown. And when the sun goes down, the Pale come out.
 
-Acid storms. Collapsing caves. Floods. Strangers in the dark. Every series drops Mitts into a new disaster, and he has to survive it hour by hour: water, light, shelter, and who to trust.
+They see badly. They hear everything. And they're faster in the dark. 🌒
 
-But Mitts doesn't decide what happens next. You do. 🗳️
-Every part ends with a choice. Comment your vote, and the most votes decides the next part.
+Every story is a race against the clock: daylight, batteries, water, and who you can trust.
 
-🧤 Real survival tips in every episode
+📺 Start here:
+▶ The Haven: 11 hours of daylight to reach the last safe place in the city (full episode)
+▶ Dead City: crossing a city full of the Pale before dark (7 parts)
+▶ Trapped in a Cave: where it all began (15 parts)
+
+🧤 Real survival tips in every story
 🐶 Biscuit never dies. Promise.
 
-📺 Now airing: Trapped in a Cave (15 parts)
-
-Subscribe so Mitts doesn't die.
+New stories regularly. Subscribe so Mitts doesn't die.
 ```
 
-**Channel keywords:** `survival story, survival animation, stickman, stickman animation, post apocalyptic, apocalypse story, cave survival, storytime, animated story, choose your own adventure, interactive story, mitts survives`
+**Channel keywords:** `survival story, survival animation, animated story, stickman animation, zombie animation, post apocalyptic, apocalypse story, zombie survival, storytime, cartoon story, mitts survives, mitts and biscuit, the haven, dead city`
 
 ---
 

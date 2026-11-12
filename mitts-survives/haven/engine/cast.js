@@ -88,6 +88,7 @@ function human(c, o) {
   let handPos = null;
   const arm = (h, col, front) => { // h = hand offset from the shoulder, in the torso frame; elbows bend backward
     const tgt = [SHO[0] + h[0], SHO[1] + h[1]], j = ik2(SHO[0], SHO[1], tgt[0], tgt[1], UA, FA, 1);
+    if (o.armLine && front) { c.beginPath(); c.moveTo(SHO[0], SHO[1]); c.lineTo(j[0], j[1]); c.lineTo(j[2], j[3]); c.lineCap = c.lineJoin = 'round'; c.lineWidth = .074; c.strokeStyle = '#2f3524'; c.stroke(); }   // posters: a seam so the sleeve reads against the body
     c.beginPath(); c.moveTo(SHO[0], SHO[1]); c.lineTo(j[0], j[1]); c.lineTo(j[2], j[3]); c.lineCap = c.lineJoin = 'round'; c.lineWidth = .062; c.strokeStyle = (o.torn && front && K === 'okafor') ? L.skin : col; c.stroke();
     if (front) handPos = [hipX + j[2] * Math.cos(lean) - j[3] * Math.sin(lean), hipY + j[2] * Math.sin(lean) + j[3] * Math.cos(lean)];
     drawHand(j[2], j[3], front); return [j[2], j[3]];

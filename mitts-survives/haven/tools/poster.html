@@ -51,10 +51,10 @@ function ruin(x, base, w, h, seed, o = {}) {
   c.fillStyle = grad(c, 0, base - 140, 0, base, [[0, 'rgba(20,10,20,0)'], [1, 'rgba(20,10,20,.5)']]); c.fillRect(x, base - 140, w, 140);
   c.restore(); shape(c, pts, null, 6);
   // vines over the top edge
-  const vr = rng(seed + 3); for (let i = 1; i < pts.length - 2; i++) if (vr() < .7) { const [vx, vy] = pts[i], L = 60 + vr() * 220; c.beginPath(); c.moveTo(vx, vy); c.bezierCurveTo(vx + 12, vy + L * .3, vx - 14, vy + L * .7, vx + 4, vy + L); ink(c, 7); c.lineWidth = 4; c.strokeStyle = '#4c7a2e'; c.stroke();
+  const vr = rng(seed + 3); for (let i = 1; i < pts.length - 2; i++) if (vr() < .7 * (o.vines != null ? o.vines : 1)) { const [vx, vy] = pts[i], L = 60 + vr() * 220; c.beginPath(); c.moveTo(vx, vy); c.bezierCurveTo(vx + 12, vy + L * .3, vx - 14, vy + L * .7, vx + 4, vy + L); ink(c, 7); c.lineWidth = 4; c.strokeStyle = '#4c7a2e'; c.stroke();
     for (let k = 0; k < 6; k++) { const ly = vy + L * k / 6 + 6; ell(c, vx + (k % 2 ? 10 : -8), ly, 9, 6, k); c.fillStyle = k % 2 ? '#5f9338' : '#3f6b28'; c.fill(); ink(c, 2); } }
   // moss cap
-  for (let i = 1; i < pts.length - 2; i++) { const [mx, my] = pts[i]; ell(c, mx, my, 22, 9); c.fillStyle = '#56853a'; c.fill(); ink(c, 3); }
+  for (let i = 1; i < pts.length - 2; i++) { if (o.vines != null && vr() > o.vines) continue; const [mx, my] = pts[i]; ell(c, mx, my, 22 * (o.moss || 1), 9 * (o.moss || 1)); c.fillStyle = '#56853a'; c.fill(); ink(c, 3); }
 }
 function rubble(x, y, w, seed, rim = '#f0a85a') {
   const r = rng(seed);
@@ -124,7 +124,7 @@ const wrench = (cx, h) => { cx.save(); cx.translate(h[0], h[1]); cx.rotate(-1.1)
 const F = { scared: { eye: 'wide', raise: .8, tilt: -.6, mouth: 'open', look: [1, 0] }, worried: { eye: 'wide', raise: .5, tilt: -.5, mouth: 'frown', look: [1, 0] }, warm: { mouth: 'smile', tilt: -.1, look: [1, 0] },
   tense: { raise: .2, tilt: .45, mouth: 'frown', look: [1, 0] }, up: { eye: 'wide', raise: .7, tilt: -.5, mouth: 'open', look: [.6, -.8] } };
 const G = (f, o) => (f.g = o.y, f);
-const M = o => G(cx => human(cx, Object.assign({ kind: 'mitts', t: .35, pose: 'stand', pack: true, face: F.worried }, o)), o);
+const M = o => G(cx => human(cx, Object.assign({ kind: 'mitts', t: .35, pose: 'stand', pack: true, armLine: true, face: F.worried }, o)), o);
 const P = (kind, o) => G(cx => human(cx, Object.assign({ kind, t: .35, pose: 'stand', face: F.worried }, o)), o);
 const D = o => G(cx => biscuit(cx, Object.assign({ t: .35, pose: 'stand', wag: 8 }, o)), o);
 const all = fns => { const f = cx => fns.forEach(q => q(cx)); f.items = fns; return f; };
@@ -240,6 +240,81 @@ const POSTERS = {
     fig(all([M({ x: 820, y: 1990, s: 640, face: F.up, flip: -1 }), D({ x: 600, y: 1960, s: 270, pose: 'growl', flip: -1 })]));
     finish(); topShade(720, .45); headline(['WHO TURNED', 'OFF THE', 'LIGHTS?'], 270, 190, { pill: 'PART 7/7' }); vignette(.5); } },
 };
+
+// ---------------- front views (banner): ported from youtube/banner_source.html, flat Haven colours; fig() adds the ink + shading ----------------
+function mittsFront(cx, x, y, s, o = {}) {
+  const k = s / 474, T = '#66714f', T2 = '#566045', JN = '#3f4f6b', JN2 = '#323f58', Y = '#f2c230';
+  cx.save(); cx.translate(x, y); cx.scale(k, k); cx.lineCap = cx.lineJoin = 'round';
+  const st = (d, w, col) => { cx.lineWidth = w; cx.strokeStyle = col; cx.stroke(new Path2D(d)); }, fp = (d, col) => { cx.fillStyle = col; cx.fill(new Path2D(d)); };
+  const e = (ex, ey, rx, ry, col) => { cx.beginPath(); cx.ellipse(ex, ey, rx, ry, 0, 0, 7); cx.fillStyle = col; cx.fill(); };
+  st('M18 -150 L26 -22', 34, JN2); e(28, -14, 26, 14, '#23232b'); st('M-18 -150 L-30 -8', 36, JN); e(-31, 2, 30, 16, '#23232b');
+  st('M50 -302 Q66 -250 60 -190', 26, T2); e(60, -182, 15, 15, Y);
+  fp('M-58 -312 Q0 -332 58 -312 Q72 -300 68 -240 L62 -150 Q0 -136 -62 -150 L-68 -240 Q-72 -300 -58 -312Z', T);
+  st('M0 -318 V-146', 5, T2); fp('M-40 -212 Q0 -204 40 -212 L44 -170 Q0 -162 -44 -170Z', T2); cx.beginPath(); cx.roundRect(-64, -166, 128, 20, 8); cx.fillStyle = T2; cx.fill();
+  fp('M-38 -330 Q0 -352 38 -330 Q30 -306 0 -304 Q-30 -306 -38 -330Z', T2); st('M-12 -306 l-3 44 M12 -306 l3 44', 4, '#e8e1cf');
+  if (o.pack) { st('M-46 -318 Q-58 -260 -50 -200', 9, '#6a4326'); st('M46 -318 Q58 -260 50 -200', 9, '#6a4326'); }
+  st('M-52 -302 Q-74 -250 -66 -186', 26, T); e(-64, -176, 16, 16, Y); e(-58, -186, 6, 6, '#d9a920');
+  const g = cx.createRadialGradient(-20, -432, 6, 0, -410, 70); g.addColorStop(0, '#fffdf6'); g.addColorStop(1, '#d6cfc0'); cx.beginPath(); cx.arc(0, -410, 64, 0, 7); cx.fillStyle = g; cx.fill();
+  cx.save(); cx.beginPath(); cx.arc(0, -410, 64, 0, 7); cx.clip(); fp('M-70 -446 Q0 -466 70 -446 L70 -422 Q0 -442 -70 -422Z', '#d6403f'); cx.restore();
+  fp('M56 -436 q24 -4 40 12 q-14 2 -24 -4 q8 16 2 32 q-16 -14 -20 -32Z', '#d6403f'); e(58, -434, 9, 9, '#c22e33');
+  const ey = -402; for (const sx of [-22, 22]) { e(sx, ey, 10, 14, '#24242c'); e(sx + 3, ey - 5, 3.5, 3.5, '#fff'); }
+  cx.lineWidth = 4.5; cx.strokeStyle = '#2a2a30'; cx.beginPath(); cx.moveTo(-34, -424); cx.lineTo(-12, -422); cx.moveTo(12, -422); cx.lineTo(34, -425); cx.stroke();
+  cx.beginPath(); cx.moveTo(-12, -374); cx.quadraticCurveTo(0, -368, 13, -375); cx.stroke();
+  cx.restore();
+}
+function biscuitFront(cx, x, y, s) {
+  const k = s / 165, BF = '#b9794a', BD = '#9a6038'; cx.save(); cx.translate(x, y); cx.scale(k, k); cx.lineCap = cx.lineJoin = 'round';
+  const e = (ex, ey, rx, ry, col) => { cx.beginPath(); cx.ellipse(ex, ey, rx, ry, 0, 0, 7); cx.fillStyle = col; cx.fill(); }, fp = (d, col) => { cx.fillStyle = col; cx.fill(new Path2D(d)); };
+  cx.lineWidth = 12; cx.strokeStyle = BD; cx.stroke(new Path2D('M54 -74 Q86 -96 78 -130'));
+  cx.beginPath(); cx.roundRect(40, -60, 18, 58, 8); cx.fillStyle = BD; cx.fill(); e(22, -70, 54, 36, BF);
+  for (const lx of [-26, 6]) { cx.beginPath(); cx.roundRect(lx, -58, 20, 60, 9); cx.fillStyle = BF; cx.fill(); e(lx + 10, -2, 13, 6, BD); }
+  cx.lineWidth = 9; cx.strokeStyle = '#d6403f'; cx.stroke(new Path2D('M-30 -96 Q-2 -78 26 -96')); e(-2, -80, 8, 8, '#e8b94a');
+  e(-2, -130, 44, 44, BF); fp('M-34 -160 Q-66 -160 -64 -122 Q-60 -100 -42 -102 Q-44 -132 -34 -160Z', BD); fp('M30 -160 Q62 -160 60 -122 Q56 -100 38 -102 Q40 -132 30 -160Z', BD);
+  e(-2, -112, 24, 18, '#e6c79a'); e(-2, -120, 9, 7, '#24242c'); for (const sx of [-16, 14]) { e(sx, -140, 6.5, 7.5, '#24242c'); e(sx + 2, -143, 2.2, 2.2, '#fff'); }
+  cx.lineWidth = 3; cx.strokeStyle = '#5a3a28'; cx.stroke(new Path2D('M-12 -104 Q-2 -96 8 -104')); fp('M-6 -100 Q-2 -86 3 -100', '#e77c8c');
+  cx.restore();
+}
+const MF = o => G(cx => mittsFront(cx, o.x, o.y, o.s, o), o), BFr = o => G(cx => biscuitFront(cx, o.x, o.y, o.s), o);
+function car(x, base, w, seed, col = '#8a4b3a') { const r = rng(seed), h = w * .36;
+  shape(c, [[x, base - h * .25], [x + w * .05, base - h * .62], [x + w * .28, base - h * .68], [x + w * .38, base - h], [x + w * .74, base - h], [x + w * .86, base - h * .66], [x + w, base - h * .58], [x + w, base - h * .2], [x + w * .97, base - 6], [x + w * .03, base - 6]], col, 5);
+  shape(c, [[x + w * .41, base - h * .93], [x + w * .55, base - h * .93], [x + w * .55, base - h * .68], [x + w * .34, base - h * .68]], '#2a2430', 3); shape(c, [[x + w * .58, base - h * .93], [x + w * .72, base - h * .93], [x + w * .82, base - h * .68], [x + w * .58, base - h * .68]], '#3b3442', 3);
+  for (let i = 0; i < 4; i++) { ell(c, x + w * (.15 + r() * .7), base - h * (.25 + r() * .3), w * .05, h * .06); c.fillStyle = 'rgba(120,60,30,.55)'; c.fill(); }
+  for (const wx of [.2, .8]) { circ(c, x + w * wx, base - 4, h * .2); c.fillStyle = '#1f1d22'; c.fill(); ink(c, 4); circ(c, x + w * wx, base - 4, h * .08); c.fillStyle = '#6a6870'; c.fill(); }
+  c.beginPath(); c.moveTo(x + w * .2, base - h * .62); c.quadraticCurveTo(x + w * .3, base - h * .9, x + w * .25, base - h * 1.05); ink(c, 6); c.lineWidth = 3; c.strokeStyle = '#4c7a2e'; c.stroke(); }
+function fence(x0, x1, base, h) { c.save(); c.beginPath(); c.rect(x0, base - h, x1 - x0, h); c.clip(); c.strokeStyle = 'rgba(40,40,46,.85)'; c.lineWidth = 2.5;
+  for (let x = x0 - h; x < x1 + h; x += 18) { c.beginPath(); c.moveTo(x, base - h); c.lineTo(x + h, base); c.moveTo(x + h, base - h); c.lineTo(x, base); c.stroke(); } c.restore();
+  for (let x = x0; x <= x1; x += (x1 - x0) / 3) { c.beginPath(); c.moveTo(x, base + 4); c.lineTo(x, base - h - 8); ink(c, 11); c.lineWidth = 6; c.strokeStyle = '#7c7f86'; c.stroke(); }
+  c.beginPath(); c.moveTo(x0, base - h); c.lineTo(x1, base - h + 6); ink(c, 9); c.lineWidth = 4; c.strokeStyle = '#8a8d94'; c.stroke(); }
+POSTERS.banner = { w: 1920, h: 1080, draw() { // channel banner: no text, Mitts + Biscuit walking toward camera inside the safe area (logical x 497-1423, y 413-667)
+  LT = { x: .15, y: -1, rim: 'rgba(255,196,120,.95)', shade: 'rgba(70,26,60,.38)', sx: 0, sa: .35 };
+  const VX = 960, VY = 520; sky('sunset', 560); sunRays(VX, 470, .12); sun(VX, 470, 78); farCity(540, 170, '#a4573f', 7); haze(540, 90, 'rgba(255,170,110,A)');
+  c.fillStyle = grad(c, 0, 520, 0, 1080, [[0, '#7a5240'], [1, '#2e2018']]); c.fillRect(0, 520, LW, 560); c.beginPath(); c.moveTo(0, 521); c.lineTo(LW, 521); ink(c, 4);
+  // ruins in perspective, far to near, on both sides
+  const R1 = rng(31); for (let d = 0; d < 7; d++) { const z = .18 + d * .14, base = VY + 28 + z * z * 520, hw = 30 + z * 640, bw = 70 + z * 260, bh = 120 + z * 640;
+    ruin(VX - hw - bw - R1() * 30 * z, base, bw, bh * (.7 + R1() * .4), 100 + d, { win: 8 + z * 22, vines: .3 + z * .4, moss: .4 + z * .6 }); ruin(VX + hw + R1() * 30 * z, base, bw, bh * (.7 + R1() * .4), 200 + d, { win: 8 + z * 22, vines: .3 + z * .4, moss: .4 + z * .6 }); }
+  // road with cracks and lane dashes
+  shape(c, [[VX - 26, VY + 4], [VX + 26, VY + 4], [VX + 820, LH + 20], [VX - 820, LH + 20]], '#5d4c4c', 6);
+  c.fillStyle = grad(c, 0, VY, 0, LH, [[0, 'rgba(255,180,120,.35)'], [1, 'rgba(0,0,0,.25)']]); poly(c, [[VX - 26, VY + 4], [VX + 26, VY + 4], [VX + 820, LH + 20], [VX - 820, LH + 20]]); c.fill();
+  for (let i = 0; i < 9; i++) { const a = Math.pow(i / 9, 1.8), b = Math.pow((i + .45) / 9, 1.8), y0 = VY + 6 + a * 560, y1 = VY + 6 + b * 560, w0 = 2 + a * 16, w1 = 2 + b * 16; shape(c, [[VX - w0, y0], [VX + w0, y0], [VX + w1, y1], [VX - w1, y1]], '#e9c85a', 2.5); }
+  const cr = rng(5); for (let i = 0; i < 12; i++) { let x = VX + (cr() - .5) * 900, y = 600 + cr() * 460; if (Math.abs(x - VX) > (y - VY) * 1.4) continue; c.beginPath(); c.moveTo(x, y); for (let q = 0; q < 5; q++) { x += (cr() - .5) * 60; y += (cr() - .2) * 22; c.lineTo(x, y); } ink(c, 3); }
+  for (let i = 0; i < 30; i++) { const x = VX + (cr() - .5) * 1500, y = 580 + cr() * 480, hh = 8 + cr() * 14; c.beginPath(); c.moveTo(x - 4, y); c.quadraticCurveTo(x - 2, y - hh * .6, x - 6, y - hh); c.quadraticCurveTo(x + 1, y - hh * .5, x + 4, y); c.closePath(); c.fillStyle = '#6aa53a'; c.fill(); ink(c, 2); }
+  car(VX - 520, 640, 230, 1, '#7d5b45'); car(VX + 300, 610, 170, 2, '#5a6a72'); car(-60, 820, 420, 3, '#8a4b3a');
+  rubble(VX + 520, 700, 300, 41); rubble(VX - 760, 690, 260, 42);
+  tower(1700, 760, 470, .55); fence(-20, 430, 900, 210);
+  // the Pale shambling behind them
+  fig(all([[-140, 575, 80], [-70, 560, 66], [120, 585, 86], [190, 566, 70], [40, 552, 58]].map(([dx, y, sz], i) => P('pale', { x: VX + dx, y, s: sz, pose: 'walk', flip: dx > 0 ? -1 : 1, seed: i, ph: i * 1.9, face: { eye: 'half', mouth: 'open', look: [1, 0] } }))), { out: 2.5, sd: 5, rd: 2 });
+  fig(all([MF({ x: VX - 40, y: 662, s: 232, pack: true }), BFr({ x: VX + 64, y: 664, s: 88 })]), { out: 5, sd: 9, rd: 3.5 });
+  finish(.12); vignette(.35); } };
+POSTERS.pfp = { w: 768, h: 768, draw() { // profile picture: Mitts in profile + Biscuit sitting, overgrown city, grey foggy sky
+  LT = { x: -1, y: -.6, rim: 'rgba(255,255,245,.75)', shade: 'rgba(40,46,60,.32)', sx: -.4, sa: .25 };
+  c.fillStyle = grad(c, 0, 0, 0, 600, [[0, '#9aa3a8'], [.6, '#c7ccc9'], [1, '#dde0da']]); c.fillRect(0, 0, LW, LH);
+  glow(c, 200, 160, 420, 'rgba(255,255,250,A)', .35); farCity(470, 260, '#a7aeac', 61); haze(470, 120, 'rgba(225,228,224,A)'); farCity(510, 160, '#8f9894', 62); haze(520, 90, 'rgba(225,228,224,A)');
+  ruin(-40, 640, 230, 560, 71, { col: '#77756f', rimCol: 'rgba(255,255,240,.35)', win: 22 }); ruin(560, 640, 250, 600, 72, { col: '#6d6c68', rimCol: 'rgba(255,255,240,.3)', win: 22 });
+  hill(x => 600 + Math.sin(x / 140) * 10, -20, 800, '#79b043', '#3c6e24', '#c9e27a');
+  const bu = rng(8); for (const [bx, by, br] of [[60, 640, 90], [720, 650, 110], [640, 700, 70]]) for (let k = 0; k < 5; k++) { circ(c, bx + (bu() - .5) * br * 1.4, by - bu() * br * .6, br * (.4 + bu() * .3)); c.fillStyle = k % 2 ? '#5f9a35' : '#4c8a2c'; c.fill(); ink(c, 4); }
+  fig(all([M({ x: 270, y: 920, s: 740, pack: true, face: { mouth: 'smile', raise: .2, tilt: -.1, look: [1, 0] } }), D({ x: 480, y: 735, s: 285, pose: 'sit', flip: -1 })]), { out: 6 });
+  finish(.04); vignette(.25); } };
+
 window.poster = async name => { await document.fonts.load('80px Anton'); const p = POSTERS[name]; LW = p.w; LH = p.h; cv.width = LW * K; cv.height = LH * K; c = cv.getContext('2d'); c.setTransform(K, 0, 0, K, 0, 0); p.draw(); return cv.toDataURL('image/png'); };
-window.NAMES = Object.keys(POSTERS);
+window.NAMES = Object.keys(POSTERS).filter(n => !['banner', 'pfp'].includes(n));
 </script></body></html>
