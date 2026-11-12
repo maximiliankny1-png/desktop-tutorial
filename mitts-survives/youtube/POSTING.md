@@ -3,8 +3,8 @@
 ## YouTube channel
 
 **Name:** Mitts Survives · **Handle:** @mittssurvives
-**Banner:** `banner.png` (2560×1440), illustrated poster style (11 Nov 2026, from The Haven thumbnail): a sunset over an overgrown ruined city, Mitts and Biscuit walking toward you down the middle of a cracked road, the Pale shambling behind, wrecked cars, a chain-link fence and a floodlight, no text. Mitts, Biscuit and the Pale sit inside YouTube's 1235×338 minimum safe area. Source: `haven/tools/poster.html` (`node tools/posters.js <outdir> banner`).
-**Profile picture:** `../pfp.png` (1024×1024), same style: Mitts in profile with Biscuit sitting beside him, overgrown city under a grey, foggy sky. Source: `posters.js <outdir> pfp`.
+**Banner:** `banner.png` (2560×1440), new design 12 Nov 2026 (the user dropped the old banner/pfp rules): Mitts and Biscuit on a rooftop at dusk looking over the ruined city, the Haven stadium lights in the distance, the Pale's eyes in the streets, and the "MITTS SURVIVES" logo with "THE WORLD ENDED. WE DIDN'T." Characters and logo sit in YouTube's 1235×338 safe area; the rest of the roof shows on TV. Source: `haven/tools/poster.html` (`node tools/posters.js <outdir> banner`).
+**Profile picture:** `../pfp.png` (1024×1024): a bold close-up of Mitts in profile against a huge sunset sun, Biscuit sitting on a ledge in front of him, overgrown ruins either side. Source: `posters.js <outdir> pfp`.
 
 ### Channel description (About section)
 ```
