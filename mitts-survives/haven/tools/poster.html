@@ -331,43 +331,33 @@ function rooftop(y0, x0, x1) { box(c, x0, y0, x1 - x0, LH - y0 + 20, '#5a5258', 
   for (let i = 0; i < 9; i++) { const x = x0 + r() * (x1 - x0); c.beginPath(); c.moveTo(x, y0 - 14); c.bezierCurveTo(x + 10, y0 + 30, x - 12, y0 + 70, x + 4, y0 + 90 + r() * 90); ink(c, 6); c.lineWidth = 3.5; c.strokeStyle = '#4c7a2e'; c.stroke(); } }
 POSTERS.banner = { w: 1920, h: 1080, grain: .015, draw() { // rooftop at dusk over the dead city; logo + tagline; everything important in the safe area (logical x 497-1423, y 413-667)
   LT = { x: 1, y: -.5, rim: 'rgba(255,180,110,.95)', shade: 'rgba(50,22,60,.42)', sx: -.9, sa: .35 };
-  sky('dusk', 760); sunRays(1500, 600, .1); sun(1500, 600, 90);
+  sky('dusk', 700); sunRays(1500, 590, .1); sun(1500, 590, 90);
   for (let i = 0; i < 7; i++) { const bx = 260 + i * 210, by = 140 + (i % 3) * 40; c.beginPath(); c.moveTo(bx - 12, by); c.quadraticCurveTo(bx - 5, by - 7, bx, by); c.quadraticCurveTo(bx + 5, by - 7, bx + 12, by); ink(c, 3); }
-  farCity(640, 260, '#7a4a58', 21); haze(640, 120, 'rgba(255,150,110,A)');
-  // the Haven stadium far away with its ring of light
-  tower(1500, 640, 150, .8); tower(1780, 640, 150, .8); stadium(1470, 1810, 650, 110, { lit: true, col: '#4a4456' });
-  farCity(700, 190, '#563848', 22); haze(700, 80, 'rgba(255,140,110,A)');
-  ruin(-40, 820, 260, 480, 31, { win: 20 }); ruin(1680, 820, 280, 520, 32, { win: 20 }); ruin(240, 840, 200, 330, 33, { win: 18, col: '#5f5a58' }); ruin(1500, 850, 190, 300, 34, { win: 18, col: '#5f5a58' });
-  // the street far below, full of the Pale (glowing eyes)
-  // the streets between the buildings, full of the Pale (glowing eyes), just beyond the parapet
-  c.fillStyle = grad(c, 0, 600, 0, 680, [[0, 'rgba(30,20,36,0)'], [1, '#221828']]); c.fillRect(0, 600, LW, 80); const er = rng(9); for (let i = 0; i < 60; i++) eyes(er() * LW, 618 + er() * 40, .45 + er() * .3);
-  // roof: parapet + concrete floor to the bottom of the frame
-  c.fillStyle = grad(c, 0, 668, 0, LH, [[0, '#6a5e60'], [1, '#2e2830']]); c.fillRect(0, 668, LW, LH - 668); c.beginPath(); c.moveTo(0, 668); c.lineTo(LW, 668); ink(c, 6);
-  c.fillStyle = 'rgba(255,170,100,.3)'; c.fillRect(0, 668, LW, 10);
-  const rr2 = rng(12); for (let i = 0; i < 14; i++) { const x = rr2() * LW, y = 700 + rr2() * 360; ell(c, x, y, 50 + rr2() * 90, 10 + rr2() * 14); c.fillStyle = 'rgba(20,16,24,.35)'; c.fill(); }
-  for (let i = 0; i < 10; i++) { let x = rr2() * LW, y = 690 + rr2() * 360; c.beginPath(); c.moveTo(x, y); for (let q = 0; q < 4; q++) { x += (rr2() - .5) * 60; y += 10 + rr2() * 20; c.lineTo(x, y); } ink(c, 3); }
-  for (const [vx, vw] of [[90, 260], [1700, 220]]) { box(c, vx, 760, vw, 160, '#7d6e62', 6, 8); for (let k = 0; k < 5; k++) { c.beginPath(); c.moveTo(vx + 20, 790 + k * 24); c.lineTo(vx + vw - 20, 790 + k * 24); ink(c, 3); } }
-  rubble(1300, 1000, 500, 71); rubble(100, 1040, 400, 72); for (let i = 0; i < 40; i++) { const x = rr2() * LW, y = 680 + rr2() * 380, hh = 10 + rr2() * 14; c.beginPath(); c.moveTo(x - 4, y); c.quadraticCurveTo(x - 2, y - hh * .6, x - 6, y - hh); c.quadraticCurveTo(x + 1, y - hh * .5, x + 4, y); c.closePath(); c.fillStyle = '#6aa53a'; c.fill(); ink(c, 2); }
-  // roof props for the full (TV) frame: puddles with sky, a water tower, camp corner with lantern and bedroll
-  for (const [px, py, pw] of [[700, 900, 160], [1150, 980, 220], [420, 1000, 120]]) { ell(c, px, py, pw, pw * .16); c.fillStyle = grad(c, 0, py - 20, 0, py + 20, [[0, '#d98a6a'], [1, '#6a4a6a']]); c.fill(); ink(c, 3); }
-  for (const lx of [1600, 1820]) { c.beginPath(); c.moveTo(lx, 1090); c.lineTo(lx + (lx < 1700 ? 30 : -30), 760); ink(c, 14); c.lineWidth = 8; c.strokeStyle = '#6e5a4e'; c.stroke(); }
-  c.beginPath(); c.moveTo(1630, 900); c.lineTo(1790, 1000); c.moveTo(1790, 900); c.lineTo(1630, 1000); ink(c, 5);
-  box(c, 1560, 600, 300, 170, '#8a5a3e', 6, 10); ell(c, 1710, 600, 150, 30); c.fillStyle = '#9a6a48'; c.fill(); ink(c, 5); for (let k = 0; k < 6; k++) { c.beginPath(); c.moveTo(1575 + k * 52, 610); c.lineTo(1575 + k * 52, 766); ink(c, 3); }
-  box(c, 260, 960, 260, 60, '#3f6a8a', 5, 26); box(c, 230, 950, 70, 70, '#6a4326', 5, 14);
-  glow(c, 600, 960, 200, GL_AMBER, .5); box(c, 580, 920, 40, 56, '#3a3a40', 4, 7); box(c, 588, 930, 24, 36, '#ffd977', 3, 4); cap(c, 580, 916, 620, 916, 7, INK);
-  box(c, 0, 640, LW, 30, '#756a6c', 5);
-    c.beginPath(); c.moveTo(380, 640); c.lineTo(380, 380); ink(c, 8); c.lineWidth = 4; c.strokeStyle = '#6a6e78'; c.stroke(); for (const [ax, ay] of [[350, 450], [410, 480], [355, 510]]) { c.beginPath(); c.moveTo(380, ay); c.lineTo(ax, ay - 14); ink(c, 6); }
-  fig(all([M({ x: 560, y: 664, s: 245, face: { eye: 'normal', raise: .2, tilt: .1, mouth: 'smile', look: [1, 0] } }), D({ x: 670, y: 664, s: 110, pose: 'sit' })]), { out: 5, sd: 8, rd: 3 });
+  // skyline sits on the horizon (y 650); the ground below it is filled, so nothing floats
+  farCity(650, 250, '#7a4a58', 21); haze(650, 110, 'rgba(255,150,110,A)');
+  tower(1530, 650, 150, .8); tower(1790, 650, 150, .8); stadium(1500, 1820, 652, 110, { lit: true, col: '#4a4456' });
+  farCity(660, 170, '#563848', 22); haze(660, 70, 'rgba(255,140,110,A)');
+  c.fillStyle = '#2a1e2c'; c.fillRect(0, 650, LW, 40); const er = rng(9); for (let i = 0; i < 46; i++) eyes(er() * LW, 655 + er() * 20, .4 + er() * .25);
+  ruin(-40, 700, 250, 470, 31, { win: 20, vines: .5 }); ruin(1690, 700, 270, 500, 32, { win: 20, vines: .5 }); ruin(230, 700, 190, 300, 33, { win: 18, col: '#5f5a58', vines: .4 });
+  // the roof: a clean parapet and a plain concrete floor down to the bottom
+  box(c, -10, 640, LW + 20, 30, '#7a6e70', 5); c.fillStyle = 'rgba(255,170,100,.35)'; c.fillRect(0, 640, LW, 6);
+  c.fillStyle = grad(c, 0, 670, 0, LH, [[0, '#5e5256'], [.5, '#463c44'], [1, '#2a242c']]); c.fillRect(0, 670, LW, LH - 670); c.beginPath(); c.moveTo(0, 670); c.lineTo(LW, 670); ink(c, 5);
+  c.strokeStyle = 'rgba(20,14,24,.18)'; c.lineWidth = 2; for (let k = 1; k < 6; k++) { const y = 670 + Math.pow(k / 6, 1.6) * 410; c.beginPath(); c.moveTo(0, y); c.lineTo(LW, y); c.stroke(); }
+  for (let k = -8; k <= 8; k++) { c.beginPath(); c.moveTo(960 + k * 120, 670); c.lineTo(960 + k * 420, LH); c.stroke(); }
+  c.fillStyle = grad(c, 0, 670, 0, 760, [[0, 'rgba(255,160,100,.18)'], [1, 'rgba(255,160,100,0)']]); c.fillRect(0, 670, LW, 90);
+  fig(all([M({ x: 560, y: 668, s: 245, face: { eye: 'normal', raise: .2, tilt: .1, mouth: 'smile', look: [1, 0] } }), D({ x: 670, y: 668, s: 110, pose: 'sit' })]), { out: 5, sd: 8, rd: 3 });
   logo(1110, 560, 112, 'THE WORLD ENDED. WE DIDN’T.');
   finish(.1); vignette(.4); } };
-POSTERS.pfp = { w: 768, h: 768, out: 2048, grain: .015, draw() { // bold close-up: Mitts in profile against a huge sunset sun, Biscuit peeking out of the backpack
+POSTERS.pfp = { w: 768, h: 768, out: 2048, grain: .015, draw() { // close-up: Mitts in profile, the sun setting behind the skyline, Biscuit on a ledge
   LT = { x: -.4, y: -1, rim: 'rgba(255,200,120,.95)', shade: 'rgba(70,26,60,.4)', sx: 0, sa: 0 };
-  sky('sunset', 768); sunRays(400, 330, .14); circ(c, 400, 330, 300); c.fillStyle = grad(c, 0, 30, 0, 630, [[0, '#ffe9a8'], [.6, '#ffb44a'], [1, '#f2802e']]); c.fill(); ink(c, 0);
-  farCity(640, 220, '#a4573f', 41); haze(640, 100, 'rgba(255,170,110,A)'); ruin(-30, 760, 170, 420, 51, { win: 18 }); ruin(640, 760, 160, 460, 52, { win: 18 });
-  const er = rng(4); for (let i = 0; i < 10; i++) eyes(150 + er() * 470, 690 + er() * 40, .8);
-  box(c, 400, 700, 420, 120, '#7a6e6a', 6); c.fillStyle = 'rgba(255,170,100,.4)'; c.fillRect(400, 700, 420, 12); box(c, 390, 690, 440, 18, '#8a7e78', 5);
-  for (const vx of [470, 610, 720]) { c.beginPath(); c.moveTo(vx, 700); c.bezierCurveTo(vx + 10, 730, vx - 10, 760, vx + 4, 800); ink(c, 6); c.lineWidth = 3.5; c.strokeStyle = '#4c7a2e'; c.stroke(); }
-  fig(all([D({ x: 525, y: 692, s: 300, pose: 'sit', flip: -1 }), M({ x: 250, y: 1010, s: 760, face: { eye: 'normal', raise: .25, tilt: .15, mouth: 'smile', look: [1, 0] } })]), { out: 8, sd: 16, rd: 5 });
+  sky('sunset', 560); sunRays(470, 430, .12); sun(470, 430, 170);
+  farCity(560, 230, '#9b5340', 41); haze(560, 90, 'rgba(255,170,110,A)'); farCity(575, 150, '#7a4234', 42);
+  c.fillStyle = grad(c, 0, 570, 0, LH, [[0, '#3a2630'], [1, '#1e141c']]); c.fillRect(0, 570, LW, LH - 570); c.beginPath(); c.moveTo(0, 571); c.lineTo(LW, 571); ink(c, 4);
+  const er = rng(4); for (let i = 0; i < 9; i++) eyes(380 + er() * 380, 590 + er() * 30, .7);
+  ruin(-40, 800, 160, 520, 51, { win: 18, vines: .5 }); ruin(660, 800, 150, 420, 52, { win: 18, vines: .5 });
+  box(c, 380, 690, 420, 120, '#7a6e6a', 6); c.fillStyle = 'rgba(255,170,100,.4)'; c.fillRect(380, 690, 420, 10); box(c, 372, 680, 440, 18, '#8a7e78', 5);
+  for (const vx of [450, 600, 720]) { c.beginPath(); c.moveTo(vx, 690); c.bezierCurveTo(vx + 10, 720, vx - 10, 750, vx + 4, 790); ink(c, 6); c.lineWidth = 3.5; c.strokeStyle = '#4c7a2e'; c.stroke(); }
+  fig(all([D({ x: 515, y: 682, s: 290, pose: 'sit', flip: -1 }), M({ x: 230, y: 1010, s: 760, face: { eye: 'normal', raise: .25, tilt: .15, mouth: 'smile', look: [1, 0] } })]), { out: 8, sd: 16, rd: 5 });
   finish(.06); vignette(.3); } };
 // rendered at 2x the output size, then scaled down with high-quality filtering (smooth outlines, no jaggies)
 window.poster = async name => { await document.fonts.load('80px Anton'); const p = POSTERS[name]; LW = p.w; LH = p.h; const base = p.out ? p.out / p.w : 4 / 3; SX = 2; K = base * SX; GRAIN_A = p.grain != null ? p.grain : .03;
