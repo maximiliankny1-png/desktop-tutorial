@@ -80,6 +80,11 @@ The approved first preview (V1) is also kept: `mitts-survives/mitts-explains/ref
 **FILL THE FRAME (user, 11 Nov)**
 - No shapes floating on empty space. The hero object is big (globe r ≈ 330 in close-ups), sits in a real scene with depth layers (sky, far mountains, hills, ground, foreground grass) or in a glowing space backdrop with specks, sparkles and the Sun. If a frame looks sparse, add surroundings, clouds, glows, particles.
 
+**RESTING ON THINGS (user, 12 Nov, after the sleep video: "Mitts is sleeping and is levitating next to the bed")**
+- A character who lies, sits or leans must be ON the thing: in bed = lying along the mattress, head on the pillow, the duvet drawn AFTER him as a mound over the body (`sleepingMitts()` in `ep6_sleep/shots.js`: `mittsR` rotated -90 degrees with `still: true`, the bed drawn without its flat duvet). `mittsR` is drawn from the feet, so a rotated figure's head lands about 0.75 s away from the origin: work out where the head ends up before placing him.
+- Furniture never pokes through other furniture (a side table stands beside or clearly in front), stands and props stand on a surface (bench, floor, ground), and things attached to a drifting layer drift with it.
+- Pills, gauges and bubbles keep clear of each other and of wall art, lamps and shelves; check every still for this, plus the frames around each pop-in.
+
 **Topics:** NOT a survival channel: science, space, the body, tech, money, history, how things work, "what if". Never reference Mitts Survives story episodes.
 
 **Posting caption (user, 10 Nov), exactly:**

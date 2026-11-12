@@ -370,7 +370,7 @@ function castShadow(x, y, w, sun) {
 
 // ---------- Mitts in the Ref 3 shape language (a cream round head with a warm rim like the reference's Sun, big dark eyes, rosy cheeks) ----------
 // origin = between the feet, s = height in px. o: {x, y, s, t, rot, arms: {L, R} (radians from straight down, + = outward/up) or
-// hands: {L: [x, y], R: [x, y]} (unit coords), armsBehind, eyes: 'open'|'wide'|'shut'|'happy', mouth: 'smile'|'o'|'flat', look: [x, y], tailA, hold(hx, hy),
+// still: true stops the headband tails fluttering (lying asleep). hands: {L: [x, y], R: [x, y]} (unit coords), armsBehind, eyes: 'open'|'wide'|'shut'|'happy', mouth: 'smile'|'o'|'flat', look: [x, y], tailA, hold(hx, hy),
 // noShadow, light: -1 (lit from the left, default) | 1, sun (from beach(): adds a cast shadow)}
 function mittsR(o) {
   const s = o.s || 700, t = o.t || 0, look = o.look || [0, 0], INK = '#2A0A5E', L = o.light == null ? -1 : o.light;
@@ -388,7 +388,7 @@ function mittsR(o) {
     circle(c, hx + L * .022, hy - .024, .02); c.fillStyle = 'rgba(255,255,255,.6)'; c.fill(); };
   if (o.armsBehind) { arm(-1); arm(1); mit(-1); mit(1); }
   const ta = o.tailA == null ? 2.1 : o.tailA, kx = -.215, ky = -.86;
-  [[.24, '#C81E40', .0], [.2, '#F0264E', .5]].forEach(([len, col, ph]) => { const a = ta + Math.sin(t * 6 + ph * 3) * .22 + ph * .35; cap(kx, ky, kx + Math.cos(a) * len, ky + Math.sin(a) * len, .052, col); });
+  [[.24, '#C81E40', .0], [.2, '#F0264E', .5]].forEach(([len, col, ph]) => { const a = ta + (o.still ? 0 : Math.sin(t * 6 + ph * 3) * .22) + ph * .35; cap(kx, ky, kx + Math.cos(a) * len, ky + Math.sin(a) * len, .052, col); });
   // hood (with a rim of light), body with a light side, a shadow side and a ribbed hem, pocket, drawstrings
   const r0 = L < 0 ? Math.PI * .95 : -Math.PI * .45, r1 = L < 0 ? Math.PI * 1.45 : Math.PI * .05;
   circle(c, 0, -.64, .25); c.fillStyle = '#55702E'; c.fill(); c.beginPath(); c.arc(0, -.64, .24, r0, r1); c.lineWidth = .018; c.lineCap = 'round'; c.strokeStyle = '#8FB04E'; c.stroke();
