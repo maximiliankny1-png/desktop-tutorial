@@ -1,0 +1,1631 @@
+{
+ "total": 76.53,
+ "part": 0,
+ "voted": null,
+ "vote": null,
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "dur": 2.6,
+   "lines": [
+    {
+     "start": 0.35,
+     "end": 1.8,
+     "text": "How do birds actually fly?",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "wing",
+   "start": 2.6,
+   "dur": 16.63,
+   "lines": [
+    {
+     "start": 2.9,
+     "end": 9.52,
+     "text": "A bird's wing is curved, and tilted slightly upward as it moves through the air.",
+     "who": null
+    },
+    {
+     "start": 9.87,
+     "end": 14.28,
+     "text": "That shape pushes air down behind the wing. And when you push air down, the air pushes you up.",
+     "who": null
+    },
+    {
+     "start": 14.63,
+     "end": 18.63,
+     "text": "That push is called lift. It's the same trick that keeps a jumbo jet in the sky.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "flap",
+   "start": 19.23,
+   "dur": 18.29,
+   "lines": [
+    {
+     "start": 19.53,
+     "end": 21.59,
+     "text": "But birds don't have engines. So they flap.",
+     "who": null
+    },
+    {
+     "start": 21.94,
+     "end": 27.09,
+     "text": "On the downstroke, the wing pushes air down and back, lifting the bird and driving it forward.",
+     "who": null
+    },
+    {
+     "start": 27.44,
+     "end": 36.92,
+     "text": "On the upstroke, the wing folds in and the feathers part slightly, so air slips through instead of pushing it back down.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "body",
+   "start": 37.52,
+   "dur": 21.67,
+   "lines": [
+    {
+     "start": 37.82,
+     "end": 42.69,
+     "text": "To make that work, birds are built for flight from the inside out.",
+     "who": null
+    },
+    {
+     "start": 43.04,
+     "end": 46.38,
+     "text": "Many of their bones are hollow, braced with tiny struts, like a bridge.",
+     "who": null
+    },
+    {
+     "start": 46.73,
+     "end": 49.64,
+     "text": "Their chest muscles can make up a quarter of their whole body weight.",
+     "who": null
+    },
+    {
+     "start": 49.99,
+     "end": 58.59,
+     "text": "And their lungs work in one direction, with air sacs that keep fresh air flowing even while they breathe out.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "masters",
+   "start": 59.19,
+   "dur": 12.39,
+   "lines": [
+    {
+     "start": 59.49,
+     "end": 60.95,
+     "text": "Some birds have perfected it.",
+     "who": null
+    },
+    {
+     "start": 61.3,
+     "end": 65.75,
+     "text": "A hummingbird beats its wings up to eighty times a second, and can even fly backwards.",
+     "who": null
+    },
+    {
+     "start": 66.1,
+     "end": 70.98,
+     "text": "An albatross can glide for hours, barely flapping at all, riding the wind over the waves.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "end",
+   "start": 71.58,
+   "dur": 4.95,
+   "lines": [
+    {
+     "start": 71.93,
+     "end": 73.64,
+     "text": "Mitts has been flapping for twenty minutes.",
+     "who": null
+    },
+    {
+     "start": 73.99,
+     "end": 74.88,
+     "text": "He's still on the ground.",
+     "who": null
+    }
+   ],
+   "tip": null
+  }
+ ],
+ "words": [
+  {
+   "w": "How",
+   "s": 0.35,
+   "e": 0.51,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "do",
+   "s": 0.51,
+   "e": 0.59,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "birds",
+   "s": 0.59,
+   "e": 0.81,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "actually",
+   "s": 0.81,
+   "e": 1.27,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "fly?",
+   "s": 1.27,
+   "e": 1.57,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "A",
+   "s": 5.76,
+   "e": 5.84,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "bird's",
+   "s": 5.84,
+   "e": 6.2,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "wing",
+   "s": 6.2,
+   "e": 6.32,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 6.32,
+   "e": 6.48,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "curved,",
+   "s": 6.48,
+   "e": 6.76,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 6.76,
+   "e": 7.18,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "tilted",
+   "s": 7.18,
+   "e": 7.48,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "slightly",
+   "s": 7.48,
+   "e": 7.78,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "upward",
+   "s": 7.78,
+   "e": 8.22,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "as",
+   "s": 8.22,
+   "e": 8.58,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "it",
+   "s": 8.58,
+   "e": 8.7,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "moves",
+   "s": 8.7,
+   "e": 8.88,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "through",
+   "s": 8.88,
+   "e": 9.16,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 9.16,
+   "e": 9.26,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "air.",
+   "s": 9.26,
+   "e": 9.4,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "That",
+   "s": 9.87,
+   "e": 10.01,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "shape",
+   "s": 10.01,
+   "e": 10.23,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "pushes",
+   "s": 10.23,
+   "e": 10.55,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "air",
+   "s": 10.55,
+   "e": 10.89,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "down",
+   "s": 10.89,
+   "e": 11.13,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "behind",
+   "s": 11.13,
+   "e": 11.37,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 11.37,
+   "e": 11.61,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "wing.",
+   "s": 11.61,
+   "e": 11.79,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "And",
+   "s": 12.17,
+   "e": 12.25,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "when",
+   "s": 12.25,
+   "e": 12.37,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 12.37,
+   "e": 12.45,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "push",
+   "s": 12.45,
+   "e": 12.67,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "air",
+   "s": 12.67,
+   "e": 12.87,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "down,",
+   "s": 12.87,
+   "e": 13.13,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 13.43,
+   "e": 13.47,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "air",
+   "s": 13.47,
+   "e": 13.59,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "pushes",
+   "s": 13.59,
+   "e": 13.83,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 13.83,
+   "e": 14.05,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "up.",
+   "s": 14.05,
+   "e": 14.19,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "That",
+   "s": 14.63,
+   "e": 14.81,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "push",
+   "s": 14.81,
+   "e": 15.03,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 15.03,
+   "e": 15.31,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "called",
+   "s": 15.31,
+   "e": 15.55,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "lift.",
+   "s": 15.55,
+   "e": 15.83,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "It's",
+   "s": 16.25,
+   "e": 16.33,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 16.33,
+   "e": 16.45,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "same",
+   "s": 16.45,
+   "e": 16.63,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "trick",
+   "s": 16.63,
+   "e": 16.93,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 16.93,
+   "e": 17.21,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "keeps",
+   "s": 17.21,
+   "e": 17.43,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 17.43,
+   "e": 17.61,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "jumbo",
+   "s": 17.61,
+   "e": 17.87,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "jet",
+   "s": 17.87,
+   "e": 18.05,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "in",
+   "s": 18.05,
+   "e": 18.19,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 18.19,
+   "e": 18.27,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "sky.",
+   "s": 18.27,
+   "e": 18.43,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "But",
+   "s": 19.53,
+   "e": 19.65,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "birds",
+   "s": 19.65,
+   "e": 19.83,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "don't",
+   "s": 19.83,
+   "e": 20.21,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "have",
+   "s": 20.21,
+   "e": 20.29,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "engines.",
+   "s": 20.29,
+   "e": 20.57,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "So",
+   "s": 20.97,
+   "e": 21.11,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "they",
+   "s": 21.11,
+   "e": 21.23,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "flap.",
+   "s": 21.23,
+   "e": 21.43,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "On",
+   "s": 21.94,
+   "e": 22.08,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 22.08,
+   "e": 22.16,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "downstroke,",
+   "s": 22.16,
+   "e": 22.66,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 23.02,
+   "e": 23.08,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "wing",
+   "s": 23.08,
+   "e": 23.24,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "pushes",
+   "s": 23.24,
+   "e": 23.64,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "air",
+   "s": 23.86,
+   "e": 24.04,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "down",
+   "s": 24.04,
+   "e": 24.3,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 24.3,
+   "e": 24.56,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "back,",
+   "s": 24.56,
+   "e": 24.84,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "lifting",
+   "s": 25.1,
+   "e": 25.36,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 25.36,
+   "e": 25.6,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "bird",
+   "s": 25.6,
+   "e": 25.78,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 25.78,
+   "e": 26.08,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "driving",
+   "s": 26.08,
+   "e": 26.34,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "it",
+   "s": 26.34,
+   "e": 26.56,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "forward.",
+   "s": 26.56,
+   "e": 26.78,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "On",
+   "s": 30.92,
+   "e": 31.4,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 31.4,
+   "e": 31.58,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "upstroke,",
+   "s": 31.58,
+   "e": 32.02,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 32.02,
+   "e": 32.32,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "wing",
+   "s": 32.32,
+   "e": 32.48,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "folds",
+   "s": 32.48,
+   "e": 32.82,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "in",
+   "s": 32.82,
+   "e": 33.06,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 33.06,
+   "e": 33.32,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 33.32,
+   "e": 33.42,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "feathers",
+   "s": 33.42,
+   "e": 33.68,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "part",
+   "s": 33.68,
+   "e": 33.96,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "slightly,",
+   "s": 33.96,
+   "e": 34.32,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "so",
+   "s": 34.32,
+   "e": 34.62,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "air",
+   "s": 34.76,
+   "e": 34.92,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "slips",
+   "s": 34.92,
+   "e": 35.24,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "through",
+   "s": 35.24,
+   "e": 35.5,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "instead",
+   "s": 35.5,
+   "e": 35.78,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 35.78,
+   "e": 35.9,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "pushing",
+   "s": 35.9,
+   "e": 36.16,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "it",
+   "s": 36.16,
+   "e": 36.3,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "back",
+   "s": 36.3,
+   "e": 36.46,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "down.",
+   "s": 36.46,
+   "e": 36.76,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "To",
+   "s": 37.82,
+   "e": 37.94,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "make",
+   "s": 37.94,
+   "e": 38.08,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 38.08,
+   "e": 38.28,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "work,",
+   "s": 38.28,
+   "e": 38.5,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "birds",
+   "s": 38.82,
+   "e": 38.98,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "are",
+   "s": 38.98,
+   "e": 39.2,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "built",
+   "s": 39.2,
+   "e": 39.86,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "for",
+   "s": 39.86,
+   "e": 41.34,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "flight",
+   "s": 41.34,
+   "e": 41.6,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "from",
+   "s": 41.6,
+   "e": 41.82,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 41.82,
+   "e": 41.94,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "inside",
+   "s": 41.94,
+   "e": 42.1,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "out.",
+   "s": 42.1,
+   "e": 42.48,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "Many",
+   "s": 43.04,
+   "e": 43.32,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 43.32,
+   "e": 43.4,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "their",
+   "s": 43.4,
+   "e": 43.5,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "bones",
+   "s": 43.5,
+   "e": 43.74,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "are",
+   "s": 43.74,
+   "e": 43.92,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "hollow,",
+   "s": 43.92,
+   "e": 44.2,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "braced",
+   "s": 44.2,
+   "e": 44.72,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "with",
+   "s": 44.72,
+   "e": 45.0,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "tiny",
+   "s": 45.0,
+   "e": 45.24,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "struts,",
+   "s": 45.24,
+   "e": 45.68,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "like",
+   "s": 45.68,
+   "e": 45.86,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 45.86,
+   "e": 45.98,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "bridge.",
+   "s": 45.98,
+   "e": 46.14,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "Their",
+   "s": 46.73,
+   "e": 46.85,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "chest",
+   "s": 46.85,
+   "e": 47.03,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "muscles",
+   "s": 47.03,
+   "e": 47.43,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "can",
+   "s": 47.43,
+   "e": 47.83,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "make",
+   "s": 47.83,
+   "e": 47.99,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "up",
+   "s": 47.99,
+   "e": 48.17,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 48.17,
+   "e": 48.29,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "quarter",
+   "s": 48.29,
+   "e": 48.53,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 48.53,
+   "e": 48.79,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "their",
+   "s": 48.79,
+   "e": 48.89,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "whole",
+   "s": 48.89,
+   "e": 49.05,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "body",
+   "s": 49.05,
+   "e": 49.31,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "weight.",
+   "s": 49.31,
+   "e": 49.51,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "And",
+   "s": 53.03,
+   "e": 53.25,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "their",
+   "s": 53.25,
+   "e": 53.79,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "lungs",
+   "s": 53.79,
+   "e": 54.01,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "work",
+   "s": 54.01,
+   "e": 54.35,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "in",
+   "s": 54.35,
+   "e": 54.49,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "one",
+   "s": 54.49,
+   "e": 54.63,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "direction,",
+   "s": 54.63,
+   "e": 54.95,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "with",
+   "s": 54.95,
+   "e": 55.55,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "air",
+   "s": 55.55,
+   "e": 55.75,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "sacs",
+   "s": 55.75,
+   "e": 56.17,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 56.17,
+   "e": 56.27,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "keep",
+   "s": 56.27,
+   "e": 56.49,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "fresh",
+   "s": 56.49,
+   "e": 56.73,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "air",
+   "s": 56.73,
+   "e": 56.95,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "flowing",
+   "s": 56.95,
+   "e": 57.19,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "even",
+   "s": 57.19,
+   "e": 57.73,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "while",
+   "s": 57.73,
+   "e": 57.95,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "they",
+   "s": 57.95,
+   "e": 58.09,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "breathe",
+   "s": 58.09,
+   "e": 58.25,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "out.",
+   "s": 58.25,
+   "e": 58.47,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "Some",
+   "s": 59.49,
+   "e": 59.69,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "birds",
+   "s": 59.69,
+   "e": 59.93,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "have",
+   "s": 59.93,
+   "e": 60.27,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "perfected",
+   "s": 60.27,
+   "e": 60.63,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "it.",
+   "s": 60.63,
+   "e": 60.87,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "A",
+   "s": 61.3,
+   "e": 61.42,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "hummingbird",
+   "s": 61.42,
+   "e": 61.88,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "beats",
+   "s": 61.88,
+   "e": 62.26,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "its",
+   "s": 62.26,
+   "e": 62.44,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "wings",
+   "s": 62.44,
+   "e": 62.6,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "up",
+   "s": 62.6,
+   "e": 62.92,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 62.92,
+   "e": 63.06,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "eighty",
+   "s": 63.06,
+   "e": 63.3,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "times",
+   "s": 63.3,
+   "e": 63.62,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 63.62,
+   "e": 63.76,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "second,",
+   "s": 63.76,
+   "e": 64.02,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 64.02,
+   "e": 64.36,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "can",
+   "s": 64.36,
+   "e": 64.52,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "even",
+   "s": 64.52,
+   "e": 64.74,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "fly",
+   "s": 64.74,
+   "e": 64.98,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "backwards.",
+   "s": 64.98,
+   "e": 65.38,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "An",
+   "s": 66.15,
+   "e": 66.22,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "albatross",
+   "s": 66.22,
+   "e": 66.7,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "can",
+   "s": 66.7,
+   "e": 67.1,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "glide",
+   "s": 67.1,
+   "e": 67.34,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "for",
+   "s": 67.34,
+   "e": 67.56,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "hours,",
+   "s": 67.56,
+   "e": 67.86,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "barely",
+   "s": 68.16,
+   "e": 68.36,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "flapping",
+   "s": 68.36,
+   "e": 68.8,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "at",
+   "s": 68.8,
+   "e": 68.96,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "all,",
+   "s": 68.96,
+   "e": 69.1,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "riding",
+   "s": 69.4,
+   "e": 69.6,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 69.6,
+   "e": 69.82,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "wind",
+   "s": 69.82,
+   "e": 70.0,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "over",
+   "s": 70.0,
+   "e": 70.36,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 70.36,
+   "e": 70.54,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "waves.",
+   "s": 70.54,
+   "e": 70.72,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "Mitts",
+   "s": 71.98,
+   "e": 72.11,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "has",
+   "s": 72.11,
+   "e": 72.27,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "been",
+   "s": 72.27,
+   "e": 72.41,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "flapping",
+   "s": 72.41,
+   "e": 72.69,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "for",
+   "s": 72.69,
+   "e": 72.91,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "twenty",
+   "s": 72.91,
+   "e": 73.11,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "minutes.",
+   "s": 73.11,
+   "e": 73.35,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "He's",
+   "s": 73.99,
+   "e": 74.15,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "still",
+   "s": 74.15,
+   "e": 74.29,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "on",
+   "s": 74.29,
+   "e": 74.43,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 74.43,
+   "e": 74.53,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "ground.",
+   "s": 74.53,
+   "e": 74.65,
+   "line": "5_1",
+   "who": null
+  }
+ ]
+}
