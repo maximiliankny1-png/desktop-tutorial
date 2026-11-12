@@ -6,7 +6,7 @@ body{margin:0;background:#000}</style></head><body><canvas id="c"></canvas>
 <script>
 // Illustrated thumbnails ("comic poster" style): painted sky + ruins, thick ink outlines on everything, big condensed yellow headline.
 // window.poster(name) -> PNG dataURL. Landscape posters are 2560x1440, vertical covers 1440x2560 (logical 1920x1080 / 1080x1920, K = 4/3).
-const K = 4 / 3, INK = '#15110f', cv = document.getElementById('c');
+let K = 4 / 3, SX = 1; const INK = '#15110f', cv = document.getElementById('c');
 let LW, LH, c;
 const R = rng(1);
 function ink(cx, lw = 5) { cx.lineJoin = 'round'; cx.lineCap = 'round'; cx.lineWidth = lw; cx.strokeStyle = INK; cx.stroke(); }
@@ -27,7 +27,8 @@ function sunRays(x, y, a = .1) { c.save(); c.globalCompositeOperation = 'screen'
   const g = c.createRadialGradient(x, y, 0, x, y, 1500); g.addColorStop(0, `rgba(255,214,140,${a})`); g.addColorStop(1, 'rgba(255,214,140,0)'); c.fillStyle = g; c.fill(); } c.restore(); }
 function haze(y, h, col) { c.fillStyle = grad(c, 0, y - h, 0, y + h * .3, [[0, col.replace('A', 0)], [.7, col.replace('A', .55)], [1, col.replace('A', 0)]]); c.fillRect(0, y - h, LW, h * 1.3); }
 const GRAIN = (() => { const g = new OffscreenCanvas(256, 256), x = g.getContext('2d'), d = x.createImageData(256, 256), r = rng(99); for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); return g; })();
-function finish(warm = .1) { c.save(); c.globalCompositeOperation = 'soft-light'; c.fillStyle = `rgba(255,170,90,${warm})`; c.fillRect(0, 0, LW, LH); c.globalCompositeOperation = 'overlay'; c.globalAlpha = .07; c.fillStyle = c.createPattern(GRAIN, 'repeat'); c.fillRect(0, 0, LW, LH); c.restore(); }
+let GRAIN_A = .035;
+function finish(warm = .1) { c.save(); c.globalCompositeOperation = 'soft-light'; c.fillStyle = `rgba(255,170,90,${warm})`; c.fillRect(0, 0, LW, LH); c.globalCompositeOperation = 'overlay'; c.globalAlpha = GRAIN_A; c.fillStyle = c.createPattern(GRAIN, 'repeat'); c.fillRect(0, 0, LW, LH); c.restore(); }
 // far city: hazy blocks, no ink (atmosphere)
 function farCity(base, hMax, col, seed, lit) {
   const r = rng(seed); let x = -40;
@@ -109,7 +110,7 @@ function fig(draw, o = {}) {
   const id = ox.getImageData(0, 0, w, h), d = id.data, m = new ImageData(w, h), md = m.data, thr = o.thr || 70;
   for (let y = 0; y < h - 1; y++) for (let x = 0; x < w - 1; x++) { const i = (y * w + x) * 4; if (d[i + 3] < 40) continue;
     for (const j of [i + 4, i + w * 4]) { const a = d[j + 3]; if (a < 40) continue; const df = Math.abs(d[i] - d[j]) + Math.abs(d[i + 1] - d[j + 1]) + Math.abs(d[i + 2] - d[j + 2]); if (df > thr) { md[i] = 21; md[i + 1] = 17; md[i + 2] = 15; md[i + 3] = 255; break; } } }
-  const em = new OffscreenCanvas(w, h); em.getContext('2d').putImageData(m, 0, 0);
+  const em0 = new OffscreenCanvas(w, h); em0.getContext('2d').putImageData(m, 0, 0); const em = new OffscreenCanvas(w, h), emx = em.getContext('2d'); emx.filter = `blur(${.45 * SX}px)`; emx.drawImage(em0, 0, 0); emx.filter = 'none'; emx.globalCompositeOperation = 'source-over'; emx.drawImage(em, 0, 0);
   const sil = new OffscreenCanvas(w, h), sx = sil.getContext('2d'); sx.drawImage(off, 0, 0); sx.globalCompositeOperation = 'source-in'; sx.fillStyle = INK; sx.fillRect(0, 0, w, h);
   // cel shading: the side away from the light gets a soft shade band, the lit side a thin warm rim
   const band = (dx, dy, col, blur) => { const b = new OffscreenCanvas(w, h), bx = b.getContext('2d'); bx.drawImage(off, 0, 0); bx.globalCompositeOperation = 'destination-out'; bx.drawImage(off, dx, dy);
@@ -117,7 +118,7 @@ function fig(draw, o = {}) {
   const sd = (o.sd || 13) * K, rd = (o.rd || 4) * K, L = Math.hypot(LT.x, LT.y), ux = LT.x / L, uy = LT.y / L;
   band(ux * sd, uy * sd, LT.shade, 2); band(-ux * rd, -uy * rd, LT.rim, 0);
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0); const RO = (o.out || 6) * K; for (let a = 0; a < 6.28; a += .3) c.drawImage(sil, Math.cos(a) * RO, Math.sin(a) * RO);
-  c.drawImage(off, 0, 0); for (const [dx, dy] of [[0, 0], [1.2, 0], [0, 1.2], [1.2, 1.2]]) c.drawImage(em, dx, dy); c.restore();
+  c.drawImage(off, 0, 0); const es = .7 * SX; for (const [dx, dy] of [[0, 0], [es, 0], [0, es], [es, es], [-es * .5, es * .5]]) c.drawImage(em, dx, dy); c.restore();
 }
 const walkie = (cx, h) => { cx.save(); cx.translate(h[0], h[1]); cx.rotate(-.15); cx.beginPath(); cx.roundRect(-.025, -.11, .07, .13, .012); cx.fillStyle = '#2b2f36'; cx.fill(); cx.fillStyle = '#7de08f'; cx.fillRect(-.012, -.095, .044, .03); cx.lineCap = 'round'; cx.lineWidth = .012; cx.strokeStyle = '#2b2f36'; cx.beginPath(); cx.moveTo(0, -.11); cx.lineTo(0, -.18); cx.stroke(); cx.restore(); };
 const wrench = (cx, h) => { cx.save(); cx.translate(h[0], h[1]); cx.rotate(-1.1); cx.lineCap = 'round'; cx.lineWidth = .035; cx.strokeStyle = '#9aa1a8'; cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(.24, 0); cx.stroke(); cx.beginPath(); cx.arc(.27, 0, .045, .7, 5.6); cx.lineWidth = .03; cx.stroke(); cx.restore(); };
@@ -328,7 +329,7 @@ function logo(x, y, size, tag) { c.save(); c.textAlign = 'center'; c.textBaselin
 function rooftop(y0, x0, x1) { box(c, x0, y0, x1 - x0, LH - y0 + 20, '#5a5258', 6); c.fillStyle = grad(c, 0, y0, 0, y0 + 60, [[0, 'rgba(255,170,100,.45)'], [1, 'rgba(255,170,100,0)']]); c.fillRect(x0, y0, x1 - x0, 60);
   box(c, x0, y0 - 16, x1 - x0, 22, '#6e666a', 5); const r = rng(3); for (let i = 0; i < 6; i++) { const x = x0 + r() * (x1 - x0); c.beginPath(); c.moveTo(x, y0 + 8); c.lineTo(x + 14, y0 + 40); c.lineTo(x + 4, y0 + 70); ink(c, 2.5); }
   for (let i = 0; i < 9; i++) { const x = x0 + r() * (x1 - x0); c.beginPath(); c.moveTo(x, y0 - 14); c.bezierCurveTo(x + 10, y0 + 30, x - 12, y0 + 70, x + 4, y0 + 90 + r() * 90); ink(c, 6); c.lineWidth = 3.5; c.strokeStyle = '#4c7a2e'; c.stroke(); } }
-POSTERS.banner = { w: 1920, h: 1080, draw() { // rooftop at dusk over the dead city; logo + tagline; everything important in the safe area (logical x 497-1423, y 413-667)
+POSTERS.banner = { w: 1920, h: 1080, grain: .015, draw() { // rooftop at dusk over the dead city; logo + tagline; everything important in the safe area (logical x 497-1423, y 413-667)
   LT = { x: 1, y: -.5, rim: 'rgba(255,180,110,.95)', shade: 'rgba(50,22,60,.42)', sx: -.9, sa: .35 };
   sky('dusk', 760); sunRays(1500, 600, .1); sun(1500, 600, 90);
   for (let i = 0; i < 7; i++) { const bx = 260 + i * 210, by = 140 + (i % 3) * 40; c.beginPath(); c.moveTo(bx - 12, by); c.quadraticCurveTo(bx - 5, by - 7, bx, by); c.quadraticCurveTo(bx + 5, by - 7, bx + 12, by); ink(c, 3); }
@@ -359,7 +360,7 @@ POSTERS.banner = { w: 1920, h: 1080, draw() { // rooftop at dusk over the dead c
   fig(all([M({ x: 560, y: 664, s: 245, face: { eye: 'normal', raise: .2, tilt: .1, mouth: 'smile', look: [1, 0] } }), D({ x: 670, y: 664, s: 110, pose: 'sit' })]), { out: 5, sd: 8, rd: 3 });
   logo(1110, 560, 112, 'THE WORLD ENDED. WE DIDN’T.');
   finish(.1); vignette(.4); } };
-POSTERS.pfp = { w: 768, h: 768, draw() { // bold close-up: Mitts in profile against a huge sunset sun, Biscuit peeking out of the backpack
+POSTERS.pfp = { w: 768, h: 768, out: 2048, grain: .015, draw() { // bold close-up: Mitts in profile against a huge sunset sun, Biscuit peeking out of the backpack
   LT = { x: -.4, y: -1, rim: 'rgba(255,200,120,.95)', shade: 'rgba(70,26,60,.4)', sx: 0, sa: 0 };
   sky('sunset', 768); sunRays(400, 330, .14); circ(c, 400, 330, 300); c.fillStyle = grad(c, 0, 30, 0, 630, [[0, '#ffe9a8'], [.6, '#ffb44a'], [1, '#f2802e']]); c.fill(); ink(c, 0);
   farCity(640, 220, '#a4573f', 41); haze(640, 100, 'rgba(255,170,110,A)'); ruin(-30, 760, 170, 420, 51, { win: 18 }); ruin(640, 760, 160, 460, 52, { win: 18 });
@@ -368,6 +369,10 @@ POSTERS.pfp = { w: 768, h: 768, draw() { // bold close-up: Mitts in profile agai
   for (const vx of [470, 610, 720]) { c.beginPath(); c.moveTo(vx, 700); c.bezierCurveTo(vx + 10, 730, vx - 10, 760, vx + 4, 800); ink(c, 6); c.lineWidth = 3.5; c.strokeStyle = '#4c7a2e'; c.stroke(); }
   fig(all([D({ x: 525, y: 692, s: 300, pose: 'sit', flip: -1 }), M({ x: 250, y: 1010, s: 760, face: { eye: 'normal', raise: .25, tilt: .15, mouth: 'smile', look: [1, 0] } })]), { out: 8, sd: 16, rd: 5 });
   finish(.06); vignette(.3); } };
-window.poster = async name => { await document.fonts.load('80px Anton'); const p = POSTERS[name]; LW = p.w; LH = p.h; cv.width = LW * K; cv.height = LH * K; c = cv.getContext('2d'); c.setTransform(K, 0, 0, K, 0, 0); p.draw(); return cv.toDataURL('image/png'); };
+// rendered at 2x the output size, then scaled down with high-quality filtering (smooth outlines, no jaggies)
+window.poster = async name => { await document.fonts.load('80px Anton'); const p = POSTERS[name]; LW = p.w; LH = p.h; const base = p.out ? p.out / p.w : 4 / 3; SX = 2; K = base * SX; GRAIN_A = p.grain != null ? p.grain : .03;
+  cv.width = Math.round(LW * K); cv.height = Math.round(LH * K); c = cv.getContext('2d'); c.setTransform(K, 0, 0, K, 0, 0); p.draw();
+  let src = cv; for (let f = SX; f > 1; f /= 2) { const o = document.createElement('canvas'); o.width = Math.round(LW * base * f / 2); o.height = Math.round(LH * base * f / 2); const ox = o.getContext('2d'); ox.imageSmoothingEnabled = true; ox.imageSmoothingQuality = 'high'; ox.drawImage(src, 0, 0, o.width, o.height); src = o; }
+  return src.toDataURL('image/png'); };
 window.NAMES = Object.keys(POSTERS).filter(n => !['banner', 'pfp'].includes(n));
 </script></body></html>
