@@ -104,7 +104,7 @@ function fig(draw, o = {}) {
   const layer = fn => { const m = new OffscreenCanvas(w, h), mx = m.getContext('2d'); mx.setTransform(K, 0, 0, K, 0, 0); fn(mx); mx.setTransform(1, 0, 0, 1, 0, 0); return [m, mx]; };
   // long, soft cast shadows on the ground, away from the light
   if (o.shadow !== false) for (const it of items) if (it.g != null) { const [so, sx] = layer(it); sx.globalCompositeOperation = 'source-in'; sx.fillStyle = '#1a0c1c'; sx.fillRect(0, 0, w, h);
-    const g = it.g * K, dx = LT.sx; c.save(); c.globalAlpha = LT.sa * (o.sa != null ? o.sa : 1); c.filter = `blur(${2 * K}px)`; c.setTransform(1, 0, dx, -.26, -dx * g, 1.26 * g); c.drawImage(so, 0, 0); c.restore(); }
+    const g = it.g * K, dx = LT.sx; c.save(); c.globalAlpha = LT.sa * (o.sa != null ? o.sa : 1); c.filter = `blur(${2 * K}px)`; const sl = LT.sl || .26; c.setTransform(1, 0, dx, -sl, -dx * g, (1 + sl) * g); c.drawImage(so, 0, 0); c.restore(); }
   const [off, ox] = layer(draw);
   // ink lines inside the figure (colour edges), found before shading so shade bands get no lines
   const id = ox.getImageData(0, 0, w, h), d = id.data, m = new ImageData(w, h), md = m.data, thr = o.thr || 70;
@@ -330,7 +330,7 @@ function rooftop(y0, x0, x1) { box(c, x0, y0, x1 - x0, LH - y0 + 20, '#5a5258', 
   box(c, x0, y0 - 16, x1 - x0, 22, '#6e666a', 5); const r = rng(3); for (let i = 0; i < 6; i++) { const x = x0 + r() * (x1 - x0); c.beginPath(); c.moveTo(x, y0 + 8); c.lineTo(x + 14, y0 + 40); c.lineTo(x + 4, y0 + 70); ink(c, 2.5); }
   for (let i = 0; i < 9; i++) { const x = x0 + r() * (x1 - x0); c.beginPath(); c.moveTo(x, y0 - 14); c.bezierCurveTo(x + 10, y0 + 30, x - 12, y0 + 70, x + 4, y0 + 90 + r() * 90); ink(c, 6); c.lineWidth = 3.5; c.strokeStyle = '#4c7a2e'; c.stroke(); } }
 POSTERS.banner = { w: 1920, h: 1080, grain: .015, draw() { // rooftop at dusk over the dead city; logo + tagline; everything important in the safe area (logical x 497-1423, y 413-667)
-  LT = { x: 1, y: -.5, rim: 'rgba(255,180,110,.95)', shade: 'rgba(50,22,60,.42)', sx: -.9, sa: .35 };
+  LT = { x: 1, y: -.25, rim: 'rgba(255,180,110,.95)', shade: 'rgba(50,22,60,.45)', sx: 1.6, sl: .42, sa: .55 };
   sky('dusk', 700); sunRays(1500, 590, .1); sun(1500, 590, 90);
   for (let i = 0; i < 7; i++) { const bx = 260 + i * 210, by = 140 + (i % 3) * 40; c.beginPath(); c.moveTo(bx - 12, by); c.quadraticCurveTo(bx - 5, by - 7, bx, by); c.quadraticCurveTo(bx + 5, by - 7, bx + 12, by); ink(c, 3); }
   // skyline sits on the horizon (y 650); the ground below it is filled, so nothing floats
@@ -349,7 +349,7 @@ POSTERS.banner = { w: 1920, h: 1080, grain: .015, draw() { // rooftop at dusk ov
   logo(1110, 560, 112, 'THE WORLD ENDED. WE DIDN’T.');
   finish(.1); vignette(.4); } };
 POSTERS.pfp = { w: 768, h: 768, out: 2048, grain: .015, draw() { // close-up: Mitts in profile, the sun setting behind the skyline, Biscuit on a ledge
-  LT = { x: -.4, y: -1, rim: 'rgba(255,200,120,.95)', shade: 'rgba(70,26,60,.4)', sx: 0, sa: 0 };
+  LT = { x: 1, y: -.3, rim: 'rgba(255,200,120,.95)', shade: 'rgba(70,26,60,.45)', sx: 1.1, sl: .3, sa: .45 };
   sky('sunset', 560); sunRays(470, 430, .12); sun(470, 430, 170);
   farCity(560, 230, '#9b5340', 41); haze(560, 90, 'rgba(255,170,110,A)'); farCity(575, 150, '#7a4234', 42);
   // the city below the skyline: clean lit blocks, a street with trees, a lamp, a wreck and a few Pale
