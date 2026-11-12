@@ -85,7 +85,7 @@ function earthR(x, y, r, lon0, o = {}) {
 // spin: degrees of longitude turned so far (integral of the spin rate)
 // ---------- shared reference-style pieces ----------
 function pill(x, y, str, bg, size = 44, k = 1, col = '#fff') {
-  if (k <= .001) return; if (WIDEF) size *= 1.16; c.save(); c.translate(x, y); c.scale(k, k); c.font = `700 ${size}px ${R3F}`;
+  if (k <= .001) return; if (WIDEF) size *= 1.34; c.save(); c.translate(x, y); c.scale(k, k); c.font = `700 ${size}px ${R3F}`;
   const w = c.measureText(str).width + size * 1.15, h = size * 1.55; if (V2) { c.shadowColor = 'rgba(8,4,60,.4)'; c.shadowBlur = 22; c.shadowOffsetY = 8; }
   rrect(c, -w / 2, -h / 2, w, h, h / 2); c.fillStyle = bg; c.fill(); c.shadowColor = 'transparent';
   if (V2) { rrect(c, -w / 2 + 7, -h / 2 + 5, w - 14, h * .4, h * .2); c.fillStyle = 'rgba(255,255,255,.17)'; c.fill(); }
@@ -242,12 +242,25 @@ function starField(t, a = 1, yMax = H) {
 }
 // space backdrop, back to front: gradient, nebula clouds, scalloped cloud banks, star dust, stars, two far galaxies, light streaks,
 // the glow behind the subject, the far Sun, sparkles
+// painterly nebula clouds for space scenes: three cloud bodies of soft overlapping glows plus flat rim-lit puffs and a star cluster.
+// seed picks the palette and the layout, so neighbouring scenes don't share one backdrop
+const NEBPAL = [['255,70,190', '90,120,255', '60,220,255'], ['60,210,230', '90,90,255', '200,90,255'], ['255,120,90', '230,60,180', '120,90,255'], ['90,255,200', '60,150,255', '160,90,255']];
+function nebulaR(t, seed = 0, a = 1) {
+  const sd = Math.abs(Math.round(seed)), pal = NEBPAL[sd % NEBPAL.length], R = rng(8800 + sd * 13);
+  c.save(); c.globalCompositeOperation = 'screen';
+  for (let k = 0; k < 3; k++) { const side = k === 1 ? .5 : k ? .86 : .14, cx = W * (side + (R() - .5) * .16), cy = H * (.15 + R() * .7), col = pal[k];
+    for (let i = 0; i < 10; i++) { const an = R() * TAU, d = R() * W * .15, r = W * (.05 + R() * .1); radial(cx + Math.cos(an) * d * 1.5 + Math.sin(t * .07 + i + k) * 14, cy + Math.sin(an) * d * .8, r, `rgba(${col},${(k === 1 ? .05 : .1 + R() * .08) * a})`); }
+    if (k !== 1) for (let i = 0; i < 9; i++) { const an = R() * TAU, d = R() * W * .1, r = 30 + R() * 70; circle(c, cx + Math.cos(an) * d * 1.4 - t * .8, cy + Math.sin(an) * d * .8, r); c.fillStyle = `rgba(${col},${.05 * a})`; c.fill(); circle(c, cx + Math.cos(an) * d * 1.4 - t * .8 - r * .2, cy + Math.sin(an) * d * .8 - r * .25, r * .6); c.fillStyle = `rgba(255,255,255,${.025 * a})`; c.fill(); }
+    if (k !== 1) for (let i = 0; i < 26; i++) { const an = R() * TAU, d = Math.pow(R(), 1.6) * W * .09; circle(c, cx + Math.cos(an) * d, cy + Math.sin(an) * d * .7 + 40, .8 + R() * 2.2); c.fillStyle = `rgba(255,255,255,${(.4 + .5 * Math.sin(t * 1.5 + i)) * a})`; c.fill(); } }
+  c.restore();
+}
 function space(t, gx = CW, gy = CH2, o = {}) {
   fillBg(['#050420', '#0E0945', '#1A0D62', '#2C1070']);
   const dx = t * 5;
   [[180, 1500, 640, 'rgba(255,60,200,.15)'], [950, 420, 560, 'rgba(60,200,255,.11)'], [840, 1680, 520, 'rgba(140,80,255,.2)'], [80, 560, 430, 'rgba(120,60,255,.16)']].forEach(([x, y, r, col], i) => radial(x * SXp - dx * .06 + Math.sin(t * .1 + i) * 24, y * SYp, r, col));
   c.save(); c.fillStyle = 'rgba(150,110,255,.06)'; [[-40, 1820, 250], [190, 1900, 210], [380, 1930, 170], [1100, 60, 260], [900, -20, 200], [1130, 330, 150]].forEach(([x, y, r], i) => { circle(c, x * SXp + Math.sin(t * .15 + i) * 12, y * SYp, r); c.fill(); });
   c.fillStyle = 'rgba(255,90,220,.045)'; [[-60, 1700, 200], [120, 1780, 170], [1140, 190, 200], [1010, 110, 150]].forEach(([x, y, r], i) => { circle(c, x * SXp - Math.sin(t * .12 + i) * 14, y * SYp, r); c.fill(); }); c.restore();
+  if (o.neb !== 0 && (WIDEF || o.neb)) nebulaR(t, o.seed || 0);
   starField(t);
   [[870, 1560, 46, -.5, '255,120,220'], [300, 120, 34, .4, '120,200,255']].forEach(([x, y, r, rot, col]) => { c.save(); c.translate(x * SXp - dx * .1, y * SYp); c.rotate(rot); c.scale(1, .42); glow(c, 0, 0, r * 1.6, `rgba(${col},.5)`); glow(c, 0, 0, r * .5, 'rgba(255,255,255,.8)'); c.restore(); });
   c.save(); c.globalAlpha *= .045; c.fillStyle = '#9FB0FF'; c.translate(CW, CH2); c.rotate(-.5); [-760, -300, 150, 620].forEach((x, i) => c.fillRect(x, -1700, 100 + i * 45, 3400)); c.restore();
@@ -750,6 +763,160 @@ function birdR(x, y, s, t, o = {}) {
   wing(false);
   c.restore();
 }
+// ================= ART PASS (12 Nov): believable birds with feathers in layers, a deep sky world, a textured sea =================
+const wrapN = (v, m) => ((v % m) + m) % m;
+const mixH = (a, b, k) => '#' + mixA(a, b, k).map(v => v.toString(16).padStart(2, '0')).join('');   // like mixK but returns hex, so it can be mixed again
+// one feather: a tapered vane with a rounded tip and a pale shaft; root at (x, y), pointing along ang (0 = up, + = clockwise)
+function featherR(x, y, len, wid, ang, col, shaft) {
+  c.save(); c.translate(x, y); c.rotate(ang);
+  c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(wid * .9, -len * .2, wid, -len * .78, wid * .25, -len); c.quadraticCurveTo(0, -len * 1.05, -wid * .3, -len * .98); c.bezierCurveTo(-wid * .8, -len * .75, -wid * .6, -len * .2, 0, 0); c.fillStyle = col; c.fill();
+  if (shaft) { c.beginPath(); c.moveTo(0, -len * .08); c.quadraticCurveTo(wid * .1, -len * .5, 0, -len * .92); c.lineWidth = Math.max(.8, wid * .11); c.lineCap = 'round'; c.strokeStyle = shaft; c.stroke(); }
+  c.restore();
+}
+// a real wing from the side, hinged at the shoulder (0, 0) and spread upward: long primaries fanning to the tip, secondaries along the arm,
+// a row of greater coverts over their roots and a smooth shoulder of lesser coverts. The caller flips it with scale(1, stroke).
+// cols [flight feathers, greater coverts, shoulder]; o: fold 0..1 (the wrist tucks in), gap 0..1 (feathers twist open so air slips through)
+function wingR(L, cols, o = {}) {
+  const fold = o.fold || 0, gap = o.gap || 0, [F, G, S] = cols, sh = o.shaft === undefined ? 'rgba(255,255,255,.16)' : o.shaft;
+  const wr = [lerp(.12, .0, fold) * L, lerp(-.46, -.34, fold) * L], tp = [lerp(-.22, -.56, fold) * L, lerp(-1, -.5, fold) * L];
+  const P = u => u < .45 ? [wr[0] * u / .45, wr[1] * u / .45] : [lerp(wr[0], tp[0], (u - .45) / .55), lerp(wr[1], tp[1], (u - .45) / .55)];
+  const A = u => { const k = clamp((u - .35) / .65); return lerp(-1.78, -.5 - fold * .75, k * k * (3 - 2 * k)); };
+  const n = 12, wk = 1 - gap * .6;
+  for (let i = 0; i < n; i++) { const u = i / (n - 1), p = P(u * .96), len = L * (.44 + .2 * Math.sin(clamp((u - .3) / .7) * Math.PI * .8)) * (1 - fold * .12);
+    featherR(p[0], p[1], len, L * .115 * wk, A(u) + gap * .1, i % 2 ? F : mixK(F, '#FFFFFF', .13), sh); }
+  for (let i = 0; i < 9; i++) { const u = i / 8, p = P(u * .9); featherR(p[0], p[1], L * .31, L * .1 * (1 - gap * .3), A(u) + .06, i % 2 ? G : mixK(G, '#FFFFFF', .12), null); }
+  c.beginPath(); c.moveTo(0, 0); c.lineTo(wr[0], wr[1]); const m = P(.86); c.lineTo(m[0], m[1]); c.lineWidth = L * .1; c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = S; c.stroke();
+  for (let i = 0; i < 8; i++) { const p = P(.04 + i * .11), a = A(.04 + i * .11); featherR(p[0], p[1], L * .15, L * .075, a + .1, i % 2 ? S : mixK(S, '#FFFFFF', .14), null); }
+  for (let i = 0; i < 0; i++) { const p = P(.08 + i * .11); circle(c, p[0] - L * .045, p[1] + L * .02, L * .05); c.fillStyle = mixK(S, '#000030', .14); c.fill(); }
+  c.beginPath(); c.moveTo(L * .03, -L * .03); c.lineTo(wr[0] + L * .03, wr[1]); c.lineWidth = L * .022; c.strokeStyle = 'rgba(255,255,255,.3)'; c.stroke();
+}
+// a believable songbird in profile (a bluebird by default), still round and cute: teardrop body, coloured breast, pale belly, fanned tail,
+// two-tone beak, big eye, wings built by wingR(). origin = body centre, s = body length in px.
+// o: wing -1 (down) .. 1 (up), fold, gap, glide, perch (wings folded, legs down: feet at y + .5 s), tilt, flip, col {back, dark, breast, belly, beak}, look
+function birdA(x, y, s, t, o = {}) {
+  const C = Object.assign({ back: '#2F7FE8', dark: '#1B4FB8', breast: '#FF8A3C', belly: '#F6F1FF', beak: '#3A3350' }, o.col || {}), fl = o.flip || 1;
+  const wg = o.wing == null ? Math.sin(t * 9) : o.wing, sg = v => (v < 0 ? -1 : 1) * Math.max(.07, Math.abs(v));
+  c.save(); c.translate(x, y); c.rotate((o.tilt || 0) * fl); c.scale(s / 100 * fl, s / 100);
+  const wingAt = (far) => { const v = sg(far ? wg * .92 + .05 : wg); c.save(); c.translate(far ? 12 : 4, far ? -13 : -9); c.rotate(-.12 * v); c.scale(1, v);
+    wingR(far ? 60 : 66, far ? [mixH(C.dark, '#000030', .25), mixH(C.dark, '#000030', .15), C.dark] : [C.dark, mixH(C.back, C.dark, .45), C.back], { fold: o.fold, gap: o.gap, shaft: far ? null : undefined }); c.restore(); };
+  if (!o.perch) wingAt(true);
+  for (let i = 0; i < 5; i++) { const a = (i - 2) * .11; featherR(-44, 3, 46 - Math.abs(i - 2) * 3, 8.5, -Math.PI / 2 + a - .05, i % 2 ? C.dark : mixK(C.dark, '#000030', .18), 'rgba(255,255,255,.22)'); }
+  if (o.perch) { [[-8, 0], [6, 1]].forEach(([lx, i]) => { cap(lx, 22, lx + 2, 44, 4.5, '#5A4A6A'); [-9, 0, 9].forEach(d => cap(lx + 2, 45, lx + 5 + d, 50, 3.6, '#5A4A6A')); }); }
+  else { cap(-16, 24, -30, 27, 5, '#5A4A6A'); cap(-10, 26, -24, 30, 5, '#4A3C5A'); }
+  const bodyP = () => { c.beginPath(); c.moveTo(-56, 4); c.bezierCurveTo(-30, -27, 10, -37, 34, -27); c.bezierCurveTo(54, -16, 52, 14, 30, 25); c.bezierCurveTo(8, 37, -28, 27, -56, 4); c.closePath(); };
+  bodyP(); c.fillStyle = C.back; c.fill();
+  c.save(); bodyP(); c.clip(); ellipse(c, 26, 12, 36, 25, -.2); c.fillStyle = C.breast; c.fill(); ellipse(c, -6, 27, 40, 14, .12); c.fillStyle = C.belly; c.fill();
+  for (let i = 0; i < 9; i++) { const R = rng(60 + i); circle(c, 8 + R() * 36, 2 + R() * 22, 3.2); c.fillStyle = 'rgba(255,255,255,.16)'; c.fill(); }
+  ellipse(c, -6, 36, 60, 10); c.fillStyle = 'rgba(20,0,70,.16)'; c.fill(); ellipse(c, -6, -26, 34, 7, -.1); c.fillStyle = 'rgba(255,255,255,.25)'; c.fill(); c.restore();
+  circle(c, 40, -24, 21); c.fillStyle = C.back; c.fill(); c.save(); circle(c, 40, -24, 21); c.clip(); ellipse(c, 48, -7, 20, 12, -.3); c.fillStyle = C.breast; c.fill(); ellipse(c, 34, -40, 14, 6, -.3); c.fillStyle = 'rgba(255,255,255,.3)'; c.fill(); c.restore();
+  const bk = o.beakLen || 1; c.beginPath(); c.moveTo(57, -31); c.quadraticCurveTo(60 + 16 * bk, -29, 60 + 22 * bk, -22); c.lineTo(58, -21); c.closePath(); c.fillStyle = C.beak; c.fill();
+  c.beginPath(); c.moveTo(58, -22.5); c.lineTo(60 + 20 * bk, -21.5); c.quadraticCurveTo(60 + 8 * bk, -15, 56, -16); c.closePath(); c.fillStyle = mixK(C.beak, '#000020', .3); c.fill();
+  const bl = o.blink != null ? o.blink : ((t * 1.3) % 3.3 < .1 ? 1 : 0), lk = o.look || [.3, 0];
+  circle(c, 46, -27, 8); c.fillStyle = '#fff'; c.fill(); c.save(); c.translate(46 + lk[0] * 2, -27 + lk[1] * 2); c.scale(1, 1 - bl * .9); circle(c, 0, 0, 5.6); c.fillStyle = '#1A1050'; c.fill(); circle(c, -1.6, -2, 2); c.fillStyle = '#fff'; c.fill(); c.restore();
+  if (o.perch) { c.save(); c.translate(6, -10); for (let i = 0; i < 5; i++) featherR(-4 - i * 3, i * 3, 50 - i * 4, 9, -1.82 + i * .05, i % 2 ? C.dark : mixK(C.dark, '#FFFFFF', .12), 'rgba(255,255,255,.25)'); ellipse(c, -8, 2, 22, 13, .25); c.fillStyle = C.back; c.fill(); for (let i = 0; i < 4; i++) { circle(c, -22 + i * 9, 6 + (i % 2) * 3, 4); c.fillStyle = mixK(C.back, C.dark, .4); c.fill(); } c.restore(); }
+  else wingAt(false);
+  c.restore();
+}
+// a hovering hummingbird (ruby-throated): upright body, long straight bill, wings sweeping forward and back in a blur (not up and down).
+// origin = body centre, s = height in px. o: slow 0..1 (show the real sweep), flip
+function hummerR(x, y, s, t, o = {}) {
+  const fl = o.flip || 1; c.save(); c.translate(x, y); c.scale(s / 100 * fl, s / 100);
+  const blade = (ang, a, col) => { c.save(); c.globalAlpha *= a; c.translate(8, -14); c.rotate(ang); c.beginPath(); c.moveTo(-5, 0); c.bezierCurveTo(-13, -30, -9, -62, 3, -74); c.bezierCurveTo(9, -56, 9, -24, 6, 0); c.closePath(); c.fillStyle = col; c.fill();
+    for (let i = 0; i < 4; i++) cap(1, -14 - i * 13, -7 + i, -24 - i * 13, 1.6, 'rgba(255,255,255,.22)'); c.restore(); };
+  const a0 = -2.0, a1 = .95, sw = o.slow ? Math.sin(t * 7) : Math.sin(t * 61.3), cur = lerp(a0, a1, (sw + 1) / 2);
+  if (!o.slow) { c.save(); c.translate(8, -14); c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 74, a0 - Math.PI / 2, a1 - Math.PI / 2); c.closePath(); const g = c.createRadialGradient(0, 0, 8, 0, 0, 74); g.addColorStop(0, 'rgba(255,255,255,.34)'); g.addColorStop(1, 'rgba(255,255,255,.1)'); c.fillStyle = g; c.fill(); c.restore();
+    [a0, a1, lerp(a0, a1, .5)].forEach((a, i) => blade(a + Math.sin(t * 23 + i) * .08, .3, '#3C4468')); }
+  for (let i = 0; i < 5; i++) featherR(-20, 30, 34 - Math.abs(i - 2) * 3, 6.5, Math.PI + .62 + (i - 2) * .13, i % 2 ? '#2A3550' : '#0E7A58', 'rgba(255,255,255,.2)');
+  cap(0, 24, 5, 31, 3, '#3A3350'); cap(5, 22, 10, 29, 3, '#3A3350');
+  const bp = () => ellipse(c, 0, 0, 39, 21, -.99); bp(); c.fillStyle = '#17B878'; c.fill();
+  c.save(); bp(); c.clip(); ellipse(c, 14, 8, 30, 15, -.99); c.fillStyle = '#F2F6F4'; c.fill(); ellipse(c, 22, 20, 30, 10, -.99); c.fillStyle = 'rgba(20,40,90,.14)'; c.fill();
+  for (let i = 0; i < 12; i++) { const R = rng(300 + i); circle(c, -22 + R() * 26, -26 + R() * 44, 3.2); c.fillStyle = i % 2 ? 'rgba(160,255,190,.4)' : 'rgba(0,90,90,.25)'; c.fill(); } c.restore();
+  circle(c, 24, -38, 17); c.fillStyle = '#17B878'; c.fill(); c.save(); circle(c, 24, -38, 17); c.clip(); ellipse(c, 31, -25, 15, 9, -.2); c.fillStyle = '#E0174E'; c.fill(); ellipse(c, 33, -27, 8, 3.5, -.2); c.fillStyle = 'rgba(255,170,200,.7)'; c.fill(); ellipse(c, 18, -50, 11, 5, -.4); c.fillStyle = 'rgba(190,255,210,.5)'; c.fill(); c.restore();
+  c.beginPath(); c.moveTo(39, -43); c.lineTo(92, -39.5); c.lineTo(39, -36.5); c.closePath(); c.fillStyle = '#2A2440'; c.fill();
+  circle(c, 30, -41, 6.6); c.fillStyle = '#fff'; c.fill(); circle(c, 31, -41, 4.8); c.fillStyle = '#1A1050'; c.fill(); circle(c, 29.6, -42.6, 1.7); c.fillStyle = '#fff'; c.fill(); circle(c, 21, -42, 2); c.fillStyle = '#fff'; c.fill();
+  blade(cur, o.slow ? 1 : .8, '#4A5278');
+  c.restore();
+}
+// a gliding albatross seen from just above and ahead: very long, narrow wings (aspect ratio ~15), dark above with a pale inner patch,
+// primaries at the tip, a row of secondaries on the trailing edge, white body, long pink-yellow hooked bill. span in px, bank in radians
+function albatrossR(x, y, span, bank, t, o = {}) {
+  c.save(); c.translate(x, y); c.rotate(bank); const u = span / 2, fx = Math.sin(t * 1.1) * .012;
+  [-1, 1].forEach(sd => { c.save(); c.scale(sd * u, u);
+    const wp = () => { c.beginPath(); c.moveTo(.04, -.04); c.quadraticCurveTo(.25, -.125, .46, -.092); c.quadraticCurveTo(.76, -.07, 1, .012 + fx); c.quadraticCurveTo(.76, .0, .46, -.012); c.quadraticCurveTo(.25, -.03, .04, .05); c.closePath(); };
+    for (let i = 0; i < 13; i++) { const k = i / 12, px = lerp(.1, .86, k), py = k < .47 ? lerp(-.02, -.03, k / .47) : lerp(-.03, -.012, (k - .47) / .53); featherR(px, py, .05 - k * .015, .055, Math.PI - .25 - k * .5, i % 2 ? '#23263C' : '#30344E', null); }
+    for (let i = 0; i < 5; i++) featherR(.86 + i * .012, -.022 + i * .004, .14 - i * .012, .03, 1.3 + i * .09, i % 2 ? '#1B1E32' : '#2A2D46', null);
+    wp(); c.fillStyle = '#2E3250'; c.fill();
+    c.save(); wp(); c.clip(); c.beginPath(); c.moveTo(.04, -.05); c.quadraticCurveTo(.25, -.135, .46, -.1); c.quadraticCurveTo(.76, -.078, 1, .0); c.lineWidth = .035; c.strokeStyle = '#4A5078'; c.stroke();
+    ellipse(c, .1, -.03, .17, .05, -.2); c.fillStyle = '#F4F1FF'; c.fill(); for (let i = 0; i < 9; i++) { circle(c, .3 + i * .07, -.07 + i * .006, .012); c.fillStyle = 'rgba(255,255,255,.2)'; c.fill(); } c.restore();
+    c.restore(); });
+  c.save(); c.scale(u, u);
+  featherR(-.01, .03, .1, .035, Math.PI + .25, '#3A3E5A', null); featherR(.01, .03, .1, .035, Math.PI - .15, '#2E3250', null);
+  ellipse(c, 0, 0, .085, .062); c.fillStyle = '#FBFAFF'; c.fill(); ellipse(c, .0, .03, .075, .03); c.fillStyle = 'rgba(60,70,150,.2)'; c.fill();
+  circle(c, .055, -.03, .047); c.fillStyle = '#FBFAFF'; c.fill();
+  c.beginPath(); c.moveTo(.09, -.05); c.quadraticCurveTo(.2, -.045, .215, -.012); c.quadraticCurveTo(.2, -.02, .09, -.012); c.closePath(); c.fillStyle = '#FFC9A8'; c.fill(); circle(c, .207, -.022, .012); c.fillStyle = '#F29A6A'; c.fill();
+  cap(.05, -.05, .085, -.047, .012, '#3A3E5A'); circle(c, .072, -.036, .0125); c.fillStyle = '#1A1050'; c.fill(); circle(c, .069, -.04, .0045); c.fillStyle = '#fff'; c.fill();
+  c.restore(); c.restore();
+}
+// a three-tone cumulus: pale underside, white body, warm sunlit tops
+function cumulus(x, y, s, seed = 1, o = {}) {
+  const R = rng(900 + seed), n = 6 + Math.floor(R() * 3), P = [];
+  for (let i = 0; i < n; i++) { const u = i / (n - 1); P.push([(u - .5) * 300, -Math.sin(u * Math.PI) * 46 - R() * 26, 44 + Math.sin(u * Math.PI) * 38 + R() * 16]); }
+  c.save(); c.translate(x, y); c.scale(s, s); if (o.a != null) c.globalAlpha *= o.a;
+  c.fillStyle = o.under || '#A9DDF8'; P.forEach(([px, py, r]) => { circle(c, px, py + 22, r); c.fill(); }); cap(-150, 34, 150, 34, 56, o.under || '#A9DDF8');
+  c.fillStyle = o.col || '#EEF9FF'; P.forEach(([px, py, r]) => { circle(c, px, py, r); c.fill(); }); cap(-150, 14, 150, 14, 56, o.col || '#EEF9FF');
+  c.fillStyle = o.hi || '#FFFFFF'; P.forEach(([px, py, r], i) => { if (i % 2 === 0) { circle(c, px - r * .22, py - r * .3, r * .5); c.fill(); } });
+  c.restore();
+}
+// the open-sky world in depth: cirrus, a cloud bank on the horizon, three depths of cumulus, hazy ranges, tree-dotted hills, a textured meadow strip.
+// o: gy (top of the ground), scroll (px the camera has flown, layers slide by depth), sunX, sunY, noBlades
+function skyW(t, o = {}) {
+  const dr = driftX(t), sc = o.scroll || 0, gy = o.gy || H * .885, sx = o.sunX == null ? W * .8 : o.sunX, sy = o.sunY || H * .15;
+  fillBg(['#0A86E4', '#25BDF6', '#86E8FF', '#DDFBFF']);
+  sunDisc(sx, sy, 58, 0, { t, rays: 1 });
+  for (let i = 0; i < 8; i++) { const R = rng(1500 + i), x = wrapN(R() * (W + 700) - sc * .03 + t * 3, W + 700) - 350, y = H * (.04 + R() * .34), len = 220 + R() * 320; cap(x, y, x + len, y - 18 - R() * 22, 7 + R() * 9, 'rgba(255,255,255,.2)'); cap(x + 50, y + 18, x + len * .7, y + 4, 5, 'rgba(255,255,255,.13)'); }
+  for (let i = 0; i < 7; i++) { const x = wrapN(i * 230 - sc * .05 + t * 2, W + 500) - 250; cumulus(x, gy - 150 - (i % 3) * 26, .62 + (i % 2) * .2, 40 + i, { a: .75, under: '#BFEAFB', col: '#EAFBFF', hi: '#FFFFFF' }); }
+  [[.3, 1, .06, 6, .86], [.44, 2, .12, 9, .95], [.6, 3, .1, 7, .9], [.2, 4, .2, 14, 1], [.52, 5, .26, 18, 1], [.36, 6, .34, 24, 1]].forEach(([yy, sd, d, sp, a], i) => { const R = rng(1600 + sd), x = wrapN(R() * (W + 800) + t * sp - sc * d - dr * d, W + 800) - 400; cumulus(x, H * yy * (i < 3 ? 1 : 1.25) + 40, (.5 + d * 3.2) * (WIDEF ? 1.2 : 1), sd, { a }); });
+  const ridge = (y0, amp, d, col, col2, seed) => { const off = sc * d + dr * d * 3 + seed * 517, f = x => y0 - amp * (.55 * Math.sin((x + off) / 310) + .3 * Math.sin((x + off) / 127 + 1) + .15 * Math.sin((x + off) / 53));
+    const P = (sh) => { c.beginPath(); c.moveTo(-20, H + 20); for (let x = -20; x <= W + 20; x += 20) c.lineTo(x, f(x) + sh); c.lineTo(W + 20, H + 20); c.closePath(); };
+    P(0); c.fillStyle = col; c.fill(); c.save(); P(0); c.clip(); P(amp * .5); c.fillStyle = col2; c.fill(); texFill('#FFFFFF', .1, 1.4); c.restore(); return [f, off]; };
+  ridge(gy - 70, 120, .08, '#9AD8F4', '#86CBEE', 1); ridge(gy - 20, 90, .14, '#6FC0E6', '#5CB2DE', 2);
+  const [hf, hoff] = ridge(gy + 10, 46, .3, '#5ED08A', '#45BD76', 3);
+  for (let k = Math.floor((hoff - 60) / 120); k <= Math.floor((hoff + W + 60) / 120); k++) { const R = rng(5000 + k), x = k * 120 + R() * 70 - hoff, s2 = .7 + R() * .6, y = hf(x) + 6; cap(x, y, x, y - 40 * s2, 8 * s2, '#2E8A58'); circle(c, x, y - 62 * s2, 32 * s2); c.fillStyle = '#2FA862'; c.fill(); circle(c, x + 10 * s2, y - 50 * s2, 22 * s2); c.fillStyle = '#23905A'; c.fill(); circle(c, x - 9 * s2, y - 72 * s2, 15 * s2); c.fillStyle = '#62D488'; c.fill(); }
+  const goff = sc * .55 + dr * 1.2, gf = x => gy + 60 - 26 * Math.sin((x + goff) / 380) - 10 * Math.sin((x + goff) / 97);
+  const gp = () => { c.beginPath(); c.moveTo(-20, H + 20); for (let x = -20; x <= W + 20; x += 20) c.lineTo(x, gf(x)); c.lineTo(W + 20, H + 20); c.closePath(); };
+  gp(); const mg = c.createLinearGradient(0, gy, 0, H); mg.addColorStop(0, '#3CCB56'); mg.addColorStop(1, '#0E7A3A'); c.fillStyle = mg; c.fill();
+  c.save(); gp(); c.clip(); texFill('#0A5A2A', .22); texFill('#C8FF9A', .16, 1.5);
+  for (let k = Math.floor((goff - 200) / 150); k <= Math.floor((goff + W + 200) / 150); k++) { const R = rng(7000 + k), x = k * 150 + R() * 90 - goff, y = gf(x) + 30 + R() * (H - gy - 60); ellipse(c, x, y, 70 + R() * 80, 10 + R() * 10); c.fillStyle = k % 2 ? 'rgba(8,90,40,.22)' : 'rgba(170,245,120,.22)'; c.fill();
+    const fx = x + 50, fy = gf(fx) + 18 + R() * 40; cap(fx, fy, fx, fy - 30, 5, '#12803A'); for (let j = 0; j < 5; j++) { const an = j * TAU / 5; cap(fx, fy - 33, fx + Math.cos(an) * 10, fy - 33 + Math.sin(an) * 10, 8, k % 3 ? '#FFFFFF' : '#FF9AD5'); } circle(c, fx, fy - 33, 4.5); c.fillStyle = '#FFD23A'; c.fill(); }
+  c.restore();
+  if (!o.noBlades) blades(t, { h: o.bladeH || 150, cols: ['#0E5A3E', '#137A4A', '#0B4A38'], hi: 'rgba(90,200,120,.5)' });
+  airMotes(t, .6);
+}
+// the open ocean in depth: a low Sun with a glitter path, a cloud bank, hazy islands, swell rows that grow toward the camera with foam,
+// wind streaks, and a dark near swell in front. horizon at o.hy
+function seaW(t, o = {}) {
+  const hy = o.hy || H * .5, dr = driftX(t), sx = o.sunX == null ? W * .78 : o.sunX;
+  fillBg(['#1487E0', '#3CC2F5', '#A6EEFF', '#FFF3D0'], 0, 0, 0, hy);
+  sunDisc(sx, hy - 230, 54, .25, { t, rays: 1 });
+  for (let i = 0; i < 6; i++) { const R = rng(1700 + i), x = wrapN(R() * (W + 700) + t * 4, W + 700) - 350, y = hy * (.08 + R() * .4); cap(x, y, x + 240 + R() * 300, y - 14, 8 + R() * 8, 'rgba(255,255,255,.2)'); }
+  [[.3, 1, 10, .9, .9], [.52, 2, 16, 1.2, 1], [.72, 3, 6, .6, .85]].forEach(([yy, sd, sp, s2, a]) => { const R = rng(1800 + sd), x = wrapN(R() * (W + 800) + t * sp - dr * .3, W + 800) - 400; cumulus(x, hy * yy, s2, 20 + sd, { a }); });
+  for (let i = 0; i < 6; i++) cumulus(wrapN(i * 260 + t * 2, W + 500) - 250, hy - 30 - (i % 2) * 18, .5 + (i % 3) * .12, 60 + i, { a: .7, under: '#C6ECFA', col: '#F0FCFF', hi: '#FFFFFF' });
+  [[W * .14, 150, 44, '#8FCBEA'], [W * .3, 90, 26, '#A5D8F0']].forEach(([x, w, h, col]) => { c.beginPath(); c.ellipse(x - dr * .1, hy + 2, w, h, 0, Math.PI, TAU); c.fillStyle = col; c.fill(); });
+  const sg = c.createLinearGradient(0, hy, 0, H); sg.addColorStop(0, '#6FD0F5'); sg.addColorStop(.12, '#2E9FEA'); sg.addColorStop(.55, '#1560C8'); sg.addColorStop(1, '#0B2F8E'); c.fillStyle = sg; c.fillRect(0, hy, W, H - hy);
+  c.save(); c.beginPath(); c.rect(0, hy, W, H - hy); c.clip(); texFill('#0A2A80', .16, 1.3); texFill('#BFEFFF', .1, 2);
+  for (let i = 0; i < 26; i++) { const R = rng(1900 + i), v = R(), y = hy + 6 + v * v * (H - hy) * .8, w = (10 + v * 90) * (.5 + .5 * Math.sin(t * (2 + R() * 3) + i)); ellipse(c, sx + (R() - .5) * (60 + v * 320), y, Math.abs(w), 2 + v * 7); c.fillStyle = `rgba(255,246,200,${.5 - v * .25})`; c.fill(); }
+  const rows = 11; for (let r = 0; r < rows; r++) { const v = r / (rows - 1), y = hy + 16 + Math.pow(v, 1.7) * (H - hy) * .86, amp = 3 + v * 26, wl = 90 + v * 300, sp = (.25 + v * 1.1), ph = t * sp + r * 1.7, f = x => y + Math.sin((x + dr * v * 2) / wl + ph) * amp + Math.sin(x / (wl * .37) + ph * 1.6 + r) * amp * .3;
+    c.beginPath(); c.moveTo(-20, H + 20); for (let x = -20; x <= W + 20; x += 20) c.lineTo(x, f(x)); c.lineTo(W + 20, H + 20); c.closePath(); c.fillStyle = `rgba(${Math.round(lerp(60, 8, v))},${Math.round(lerp(150, 44, v))},${Math.round(lerp(235, 150, v))},${.5})`; c.fill();
+    c.beginPath(); for (let x = -20; x <= W + 20; x += 20) { const yy = f(x); x === -20 ? c.moveTo(x, yy) : c.lineTo(x, yy); } c.lineWidth = 3 + v * 12; c.lineCap = 'round'; c.strokeStyle = `rgba(150,225,255,${.75 - v * .2})`; c.stroke();
+    for (let k = 0; k < 8; k++) { const R = rng(2100 + r * 9 + k), x = wrapN(R() * (W + 300) + t * 30 * sp, W + 300) - 150, cr = Math.sin(x / wl + ph); if (cr < .1) { const yy = f(x), fw = (26 + v * 150) * (.6 + R() * .5); cap(x - fw / 2, yy - 2, x + fw / 2, yy - 2, 3 + v * 11, 'rgba(255,255,255,.85)'); for (let j = 0; j < 3; j++) { circle(c, x - fw / 2 + R() * fw, yy + 6 + v * 16 + R() * 8, 2 + v * 5); c.fillStyle = 'rgba(255,255,255,.5)'; c.fill(); } } } }
+  c.restore();
+  for (let i = 0; i < 9; i++) { const R = rng(2300 + i), x = wrapN(R() * (W + 600) + t * (260 + R() * 200), W + 600) - 300, y = hy - 120 + R() * (H - hy) * .9; cap(x, y, x + 110 + R() * 120, y - 4, 3 + R() * 3, 'rgba(255,255,255,.22)'); }
+  const fy = H - 130, ff = x => fy + Math.sin((x + dr * 3) / 260 + t * 1.3) * 34 + Math.sin(x / 90 + t * 2.1) * 8;
+  c.beginPath(); c.moveTo(-20, H + 20); for (let x = -20; x <= W + 20; x += 20) c.lineTo(x, ff(x)); c.lineTo(W + 20, H + 20); c.closePath(); c.fillStyle = '#082472'; c.fill();
+  c.beginPath(); for (let x = -20; x <= W + 20; x += 20) { const yy = ff(x); x === -20 ? c.moveTo(x, yy) : c.lineTo(x, yy); } c.lineWidth = 16; c.lineCap = 'round'; c.strokeStyle = 'rgba(235,250,255,.9)'; c.stroke();
+  for (let i = 0; i < 12; i++) { const R = rng(2400 + i), x = R() * W, a = wrapN(t * (.6 + R() * .5) + R(), 1); circle(c, x + a * 40, ff(x) - 10 - Math.sin(a * Math.PI) * (30 + R() * 50), 4 + R() * 6); c.fillStyle = `rgba(255,255,255,${.7 * (1 - a)})`; c.fill(); }
+}
+
 function resetCtx() { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.filter = 'none'; }
 window.TOTAL_FRAMES = TOTAL_FRAMES; window.DUR = DUR;
 window.grab = (q = .93) => canvas.toDataURL('image/jpeg', q);
