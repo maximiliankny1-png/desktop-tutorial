@@ -1,0 +1,23 @@
+hook          0.00   3.40
+intro         3.40   8.71
+big          12.11  16.55
+notfire      28.66  28.04
+history      56.70  28.18
+gravity      84.87  34.81
+repel       119.69  23.91
+tunnel      143.59  27.24
+step1       170.83  26.82
+chain       197.66  33.73
+emc2        231.38  41.55
+neutrino    272.94  33.02
+walk        305.95  30.66
+convect     336.62  29.95
+surface     366.57  22.95
+spectrum    389.52  22.14
+magnetic    411.66  53.93
+earth       465.59  25.88
+fusion      491.47  23.53
+future      515.00  28.22
+stars       543.22  22.48
+end         565.70  19.39
+total 585.09s
