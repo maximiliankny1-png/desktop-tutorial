@@ -1,0 +1,10599 @@
+{
+ "total": 441.965,
+ "part": 0,
+ "voted": null,
+ "vote": null,
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "dur": 3.0,
+   "lines": [
+    {
+     "start": 0.35,
+     "end": 2.44,
+     "text": "What happens to your body when you stop sleeping?",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "intro",
+   "start": 3.0,
+   "dur": 9.63,
+   "lines": [
+    {
+     "start": 3.55,
+     "end": 5.78,
+     "text": "Mitts has decided that sleep is a waste of time.",
+     "who": null
+    },
+    {
+     "start": 6.4,
+     "end": 10.08,
+     "text": "He's going to stay awake for as long as he possibly can. Biscuit is not impressed.",
+     "who": null
+    },
+    {
+     "start": 10.7,
+     "end": 11.76,
+     "text": "Let's see how far he gets.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "why",
+   "start": 12.63,
+   "dur": 25.425,
+   "lines": [
+    {
+     "start": 13.18,
+     "end": 19.355,
+     "text": "We spend about a third of our lives asleep. If you live to ninety, that's around thirty years with your eyes closed.",
+     "who": null
+    },
+    {
+     "start": 19.975,
+     "end": 25.525,
+     "text": "For a long time, scientists weren't really sure why. Sleeping makes animals helpless, and an easy target for predators.",
+     "who": null
+    },
+    {
+     "start": 26.145,
+     "end": 32.935,
+     "text": "And yet, almost every animal that has been studied sleeps in some way. Even fruit flies and jellyfish have sleep-like states.",
+     "who": null
+    },
+    {
+     "start": 33.555,
+     "end": 37.185,
+     "text": "Something this risky only survives evolution if it's absolutely essential.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "forces",
+   "start": 38.055,
+   "dur": 26.965,
+   "lines": [
+    {
+     "start": 38.605,
+     "end": 40.245,
+     "text": "Two things decide when you feel sleepy.",
+     "who": null
+    },
+    {
+     "start": 40.865,
+     "end": 46.585,
+     "text": "The first is your body clock, a tiny cluster of cells deep in your brain that runs on a cycle of roughly twenty four hours.",
+     "who": null
+    },
+    {
+     "start": 47.205,
+     "end": 53.75,
+     "text": "It's set by light hitting your eyes. When it gets dark, it tells your body to release a hormone called melatonin, which says it's night time.",
+     "who": null
+    },
+    {
+     "start": 54.37,
+     "end": 59.9,
+     "text": "The second is sleep pressure. Every hour you're awake, a chemical called adenosine slowly builds up in your brain.",
+     "who": null
+    },
+    {
+     "start": 60.52,
+     "end": 64.15,
+     "text": "The more of it there is, the sleepier you feel. Sleep is what clears it away.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "coffee",
+   "start": 65.02,
+   "dur": 16.06,
+   "lines": [
+    {
+     "start": 65.57,
+     "end": 67.11,
+     "text": "This is also how coffee works.",
+     "who": null
+    },
+    {
+     "start": 67.73,
+     "end": 72.29,
+     "text": "Caffeine fits into the same spots in your brain that adenosine normally plugs into, and blocks them.",
+     "who": null
+    },
+    {
+     "start": 72.91,
+     "end": 76.0,
+     "text": "The adenosine is still there. Your brain just can't feel it for a while.",
+     "who": null
+    },
+    {
+     "start": 76.62,
+     "end": 80.21,
+     "text": "That's why, when the caffeine wears off, the tiredness hits you all at once.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "cycles",
+   "start": 81.08,
+   "dur": 25.725,
+   "lines": [
+    {
+     "start": 81.63,
+     "end": 86.94,
+     "text": "Sleep isn't one long switch off. Every night, you go through cycles of about ninety minutes, four or five times.",
+     "who": null
+    },
+    {
+     "start": 87.56,
+     "end": 92.585,
+     "text": "In deep sleep, your brain waves slow down, your body repairs tissue, and growth hormone is released.",
+     "who": null
+    },
+    {
+     "start": 93.205,
+     "end": 99.265,
+     "text": "In REM sleep, your eyes dart around, your brain becomes almost as active as when you're awake, and most of your vivid dreams happen.",
+     "who": null
+    },
+    {
+     "start": 99.885,
+     "end": 105.935,
+     "text": "To stop you acting them out, your body switches off most of your muscles. You're basically paralysed every night, and you don't even notice.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "dreams",
+   "start": 106.805,
+   "dur": 19.185,
+   "lines": [
+    {
+     "start": 107.355,
+     "end": 110.2,
+     "text": "Everybody dreams, every night, even people who swear they don't.",
+     "who": null
+    },
+    {
+     "start": 110.82,
+     "end": 113.47,
+     "text": "Most dreams are simply forgotten within minutes of waking up.",
+     "who": null
+    },
+    {
+     "start": 114.09,
+     "end": 120.0,
+     "text": "Nobody knows for sure why we dream. One idea is that dreams help us process emotions and practise for real situations.",
+     "who": null
+    },
+    {
+     "start": 120.62,
+     "end": 125.12,
+     "text": "Another is that they're a side effect of the brain sorting and storing memories. It might be a bit of both.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "paralysis",
+   "start": 125.99,
+   "dur": 22.31,
+   "lines": [
+    {
+     "start": 126.54,
+     "end": 130.71,
+     "text": "Sometimes, the switch that paralyses your muscles stays on for a moment after you wake up.",
+     "who": null
+    },
+    {
+     "start": 131.33,
+     "end": 135.37,
+     "text": "You're awake, you can see your room, but you can't move. This is called sleep paralysis.",
+     "who": null
+    },
+    {
+     "start": 135.99,
+     "end": 140.75,
+     "text": "Because your brain is still half dreaming, people often feel a presence in the room, or see shapes that aren't there.",
+     "who": null
+    },
+    {
+     "start": 141.37,
+     "end": 147.43,
+     "text": "It's terrifying, but harmless, and it usually passes within a minute. Around one in thirteen people experience it at least once.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "clean",
+   "start": 148.3,
+   "dur": 20.15,
+   "lines": [
+    {
+     "start": 148.85,
+     "end": 151.07,
+     "text": "While you sleep, your brain also takes out the trash.",
+     "who": null
+    },
+    {
+     "start": 151.69,
+     "end": 158.6,
+     "text": "In experiments with mice, scientists found that during sleep, fluid flows through the brain much faster, washing away waste that builds up during the day.",
+     "who": null
+    },
+    {
+     "start": 159.22,
+     "end": 162.07,
+     "text": "One of those waste products is a protein linked to Alzheimer's disease.",
+     "who": null
+    },
+    {
+     "start": 162.69,
+     "end": 167.58,
+     "text": "Your brain also uses sleep to sort through the day, strengthening important memories and letting go of the rest.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "yawn",
+   "start": 168.45,
+   "dur": 17.14,
+   "lines": [
+    {
+     "start": 169.0,
+     "end": 172.19,
+     "text": "Mitts is yawning already. And there's a good chance you just yawned too.",
+     "who": null
+    },
+    {
+     "start": 172.81,
+     "end": 175.99,
+     "text": "Yawning is contagious. Even reading or hearing about it can set it off.",
+     "who": null
+    },
+    {
+     "start": 176.61,
+     "end": 181.2,
+     "text": "Scientists still argue about why we yawn. One idea is that it helps cool the brain down.",
+     "who": null
+    },
+    {
+     "start": 181.82,
+     "end": 184.72,
+     "text": "Whatever the reason, it's one of the first signs your body wants to sleep.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "h16",
+   "start": 185.59,
+   "dur": 22.805,
+   "lines": [
+    {
+     "start": 186.14,
+     "end": 191.55,
+     "text": "So, back to Mitts. For the first sixteen hours or so, everything is fine. That's a normal day.",
+     "who": null
+    },
+    {
+     "start": 192.17,
+     "end": 198.445,
+     "text": "But after about seventeen hours awake, his reaction time is about as slow as someone with a small amount of alcohol in their blood.",
+     "who": null
+    },
+    {
+     "start": 199.065,
+     "end": 202.525,
+     "text": "By twenty four hours, it's similar to being legally drunk in many countries.",
+     "who": null
+    },
+    {
+     "start": 203.145,
+     "end": 207.525,
+     "text": "He starts to feel irritable. His focus slips. He reads the same sentence three times.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "micro",
+   "start": 208.395,
+   "dur": 19.43,
+   "lines": [
+    {
+     "start": 208.945,
+     "end": 210.135,
+     "text": "Then his brain starts to cheat.",
+     "who": null
+    },
+    {
+     "start": 210.755,
+     "end": 216.515,
+     "text": "Parts of it begin to fall asleep for a few seconds at a time, even while his eyes are open. These are called microsleeps.",
+     "who": null
+    },
+    {
+     "start": 217.135,
+     "end": 220.945,
+     "text": "Mitts doesn't even notice them. He just suddenly realises he's missed the last few words.",
+     "who": null
+    },
+    {
+     "start": 221.565,
+     "end": 226.955,
+     "text": "Behind the wheel of a car, a few seconds is all it takes. Tired driving causes a huge number of crashes every year.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "h36",
+   "start": 227.825,
+   "dur": 24.99,
+   "lines": [
+    {
+     "start": 228.375,
+     "end": 230.765,
+     "text": "By a day and a half, his body is clearly struggling.",
+     "who": null
+    },
+    {
+     "start": 231.385,
+     "end": 240.105,
+     "text": "His immune system gets weaker. In one study, people who slept less than six hours a night were about four times more likely to catch a cold when they were exposed to the virus.",
+     "who": null
+    },
+    {
+     "start": 240.725,
+     "end": 246.475,
+     "text": "His hunger hormones go haywire. The hormone that makes you hungry goes up, and the one that tells you you're full goes down.",
+     "who": null
+    },
+    {
+     "start": 247.095,
+     "end": 251.945,
+     "text": "That's why, when you're exhausted, you crave sugar and junk food. Mitts has eaten an entire box of donuts.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "h72",
+   "start": 252.815,
+   "dur": 19.76,
+   "lines": [
+    {
+     "start": 253.365,
+     "end": 255.605,
+     "text": "After three days without sleep, things get strange.",
+     "who": null
+    },
+    {
+     "start": 256.225,
+     "end": 260.155,
+     "text": "Mitts's vision starts playing tricks on him. Edges shimmer. Shadows seem to move.",
+     "who": null
+    },
+    {
+     "start": 260.775,
+     "end": 264.035,
+     "text": "He starts seeing things that aren't there, and hearing sounds that nobody made.",
+     "who": null
+    },
+    {
+     "start": 264.655,
+     "end": 271.705,
+     "text": "He can become paranoid, confused, and lose track of time completely. His brain is desperately trying to sleep, with or without his permission.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "record",
+   "start": 272.575,
+   "dur": 24.76,
+   "lines": [
+    {
+     "start": 273.125,
+     "end": 274.535,
+     "text": "So how long can a human go?",
+     "who": null
+    },
+    {
+     "start": 275.155,
+     "end": 282.455,
+     "text": "In 1964, a seventeen year old student called Randy Gardner stayed awake for about two hundred and sixty four hours. That's eleven days.",
+     "who": null
+    },
+    {
+     "start": 283.075,
+     "end": 287.135,
+     "text": "By the end, he had trouble speaking, his memory was failing, and he was hallucinating.",
+     "who": null
+    },
+    {
+     "start": 287.755,
+     "end": 291.555,
+     "text": "After it was over, he slept for about fourteen hours, and seemed to recover.",
+     "who": null
+    },
+    {
+     "start": 292.175,
+     "end": 296.465,
+     "text": "Guinness World Records no longer accepts attempts to break this record, because it's just too dangerous.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "die",
+   "start": 297.335,
+   "dur": 22.61,
+   "lines": [
+    {
+     "start": 297.885,
+     "end": 302.875,
+     "text": "In experiments in the 1980s, rats that were kept awake completely died within about two to three weeks.",
+     "who": null
+    },
+    {
+     "start": 303.495,
+     "end": 308.285,
+     "text": "In humans, there's an extremely rare inherited disease called fatal familial insomnia.",
+     "who": null
+    },
+    {
+     "start": 308.905,
+     "end": 314.495,
+     "text": "A faulty protein slowly damages the part of the brain that controls sleep, until the person can no longer sleep at all.",
+     "who": null
+    },
+    {
+     "start": 315.115,
+     "end": 319.075,
+     "text": "It is always fatal. Thankfully, it only affects a few families in the entire world.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "debt",
+   "start": 319.945,
+   "dur": 25.1,
+   "lines": [
+    {
+     "start": 320.495,
+     "end": 326.885,
+     "text": "For the rest of us, the more common problem isn't one sleepless night. It's sleeping a little too little, night after night.",
+     "who": null
+    },
+    {
+     "start": 327.505,
+     "end": 332.965,
+     "text": "Scientists call this sleep debt. And unlike money, you can't really pay it all back in one long weekend lie in.",
+     "who": null
+    },
+    {
+     "start": 333.585,
+     "end": 339.825,
+     "text": "Over years, too little sleep is linked to heart disease, diabetes, depression, and a higher risk of dementia.",
+     "who": null
+    },
+    {
+     "start": 340.445,
+     "end": 344.175,
+     "text": "Most adults need around seven to nine hours a night. Teenagers need even more.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "animals",
+   "start": 345.045,
+   "dur": 23.65,
+   "lines": [
+    {
+     "start": 345.595,
+     "end": 347.595,
+     "text": "Other animals have found some clever ways to sleep.",
+     "who": null
+    },
+    {
+     "start": 348.215,
+     "end": 352.635,
+     "text": "Dolphins sleep with only half of their brain at a time, so they can keep swimming and come up to breathe.",
+     "who": null
+    },
+    {
+     "start": 353.255,
+     "end": 357.605,
+     "text": "Some birds, like frigatebirds, can sleep while flying, in short naps of just a few seconds.",
+     "who": null
+    },
+    {
+     "start": 358.225,
+     "end": 363.165,
+     "text": "Wild elephants sleep only about two hours a day, one of the shortest sleep times ever recorded in a mammal.",
+     "who": null
+    },
+    {
+     "start": 363.785,
+     "end": 367.825,
+     "text": "And brown bats sleep for around twenty hours a day. Honestly, relatable.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "nap",
+   "start": 368.695,
+   "dur": 20.75,
+   "lines": [
+    {
+     "start": 369.245,
+     "end": 371.915,
+     "text": "If you can't get enough sleep at night, a short nap can help.",
+     "who": null
+    },
+    {
+     "start": 372.535,
+     "end": 378.165,
+     "text": "In a famous NASA study, pilots who took a nap of about twenty six minutes were much more alert afterwards.",
+     "who": null
+    },
+    {
+     "start": 378.785,
+     "end": 383.105,
+     "text": "The trick is to keep it short, under about twenty minutes, so you wake up before falling into deep sleep.",
+     "who": null
+    },
+    {
+     "start": 383.725,
+     "end": 388.575,
+     "text": "Wake up in the middle of deep sleep, and you'll feel groggy for a while. Scientists call that sleep inertia.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "teens",
+   "start": 389.445,
+   "dur": 19.25,
+   "lines": [
+    {
+     "start": 389.995,
+     "end": 394.185,
+     "text": "And if you're a teenager who can't fall asleep before midnight, it's not entirely your fault.",
+     "who": null
+    },
+    {
+     "start": 394.805,
+     "end": 398.185,
+     "text": "During puberty, the body clock shifts later, by up to two hours.",
+     "who": null
+    },
+    {
+     "start": 398.805,
+     "end": 402.995,
+     "text": "So teenagers naturally feel awake late at night, and struggle to get up early for school.",
+     "who": null
+    },
+    {
+     "start": 403.615,
+     "end": 407.825,
+     "text": "Some schools that moved their start times later saw students sleep more, and get better grades.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "tips",
+   "start": 408.695,
+   "dur": 18.92,
+   "lines": [
+    {
+     "start": 409.245,
+     "end": 410.945,
+     "text": "So, how do you actually get better sleep?",
+     "who": null
+    },
+    {
+     "start": 411.565,
+     "end": 413.845,
+     "text": "Get some daylight in the morning. It sets your body clock.",
+     "who": null
+    },
+    {
+     "start": 414.465,
+     "end": 419.435,
+     "text": "Avoid caffeine in the afternoon. Half of a coffee's caffeine can still be in your body six hours later.",
+     "who": null
+    },
+    {
+     "start": 420.055,
+     "end": 424.055,
+     "text": "Keep your bedroom dark and cool, and try to go to bed at roughly the same time every night.",
+     "who": null
+    },
+    {
+     "start": 424.675,
+     "end": 426.745,
+     "text": "And maybe put your phone down. Yes, this one.",
+     "who": null
+    }
+   ],
+   "tip": null
+  },
+  {
+   "id": "end",
+   "start": 427.615,
+   "dur": 14.35,
+   "lines": [
+    {
+     "start": 428.165,
+     "end": 433.395,
+     "text": "So after a few days without sleep, Mitts was slower, hungrier, sicker, and seeing things that weren't there.",
+     "who": null
+    },
+    {
+     "start": 434.015,
+     "end": 436.925,
+     "text": "He finally gave up, and slept for fourteen hours straight.",
+     "who": null
+    },
+    {
+     "start": 437.545,
+     "end": 439.745,
+     "text": "Biscuit was asleep the whole time. Biscuit wins.",
+     "who": null
+    }
+   ],
+   "tip": null
+  }
+ ],
+ "words": [
+  {
+   "w": "What",
+   "s": 0.35,
+   "e": 0.49,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "happens",
+   "s": 0.49,
+   "e": 0.79,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 0.79,
+   "e": 1.01,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 1.01,
+   "e": 1.11,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "body",
+   "s": 1.11,
+   "e": 1.33,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "when",
+   "s": 1.33,
+   "e": 1.57,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 1.57,
+   "e": 1.65,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "stop",
+   "s": 1.65,
+   "e": 1.85,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "sleeping?",
+   "s": 1.85,
+   "e": 2.17,
+   "line": "0_0",
+   "who": null
+  },
+  {
+   "w": "Mitts",
+   "s": 3.6,
+   "e": 3.73,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "has",
+   "s": 3.73,
+   "e": 3.89,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "decided",
+   "s": 3.89,
+   "e": 4.29,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 4.29,
+   "e": 4.55,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "sleep",
+   "s": 4.55,
+   "e": 4.79,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 4.79,
+   "e": 5.01,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 5.01,
+   "e": 5.11,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "waste",
+   "s": 5.11,
+   "e": 5.29,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 5.29,
+   "e": 5.45,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "time.",
+   "s": 5.45,
+   "e": 5.65,
+   "line": "1_0",
+   "who": null
+  },
+  {
+   "w": "He's",
+   "s": 6.4,
+   "e": 6.58,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "going",
+   "s": 6.58,
+   "e": 6.74,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 6.74,
+   "e": 6.92,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "stay",
+   "s": 6.92,
+   "e": 7.08,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "awake",
+   "s": 7.08,
+   "e": 7.3,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "for",
+   "s": 7.3,
+   "e": 7.56,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "as",
+   "s": 7.56,
+   "e": 7.66,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "long",
+   "s": 7.66,
+   "e": 7.82,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "as",
+   "s": 7.82,
+   "e": 8.0,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "he",
+   "s": 8.0,
+   "e": 8.1,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "possibly",
+   "s": 8.1,
+   "e": 8.32,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "can.",
+   "s": 8.32,
+   "e": 8.8,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "Biscuit",
+   "s": 8.8,
+   "e": 9.191,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 9.191,
+   "e": 9.303,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "not",
+   "s": 9.303,
+   "e": 9.471,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "impressed.",
+   "s": 9.471,
+   "e": 10.03,
+   "line": "1_1",
+   "who": null
+  },
+  {
+   "w": "Let's",
+   "s": 10.7,
+   "e": 10.92,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "see",
+   "s": 10.92,
+   "e": 11.0,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "how",
+   "s": 11.0,
+   "e": 11.1,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "far",
+   "s": 11.1,
+   "e": 11.24,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "he",
+   "s": 11.24,
+   "e": 11.42,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "gets.",
+   "s": 11.42,
+   "e": 11.58,
+   "line": "1_2",
+   "who": null
+  },
+  {
+   "w": "We",
+   "s": 13.8,
+   "e": 14.16,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "spend",
+   "s": 14.16,
+   "e": 14.44,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "about",
+   "s": 14.44,
+   "e": 14.72,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 14.72,
+   "e": 14.86,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "third",
+   "s": 14.86,
+   "e": 15.08,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 15.08,
+   "e": 15.22,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "our",
+   "s": 15.22,
+   "e": 15.3,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "lives",
+   "s": 15.3,
+   "e": 15.54,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "asleep.",
+   "s": 15.54,
+   "e": 15.94,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "If",
+   "s": 16.36,
+   "e": 16.38,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 16.38,
+   "e": 16.5,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "live",
+   "s": 16.5,
+   "e": 16.68,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 16.68,
+   "e": 16.86,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "ninety,",
+   "s": 16.86,
+   "e": 17.48,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "that's",
+   "s": 17.48,
+   "e": 17.62,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "around",
+   "s": 17.62,
+   "e": 17.8,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "thirty",
+   "s": 17.8,
+   "e": 18.12,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "years",
+   "s": 18.12,
+   "e": 18.42,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "with",
+   "s": 18.42,
+   "e": 18.6,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 18.6,
+   "e": 18.72,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "eyes",
+   "s": 18.72,
+   "e": 18.88,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "closed.",
+   "s": 18.88,
+   "e": 19.16,
+   "line": "2_0",
+   "who": null
+  },
+  {
+   "w": "For",
+   "s": 19.975,
+   "e": 20.075,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 20.075,
+   "e": 20.175,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "long",
+   "s": 20.175,
+   "e": 20.335,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "time,",
+   "s": 20.335,
+   "e": 20.635,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "scientists",
+   "s": 20.735,
+   "e": 21.195,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "weren't",
+   "s": 21.195,
+   "e": 21.615,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "really",
+   "s": 21.615,
+   "e": 21.755,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "sure",
+   "s": 21.755,
+   "e": 21.975,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "why.",
+   "s": 21.975,
+   "e": 22.275,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "Sleeping",
+   "s": 22.635,
+   "e": 22.815,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "makes",
+   "s": 22.815,
+   "e": 23.115,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "animals",
+   "s": 23.115,
+   "e": 23.335,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "helpless,",
+   "s": 23.335,
+   "e": 23.755,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 23.755,
+   "e": 24.135,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "an",
+   "s": 24.135,
+   "e": 24.235,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "easy",
+   "s": 24.235,
+   "e": 24.415,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "target",
+   "s": 24.415,
+   "e": 24.675,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "for",
+   "s": 24.675,
+   "e": 24.915,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "predators.",
+   "s": 24.915,
+   "e": 25.135,
+   "line": "2_1",
+   "who": null
+  },
+  {
+   "w": "And",
+   "s": 26.145,
+   "e": 26.265,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "yet,",
+   "s": 26.265,
+   "e": 26.425,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "almost",
+   "s": 26.785,
+   "e": 27.105,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "every",
+   "s": 27.105,
+   "e": 27.385,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "animal",
+   "s": 27.385,
+   "e": 27.805,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 27.805,
+   "e": 28.045,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "has",
+   "s": 28.045,
+   "e": 28.205,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "been",
+   "s": 28.445,
+   "e": 28.605,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "studied",
+   "s": 28.605,
+   "e": 28.885,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "sleeps",
+   "s": 28.885,
+   "e": 29.345,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "in",
+   "s": 29.345,
+   "e": 29.585,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "some",
+   "s": 29.585,
+   "e": 29.745,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "way.",
+   "s": 29.745,
+   "e": 29.945,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "Even",
+   "s": 30.525,
+   "e": 30.525,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "fruit",
+   "s": 30.525,
+   "e": 30.725,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "flies",
+   "s": 30.725,
+   "e": 30.985,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 30.985,
+   "e": 31.185,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "jellyfish",
+   "s": 31.185,
+   "e": 31.685,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "have",
+   "s": 31.685,
+   "e": 31.965,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "sleep-like",
+   "s": 31.965,
+   "e": 32.445,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "states.",
+   "s": 32.445,
+   "e": 32.645,
+   "line": "2_2",
+   "who": null
+  },
+  {
+   "w": "Something",
+   "s": 33.555,
+   "e": 33.835,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "this",
+   "s": 33.835,
+   "e": 34.035,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "risky",
+   "s": 34.035,
+   "e": 34.435,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "only",
+   "s": 34.435,
+   "e": 34.795,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "survives",
+   "s": 34.795,
+   "e": 35.055,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "evolution",
+   "s": 35.055,
+   "e": 35.515,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "if",
+   "s": 35.515,
+   "e": 35.975,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "it's",
+   "s": 35.975,
+   "e": 36.175,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "absolutely",
+   "s": 36.175,
+   "e": 36.595,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "essential.",
+   "s": 36.595,
+   "e": 36.975,
+   "line": "2_3",
+   "who": null
+  },
+  {
+   "w": "Two",
+   "s": 38.605,
+   "e": 38.765,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "things",
+   "s": 38.765,
+   "e": 38.985,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "decide",
+   "s": 38.985,
+   "e": 39.225,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "when",
+   "s": 39.225,
+   "e": 39.525,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 39.525,
+   "e": 39.605,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "feel",
+   "s": 39.605,
+   "e": 39.765,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "sleepy.",
+   "s": 39.765,
+   "e": 40.045,
+   "line": "3_0",
+   "who": null
+  },
+  {
+   "w": "The",
+   "s": 40.865,
+   "e": 40.985,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "first",
+   "s": 40.985,
+   "e": 41.205,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 41.205,
+   "e": 41.405,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 41.405,
+   "e": 41.525,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "body",
+   "s": 41.525,
+   "e": 41.725,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "clock,",
+   "s": 41.725,
+   "e": 42.005,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 42.405,
+   "e": 42.445,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "tiny",
+   "s": 42.445,
+   "e": 42.665,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "cluster",
+   "s": 42.665,
+   "e": 42.985,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 42.985,
+   "e": 43.245,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "cells",
+   "s": 43.245,
+   "e": 43.405,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "deep",
+   "s": 43.405,
+   "e": 43.805,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "in",
+   "s": 43.805,
+   "e": 44.005,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 44.005,
+   "e": 44.085,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "brain",
+   "s": 44.085,
+   "e": 44.325,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 44.325,
+   "e": 44.545,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "runs",
+   "s": 44.545,
+   "e": 44.765,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "on",
+   "s": 44.765,
+   "e": 44.965,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 44.965,
+   "e": 45.065,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "cycle",
+   "s": 45.065,
+   "e": 45.325,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 45.325,
+   "e": 45.585,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "roughly",
+   "s": 45.585,
+   "e": 45.885,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "twenty",
+   "s": 45.885,
+   "e": 46.129,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "four",
+   "s": 46.129,
+   "e": 46.291,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "hours.",
+   "s": 46.291,
+   "e": 46.535,
+   "line": "3_1",
+   "who": null
+  },
+  {
+   "w": "It's",
+   "s": 47.205,
+   "e": 47.425,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "set",
+   "s": 47.425,
+   "e": 47.545,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "by",
+   "s": 47.545,
+   "e": 47.745,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "light",
+   "s": 47.745,
+   "e": 47.905,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "hitting",
+   "s": 47.905,
+   "e": 48.085,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 48.085,
+   "e": 48.285,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "eyes.",
+   "s": 48.285,
+   "e": 48.465,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "When",
+   "s": 49.005,
+   "e": 49.025,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "it",
+   "s": 49.025,
+   "e": 49.145,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "gets",
+   "s": 49.145,
+   "e": 49.285,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "dark,",
+   "s": 49.285,
+   "e": 49.545,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "it",
+   "s": 49.785,
+   "e": 49.845,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "tells",
+   "s": 49.845,
+   "e": 50.045,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 50.045,
+   "e": 50.225,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "body",
+   "s": 50.225,
+   "e": 50.445,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 50.445,
+   "e": 50.625,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "release",
+   "s": 50.625,
+   "e": 50.845,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 50.845,
+   "e": 51.065,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "hormone",
+   "s": 51.065,
+   "e": 51.225,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "called",
+   "s": 51.225,
+   "e": 51.605,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "melatonin,",
+   "s": 51.605,
+   "e": 52.085,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "which",
+   "s": 52.505,
+   "e": 52.585,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "says",
+   "s": 52.585,
+   "e": 52.805,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "it's",
+   "s": 52.805,
+   "e": 53.285,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "night",
+   "s": 53.285,
+   "e": 53.492,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "time.",
+   "s": 53.492,
+   "e": 53.7,
+   "line": "3_2",
+   "who": null
+  },
+  {
+   "w": "The",
+   "s": 54.37,
+   "e": 54.47,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "second",
+   "s": 54.47,
+   "e": 54.77,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 54.77,
+   "e": 54.91,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "sleep",
+   "s": 54.91,
+   "e": 55.07,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "pressure.",
+   "s": 55.07,
+   "e": 55.37,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "Every",
+   "s": 55.87,
+   "e": 56.03,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "hour",
+   "s": 56.03,
+   "e": 56.25,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "you're",
+   "s": 56.25,
+   "e": 56.53,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "awake,",
+   "s": 56.53,
+   "e": 56.77,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 57.05,
+   "e": 57.11,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "chemical",
+   "s": 57.11,
+   "e": 57.41,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "called",
+   "s": 57.41,
+   "e": 57.79,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "adenosine",
+   "s": 57.79,
+   "e": 58.45,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "slowly",
+   "s": 58.45,
+   "e": 58.89,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "builds",
+   "s": 58.89,
+   "e": 59.23,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "up",
+   "s": 59.23,
+   "e": 59.41,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "in",
+   "s": 59.41,
+   "e": 59.53,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 59.53,
+   "e": 59.61,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "brain.",
+   "s": 59.61,
+   "e": 59.77,
+   "line": "3_3",
+   "who": null
+  },
+  {
+   "w": "The",
+   "s": 60.52,
+   "e": 60.72,
+   "line": "3_4",
+   "who": null
+  },
+  {
+   "w": "more",
+   "s": 60.72,
+   "e": 60.9,
+   "line": "3_4",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 60.9,
+   "e": 61.06,
+   "line": "3_4",
+   "who": null
+  },
+  {
+   "w": "it",
+   "s": 61.06,
+   "e": 61.14,
+   "line": "3_4",
+   "who": null
+  },
+  {
+   "w": "there",
+   "s": 61.14,
+   "e": 61.28,
+   "line": "3_4",
+   "who": null
+  },
+  {
+   "w": "is,",
+   "s": 61.28,
+   "e": 61.5,
+   "line": "3_4",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 61.7,
+   "e": 61.82,
+   "line": "3_4",
+   "who": null
+  },
+  {
+   "w": "sleepier",
+   "s": 61.82,
+   "e": 62.2,
+   "line": "3_4",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 62.2,
+   "e": 62.34,
+   "line": "3_4",
+   "who": null
+  },
+  {
+   "w": "feel.",
+   "s": 62.34,
+   "e": 62.5,
+   "line": "3_4",
+   "who": null
+  },
+  {
+   "w": "Sleep",
+   "s": 62.94,
+   "e": 63.12,
+   "line": "3_4",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 63.12,
+   "e": 63.22,
+   "line": "3_4",
+   "who": null
+  },
+  {
+   "w": "what",
+   "s": 63.22,
+   "e": 63.42,
+   "line": "3_4",
+   "who": null
+  },
+  {
+   "w": "clears",
+   "s": 63.42,
+   "e": 63.62,
+   "line": "3_4",
+   "who": null
+  },
+  {
+   "w": "it",
+   "s": 63.62,
+   "e": 63.82,
+   "line": "3_4",
+   "who": null
+  },
+  {
+   "w": "away.",
+   "s": 63.82,
+   "e": 64.0,
+   "line": "3_4",
+   "who": null
+  },
+  {
+   "w": "This",
+   "s": 65.57,
+   "e": 65.71,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 65.71,
+   "e": 65.81,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "also",
+   "s": 65.81,
+   "e": 66.03,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "how",
+   "s": 66.03,
+   "e": 66.27,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "coffee",
+   "s": 66.27,
+   "e": 66.51,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "works.",
+   "s": 66.51,
+   "e": 66.81,
+   "line": "4_0",
+   "who": null
+  },
+  {
+   "w": "Caffeine",
+   "s": 67.73,
+   "e": 68.19,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "fits",
+   "s": 68.19,
+   "e": 68.37,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "into",
+   "s": 68.37,
+   "e": 68.59,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 68.59,
+   "e": 68.69,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "same",
+   "s": 68.69,
+   "e": 68.87,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "spots",
+   "s": 68.87,
+   "e": 69.13,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "in",
+   "s": 69.13,
+   "e": 69.39,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 69.39,
+   "e": 69.49,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "brain",
+   "s": 69.49,
+   "e": 69.71,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 69.71,
+   "e": 69.95,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "adenosine",
+   "s": 69.95,
+   "e": 70.41,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "normally",
+   "s": 70.41,
+   "e": 70.75,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "plugs",
+   "s": 70.75,
+   "e": 71.03,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "into,",
+   "s": 71.03,
+   "e": 71.39,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 71.39,
+   "e": 71.75,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "blocks",
+   "s": 71.75,
+   "e": 71.95,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "them.",
+   "s": 71.95,
+   "e": 72.19,
+   "line": "4_1",
+   "who": null
+  },
+  {
+   "w": "The",
+   "s": 73.05,
+   "e": 73.09,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "adenosine",
+   "s": 73.09,
+   "e": 73.55,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 73.55,
+   "e": 73.67,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "still",
+   "s": 73.67,
+   "e": 73.83,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "there.",
+   "s": 73.83,
+   "e": 74.09,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "Your",
+   "s": 74.35,
+   "e": 74.47,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "brain",
+   "s": 74.47,
+   "e": 74.67,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "just",
+   "s": 74.67,
+   "e": 74.85,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "can't",
+   "s": 74.85,
+   "e": 75.19,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "feel",
+   "s": 75.19,
+   "e": 75.33,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "it",
+   "s": 75.33,
+   "e": 75.49,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "for",
+   "s": 75.49,
+   "e": 75.63,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 75.63,
+   "e": 75.71,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "while.",
+   "s": 75.71,
+   "e": 75.89,
+   "line": "4_2",
+   "who": null
+  },
+  {
+   "w": "That's",
+   "s": 76.62,
+   "e": 76.88,
+   "line": "4_3",
+   "who": null
+  },
+  {
+   "w": "why,",
+   "s": 76.88,
+   "e": 77.04,
+   "line": "4_3",
+   "who": null
+  },
+  {
+   "w": "when",
+   "s": 77.04,
+   "e": 77.36,
+   "line": "4_3",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 77.36,
+   "e": 77.46,
+   "line": "4_3",
+   "who": null
+  },
+  {
+   "w": "caffeine",
+   "s": 77.46,
+   "e": 77.7,
+   "line": "4_3",
+   "who": null
+  },
+  {
+   "w": "wears",
+   "s": 77.7,
+   "e": 78.04,
+   "line": "4_3",
+   "who": null
+  },
+  {
+   "w": "off,",
+   "s": 78.04,
+   "e": 78.28,
+   "line": "4_3",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 78.44,
+   "e": 78.5,
+   "line": "4_3",
+   "who": null
+  },
+  {
+   "w": "tiredness",
+   "s": 78.5,
+   "e": 78.98,
+   "line": "4_3",
+   "who": null
+  },
+  {
+   "w": "hits",
+   "s": 78.98,
+   "e": 79.2,
+   "line": "4_3",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 79.2,
+   "e": 79.38,
+   "line": "4_3",
+   "who": null
+  },
+  {
+   "w": "all",
+   "s": 79.38,
+   "e": 79.58,
+   "line": "4_3",
+   "who": null
+  },
+  {
+   "w": "at",
+   "s": 79.58,
+   "e": 79.74,
+   "line": "4_3",
+   "who": null
+  },
+  {
+   "w": "once.",
+   "s": 79.74,
+   "e": 79.92,
+   "line": "4_3",
+   "who": null
+  },
+  {
+   "w": "Sleep",
+   "s": 81.63,
+   "e": 81.91,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "isn't",
+   "s": 81.91,
+   "e": 82.37,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "one",
+   "s": 82.37,
+   "e": 82.53,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "long",
+   "s": 82.53,
+   "e": 82.73,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "switch",
+   "s": 82.73,
+   "e": 82.93,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "off.",
+   "s": 82.93,
+   "e": 83.19,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "Every",
+   "s": 83.53,
+   "e": 83.71,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "night,",
+   "s": 83.71,
+   "e": 83.93,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 83.93,
+   "e": 84.19,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "go",
+   "s": 84.19,
+   "e": 84.33,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "through",
+   "s": 84.33,
+   "e": 84.49,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "cycles",
+   "s": 84.49,
+   "e": 84.75,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 84.75,
+   "e": 85.01,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "about",
+   "s": 85.01,
+   "e": 85.17,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "ninety",
+   "s": 85.17,
+   "e": 85.49,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "minutes,",
+   "s": 85.49,
+   "e": 85.79,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "four",
+   "s": 86.15,
+   "e": 86.27,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "or",
+   "s": 86.27,
+   "e": 86.39,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "five",
+   "s": 86.39,
+   "e": 86.57,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "times.",
+   "s": 86.57,
+   "e": 86.75,
+   "line": "5_0",
+   "who": null
+  },
+  {
+   "w": "In",
+   "s": 87.56,
+   "e": 87.68,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "deep",
+   "s": 87.68,
+   "e": 88.08,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "sleep,",
+   "s": 88.08,
+   "e": 88.4,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 88.7,
+   "e": 88.76,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "brain",
+   "s": 88.76,
+   "e": 89.02,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "waves",
+   "s": 89.02,
+   "e": 89.24,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "slow",
+   "s": 89.24,
+   "e": 89.5,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "down,",
+   "s": 89.5,
+   "e": 89.72,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 90.1,
+   "e": 90.16,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "body",
+   "s": 90.16,
+   "e": 90.38,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "repairs",
+   "s": 90.38,
+   "e": 90.68,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "tissue,",
+   "s": 90.68,
+   "e": 91.02,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 91.02,
+   "e": 91.36,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "growth",
+   "s": 91.36,
+   "e": 91.58,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "hormone",
+   "s": 91.58,
+   "e": 91.84,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 91.84,
+   "e": 92.1,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "released.",
+   "s": 92.1,
+   "e": 92.3,
+   "line": "5_1",
+   "who": null
+  },
+  {
+   "w": "In",
+   "s": 93.205,
+   "e": 93.365,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "REM",
+   "s": 93.365,
+   "e": 93.545,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "sleep,",
+   "s": 93.545,
+   "e": 93.905,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 94.205,
+   "e": 94.285,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "eyes",
+   "s": 94.285,
+   "e": 94.545,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "dart",
+   "s": 94.545,
+   "e": 94.725,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "around,",
+   "s": 94.725,
+   "e": 95.045,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 95.365,
+   "e": 95.425,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "brain",
+   "s": 95.425,
+   "e": 95.645,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "becomes",
+   "s": 95.645,
+   "e": 95.925,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "almost",
+   "s": 95.925,
+   "e": 96.265,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "as",
+   "s": 96.265,
+   "e": 96.425,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "active",
+   "s": 96.425,
+   "e": 96.745,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "as",
+   "s": 96.745,
+   "e": 96.965,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "when",
+   "s": 96.965,
+   "e": 97.125,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "you're",
+   "s": 97.125,
+   "e": 97.245,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "awake,",
+   "s": 97.245,
+   "e": 97.465,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 97.885,
+   "e": 97.925,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "most",
+   "s": 97.925,
+   "e": 98.105,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 98.105,
+   "e": 98.285,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 98.285,
+   "e": 98.365,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "vivid",
+   "s": 98.365,
+   "e": 98.545,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "dreams",
+   "s": 98.545,
+   "e": 98.805,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "happen.",
+   "s": 98.805,
+   "e": 99.165,
+   "line": "5_2",
+   "who": null
+  },
+  {
+   "w": "To",
+   "s": 99.885,
+   "e": 99.965,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "stop",
+   "s": 99.965,
+   "e": 100.185,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 100.185,
+   "e": 100.325,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "acting",
+   "s": 100.325,
+   "e": 100.565,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "them",
+   "s": 100.565,
+   "e": 100.825,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "out,",
+   "s": 100.825,
+   "e": 100.965,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 101.245,
+   "e": 101.265,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "body",
+   "s": 101.265,
+   "e": 101.525,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "switches",
+   "s": 101.525,
+   "e": 101.785,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "off",
+   "s": 101.785,
+   "e": 102.125,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "most",
+   "s": 102.125,
+   "e": 102.425,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 102.425,
+   "e": 102.605,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 102.605,
+   "e": 102.685,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "muscles.",
+   "s": 102.685,
+   "e": 102.925,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "You're",
+   "s": 103.405,
+   "e": 103.445,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "basically",
+   "s": 103.445,
+   "e": 103.725,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "paralysed",
+   "s": 103.725,
+   "e": 104.105,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "every",
+   "s": 104.105,
+   "e": 104.565,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "night,",
+   "s": 104.565,
+   "e": 104.845,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 104.845,
+   "e": 105.205,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 105.205,
+   "e": 105.305,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "don't",
+   "s": 105.305,
+   "e": 105.545,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "even",
+   "s": 105.545,
+   "e": 105.625,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "notice.",
+   "s": 105.625,
+   "e": 105.885,
+   "line": "5_3",
+   "who": null
+  },
+  {
+   "w": "Everybody",
+   "s": 107.355,
+   "e": 107.735,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "dreams,",
+   "s": 107.735,
+   "e": 108.015,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "every",
+   "s": 108.315,
+   "e": 108.475,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "night,",
+   "s": 108.475,
+   "e": 108.715,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "even",
+   "s": 108.995,
+   "e": 109.175,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "people",
+   "s": 109.175,
+   "e": 109.395,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "who",
+   "s": 109.395,
+   "e": 109.615,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "swear",
+   "s": 109.615,
+   "e": 109.775,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "they",
+   "s": 109.775,
+   "e": 109.935,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "don't.",
+   "s": 109.935,
+   "e": 110.135,
+   "line": "6_0",
+   "who": null
+  },
+  {
+   "w": "Most",
+   "s": 110.82,
+   "e": 111.0,
+   "line": "6_1",
+   "who": null
+  },
+  {
+   "w": "dreams",
+   "s": 111.0,
+   "e": 111.24,
+   "line": "6_1",
+   "who": null
+  },
+  {
+   "w": "are",
+   "s": 111.24,
+   "e": 111.48,
+   "line": "6_1",
+   "who": null
+  },
+  {
+   "w": "simply",
+   "s": 111.48,
+   "e": 111.68,
+   "line": "6_1",
+   "who": null
+  },
+  {
+   "w": "forgotten",
+   "s": 111.68,
+   "e": 112.1,
+   "line": "6_1",
+   "who": null
+  },
+  {
+   "w": "within",
+   "s": 112.1,
+   "e": 112.42,
+   "line": "6_1",
+   "who": null
+  },
+  {
+   "w": "minutes",
+   "s": 112.42,
+   "e": 112.76,
+   "line": "6_1",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 112.76,
+   "e": 112.96,
+   "line": "6_1",
+   "who": null
+  },
+  {
+   "w": "waking",
+   "s": 112.96,
+   "e": 113.14,
+   "line": "6_1",
+   "who": null
+  },
+  {
+   "w": "up.",
+   "s": 113.14,
+   "e": 113.4,
+   "line": "6_1",
+   "who": null
+  },
+  {
+   "w": "Nobody",
+   "s": 114.09,
+   "e": 114.35,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "knows",
+   "s": 114.35,
+   "e": 114.59,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "for",
+   "s": 114.59,
+   "e": 114.81,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "sure",
+   "s": 114.81,
+   "e": 114.93,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "why",
+   "s": 114.93,
+   "e": 115.19,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "we",
+   "s": 115.19,
+   "e": 115.33,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "dream.",
+   "s": 115.33,
+   "e": 115.49,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "One",
+   "s": 115.95,
+   "e": 116.01,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "idea",
+   "s": 116.01,
+   "e": 116.31,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 116.31,
+   "e": 116.57,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 116.57,
+   "e": 116.73,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "dreams",
+   "s": 116.73,
+   "e": 116.95,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "help",
+   "s": 116.95,
+   "e": 117.23,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "us",
+   "s": 117.23,
+   "e": 117.39,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "process",
+   "s": 117.39,
+   "e": 117.61,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "emotions",
+   "s": 117.61,
+   "e": 118.05,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 118.05,
+   "e": 118.59,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "practise",
+   "s": 118.59,
+   "e": 118.85,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "for",
+   "s": 118.85,
+   "e": 119.17,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "real",
+   "s": 119.17,
+   "e": 119.31,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "situations.",
+   "s": 119.31,
+   "e": 119.63,
+   "line": "6_2",
+   "who": null
+  },
+  {
+   "w": "Another",
+   "s": 120.62,
+   "e": 120.9,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 120.9,
+   "e": 121.26,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 121.26,
+   "e": 121.42,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "they're",
+   "s": 121.42,
+   "e": 121.56,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 121.56,
+   "e": 121.66,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "side",
+   "s": 121.66,
+   "e": 121.84,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "effect",
+   "s": 121.84,
+   "e": 122.04,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 122.04,
+   "e": 122.32,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 122.32,
+   "e": 122.42,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "brain",
+   "s": 122.42,
+   "e": 122.7,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "sorting",
+   "s": 122.7,
+   "e": 122.96,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 122.96,
+   "e": 123.18,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "storing",
+   "s": 123.18,
+   "e": 123.42,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "memories.",
+   "s": 123.42,
+   "e": 123.8,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "It",
+   "s": 124.18,
+   "e": 124.24,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "might",
+   "s": 124.24,
+   "e": 124.36,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "be",
+   "s": 124.36,
+   "e": 124.56,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 124.56,
+   "e": 124.6,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "bit",
+   "s": 124.6,
+   "e": 124.72,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 124.72,
+   "e": 124.82,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "both.",
+   "s": 124.82,
+   "e": 124.96,
+   "line": "6_3",
+   "who": null
+  },
+  {
+   "w": "Sometimes,",
+   "s": 126.54,
+   "e": 126.88,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 127.16,
+   "e": 127.26,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "switch",
+   "s": 127.26,
+   "e": 127.44,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 127.44,
+   "e": 127.64,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "paralyses",
+   "s": 127.64,
+   "e": 128.2,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 128.2,
+   "e": 128.36,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "muscles",
+   "s": 128.36,
+   "e": 128.62,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "stays",
+   "s": 128.62,
+   "e": 129.1,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "on",
+   "s": 129.1,
+   "e": 129.34,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "for",
+   "s": 129.34,
+   "e": 129.5,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 129.5,
+   "e": 129.58,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "moment",
+   "s": 129.58,
+   "e": 129.76,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "after",
+   "s": 129.76,
+   "e": 130.08,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 130.08,
+   "e": 130.26,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "wake",
+   "s": 130.26,
+   "e": 130.44,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "up.",
+   "s": 130.44,
+   "e": 130.6,
+   "line": "7_0",
+   "who": null
+  },
+  {
+   "w": "You're",
+   "s": 131.43,
+   "e": 131.53,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "awake,",
+   "s": 131.53,
+   "e": 131.73,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 132.09,
+   "e": 132.13,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "can",
+   "s": 132.13,
+   "e": 132.25,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "see",
+   "s": 132.25,
+   "e": 132.41,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 132.41,
+   "e": 132.55,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "room,",
+   "s": 132.55,
+   "e": 132.77,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "but",
+   "s": 133.01,
+   "e": 133.07,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 133.07,
+   "e": 133.17,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "can't",
+   "s": 133.17,
+   "e": 133.41,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "move.",
+   "s": 133.41,
+   "e": 133.57,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "This",
+   "s": 133.95,
+   "e": 134.03,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 134.03,
+   "e": 134.13,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "called",
+   "s": 134.13,
+   "e": 134.33,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "sleep",
+   "s": 134.33,
+   "e": 134.57,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "paralysis.",
+   "s": 134.57,
+   "e": 134.95,
+   "line": "7_1",
+   "who": null
+  },
+  {
+   "w": "Because",
+   "s": 135.99,
+   "e": 136.21,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 136.21,
+   "e": 136.35,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "brain",
+   "s": 136.35,
+   "e": 136.57,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 136.57,
+   "e": 136.71,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "still",
+   "s": 136.71,
+   "e": 136.87,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "half",
+   "s": 136.87,
+   "e": 137.05,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "dreaming,",
+   "s": 137.05,
+   "e": 137.67,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "people",
+   "s": 137.67,
+   "e": 137.77,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "often",
+   "s": 137.77,
+   "e": 138.07,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "feel",
+   "s": 138.07,
+   "e": 138.35,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 138.35,
+   "e": 138.47,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "presence",
+   "s": 138.47,
+   "e": 138.75,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "in",
+   "s": 138.75,
+   "e": 138.95,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 138.95,
+   "e": 139.05,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "room,",
+   "s": 139.05,
+   "e": 139.19,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "or",
+   "s": 139.49,
+   "e": 139.57,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "see",
+   "s": 139.57,
+   "e": 139.73,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "shapes",
+   "s": 139.73,
+   "e": 140.05,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 140.05,
+   "e": 140.21,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "aren't",
+   "s": 140.21,
+   "e": 140.49,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "there.",
+   "s": 140.49,
+   "e": 140.61,
+   "line": "7_2",
+   "who": null
+  },
+  {
+   "w": "It's",
+   "s": 141.37,
+   "e": 141.57,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "terrifying,",
+   "s": 141.57,
+   "e": 141.75,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "but",
+   "s": 142.21,
+   "e": 142.35,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "harmless,",
+   "s": 142.35,
+   "e": 142.51,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 143.01,
+   "e": 143.21,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "it",
+   "s": 143.21,
+   "e": 143.29,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "usually",
+   "s": 143.29,
+   "e": 143.55,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "passes",
+   "s": 143.55,
+   "e": 143.91,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "within",
+   "s": 143.91,
+   "e": 144.23,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 144.23,
+   "e": 144.29,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "minute.",
+   "s": 144.29,
+   "e": 144.59,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "Around",
+   "s": 144.91,
+   "e": 145.05,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "one",
+   "s": 145.05,
+   "e": 145.31,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "in",
+   "s": 145.31,
+   "e": 145.41,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "thirteen",
+   "s": 145.41,
+   "e": 145.63,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "people",
+   "s": 145.63,
+   "e": 146.11,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "experience",
+   "s": 146.11,
+   "e": 146.59,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "it",
+   "s": 146.59,
+   "e": 146.85,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "at",
+   "s": 146.85,
+   "e": 146.95,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "least",
+   "s": 146.95,
+   "e": 147.09,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "once.",
+   "s": 147.09,
+   "e": 147.29,
+   "line": "7_3",
+   "who": null
+  },
+  {
+   "w": "While",
+   "s": 148.85,
+   "e": 149.01,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 149.01,
+   "e": 149.17,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "sleep,",
+   "s": 149.17,
+   "e": 149.37,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 149.63,
+   "e": 149.71,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "brain",
+   "s": 149.71,
+   "e": 149.91,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "also",
+   "s": 149.91,
+   "e": 150.13,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "takes",
+   "s": 150.13,
+   "e": 150.37,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "out",
+   "s": 150.37,
+   "e": 150.53,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 150.53,
+   "e": 150.67,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "trash.",
+   "s": 150.67,
+   "e": 150.83,
+   "line": "8_0",
+   "who": null
+  },
+  {
+   "w": "In",
+   "s": 151.69,
+   "e": 151.79,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "experiments",
+   "s": 151.79,
+   "e": 152.19,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "with",
+   "s": 152.19,
+   "e": 152.45,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "mice,",
+   "s": 152.45,
+   "e": 152.63,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "scientists",
+   "s": 153.13,
+   "e": 153.43,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "found",
+   "s": 153.43,
+   "e": 153.69,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 153.69,
+   "e": 153.87,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "during",
+   "s": 153.87,
+   "e": 154.05,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "sleep,",
+   "s": 154.05,
+   "e": 154.37,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "fluid",
+   "s": 154.67,
+   "e": 154.85,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "flows",
+   "s": 154.85,
+   "e": 155.15,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "through",
+   "s": 155.15,
+   "e": 155.43,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 155.43,
+   "e": 155.53,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "brain",
+   "s": 155.53,
+   "e": 155.71,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "much",
+   "s": 155.71,
+   "e": 155.95,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "faster,",
+   "s": 155.95,
+   "e": 156.33,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "washing",
+   "s": 156.57,
+   "e": 156.79,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "away",
+   "s": 156.79,
+   "e": 157.07,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "waste",
+   "s": 157.07,
+   "e": 157.43,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 157.43,
+   "e": 157.63,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "builds",
+   "s": 157.63,
+   "e": 157.83,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "up",
+   "s": 157.83,
+   "e": 158.03,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "during",
+   "s": 158.03,
+   "e": 158.21,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 158.21,
+   "e": 158.35,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "day.",
+   "s": 158.35,
+   "e": 158.47,
+   "line": "8_1",
+   "who": null
+  },
+  {
+   "w": "One",
+   "s": 159.22,
+   "e": 159.38,
+   "line": "8_2",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 159.38,
+   "e": 159.48,
+   "line": "8_2",
+   "who": null
+  },
+  {
+   "w": "those",
+   "s": 159.48,
+   "e": 159.62,
+   "line": "8_2",
+   "who": null
+  },
+  {
+   "w": "waste",
+   "s": 159.62,
+   "e": 159.82,
+   "line": "8_2",
+   "who": null
+  },
+  {
+   "w": "products",
+   "s": 159.82,
+   "e": 160.12,
+   "line": "8_2",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 160.12,
+   "e": 160.38,
+   "line": "8_2",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 160.38,
+   "e": 160.46,
+   "line": "8_2",
+   "who": null
+  },
+  {
+   "w": "protein",
+   "s": 160.46,
+   "e": 160.68,
+   "line": "8_2",
+   "who": null
+  },
+  {
+   "w": "linked",
+   "s": 160.68,
+   "e": 161.06,
+   "line": "8_2",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 161.06,
+   "e": 161.24,
+   "line": "8_2",
+   "who": null
+  },
+  {
+   "w": "Alzheimer's",
+   "s": 161.24,
+   "e": 161.74,
+   "line": "8_2",
+   "who": null
+  },
+  {
+   "w": "disease.",
+   "s": 161.74,
+   "e": 161.84,
+   "line": "8_2",
+   "who": null
+  },
+  {
+   "w": "Your",
+   "s": 162.69,
+   "e": 162.81,
+   "line": "8_3",
+   "who": null
+  },
+  {
+   "w": "brain",
+   "s": 162.81,
+   "e": 163.05,
+   "line": "8_3",
+   "who": null
+  },
+  {
+   "w": "also",
+   "s": 163.05,
+   "e": 163.31,
+   "line": "8_3",
+   "who": null
+  },
+  {
+   "w": "uses",
+   "s": 163.31,
+   "e": 163.63,
+   "line": "8_3",
+   "who": null
+  },
+  {
+   "w": "sleep",
+   "s": 163.63,
+   "e": 163.91,
+   "line": "8_3",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 163.91,
+   "e": 164.11,
+   "line": "8_3",
+   "who": null
+  },
+  {
+   "w": "sort",
+   "s": 164.11,
+   "e": 164.29,
+   "line": "8_3",
+   "who": null
+  },
+  {
+   "w": "through",
+   "s": 164.29,
+   "e": 164.49,
+   "line": "8_3",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 164.49,
+   "e": 164.59,
+   "line": "8_3",
+   "who": null
+  },
+  {
+   "w": "day,",
+   "s": 164.59,
+   "e": 164.77,
+   "line": "8_3",
+   "who": null
+  },
+  {
+   "w": "strengthening",
+   "s": 165.11,
+   "e": 165.43,
+   "line": "8_3",
+   "who": null
+  },
+  {
+   "w": "important",
+   "s": 165.43,
+   "e": 165.81,
+   "line": "8_3",
+   "who": null
+  },
+  {
+   "w": "memories",
+   "s": 165.81,
+   "e": 166.29,
+   "line": "8_3",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 166.29,
+   "e": 166.55,
+   "line": "8_3",
+   "who": null
+  },
+  {
+   "w": "letting",
+   "s": 166.55,
+   "e": 166.73,
+   "line": "8_3",
+   "who": null
+  },
+  {
+   "w": "go",
+   "s": 166.73,
+   "e": 167.01,
+   "line": "8_3",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 167.01,
+   "e": 167.13,
+   "line": "8_3",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 167.13,
+   "e": 167.23,
+   "line": "8_3",
+   "who": null
+  },
+  {
+   "w": "rest.",
+   "s": 167.23,
+   "e": 167.37,
+   "line": "8_3",
+   "who": null
+  },
+  {
+   "w": "Mitts",
+   "s": 169.05,
+   "e": 169.3,
+   "line": "9_0",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 169.3,
+   "e": 169.4,
+   "line": "9_0",
+   "who": null
+  },
+  {
+   "w": "yawning",
+   "s": 169.4,
+   "e": 169.7,
+   "line": "9_0",
+   "who": null
+  },
+  {
+   "w": "already.",
+   "s": 169.7,
+   "e": 169.98,
+   "line": "9_0",
+   "who": null
+  },
+  {
+   "w": "And",
+   "s": 170.42,
+   "e": 170.48,
+   "line": "9_0",
+   "who": null
+  },
+  {
+   "w": "there's",
+   "s": 170.48,
+   "e": 170.72,
+   "line": "9_0",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 170.72,
+   "e": 170.8,
+   "line": "9_0",
+   "who": null
+  },
+  {
+   "w": "good",
+   "s": 170.8,
+   "e": 170.96,
+   "line": "9_0",
+   "who": null
+  },
+  {
+   "w": "chance",
+   "s": 170.96,
+   "e": 171.16,
+   "line": "9_0",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 171.16,
+   "e": 171.44,
+   "line": "9_0",
+   "who": null
+  },
+  {
+   "w": "just",
+   "s": 171.44,
+   "e": 171.56,
+   "line": "9_0",
+   "who": null
+  },
+  {
+   "w": "yawned",
+   "s": 171.56,
+   "e": 171.76,
+   "line": "9_0",
+   "who": null
+  },
+  {
+   "w": "too.",
+   "s": 171.76,
+   "e": 172.04,
+   "line": "9_0",
+   "who": null
+  },
+  {
+   "w": "Yawning",
+   "s": 172.81,
+   "e": 173.09,
+   "line": "9_1",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 173.09,
+   "e": 173.19,
+   "line": "9_1",
+   "who": null
+  },
+  {
+   "w": "contagious.",
+   "s": 173.19,
+   "e": 173.39,
+   "line": "9_1",
+   "who": null
+  },
+  {
+   "w": "Even",
+   "s": 174.19,
+   "e": 174.19,
+   "line": "9_1",
+   "who": null
+  },
+  {
+   "w": "reading",
+   "s": 174.19,
+   "e": 174.45,
+   "line": "9_1",
+   "who": null
+  },
+  {
+   "w": "or",
+   "s": 174.45,
+   "e": 174.73,
+   "line": "9_1",
+   "who": null
+  },
+  {
+   "w": "hearing",
+   "s": 174.73,
+   "e": 174.95,
+   "line": "9_1",
+   "who": null
+  },
+  {
+   "w": "about",
+   "s": 174.95,
+   "e": 175.25,
+   "line": "9_1",
+   "who": null
+  },
+  {
+   "w": "it",
+   "s": 175.25,
+   "e": 175.37,
+   "line": "9_1",
+   "who": null
+  },
+  {
+   "w": "can",
+   "s": 175.37,
+   "e": 175.49,
+   "line": "9_1",
+   "who": null
+  },
+  {
+   "w": "set",
+   "s": 175.49,
+   "e": 175.69,
+   "line": "9_1",
+   "who": null
+  },
+  {
+   "w": "it",
+   "s": 175.69,
+   "e": 175.79,
+   "line": "9_1",
+   "who": null
+  },
+  {
+   "w": "off.",
+   "s": 175.79,
+   "e": 175.91,
+   "line": "9_1",
+   "who": null
+  },
+  {
+   "w": "Scientists",
+   "s": 176.61,
+   "e": 177.01,
+   "line": "9_2",
+   "who": null
+  },
+  {
+   "w": "still",
+   "s": 177.01,
+   "e": 177.63,
+   "line": "9_2",
+   "who": null
+  },
+  {
+   "w": "argue",
+   "s": 177.63,
+   "e": 177.87,
+   "line": "9_2",
+   "who": null
+  },
+  {
+   "w": "about",
+   "s": 177.87,
+   "e": 178.21,
+   "line": "9_2",
+   "who": null
+  },
+  {
+   "w": "why",
+   "s": 178.21,
+   "e": 178.39,
+   "line": "9_2",
+   "who": null
+  },
+  {
+   "w": "we",
+   "s": 178.39,
+   "e": 178.624,
+   "line": "9_2",
+   "who": null
+  },
+  {
+   "w": "yawn.",
+   "s": 178.624,
+   "e": 179.21,
+   "line": "9_2",
+   "who": null
+  },
+  {
+   "w": "One",
+   "s": 179.21,
+   "e": 179.23,
+   "line": "9_2",
+   "who": null
+  },
+  {
+   "w": "idea",
+   "s": 179.23,
+   "e": 179.51,
+   "line": "9_2",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 179.51,
+   "e": 179.75,
+   "line": "9_2",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 179.75,
+   "e": 179.89,
+   "line": "9_2",
+   "who": null
+  },
+  {
+   "w": "it",
+   "s": 179.89,
+   "e": 179.99,
+   "line": "9_2",
+   "who": null
+  },
+  {
+   "w": "helps",
+   "s": 179.99,
+   "e": 180.17,
+   "line": "9_2",
+   "who": null
+  },
+  {
+   "w": "cool",
+   "s": 180.17,
+   "e": 180.43,
+   "line": "9_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 180.43,
+   "e": 180.57,
+   "line": "9_2",
+   "who": null
+  },
+  {
+   "w": "brain",
+   "s": 180.57,
+   "e": 180.75,
+   "line": "9_2",
+   "who": null
+  },
+  {
+   "w": "down.",
+   "s": 180.75,
+   "e": 181.01,
+   "line": "9_2",
+   "who": null
+  },
+  {
+   "w": "Whatever",
+   "s": 181.82,
+   "e": 182.08,
+   "line": "9_3",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 182.08,
+   "e": 182.28,
+   "line": "9_3",
+   "who": null
+  },
+  {
+   "w": "reason,",
+   "s": 182.28,
+   "e": 182.5,
+   "line": "9_3",
+   "who": null
+  },
+  {
+   "w": "it's",
+   "s": 182.76,
+   "e": 182.9,
+   "line": "9_3",
+   "who": null
+  },
+  {
+   "w": "one",
+   "s": 182.9,
+   "e": 182.98,
+   "line": "9_3",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 182.98,
+   "e": 183.06,
+   "line": "9_3",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 183.06,
+   "e": 183.16,
+   "line": "9_3",
+   "who": null
+  },
+  {
+   "w": "first",
+   "s": 183.16,
+   "e": 183.36,
+   "line": "9_3",
+   "who": null
+  },
+  {
+   "w": "signs",
+   "s": 183.36,
+   "e": 183.64,
+   "line": "9_3",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 183.64,
+   "e": 183.86,
+   "line": "9_3",
+   "who": null
+  },
+  {
+   "w": "body",
+   "s": 183.86,
+   "e": 184.06,
+   "line": "9_3",
+   "who": null
+  },
+  {
+   "w": "wants",
+   "s": 184.06,
+   "e": 184.26,
+   "line": "9_3",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 184.26,
+   "e": 184.42,
+   "line": "9_3",
+   "who": null
+  },
+  {
+   "w": "sleep.",
+   "s": 184.42,
+   "e": 184.58,
+   "line": "9_3",
+   "who": null
+  },
+  {
+   "w": "So,",
+   "s": 186.36,
+   "e": 186.84,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "back",
+   "s": 186.84,
+   "e": 187.28,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 187.28,
+   "e": 187.44,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "Mitts.",
+   "s": 187.44,
+   "e": 188.16,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "For",
+   "s": 188.16,
+   "e": 188.18,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 188.18,
+   "e": 188.28,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "first",
+   "s": 188.28,
+   "e": 188.46,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "sixteen",
+   "s": 188.46,
+   "e": 188.88,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "hours",
+   "s": 188.88,
+   "e": 189.22,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "or",
+   "s": 189.22,
+   "e": 189.38,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "so,",
+   "s": 189.38,
+   "e": 189.64,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "everything",
+   "s": 189.8,
+   "e": 190.0,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 190.0,
+   "e": 190.22,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "fine.",
+   "s": 190.22,
+   "e": 190.42,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "That's",
+   "s": 190.8,
+   "e": 190.92,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 190.92,
+   "e": 190.98,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "normal",
+   "s": 190.98,
+   "e": 191.08,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "day.",
+   "s": 191.08,
+   "e": 191.38,
+   "line": "10_0",
+   "who": null
+  },
+  {
+   "w": "But",
+   "s": 192.17,
+   "e": 193.03,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "after",
+   "s": 193.03,
+   "e": 193.21,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "about",
+   "s": 193.21,
+   "e": 193.45,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "seventeen",
+   "s": 193.45,
+   "e": 193.81,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "hours",
+   "s": 193.81,
+   "e": 194.19,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "awake,",
+   "s": 194.19,
+   "e": 194.81,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "his",
+   "s": 194.81,
+   "e": 194.83,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "reaction",
+   "s": 194.83,
+   "e": 195.09,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "time",
+   "s": 195.09,
+   "e": 195.47,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 195.47,
+   "e": 195.63,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "about",
+   "s": 195.63,
+   "e": 195.85,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "as",
+   "s": 195.85,
+   "e": 195.97,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "slow",
+   "s": 195.97,
+   "e": 196.21,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "as",
+   "s": 196.21,
+   "e": 196.39,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "someone",
+   "s": 196.39,
+   "e": 196.63,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "with",
+   "s": 196.63,
+   "e": 196.79,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 196.79,
+   "e": 196.87,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "small",
+   "s": 196.87,
+   "e": 197.09,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "amount",
+   "s": 197.09,
+   "e": 197.35,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 197.35,
+   "e": 197.49,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "alcohol",
+   "s": 197.49,
+   "e": 197.77,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "in",
+   "s": 197.77,
+   "e": 198.01,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "their",
+   "s": 198.01,
+   "e": 198.09,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "blood.",
+   "s": 198.09,
+   "e": 198.31,
+   "line": "10_1",
+   "who": null
+  },
+  {
+   "w": "By",
+   "s": 199.065,
+   "e": 199.185,
+   "line": "10_2",
+   "who": null
+  },
+  {
+   "w": "twenty",
+   "s": 199.185,
+   "e": 199.365,
+   "line": "10_2",
+   "who": null
+  },
+  {
+   "w": "four",
+   "s": 199.365,
+   "e": 199.485,
+   "line": "10_2",
+   "who": null
+  },
+  {
+   "w": "hours,",
+   "s": 199.485,
+   "e": 199.905,
+   "line": "10_2",
+   "who": null
+  },
+  {
+   "w": "it's",
+   "s": 200.245,
+   "e": 200.385,
+   "line": "10_2",
+   "who": null
+  },
+  {
+   "w": "similar",
+   "s": 200.385,
+   "e": 200.625,
+   "line": "10_2",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 200.625,
+   "e": 200.845,
+   "line": "10_2",
+   "who": null
+  },
+  {
+   "w": "being",
+   "s": 200.845,
+   "e": 201.025,
+   "line": "10_2",
+   "who": null
+  },
+  {
+   "w": "legally",
+   "s": 201.025,
+   "e": 201.325,
+   "line": "10_2",
+   "who": null
+  },
+  {
+   "w": "drunk",
+   "s": 201.325,
+   "e": 201.685,
+   "line": "10_2",
+   "who": null
+  },
+  {
+   "w": "in",
+   "s": 201.685,
+   "e": 201.885,
+   "line": "10_2",
+   "who": null
+  },
+  {
+   "w": "many",
+   "s": 201.885,
+   "e": 202.005,
+   "line": "10_2",
+   "who": null
+  },
+  {
+   "w": "countries.",
+   "s": 202.005,
+   "e": 202.305,
+   "line": "10_2",
+   "who": null
+  },
+  {
+   "w": "He",
+   "s": 203.145,
+   "e": 203.245,
+   "line": "10_3",
+   "who": null
+  },
+  {
+   "w": "starts",
+   "s": 203.245,
+   "e": 203.425,
+   "line": "10_3",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 203.425,
+   "e": 203.665,
+   "line": "10_3",
+   "who": null
+  },
+  {
+   "w": "feel",
+   "s": 203.665,
+   "e": 203.825,
+   "line": "10_3",
+   "who": null
+  },
+  {
+   "w": "irritable.",
+   "s": 203.825,
+   "e": 204.305,
+   "line": "10_3",
+   "who": null
+  },
+  {
+   "w": "His",
+   "s": 204.305,
+   "e": 204.765,
+   "line": "10_3",
+   "who": null
+  },
+  {
+   "w": "focus",
+   "s": 204.765,
+   "e": 204.985,
+   "line": "10_3",
+   "who": null
+  },
+  {
+   "w": "slips.",
+   "s": 204.985,
+   "e": 205.325,
+   "line": "10_3",
+   "who": null
+  },
+  {
+   "w": "He",
+   "s": 205.845,
+   "e": 205.925,
+   "line": "10_3",
+   "who": null
+  },
+  {
+   "w": "reads",
+   "s": 205.925,
+   "e": 206.085,
+   "line": "10_3",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 206.085,
+   "e": 206.285,
+   "line": "10_3",
+   "who": null
+  },
+  {
+   "w": "same",
+   "s": 206.285,
+   "e": 206.445,
+   "line": "10_3",
+   "who": null
+  },
+  {
+   "w": "sentence",
+   "s": 206.445,
+   "e": 206.805,
+   "line": "10_3",
+   "who": null
+  },
+  {
+   "w": "three",
+   "s": 206.805,
+   "e": 207.045,
+   "line": "10_3",
+   "who": null
+  },
+  {
+   "w": "times.",
+   "s": 207.045,
+   "e": 207.325,
+   "line": "10_3",
+   "who": null
+  },
+  {
+   "w": "Then",
+   "s": 208.945,
+   "e": 209.085,
+   "line": "11_0",
+   "who": null
+  },
+  {
+   "w": "his",
+   "s": 209.085,
+   "e": 209.225,
+   "line": "11_0",
+   "who": null
+  },
+  {
+   "w": "brain",
+   "s": 209.225,
+   "e": 209.425,
+   "line": "11_0",
+   "who": null
+  },
+  {
+   "w": "starts",
+   "s": 209.425,
+   "e": 209.685,
+   "line": "11_0",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 209.685,
+   "e": 209.865,
+   "line": "11_0",
+   "who": null
+  },
+  {
+   "w": "cheat.",
+   "s": 209.865,
+   "e": 209.985,
+   "line": "11_0",
+   "who": null
+  },
+  {
+   "w": "Parts",
+   "s": 210.755,
+   "e": 210.975,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 210.975,
+   "e": 211.075,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "it",
+   "s": 211.075,
+   "e": 211.175,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "begin",
+   "s": 211.175,
+   "e": 211.415,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 211.415,
+   "e": 211.575,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "fall",
+   "s": 211.575,
+   "e": 211.775,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "asleep",
+   "s": 211.775,
+   "e": 211.955,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "for",
+   "s": 211.955,
+   "e": 212.215,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 212.215,
+   "e": 212.315,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "few",
+   "s": 212.315,
+   "e": 212.455,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "seconds",
+   "s": 212.455,
+   "e": 212.715,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "at",
+   "s": 212.715,
+   "e": 212.935,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 212.935,
+   "e": 212.995,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "time,",
+   "s": 212.995,
+   "e": 213.215,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "even",
+   "s": 213.575,
+   "e": 213.755,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "while",
+   "s": 213.755,
+   "e": 213.915,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "his",
+   "s": 213.915,
+   "e": 214.075,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "eyes",
+   "s": 214.075,
+   "e": 214.255,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "are",
+   "s": 214.255,
+   "e": 214.435,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "open.",
+   "s": 214.595,
+   "e": 214.915,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "These",
+   "s": 215.275,
+   "e": 215.375,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "are",
+   "s": 215.375,
+   "e": 215.515,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "called",
+   "s": 215.515,
+   "e": 215.675,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "microsleeps.",
+   "s": 215.675,
+   "e": 216.465,
+   "line": "11_1",
+   "who": null
+  },
+  {
+   "w": "Mitts",
+   "s": 217.185,
+   "e": 217.335,
+   "line": "11_2",
+   "who": null
+  },
+  {
+   "w": "doesn't",
+   "s": 217.335,
+   "e": 217.695,
+   "line": "11_2",
+   "who": null
+  },
+  {
+   "w": "even",
+   "s": 217.695,
+   "e": 217.795,
+   "line": "11_2",
+   "who": null
+  },
+  {
+   "w": "notice",
+   "s": 217.795,
+   "e": 218.055,
+   "line": "11_2",
+   "who": null
+  },
+  {
+   "w": "them.",
+   "s": 218.055,
+   "e": 218.295,
+   "line": "11_2",
+   "who": null
+  },
+  {
+   "w": "He",
+   "s": 218.595,
+   "e": 218.675,
+   "line": "11_2",
+   "who": null
+  },
+  {
+   "w": "just",
+   "s": 218.675,
+   "e": 218.795,
+   "line": "11_2",
+   "who": null
+  },
+  {
+   "w": "suddenly",
+   "s": 218.795,
+   "e": 219.075,
+   "line": "11_2",
+   "who": null
+  },
+  {
+   "w": "realises",
+   "s": 219.075,
+   "e": 219.575,
+   "line": "11_2",
+   "who": null
+  },
+  {
+   "w": "he's",
+   "s": 219.575,
+   "e": 219.975,
+   "line": "11_2",
+   "who": null
+  },
+  {
+   "w": "missed",
+   "s": 219.975,
+   "e": 220.115,
+   "line": "11_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 220.115,
+   "e": 220.295,
+   "line": "11_2",
+   "who": null
+  },
+  {
+   "w": "last",
+   "s": 220.295,
+   "e": 220.435,
+   "line": "11_2",
+   "who": null
+  },
+  {
+   "w": "few",
+   "s": 220.435,
+   "e": 220.675,
+   "line": "11_2",
+   "who": null
+  },
+  {
+   "w": "words.",
+   "s": 220.675,
+   "e": 220.855,
+   "line": "11_2",
+   "who": null
+  },
+  {
+   "w": "Behind",
+   "s": 221.565,
+   "e": 221.785,
+   "line": "11_3",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 221.785,
+   "e": 221.945,
+   "line": "11_3",
+   "who": null
+  },
+  {
+   "w": "wheel",
+   "s": 221.945,
+   "e": 222.065,
+   "line": "11_3",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 222.065,
+   "e": 222.245,
+   "line": "11_3",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 222.245,
+   "e": 222.325,
+   "line": "11_3",
+   "who": null
+  },
+  {
+   "w": "car,",
+   "s": 222.325,
+   "e": 222.525,
+   "line": "11_3",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 222.785,
+   "e": 222.825,
+   "line": "11_3",
+   "who": null
+  },
+  {
+   "w": "few",
+   "s": 222.825,
+   "e": 222.965,
+   "line": "11_3",
+   "who": null
+  },
+  {
+   "w": "seconds",
+   "s": 222.965,
+   "e": 223.265,
+   "line": "11_3",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 223.265,
+   "e": 223.465,
+   "line": "11_3",
+   "who": null
+  },
+  {
+   "w": "all",
+   "s": 223.465,
+   "e": 223.625,
+   "line": "11_3",
+   "who": null
+  },
+  {
+   "w": "it",
+   "s": 223.625,
+   "e": 223.705,
+   "line": "11_3",
+   "who": null
+  },
+  {
+   "w": "takes.",
+   "s": 223.705,
+   "e": 223.945,
+   "line": "11_3",
+   "who": null
+  },
+  {
+   "w": "Tired",
+   "s": 223.945,
+   "e": 224.365,
+   "line": "11_3",
+   "who": null
+  },
+  {
+   "w": "driving",
+   "s": 224.365,
+   "e": 224.625,
+   "line": "11_3",
+   "who": null
+  },
+  {
+   "w": "causes",
+   "s": 224.625,
+   "e": 225.005,
+   "line": "11_3",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 225.005,
+   "e": 225.225,
+   "line": "11_3",
+   "who": null
+  },
+  {
+   "w": "huge",
+   "s": 225.225,
+   "e": 225.405,
+   "line": "11_3",
+   "who": null
+  },
+  {
+   "w": "number",
+   "s": 225.405,
+   "e": 225.685,
+   "line": "11_3",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 225.685,
+   "e": 225.825,
+   "line": "11_3",
+   "who": null
+  },
+  {
+   "w": "crashes",
+   "s": 225.825,
+   "e": 226.045,
+   "line": "11_3",
+   "who": null
+  },
+  {
+   "w": "every",
+   "s": 226.045,
+   "e": 226.545,
+   "line": "11_3",
+   "who": null
+  },
+  {
+   "w": "year.",
+   "s": 226.545,
+   "e": 226.825,
+   "line": "11_3",
+   "who": null
+  },
+  {
+   "w": "By",
+   "s": 228.375,
+   "e": 228.495,
+   "line": "12_0",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 228.495,
+   "e": 228.595,
+   "line": "12_0",
+   "who": null
+  },
+  {
+   "w": "day",
+   "s": 228.595,
+   "e": 228.755,
+   "line": "12_0",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 228.755,
+   "e": 228.895,
+   "line": "12_0",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 228.895,
+   "e": 228.955,
+   "line": "12_0",
+   "who": null
+  },
+  {
+   "w": "half,",
+   "s": 228.955,
+   "e": 229.135,
+   "line": "12_0",
+   "who": null
+  },
+  {
+   "w": "his",
+   "s": 229.355,
+   "e": 229.495,
+   "line": "12_0",
+   "who": null
+  },
+  {
+   "w": "body",
+   "s": 229.495,
+   "e": 229.755,
+   "line": "12_0",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 229.755,
+   "e": 229.955,
+   "line": "12_0",
+   "who": null
+  },
+  {
+   "w": "clearly",
+   "s": 229.955,
+   "e": 230.195,
+   "line": "12_0",
+   "who": null
+  },
+  {
+   "w": "struggling.",
+   "s": 230.195,
+   "e": 230.555,
+   "line": "12_0",
+   "who": null
+  },
+  {
+   "w": "His",
+   "s": 231.385,
+   "e": 231.525,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "immune",
+   "s": 231.525,
+   "e": 231.645,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "system",
+   "s": 231.645,
+   "e": 232.005,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "gets",
+   "s": 232.005,
+   "e": 232.325,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "weaker.",
+   "s": 232.325,
+   "e": 232.505,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "In",
+   "s": 233.065,
+   "e": 233.065,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "one",
+   "s": 233.065,
+   "e": 233.245,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "study,",
+   "s": 233.245,
+   "e": 233.525,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "people",
+   "s": 233.845,
+   "e": 234.125,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "who",
+   "s": 234.125,
+   "e": 234.265,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "slept",
+   "s": 234.265,
+   "e": 234.385,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "less",
+   "s": 234.385,
+   "e": 234.725,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "than",
+   "s": 234.725,
+   "e": 234.925,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "six",
+   "s": 234.925,
+   "e": 235.145,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "hours",
+   "s": 235.145,
+   "e": 235.505,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 235.505,
+   "e": 235.665,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "night",
+   "s": 235.665,
+   "e": 235.825,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "were",
+   "s": 235.825,
+   "e": 236.185,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "about",
+   "s": 236.185,
+   "e": 236.325,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "four",
+   "s": 236.325,
+   "e": 236.625,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "times",
+   "s": 236.625,
+   "e": 236.885,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "more",
+   "s": 236.885,
+   "e": 237.145,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "likely",
+   "s": 237.145,
+   "e": 237.405,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 237.405,
+   "e": 237.685,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "catch",
+   "s": 237.685,
+   "e": 237.905,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 237.905,
+   "e": 238.025,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "cold",
+   "s": 238.025,
+   "e": 238.205,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "when",
+   "s": 238.205,
+   "e": 238.725,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "they",
+   "s": 238.725,
+   "e": 238.865,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "were",
+   "s": 238.865,
+   "e": 239.025,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "exposed",
+   "s": 239.025,
+   "e": 239.265,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 239.265,
+   "e": 239.545,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 239.545,
+   "e": 239.625,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "virus.",
+   "s": 239.625,
+   "e": 239.845,
+   "line": "12_1",
+   "who": null
+  },
+  {
+   "w": "His",
+   "s": 240.775,
+   "e": 240.905,
+   "line": "12_2",
+   "who": null
+  },
+  {
+   "w": "hunger",
+   "s": 240.905,
+   "e": 241.085,
+   "line": "12_2",
+   "who": null
+  },
+  {
+   "w": "hormones",
+   "s": 241.085,
+   "e": 241.365,
+   "line": "12_2",
+   "who": null
+  },
+  {
+   "w": "go",
+   "s": 241.365,
+   "e": 241.685,
+   "line": "12_2",
+   "who": null
+  },
+  {
+   "w": "haywire.",
+   "s": 241.685,
+   "e": 242.085,
+   "line": "12_2",
+   "who": null
+  },
+  {
+   "w": "The",
+   "s": 242.625,
+   "e": 242.645,
+   "line": "12_2",
+   "who": null
+  },
+  {
+   "w": "hormone",
+   "s": 242.645,
+   "e": 242.905,
+   "line": "12_2",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 242.905,
+   "e": 243.125,
+   "line": "12_2",
+   "who": null
+  },
+  {
+   "w": "makes",
+   "s": 243.125,
+   "e": 243.325,
+   "line": "12_2",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 243.325,
+   "e": 243.525,
+   "line": "12_2",
+   "who": null
+  },
+  {
+   "w": "hungry",
+   "s": 243.525,
+   "e": 243.685,
+   "line": "12_2",
+   "who": null
+  },
+  {
+   "w": "goes",
+   "s": 243.685,
+   "e": 244.065,
+   "line": "12_2",
+   "who": null
+  },
+  {
+   "w": "up,",
+   "s": 244.065,
+   "e": 244.225,
+   "line": "12_2",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 244.225,
+   "e": 244.605,
+   "line": "12_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 244.605,
+   "e": 244.725,
+   "line": "12_2",
+   "who": null
+  },
+  {
+   "w": "one",
+   "s": 244.725,
+   "e": 244.865,
+   "line": "12_2",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 244.865,
+   "e": 244.985,
+   "line": "12_2",
+   "who": null
+  },
+  {
+   "w": "tells",
+   "s": 244.985,
+   "e": 245.205,
+   "line": "12_2",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 245.205,
+   "e": 245.405,
+   "line": "12_2",
+   "who": null
+  },
+  {
+   "w": "you're",
+   "s": 245.405,
+   "e": 245.605,
+   "line": "12_2",
+   "who": null
+  },
+  {
+   "w": "full",
+   "s": 245.605,
+   "e": 245.765,
+   "line": "12_2",
+   "who": null
+  },
+  {
+   "w": "goes",
+   "s": 245.765,
+   "e": 246.145,
+   "line": "12_2",
+   "who": null
+  },
+  {
+   "w": "down.",
+   "s": 246.145,
+   "e": 246.385,
+   "line": "12_2",
+   "who": null
+  },
+  {
+   "w": "That's",
+   "s": 247.095,
+   "e": 247.375,
+   "line": "12_3",
+   "who": null
+  },
+  {
+   "w": "why,",
+   "s": 247.375,
+   "e": 247.495,
+   "line": "12_3",
+   "who": null
+  },
+  {
+   "w": "when",
+   "s": 247.735,
+   "e": 247.835,
+   "line": "12_3",
+   "who": null
+  },
+  {
+   "w": "you're",
+   "s": 247.835,
+   "e": 247.975,
+   "line": "12_3",
+   "who": null
+  },
+  {
+   "w": "exhausted,",
+   "s": 247.975,
+   "e": 248.315,
+   "line": "12_3",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 248.695,
+   "e": 248.735,
+   "line": "12_3",
+   "who": null
+  },
+  {
+   "w": "crave",
+   "s": 248.735,
+   "e": 248.935,
+   "line": "12_3",
+   "who": null
+  },
+  {
+   "w": "sugar",
+   "s": 248.935,
+   "e": 249.255,
+   "line": "12_3",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 249.255,
+   "e": 249.475,
+   "line": "12_3",
+   "who": null
+  },
+  {
+   "w": "junk",
+   "s": 249.475,
+   "e": 249.655,
+   "line": "12_3",
+   "who": null
+  },
+  {
+   "w": "food.",
+   "s": 249.655,
+   "e": 249.875,
+   "line": "12_3",
+   "who": null
+  },
+  {
+   "w": "Mitts",
+   "s": 249.875,
+   "e": 250.325,
+   "line": "12_3",
+   "who": null
+  },
+  {
+   "w": "has",
+   "s": 250.325,
+   "e": 250.595,
+   "line": "12_3",
+   "who": null
+  },
+  {
+   "w": "eaten",
+   "s": 250.595,
+   "e": 250.735,
+   "line": "12_3",
+   "who": null
+  },
+  {
+   "w": "an",
+   "s": 250.735,
+   "e": 250.935,
+   "line": "12_3",
+   "who": null
+  },
+  {
+   "w": "entire",
+   "s": 250.935,
+   "e": 251.175,
+   "line": "12_3",
+   "who": null
+  },
+  {
+   "w": "box",
+   "s": 251.175,
+   "e": 251.455,
+   "line": "12_3",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 251.455,
+   "e": 251.675,
+   "line": "12_3",
+   "who": null
+  },
+  {
+   "w": "donuts.",
+   "s": 251.675,
+   "e": 251.895,
+   "line": "12_3",
+   "who": null
+  },
+  {
+   "w": "After",
+   "s": 253.365,
+   "e": 253.605,
+   "line": "13_0",
+   "who": null
+  },
+  {
+   "w": "three",
+   "s": 253.605,
+   "e": 253.805,
+   "line": "13_0",
+   "who": null
+  },
+  {
+   "w": "days",
+   "s": 253.805,
+   "e": 254.005,
+   "line": "13_0",
+   "who": null
+  },
+  {
+   "w": "without",
+   "s": 254.005,
+   "e": 254.205,
+   "line": "13_0",
+   "who": null
+  },
+  {
+   "w": "sleep,",
+   "s": 254.205,
+   "e": 254.545,
+   "line": "13_0",
+   "who": null
+  },
+  {
+   "w": "things",
+   "s": 254.825,
+   "e": 254.985,
+   "line": "13_0",
+   "who": null
+  },
+  {
+   "w": "get",
+   "s": 254.985,
+   "e": 255.185,
+   "line": "13_0",
+   "who": null
+  },
+  {
+   "w": "strange.",
+   "s": 255.185,
+   "e": 255.555,
+   "line": "13_0",
+   "who": null
+  },
+  {
+   "w": "Mitts's",
+   "s": 256.275,
+   "e": 256.525,
+   "line": "13_1",
+   "who": null
+  },
+  {
+   "w": "vision",
+   "s": 256.525,
+   "e": 256.705,
+   "line": "13_1",
+   "who": null
+  },
+  {
+   "w": "starts",
+   "s": 256.705,
+   "e": 257.065,
+   "line": "13_1",
+   "who": null
+  },
+  {
+   "w": "playing",
+   "s": 257.065,
+   "e": 257.345,
+   "line": "13_1",
+   "who": null
+  },
+  {
+   "w": "tricks",
+   "s": 257.345,
+   "e": 257.545,
+   "line": "13_1",
+   "who": null
+  },
+  {
+   "w": "on",
+   "s": 257.545,
+   "e": 257.765,
+   "line": "13_1",
+   "who": null
+  },
+  {
+   "w": "him.",
+   "s": 257.765,
+   "e": 257.925,
+   "line": "13_1",
+   "who": null
+  },
+  {
+   "w": "Edges",
+   "s": 258.205,
+   "e": 258.405,
+   "line": "13_1",
+   "who": null
+  },
+  {
+   "w": "shimmer.",
+   "s": 258.405,
+   "e": 258.645,
+   "line": "13_1",
+   "who": null
+  },
+  {
+   "w": "Shadows",
+   "s": 259.105,
+   "e": 259.405,
+   "line": "13_1",
+   "who": null
+  },
+  {
+   "w": "seem",
+   "s": 259.405,
+   "e": 259.685,
+   "line": "13_1",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 259.685,
+   "e": 259.865,
+   "line": "13_1",
+   "who": null
+  },
+  {
+   "w": "move.",
+   "s": 259.865,
+   "e": 260.005,
+   "line": "13_1",
+   "who": null
+  },
+  {
+   "w": "He",
+   "s": 260.775,
+   "e": 260.875,
+   "line": "13_2",
+   "who": null
+  },
+  {
+   "w": "starts",
+   "s": 260.875,
+   "e": 261.075,
+   "line": "13_2",
+   "who": null
+  },
+  {
+   "w": "seeing",
+   "s": 261.075,
+   "e": 261.335,
+   "line": "13_2",
+   "who": null
+  },
+  {
+   "w": "things",
+   "s": 261.335,
+   "e": 261.635,
+   "line": "13_2",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 261.635,
+   "e": 261.795,
+   "line": "13_2",
+   "who": null
+  },
+  {
+   "w": "aren't",
+   "s": 261.795,
+   "e": 262.055,
+   "line": "13_2",
+   "who": null
+  },
+  {
+   "w": "there,",
+   "s": 262.055,
+   "e": 262.195,
+   "line": "13_2",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 262.555,
+   "e": 262.635,
+   "line": "13_2",
+   "who": null
+  },
+  {
+   "w": "hearing",
+   "s": 262.635,
+   "e": 262.835,
+   "line": "13_2",
+   "who": null
+  },
+  {
+   "w": "sounds",
+   "s": 262.835,
+   "e": 263.155,
+   "line": "13_2",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 263.155,
+   "e": 263.415,
+   "line": "13_2",
+   "who": null
+  },
+  {
+   "w": "nobody",
+   "s": 263.415,
+   "e": 263.635,
+   "line": "13_2",
+   "who": null
+  },
+  {
+   "w": "made.",
+   "s": 263.635,
+   "e": 263.875,
+   "line": "13_2",
+   "who": null
+  },
+  {
+   "w": "He",
+   "s": 264.655,
+   "e": 264.755,
+   "line": "13_3",
+   "who": null
+  },
+  {
+   "w": "can",
+   "s": 264.755,
+   "e": 264.855,
+   "line": "13_3",
+   "who": null
+  },
+  {
+   "w": "become",
+   "s": 264.855,
+   "e": 265.075,
+   "line": "13_3",
+   "who": null
+  },
+  {
+   "w": "paranoid,",
+   "s": 265.075,
+   "e": 265.375,
+   "line": "13_3",
+   "who": null
+  },
+  {
+   "w": "confused,",
+   "s": 265.675,
+   "e": 265.895,
+   "line": "13_3",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 266.295,
+   "e": 266.335,
+   "line": "13_3",
+   "who": null
+  },
+  {
+   "w": "lose",
+   "s": 266.335,
+   "e": 266.535,
+   "line": "13_3",
+   "who": null
+  },
+  {
+   "w": "track",
+   "s": 266.535,
+   "e": 266.775,
+   "line": "13_3",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 266.775,
+   "e": 266.995,
+   "line": "13_3",
+   "who": null
+  },
+  {
+   "w": "time",
+   "s": 267.095,
+   "e": 267.295,
+   "line": "13_3",
+   "who": null
+  },
+  {
+   "w": "completely.",
+   "s": 267.295,
+   "e": 267.735,
+   "line": "13_3",
+   "who": null
+  },
+  {
+   "w": "His",
+   "s": 268.335,
+   "e": 268.375,
+   "line": "13_3",
+   "who": null
+  },
+  {
+   "w": "brain",
+   "s": 268.375,
+   "e": 268.675,
+   "line": "13_3",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 268.675,
+   "e": 268.835,
+   "line": "13_3",
+   "who": null
+  },
+  {
+   "w": "desperately",
+   "s": 268.835,
+   "e": 269.195,
+   "line": "13_3",
+   "who": null
+  },
+  {
+   "w": "trying",
+   "s": 269.195,
+   "e": 269.715,
+   "line": "13_3",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 269.715,
+   "e": 269.875,
+   "line": "13_3",
+   "who": null
+  },
+  {
+   "w": "sleep,",
+   "s": 269.875,
+   "e": 270.055,
+   "line": "13_3",
+   "who": null
+  },
+  {
+   "w": "with",
+   "s": 270.055,
+   "e": 270.515,
+   "line": "13_3",
+   "who": null
+  },
+  {
+   "w": "or",
+   "s": 270.515,
+   "e": 270.835,
+   "line": "13_3",
+   "who": null
+  },
+  {
+   "w": "without",
+   "s": 270.835,
+   "e": 271.075,
+   "line": "13_3",
+   "who": null
+  },
+  {
+   "w": "his",
+   "s": 271.075,
+   "e": 271.215,
+   "line": "13_3",
+   "who": null
+  },
+  {
+   "w": "permission.",
+   "s": 271.215,
+   "e": 271.395,
+   "line": "13_3",
+   "who": null
+  },
+  {
+   "w": "So",
+   "s": 273.125,
+   "e": 273.265,
+   "line": "14_0",
+   "who": null
+  },
+  {
+   "w": "how",
+   "s": 273.265,
+   "e": 273.445,
+   "line": "14_0",
+   "who": null
+  },
+  {
+   "w": "long",
+   "s": 273.445,
+   "e": 273.665,
+   "line": "14_0",
+   "who": null
+  },
+  {
+   "w": "can",
+   "s": 273.665,
+   "e": 273.885,
+   "line": "14_0",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 273.885,
+   "e": 273.965,
+   "line": "14_0",
+   "who": null
+  },
+  {
+   "w": "human",
+   "s": 273.965,
+   "e": 274.145,
+   "line": "14_0",
+   "who": null
+  },
+  {
+   "w": "go?",
+   "s": 274.145,
+   "e": 274.365,
+   "line": "14_0",
+   "who": null
+  },
+  {
+   "w": "In",
+   "s": 275.155,
+   "e": 275.275,
+   "line": "14_1",
+   "who": null
+  },
+  {
+   "w": "1964,",
+   "s": 275.275,
+   "e": 275.795,
+   "line": "14_1",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 276.335,
+   "e": 276.475,
+   "line": "14_1",
+   "who": null
+  },
+  {
+   "w": "seventeen",
+   "s": 276.475,
+   "e": 276.775,
+   "line": "14_1",
+   "who": null
+  },
+  {
+   "w": "year",
+   "s": 276.775,
+   "e": 277.095,
+   "line": "14_1",
+   "who": null
+  },
+  {
+   "w": "old",
+   "s": 277.095,
+   "e": 277.215,
+   "line": "14_1",
+   "who": null
+  },
+  {
+   "w": "student",
+   "s": 277.215,
+   "e": 277.555,
+   "line": "14_1",
+   "who": null
+  },
+  {
+   "w": "called",
+   "s": 277.555,
+   "e": 277.875,
+   "line": "14_1",
+   "who": null
+  },
+  {
+   "w": "Randy",
+   "s": 277.875,
+   "e": 278.135,
+   "line": "14_1",
+   "who": null
+  },
+  {
+   "w": "Gardner",
+   "s": 278.135,
+   "e": 278.515,
+   "line": "14_1",
+   "who": null
+  },
+  {
+   "w": "stayed",
+   "s": 278.515,
+   "e": 278.975,
+   "line": "14_1",
+   "who": null
+  },
+  {
+   "w": "awake",
+   "s": 278.975,
+   "e": 279.235,
+   "line": "14_1",
+   "who": null
+  },
+  {
+   "w": "for",
+   "s": 279.235,
+   "e": 279.475,
+   "line": "14_1",
+   "who": null
+  },
+  {
+   "w": "about",
+   "s": 279.475,
+   "e": 279.615,
+   "line": "14_1",
+   "who": null
+  },
+  {
+   "w": "two",
+   "s": 279.615,
+   "e": 279.656,
+   "line": "14_1",
+   "who": null
+  },
+  {
+   "w": "hundred",
+   "s": 279.656,
+   "e": 279.751,
+   "line": "14_1",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 279.751,
+   "e": 279.792,
+   "line": "14_1",
+   "who": null
+  },
+  {
+   "w": "sixty",
+   "s": 279.792,
+   "e": 279.86,
+   "line": "14_1",
+   "who": null
+  },
+  {
+   "w": "four",
+   "s": 279.86,
+   "e": 279.915,
+   "line": "14_1",
+   "who": null
+  },
+  {
+   "w": "hours.",
+   "s": 279.915,
+   "e": 281.155,
+   "line": "14_1",
+   "who": null
+  },
+  {
+   "w": "That's",
+   "s": 281.535,
+   "e": 281.735,
+   "line": "14_1",
+   "who": null
+  },
+  {
+   "w": "eleven",
+   "s": 281.735,
+   "e": 281.935,
+   "line": "14_1",
+   "who": null
+  },
+  {
+   "w": "days.",
+   "s": 281.935,
+   "e": 282.215,
+   "line": "14_1",
+   "who": null
+  },
+  {
+   "w": "By",
+   "s": 283.075,
+   "e": 283.195,
+   "line": "14_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 283.195,
+   "e": 283.335,
+   "line": "14_2",
+   "who": null
+  },
+  {
+   "w": "end,",
+   "s": 283.335,
+   "e": 283.535,
+   "line": "14_2",
+   "who": null
+  },
+  {
+   "w": "he",
+   "s": 283.875,
+   "e": 284.015,
+   "line": "14_2",
+   "who": null
+  },
+  {
+   "w": "had",
+   "s": 284.015,
+   "e": 284.115,
+   "line": "14_2",
+   "who": null
+  },
+  {
+   "w": "trouble",
+   "s": 284.115,
+   "e": 284.295,
+   "line": "14_2",
+   "who": null
+  },
+  {
+   "w": "speaking,",
+   "s": 284.295,
+   "e": 284.655,
+   "line": "14_2",
+   "who": null
+  },
+  {
+   "w": "his",
+   "s": 285.035,
+   "e": 285.115,
+   "line": "14_2",
+   "who": null
+  },
+  {
+   "w": "memory",
+   "s": 285.115,
+   "e": 285.415,
+   "line": "14_2",
+   "who": null
+  },
+  {
+   "w": "was",
+   "s": 285.415,
+   "e": 285.615,
+   "line": "14_2",
+   "who": null
+  },
+  {
+   "w": "failing,",
+   "s": 285.615,
+   "e": 285.835,
+   "line": "14_2",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 285.835,
+   "e": 286.255,
+   "line": "14_2",
+   "who": null
+  },
+  {
+   "w": "he",
+   "s": 286.255,
+   "e": 286.375,
+   "line": "14_2",
+   "who": null
+  },
+  {
+   "w": "was",
+   "s": 286.375,
+   "e": 286.515,
+   "line": "14_2",
+   "who": null
+  },
+  {
+   "w": "hallucinating.",
+   "s": 286.515,
+   "e": 286.975,
+   "line": "14_2",
+   "who": null
+  },
+  {
+   "w": "After",
+   "s": 287.755,
+   "e": 288.035,
+   "line": "14_3",
+   "who": null
+  },
+  {
+   "w": "it",
+   "s": 288.035,
+   "e": 288.135,
+   "line": "14_3",
+   "who": null
+  },
+  {
+   "w": "was",
+   "s": 288.135,
+   "e": 288.235,
+   "line": "14_3",
+   "who": null
+  },
+  {
+   "w": "over,",
+   "s": 288.235,
+   "e": 288.475,
+   "line": "14_3",
+   "who": null
+  },
+  {
+   "w": "he",
+   "s": 288.795,
+   "e": 288.895,
+   "line": "14_3",
+   "who": null
+  },
+  {
+   "w": "slept",
+   "s": 288.895,
+   "e": 289.055,
+   "line": "14_3",
+   "who": null
+  },
+  {
+   "w": "for",
+   "s": 289.055,
+   "e": 289.295,
+   "line": "14_3",
+   "who": null
+  },
+  {
+   "w": "about",
+   "s": 289.295,
+   "e": 289.435,
+   "line": "14_3",
+   "who": null
+  },
+  {
+   "w": "fourteen",
+   "s": 289.435,
+   "e": 289.775,
+   "line": "14_3",
+   "who": null
+  },
+  {
+   "w": "hours,",
+   "s": 289.775,
+   "e": 290.155,
+   "line": "14_3",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 290.155,
+   "e": 290.715,
+   "line": "14_3",
+   "who": null
+  },
+  {
+   "w": "seemed",
+   "s": 290.715,
+   "e": 290.895,
+   "line": "14_3",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 290.895,
+   "e": 291.075,
+   "line": "14_3",
+   "who": null
+  },
+  {
+   "w": "recover.",
+   "s": 291.075,
+   "e": 291.335,
+   "line": "14_3",
+   "who": null
+  },
+  {
+   "w": "Guinness",
+   "s": 292.175,
+   "e": 292.355,
+   "line": "14_4",
+   "who": null
+  },
+  {
+   "w": "World",
+   "s": 292.355,
+   "e": 292.615,
+   "line": "14_4",
+   "who": null
+  },
+  {
+   "w": "Records",
+   "s": 292.615,
+   "e": 292.935,
+   "line": "14_4",
+   "who": null
+  },
+  {
+   "w": "no",
+   "s": 292.935,
+   "e": 293.315,
+   "line": "14_4",
+   "who": null
+  },
+  {
+   "w": "longer",
+   "s": 293.315,
+   "e": 293.595,
+   "line": "14_4",
+   "who": null
+  },
+  {
+   "w": "accepts",
+   "s": 293.595,
+   "e": 293.875,
+   "line": "14_4",
+   "who": null
+  },
+  {
+   "w": "attempts",
+   "s": 293.875,
+   "e": 294.215,
+   "line": "14_4",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 294.215,
+   "e": 294.455,
+   "line": "14_4",
+   "who": null
+  },
+  {
+   "w": "break",
+   "s": 294.455,
+   "e": 294.575,
+   "line": "14_4",
+   "who": null
+  },
+  {
+   "w": "this",
+   "s": 294.575,
+   "e": 294.775,
+   "line": "14_4",
+   "who": null
+  },
+  {
+   "w": "record,",
+   "s": 294.775,
+   "e": 295.015,
+   "line": "14_4",
+   "who": null
+  },
+  {
+   "w": "because",
+   "s": 295.015,
+   "e": 295.475,
+   "line": "14_4",
+   "who": null
+  },
+  {
+   "w": "it's",
+   "s": 295.475,
+   "e": 295.655,
+   "line": "14_4",
+   "who": null
+  },
+  {
+   "w": "just",
+   "s": 295.655,
+   "e": 295.795,
+   "line": "14_4",
+   "who": null
+  },
+  {
+   "w": "too",
+   "s": 295.795,
+   "e": 295.995,
+   "line": "14_4",
+   "who": null
+  },
+  {
+   "w": "dangerous.",
+   "s": 295.995,
+   "e": 296.295,
+   "line": "14_4",
+   "who": null
+  },
+  {
+   "w": "In",
+   "s": 297.935,
+   "e": 297.992,
+   "line": "15_0",
+   "who": null
+  },
+  {
+   "w": "experiments",
+   "s": 297.992,
+   "e": 298.305,
+   "line": "15_0",
+   "who": null
+  },
+  {
+   "w": "in",
+   "s": 298.305,
+   "e": 298.665,
+   "line": "15_0",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 298.665,
+   "e": 298.765,
+   "line": "15_0",
+   "who": null
+  },
+  {
+   "w": "1980s,",
+   "s": 298.765,
+   "e": 299.425,
+   "line": "15_0",
+   "who": null
+  },
+  {
+   "w": "rats",
+   "s": 299.565,
+   "e": 299.785,
+   "line": "15_0",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 299.785,
+   "e": 300.145,
+   "line": "15_0",
+   "who": null
+  },
+  {
+   "w": "were",
+   "s": 300.145,
+   "e": 300.285,
+   "line": "15_0",
+   "who": null
+  },
+  {
+   "w": "kept",
+   "s": 300.285,
+   "e": 300.445,
+   "line": "15_0",
+   "who": null
+  },
+  {
+   "w": "awake",
+   "s": 300.445,
+   "e": 300.725,
+   "line": "15_0",
+   "who": null
+  },
+  {
+   "w": "completely",
+   "s": 300.725,
+   "e": 301.185,
+   "line": "15_0",
+   "who": null
+  },
+  {
+   "w": "died",
+   "s": 301.185,
+   "e": 301.545,
+   "line": "15_0",
+   "who": null
+  },
+  {
+   "w": "within",
+   "s": 301.545,
+   "e": 301.745,
+   "line": "15_0",
+   "who": null
+  },
+  {
+   "w": "about",
+   "s": 301.745,
+   "e": 302.025,
+   "line": "15_0",
+   "who": null
+  },
+  {
+   "w": "two",
+   "s": 302.025,
+   "e": 302.157,
+   "line": "15_0",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 302.157,
+   "e": 302.245,
+   "line": "15_0",
+   "who": null
+  },
+  {
+   "w": "three",
+   "s": 302.245,
+   "e": 302.465,
+   "line": "15_0",
+   "who": null
+  },
+  {
+   "w": "weeks.",
+   "s": 302.465,
+   "e": 302.645,
+   "line": "15_0",
+   "who": null
+  },
+  {
+   "w": "In",
+   "s": 303.495,
+   "e": 303.615,
+   "line": "15_1",
+   "who": null
+  },
+  {
+   "w": "humans,",
+   "s": 303.615,
+   "e": 303.855,
+   "line": "15_1",
+   "who": null
+  },
+  {
+   "w": "there's",
+   "s": 303.855,
+   "e": 304.435,
+   "line": "15_1",
+   "who": null
+  },
+  {
+   "w": "an",
+   "s": 304.435,
+   "e": 304.515,
+   "line": "15_1",
+   "who": null
+  },
+  {
+   "w": "extremely",
+   "s": 304.515,
+   "e": 304.775,
+   "line": "15_1",
+   "who": null
+  },
+  {
+   "w": "rare",
+   "s": 304.775,
+   "e": 305.095,
+   "line": "15_1",
+   "who": null
+  },
+  {
+   "w": "inherited",
+   "s": 305.095,
+   "e": 305.595,
+   "line": "15_1",
+   "who": null
+  },
+  {
+   "w": "disease",
+   "s": 305.595,
+   "e": 305.955,
+   "line": "15_1",
+   "who": null
+  },
+  {
+   "w": "called",
+   "s": 305.955,
+   "e": 306.435,
+   "line": "15_1",
+   "who": null
+  },
+  {
+   "w": "fatal",
+   "s": 306.435,
+   "e": 306.775,
+   "line": "15_1",
+   "who": null
+  },
+  {
+   "w": "familial",
+   "s": 306.775,
+   "e": 307.515,
+   "line": "15_1",
+   "who": null
+  },
+  {
+   "w": "insomnia.",
+   "s": 307.515,
+   "e": 307.895,
+   "line": "15_1",
+   "who": null
+  },
+  {
+   "w": "A",
+   "s": 308.905,
+   "e": 309.005,
+   "line": "15_2",
+   "who": null
+  },
+  {
+   "w": "faulty",
+   "s": 309.005,
+   "e": 309.205,
+   "line": "15_2",
+   "who": null
+  },
+  {
+   "w": "protein",
+   "s": 309.205,
+   "e": 309.625,
+   "line": "15_2",
+   "who": null
+  },
+  {
+   "w": "slowly",
+   "s": 309.625,
+   "e": 310.085,
+   "line": "15_2",
+   "who": null
+  },
+  {
+   "w": "damages",
+   "s": 310.085,
+   "e": 310.505,
+   "line": "15_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 310.505,
+   "e": 310.785,
+   "line": "15_2",
+   "who": null
+  },
+  {
+   "w": "part",
+   "s": 310.785,
+   "e": 310.985,
+   "line": "15_2",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 310.985,
+   "e": 311.105,
+   "line": "15_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 311.105,
+   "e": 311.205,
+   "line": "15_2",
+   "who": null
+  },
+  {
+   "w": "brain",
+   "s": 311.205,
+   "e": 311.405,
+   "line": "15_2",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 311.405,
+   "e": 311.545,
+   "line": "15_2",
+   "who": null
+  },
+  {
+   "w": "controls",
+   "s": 311.545,
+   "e": 311.785,
+   "line": "15_2",
+   "who": null
+  },
+  {
+   "w": "sleep,",
+   "s": 311.785,
+   "e": 312.125,
+   "line": "15_2",
+   "who": null
+  },
+  {
+   "w": "until",
+   "s": 312.465,
+   "e": 312.685,
+   "line": "15_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 312.685,
+   "e": 312.825,
+   "line": "15_2",
+   "who": null
+  },
+  {
+   "w": "person",
+   "s": 312.825,
+   "e": 313.045,
+   "line": "15_2",
+   "who": null
+  },
+  {
+   "w": "can",
+   "s": 313.045,
+   "e": 313.325,
+   "line": "15_2",
+   "who": null
+  },
+  {
+   "w": "no",
+   "s": 313.325,
+   "e": 313.545,
+   "line": "15_2",
+   "who": null
+  },
+  {
+   "w": "longer",
+   "s": 313.545,
+   "e": 313.765,
+   "line": "15_2",
+   "who": null
+  },
+  {
+   "w": "sleep",
+   "s": 313.765,
+   "e": 314.085,
+   "line": "15_2",
+   "who": null
+  },
+  {
+   "w": "at",
+   "s": 314.085,
+   "e": 314.245,
+   "line": "15_2",
+   "who": null
+  },
+  {
+   "w": "all.",
+   "s": 314.245,
+   "e": 314.405,
+   "line": "15_2",
+   "who": null
+  },
+  {
+   "w": "It",
+   "s": 315.115,
+   "e": 315.235,
+   "line": "15_3",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 315.235,
+   "e": 315.335,
+   "line": "15_3",
+   "who": null
+  },
+  {
+   "w": "always",
+   "s": 315.335,
+   "e": 315.535,
+   "line": "15_3",
+   "who": null
+  },
+  {
+   "w": "fatal.",
+   "s": 315.535,
+   "e": 315.875,
+   "line": "15_3",
+   "who": null
+  },
+  {
+   "w": "Thankfully,",
+   "s": 316.315,
+   "e": 316.595,
+   "line": "15_3",
+   "who": null
+  },
+  {
+   "w": "it",
+   "s": 316.875,
+   "e": 316.935,
+   "line": "15_3",
+   "who": null
+  },
+  {
+   "w": "only",
+   "s": 316.935,
+   "e": 317.075,
+   "line": "15_3",
+   "who": null
+  },
+  {
+   "w": "affects",
+   "s": 317.075,
+   "e": 317.355,
+   "line": "15_3",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 317.355,
+   "e": 317.575,
+   "line": "15_3",
+   "who": null
+  },
+  {
+   "w": "few",
+   "s": 317.575,
+   "e": 317.715,
+   "line": "15_3",
+   "who": null
+  },
+  {
+   "w": "families",
+   "s": 317.715,
+   "e": 318.035,
+   "line": "15_3",
+   "who": null
+  },
+  {
+   "w": "in",
+   "s": 318.035,
+   "e": 318.275,
+   "line": "15_3",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 318.275,
+   "e": 318.375,
+   "line": "15_3",
+   "who": null
+  },
+  {
+   "w": "entire",
+   "s": 318.375,
+   "e": 318.615,
+   "line": "15_3",
+   "who": null
+  },
+  {
+   "w": "world.",
+   "s": 318.615,
+   "e": 318.975,
+   "line": "15_3",
+   "who": null
+  },
+  {
+   "w": "For",
+   "s": 320.495,
+   "e": 321.015,
+   "line": "16_0",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 321.015,
+   "e": 321.135,
+   "line": "16_0",
+   "who": null
+  },
+  {
+   "w": "rest",
+   "s": 321.135,
+   "e": 321.255,
+   "line": "16_0",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 321.255,
+   "e": 321.455,
+   "line": "16_0",
+   "who": null
+  },
+  {
+   "w": "us,",
+   "s": 321.455,
+   "e": 321.595,
+   "line": "16_0",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 321.735,
+   "e": 321.855,
+   "line": "16_0",
+   "who": null
+  },
+  {
+   "w": "more",
+   "s": 321.855,
+   "e": 321.995,
+   "line": "16_0",
+   "who": null
+  },
+  {
+   "w": "common",
+   "s": 321.995,
+   "e": 322.255,
+   "line": "16_0",
+   "who": null
+  },
+  {
+   "w": "problem",
+   "s": 322.255,
+   "e": 322.695,
+   "line": "16_0",
+   "who": null
+  },
+  {
+   "w": "isn't",
+   "s": 322.695,
+   "e": 323.155,
+   "line": "16_0",
+   "who": null
+  },
+  {
+   "w": "one",
+   "s": 323.155,
+   "e": 323.335,
+   "line": "16_0",
+   "who": null
+  },
+  {
+   "w": "sleepless",
+   "s": 323.335,
+   "e": 323.715,
+   "line": "16_0",
+   "who": null
+  },
+  {
+   "w": "night.",
+   "s": 323.715,
+   "e": 323.915,
+   "line": "16_0",
+   "who": null
+  },
+  {
+   "w": "It's",
+   "s": 324.375,
+   "e": 324.475,
+   "line": "16_0",
+   "who": null
+  },
+  {
+   "w": "sleeping",
+   "s": 324.475,
+   "e": 324.635,
+   "line": "16_0",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 324.635,
+   "e": 325.115,
+   "line": "16_0",
+   "who": null
+  },
+  {
+   "w": "little",
+   "s": 325.115,
+   "e": 325.315,
+   "line": "16_0",
+   "who": null
+  },
+  {
+   "w": "too",
+   "s": 325.315,
+   "e": 325.555,
+   "line": "16_0",
+   "who": null
+  },
+  {
+   "w": "little,",
+   "s": 325.555,
+   "e": 325.835,
+   "line": "16_0",
+   "who": null
+  },
+  {
+   "w": "night",
+   "s": 326.155,
+   "e": 326.395,
+   "line": "16_0",
+   "who": null
+  },
+  {
+   "w": "after",
+   "s": 326.395,
+   "e": 326.555,
+   "line": "16_0",
+   "who": null
+  },
+  {
+   "w": "night.",
+   "s": 326.555,
+   "e": 326.815,
+   "line": "16_0",
+   "who": null
+  },
+  {
+   "w": "Scientists",
+   "s": 327.505,
+   "e": 327.885,
+   "line": "16_1",
+   "who": null
+  },
+  {
+   "w": "call",
+   "s": 327.885,
+   "e": 328.265,
+   "line": "16_1",
+   "who": null
+  },
+  {
+   "w": "this",
+   "s": 328.265,
+   "e": 328.445,
+   "line": "16_1",
+   "who": null
+  },
+  {
+   "w": "sleep",
+   "s": 328.445,
+   "e": 328.665,
+   "line": "16_1",
+   "who": null
+  },
+  {
+   "w": "debt.",
+   "s": 328.665,
+   "e": 328.885,
+   "line": "16_1",
+   "who": null
+  },
+  {
+   "w": "And",
+   "s": 329.285,
+   "e": 329.345,
+   "line": "16_1",
+   "who": null
+  },
+  {
+   "w": "unlike",
+   "s": 329.345,
+   "e": 329.585,
+   "line": "16_1",
+   "who": null
+  },
+  {
+   "w": "money,",
+   "s": 329.585,
+   "e": 329.985,
+   "line": "16_1",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 330.305,
+   "e": 330.405,
+   "line": "16_1",
+   "who": null
+  },
+  {
+   "w": "can't",
+   "s": 330.405,
+   "e": 330.745,
+   "line": "16_1",
+   "who": null
+  },
+  {
+   "w": "really",
+   "s": 330.745,
+   "e": 330.865,
+   "line": "16_1",
+   "who": null
+  },
+  {
+   "w": "pay",
+   "s": 330.865,
+   "e": 331.125,
+   "line": "16_1",
+   "who": null
+  },
+  {
+   "w": "it",
+   "s": 331.125,
+   "e": 331.245,
+   "line": "16_1",
+   "who": null
+  },
+  {
+   "w": "all",
+   "s": 331.245,
+   "e": 331.345,
+   "line": "16_1",
+   "who": null
+  },
+  {
+   "w": "back",
+   "s": 331.345,
+   "e": 331.485,
+   "line": "16_1",
+   "who": null
+  },
+  {
+   "w": "in",
+   "s": 331.485,
+   "e": 331.725,
+   "line": "16_1",
+   "who": null
+  },
+  {
+   "w": "one",
+   "s": 331.725,
+   "e": 331.905,
+   "line": "16_1",
+   "who": null
+  },
+  {
+   "w": "long",
+   "s": 331.905,
+   "e": 332.085,
+   "line": "16_1",
+   "who": null
+  },
+  {
+   "w": "weekend",
+   "s": 332.085,
+   "e": 332.405,
+   "line": "16_1",
+   "who": null
+  },
+  {
+   "w": "lie",
+   "s": 332.405,
+   "e": 332.66,
+   "line": "16_1",
+   "who": null
+  },
+  {
+   "w": "in.",
+   "s": 332.66,
+   "e": 332.915,
+   "line": "16_1",
+   "who": null
+  },
+  {
+   "w": "Over",
+   "s": 334.465,
+   "e": 334.665,
+   "line": "16_2",
+   "who": null
+  },
+  {
+   "w": "years,",
+   "s": 334.665,
+   "e": 335.005,
+   "line": "16_2",
+   "who": null
+  },
+  {
+   "w": "too",
+   "s": 335.365,
+   "e": 335.465,
+   "line": "16_2",
+   "who": null
+  },
+  {
+   "w": "little",
+   "s": 335.465,
+   "e": 335.705,
+   "line": "16_2",
+   "who": null
+  },
+  {
+   "w": "sleep",
+   "s": 335.705,
+   "e": 336.005,
+   "line": "16_2",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 336.005,
+   "e": 336.285,
+   "line": "16_2",
+   "who": null
+  },
+  {
+   "w": "linked",
+   "s": 336.285,
+   "e": 336.425,
+   "line": "16_2",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 336.425,
+   "e": 336.625,
+   "line": "16_2",
+   "who": null
+  },
+  {
+   "w": "heart",
+   "s": 336.625,
+   "e": 336.785,
+   "line": "16_2",
+   "who": null
+  },
+  {
+   "w": "disease,",
+   "s": 336.785,
+   "e": 337.045,
+   "line": "16_2",
+   "who": null
+  },
+  {
+   "w": "diabetes,",
+   "s": 337.325,
+   "e": 337.625,
+   "line": "16_2",
+   "who": null
+  },
+  {
+   "w": "depression,",
+   "s": 338.025,
+   "e": 338.205,
+   "line": "16_2",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 338.685,
+   "e": 338.705,
+   "line": "16_2",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 338.705,
+   "e": 338.785,
+   "line": "16_2",
+   "who": null
+  },
+  {
+   "w": "higher",
+   "s": 338.785,
+   "e": 338.965,
+   "line": "16_2",
+   "who": null
+  },
+  {
+   "w": "risk",
+   "s": 338.965,
+   "e": 339.225,
+   "line": "16_2",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 339.225,
+   "e": 339.345,
+   "line": "16_2",
+   "who": null
+  },
+  {
+   "w": "dementia.",
+   "s": 339.345,
+   "e": 339.465,
+   "line": "16_2",
+   "who": null
+  },
+  {
+   "w": "Most",
+   "s": 340.445,
+   "e": 340.685,
+   "line": "16_3",
+   "who": null
+  },
+  {
+   "w": "adults",
+   "s": 340.685,
+   "e": 340.945,
+   "line": "16_3",
+   "who": null
+  },
+  {
+   "w": "need",
+   "s": 340.945,
+   "e": 341.285,
+   "line": "16_3",
+   "who": null
+  },
+  {
+   "w": "around",
+   "s": 341.285,
+   "e": 341.425,
+   "line": "16_3",
+   "who": null
+  },
+  {
+   "w": "seven",
+   "s": 341.425,
+   "e": 341.625,
+   "line": "16_3",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 341.625,
+   "e": 341.705,
+   "line": "16_3",
+   "who": null
+  },
+  {
+   "w": "nine",
+   "s": 341.705,
+   "e": 341.865,
+   "line": "16_3",
+   "who": null
+  },
+  {
+   "w": "hours",
+   "s": 341.865,
+   "e": 342.365,
+   "line": "16_3",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 342.365,
+   "e": 342.505,
+   "line": "16_3",
+   "who": null
+  },
+  {
+   "w": "night.",
+   "s": 342.505,
+   "e": 342.645,
+   "line": "16_3",
+   "who": null
+  },
+  {
+   "w": "Teenagers",
+   "s": 342.645,
+   "e": 343.245,
+   "line": "16_3",
+   "who": null
+  },
+  {
+   "w": "need",
+   "s": 343.245,
+   "e": 343.605,
+   "line": "16_3",
+   "who": null
+  },
+  {
+   "w": "even",
+   "s": 343.605,
+   "e": 343.825,
+   "line": "16_3",
+   "who": null
+  },
+  {
+   "w": "more.",
+   "s": 343.825,
+   "e": 344.005,
+   "line": "16_3",
+   "who": null
+  },
+  {
+   "w": "Other",
+   "s": 345.595,
+   "e": 345.795,
+   "line": "17_0",
+   "who": null
+  },
+  {
+   "w": "animals",
+   "s": 345.795,
+   "e": 346.075,
+   "line": "17_0",
+   "who": null
+  },
+  {
+   "w": "have",
+   "s": 346.075,
+   "e": 346.275,
+   "line": "17_0",
+   "who": null
+  },
+  {
+   "w": "found",
+   "s": 346.275,
+   "e": 346.455,
+   "line": "17_0",
+   "who": null
+  },
+  {
+   "w": "some",
+   "s": 346.455,
+   "e": 346.635,
+   "line": "17_0",
+   "who": null
+  },
+  {
+   "w": "clever",
+   "s": 346.635,
+   "e": 346.875,
+   "line": "17_0",
+   "who": null
+  },
+  {
+   "w": "ways",
+   "s": 346.875,
+   "e": 347.135,
+   "line": "17_0",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 347.135,
+   "e": 347.335,
+   "line": "17_0",
+   "who": null
+  },
+  {
+   "w": "sleep.",
+   "s": 347.335,
+   "e": 347.475,
+   "line": "17_0",
+   "who": null
+  },
+  {
+   "w": "Dolphins",
+   "s": 348.215,
+   "e": 348.495,
+   "line": "17_1",
+   "who": null
+  },
+  {
+   "w": "sleep",
+   "s": 348.495,
+   "e": 348.815,
+   "line": "17_1",
+   "who": null
+  },
+  {
+   "w": "with",
+   "s": 348.815,
+   "e": 348.975,
+   "line": "17_1",
+   "who": null
+  },
+  {
+   "w": "only",
+   "s": 348.975,
+   "e": 349.135,
+   "line": "17_1",
+   "who": null
+  },
+  {
+   "w": "half",
+   "s": 349.135,
+   "e": 349.395,
+   "line": "17_1",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 349.395,
+   "e": 349.575,
+   "line": "17_1",
+   "who": null
+  },
+  {
+   "w": "their",
+   "s": 349.575,
+   "e": 349.675,
+   "line": "17_1",
+   "who": null
+  },
+  {
+   "w": "brain",
+   "s": 349.675,
+   "e": 349.835,
+   "line": "17_1",
+   "who": null
+  },
+  {
+   "w": "at",
+   "s": 349.835,
+   "e": 349.975,
+   "line": "17_1",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 349.975,
+   "e": 350.055,
+   "line": "17_1",
+   "who": null
+  },
+  {
+   "w": "time,",
+   "s": 350.055,
+   "e": 350.295,
+   "line": "17_1",
+   "who": null
+  },
+  {
+   "w": "so",
+   "s": 350.295,
+   "e": 350.735,
+   "line": "17_1",
+   "who": null
+  },
+  {
+   "w": "they",
+   "s": 350.735,
+   "e": 350.855,
+   "line": "17_1",
+   "who": null
+  },
+  {
+   "w": "can",
+   "s": 350.855,
+   "e": 350.995,
+   "line": "17_1",
+   "who": null
+  },
+  {
+   "w": "keep",
+   "s": 350.995,
+   "e": 351.195,
+   "line": "17_1",
+   "who": null
+  },
+  {
+   "w": "swimming",
+   "s": 351.195,
+   "e": 351.455,
+   "line": "17_1",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 351.455,
+   "e": 351.815,
+   "line": "17_1",
+   "who": null
+  },
+  {
+   "w": "come",
+   "s": 351.815,
+   "e": 352.015,
+   "line": "17_1",
+   "who": null
+  },
+  {
+   "w": "up",
+   "s": 352.015,
+   "e": 352.175,
+   "line": "17_1",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 352.175,
+   "e": 352.315,
+   "line": "17_1",
+   "who": null
+  },
+  {
+   "w": "breathe.",
+   "s": 352.315,
+   "e": 352.455,
+   "line": "17_1",
+   "who": null
+  },
+  {
+   "w": "Some",
+   "s": 353.255,
+   "e": 353.435,
+   "line": "17_2",
+   "who": null
+  },
+  {
+   "w": "birds,",
+   "s": 353.435,
+   "e": 353.655,
+   "line": "17_2",
+   "who": null
+  },
+  {
+   "w": "like",
+   "s": 353.655,
+   "e": 353.875,
+   "line": "17_2",
+   "who": null
+  },
+  {
+   "w": "frigatebirds,",
+   "s": 353.875,
+   "e": 354.395,
+   "line": "17_2",
+   "who": null
+  },
+  {
+   "w": "can",
+   "s": 354.395,
+   "e": 354.975,
+   "line": "17_2",
+   "who": null
+  },
+  {
+   "w": "sleep",
+   "s": 354.975,
+   "e": 355.135,
+   "line": "17_2",
+   "who": null
+  },
+  {
+   "w": "while",
+   "s": 355.135,
+   "e": 355.315,
+   "line": "17_2",
+   "who": null
+  },
+  {
+   "w": "flying,",
+   "s": 355.315,
+   "e": 355.595,
+   "line": "17_2",
+   "who": null
+  },
+  {
+   "w": "in",
+   "s": 355.595,
+   "e": 355.766,
+   "line": "17_2",
+   "who": null
+  },
+  {
+   "w": "short",
+   "s": 355.766,
+   "e": 356.193,
+   "line": "17_2",
+   "who": null
+  },
+  {
+   "w": "naps",
+   "s": 356.193,
+   "e": 356.535,
+   "line": "17_2",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 356.535,
+   "e": 356.755,
+   "line": "17_2",
+   "who": null
+  },
+  {
+   "w": "just",
+   "s": 356.755,
+   "e": 356.955,
+   "line": "17_2",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 356.955,
+   "e": 357.075,
+   "line": "17_2",
+   "who": null
+  },
+  {
+   "w": "few",
+   "s": 357.075,
+   "e": 357.215,
+   "line": "17_2",
+   "who": null
+  },
+  {
+   "w": "seconds.",
+   "s": 357.215,
+   "e": 357.415,
+   "line": "17_2",
+   "who": null
+  },
+  {
+   "w": "Wild",
+   "s": 358.275,
+   "e": 358.405,
+   "line": "17_3",
+   "who": null
+  },
+  {
+   "w": "elephants",
+   "s": 358.405,
+   "e": 358.625,
+   "line": "17_3",
+   "who": null
+  },
+  {
+   "w": "sleep",
+   "s": 358.625,
+   "e": 359.165,
+   "line": "17_3",
+   "who": null
+  },
+  {
+   "w": "only",
+   "s": 359.165,
+   "e": 359.365,
+   "line": "17_3",
+   "who": null
+  },
+  {
+   "w": "about",
+   "s": 359.365,
+   "e": 359.625,
+   "line": "17_3",
+   "who": null
+  },
+  {
+   "w": "two",
+   "s": 359.625,
+   "e": 359.865,
+   "line": "17_3",
+   "who": null
+  },
+  {
+   "w": "hours",
+   "s": 359.865,
+   "e": 360.085,
+   "line": "17_3",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 360.085,
+   "e": 360.245,
+   "line": "17_3",
+   "who": null
+  },
+  {
+   "w": "day,",
+   "s": 360.245,
+   "e": 360.385,
+   "line": "17_3",
+   "who": null
+  },
+  {
+   "w": "one",
+   "s": 360.705,
+   "e": 360.845,
+   "line": "17_3",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 360.845,
+   "e": 360.945,
+   "line": "17_3",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 360.945,
+   "e": 361.045,
+   "line": "17_3",
+   "who": null
+  },
+  {
+   "w": "shortest",
+   "s": 361.045,
+   "e": 361.285,
+   "line": "17_3",
+   "who": null
+  },
+  {
+   "w": "sleep",
+   "s": 361.285,
+   "e": 361.585,
+   "line": "17_3",
+   "who": null
+  },
+  {
+   "w": "times",
+   "s": 361.585,
+   "e": 361.845,
+   "line": "17_3",
+   "who": null
+  },
+  {
+   "w": "ever",
+   "s": 361.845,
+   "e": 362.225,
+   "line": "17_3",
+   "who": null
+  },
+  {
+   "w": "recorded",
+   "s": 362.225,
+   "e": 362.505,
+   "line": "17_3",
+   "who": null
+  },
+  {
+   "w": "in",
+   "s": 362.505,
+   "e": 362.785,
+   "line": "17_3",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 362.785,
+   "e": 362.865,
+   "line": "17_3",
+   "who": null
+  },
+  {
+   "w": "mammal.",
+   "s": 362.865,
+   "e": 362.965,
+   "line": "17_3",
+   "who": null
+  },
+  {
+   "w": "And",
+   "s": 363.785,
+   "e": 363.905,
+   "line": "17_4",
+   "who": null
+  },
+  {
+   "w": "brown",
+   "s": 363.905,
+   "e": 364.125,
+   "line": "17_4",
+   "who": null
+  },
+  {
+   "w": "bats",
+   "s": 364.125,
+   "e": 364.425,
+   "line": "17_4",
+   "who": null
+  },
+  {
+   "w": "sleep",
+   "s": 364.425,
+   "e": 364.865,
+   "line": "17_4",
+   "who": null
+  },
+  {
+   "w": "for",
+   "s": 364.865,
+   "e": 365.065,
+   "line": "17_4",
+   "who": null
+  },
+  {
+   "w": "around",
+   "s": 365.065,
+   "e": 365.285,
+   "line": "17_4",
+   "who": null
+  },
+  {
+   "w": "twenty",
+   "s": 365.285,
+   "e": 365.665,
+   "line": "17_4",
+   "who": null
+  },
+  {
+   "w": "hours",
+   "s": 365.665,
+   "e": 365.985,
+   "line": "17_4",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 365.985,
+   "e": 366.145,
+   "line": "17_4",
+   "who": null
+  },
+  {
+   "w": "day.",
+   "s": 366.145,
+   "e": 366.285,
+   "line": "17_4",
+   "who": null
+  },
+  {
+   "w": "Honestly,",
+   "s": 366.685,
+   "e": 366.945,
+   "line": "17_4",
+   "who": null
+  },
+  {
+   "w": "relatable.",
+   "s": 367.305,
+   "e": 367.605,
+   "line": "17_4",
+   "who": null
+  },
+  {
+   "w": "If",
+   "s": 369.245,
+   "e": 369.365,
+   "line": "18_0",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 369.365,
+   "e": 369.445,
+   "line": "18_0",
+   "who": null
+  },
+  {
+   "w": "can't",
+   "s": 369.445,
+   "e": 369.785,
+   "line": "18_0",
+   "who": null
+  },
+  {
+   "w": "get",
+   "s": 369.785,
+   "e": 369.885,
+   "line": "18_0",
+   "who": null
+  },
+  {
+   "w": "enough",
+   "s": 369.885,
+   "e": 370.045,
+   "line": "18_0",
+   "who": null
+  },
+  {
+   "w": "sleep",
+   "s": 370.045,
+   "e": 370.285,
+   "line": "18_0",
+   "who": null
+  },
+  {
+   "w": "at",
+   "s": 370.285,
+   "e": 370.465,
+   "line": "18_0",
+   "who": null
+  },
+  {
+   "w": "night,",
+   "s": 370.465,
+   "e": 370.665,
+   "line": "18_0",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 370.985,
+   "e": 371.025,
+   "line": "18_0",
+   "who": null
+  },
+  {
+   "w": "short",
+   "s": 371.025,
+   "e": 371.225,
+   "line": "18_0",
+   "who": null
+  },
+  {
+   "w": "nap",
+   "s": 371.225,
+   "e": 371.425,
+   "line": "18_0",
+   "who": null
+  },
+  {
+   "w": "can",
+   "s": 371.425,
+   "e": 371.645,
+   "line": "18_0",
+   "who": null
+  },
+  {
+   "w": "help.",
+   "s": 371.645,
+   "e": 371.805,
+   "line": "18_0",
+   "who": null
+  },
+  {
+   "w": "In",
+   "s": 372.535,
+   "e": 373.055,
+   "line": "18_1",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 373.055,
+   "e": 373.195,
+   "line": "18_1",
+   "who": null
+  },
+  {
+   "w": "famous",
+   "s": 373.195,
+   "e": 373.455,
+   "line": "18_1",
+   "who": null
+  },
+  {
+   "w": "NASA",
+   "s": 373.455,
+   "e": 373.635,
+   "line": "18_1",
+   "who": null
+  },
+  {
+   "w": "study,",
+   "s": 373.635,
+   "e": 374.075,
+   "line": "18_1",
+   "who": null
+  },
+  {
+   "w": "pilots",
+   "s": 374.455,
+   "e": 374.475,
+   "line": "18_1",
+   "who": null
+  },
+  {
+   "w": "who",
+   "s": 374.475,
+   "e": 374.775,
+   "line": "18_1",
+   "who": null
+  },
+  {
+   "w": "took",
+   "s": 374.775,
+   "e": 374.975,
+   "line": "18_1",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 374.975,
+   "e": 375.055,
+   "line": "18_1",
+   "who": null
+  },
+  {
+   "w": "nap",
+   "s": 375.055,
+   "e": 375.215,
+   "line": "18_1",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 375.215,
+   "e": 375.555,
+   "line": "18_1",
+   "who": null
+  },
+  {
+   "w": "about",
+   "s": 375.555,
+   "e": 375.735,
+   "line": "18_1",
+   "who": null
+  },
+  {
+   "w": "twenty",
+   "s": 375.735,
+   "e": 375.961,
+   "line": "18_1",
+   "who": null
+  },
+  {
+   "w": "six",
+   "s": 375.961,
+   "e": 376.075,
+   "line": "18_1",
+   "who": null
+  },
+  {
+   "w": "minutes",
+   "s": 376.075,
+   "e": 376.515,
+   "line": "18_1",
+   "who": null
+  },
+  {
+   "w": "were",
+   "s": 376.515,
+   "e": 376.835,
+   "line": "18_1",
+   "who": null
+  },
+  {
+   "w": "much",
+   "s": 376.835,
+   "e": 377.035,
+   "line": "18_1",
+   "who": null
+  },
+  {
+   "w": "more",
+   "s": 377.035,
+   "e": 377.315,
+   "line": "18_1",
+   "who": null
+  },
+  {
+   "w": "alert",
+   "s": 377.315,
+   "e": 377.495,
+   "line": "18_1",
+   "who": null
+  },
+  {
+   "w": "afterwards.",
+   "s": 377.495,
+   "e": 377.935,
+   "line": "18_1",
+   "who": null
+  },
+  {
+   "w": "The",
+   "s": 378.785,
+   "e": 378.905,
+   "line": "18_2",
+   "who": null
+  },
+  {
+   "w": "trick",
+   "s": 378.905,
+   "e": 379.105,
+   "line": "18_2",
+   "who": null
+  },
+  {
+   "w": "is",
+   "s": 379.105,
+   "e": 379.305,
+   "line": "18_2",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 379.305,
+   "e": 379.425,
+   "line": "18_2",
+   "who": null
+  },
+  {
+   "w": "keep",
+   "s": 379.425,
+   "e": 379.585,
+   "line": "18_2",
+   "who": null
+  },
+  {
+   "w": "it",
+   "s": 379.585,
+   "e": 379.705,
+   "line": "18_2",
+   "who": null
+  },
+  {
+   "w": "short,",
+   "s": 379.705,
+   "e": 379.885,
+   "line": "18_2",
+   "who": null
+  },
+  {
+   "w": "under",
+   "s": 380.285,
+   "e": 380.385,
+   "line": "18_2",
+   "who": null
+  },
+  {
+   "w": "about",
+   "s": 380.385,
+   "e": 380.645,
+   "line": "18_2",
+   "who": null
+  },
+  {
+   "w": "twenty",
+   "s": 380.645,
+   "e": 380.905,
+   "line": "18_2",
+   "who": null
+  },
+  {
+   "w": "minutes,",
+   "s": 380.905,
+   "e": 381.165,
+   "line": "18_2",
+   "who": null
+  },
+  {
+   "w": "so",
+   "s": 381.385,
+   "e": 381.485,
+   "line": "18_2",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 381.485,
+   "e": 381.585,
+   "line": "18_2",
+   "who": null
+  },
+  {
+   "w": "wake",
+   "s": 381.585,
+   "e": 381.745,
+   "line": "18_2",
+   "who": null
+  },
+  {
+   "w": "up",
+   "s": 381.745,
+   "e": 381.925,
+   "line": "18_2",
+   "who": null
+  },
+  {
+   "w": "before",
+   "s": 381.925,
+   "e": 382.125,
+   "line": "18_2",
+   "who": null
+  },
+  {
+   "w": "falling",
+   "s": 382.125,
+   "e": 382.385,
+   "line": "18_2",
+   "who": null
+  },
+  {
+   "w": "into",
+   "s": 382.385,
+   "e": 382.605,
+   "line": "18_2",
+   "who": null
+  },
+  {
+   "w": "deep",
+   "s": 382.605,
+   "e": 382.765,
+   "line": "18_2",
+   "who": null
+  },
+  {
+   "w": "sleep.",
+   "s": 382.765,
+   "e": 382.965,
+   "line": "18_2",
+   "who": null
+  },
+  {
+   "w": "Wake",
+   "s": 383.725,
+   "e": 383.905,
+   "line": "18_3",
+   "who": null
+  },
+  {
+   "w": "up",
+   "s": 383.905,
+   "e": 384.065,
+   "line": "18_3",
+   "who": null
+  },
+  {
+   "w": "in",
+   "s": 384.065,
+   "e": 384.165,
+   "line": "18_3",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 384.165,
+   "e": 384.265,
+   "line": "18_3",
+   "who": null
+  },
+  {
+   "w": "middle",
+   "s": 384.265,
+   "e": 384.425,
+   "line": "18_3",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 384.425,
+   "e": 384.565,
+   "line": "18_3",
+   "who": null
+  },
+  {
+   "w": "deep",
+   "s": 384.565,
+   "e": 384.705,
+   "line": "18_3",
+   "who": null
+  },
+  {
+   "w": "sleep,",
+   "s": 384.705,
+   "e": 384.965,
+   "line": "18_3",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 384.965,
+   "e": 385.445,
+   "line": "18_3",
+   "who": null
+  },
+  {
+   "w": "you'll",
+   "s": 385.445,
+   "e": 385.625,
+   "line": "18_3",
+   "who": null
+  },
+  {
+   "w": "feel",
+   "s": 385.625,
+   "e": 385.745,
+   "line": "18_3",
+   "who": null
+  },
+  {
+   "w": "groggy",
+   "s": 385.745,
+   "e": 386.145,
+   "line": "18_3",
+   "who": null
+  },
+  {
+   "w": "for",
+   "s": 386.145,
+   "e": 386.325,
+   "line": "18_3",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 386.325,
+   "e": 386.445,
+   "line": "18_3",
+   "who": null
+  },
+  {
+   "w": "while.",
+   "s": 386.445,
+   "e": 386.605,
+   "line": "18_3",
+   "who": null
+  },
+  {
+   "w": "Scientists",
+   "s": 387.085,
+   "e": 387.365,
+   "line": "18_3",
+   "who": null
+  },
+  {
+   "w": "call",
+   "s": 387.365,
+   "e": 387.665,
+   "line": "18_3",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 387.665,
+   "e": 387.805,
+   "line": "18_3",
+   "who": null
+  },
+  {
+   "w": "sleep",
+   "s": 387.805,
+   "e": 388.025,
+   "line": "18_3",
+   "who": null
+  },
+  {
+   "w": "inertia.",
+   "s": 388.025,
+   "e": 388.305,
+   "line": "18_3",
+   "who": null
+  },
+  {
+   "w": "And",
+   "s": 389.995,
+   "e": 390.135,
+   "line": "19_0",
+   "who": null
+  },
+  {
+   "w": "if",
+   "s": 390.135,
+   "e": 390.255,
+   "line": "19_0",
+   "who": null
+  },
+  {
+   "w": "you're",
+   "s": 390.255,
+   "e": 390.415,
+   "line": "19_0",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 390.415,
+   "e": 390.495,
+   "line": "19_0",
+   "who": null
+  },
+  {
+   "w": "teenager",
+   "s": 390.495,
+   "e": 390.775,
+   "line": "19_0",
+   "who": null
+  },
+  {
+   "w": "who",
+   "s": 390.775,
+   "e": 391.195,
+   "line": "19_0",
+   "who": null
+  },
+  {
+   "w": "can't",
+   "s": 391.195,
+   "e": 391.495,
+   "line": "19_0",
+   "who": null
+  },
+  {
+   "w": "fall",
+   "s": 391.495,
+   "e": 391.635,
+   "line": "19_0",
+   "who": null
+  },
+  {
+   "w": "asleep",
+   "s": 391.635,
+   "e": 391.815,
+   "line": "19_0",
+   "who": null
+  },
+  {
+   "w": "before",
+   "s": 391.815,
+   "e": 392.175,
+   "line": "19_0",
+   "who": null
+  },
+  {
+   "w": "midnight,",
+   "s": 392.175,
+   "e": 392.475,
+   "line": "19_0",
+   "who": null
+  },
+  {
+   "w": "it's",
+   "s": 392.895,
+   "e": 393.055,
+   "line": "19_0",
+   "who": null
+  },
+  {
+   "w": "not",
+   "s": 393.055,
+   "e": 393.155,
+   "line": "19_0",
+   "who": null
+  },
+  {
+   "w": "entirely",
+   "s": 393.155,
+   "e": 393.575,
+   "line": "19_0",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 393.575,
+   "e": 393.815,
+   "line": "19_0",
+   "who": null
+  },
+  {
+   "w": "fault.",
+   "s": 393.815,
+   "e": 394.015,
+   "line": "19_0",
+   "who": null
+  },
+  {
+   "w": "During",
+   "s": 394.805,
+   "e": 395.005,
+   "line": "19_1",
+   "who": null
+  },
+  {
+   "w": "puberty,",
+   "s": 395.005,
+   "e": 395.225,
+   "line": "19_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 395.685,
+   "e": 395.725,
+   "line": "19_1",
+   "who": null
+  },
+  {
+   "w": "body",
+   "s": 395.725,
+   "e": 395.905,
+   "line": "19_1",
+   "who": null
+  },
+  {
+   "w": "clock",
+   "s": 395.905,
+   "e": 396.145,
+   "line": "19_1",
+   "who": null
+  },
+  {
+   "w": "shifts",
+   "s": 396.145,
+   "e": 396.405,
+   "line": "19_1",
+   "who": null
+  },
+  {
+   "w": "later,",
+   "s": 396.405,
+   "e": 396.705,
+   "line": "19_1",
+   "who": null
+  },
+  {
+   "w": "by",
+   "s": 396.705,
+   "e": 397.245,
+   "line": "19_1",
+   "who": null
+  },
+  {
+   "w": "up",
+   "s": 397.245,
+   "e": 397.385,
+   "line": "19_1",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 397.385,
+   "e": 397.505,
+   "line": "19_1",
+   "who": null
+  },
+  {
+   "w": "two",
+   "s": 397.505,
+   "e": 397.665,
+   "line": "19_1",
+   "who": null
+  },
+  {
+   "w": "hours.",
+   "s": 397.665,
+   "e": 397.945,
+   "line": "19_1",
+   "who": null
+  },
+  {
+   "w": "So",
+   "s": 398.805,
+   "e": 398.945,
+   "line": "19_2",
+   "who": null
+  },
+  {
+   "w": "teenagers",
+   "s": 398.945,
+   "e": 399.265,
+   "line": "19_2",
+   "who": null
+  },
+  {
+   "w": "naturally",
+   "s": 399.265,
+   "e": 399.765,
+   "line": "19_2",
+   "who": null
+  },
+  {
+   "w": "feel",
+   "s": 399.765,
+   "e": 400.145,
+   "line": "19_2",
+   "who": null
+  },
+  {
+   "w": "awake",
+   "s": 400.145,
+   "e": 400.425,
+   "line": "19_2",
+   "who": null
+  },
+  {
+   "w": "late",
+   "s": 400.425,
+   "e": 400.705,
+   "line": "19_2",
+   "who": null
+  },
+  {
+   "w": "at",
+   "s": 400.705,
+   "e": 400.865,
+   "line": "19_2",
+   "who": null
+  },
+  {
+   "w": "night,",
+   "s": 400.865,
+   "e": 401.065,
+   "line": "19_2",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 401.065,
+   "e": 401.505,
+   "line": "19_2",
+   "who": null
+  },
+  {
+   "w": "struggle",
+   "s": 401.505,
+   "e": 401.725,
+   "line": "19_2",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 401.725,
+   "e": 401.965,
+   "line": "19_2",
+   "who": null
+  },
+  {
+   "w": "get",
+   "s": 401.965,
+   "e": 402.105,
+   "line": "19_2",
+   "who": null
+  },
+  {
+   "w": "up",
+   "s": 402.105,
+   "e": 402.225,
+   "line": "19_2",
+   "who": null
+  },
+  {
+   "w": "early",
+   "s": 402.225,
+   "e": 402.405,
+   "line": "19_2",
+   "who": null
+  },
+  {
+   "w": "for",
+   "s": 402.405,
+   "e": 402.625,
+   "line": "19_2",
+   "who": null
+  },
+  {
+   "w": "school.",
+   "s": 402.625,
+   "e": 402.825,
+   "line": "19_2",
+   "who": null
+  },
+  {
+   "w": "Some",
+   "s": 403.615,
+   "e": 403.795,
+   "line": "19_3",
+   "who": null
+  },
+  {
+   "w": "schools",
+   "s": 403.795,
+   "e": 404.055,
+   "line": "19_3",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 404.055,
+   "e": 404.235,
+   "line": "19_3",
+   "who": null
+  },
+  {
+   "w": "moved",
+   "s": 404.235,
+   "e": 404.415,
+   "line": "19_3",
+   "who": null
+  },
+  {
+   "w": "their",
+   "s": 404.415,
+   "e": 404.575,
+   "line": "19_3",
+   "who": null
+  },
+  {
+   "w": "start",
+   "s": 404.575,
+   "e": 404.755,
+   "line": "19_3",
+   "who": null
+  },
+  {
+   "w": "times",
+   "s": 404.755,
+   "e": 405.055,
+   "line": "19_3",
+   "who": null
+  },
+  {
+   "w": "later",
+   "s": 405.055,
+   "e": 405.415,
+   "line": "19_3",
+   "who": null
+  },
+  {
+   "w": "saw",
+   "s": 405.415,
+   "e": 405.795,
+   "line": "19_3",
+   "who": null
+  },
+  {
+   "w": "students",
+   "s": 405.795,
+   "e": 406.155,
+   "line": "19_3",
+   "who": null
+  },
+  {
+   "w": "sleep",
+   "s": 406.155,
+   "e": 406.435,
+   "line": "19_3",
+   "who": null
+  },
+  {
+   "w": "more,",
+   "s": 406.435,
+   "e": 406.675,
+   "line": "19_3",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 406.675,
+   "e": 406.935,
+   "line": "19_3",
+   "who": null
+  },
+  {
+   "w": "get",
+   "s": 406.935,
+   "e": 407.075,
+   "line": "19_3",
+   "who": null
+  },
+  {
+   "w": "better",
+   "s": 407.075,
+   "e": 407.295,
+   "line": "19_3",
+   "who": null
+  },
+  {
+   "w": "grades.",
+   "s": 407.295,
+   "e": 407.555,
+   "line": "19_3",
+   "who": null
+  },
+  {
+   "w": "So,",
+   "s": 409.245,
+   "e": 409.425,
+   "line": "20_0",
+   "who": null
+  },
+  {
+   "w": "how",
+   "s": 409.425,
+   "e": 409.585,
+   "line": "20_0",
+   "who": null
+  },
+  {
+   "w": "do",
+   "s": 409.585,
+   "e": 409.705,
+   "line": "20_0",
+   "who": null
+  },
+  {
+   "w": "you",
+   "s": 409.705,
+   "e": 409.805,
+   "line": "20_0",
+   "who": null
+  },
+  {
+   "w": "actually",
+   "s": 409.805,
+   "e": 410.045,
+   "line": "20_0",
+   "who": null
+  },
+  {
+   "w": "get",
+   "s": 410.045,
+   "e": 410.325,
+   "line": "20_0",
+   "who": null
+  },
+  {
+   "w": "better",
+   "s": 410.325,
+   "e": 410.545,
+   "line": "20_0",
+   "who": null
+  },
+  {
+   "w": "sleep?",
+   "s": 410.545,
+   "e": 410.785,
+   "line": "20_0",
+   "who": null
+  },
+  {
+   "w": "Get",
+   "s": 411.565,
+   "e": 411.705,
+   "line": "20_1",
+   "who": null
+  },
+  {
+   "w": "some",
+   "s": 411.705,
+   "e": 411.885,
+   "line": "20_1",
+   "who": null
+  },
+  {
+   "w": "daylight",
+   "s": 411.885,
+   "e": 412.125,
+   "line": "20_1",
+   "who": null
+  },
+  {
+   "w": "in",
+   "s": 412.125,
+   "e": 412.365,
+   "line": "20_1",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 412.365,
+   "e": 412.425,
+   "line": "20_1",
+   "who": null
+  },
+  {
+   "w": "morning.",
+   "s": 412.425,
+   "e": 412.665,
+   "line": "20_1",
+   "who": null
+  },
+  {
+   "w": "It",
+   "s": 412.925,
+   "e": 412.965,
+   "line": "20_1",
+   "who": null
+  },
+  {
+   "w": "sets",
+   "s": 412.965,
+   "e": 413.105,
+   "line": "20_1",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 413.105,
+   "e": 413.285,
+   "line": "20_1",
+   "who": null
+  },
+  {
+   "w": "body",
+   "s": 413.285,
+   "e": 413.485,
+   "line": "20_1",
+   "who": null
+  },
+  {
+   "w": "clock.",
+   "s": 413.485,
+   "e": 413.685,
+   "line": "20_1",
+   "who": null
+  },
+  {
+   "w": "Avoid",
+   "s": 414.465,
+   "e": 414.745,
+   "line": "20_2",
+   "who": null
+  },
+  {
+   "w": "caffeine",
+   "s": 414.745,
+   "e": 415.005,
+   "line": "20_2",
+   "who": null
+  },
+  {
+   "w": "in",
+   "s": 415.005,
+   "e": 415.285,
+   "line": "20_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 415.285,
+   "e": 415.365,
+   "line": "20_2",
+   "who": null
+  },
+  {
+   "w": "afternoon.",
+   "s": 415.365,
+   "e": 415.765,
+   "line": "20_2",
+   "who": null
+  },
+  {
+   "w": "Half",
+   "s": 416.225,
+   "e": 416.405,
+   "line": "20_2",
+   "who": null
+  },
+  {
+   "w": "of",
+   "s": 416.405,
+   "e": 416.565,
+   "line": "20_2",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 416.565,
+   "e": 416.645,
+   "line": "20_2",
+   "who": null
+  },
+  {
+   "w": "coffee's",
+   "s": 416.645,
+   "e": 417.045,
+   "line": "20_2",
+   "who": null
+  },
+  {
+   "w": "caffeine",
+   "s": 417.045,
+   "e": 417.385,
+   "line": "20_2",
+   "who": null
+  },
+  {
+   "w": "can",
+   "s": 417.385,
+   "e": 417.625,
+   "line": "20_2",
+   "who": null
+  },
+  {
+   "w": "still",
+   "s": 417.625,
+   "e": 417.865,
+   "line": "20_2",
+   "who": null
+  },
+  {
+   "w": "be",
+   "s": 417.865,
+   "e": 418.045,
+   "line": "20_2",
+   "who": null
+  },
+  {
+   "w": "in",
+   "s": 418.045,
+   "e": 418.125,
+   "line": "20_2",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 418.125,
+   "e": 418.205,
+   "line": "20_2",
+   "who": null
+  },
+  {
+   "w": "body",
+   "s": 418.205,
+   "e": 418.405,
+   "line": "20_2",
+   "who": null
+  },
+  {
+   "w": "six",
+   "s": 418.405,
+   "e": 418.705,
+   "line": "20_2",
+   "who": null
+  },
+  {
+   "w": "hours",
+   "s": 418.705,
+   "e": 419.005,
+   "line": "20_2",
+   "who": null
+  },
+  {
+   "w": "later.",
+   "s": 419.005,
+   "e": 419.285,
+   "line": "20_2",
+   "who": null
+  },
+  {
+   "w": "Keep",
+   "s": 420.055,
+   "e": 420.335,
+   "line": "20_3",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 420.335,
+   "e": 420.495,
+   "line": "20_3",
+   "who": null
+  },
+  {
+   "w": "bedroom",
+   "s": 420.495,
+   "e": 420.755,
+   "line": "20_3",
+   "who": null
+  },
+  {
+   "w": "dark",
+   "s": 420.755,
+   "e": 421.055,
+   "line": "20_3",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 421.055,
+   "e": 421.235,
+   "line": "20_3",
+   "who": null
+  },
+  {
+   "w": "cool,",
+   "s": 421.235,
+   "e": 421.435,
+   "line": "20_3",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 421.435,
+   "e": 421.695,
+   "line": "20_3",
+   "who": null
+  },
+  {
+   "w": "try",
+   "s": 421.695,
+   "e": 421.855,
+   "line": "20_3",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 421.855,
+   "e": 422.015,
+   "line": "20_3",
+   "who": null
+  },
+  {
+   "w": "go",
+   "s": 422.015,
+   "e": 422.175,
+   "line": "20_3",
+   "who": null
+  },
+  {
+   "w": "to",
+   "s": 422.175,
+   "e": 422.315,
+   "line": "20_3",
+   "who": null
+  },
+  {
+   "w": "bed",
+   "s": 422.315,
+   "e": 422.495,
+   "line": "20_3",
+   "who": null
+  },
+  {
+   "w": "at",
+   "s": 422.495,
+   "e": 422.615,
+   "line": "20_3",
+   "who": null
+  },
+  {
+   "w": "roughly",
+   "s": 422.615,
+   "e": 422.815,
+   "line": "20_3",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 422.815,
+   "e": 423.075,
+   "line": "20_3",
+   "who": null
+  },
+  {
+   "w": "same",
+   "s": 423.075,
+   "e": 423.255,
+   "line": "20_3",
+   "who": null
+  },
+  {
+   "w": "time",
+   "s": 423.255,
+   "e": 423.475,
+   "line": "20_3",
+   "who": null
+  },
+  {
+   "w": "every",
+   "s": 423.475,
+   "e": 423.755,
+   "line": "20_3",
+   "who": null
+  },
+  {
+   "w": "night.",
+   "s": 423.755,
+   "e": 423.955,
+   "line": "20_3",
+   "who": null
+  },
+  {
+   "w": "And",
+   "s": 424.675,
+   "e": 424.795,
+   "line": "20_4",
+   "who": null
+  },
+  {
+   "w": "maybe",
+   "s": 424.795,
+   "e": 424.895,
+   "line": "20_4",
+   "who": null
+  },
+  {
+   "w": "put",
+   "s": 424.895,
+   "e": 425.155,
+   "line": "20_4",
+   "who": null
+  },
+  {
+   "w": "your",
+   "s": 425.155,
+   "e": 425.275,
+   "line": "20_4",
+   "who": null
+  },
+  {
+   "w": "phone",
+   "s": 425.275,
+   "e": 425.455,
+   "line": "20_4",
+   "who": null
+  },
+  {
+   "w": "down.",
+   "s": 425.455,
+   "e": 425.675,
+   "line": "20_4",
+   "who": null
+  },
+  {
+   "w": "Yes,",
+   "s": 425.935,
+   "e": 426.055,
+   "line": "20_4",
+   "who": null
+  },
+  {
+   "w": "this",
+   "s": 426.335,
+   "e": 426.515,
+   "line": "20_4",
+   "who": null
+  },
+  {
+   "w": "one.",
+   "s": 426.515,
+   "e": 426.655,
+   "line": "20_4",
+   "who": null
+  },
+  {
+   "w": "So",
+   "s": 428.165,
+   "e": 428.325,
+   "line": "21_0",
+   "who": null
+  },
+  {
+   "w": "after",
+   "s": 428.325,
+   "e": 428.585,
+   "line": "21_0",
+   "who": null
+  },
+  {
+   "w": "a",
+   "s": 428.585,
+   "e": 428.705,
+   "line": "21_0",
+   "who": null
+  },
+  {
+   "w": "few",
+   "s": 428.705,
+   "e": 428.865,
+   "line": "21_0",
+   "who": null
+  },
+  {
+   "w": "days",
+   "s": 428.865,
+   "e": 429.045,
+   "line": "21_0",
+   "who": null
+  },
+  {
+   "w": "without",
+   "s": 429.045,
+   "e": 429.225,
+   "line": "21_0",
+   "who": null
+  },
+  {
+   "w": "sleep,",
+   "s": 429.225,
+   "e": 429.565,
+   "line": "21_0",
+   "who": null
+  },
+  {
+   "w": "Mitts",
+   "s": 429.885,
+   "e": 430.145,
+   "line": "21_0",
+   "who": null
+  },
+  {
+   "w": "was",
+   "s": 430.145,
+   "e": 430.205,
+   "line": "21_0",
+   "who": null
+  },
+  {
+   "w": "slower,",
+   "s": 430.205,
+   "e": 430.525,
+   "line": "21_0",
+   "who": null
+  },
+  {
+   "w": "hungrier,",
+   "s": 430.805,
+   "e": 431.145,
+   "line": "21_0",
+   "who": null
+  },
+  {
+   "w": "sicker,",
+   "s": 431.405,
+   "e": 431.865,
+   "line": "21_0",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 432.085,
+   "e": 432.145,
+   "line": "21_0",
+   "who": null
+  },
+  {
+   "w": "seeing",
+   "s": 432.145,
+   "e": 432.365,
+   "line": "21_0",
+   "who": null
+  },
+  {
+   "w": "things",
+   "s": 432.365,
+   "e": 432.745,
+   "line": "21_0",
+   "who": null
+  },
+  {
+   "w": "that",
+   "s": 432.745,
+   "e": 432.885,
+   "line": "21_0",
+   "who": null
+  },
+  {
+   "w": "weren't",
+   "s": 432.885,
+   "e": 433.165,
+   "line": "21_0",
+   "who": null
+  },
+  {
+   "w": "there.",
+   "s": 433.165,
+   "e": 433.265,
+   "line": "21_0",
+   "who": null
+  },
+  {
+   "w": "He",
+   "s": 434.015,
+   "e": 434.135,
+   "line": "21_1",
+   "who": null
+  },
+  {
+   "w": "finally",
+   "s": 434.135,
+   "e": 434.415,
+   "line": "21_1",
+   "who": null
+  },
+  {
+   "w": "gave",
+   "s": 434.415,
+   "e": 434.695,
+   "line": "21_1",
+   "who": null
+  },
+  {
+   "w": "up,",
+   "s": 434.695,
+   "e": 434.935,
+   "line": "21_1",
+   "who": null
+  },
+  {
+   "w": "and",
+   "s": 434.935,
+   "e": 435.335,
+   "line": "21_1",
+   "who": null
+  },
+  {
+   "w": "slept",
+   "s": 435.335,
+   "e": 435.515,
+   "line": "21_1",
+   "who": null
+  },
+  {
+   "w": "for",
+   "s": 435.515,
+   "e": 435.775,
+   "line": "21_1",
+   "who": null
+  },
+  {
+   "w": "fourteen",
+   "s": 435.775,
+   "e": 436.135,
+   "line": "21_1",
+   "who": null
+  },
+  {
+   "w": "hours",
+   "s": 436.135,
+   "e": 436.495,
+   "line": "21_1",
+   "who": null
+  },
+  {
+   "w": "straight.",
+   "s": 436.495,
+   "e": 436.775,
+   "line": "21_1",
+   "who": null
+  },
+  {
+   "w": "Biscuit",
+   "s": 437.545,
+   "e": 437.845,
+   "line": "21_2",
+   "who": null
+  },
+  {
+   "w": "was",
+   "s": 437.845,
+   "e": 437.985,
+   "line": "21_2",
+   "who": null
+  },
+  {
+   "w": "asleep",
+   "s": 437.985,
+   "e": 438.205,
+   "line": "21_2",
+   "who": null
+  },
+  {
+   "w": "the",
+   "s": 438.205,
+   "e": 438.405,
+   "line": "21_2",
+   "who": null
+  },
+  {
+   "w": "whole",
+   "s": 438.405,
+   "e": 438.485,
+   "line": "21_2",
+   "who": null
+  },
+  {
+   "w": "time.",
+   "s": 438.485,
+   "e": 438.765,
+   "line": "21_2",
+   "who": null
+  },
+  {
+   "w": "Biscuit",
+   "s": 439.125,
+   "e": 439.365,
+   "line": "21_2",
+   "who": null
+  },
+  {
+   "w": "wins.",
+   "s": 439.365,
+   "e": 439.505,
+   "line": "21_2",
+   "who": null
+  }
+ ]
+}

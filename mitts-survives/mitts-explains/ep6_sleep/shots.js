@@ -39,12 +39,13 @@ function room(t, o = {}) { const day = o.day || 0;
   ellipse(c, 900, 960, 620, 92); c.fillStyle = '#5B2BE8'; c.fill(); ellipse(c, 900, 956, 560, 74); c.fillStyle = '#7A4BFF'; c.fill(); c.beginPath(); c.ellipse(900, 956, 470, 56, 0, 0, TAU); c.lineWidth = 10; c.strokeStyle = '#B59BFF'; c.stroke();
   // lamp: a round shade on a capsule stem; warm light cone and a light pool on the floor
   if (o.lamp !== 0) radial(LAMP[0], LAMP[1] + 30, 420, 'rgba(255,200,120,.35)');
+  if (o.lamp !== 'none') {   // lamp: 'none' leaves it out (debt scene)
   c.save(); c.globalCompositeOperation = 'screen'; c.beginPath(); c.moveTo(LAMP[0] - 70, LAMP[1] + 40); c.lineTo(LAMP[0] + 70, LAMP[1] + 40); c.lineTo(LAMP[0] + 260, 900); c.lineTo(LAMP[0] - 260, 900); c.closePath();
   const lg = c.createLinearGradient(0, LAMP[1], 0, 900); lg.addColorStop(0, 'rgba(255,200,120,.28)'); lg.addColorStop(1, 'rgba(255,200,120,0)'); c.fillStyle = lg; c.fill(); c.restore();
   ellipse(c, LAMP[0], 930, 300, 46); c.fillStyle = 'rgba(255,190,110,.18)'; c.fill();
   cap(LAMP[0], LAMP[1] + 30, LAMP[0], 900, 14, '#2A1F6E'); ellipse(c, LAMP[0], 905, 70, 16); c.fillStyle = '#2A1F6E'; c.fill();
   c.beginPath(); c.moveTo(LAMP[0] - 60, LAMP[1] - 60); c.quadraticCurveTo(LAMP[0], LAMP[1] - 84, LAMP[0] + 60, LAMP[1] - 60); c.lineTo(LAMP[0] + 96, LAMP[1] + 40); c.quadraticCurveTo(LAMP[0], LAMP[1] + 62, LAMP[0] - 96, LAMP[1] + 40); c.closePath(); c.fillStyle = '#FFB85A'; c.fill();
-  ellipse(c, LAMP[0], LAMP[1] + 44, 92, 16); c.fillStyle = '#FFF0C0'; c.fill(); glow(c, LAMP[0], LAMP[1] + 50, 120, 'rgba(255,240,200,.7)');
+  ellipse(c, LAMP[0], LAMP[1] + 44, 92, 16); c.fillStyle = '#FFF0C0'; c.fill(); glow(c, LAMP[0], LAMP[1] + 50, 120, 'rgba(255,240,200,.7)'); }
 }
 function bed(t) {
   // headboard (rounded), frame, mattress, a wavy duvet with folds and a lit edge, two round pillows
@@ -152,7 +153,7 @@ function shotCoffee(t) { const l = i => LT('coffee', i), e = SE('coffee'); fillB
 function hypnogram(x, y, w, h, k) { const st = [0, 1, 3, 2, 4, 2, 3, 1, 4, 2, 1, 4, 1, 0], n = st.length, lv = v => y + v * h / 4; c.lineCap = 'round';
   for (let i = 0; i < n - 1 && i / (n - 1) < k; i++) { const x0 = x + i * w / (n - 1), x1 = x + (i + 1) * w / (n - 1); cap(x0, lv(st[i]), x1, lv(st[i]), 12, st[i] === 1 ? '#F01FB8' : '#7FE0FF'); cap(x1, lv(st[i]), x1, lv(st[i + 1]), 12, '#7FE0FF'); } }
 function shotCycles(t) { const l = i => LT('cycles', i), e = SE('cycles'); bedroom(t, { mugs: 0 }); sleepingMitts(t, { eyes: t >= l(2) ? 'open' : 'shut', look: [Math.sin(t * 12) * (t >= l(2) ? 1 : 0), 0] });
-  c.save(); c.globalAlpha = .9; ellipse(c, 960, 200, 760, 130); c.fillStyle = 'rgba(10,6,50,.55)'; c.fill(); c.restore(); hypnogram(320, 130, 1280, 140, fin(t, l(0), 3));
+  c.save(); ellipse(c, 960, 200, 770, 140); c.fillStyle = 'rgba(10,6,50,.93)'; c.fill(); ellipse(c, 960, 200, 770, 140); c.lineWidth = 4; c.strokeStyle = 'rgba(150,130,255,.35)'; c.stroke(); c.restore(); hypnogram(320, 130, 1280, 140, fin(t, l(0), 3));
   pill(240, 300, '~90 min cycles', '#2A33E0', 38, pop(t, l(0) + .4)); pill(960, 360, 'Deep sleep: repair', '#2FAE4A', 38, vis(t, l(1), l(2)));
   if (t >= l(1) && t < l(2)) for (let i = 0; i < 8; i++) { const R = rng(i + 30), ph = (t * .6 + R()) % 1; star4(500 + R() * 700, 760 - ph * 200, 14, '#B8FF9A', Math.sin(ph * Math.PI)); }
   pill(960, 360, 'REM: dreams', '#F01FB8', 38, vis(t, l(2), l(3))); pill(960, 360, 'Muscles switched off', '#5B2BE8', 38, pop(t, l(3) + .3)); basket(t); }
@@ -211,11 +212,25 @@ function shotDie(t) { const l = i => LT('die', i), e = SE('die'); space(t, 960, 
     c.save(); c.translate(960, 520 + wr - 40); ellipse(c, 0, 0, 60, 34); c.fillStyle = '#C8C0D8'; c.fill(); circle(c, 50, -12, 24); c.fill(); circle(c, 58, -18, 6); c.fillStyle = '#1A1050'; c.fill(); circle(c, 40, -34, 12); c.fillStyle = '#FFB0C0'; c.fill(); c.restore(); pill(960, 110, 'Rats: 2–3 weeks', '#F0264E', 44, pop(t, l(0) + .3)); }
   else { for (let i = 0; i < 26; i++) { const x = 360 + i * 46, ph = i * .5 + t * 1.2, y1 = 520 + Math.sin(ph) * 120, y2 = 520 - Math.sin(ph) * 120, bad = i === 13; cap(x, y1, x, y2, 8, 'rgba(200,190,255,.5)'); circle(c, x, y1, 16); c.fillStyle = bad ? '#F0264E' : '#2A9BF0'; c.fill(); circle(c, x, y2, 16); c.fillStyle = bad ? '#F0264E' : '#F01FB8'; c.fill(); if (bad) glow(c, x, 520, 90, 'rgba(255,60,80,.5)'); }
     pill(960, 110, 'Fatal familial insomnia', '#F0264E', 44, pop(t, l(1) + .3)); pill(960, 860, 'Extremely rare', '#2A33E0', 38, pop(t, l(3) + .2)); } }
-function shotDebt(t) { const l = i => LT('debt', i), e = SE('debt'); space(t, 960, 520);
-  const n = Math.round(14 * fin(t, l(0) + .3, 3)); for (let i = 0; i < n; i++) { const y = 800 - i * 30; ellipse(c, 560, y + 8, 120, 30); c.fillStyle = '#B8801A'; c.fill(); ellipse(c, 560, y, 120, 30); c.fillStyle = '#FFD23A'; c.fill(); }
-  pill(560, 200, 'Sleep debt', '#FF8F1F', 44, pop(t, l(1) + .2));
-  ['Heart', 'Diabetes', 'Mood', 'Memory'].forEach((nm, i) => { const k = pop(t, l(2) + .3 + i * .35); c.save(); c.translate(1150 + (i % 2) * 300, 400 + Math.floor(i / 2) * 260); c.scale(k, k); circle(c, 0, 0, 90); c.fillStyle = ['#F0264E', '#2A9BF0', '#5B2BE8', '#2FAE4A'][i]; c.fill(); circle(c, -26, -30, 26); c.fillStyle = 'rgba(255,255,255,.3)'; c.fill(); c.restore(); pill(1150 + (i % 2) * 300, 520 + Math.floor(i / 2) * 260, nm, '#2A33E0', 32, k); });
-  pill(960, 110, 'Adults: 7–9 hours', '#2FAE4A', 44, pop(t, l(3) + .2)); }
+function debtIcon(i, x, y, k) {   // white glyphs inside the risk bubbles: heart, blood drop, sad face, memory (brain blob)
+  c.save(); c.translate(x, y); c.scale(k, k); c.fillStyle = '#fff'; c.strokeStyle = '#fff'; c.lineCap = 'round';
+  if (i === 0) { c.beginPath(); c.moveTo(0, 34); c.bezierCurveTo(-60, -4, -34, -52, 0, -22); c.bezierCurveTo(34, -52, 60, -4, 0, 34); c.fill(); }
+  else if (i === 1) { c.beginPath(); c.moveTo(0, -44); c.bezierCurveTo(14, -20, 34, 0, 34, 16); c.arc(0, 16, 34, 0, Math.PI); c.bezierCurveTo(-34, 0, -14, -20, 0, -44); c.fill(); }
+  else if (i === 2) { circle(c, -18, -12, 8); c.fill(); circle(c, 18, -12, 8); c.fill(); c.beginPath(); c.arc(0, 34, 26, -Math.PI * .8, -Math.PI * .2); c.lineWidth = 9; c.stroke(); }
+  else { [[-20, -8, 22], [2, -20, 24], [22, -4, 20], [-6, 12, 22], [16, 16, 16]].forEach(([a, b, r]) => { circle(c, a, b, r); c.fill(); }); }
+  c.restore(); }
+function shotDebt(t) { const l = i => LT('debt', i), e = SE('debt'); room(t, { lamp: 'none' });   // 12 Nov: in Mitts's room (was coins on empty space)
+  c.save(); c.fillStyle = 'rgba(10,6,50,.22)'; c.fillRect(0, 0, W, H); c.restore();
+  const n = Math.round(14 * fin(t, l(0) + .3, 3)); ellipse(c, 720, 962, 150, 28); c.fillStyle = 'rgba(20,10,60,.3)'; c.fill();
+  for (let i = 0; i < n; i++) { const y = 945 - i * 30, dx = Math.sin(i * 2.3) * 6; ellipse(c, 720 + dx, y + 8, 110, 28); c.fillStyle = '#B8801A'; c.fill(); ellipse(c, 720 + dx, y, 110, 28); c.fillStyle = '#FFD23A'; c.fill(); ellipse(c, 690 + dx, y - 6, 44, 8); c.fillStyle = 'rgba(255,255,255,.35)'; c.fill(); }
+  if (n < 14) { const ph = (t * 2) % 1; c.save(); c.globalAlpha = 1 - ph; ellipse(c, 720, lerp(380, 945 - n * 30, ph), 110, 28); c.fillStyle = '#FFD23A'; c.fill(); c.restore(); }
+  mittsR({ x: 360, y: 990, s: 560, t, eyes: 'tired', lid: .2 + .6 * fin(t, l(0), 6), mouth: 'flat', look: [1, .2], light: 1 });
+  pill(720, 340, 'Sleep debt', '#FF8F1F', 44, pop(t, l(1) + .2));
+  ['Heart', 'Diabetes', 'Mood', 'Memory'].forEach((nm, i) => { const k = pop(t, l(2) + .3 + i * .35), x = 1260 + (i % 2) * 320, y = 450 + Math.floor(i / 2) * 290; c.save(); c.translate(x, y); c.scale(k, k);
+    glow(c, 0, 0, 150, ['rgba(240,38,78,.35)', 'rgba(42,155,240,.35)', 'rgba(91,43,232,.35)', 'rgba(47,174,74,.35)'][i]); circle(c, 6, 10, 92); c.fillStyle = 'rgba(10,6,40,.35)'; c.fill();
+    circle(c, 0, 0, 92); c.fillStyle = ['#F0264E', '#2A9BF0', '#5B2BE8', '#2FAE4A'][i]; c.fill(); circle(c, -28, -32, 24); c.fillStyle = 'rgba(255,255,255,.28)'; c.fill(); c.restore();
+    debtIcon(i, x, y, k); pill(x, y + 128, nm, '#2A33E0', 32, k); });
+  pill(1420, 110, 'Adults: 7–9 hours', '#2FAE4A', 44, pop(t, l(3) + .2)); }
 function dolphin(x, y, s, t) { c.save(); c.translate(x, y); c.scale(s, s); c.rotate(Math.sin(t) * .05); ellipse(c, 0, 0, 170, 60); c.fillStyle = '#5A8AE8'; c.fill(); ellipse(c, 10, 22, 130, 28); c.fillStyle = '#D8E8FF'; c.fill(); c.beginPath(); c.moveTo(-20, -50); c.quadraticCurveTo(10, -110, 40, -50); c.closePath(); c.fillStyle = '#5A8AE8'; c.fill();
   cap(150, 6, 210, 14, 26, '#5A8AE8'); c.beginPath(); c.moveTo(-160, 0); c.lineTo(-230, -40); c.lineTo(-220, 0); c.lineTo(-230, 40); c.closePath(); c.fill(); circle(c, 110, -10, 9); c.fillStyle = '#1A1050'; c.fill(); c.restore(); }
 function shotAnimals(t) { const l = i => LT('animals', i), e = SE('animals');
