@@ -840,22 +840,49 @@ function hummerR(x, y, s, t, o = {}) {
 // a gliding albatross seen from just above and ahead: very long, narrow wings (aspect ratio ~15), dark above with a pale inner patch,
 // primaries at the tip, a row of secondaries on the trailing edge, white body, long pink-yellow hooked bill. span in px, bank in radians
 function albatrossR(x, y, span, bank, t, o = {}) {
+  const K = Object.assign({ wing: '#2E3250', edge: '#4A5078', patch: '#F4F1FF', body: '#FBFAFF', bill: '#FFC9A8', tip: '#F29A6A', pouch: null }, o.col || {});
   c.save(); c.translate(x, y); c.rotate(bank); const u = span / 2, fx = Math.sin(t * 1.1) * .012;
   [-1, 1].forEach(sd => { c.save(); c.scale(sd * u, u);
     const wp = () => { c.beginPath(); c.moveTo(.04, -.04); c.quadraticCurveTo(.25, -.125, .46, -.092); c.quadraticCurveTo(.76, -.07, 1, .012 + fx); c.quadraticCurveTo(.76, .0, .46, -.012); c.quadraticCurveTo(.25, -.03, .04, .05); c.closePath(); };
     for (let i = 0; i < 13; i++) { const k = i / 12, px = lerp(.1, .86, k), py = k < .47 ? lerp(-.02, -.03, k / .47) : lerp(-.03, -.012, (k - .47) / .53); featherR(px, py, .05 - k * .015, .055, Math.PI - .25 - k * .5, i % 2 ? '#23263C' : '#30344E', null); }
     for (let i = 0; i < 5; i++) featherR(.86 + i * .012, -.022 + i * .004, .14 - i * .012, .03, 1.3 + i * .09, i % 2 ? '#1B1E32' : '#2A2D46', null);
-    wp(); c.fillStyle = '#2E3250'; c.fill();
-    c.save(); wp(); c.clip(); c.beginPath(); c.moveTo(.04, -.05); c.quadraticCurveTo(.25, -.135, .46, -.1); c.quadraticCurveTo(.76, -.078, 1, .0); c.lineWidth = .035; c.strokeStyle = '#4A5078'; c.stroke();
-    ellipse(c, .1, -.03, .17, .05, -.2); c.fillStyle = '#F4F1FF'; c.fill(); for (let i = 0; i < 9; i++) { circle(c, .3 + i * .07, -.07 + i * .006, .012); c.fillStyle = 'rgba(255,255,255,.2)'; c.fill(); } c.restore();
+    wp(); c.fillStyle = K.wing; c.fill();
+    c.save(); wp(); c.clip(); c.beginPath(); c.moveTo(.04, -.05); c.quadraticCurveTo(.25, -.135, .46, -.1); c.quadraticCurveTo(.76, -.078, 1, .0); c.lineWidth = .035; c.strokeStyle = K.edge; c.stroke();
+    ellipse(c, .1, -.03, .17, .05, -.2); c.fillStyle = K.patch; c.fill(); for (let i = 0; i < 9; i++) { circle(c, .3 + i * .07, -.07 + i * .006, .012); c.fillStyle = 'rgba(255,255,255,.2)'; c.fill(); } c.restore();
     c.restore(); });
   c.save(); c.scale(u, u);
   featherR(-.01, .03, .1, .035, Math.PI + .25, '#3A3E5A', null); featherR(.01, .03, .1, .035, Math.PI - .15, '#2E3250', null);
-  ellipse(c, 0, 0, .085, .062); c.fillStyle = '#FBFAFF'; c.fill(); ellipse(c, .0, .03, .075, .03); c.fillStyle = 'rgba(60,70,150,.2)'; c.fill();
-  circle(c, .055, -.03, .047); c.fillStyle = '#FBFAFF'; c.fill();
-  c.beginPath(); c.moveTo(.09, -.05); c.quadraticCurveTo(.2, -.045, .215, -.012); c.quadraticCurveTo(.2, -.02, .09, -.012); c.closePath(); c.fillStyle = '#FFC9A8'; c.fill(); circle(c, .207, -.022, .012); c.fillStyle = '#F29A6A'; c.fill();
-  cap(.05, -.05, .085, -.047, .012, '#3A3E5A'); circle(c, .072, -.036, .0125); c.fillStyle = '#1A1050'; c.fill(); circle(c, .069, -.04, .0045); c.fillStyle = '#fff'; c.fill();
+  ellipse(c, 0, 0, .085, .062); c.fillStyle = K.body; c.fill(); if (K.pouch) { ellipse(c, .04, .03, .04, .032); c.fillStyle = K.pouch; c.fill(); } ellipse(c, .0, .03, .075, .03); c.fillStyle = 'rgba(60,70,150,.2)'; c.fill();
+  circle(c, .055, -.03, .047); c.fillStyle = K.body; c.fill();
+  c.beginPath(); c.moveTo(.09, -.05); c.quadraticCurveTo(.2, -.045, .215, -.012); c.quadraticCurveTo(.2, -.02, .09, -.012); c.closePath(); c.fillStyle = K.bill; c.fill(); circle(c, .207, -.022, .012); c.fillStyle = K.tip; c.fill();
+  cap(.05, -.05, .085, -.047, .012, '#3A3E5A'); if (o.asleep) { c.beginPath(); c.arc(.072, -.04, .012, .15 * Math.PI, .85 * Math.PI); c.lineWidth = .006; c.lineCap = 'round'; c.strokeStyle = '#fff'; c.stroke(); } else { circle(c, .072, -.036, .0125); c.fillStyle = '#1A1050'; c.fill(); circle(c, .069, -.04, .0045); c.fillStyle = '#fff'; c.fill(); }
   c.restore(); c.restore();
+}
+// the night sky above the clouds (the "dream" backdrop for sleep / night topics instead of outer space): nebula, stars, a cratered Moon
+// with a soft shadow side, a shooting star now and then, and three depths of moonlit cloud along the bottom. o: seed, moonX, moonY, moonR, moon: 0
+function nightSkyW(t, o = {}) {
+  const dr = driftX(t), seed = o.seed || 0, mx = o.moonX == null ? W * .13 : o.moonX, my = o.moonY == null ? H * .2 : o.moonY, mr = o.moonR || Math.min(W, H) * .085;
+  fillBg(o.stops || ['#070528', '#150C56', '#2E1680', '#5A2A9A']); nebulaR(t, seed, .8); starField(t, 1, H * .82);
+  if (o.moon !== 0) { radial(mx, my, mr * 4.5, 'rgba(180,190,255,.3)'); circle(c, mx, my, mr); c.fillStyle = '#F4F1FF'; c.fill(); c.save(); circle(c, mx, my, mr); c.clip();
+    [[-.3, -.2, .28], [.25, .1, .2], [-.1, .45, .18], [.4, -.4, .12], [-.55, .3, .1]].forEach(([x, y, r]) => { circle(c, mx + x * mr, my + y * mr, r * mr); c.fillStyle = '#D6D0F4'; c.fill(); circle(c, mx + x * mr + mr * .03, my + y * mr + mr * .03, r * mr * .8); c.fillStyle = '#C6BEEC'; c.fill(); });
+    circle(c, mx + mr * .6, my - mr * .2, mr * 1.05); c.fillStyle = 'rgba(40,24,120,.5)'; c.fill(); c.restore(); }
+  const ss = (t * .13 + seed * .37) % 1; if (ss < .07) { const u = ss / .07, x = W * (.92 - u * .3), y = H * (.06 + u * .16), g = c.createLinearGradient(x, y, x + 180, y - 96); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); cap(x, y, x + 180, y - 96, 5, g); }
+  const cl = (y, s, sp, d, cols, n, sd) => { for (let i = 0; i < n; i++) { const x = wrapN(i * (W + 500) / n + sd * 97 + t * sp - dr * d, W + 500) - 250; cumulus(x, y + ((i * 37 + sd * 11) % 50), s, sd * 10 + i, { under: cols[0], col: cols[1], hi: cols[2] }); } };
+  cl(H * .86, 1, 3, .3, ['#33248E', '#4C3AB4', '#6E5CD6'], 7, 1 + seed); cl(H * .96, 1.5, 6, .8, ['#231A74', '#34269A', '#4E3CBE'], 5, 2 + seed); cl(H * 1.07, 2, 10, 1.5, ['#120C48', '#1C1466', '#2C2088'], 4, 3 + seed);
+}
+// inside the brain: a magenta-violet glow with three depths of neurons (pale far ones, mid ones at the sides with twinkling synapses,
+// dark out-of-focus dendrites in the corners). The middle stays clear for the subject. o: cols [top, mid, bottom], glow
+function neuroW(t, o = {}) {
+  fillBg(o.cols || ['#22084E', '#4E1270', '#86287A']); radial(CW, CH2, H * .95, o.glow || 'rgba(255,120,200,.3)'); texFill('#FFB0E0', .08, 1.3); const dr = driftX(t);
+  const neuron = (x, y, s, seed, col, a, blur) => { const R = rng(seed); c.save(); c.globalAlpha *= a; if (blur) c.filter = `blur(${blur}px)`; c.translate(x, y); c.rotate(Math.sin(t * .3 + seed) * .03); c.lineCap = 'round';
+    const branch = (len, w, ang, depth) => { const ex = Math.cos(ang) * len, ey = Math.sin(ang) * len; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(ex * .5 + (R() - .5) * len * .4, ey * .5 + (R() - .5) * len * .4, ex, ey); c.lineWidth = w; c.strokeStyle = col; c.stroke();
+      c.save(); c.translate(ex, ey); if (depth > 0) { for (let i = 0; i < 2; i++) branch(len * (.6 + R() * .2), w * .62, ang + (i ? 1 : -1) * (.3 + R() * .5), depth - 1); } else { circle(c, 0, 0, w * 1.3); c.fillStyle = col; c.fill(); if (!blur && a > .4) { const tw = .5 + .5 * Math.sin(t * 3 + R() * 20); glow(c, 0, 0, w * 5, `rgba(255,240,170,${.5 * tw})`); } } c.restore(); };
+    const n = 5 + Math.floor(R() * 3); for (let i = 0; i < n; i++) branch(s * (1.3 + R() * .9), s * .22, i / n * TAU + R() * .5, 2);
+    circle(c, 0, 0, s * .55); c.fillStyle = col; c.fill(); if (!blur) { circle(c, -s * .12, -s * .14, s * .22); c.fillStyle = 'rgba(255,255,255,.2)'; c.fill(); }
+    c.restore(); };
+  for (let i = 0; i < 9; i++) { const R = rng(9100 + i); neuron(R() * W - dr * .3, R() * H, 26 + R() * 16, 9200 + i, '#B45AC8', .22); }
+  [[.07, .3], [.16, .78], [.93, .26], [.85, .8], [.03, .62], [.97, .55]].forEach(([x, y], i) => neuron(W * x - dr * .8, H * y, 50 + (i % 3) * 12, 9300 + i, i % 2 ? '#FF7AC0' : '#E05AB0', .6));
+  neuron(-30 - dr * 2, H + 20, 170, 9400, '#16042E', .85, 5); neuron(W + 40 - dr * 2, -30, 170, 9401, '#16042E', .85, 5);
 }
 // a three-tone cumulus: pale underside, white body, warm sunlit tops
 function cumulus(x, y, s, seed = 1, o = {}) {
