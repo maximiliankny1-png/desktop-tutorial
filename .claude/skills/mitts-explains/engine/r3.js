@@ -727,6 +727,29 @@ function galaxyR(x, y, R, tilt, rot, o = {}) {
   c.restore();
   if (o.here) { const [an, u] = o.here, t2 = an + rot * (1.6 - u); return [x + Math.cos(t2) * R * u, y + Math.sin(t2) * R * u * tilt]; }
 }
+// ---------- a bird in the V2 shape language (short_birds, 12 Nov): round glossy body, big eye, rounded beak, a wing made of
+// capsule feathers that flaps around the shoulder. Faces right (flip -1 = left). s = body length in px.
+// o: {wing: -1 (down) .. 1 (up), fold: 0..1 (upstroke: wing tucks in and the feathers part), col: [body, dark, belly], beak, glide, blink}
+function birdR(x, y, s, t, o = {}) {
+  const [B, D, L] = o.col || ['#2A9BF0', '#1A6AC8', '#BFE8FF'], fl = o.flip || 1, wg = o.wing == null ? Math.sin(t * 9) : o.wing, fold = o.fold || 0;
+  c.save(); c.translate(x, y); c.scale(s / 100 * fl, s / 100);
+  const wing = (back) => { c.save(); c.translate(-6, -14); c.rotate(-wg * .9 - .15); const n = 6, span = 70 * (1 - fold * .45);
+    for (let i = n - 1; i >= 0; i--) { const u = i / (n - 1), a = -1.9 + u * 1.05, len = span * (.72 + .28 * Math.sin(u * Math.PI)), gap = fold * .14 * i;
+      c.save(); c.rotate(a + gap); cap(0, 0, 0, -len, 15 - u * 3, back ? D : (i % 2 ? B : mixK(B, '#FFFFFF', .12))); c.restore(); }
+    ellipse(c, -4, -10, 26, 16, -.6); c.fillStyle = back ? D : B; c.fill(); c.restore(); };
+  if (!o.glide) wing(true);
+  // tail
+  [-.25, 0, .25].forEach((a, i) => { c.save(); c.translate(-38, 6); c.rotate(Math.PI + a * .6); cap(0, 0, 0, -30, 12, i === 1 ? D : B); c.restore(); });
+  // body + belly + highlight
+  ellipse(c, 0, 0, 44, 30); c.fillStyle = B; c.fill(); c.save(); ellipse(c, 0, 0, 44, 30); c.clip(); ellipse(c, 6, 14, 34, 18); c.fillStyle = L; c.fill(); ellipse(c, -10, 20, 40, 14); c.fillStyle = 'rgba(0,0,60,.15)'; c.fill(); c.restore();
+  ellipse(c, -6, -14, 18, 7, -.3); c.fillStyle = 'rgba(255,255,255,.35)'; c.fill();
+  // head, beak, eye
+  circle(c, 36, -16, 22); c.fillStyle = B; c.fill(); ellipse(c, 30, -26, 9, 5, -.4); c.fillStyle = 'rgba(255,255,255,.35)'; c.fill();
+  c.beginPath(); c.moveTo(52, -22); c.quadraticCurveTo(76, -14, 54, -8); c.closePath(); c.fillStyle = o.beak || '#FFB020'; c.fill(); c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = o.beak || '#FFB020'; c.stroke();
+  const bl = o.blink || ((t * 1.3) % 3.3 < .1 ? 1 : 0); circle(c, 42, -20, 8); c.fillStyle = '#fff'; c.fill(); c.save(); c.translate(44, -20); c.scale(1, 1 - bl * .9); circle(c, 0, 0, 5.5); c.fillStyle = '#1A1050'; c.fill(); circle(c, -1.5, -2, 2); c.fillStyle = '#fff'; c.fill(); c.restore();
+  wing(false);
+  c.restore();
+}
 function resetCtx() { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.filter = 'none'; }
 window.TOTAL_FRAMES = TOTAL_FRAMES; window.DUR = DUR;
 window.grab = (q = .93) => canvas.toDataURL('image/jpeg', q);
