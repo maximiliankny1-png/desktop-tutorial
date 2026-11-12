@@ -352,12 +352,21 @@ POSTERS.pfp = { w: 768, h: 768, out: 2048, grain: .015, draw() { // close-up: Mi
   LT = { x: -.4, y: -1, rim: 'rgba(255,200,120,.95)', shade: 'rgba(70,26,60,.4)', sx: 0, sa: 0 };
   sky('sunset', 560); sunRays(470, 430, .12); sun(470, 430, 170);
   farCity(560, 230, '#9b5340', 41); haze(560, 90, 'rgba(255,170,110,A)'); farCity(575, 150, '#7a4234', 42);
-  c.fillStyle = grad(c, 0, 570, 0, LH, [[0, '#3a2630'], [1, '#1e141c']]); c.fillRect(0, 570, LW, LH - 570); c.beginPath(); c.moveTo(0, 571); c.lineTo(LW, 571); ink(c, 4);
-  const er = rng(4); for (let i = 0; i < 9; i++) eyes(380 + er() * 380, 590 + er() * 30, .7);
-  ruin(-40, 800, 160, 520, 51, { win: 18, vines: .5 }); ruin(660, 800, 150, 420, 52, { win: 18, vines: .5 });
-  box(c, 380, 690, 420, 120, '#7a6e6a', 6); c.fillStyle = 'rgba(255,170,100,.4)'; c.fillRect(380, 690, 420, 10); box(c, 372, 680, 440, 18, '#8a7e78', 5);
-  for (const vx of [450, 600, 720]) { c.beginPath(); c.moveTo(vx, 690); c.bezierCurveTo(vx + 10, 720, vx - 10, 750, vx + 4, 790); ink(c, 6); c.lineWidth = 3.5; c.strokeStyle = '#4c7a2e'; c.stroke(); }
-  fig(all([D({ x: 515, y: 682, s: 290, pose: 'sit', flip: -1 }), M({ x: 230, y: 1010, s: 760, face: { eye: 'normal', raise: .25, tilt: .15, mouth: 'smile', look: [1, 0] } })]), { out: 8, sd: 16, rd: 5 });
+  // the city below the skyline: clean lit blocks, a street with trees, a lamp, a wreck and a few Pale
+  c.fillStyle = grad(c, 0, 570, 0, LH, [[0, '#6a4640'], [1, '#3a2830']]); c.fillRect(0, 570, LW, LH - 570);
+  const mr = rng(14); for (let i = 0; i < 6; i++) { const bx = 230 + i * 92, bw = 84 + mr() * 14, top = 595 + mr() * 45; box(c, bx, top, bw, 705 - top, ['#7d6a64', '#6e625e', '#86726a'][i % 3], 4);
+    c.fillStyle = grad(c, bx + bw * .6, 0, bx + bw, 0, [[0, 'rgba(255,160,90,0)'], [1, 'rgba(255,160,90,.4)']]); c.fillRect(bx, top, bw, 705 - top);
+    for (let yy = top + 12; yy < 690; yy += 22) for (let xx = bx + 10; xx < bx + bw - 14; xx += 20) { const lit = mr() < .3; box(c, xx, yy, 11, 14, lit ? '#ffd477' : '#2a2228', 1.8); if (lit) glow(c, xx + 5, yy + 7, 22, GL_AMBER, .35); }
+    box(c, bx - 4, top - 8, bw + 8, 10, '#5e5250', 3); }
+  box(c, -10, 700, LW + 20, 50, '#4e4048', 4); for (let k = 0; k < 6; k++) shape(c, [[260 + k * 90, 722], [300 + k * 90, 722], [300 + k * 90, 727], [260 + k * 90, 727]], '#e9c85a', 1.5);
+  const tr = rng(21); for (const [tx, tsz] of [[300, 30], [480, 26], [700, 30]]) { cap(c, tx, 680, tx, 706, 8, INK); cap(c, tx, 680, tx, 706, 4, '#5a3e2a'); for (let k = 0; k < 4; k++) { circ(c, tx + (tr() - .5) * tsz * 1.2, 676 - tr() * tsz * .6, tsz * (.45 + tr() * .2)); c.fillStyle = k % 2 ? '#5f9a35' : '#4c8a2c'; c.fill(); ink(c, 3); } }
+  c.beginPath(); c.moveTo(620, 712); c.lineTo(620, 640); c.quadraticCurveTo(620, 630, 634, 630); ink(c, 6); c.lineWidth = 3; c.strokeStyle = '#5a5e66'; c.stroke(); box(c, 628, 627, 18, 8, '#ffd977', 2.5, 3); glow(c, 637, 640, 50, GL_AMBER, .45);
+  car(390, 732, 90, 7, '#8a4b3a');
+  fig(all([[560, 735, 52], [690, 733, 48], [735, 730, 44]].map(([x, y, sz], i) => P('pale', { x, y, s: sz, pose: 'walk', flip: -1, seed: i, ph: i * 2, face: { eye: 'half', mouth: 'open', look: [1, 0] } }))), { out: 1.6, sd: 2, rd: 1, shadow: false });
+  ruin(-40, 800, 160, 520, 51, { win: 18, vines: .5 }); ruin(700, 800, 120, 420, 52, { win: 18, vines: .5 });
+  box(c, 380, 745, 420, 120, '#7a6e6a', 6); c.fillStyle = 'rgba(255,170,100,.4)'; c.fillRect(380, 745, 420, 10); box(c, 372, 735, 440, 18, '#8a7e78', 5);
+  for (const vx of [450, 600, 720]) { c.beginPath(); c.moveTo(vx, 745); c.bezierCurveTo(vx + 10, 770, vx - 10, 790, vx + 4, 820); ink(c, 6); c.lineWidth = 3.5; c.strokeStyle = '#4c7a2e'; c.stroke(); }
+  fig(all([D({ x: 515, y: 737, s: 290, pose: 'sit', flip: -1 }), M({ x: 230, y: 1010, s: 760, face: { eye: 'normal', raise: .25, tilt: .15, mouth: 'smile', look: [1, 0] } })]), { out: 8, sd: 16, rd: 5 });
   finish(.06); vignette(.3); } };
 // rendered at 2x the output size, then scaled down with high-quality filtering (smooth outlines, no jaggies)
 window.poster = async name => { await document.fonts.load('80px Anton'); const p = POSTERS[name]; LW = p.w; LH = p.h; const base = p.out ? p.out / p.w : 4 / 3; SX = 2; K = base * SX; GRAIN_A = p.grain != null ? p.grain : .03;
