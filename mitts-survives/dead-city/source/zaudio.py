@@ -182,7 +182,7 @@ class Mix:
             i = int(at * SR); voice[i:i + len(clip)] += clip[: self.N - i]
         # duck the bed under the voice
         e = np.abs(voice); k = secs(.25)
-        e = np.convolve(e, np.ones(k) / k, "same"); duck = 1 - 0.45 * np.clip(e / (e.max() * .25 + 1e-9), 0, 1)
+        from scipy.ndimage import uniform_filter1d; e = uniform_filter1d(e, k, mode="constant"); duck = 1 - 0.45 * np.clip(e / (e.max() * .25 + 1e-9), 0, 1)   # uniform_filter1d = np.convolve(e, ones(k)/k, "same"), but O(n)
         m = self.mix * duck * 0.9 + voice
         m /= max(1e-9, np.max(np.abs(m))) / 0.92
         st = np.stack([m, m], 1)
