@@ -168,7 +168,7 @@ const POSTERS = {
     fig(all([P('theo', { x: 640, y: 1740, s: 470, pose: 'lie', sleep: true, sick: true, face: { eye: 'shut', mouth: 'frown' } }),
       M({ x: 290, y: 1660, s: 620, pose: 'pour', prop: walkie, face: F.scared }), D({ x: 140, y: 1690, s: 280, pose: 'sit' })]));
     c.save(); c.lineWidth = 9; c.lineCap = 'round'; for (let k = 0; k < 3; k++) { c.beginPath(); c.arc(500, 1250, 50 + k * 42, -1.1, .2); c.strokeStyle = INK; c.lineWidth = 15; c.stroke(); c.strokeStyle = '#ffd84a'; c.lineWidth = 8; c.stroke(); } c.restore();
-    finish(); topShade(700, .65); headline(['THE RADIO', 'KNOWS OUR', 'NAMES!'], 270, 190, { pill: 'PART 1/7' }); vignette(.4); } },
+    finish(); topShade(700, .65); headline(['THE RADIO', 'KNOWS OUR', 'NAMES!'], 270, 190, { pill: 'PART 1/8' }); vignette(.4); } },
   part2: { w: 1080, h: 1920, draw() { LT = { x: -1, y: -.45, rim: 'rgba(255,238,195,.9)', shade: 'rgba(40,40,80,.35)', sx: -.85, sa: .35 }; // sunny street, pale hands at the edge of the shadow
     sky('morning', 1250); sunRays(140, 760, .08); sun(140, 760, 80); farCity(1250, 420, '#a9a397', 31); haze(1250, 160, 'rgba(255,240,210,A)');
     ruin(-40, 1480, 520, 900, 41, { col: '#cfc2a6', rimCol: 'rgba(255,220,150,.5)' }); ruin(560, 1480, 560, 1020, 42, { col: '#a99c8a', rimCol: 'rgba(255,220,150,.4)' });
@@ -185,7 +185,7 @@ const POSTERS = {
       for (let f = 0; f < 4; f++) { const fy = hy - 12 + f * 8; c.beginPath(); c.moveTo(hx + 20, fy); c.quadraticCurveTo(hx + 52, fy - 4 + f * 2, hx + 50, fy + 14); ink(c, 10); c.lineWidth = 6; c.strokeStyle = '#a7b59e'; c.stroke(); } }
     fig(all([P('okafor', { x: 960, y: 1700, s: 540, pose: 'walk', cane: true, ph: 1, face: F.tense }),
       M({ x: 640, y: 1740, s: 600, pose: 'walk', ph: 2.2, face: { eye: 'wide', raise: .7, tilt: -.6, mouth: 'open', look: [-1, .2] } }), D({ x: 790, y: 1800, s: 260, pose: 'walk', ph: .8 })]));
-    finish(); topShade(720, .55); headline(['NEVER LEAVE', 'THE SUNLIGHT!'], 300, 190, { pill: 'PART 2/7' }); vignette(.35); } },
+    finish(); topShade(720, .55); headline(['NEVER LEAVE', 'THE SUNLIGHT!'], 300, 190, { pill: 'PART 2/8' }); vignette(.35); } },
   part3: { w: 1080, h: 1920, draw() { LT = { x: .3, y: -1, rim: 'rgba(255,200,130,.85)', shade: 'rgba(10,8,20,.5)', sx: .3, sa: .3 }; // under the collapsed highway
     sky('sunset', 900); sunRays(820, 760, .08); sun(820, 760, 70); farCity(900, 300, '#9b5340', 51); haze(900, 120, 'rgba(255,170,110,A)');
     c.fillStyle = '#1b1a20'; c.fillRect(0, 880, LW, LH); shape(c, [[-40, 760], [LW + 40, 960], [LW + 40, 1090], [-40, 900]], '#77706b', 7); shape(c, [[-40, 900], [LW + 40, 1090], [LW + 40, 1130], [-40, 940]], '#4f4a48', 5);
@@ -196,7 +196,7 @@ const POSTERS = {
     fig(all([P('shade', { x: 110, y: 1780, s: 500, pose: 'stand', seed: 3, headTilt: -.3, flip: 1 })]), { out: 3 });
     fig(all([M({ x: 420, y: 1810, s: 580, pose: 'crouch', face: F.scared }), D({ x: 640, y: 1830, s: 240, pose: 'stand' }),
       P('okafor', { x: 880, y: 1800, s: 540, pose: 'shush', cane: true, flip: -1, face: F.tense })]));
-    finish(); topShade(700, .5); headline(["DON'T MAKE", 'A SOUND!'], 300, 200, { pill: 'PART 3/7' }); vignette(.5); } },
+    finish(); topShade(700, .5); headline(["DON'T MAKE", 'A SOUND!'], 300, 200, { pill: 'PART 3/8' }); vignette(.5); } },
   part4: { w: 1080, h: 1920, draw() { LT = { x: .25, y: -.6, rim: 'rgba(255,200,120,.95)', shade: 'rgba(70,26,60,.42)', sx: .25, sa: .4 }; // the gate of Haven at sunset
     sky('sunset', 1100); sunRays(560, 1000, .1); sun(560, 1000, 95); farCity(1080, 320, '#a4573f', 71); haze(1080, 140, 'rgba(255,170,110,A)');
     tower(90, 1080, 420, .9); tower(990, 1080, 420, .9); stadium(-80, 1160, 1460, 560, { sign: 'HAVEN', col: '#615e6c' });
@@ -207,7 +207,20 @@ const POSTERS = {
     fig(all([P('pell', { x: 540, y: 1478, s: 440, flip: -1, face: F.warm })]));
     fig(all([P('theo', { x: 80, y: 1800, s: 540, sick: true, face: { eye: 'half', mouth: 'flat', look: [1, 0] } }),
       M({ x: 330, y: 1820, s: 560, face: F.worried }), D({ x: 470, y: 1850, s: 250, pose: 'sit' }), P('okafor', { x: 900, y: 1810, s: 530, flip: -1, cane: true, face: F.tense })]));
-    finish(); topShade(720, .5); headline(['WELCOME', 'TO HAVEN?'], 300, 200, { pill: 'PART 4/7' }); vignette(.4); } },
+    finish(); topShade(720, .5); headline(['WELCOME', 'TO HAVEN?'], 300, 200, { pill: 'PART 4/8' }); vignette(.4); } },
+  rules: { w: 1080, h: 1920, draw() { // Part 5/8: the rules of Haven (the bell, "nobody ever asks why")
+    LT = { x: 1, y: -.5, rim: 'rgba(255,200,130,.9)', shade: 'rgba(60,30,60,.4)', sx: .9, sa: .4 };
+    sky('sunset', 1150); sunRays(900, 1000, .1); sun(900, 1000, 80); farCity(1080, 260, '#a4573f', 91);
+    tower(90, 1100, 430, .7); stadium(-100, 1180, 1300, 420, { col: '#615e6c' }); bunting(-20, 1080, 1100, 1100, 80);
+    hill(x => 1430 + Math.sin(x / 260) * 8, -20, 1100, '#6aa53a', '#2f5d1f');
+    // the rules board on two posts, with the bell hanging from its top
+    for (const px of [560, 980]) { box(c, px - 12, 1060, 24, 380, '#6a4a32', 5); }
+    box(c, 520, 1050, 500, 330, '#efe6cc', 7, 10); c.font = '54px Anton'; c.textAlign = 'center'; c.fillStyle = '#c23b31'; c.fillText('HAVEN RULES', 770, 1118);
+    c.font = '34px Anton'; c.textAlign = 'left'; c.fillStyle = '#2a2a30'; ['1. EVERYONE WORKS', '2. NOBODY PASSES THE WALL', '    AFTER DARK', '3. HEAR THE BELL? GO INSIDE.', '    DON’T ASK WHY.'].forEach((l, i) => c.fillText(l, 556, 1170 + i * 44));
+    c.beginPath(); c.moveTo(1000, 1050); c.lineTo(1000, 1010); ink(c, 5); shape(c, [[970, 1010], [1030, 1010], [1044, 1060], [956, 1060]], '#d9a330', 5); circ(c, 1000, 1064, 9); c.fillStyle = '#8a6420'; c.fill(); ink(c, 3);
+    fig(all([P('pell', { x: 430, y: 1470, s: 560, pose: 'point', face: F.warm }), P('okafor', { x: 80, y: 1700, s: 540, cane: true, face: F.tense }),
+      M({ x: 345, y: 1730, s: 570, face: { eye: 'wide', raise: .6, tilt: -.4, mouth: 'flat', look: [1, -.2] } }), D({ x: 470, y: 1760, s: 250, pose: 'sit' })]));
+    finish(); topShade(720, .55); headline(['DON’T ASK', 'WHY!'], 300, 210, { pill: 'PART 5/8' }); vignette(.4); } },
   part5: { w: 1080, h: 1920, draw() { LT = { x: -1, y: -.3, rim: 'rgba(255,170,100,.9)', shade: 'rgba(50,20,60,.42)', sx: -.95, sa: .4 }; // Pier Road fuel depot
     sky('dusk', 1200); sunRays(300, 1120, .09); sun(300, 1120, 90); farCity(1200, 300, '#87483e', 81); haze(1200, 140, 'rgba(255,150,110,A)');
     for (const [x, w, h, lab] of [[-60, 420, 640, 'DIESEL 3'], [580, 560, 760, 'DIESEL 4']]) { const top = 1440 - h; box(c, x, top + 40, w, h - 40, '#c9c2b6', 7); ell(c, x + w / 2, top + 40, w / 2, 42); c.fillStyle = '#ddd6ca'; c.fill(); ink(c, 6);
@@ -218,7 +231,7 @@ const POSTERS = {
     box(c, -10, 1440, LW + 20, 500, '#8e8578', 6); c.fillStyle = 'rgba(20,20,40,.45)'; c.fillRect(-10, 1440, LW + 20, 160);
     fig(all([0, 1, 2, 3].map(i => P('shade', { x: 660 + i * 130, y: 1600 - (i % 2) * 14, s: 440 - (i % 2) * 30, pose: 'stand', seed: i, flip: -1, headTilt: -.15 }))), { out: 3 });
     fig(all([M({ x: 230, y: 1780, s: 620, pose: 'hammer', prop: wrench, face: F.tense, t: .05 }), D({ x: 470, y: 1820, s: 270, pose: 'growl' })]));
-    finish(); topShade(720, .55); headline(['EVERY HEAD', 'TURNED!'], 300, 210, { pill: 'PART 5/7' }); vignette(.45); } },
+    finish(); topShade(720, .55); headline(['IT ISN\u2019T', 'ASLEEP!'], 300, 210, { pill: 'PART 6/8' }); vignette(.45); } },
   part6: { w: 1080, h: 1920, draw() { LT = { x: 1, y: .1, rim: 'rgba(255,170,70,.95)', shade: 'rgba(20,10,40,.5)', sx: .6, sa: .35 }; // campfire under the floodlights
     sky('night', 1200); tower(130, 1150, 440, 1); tower(950, 1150, 440, 1); stadium(-100, 1180, 1250, 380, { lit: true, col: '#3d3a4a' });
     bunting(-20, 1020, 1100, 1040, 70);
@@ -230,7 +243,7 @@ const POSTERS = {
     for (const [a, b] of [[[450, 1665], [630, 1630]], [[455, 1630], [625, 1668]]]) { cap(c, a[0], a[1], b[0], b[1], 30, INK); cap(c, a[0], a[1], b[0], b[1], 20, '#7a4a2a'); }
     const fp = (w, h, col, lw) => { c.beginPath(); c.moveTo(540 - w, 1650); c.bezierCurveTo(540 - w * 1.2, 1650 - h * .5, 540 - w * .3, 1650 - h * .6, 540 - w * .45, 1650 - h); c.quadraticCurveTo(540 - w * .05, 1650 - h * .7, 540, 1650 - h * 1.15); c.quadraticCurveTo(540 + w * .2, 1650 - h * .7, 540 + w * .5, 1650 - h * .95); c.bezierCurveTo(540 + w * .4, 1650 - h * .55, 540 + w * 1.2, 1650 - h * .45, 540 + w, 1650); c.closePath(); c.fillStyle = col; c.fill(); ink(c, lw); };
     fp(95, 230, '#e8572a', 6); fp(70, 170, '#f7a12e', 4); fp(40, 100, '#ffe066', 3); glow(c, 540, 1560, 300, 'rgba(255,200,90,A)', .6);
-    finish(); topShade(720, .5); headline(['SHE KNEW', 'MY GRANDMA!'], 300, 200, { pill: 'PART 6/7' }); vignette(.45); } },
+    finish(); topShade(720, .5); headline(['SHE KNEW', 'MY GRANDMA!'], 300, 200, { pill: 'PART 7/8' }); vignette(.45); } },
   part7: { w: 1080, h: 1920, draw() { LT = { x: 1, y: -1, rim: 'rgba(210,225,255,.85)', shade: 'rgba(8,8,30,.5)', sx: -.5, sa: .35 }; // lights out over Haven
     sky('night', 1300); farCity(1180, 300, '#14182e', 91, true);
     tower(120, 1150, 460, 0); tower(380, 1120, 440, 0); tower(700, 1120, 440, .25); tower(960, 1150, 460, 1);
@@ -239,7 +252,7 @@ const POSTERS = {
     c.fillStyle = '#0d0c14'; c.fillRect(0, 1300, LW, LH); const sr = rng(77);
     fig(all(Array.from({ length: 16 }, (_, i) => P('shade', { x: (i % 8) * 140 + (i > 7 ? 70 : 0) + sr() * 30 - 20, y: 1500 + (i > 7 ? 160 : 0), s: i > 7 ? 400 : 320, flip: i % 2 ? 1 : -1, seed: i, headTilt: -.4 }))), { out: 3 });
     fig(all([M({ x: 820, y: 1990, s: 640, face: F.up, flip: -1 }), D({ x: 600, y: 1960, s: 270, pose: 'growl', flip: -1 })]));
-    finish(); topShade(720, .45); headline(['WHO TURNED', 'OFF THE', 'LIGHTS?'], 270, 190, { pill: 'PART 7/7' }); vignette(.5); } },
+    finish(); topShade(720, .45); headline(['WHO TURNED', 'OFF THE', 'LIGHTS?'], 270, 190, { pill: 'PART 8/8' }); vignette(.5); } },
 };
 
 // ---------------- front views (banner): ported from youtube/banner_source.html, flat Haven colours; fig() adds the ink + shading ----------------
