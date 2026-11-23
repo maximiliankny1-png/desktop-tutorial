@@ -99,7 +99,7 @@ SETS.road = {
   }
 };
 // inside the bus: aisle view, windows with the world sliding past, the cast in their seats
-const BUS_IN = { O: [1700, 'sit', 1], M: [1300, 'sit', 1], T: [430, 'lie', 1], B: [930, 'stand', 1] }, BUS_SEAT = 200;
+const BUS_IN = { O: [1700, 'sit', 1], M: [1300, 'sit', 1], T: [400, 'sit', 1], B: [930, 'stand', 1] }, BUS_SEAT = 200;
 SETS.busint = {
   cx: 1000, ground: x => 880 - BUS_SEAT, spots: { reveal: [1000, 520], shadows: [] },
   draw(c, t, cam, o) {

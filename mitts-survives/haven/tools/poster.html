@@ -2,7 +2,7 @@
 @font-face{font-family:Anton;src:url(fonts/Anton.woff2)}
 @font-face{font-family:Poppins;font-weight:700;src:url(../../dead-city/source/engine/fonts/Poppins-Bold.ttf)}
 body{margin:0;background:#000}</style></head><body><canvas id="c"></canvas>
-<script src="../engine/core.js"></script><script src="../engine/cast.js"></script>
+<script src="../engine/core.js"></script><script src="../../road/engine/cast.js"></script><script src="../../road/engine/sets_a.js"></script><script src="../../road/engine/sets_b.js"></script><script src="../../road/engine/sets_c.js"></script>
 <script>
 // Illustrated thumbnails ("comic poster" style): painted sky + ruins, thick ink outlines on everything, big condensed yellow headline.
 // window.poster(name) -> PNG dataURL. Landscape posters are 2560x1440, vertical covers 1440x2560 (logical 1920x1080 / 1080x1920, K = 4/3).
@@ -381,10 +381,24 @@ POSTERS.pfp = { w: 768, h: 768, out: 2048, grain: .015, draw() { // close-up: Mi
   for (const vx of [450, 600, 720]) { c.beginPath(); c.moveTo(vx, 745); c.bezierCurveTo(vx + 10, 770, vx - 10, 790, vx + 4, 820); ink(c, 6); c.lineWidth = 3.5; c.strokeStyle = '#4c7a2e'; c.stroke(); }
   fig(all([D({ x: 515, y: 737, s: 290, pose: 'sit', flip: -1 }), M({ x: 230, y: 1010, s: 760, face: { eye: 'normal', raise: .25, tilt: .15, mouth: 'smile', look: [1, 0] } })]), { out: 8, sd: 16, rd: 5 });
   finish(.06); vignette(.3); } };
+
+// ---------------- The Road to the Sea (23 Nov): the yellow bus at dusk, headlights on, the Pale running after it ----------------
+POSTERS.road_yt = { w: 1920, h: 1080, draw() {
+  LT = { x: 1, y: -.4, rim: 'rgba(255,180,100,.95)', shade: 'rgba(60,24,58,.42)', sx: -1.3, sl: .3, sa: .4 };
+  sky('dusk', 760); sunRays(1500, 640, .12); sun(1500, 640, 95);
+  c.fillStyle = '#6a4a6a'; c.beginPath(); c.moveTo(-50, 760); for (let x = -50; x < 2000; x += 120) c.lineTo(x, 560 + Math.sin(x * .004) * 80 + (x % 240 ? 30 : -40)); c.lineTo(2000, 760); c.fill(); ink(c, 0);
+  haze(720, 140, 'rgba(255,150,110,A)'); ruin(1650, 790, 200, 380, 61, { vines: .5 }); ruin(-40, 800, 230, 460, 62, { vines: .5 });
+  c.fillStyle = '#4a3e4a'; c.fillRect(0, 780, 1920, 300); c.beginPath(); c.moveTo(0, 781); c.lineTo(1920, 781); ink(c, 5); c.fillStyle = '#e9c85a'; for (let i = 0; i < 9; i++) { c.fillRect(i * 240 - 40, 900, 130, 12); }
+  rubble(40, 1060, 600, 7); rubble(1400, 1070, 520, 8);
+  // the Pale running after the bus, out of the dark on the left
+  fig(all([[60, 900, 290], [180, 930, 330], [300, 905, 280], [-40, 945, 350], [420, 925, 300]].map(([x, y, sz], i) => P('pale', { x, y, s: sz, pose: 'run', flip: 1, seed: i, ph: i * 1.3, face: { eye: 'half', mouth: 'open', look: [1, 0] } }))), { out: 4, sd: 8, rd: 3 });
+  fig(cx => yellowBus(cx, 560, 930, { k: .55, t: 1, dist: 400, head: 1, crowd: [{ x: 1700, kind: 'O' }, { x: 1440, kind: 'M' }, { x: 1180, kind: 'B' }, { x: 380, kind: 'T' }] }), { out: 6, sd: 10, rd: 3, shadow: false });
+  fig(all([M({ x: 1720, y: 1150, s: 680, face: { eye: 'wide', raise: .8, tilt: -.6, mouth: 'open', look: [-1, 0] }, flip: -1 }), D({ x: 1440, y: 1075, s: 270, pose: 'growl', flip: -1, crown: true })]), { out: 7 });
+  finish(.12); topShade(240, .5); headline(["DON'T STOP THE BUS!"], 165, 150); vignette(.35); } };
 // rendered at 2x the output size, then scaled down with high-quality filtering (smooth outlines, no jaggies)
 window.poster = async name => { await document.fonts.load('80px Anton'); const p = POSTERS[name]; LW = p.w; LH = p.h; const base = p.out ? p.out / p.w : 4 / 3; SX = 2; K = base * SX; GRAIN_A = p.grain != null ? p.grain : .03;
   cv.width = Math.round(LW * K); cv.height = Math.round(LH * K); c = cv.getContext('2d'); c.setTransform(K, 0, 0, K, 0, 0); p.draw();
   let src = cv; for (let f = SX; f > 1; f /= 2) { const o = document.createElement('canvas'); o.width = Math.round(LW * base * f / 2); o.height = Math.round(LH * base * f / 2); const ox = o.getContext('2d'); ox.imageSmoothingEnabled = true; ox.imageSmoothingQuality = 'high'; ox.drawImage(src, 0, 0, o.width, o.height); src = o; }
   return src.toDataURL('image/png'); };
-window.NAMES = Object.keys(POSTERS).filter(n => !['banner', 'pfp'].includes(n));
+window.NAMES = Object.keys(POSTERS).filter(n => !['banner', 'pfp', 'road_yt'].includes(n));
 </script></body></html>

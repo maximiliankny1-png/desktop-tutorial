@@ -151,7 +151,7 @@ function filmFinish(X, sh, t) {
 // ---- inside the bus
 function drawBusInt(c, sh, t) {
   const S = SC[sh.si], L = lineAt(S, t) || S.lines[sh.li], o = Object.assign({ t }, busOutside(S, t)), who = sh.who;
-  const p = who && BUS_IN[who] ? BUS_IN[who] : null; const cam = p ? { x: p[0] + 60, y: 880 - BUS_SEAT - (who === 'T' ? 120 : who === 'B' ? 250 : 380), z: who === 'B' ? 2.4 : 1.9 } : { x: 1000, y: 540, z: .95 };
+  const p = who && BUS_IN[who] ? BUS_IN[who] : null; const cam = p ? { x: p[0] + 60, y: 880 - BUS_SEAT - (who === 'B' ? 250 : 380), z: who === 'B' ? 2.4 : 1.9 } : { x: 1000, y: 540, z: .95 };
   window.CURCAM = { x: cam.x, y: cam.y, z: cam.z, cam: 'busint', set: 'busint' };
   SETS.busint.draw(c, t, cam, o);
   layer(c, cam, 1, () => { const G = 880 - BUS_SEAT;
