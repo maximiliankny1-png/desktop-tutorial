@@ -173,12 +173,12 @@ function brush(c, h, s, rot, lying) { if (!h) return; if (!lying && rot === 0) {
 
 // ===================================================================== CLOCK: anchored to what the narrator says
 const CLOCKS = {
-  ring: [[0, '19:41'], [1, '19:58'], [5, '20:35'], [12, '22:40'], [14, '0:00'], [26, '0:06'], [30, '0:20'], [36, '0:45'], [37, '5:47'], [38, '6:08'], [40, '6:15']],
+  ring: [[0, '19:41'], [1, '19:58'], [5, '20:35'], [12, '22:40'], [14, '23:59'], [14, '0:00', 'midnight'], [27, '0:12'], [30, '0:20'], [33, '0:31'], [39, '0:45'], [40, '5:43'], [40, '5:47', 'five'], [41, '6:04'], [44, '6:14']],
   road: [[0, '9:10'], [8, '9:55'], [13, '10:40'], [22, '11:52'], [25, '12:04']],
 };
 function clockText(S, t) {
   let m, day = S.day || 2; const A = CLOCKS[S.id];
-  if (A) { const pts = A.map(([i, s]) => [i < S.lines.length ? S.lines[i].start : S.start + S.dur, clockMin(s)]); for (let i = 1; i < pts.length; i++) if (pts[i][1] < pts[i - 1][1] - 600) pts[i][1] += 1440;
+  if (A) { const pts = A.map(([i, s, w]) => [i < S.lines.length ? (w ? ((S.lines[i].words || []).find(q => q.w.toLowerCase().startsWith(w)) || S.lines[i]).s || S.lines[i].start : S.lines[i].start) : S.start + S.dur, clockMin(s)]); for (let i = 1; i < pts.length; i++) if (pts[i][1] < pts[i - 1][1] - 600) pts[i][1] += 1440;
     let j = 0; while (j < pts.length - 1 && t >= pts[j + 1][0]) j++; const a = pts[j], b = pts[Math.min(j + 1, pts.length - 1)]; m = Math.round(b[0] > a[0] ? lerp(a[1], b[1], clamp((t - a[0]) / (b[0] - a[0]))) : a[1]); }
   else { const a = clockMin(S.clock[0]), b = clockMin(S.clock[1]); m = Math.round(lerp(a, b, clamp((t - S.start) / S.dur))); }
   if (m >= 1440) { m -= 1440; day += 1; } const h = Math.floor(m / 60) % 24, mm = m % 60, ap = h >= 12 ? 'PM' : 'AM'; return `DAY ${day} · ${((h + 11) % 12) + 1}:${String(mm).padStart(2, '0')} ${ap}`; }

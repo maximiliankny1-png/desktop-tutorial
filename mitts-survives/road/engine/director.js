@@ -11,7 +11,7 @@ const FORM = {
   stadium: { M: [700, 'stand'], T: [450, 'stand'], O: [960, 'stand'], B: [810, 'stand'], P: [1800, 'stand'] },
   gen: { M: [1050, 'stand'], P: [1350, 'stand'], B: [900, 'stand'], O: [650, 'stand'], T: [450, 'stand'] },
   road: {}, busint: {},
-  camp: { M: [560, 'sit', 1], B: [400, 'lie', 1], O: [1380, 'sit', -1], T: [1160, 'sit', -1] },
+  camp: { M: [2126, 'stand', -1], B: [2126, 'stand', -1], O: [2126, 'stand', -1], T: [2126, 'stand', -1] },
   bridge: { M: [700, 'stand'], T: [450, 'stand'], O: [960, 'stand'], B: [810, 'stand'] },
   rail: { M: [470, 'stand'], T: [1250, 'stand', -1], O: [800, 'sit'], B: [1340, 'stand'] },
   sea: { M: [480, 'stand'], T: [230, 'stand'], O: [740, 'stand'], B: [590, 'stand'] },

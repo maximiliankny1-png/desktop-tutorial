@@ -15,7 +15,8 @@ function yellowBus(c, x, G, o = {}) {
   c.fillStyle = 'rgba(255,255,255,.2)'; rr(c, 40, y0 + 40, 1780, 16, 8); c.fill(); c.fillStyle = mix('#e8a81e', '#4a3e2a', night * .7); c.fillRect(1950, y0 + 336, 160, 10);
   // rub rails, skirt, lettering, roof lights
   c.fillStyle = K; c.fillRect(0, y0 + 300, 1890, 12); c.fillRect(0, y0 + 470, 2180, 10); c.fillRect(0, BOT - 64, 2180, 14); c.fillStyle = Y2; c.fillRect(0, BOT - 50, 2180, 50);
-  c.fillStyle = mix('#1c1c22', '#0e0e12', night); c.font = '800 46px Poppins'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('SCHOOL  BUS', 900, y0 + 76); c.font = '700 30px Poppins'; c.fillText('HAVEN  9', 1770, y0 + 402);
+  const txt = (s, tx, ty) => { if (o.fl) { c.save(); c.translate(tx, ty); c.scale(-1, 1); c.fillText(s, 0, 0); c.restore(); } else c.fillText(s, tx, ty); };
+  c.fillStyle = mix('#1c1c22', '#0e0e12', night); c.font = '800 46px Poppins'; c.textAlign = 'center'; c.textBaseline = 'middle'; txt('SCHOOL  BUS', 900, y0 + 76); c.font = '700 30px Poppins'; txt('HAVEN  9', 1770, y0 + 402);
   for (const [lx, col] of [[40, '#d6403f'], [100, '#f2a33a'], [1780, '#f2a33a'], [1840, '#d6403f']]) { rr(c, lx - 18, y0 + 14, 36, 26, 8); fl(c, col); }
   // rust + painted flowers on the lower panel
   const R = rng(9); for (let i = 0; i < 7; i++) { ell(c, 80 + R() * 1500, y0 + 360 + R() * 200, 26 + R() * 40, 12 + R() * 16, R()); c.fillStyle = `rgba(150,72,30,${.3 + R() * .3})`; c.fill(); }

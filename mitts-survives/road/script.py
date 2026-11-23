@@ -174,12 +174,12 @@ scene("station", "station", "Marrow Creek", ("12:20", "13:05"), "tense", [
 
 # ---------------------------------------------------------------- 4. THE RING OF LIGHT (night in a field)
 scene("ring", "camp", "The ring of light", ("19:40", "21:10"), "warm", [
-    L("N", "By sunset, they've driven four hundred kilometres. Mrs. Okafor's hands are shaking on the wheel.", "calm", cam="wide", bus=True, set2="road"),
-    L("N", "The rule is daylight only. So when the sun touches the hills, they pull off into an open field, far from any building, far from any shadow.", "calm", cam="wide", set2="camp"),
+    L("N", "By sunset, they've driven four hundred kilometres. Mrs. Okafor's hands are shaking on the wheel.", "calm", cam="wide", bus=True, set2="road", cut="0.55:busint O"),
+    L("N", "The rule is daylight only. So when the sun touches the hills, they pull off into an open field, far from any building, far from any shadow.", "calm", cam="wide", set2="camp", act="O:walk 1480 +4.1; T:walk 1130 +4.5; M:walk 520 +4.9; B:walk 380 +5.2"),
     L("O", "A circle of light. Like Haven. Every lamp we have, every torch, and the headlights.", "calm", cam="close O"),
-    L("N", "They make a ring. Six camping lanterns, two flashlights, the bus headlights on low, and Theo's little fire right in the middle.", "warm", cam="wide", card="ring"),
+    L("N", "They make a ring. Six camping lanterns, two flashlights, the bus headlights on low, and Theo's little fire right in the middle.", "warm", cam="wide", card="ring", act="T:walk 990; T:crouch +0.7; M:walk 330; M:crouch +0.9"),
     L("N", "Mrs. Okafor parks the bus facing the road. If you ever have to leave in a hurry, you never want to be reversing.", "calm", cam="wide", card="park"),
-    L("N", "They eat cold beans out of the can. Biscuit gets the last sausage, and falls asleep with his crown over one eye.", "warm", cam="close B"),
+    L("N", "They eat cold beans out of the can. Biscuit gets the last sausage, and falls asleep with his crown over one eye.", "warm", cam="wide", cut="0.6:close B", act="M:walk 520; M:sit +0.6; T:walk 1130; T:face -1 +0.4; T:sit +0.5; O:sit; B:face 1; B:lie +0.3"),
     L("M", "Mrs. Okafor, why did you really come? You could have stayed in Haven.", "calm", cam="two O"),
     L("O", "Because you're a terrible driver, Mitts.", "glad", cam="close O"),
     L("O", "And because your grandmother made me promise. The winter before the bomb. She said, if anything ever happens, you find my boy. You keep him warm.", "warm", cam="close O"),
@@ -192,7 +192,7 @@ scene("ring", "camp", "The ring of light", ("19:40", "21:10"), "warm", [
     L("N", "Static. A low hum. And then, very softly...", "ominous", cam="insert radio2"),
     L("X", "Mitts. Mitts. We remember you, Mitts.", "whisper", cam="insert radio2"),
     L("M", "Turn it off. Turn it off.", "whisper", cam="close M"),
-    L("N", "Theo reaches for the knob. And stops.", "tense", cam="close T"),
+    L("N", "Theo reaches for the knob. And stops.", "tense", cam="insert radio2", cut="0.6:close T"),
     L("T", "Mitts. Listen. It isn't coming from the speaker.", "whisper", cam="close T"),
     L("N", "The whisper isn't in the radio. It's out there. In the dark field, all around them, just past the edge of the lanterns.", "ominous", cam="wide"),
     L("N", "Hundreds of them. Standing in the grass, in a perfect ring, exactly where the light runs out.", "ominous", cam="reveal"),
@@ -205,21 +205,21 @@ scene("ring", "camp", "The ring of light", ("19:40", "21:10"), "warm", [
     L("O", "How many hours until sunrise?", "tense", cam="close O"),
     L("M", "Six. Six hours.", "panic", cam="close M"),
     L("N", "The ring of light shrinks. And the ring of Pale steps forward with it.", "panic", cam="wide"),
-    L("O", "Everybody. Into the bus. Headlights on full.", "panic", cam="close O", act="M:run 1850; T:run 1780; O:walk 1900; B:run 1880"),
-    L("N", "They pile into the bus. Mrs. Okafor turns the key. The headlights blaze out across the field, and the Pale step back. But only at the front.", "panic", cam="wide", fx="lights", hide="M T O B"),
-    L("N", "Behind the bus, where no light reaches, something knocks on the back door. Gently. Politely.", "ominous", cam="at 1900 600 1.0", hide="M T O B"),
+    L("O", "Everybody. Into the bus. Headlights on full.", "panic", cam="close O", act="M:run 2126; T:run 2126 +0.2; O:walk 2126 +0.1; B:run 2126 +0.3"),
+    L("N", "They pile into the bus. Mrs. Okafor turns the key. The headlights blaze out across the field, and the Pale step back. But only at the front.", "panic", cam="wide", fx="lights", cut="0.28:busint O; 0.6:wide"),
+    L("N", "Behind the bus, where no light reaches, something knocks on the back door. Gently. Politely.", "ominous", cam="at 3500 600 .95"),
     L("X", "Mitts. Let us in. It's cold out here.", "whisper", cam="busint M"),
     L("M", "Okay. Okay okay okay. Think, Mitts.", "tense", cam="busint M"),
     L("M", "Mrs. Okafor, how bright do the brake lights get?", "tense", cam="busint M"),
     L("O", "Only as bright as you press the brake.", "tense", cam="busint O"),
     L("M", "Then press the brake. All night.", "tense", cam="busint M"),
-    L("N", "Mrs. Okafor stands on the brake pedal for six hours. The back of the bus glows red. And the knocking stops.", "tense", cam="at 1900 600 1.0", hide="M T O B", fx="brake"),
+    L("N", "Mrs. Okafor stands on the brake pedal for six hours. The back of the bus glows red. And the knocking stops.", "tense", cam="at 3500 600 .95", fx="brake"),
     L("N", "Nobody sleeps. Biscuit's crown falls off. And at five forty seven, the sky goes grey.", "calm", cam="busint"),
     L("N", "The sun comes up. The field is empty. Just flattened grass, in a perfect ring, all the way around the bus.", "glad", cam="wide", fx="dawn"),
     L("O", "My leg has never been so tired in my life.", "weak", cam="busint O"),
     L("M", "You saved us. With a brake pedal.", "glad", cam="busint M"),
     L("O", "Thirty one years on the number nine, dear. You learn to stand on things.", "warm", cam="busint O"),
-], cast={"M": (560, "sit", 1), "B": (400, "lie", 1), "O": (1380, "sit", -1), "T": (1160, "sit", -1)}, day=3)
+], cast={"M": (2126, "stand"), "B": (2126, "stand"), "O": (2126, "stand"), "T": (2126, "stand")}, day=3)
 
 # ---------------------------------------------------------------- 5. THE BRIDGE
 scene("bridge", "bridge", "The bridge", ("8:30", "11:40"), "tense", [

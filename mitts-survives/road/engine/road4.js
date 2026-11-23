@@ -113,7 +113,7 @@ function drawBusInt(c, sh, t) {
     for (const id of ['T', 'B', 'M', 'O']) { const x = BUSIN[id], talk = L && SPEAKER[L.w] === id ? talkAt(L, t) : 0;
       if (id === 'B') { if (S.id === 'ring' && !crownAt(S, t) && false) continue; biscuit(c, { x, y: G - 200, s: SZ.B, t, pose: S.id === 'ring' ? 'lie' : 'sit', flip: 1, crown: crownAt(S, t), wag: 10 }); continue; }
       const q = { id, x, y: G, s: SZ[id], pose: 'sit', flip: 1 }, face = faceFor(S, L, q, t);
-      const ho = id === 'O' ? { reach: rim(-.55 + steer), reachB: rim(.45 + steer) } : id === 'M' && o.map ? { reach: [x + 150, G - 360], reachB: [x + 100, G - 350] } : {};
+      const ho = id === 'O' ? { reach: o.key ? [1990, G - 262 + Math.sin(t * 9) * 3] : rim(-.55 + steer), reachB: rim(.45 + steer) } : id === 'M' && o.map ? { reach: [x + 150, G - 360], reachB: [x + 100, G - 350] } : {};
       human(c, Object.assign({ kind: KIND[id], id, x, y: G, s: SZ[id], t, pose: 'sit', seat: 200 / SZ[id], flip: 1, talk, face, pack: false, cane: false, torn: id === 'O' }, ho));
       if (id === 'M' && o.map) { c.save(); c.translate(x + 132, G - 386); c.rotate(-.12); rr(c, -70, -50, 150, 104, 4); fl(c, '#efe5cf'); c.strokeStyle = '#c9b88f'; c.lineWidth = 3; for (let k = 1; k < 3; k++) { c.beginPath(); c.moveTo(-70 + k * 50, -50); c.lineTo(-70 + k * 50, 54); c.stroke(); } cap(c, -50, 20, 40, -20, 5, '#e8483f'); c.restore(); circ(c, x + 150, G - 360, .045 * SZ.M); fl(c, LOOKS.mitts.hand); }
     }

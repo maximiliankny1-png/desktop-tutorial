@@ -11428,24 +11428,20 @@
    "mood": "warm",
    "cast": {
     "M": [
-     560,
-     "sit",
-     1
+     2126,
+     "stand"
     ],
     "B": [
-     400,
-     "lie",
-     1
+     2126,
+     "stand"
     ],
     "O": [
-     1380,
-     "sit",
-     -1
+     2126,
+     "stand"
     ],
     "T": [
-     1160,
-     "sit",
-     -1
+     2126,
+     "stand"
     ]
    },
    "start": 647.036,
@@ -11458,6 +11454,7 @@
      "cam": "wide",
      "bus": true,
      "set2": "road",
+     "cut": "0.55:busint O",
      "idx": 0,
      "wav": "vo/3b233415859c.wav",
      "start": 647.586,
@@ -11546,6 +11543,7 @@
      "mood": "calm",
      "cam": "wide",
      "set2": "camp",
+     "act": "O:walk 1480 +4.1; T:walk 1130 +4.5; M:walk 520 +4.9; B:walk 380 +5.2",
      "idx": 1,
      "wav": "vo/680bf0ba3462.wav",
      "start": 653.816,
@@ -11781,6 +11779,7 @@
      "mood": "warm",
      "cam": "wide",
      "card": "ring",
+     "act": "T:walk 990; T:crouch +0.7; M:walk 330; M:crouch +0.9",
      "idx": 3,
      "wav": "vo/ab1effa8406a.wav",
      "start": 667.547,
@@ -12030,7 +12029,9 @@
      "w": "N",
      "t": "They eat cold beans out of the can. Biscuit gets the last sausage, and falls asleep with his crown over one eye.",
      "mood": "warm",
-     "cam": "close B",
+     "cam": "wide",
+     "cut": "0.6:close B",
+     "act": "M:walk 520; M:sit +0.6; T:walk 1130; T:face -1 +0.4; T:sit +0.5; O:sit; B:face 1; B:lie +0.3",
      "idx": 5,
      "wav": "vo/28420d011f48.wav",
      "start": 683.11,
@@ -12947,7 +12948,8 @@
      "w": "N",
      "t": "Theo reaches for the knob. And stops.",
      "mood": "tense",
-     "cam": "close T",
+     "cam": "insert radio2",
+     "cut": "0.6:close T",
      "idx": 18,
      "wav": "vo/12940876385d.wav",
      "start": 736.491,
@@ -13785,7 +13787,7 @@
      "t": "Everybody. Into the bus. Headlights on full.",
      "mood": "panic",
      "cam": "close O",
-     "act": "M:run 1850; T:run 1780; O:walk 1900; B:run 1880",
+     "act": "M:run 2126; T:run 2126 +0.2; O:walk 2126 +0.1; B:run 2126 +0.3",
      "idx": 31,
      "wav": "vo/6a573fb72420.wav",
      "start": 784.659,
@@ -13834,7 +13836,7 @@
      "mood": "panic",
      "cam": "wide",
      "fx": "lights",
-     "hide": "M T O B",
+     "cut": "0.28:busint O; 0.6:wide",
      "idx": 32,
      "wav": "vo/584e370b6813.wav",
      "start": 787.648,
@@ -13981,8 +13983,7 @@
      "w": "N",
      "t": "Behind the bus, where no light reaches, something knocks on the back door. Gently. Politely.",
      "mood": "ominous",
-     "cam": "at 1900 600 1.0",
-     "hide": "M T O B",
+     "cam": "at 3500 600 .95",
      "idx": 33,
      "wav": "vo/e5717ef899cd.wav",
      "start": 795.82,
@@ -14314,8 +14315,7 @@
      "w": "N",
      "t": "Mrs. Okafor stands on the brake pedal for six hours. The back of the bus glows red. And the knocking stops.",
      "mood": "tense",
-     "cam": "at 1900 600 1.0",
-     "hide": "M T O B",
+     "cam": "at 3500 600 .95",
      "fx": "brake",
      "idx": 39,
      "wav": "vo/400fe83e475b.wav",
