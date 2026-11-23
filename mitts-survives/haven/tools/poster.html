@@ -2,7 +2,7 @@
 @font-face{font-family:Anton;src:url(fonts/Anton.woff2)}
 @font-face{font-family:Poppins;font-weight:700;src:url(../../dead-city/source/engine/fonts/Poppins-Bold.ttf)}
 body{margin:0;background:#000}</style></head><body><canvas id="c"></canvas>
-<script src="../engine/core.js"></script><script src="../../road/engine/cast.js"></script><script src="../../road/engine/sets_a.js"></script><script src="../../road/engine/sets_b.js"></script><script src="../../road/engine/sets_c.js"></script>
+<script src="../engine/core.js"></script><script src="../../road/engine/cast.js"></script><script src="../../road/engine/sets_a.js"></script><script src="../../road/engine/sets_b.js"></script><script src="../../road/engine/sets_c.js"></script><script src="../../road/engine/bus.js"></script>
 <script>
 // Illustrated thumbnails ("comic poster" style): painted sky + ruins, thick ink outlines on everything, big condensed yellow headline.
 // window.poster(name) -> PNG dataURL. Landscape posters are 2560x1440, vertical covers 1440x2560 (logical 1920x1080 / 1080x1920, K = 4/3).
@@ -392,7 +392,7 @@ POSTERS.road_yt = { w: 1920, h: 1080, draw() {
   rubble(40, 1060, 600, 7); rubble(1400, 1070, 520, 8);
   // the Pale running after the bus, out of the dark on the left
   fig(all([[60, 900, 290], [180, 930, 330], [300, 905, 280], [-40, 945, 350], [420, 925, 300]].map(([x, y, sz], i) => P('pale', { x, y, s: sz, pose: 'run', flip: 1, seed: i, ph: i * 1.3, face: { eye: 'half', mouth: 'open', look: [1, 0] } }))), { out: 4, sd: 8, rd: 3 });
-  fig(cx => yellowBus(cx, 560, 930, { k: .55, t: 1, dist: 400, head: 1, crowd: [{ x: 1700, kind: 'O' }, { x: 1440, kind: 'M' }, { x: 1180, kind: 'B' }, { x: 380, kind: 'T' }] }), { out: 6, sd: 10, rd: 3, shadow: false });
+  fig(cx => yellowBus(cx, 560, 930, { k: .55, t: 1, dist: 400, head: 1, crowd: [{ x: 1700, kind: 'O' }, { x: 380, kind: 'T' }] }), { out: 6, sd: 10, rd: 3, shadow: false });
   fig(all([M({ x: 1720, y: 1150, s: 680, face: { eye: 'wide', raise: .8, tilt: -.6, mouth: 'open', look: [-1, 0] }, flip: -1 }), D({ x: 1440, y: 1075, s: 270, pose: 'growl', flip: -1, crown: true })]), { out: 7 });
   finish(.12); topShade(240, .5); headline(["DON'T STOP THE BUS!"], 165, 150); vignette(.35); } };
 // rendered at 2x the output size, then scaled down with high-quality filtering (smooth outlines, no jaggies)

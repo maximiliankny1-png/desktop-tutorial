@@ -163,6 +163,11 @@ for sc in TL["scenes"]:
         if "turns the key" in tx or "slams the bus into gear" in tx: put(mix_sfx, word_t(l, "key|gear"), (sine(48, 2.5) + .5 * sine(96, 2.5) + lp(noise(2.5), 700) * .5) * swell(2.5, .25), .45)
         if "bolt snaps" in tx: put(mix_sfx, word_t(l, "snaps"), clang(1.2), .7); put(mix_sfx, word_t(l, "scream"), squeak(.9) + hp(noise(.9), 1800) * env(.9, .01, .3) * .3, .6)
         if "pump handle" in tx or "up, down" in tx: [put(mix_sfx, l["start"] + k * .9, squeak(.3), .12) for k in range(int((l["end"] - l["start"]) / .9))]
+# ------------------------------------------------------------------ the crowd in the dark east stand (cold open): children crying, parents hushing, shouts for a torch
+_cp = os.path.join(HERE, "sfx", "crowd.wav")
+if os.path.exists(_cp):
+    _cold = next(sc for sc in TL["scenes"] if sc["id"] == "cold"); _l = next(l for l in _cold["lines"] if "children crying" in l["t"]); _y, _sr = sf.read(_cp)
+    _y = _y * np.minimum(1, np.minimum(np.arange(len(_y)) / SR / 1.0, (len(_y) / SR - np.arange(len(_y)) / SR) / 2.0)); put(mix_amb, _l["start"] - .8, _y, .62)
 # ------------------------------------------------------------------ cold-open sting on frame one
 put(mix_sfx, 0.0, thump(40, 2.2, .7), 1.0); put(mix_sfx, 0.0, whoosh(1.4, 4000, 150), .35)
 tl_ = next(sc for sc in TL["scenes"] if sc["id"] == "title"); put(mix_sfx, tl_["start"] - 3.0, whoosh(3.0, 250, 5800), .45); put(mix_sfx, tl_["start"] + .15, thump(46, 1.6, .5), .9)

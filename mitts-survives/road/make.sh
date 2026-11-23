@@ -4,6 +4,7 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; cd "$HERE"; OUT="$(realpath -m "$1")"; CH=2400
 python3 timeline.py
+python3 crowd.py
 node render.js events > events.json
 python3 sound.py audio.wav events.json
 TOTAL=$(python3 -c "import json;print(round(json.load(open('timeline.json'))['total']*30))")

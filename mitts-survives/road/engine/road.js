@@ -166,7 +166,7 @@ function drawBusInt(c, sh, t) {
 function drawSpecial(c, sh, t) {
   const S = SC[sh.si], lt = t - S.start;
   if (sh.special === 'title') {
-    SETS.road.draw(c, t, { x: 1290 + lt * 30, y: 600, z: .56 }, { tod: 'dusk', variant: 'mountain', dist: lt * 1200, speed: 1, head: 1, t, sunX: 1300, sunY: 560 }); c.fillStyle = 'rgba(8,10,22,.55)'; c.fillRect(0, 0, W, H); glow(c, 960, 600, 900, GL_AMBER, .3 * Math.min(1, lt / .5));
+    SETS.road.draw(c, t, { x: 2750 + lt * 30, y: 150, z: .46 }, { tod: 'dusk', variant: 'mountain', dist: lt * 1200, speed: 1, head: 1, t, sunX: 1300, sunY: 560 }); c.fillStyle = 'rgba(8,10,22,.66)'; c.fillRect(0, 0, W, H); glow(c, 960, 600, 900, GL_AMBER, .3 * Math.min(1, lt / .5));
     c.save(); c.globalAlpha = clamp(lt / .3); label(c, 'MITTS SURVIVES', 960, 360, 54, '#e8483f', 'center'); c.restore();
     const k = bo((lt - .15) / .4); c.save(); c.translate(960, 540); c.scale(k, k); label(c, 'THE ROAD', 0, -60, 200, '#fff', 'center'); label(c, 'TO THE SEA', 0, 120, 140, '#f2c230', 'center'); c.restore();
     c.save(); c.globalAlpha = clamp((lt - .8) / .4); rr(c, 760, 760, 400, 90, 45); fl(c, 'rgba(10,12,24,.8)'); label(c, '1,100 KM', 960, 807, 56, '#f2b14a', 'center'); c.restore(); return;
