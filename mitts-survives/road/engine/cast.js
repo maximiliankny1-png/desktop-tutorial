@@ -6,6 +6,7 @@ const LOOKS = {
   theo: { skin: '#eee3d0', skin2: '#cfc3ae', top: '#737982', top2: '#5d626a', leg: '#5a4a3c', leg2: '#493c31', shoe: '#2b2a2e', hand: '#eee3d0' },
   okafor: { skin: '#f6f1e7', skin2: '#d6cfc0', top: '#8d3a4c', top2: '#722e3d', leg: '#3a3a4a', leg2: '#2c2c38', shoe: '#2a2a30', hand: '#f6f1e7' },
   pell: { skin: '#e3bd98', skin2: '#c49a74', top: '#2f9a94', top2: '#237c77', leg: '#2f9a94', leg2: '#237c77', shoe: '#f2f2f2', hand: '#e3bd98' },
+  marlow: { skin: '#ecd3b6', skin2: '#cfb091', top: '#3f5f7f', top2: '#33506c', leg: '#3f5f7f', leg2: '#33506c', shoe: '#3a2e28', hand: '#f4f2ea' },
   pale: { skin: '#aab6a0', skin2: '#8f9c86', top: '#58524e', top2: '#463f3b', leg: '#3a3a40', leg2: '#2c2c32', shoe: '#8f9886', hand: '#aab6a0' },
 };
 const PALE_CLOTH = [['#58524e', '#463f3b'], ['#4c566a', '#3b4455'], ['#6a5a4c', '#54473b'], ['#4a5a50', '#3a473f'], ['#6a4c58', '#553b46']];
@@ -121,6 +122,9 @@ function human(c, o) {
       c.beginPath(); c.moveTo(-.14, -.15); c.quadraticCurveTo(-.22, -.17, -.25, -.11); c.quadraticCurveTo(-.2, -.13, -.16, -.11); c.closePath(); c.fill();
       c.beginPath(); c.moveTo(-.17, -.08); c.quadraticCurveTo(-.24, -.07, -.255, -.02); c.quadraticCurveTo(-.21, -.05, -.17, -.03); c.closePath(); c.fill();
       c.fillStyle = 'rgba(255,255,255,.09)'; ell(c, .0, -.17, .08, .018, -.15); c.fill(); }
+    if (K === 'marlow') { // yellow hard hat with a brim, grey sideburn, a smear of white paint on the cheek
+      c.fillStyle = '#e8b830'; c.beginPath(); c.arc(0, -.06, .185, Math.PI * 1.05, Math.PI * 1.95); c.closePath(); c.fill(); rr(c, -.2, -.085, .42, .04, .02); fl(c, '#d6a420'); c.fillStyle = 'rgba(255,255,255,.35)'; ell(c, -.04, -.17, .07, .016, -.2); c.fill();
+      c.fillStyle = '#9a9aa0'; rr(c, -.165, -.05, .045, .1, .02); c.fill(); c.fillStyle = 'rgba(255,255,255,.8)'; ell(c, .05, .06, .03, .012, .4); c.fill(); }
     if (K === 'okafor') { circ(c, -.12, -.17, .075); fl(c, '#b9b8bf'); c.save(); circ(c, 0, 0, hr); c.clip(); c.fillStyle = '#c9c8d0'; c.fillRect(-.2, -.2, .4, .1); c.restore(); }
     if (K === 'pell') { // a glossy dark chin-length bob, side part, fringe swept across the forehead; headset over it
       c.fillStyle = '#231a22'; c.beginPath(); c.moveTo(.13, -.12); c.quadraticCurveTo(.05, -.215, -.08, -.19); c.quadraticCurveTo(-.215, -.14, -.205, .02); c.quadraticCurveTo(-.2, .12, -.15, .175);
@@ -178,6 +182,7 @@ function biscuit(c, o) {
     if (growl) { cap(c, .14, .1, .22, .095, .014, '#fff'); c.strokeStyle = '#3a2a24'; c.lineWidth = .012; c.beginPath(); c.moveTo(.12, .12); c.lineTo(.25, .11); c.stroke(); }
     else { c.strokeStyle = '#5a3a28'; c.lineWidth = .012; c.lineCap = 'round'; c.beginPath(); c.moveTo(.13, .11); c.quadraticCurveTo(.18, .14, .23, .11); c.stroke(); }
     c.save(); c.translate(-.07, -.15); c.rotate(earSw); c.translate(.07, .15); c.beginPath(); c.moveTo(-.07, -.15); c.quadraticCurveTo(-.2, -.15, -.19, .05); c.quadraticCurveTo(-.17, .14, -.1, .1); c.quadraticCurveTo(-.06, -.02, -.02, -.12); c.closePath(); fl(c, B2); c.restore();   // floppy ear (swings with the step)
+    if (o.crown) { c.save(); c.translate(-.03, -.17); c.rotate(-.18); poly(c, [[-.13, .02], [-.13, -.07], [-.08, -.02], [-.03, -.11], [.02, -.02], [.07, -.1], [.11, -.02], [.13, -.07], [.13, .02]], '#f2c230'); c.fillStyle = '#d6403f'; circ(c, -.03, -.035, .018); c.fill(); c.fillStyle = '#3f8fd6'; circ(c, .07, -.035, .016); c.fill(); c.restore(); }
     c.restore();
   };
   // the collar sits on the neck: the neck is a thick stroke from the chest to the head, the collar band is exactly the neck's width and perpendicular to it,

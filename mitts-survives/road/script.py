@@ -12,8 +12,8 @@ def L(w, t, mood="calm", **kw): return dict(w=w, t=t, mood=mood, **kw)
 
 # ---------------------------------------------------------------- COLD OPEN: the blackout, straight from the Haven cliffhanger
 scene("cold", "radioroom", "Lights out", ("23:11", "23:13"), "ominous", [
-    L("N", "Darkness. Total, perfect darkness. Four hundred people in a stadium, and ten thousand of the Pale outside it.", "ominous", cam="med", fx="hit"),
-    L("M", "Biscuit. Stay close.", "whisper", cam="close M"),
+    L("N", "Darkness. Total, perfect darkness. Four hundred people in a stadium, and ten thousand of the Pale outside it.", "ominous", cam="at 1500 760 1.05", set2="stadium", hide="M P B O T", fx="hit"),
+    L("M", "Biscuit. Stay close.", "whisper", cam="close M", set2="radioroom"),
     L("N", "A flashlight clicks on. Pell's hand is shaking so badly that the beam won't stay still.", "tense", cam="two P"),
     L("P", "Somebody turned off the generator. Somebody inside these walls.", "panic", cam="close P"),
     L("T", "The voice on the radio knew. It knew this was going to happen.", "whisper", cam="close T"),
@@ -26,7 +26,7 @@ scene("title", "title", "Title", ("23:13", "23:13"), "ominous", [], hold=3.2, da
 
 # ---------------------------------------------------------------- 1. THE DARK (generator room, then the pitch)
 scene("dark", "gen", "The dark", ("23:14", "23:31"), "panic", [
-    L("N", "Down the stairs, through the concrete tunnel, the beam swinging over pipes, and cables, and nothing at all.", "tense", cam="follow M", act="M:run 560; P:run 1000; B:run 440; O:walk 1250; T:walk 1450"),
+    L("N", "Down the stairs, through the concrete tunnel, the beam swinging over pipes, and cables, and nothing at all.", "tense", cam="follow M", act="M:run 1050; P:run 1350; B:run 900; O:walk 650; T:walk 450"),
     L("N", "Above them, through the walls, a sound begins. Not footsteps. Fingers. Thousands of fingers, on the outside of the stadium.", "ominous", cam="wide"),
     L("M", "How long until they get in?", "panic", cam="close M"),
     L("P", "The buses will hold. The wire will hold. For a while.", "tense", cam="close P"),
@@ -92,7 +92,7 @@ scene("deal", "infirmary", "The deal", ("7:02", "7:40"), "calm", [
     L("T", "Exactly. I owe the world a lot of walking.", "glad", cam="close T"),
     L("N", "Pell looks at Theo for a moment too long. As if she's seen his face somewhere before. Then she looks away.", "ominous", cam="close P"),
     L("P", "Come with me. I have something for you.", "calm", cam="two P"),
-], cast={"M": (820, "stand"), "T": (1610, "lie"), "B": (720, "stand"), "O": (1180, "stand", -1), "P": (1450, "stand", -1)}, day=3)
+], cast={"M": (820, "stand"), "T": (1610, "lie"), "B": (720, "stand"), "O": (1180, "stand", -1), "P": (2050, "stand", -1)}, day=3)
 
 scene("bus", "stadium", "Old yellow", ("7:45", "8:20"), "warm", [
     L("N", "Out in the car park behind the wall, Pell pulls a tarp off something big, and yellow.", "calm", cam="wide", act="M:walk 760; T:walk 510; O:walk 1020; B:walk 870"),
@@ -104,10 +104,10 @@ scene("bus", "stadium", "Old yellow", ("7:45", "8:20"), "warm", [
     L("P", "Daylight only. Lights on, all night. And whatever that radio says to you... don't answer it.", "tense", cam="close P"),
     L("M", "We'll come back. With a ship.", "warm", cam="close M"),
     L("P", "I know you will. I've already painted your numbers.", "warm", cam="close P"),
-    L("N", "High in the east stand, behind a locked window, Marlow watches them load the bus. He knocks on the glass, and holds up a sheet of paper.", "calm", cam="at 2150 420 1.2"),
+    L("N", "High in the east stand, behind a locked window, Marlow watches them load the bus. He knocks on the glass, and holds up a sheet of paper.", "calm", cam="at 4150 420 1.2"),
     L("N", "Five words, in white paint. Turn the radio off. Please.", "ominous", cam="insert note"),
     L("M", "We will. We promise.", "calm", cam="close M"),
-    L("N", "The gate grinds open. And the yellow bus rolls out into the empty city, heading west, toward the sea.", "warm", cam="wide", fx="lights"),
+    L("N", "The gate grinds open. And the yellow bus rolls out into the empty city, heading west, toward the sea.", "warm", cam="wide", fx="lights", hide="M T O B"),
     L("-", "", "warm", cam="wide", hold=2.0),
 ], cast={"M": (480, "stand"), "T": (230, "stand"), "O": (740, "stand"), "B": (590, "stand"), "P": (1300, "stand", -1)}, day=3, tod="day")
 
@@ -205,21 +205,21 @@ scene("ring", "camp", "The ring of light", ("19:40", "21:10"), "warm", [
     L("O", "How many hours until sunrise?", "tense", cam="close O"),
     L("M", "Six. Six hours.", "panic", cam="close M"),
     L("N", "The ring of light shrinks. And the ring of Pale steps forward with it.", "panic", cam="wide"),
-    L("O", "Everybody. Into the bus. Headlights on full.", "panic", cam="close O", act="M:run 1500; T:run 1450; O:walk 1560; B:run 1520"),
-    L("N", "They pile into the bus. Mrs. Okafor turns the key. The headlights blaze out across the field, and the Pale step back. But only at the front.", "panic", cam="wide", fx="lights"),
-    L("N", "Behind the bus, where no light reaches, something knocks on the back door. Gently. Politely.", "ominous", cam="at 1100 600 1.0", hide="M T O B"),
+    L("O", "Everybody. Into the bus. Headlights on full.", "panic", cam="close O", act="M:run 1850; T:run 1780; O:walk 1900; B:run 1880"),
+    L("N", "They pile into the bus. Mrs. Okafor turns the key. The headlights blaze out across the field, and the Pale step back. But only at the front.", "panic", cam="wide", fx="lights", hide="M T O B"),
+    L("N", "Behind the bus, where no light reaches, something knocks on the back door. Gently. Politely.", "ominous", cam="at 1900 600 1.0", hide="M T O B"),
     L("X", "Mitts. Let us in. It's cold out here.", "whisper", cam="busint M"),
     L("M", "Okay. Okay okay okay. Think, Mitts.", "tense", cam="busint M"),
     L("M", "Mrs. Okafor, how bright do the brake lights get?", "tense", cam="busint M"),
     L("O", "Only as bright as you press the brake.", "tense", cam="busint O"),
     L("M", "Then press the brake. All night.", "tense", cam="busint M"),
-    L("N", "Mrs. Okafor stands on the brake pedal for six hours. The back of the bus glows red. And the knocking stops.", "tense", cam="at 1100 600 1.0", hide="M T O B", fx="brake"),
+    L("N", "Mrs. Okafor stands on the brake pedal for six hours. The back of the bus glows red. And the knocking stops.", "tense", cam="at 1900 600 1.0", hide="M T O B", fx="brake"),
     L("N", "Nobody sleeps. Biscuit's crown falls off. And at five forty seven, the sky goes grey.", "calm", cam="busint"),
     L("N", "The sun comes up. The field is empty. Just flattened grass, in a perfect ring, all the way around the bus.", "glad", cam="wide", fx="dawn"),
     L("O", "My leg has never been so tired in my life.", "weak", cam="busint O"),
     L("M", "You saved us. With a brake pedal.", "glad", cam="busint M"),
     L("O", "Thirty one years on the number nine, dear. You learn to stand on things.", "warm", cam="busint O"),
-], cast={"M": (700, "sit", 1), "B": (520, "lie", 1), "O": (1080, "sit", -1), "T": (880, "sit", -1)}, day=3)
+], cast={"M": (560, "sit", 1), "B": (400, "lie", 1), "O": (1380, "sit", -1), "T": (1160, "sit", -1)}, day=3)
 
 # ---------------------------------------------------------------- 5. THE BRIDGE
 scene("bridge", "bridge", "The bridge", ("8:30", "11:40"), "tense", [
@@ -273,12 +273,12 @@ scene("rails", "rail", "The rails", ("13:10", "18:40"), "warm", [
     L("O", "You two will make an old woman cry on a railway. Pump, please.", "glad", cam="close O"),
     L("N", "The forest ends. Golden fields. Telegraph poles ticking past. And the air starts to change.", "calm", cam="wide"),
     L("-", "", "warm", cam="wide", hold=2.0),
-], cast={}, day=4, rail=True)
+], cast={"M": (470, "stand"), "T": (1250, "stand", -1), "O": (800, "sit"), "B": (1340, "stand")}, day=4, rail=True)
 
 # ---------------------------------------------------------------- 6. THE SEA
 scene("sea", "sea", "The sea", ("18:50", "19:42"), "ominous", [
     L("N", "By sunset, they can smell salt.", "calm", cam="wide", set2="rail"),
-    L("N", "The railway ends on a hill above the coast. And there, at last, after eleven hundred kilometres... the sea.", "warm", cam="wide", act="M:walk 900; T:walk 650; O:walk 1160; B:walk 1010"),
+    L("N", "The railway ends on a hill above the coast. And there, at last, after eleven hundred kilometres... the sea.", "warm", cam="wide", set2="sea", act="M:walk 900; T:walk 650; O:walk 1160; B:walk 1010"),
     L("N", "Grey, and enormous, and moving. And in the harbour below: ships. Three big grey ships, with lights on their masts.", "warm", cam="reveal"),
     L("M", "They're real. They're actually real.", "glad", cam="close M"),
     L("T", "We made it. Mitts, we made it.", "glad", cam="close T"),

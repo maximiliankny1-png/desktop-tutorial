@@ -9,7 +9,7 @@ VO = os.path.join(HERE, "vo")
 EST = "--est" in sys.argv
 def key(l): return hashlib.md5(f'{l["w"]}|{l["t"]}|{l["mood"]}'.encode()).hexdigest()[:12]
 wj = os.path.join(VO, "words.json"); WORDS = json.load(open(wj)) if os.path.exists(wj) and not EST else {}
-GAP = {"N": .30, "M": .28, "T": .30, "O": .28, "P": .28, "R": .28, "H": .3, "X": .5}
+GAP = {"N": .30, "M": .28, "T": .30, "O": .28, "P": .28, "R": .28, "H": .3, "X": .5, "K": .3}
 t = 0.0; scenes = []; voiced = missing = 0
 for sc in script.S:
     start = t; cur = t + (.55 if sc["id"] not in ("title", "end") else 0); lines = []
@@ -30,7 +30,7 @@ for sc in script.S:
         cur += dur + GAP.get(l["w"], .3) + (.9 if l.get("card") else 0) + (.4 if l["w"] == "-" else 0)
     dur_total = (sc.get("hold") or 0) if not lines else max(sc.get("hold") or 0, cur - t + .35)
     if sc["id"] == "end": dur_total = sc["hold"]
-    scenes.append(dict(id=sc["id"], set=sc["set"], title=sc["title"], clock=sc["clock"], mood=sc["mood"], cast=sc["cast"], start=round(t, 3), dur=round(dur_total, 3), lines=lines))
+    scenes.append(dict(id=sc["id"], set=sc["set"], title=sc["title"], clock=sc["clock"], mood=sc["mood"], cast=sc["cast"], start=round(t, 3), dur=round(dur_total, 3), lines=lines, **{k: sc[k] for k in ("day", "tod", "bus", "rail") if k in sc}))
     t += dur_total
 tl = dict(total=round(t, 3), scenes=scenes)
 json.dump(tl, open(os.path.join(HERE, "timeline.json"), "w"), indent=1)

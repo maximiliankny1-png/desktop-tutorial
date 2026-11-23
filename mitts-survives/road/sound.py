@@ -1,4 +1,4 @@
-"""Sound for THE HAVEN: voices (Chatterbox clips) + synthesized ambience, score pad, transitions, footsteps, text-triggered SFX.
+"""Sound for THE ROAD TO THE SEA (built on The Haven's mixer): voices (Chatterbox clips) + synthesized ambience, score pad, transitions, footsteps, text-triggered SFX.
 python3 sound.py out.wav [events.json]      (needs timeline.json; events.json comes from `node render.js events`)"""
 import json, os, re, sys
 import numpy as np, soundfile as sf, librosa
@@ -27,7 +27,7 @@ def put(buf, t0, x, g=1.0):
     if i >= N or i + len(x) <= 0: return
     a = max(0, -i); x = x[a:]; i = max(0, i); x = x[: N - i]; buf[i:i + len(x)] += x * g
 # ------------------------------------------------------------------ voices
-VG = {"N": 1.0, "M": 1.0, "T": .95, "O": 1.0, "P": 1.0, "R": .9, "H": .85, "X": .9}
+VG = {"N": 1.0, "M": 1.0, "T": .95, "O": 1.0, "P": 1.0, "R": .9, "H": .85, "X": .9, "K": 1.0}
 voice_env = np.zeros(N)
 for sc in TL["scenes"]:
     for l in sc["lines"]:
@@ -42,6 +42,14 @@ for sc in TL["scenes"]:
         put(mix_voc, l["start"], y, VG.get(l["w"], 1)); a = int(l["start"] * SR); voice_env[a:a + len(y)] = np.maximum(voice_env[a:a + len(y)], 1)
 duck = 1 - .45 * lp(voice_env, 3, 1).clip(0, 1)
 # ------------------------------------------------------------------ ambience per set
+def rail_clack(d, per=.55):   # wheels over rail joints: a double click every joint
+    t = tt(d); clk = np.zeros(len(t)); k = 0
+    while k * per < d:
+        for j, dt_ in enumerate((0, .09)):
+            a = int((k * per + dt_) * SR); b = min(len(t), a + int(.05 * SR))
+            if a < len(t): clk[a:b] += (hp(noise(.05), 900) * env(.05, .001, .012))[: b - a] * (.5 if j else .7)
+        k += 1
+    return clk
 def amb(kind, d):
     t = tt(d); o = np.zeros(len(t))
     if kind == "basement": o = lp(noise(d), 260) * .35 + sine(58, d) * .05 + (sine(116, d) * .02)
@@ -53,6 +61,12 @@ def amb(kind, d):
     elif kind == "depot": o = lp(noise(d), 700) * (.13 + .06 * np.sin(t * .23)) + sine(65, d) * .015
     elif kind == "radioroom": o = hp(lp(noise(d), 3000), 800) * .03 + sine(50, d) * .02
     elif kind in ("skyline", "title", "end"): o = lp(noise(d), 500) * .12 + sine(55, d) * .04
+    elif kind == "road": eng = (sine(46, d) + .6 * sine(92, d) + .3 * sine(138, d)) * (1 + .08 * np.sin(t * 7)) * .07; o = eng + lp(noise(d), 1200) * .16 + bp(noise(d), 200, 600) * .05   # engine + tyre roar + wind
+    elif kind == "station": o = lp(noise(d), 800) * (.08 + .04 * np.sin(t * .4)) + sine(62, d) * .012
+    elif kind == "camp": o = lp(noise(d), 500) * .07 + (np.sin(2 * np.pi * 4400 * t) * (np.sin(2 * np.pi * 13 * t) > .6)) * .018 + hp(noise(d), 1500) * (rng.random(len(t)) > .9996) * 2.5 * .4
+    elif kind == "bridge": o = lp(noise(d), 600) * (.2 + .12 * np.sin(t * .5)) + bp(noise(d), 900, 1600) * .03 * (1 + np.sin(t * .9))   # mountain wind, a whistle in the steel
+    elif kind == "rail": o = rail_clack(d) * .5 + lp(noise(d), 900) * .12
+    elif kind == "sea": o = lp(noise(d), 700) * (.15 + .12 * (np.sin(2 * np.pi * t / 6.5) * .5 + .5) ** 2) + hp(lp(noise(d), 5000), 2000) * .015
     return o * (.4 + .6 * np.minimum(1, np.minimum(t, d - t) / .6))
 for sc in TL["scenes"]:
     seq = [(sc["start"], sc["set"])]
@@ -112,6 +126,11 @@ for e in EV:
         elif nm == "lightsout":   # four floodlight banks die one after another, the hum winding down
             for k in range(4): put(mix_sfx, t + .6 + k * 1.0, thump(48, 1.0, .3), .7); put(mix_sfx, t + .6 + k * 1.0, hp(noise(.12), 2500) * env(.12, .001, .03), .3)
             d = 4.6; f = np.linspace(120, 30, int(d * SR)); put(mix_sfx, t, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.linspace(.6, 0, int(d * SR)), .25)
+        elif nm == "dim": d = 6.0; f = np.linspace(220, 80, int(d * SR)); put(mix_sfx, t, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.linspace(.25, 0, int(d * SR)), .2)
+        elif nm == "brake": put(mix_sfx, t, click(.05) * 4, .5); put(mix_sfx, t + .1, sine(55, 3) * swell(3, .2) * .3, .4)
+        elif nm == "dawn": [put(mix_sfx, t + .8 + k * .7, np.sin(2 * np.pi * np.cumsum(np.linspace(2800, 3600, int(.14 * SR))) / SR) * env(.14, .01, .05), .12) for k in range(6)]
+        elif nm == "drop": put(mix_sfx, t, thump(70, .6, .15), .7)
+        elif nm == "cough": [put(mix_sfx, t + 2.8 + k * .45, thump(75, .3, .08), .6) for k in range(2)]
         elif nm == "blackout": put(mix_sfx, t + .8, thump(38, 2.5, .8), .9); put(mix_sfx, t + .8, whoosh(1.6, 1200, 100), .3)
     elif ty == "step":
         sf_ = "cloth" if e.get("set") == "underpass" else "gravel" if e.get("set") in ("street", "depot") else "stone"
@@ -139,12 +158,14 @@ for sc in TL["scenes"]:
         if "radio crackles" in tx: put(mix_sfx, l["start"], hp(lp(noise(1.2), 4000), 700) * env(1.2, .01, .4), .25)
         if "barks" in tx: put(mix_sfx, word_t(l, "barks"), lp(noise(.18), 1800) * env(.18, .004, .05) * 2, .5)
         if "tears" in tx: put(mix_sfx, word_t(l, "tears"), hp(noise(.5), 1200) * env(.5, .02, .18), .3)
-        if "knock" in tx: pass
+        if "knock" in tx and "door" in tx: [put(mix_sfx, word_t(l, "knock") + .6 + k * .42, lp(noise(.12), 700) * env(.12, .001, .03) * 2 + thump(90, .2, .04), .55) for k in range(3)]
+        if tx.startswith("and roars"): put(mix_sfx, l["start"], (sine(60, 3.5) + .5 * sine(120, 3.5) + lp(noise(3.5), 800) * .6) * swell(3.5, .1), .6)
+        if "turns the key" in tx or "slams the bus into gear" in tx: put(mix_sfx, word_t(l, "key|gear"), (sine(48, 2.5) + .5 * sine(96, 2.5) + lp(noise(2.5), 700) * .5) * swell(2.5, .25), .45)
+        if "bolt snaps" in tx: put(mix_sfx, word_t(l, "snaps"), clang(1.2), .7); put(mix_sfx, word_t(l, "scream"), squeak(.9) + hp(noise(.9), 1800) * env(.9, .01, .3) * .3, .6)
+        if "pump handle" in tx or "up, down" in tx: [put(mix_sfx, l["start"] + k * .9, squeak(.3), .12) for k in range(int((l["end"] - l["start"]) / .9))]
 # ------------------------------------------------------------------ cold-open sting on frame one
 put(mix_sfx, 0.0, thump(40, 2.2, .7), 1.0); put(mix_sfx, 0.0, whoosh(1.4, 4000, 150), .35)
-# ------------------------------------------------------------------ hook riser into the lit window
-h = TL["scenes"][0]; put(mix_sfx, h["start"] + h["dur"] - 4.0, whoosh(4.0, 250, 5800), .5); put(mix_sfx, h["start"] + h["dur"] - 4.0, sine(110, 4.0) * np.linspace(0, 1, int(4 * SR)) ** 2, .18)
-tl_ = TL["scenes"][1]; put(mix_sfx, tl_["start"] + .15, thump(46, 1.6, .5), .9)
+tl_ = next(sc for sc in TL["scenes"] if sc["id"] == "title"); put(mix_sfx, tl_["start"] - 3.0, whoosh(3.0, 250, 5800), .45); put(mix_sfx, tl_["start"] + .15, thump(46, 1.6, .5), .9)
 # ------------------------------------------------------------------ final mix
 out = mix_voc * 1.0 + (mix_amb * .9 + mix_mus * .8) * duck + mix_sfx * (1 - .25 * lp(voice_env, 3, 1).clip(0, 1))
 fade = np.minimum(1, (N / SR - np.arange(N) / SR) / 1.2); out = np.tanh(out * 1.05) * .95 * fade

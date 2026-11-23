@@ -3,16 +3,22 @@ const TLN = window.TL, SC = TLN.scenes, DUR = TLN.total, TOTAL_FRAMES = Math.rou
 const cv = document.getElementById('c'); cv.width = W * SS; cv.height = H * SS; const X = cv.getContext('2d');
 const bufA = document.createElement('canvas'); bufA.width = W * SS; bufA.height = H * SS; const A = bufA.getContext('2d');
 const bufB = document.createElement('canvas'); bufB.width = W * SS; bufB.height = H * SS; const B2 = bufB.getContext('2d');
-const SZ = { M: 520, T: 545, O: 478, P: 540, B: 236 }, KIND = { M: 'mitts', T: 'theo', O: 'okafor', P: 'pell' };
+const SZ = { M: 520, T: 545, O: 478, P: 540, B: 236, K: 548 }, KIND = { M: 'mitts', T: 'theo', O: 'okafor', P: 'pell', K: 'marlow' };
 const FORM = {
   field: { M: [800, 'stand'], T: [540, 'stand'], O: [1080, 'stand'], B: [940, 'stand'], P: [1380, 'stand'] },
   infirmary: { T: [1610, 'lie'], M: [760, 'stand'], O: [1090, 'sit'], B: [540, 'stand'], P: [2020, 'stand'] },
   radioroom: { M: [1000, 'stand'], P: [620, 'stand'], B: [1130, 'stand'], O: [1300, 'stand'], T: [1560, 'stand'] },
   stadium: { M: [700, 'stand'], T: [450, 'stand'], O: [960, 'stand'], B: [810, 'stand'], P: [1800, 'stand'] },
+  gen: { M: [1050, 'stand'], P: [1350, 'stand'], B: [900, 'stand'], O: [650, 'stand'], T: [450, 'stand'] },
+  road: {}, busint: {},
+  camp: { M: [560, 'sit', 1], B: [400, 'lie', 1], O: [1380, 'sit', -1], T: [1160, 'sit', -1] },
+  bridge: { M: [700, 'stand'], T: [450, 'stand'], O: [960, 'stand'], B: [810, 'stand'] },
+  rail: { M: [470, 'stand'], T: [1250, 'stand', -1], O: [800, 'sit'], B: [1340, 'stand'] },
+  sea: { M: [480, 'stand'], T: [230, 'stand'], O: [740, 'stand'], B: [590, 'stand'] },
 };
-const ENTER = { flash: 'cut', hook: 'black', title: 'amber', wake: 'iris', radio: 'fade', sun: 'blackiris', rest: 'fade', under: 'black', haven: 'white', bedside: 'iris', tour: 'fade', gen: 'black', depot: 'black', dusk: 'fade', night: 'fade', signal: 'blackiris', end: 'black' };
+const ENTER = { cold: 'cut', dark: 'black', who: 'fade', deal: 'iris', bus: 'fade', road: 'blackiris', station: 'black', ring: 'fade', bridge: 'blackiris', rails: 'fade', sea: 'fade', flash: 'cut', hook: 'black', title: 'amber', wake: 'iris', radio: 'fade', sun: 'blackiris', rest: 'fade', under: 'black', haven: 'white', bedside: 'iris', tour: 'fade', gen: 'black', depot: 'black', dusk: 'fade', night: 'fade', signal: 'blackiris', end: 'black' };
 const REVEAL = { 'under:underpass': [1750, 700], 'haven:stadium': [1550, 450, 1.0], 'depot:depot': [3000, 720], 'dusk:field': [3600, 700], 'signal:field': [3600, 700], 'sun:street': [1775, 700] };
-const SPEAKER = { M: 'M', T: 'T', O: 'O', P: 'P' };
+const SPEAKER = { M: 'M', T: 'T', O: 'O', P: 'P', K: 'K' };
 const clockMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
 const SETSEQ = {}; // per scene: [{t, set}]
 // ---------- 1. cast simulation: piecewise segments per character ----------
@@ -115,12 +121,12 @@ function buildShots() {
       // chunk by punctuation / length so the picture changes about every 2-4 s
       const cuts = [t0]; const ws = L.words || [];
       for (let i = 1; i < ws.length; i++) { const prev = ws[i - 1].w, since = ws[i].s - cuts[cuts.length - 1]; if ((/[,.;:!?—-]$/.test(prev) && since > 1.7) || since > 3.7) cuts.push(ws[i].s - .06); }
-      if (L.hold || dlg || base === 'at' || base === 'insert') { cuts.length = 1; }
+      if (L.hold || dlg || base === 'at' || base === 'insert' || base === 'busint') { cuts.length = 1; }
       cuts.forEach((c0, k) => {
         const c1 = k < cuts.length - 1 ? cuts[k + 1] : t1; if (c1 - c0 < .25) return;
         const kind = base === 'talk' || base === 'at' ? base : ALT[base] ? ALT[base][k % 3] : 'wide', first = k === 0 && li === 0;
         let trans = first ? ENTER[S.id] : 'cut';
-        SHOTS.push({ si, li, k, t0: c0, t1: c1, cam: kind, who: who || null, base, trans, insert: base === 'insert' ? (parts[1] || 'radio') : null, at: base === 'at' ? parts.slice(1).map(Number) : null, dlg, set: L.set, mood: L.mood });
+        SHOTS.push({ si, li, k, t0: c0, t1: c1, cam: base === 'busint' ? 'busint' : kind, who: base === 'busint' ? (parts[1] || null) : (who || null), base, trans, insert: base === 'insert' ? (parts[1] || 'radio') : null, at: base === 'at' ? parts.slice(1).map(Number) : null, dlg, set: L.set, mood: L.mood });
         if (trans !== 'cut') EV.push({ t: c0, type: 'trans', name: trans });
       });
       if (L.card) EV.push({ t: L.start, type: 'card', name: L.card });
@@ -145,8 +151,9 @@ function camFor(sh, t) {
   let cam = { x: 960, y: 540, z: 1 };
   const who = sh.who && chars[sh.who] ? chars[sh.who] : null;
   ids = Object.keys(chars); const pick = () => who || chars[ids.find(i => i !== 'B')] || chars[ids[0]] || { x: 960, y: G, s: 500, flip: 1, pose: 'stand', id: '-' };
-  switch (sh.cam) {
-    case 'wide': cam = { x: so.wideX || (so.follow ? Math.max(so.minX != null ? so.minX : 960, smooth() + 260) : 960), y: 580, z: .86 }; break;
+  const camKind = (!ids.length && !['at', 'reveal', 'shadows', 'insert'].includes(sh.cam)) ? 'wide' : sh.cam;   // nobody on screen (driving shots): stay wide
+  switch (camKind) {
+    case 'wide': cam = { x: so.wideX || (so.follow ? Math.max(so.minX != null ? so.minX : 960, smooth() + 260) : 960), y: so.wideY || 580, z: so.wideZ || .86 }; break;
     case 'follow': { const f = who || pick(); cam = { x: f.x + 230, y: G - 300, z: 1.28 }; break; }
     case 'med': { const f = pick(); cam = { x: f.x + 60 * f.flip, y: G - 300, z: 1.75 }; break; }
     case 'two': { const f = pick(); let best = null; for (const id of ids) if (chars[id] !== f && id !== 'B' && (!best || Math.abs(chars[id].x - f.x) < Math.abs(best.x - f.x))) best = chars[id]; const mx = best && Math.abs(best.x - f.x) < 800 ? (f.x + best.x) / 2 : f.x; cam = { x: mx, y: G - 290, z: best ? Math.min(2.0, 1500 / Math.max(500, Math.abs(best.x - f.x) + 480)) : 2.0 }; break; }
@@ -200,10 +207,11 @@ function drawChars(c, sh, t, cam) {
   layer(c, cam, 1, () => {
     const extras = extrasFor(sh, S, set, t);
     for (const e of extras.behind) paleFig(c, e);
+    carryFix(S, list, t);
     for (const q of list) {
       const talk = L && SPEAKER[L.w] === q.id ? talkAt(L, t) : 0;
       const face = faceFor(S, L, q, t);
-      if (q.id === 'B') { biscuit(c, { turn: q.turn, x: q.x, y: q.y, s: q.s, t, pose: q.pose === 'push' ? 'walk' : q.pose, flip: q.flip, wag: q.pose === 'stand' || q.pose === 'sit' ? 8 : 14, eye: L && L.mood === 'panic' ? 'wide' : '' }); continue; }
+      if (q.id === 'B') { biscuit(c, { crown: crownAt(S, t), turn: q.turn, x: q.x, y: q.y, s: q.s, t, pose: q.pose === 'push' ? 'walk' : q.pose, flip: q.flip, wag: q.pose === 'stand' || q.pose === 'sit' ? 8 : 14, eye: L && L.mood === 'panic' ? 'wide' : '' }); continue; }
       const sick = q.id === 'T' && sickAt(S);
       const pose = q.pose === 'push' ? 'push' : q.pose;
       const reach = reachFor(S, set, q, t);
@@ -279,7 +287,8 @@ function drawShot(c, sh, t) {
   if (sh.special) return drawSpecial(c, sh, t);
   if (sh.insert) { const L = lineAt(S, t) || S.lines[sh.li]; drawInsert(c, sh.insert, t - sh.t0, t, { active: true, top: S.set === 'basement' ? '#3a3026' : '#2a2f3e' }); return; }
   const set = setAt(S, t), so = SETS[set] || SETS.street, cam = camFor(sh, t); window.CURCAM = { x: cam.x, y: cam.y, z: cam.z, cam: sh.cam, set };
-  so.draw(c, t, cam, setOpts(sh, set, t)); drawChars(c, sh, t, cam);
+  if (sh.cam === 'busint') { drawBusInt(c, sh, t); return; }
+  const so2 = setOpts(sh, set, t); so.draw(c, t, cam, so2); drawCharsLit(c, sh, t, cam, set); atmosphere(c, sh, t, cam, set, so2); torchOverlay(c, sh, t, cam, set);
   if (S.id === 'under' || set === 'gen' || set === 'radioroom') { /* ambient darkening handled by sets */ }
   if (set === 'basement' || set === 'infirmary' || set === 'gen' || set === 'radioroom') glow(c, 960, 540, 1500, 'rgba(255,200,120,A)', 0);
   const ph = sceneMood(S); if (ph) { c.fillStyle = ph; c.fillRect(0, 0, W, H); }
@@ -341,8 +350,8 @@ function composeTransition(sh, t, i) {
 const CHUNKS = (() => { const ch = []; SC.forEach(S => S.lines.forEach(L => { let cur = null; (L.words || []).forEach((w, i) => { const prev = L.words[i - 1];
   const brk = !cur || cur.words.length >= 4 || (cur.text + ' ' + w.w).length > 26 || (prev && /[,.;:!?—-]$/.test(prev.w)); if (brk) { cur = { words: [w], text: w.w, s: w.s, e: w.e, who: L.w, mood: L.mood, line: L }; ch.push(cur); } else { cur.words.push(w); cur.text += ' ' + w.w; cur.e = w.e; } }); })); ch.forEach((c, i) => { const n = ch[i + 1]; c.e = n && n.s - c.e < .7 ? n.s : Math.min(c.e + .35, n ? n.s : 1e9); }); return ch; })();
 const capText = s => s.toLowerCase().replace(/[-–—]/g, ' ').replace(/[^\p{L}\p{N}%' ?]/gu, '').replace(/\s+/g, ' ').trim();
-const KEYS = new Set('sun sunrise shadows shadow dark light lights names fuel generator pale radio haven infected medicine alive run now silence silent harbor sea listening names flare noise cloud gone'.split(' '));
-const WHO = { M: '#fff4d6', T: '#cfe3f5', O: '#ffd0da', P: '#bff0ea', R: '#bff0ea', H: '#bff0ea' };
+const KEYS = new Set('bus sea ships brake bridge diesel bleed lanterns beacon dock road sun sunrise shadows shadow dark light lights names fuel generator pale radio haven infected medicine alive run now silence silent harbor sea listening names flare noise cloud gone'.split(' '));
+const WHO = { M: '#fff4d6', T: '#cfe3f5', O: '#ffd0da', P: '#bff0ea', R: '#bff0ea', H: '#bff0ea', K: '#f2e2a8', X: '#d8f0e8' };
 function drawCaption(c, t) {
   c.save(); c.setTransform(SS, 0, 0, SS, 0, 0); const gg = c.createLinearGradient(0, 780, 0, 1080); gg.addColorStop(0, 'rgba(6,8,18,0)'); gg.addColorStop(1, 'rgba(6,8,18,.5)'); c.fillStyle = gg; c.fillRect(0, 780, W, 300); c.restore();
   const ck = CHUNKS.find(q => t >= q.s - .03 && t < q.e); if (!ck) return; if (ck.line.card && false) return;
@@ -354,9 +363,9 @@ function drawCaption(c, t) {
     c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = key ? 0 : 20; c.shadowOffsetY = key ? 0 : 5; c.fillStyle = key ? (col === '#f2b14a' ? '#1b1b24' : col === '#5fd4c8' ? '#0f2a2a' : '#fff') : (dlg ? WHO[ck.who] || '#fff' : '#fff'); c.font = `${dlg ? 'italic ' : ''}700 64px Poppins`; c.fillText(w, x, 4); c.shadowColor = 'transparent'; x += widths[i] + (key ? 18 : 0); });
   c.restore();
 }
-function clockText(S, t) { const a = clockMin(S.clock[0]), b = clockMin(S.clock[1]), m = Math.round(lerp(a, b, clamp((t - S.start) / S.dur))); const h = Math.floor(m / 60) % 24, mm = m % 60, ap = h >= 12 ? 'PM' : 'AM'; return `DAY 2 · ${((h + 11) % 12) + 1}:${String(mm).padStart(2, '0')} ${ap}`; }
+function clockText(S, t) { const a = clockMin(S.clock[0]), b = clockMin(S.clock[1]), m = Math.round(lerp(a, b, clamp((t - S.start) / S.dur))); const h = Math.floor(m / 60) % 24, mm = m % 60, ap = h >= 12 ? 'PM' : 'AM'; return `DAY ${S.day || 2} · ${((h + 11) % 12) + 1}:${String(mm).padStart(2, '0')} ${ap}`; }
 function drawHUD(c, t, S) { if (S.id === 'title' || S.id === 'end') return; c.save(); c.setTransform(SS, 0, 0, SS, 0, 0);
-  rr(c, 56, 44, 470, 56, 28); fl(c, '#e8483f'); c.fillStyle = '#fff'; c.font = '700 26px Poppins'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('MITTS SURVIVES · THE HAVEN', 291, 74);
+  rr(c, 56, 44, 600, 56, 28); fl(c, '#e8483f'); c.fillStyle = '#fff'; c.font = '700 26px Poppins'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('MITTS SURVIVES · THE ROAD TO THE SEA', 356, 74);
   rr(c, 56, 112, 340, 50, 25); fl(c, 'rgba(14,16,28,.8)'); circ(c, 92, 137, 9); fl(c, (Math.floor(t * 2) % 2) ? '#ff5a4a' : '#7a2a24'); c.fillStyle = '#fff'; c.font = '700 24px Poppins'; c.textAlign = 'left'; c.fillText(clockText(S, t), 114, 139); c.restore(); }
 // ---------- 8. frame ----------
 const grain = document.createElement('canvas'); grain.width = grain.height = 256; (() => { const g = grain.getContext('2d'), id = g.createImageData(256, 256), R = rng(5); for (let i = 0; i < id.data.length; i += 4) { const v = 128 + (R() - .5) * 150; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } g.putImageData(id, 0, 0); })();
@@ -365,9 +374,9 @@ function renderFrame(f) {
   drawShot(A, sh, t);
   // info card over the shot
   { for (const L of S.lines) if (L.card) { const nxt = S.lines[L.idx + 1], end = Math.min(L.end + .85, nxt ? nxt.start - .05 : S.start + S.dur); if (t >= L.start && t < end) { A.setTransform(SS, 0, 0, SS, 0, 0); if (L.card === 'haven') drawSplash(A, t - L.start, 'HAVEN', end - L.start); else drawCard(A, L.card, t - L.start, end - L.start); } } }
-  composeTransition(sh, t, i); X.setTransform(SS, 0, 0, SS, 0, 0);
+  composeTransition(sh, t, i); filmFinish(X, sh, t); X.setTransform(SS, 0, 0, SS, 0, 0);
   const v = X.createRadialGradient(960, 540, 560, 960, 540, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(6,6,16,.4)'); X.fillStyle = v; X.fillRect(0, 0, W, H);
-  X.save(); X.globalCompositeOperation = 'overlay'; X.globalAlpha = .07; X.translate((f * 37) % 256, (f * 91) % 256); X.fillStyle = X.createPattern(grain, 'repeat'); X.fillRect(-256, -256, W + 512, H + 512); X.restore();
+  X.save(); X.globalCompositeOperation = 'overlay'; X.globalAlpha = .045; X.translate((f * 37) % 256, (f * 91) % 256); X.fillStyle = X.createPattern(grain, 'repeat'); X.fillRect(-256, -256, W + 512, H + 512); X.restore();
   drawHUD(X, t, S); drawCaption(X, t);
 }
 function drawSplash(c, p, name, dur) { const k = bo(p / .4), out = clamp((dur - p) / .3); c.save(); c.setTransform(SS, 0, 0, SS, 0, 0); c.fillStyle = `rgba(6,8,18,${.55 * Math.min(clamp(p / .3), out)})`; c.fillRect(0, 0, W, H); c.translate(960, 480); c.rotate(-.04); c.scale(k, k); c.globalAlpha = out; label(c, name, 0, 0, 260, '#fff', 'center'); label(c, 'POPULATION 400', 0, 150, 60, '#f2b14a', 'center'); c.restore(); }
