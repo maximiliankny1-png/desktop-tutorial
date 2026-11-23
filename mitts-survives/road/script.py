@@ -12,8 +12,8 @@ def L(w, t, mood="calm", **kw): return dict(w=w, t=t, mood=mood, **kw)
 
 # ---------------------------------------------------------------- COLD OPEN: the blackout, straight from the Haven cliffhanger
 scene("cold", "radioroom", "Lights out", ("23:11", "23:13"), "ominous", [
-    L("N", "Darkness. Total, perfect darkness. Four hundred people in a stadium, and ten thousand of the Pale outside it.", "ominous", cam="at 1500 760 1.05", set2="stadium", hide="M P B O T", fx="hit"),
-    L("M", "Biscuit. Stay close.", "whisper", cam="close M", set2="radioroom"),
+    L("N", "Darkness. Total, perfect darkness. Four hundred people in a stadium, and ten thousand of the Pale outside it.", "ominous", cam="at 960 540 1", set2="nightcity", hide="M P B O T", fx="hit"),
+    L("M", "Biscuit. Stay close.", "whisper", cam="two M", set2="radioroom"),
     L("N", "A flashlight clicks on. Pell's hand is shaking so badly that the beam won't stay still.", "tense", cam="two P"),
     L("P", "Somebody turned off the generator. Somebody inside these walls.", "panic", cam="close P"),
     L("T", "The voice on the radio knew. It knew this was going to happen.", "whisper", cam="close T"),
@@ -26,13 +26,13 @@ scene("title", "title", "Title", ("23:13", "23:13"), "ominous", [], hold=3.2, da
 
 # ---------------------------------------------------------------- 1. THE DARK (generator room, then the pitch)
 scene("dark", "gen", "The dark", ("23:14", "23:31"), "panic", [
-    L("N", "Down the stairs, through the concrete tunnel, the beam swinging over pipes, and cables, and nothing at all.", "tense", cam="follow M", act="M:run 1050; P:run 1350; B:run 900; O:walk 650; T:walk 450"),
+    L("N", "Down the stairs, through the concrete tunnel, the beam swinging over pipes, and cables, and nothing at all.", "tense", cam="follow M", act="M:run 1150; P:run 1350; B:run 980; O:walk 70; T:walk -40"),
     L("N", "Above them, through the walls, a sound begins. Not footsteps. Fingers. Thousands of fingers, on the outside of the stadium.", "ominous", cam="wide"),
     L("M", "How long until they get in?", "panic", cam="close M"),
     L("P", "The buses will hold. The wire will hold. For a while.", "tense", cam="close P"),
-    L("N", "Theo and Mrs. Okafor drag a steel cabinet across the doorway behind them. Just in case.", "tense", cam="two O"),
+    L("N", "Theo and Mrs. Okafor drag a steel cabinet across the doorway behind them. Just in case.", "tense", cam="at -330 560 1.15", act="T:push -255 @1; O:push -222 @1"),
     L("O", "I've barricaded better doors than this with a sofa and a bad mood.", "tense", cam="close O"),
-    L("N", "The generator sits silent in the dark. Still warm. Still ticking as it cools.", "ominous", cam="wide"),
+    L("N", "The generator sits silent in the dark. Still warm. Still ticking as it cools.", "ominous", cam="wide", act="T:walk 260; O:walk 470"),
     L("N", "The fuel valve is shut. And the handle has been snapped clean off.", "ominous", cam="insert valve"),
     L("O", "That wasn't an accident. That took a big hammer and a very small heart.", "tense", cam="close O"),
     L("M", "Okay. Okay okay okay. Think, Mitts.", "tense", cam="close M"),
@@ -41,17 +41,17 @@ scene("dark", "gen", "The dark", ("23:14", "23:31"), "panic", [
     L("N", "Air in the fuel line stops a diesel dead. Open the bleed screw, pump the fuel through until it runs with no bubbles, then close it tight.", "calm", cam="wide", card="bleed"),
     L("P", "How do you know that?", "tense", cam="close P"),
     L("M", "I watched a forty minute video about tractors. It was a very boring year.", "glad", cam="close M"),
-    L("N", "Pell forces the broken valve open with a wrench. Mrs. Okafor holds the light. Mitts finds the bleed screw, and turns it.", "tense", cam="two P", act="M:pump"),
+    L("N", "Pell forces the broken valve open with a wrench. Mrs. Okafor holds the light. Mitts finds the bleed screw, and turns it.", "tense", cam="at 980 560 1.25", act="P:walk 960; O:walk 600; M:crouch"),
     L("N", "Fuel spits out. Bubbles. More bubbles. Then a clean, steady stream.", "tense", cam="insert bleed"),
     L("N", "Up above, the sound changes. A long metal groan. One of the buses in the wall is moving.", "panic", cam="wide", fx="hit"),
     L("P", "Now, Mitts! Now!", "panic", cam="close P"),
-    L("N", "He tightens the screw. Pell hits the starter. The generator coughs. Once. Twice.", "panic", cam="wide", act="M:stand", fx="cough"),
+    L("N", "He tightens the screw. Pell hits the starter. The generator coughs. Once. Twice.", "panic", cam="at 1250 560 1.0", act="M:stand; P:walk 1385", fx="cough"),
     L("N", "And roars.", "glad", cam="wide", fx="lights"),
     L("N", "Out across the pitch, the floodlights blaze back on, one tower at a time.", "glad", cam="at 1500 520 .62", set2="stadium", hide="M T O B P"),
     L("N", "And in the white light, Mitts sees how close they came. The Pale are already over the buses. Dozens of them, frozen at the edge of the light, their hands over their faces.", "ominous", cam="at 1500 760 1.05"),
     L("N", "Then, slowly, they back away into the dark. Every single one of them.", "ominous", cam="at 1500 520 .62"),
     L("M", "I need to sit down. For about a year.", "weak", cam="close M", set2="gen", act="M:sit"),
-], cast={"M": (200, "stand"), "P": (60, "stand"), "B": (90, "stand"), "O": (-150, "stand"), "T": (-300, "stand")}, day=2)
+], cast={"M": (-380, "stand"), "P": (-250, "stand"), "B": (-300, "stand"), "O": (-560, "stand"), "T": (-640, "stand")}, day=2)
 
 # ---------------------------------------------------------------- 1b. WHO (the pitch at night)
 scene("who", "field", "Marlow", ("23:40", "23:58"), "tense", [
@@ -70,10 +70,10 @@ scene("who", "field", "Marlow", ("23:40", "23:58"), "tense", [
     L("N", "Marlow's hands are shaking. Then he drops the paintbrush.", "calm", cam="close K"),
     L("K", "I'm sorry. I'm so sorry.", "weak", cam="close K"),
     L("P", "Lock him in the east stand. Not outside. Never outside. Everybody counts once.", "calm", cam="close P"),
-    L("N", "And as they lead him away, Marlow whispers one more thing, only to Mitts.", "ominous", cam="two K", act="K:walk 2600"),
-    L("K", "They know your name best of all, Mitts. They say it more than anyone's.", "whisper", cam="close K"),
-    L("-", "", "ominous", cam="wide", hold=2.0),
-], cast={"M": (700, "stand"), "O": (960, "stand"), "B": (820, "stand"), "P": (1220, "stand"), "T": (450, "stand"), "K": (1700, "stand", -1)}, day=2)
+    L("N", "And as they lead him away, Marlow whispers one more thing, only to Mitts.", "ominous", cam="wide", act="B:walk 1000; K:walk 1270"),
+    L("K", "They know your name best of all, Mitts. They say it more than anyone's.", "whisper", cam="at 1200 470 2.0"),
+    L("-", "", "ominous", cam="wide", hold=2.0, act="K:walk 3000"),
+], cast={"M": (1130, "stand"), "O": (880, "stand"), "B": (1290, "stand"), "P": (620, "stand"), "T": (300, "stand"), "K": (1750, "stand", -1)}, day=2)
 
 # ---------------------------------------------------------------- 2. THE DEAL (morning)
 scene("deal", "infirmary", "The deal", ("7:02", "7:40"), "calm", [

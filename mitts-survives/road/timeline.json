@@ -41,8 +41,8 @@
      "w": "N",
      "t": "Darkness. Total, perfect darkness. Four hundred people in a stadium, and ten thousand of the Pale outside it.",
      "mood": "ominous",
-     "cam": "at 1500 760 1.05",
-     "set2": "stadium",
+     "cam": "at 960 540 1",
+     "set2": "nightcity",
      "hide": "M P B O T",
      "fx": "hit",
      "idx": 0,
@@ -146,7 +146,7 @@
      "w": "M",
      "t": "Biscuit. Stay close.",
      "mood": "whisper",
-     "cam": "close M",
+     "cam": "two M",
      "set2": "radioroom",
      "idx": 1,
      "wav": "vo/0dfd093e8019.wav",
@@ -733,23 +733,23 @@
    "mood": "panic",
    "cast": {
     "M": [
-     200,
+     -380,
      "stand"
     ],
     "P": [
-     60,
+     -250,
      "stand"
     ],
     "B": [
-     90,
+     -300,
      "stand"
     ],
     "O": [
-     -150,
+     -560,
      "stand"
     ],
     "T": [
-     -300,
+     -640,
      "stand"
     ]
    },
@@ -761,7 +761,7 @@
      "t": "Down the stairs, through the concrete tunnel, the beam swinging over pipes, and cables, and nothing at all.",
      "mood": "tense",
      "cam": "follow M",
-     "act": "M:run 1050; P:run 1350; B:run 900; O:walk 650; T:walk 450",
+     "act": "M:run 1150; P:run 1350; B:run 980; O:walk 70; T:walk -40",
      "idx": 0,
      "wav": "vo/548a36d1c2db.wav",
      "start": 46.21,
@@ -1084,7 +1084,8 @@
      "w": "N",
      "t": "Theo and Mrs. Okafor drag a steel cabinet across the doorway behind them. Just in case.",
      "mood": "tense",
-     "cam": "two O",
+     "cam": "at -330 560 1.15",
+     "act": "T:push -255 @1; O:push -222 @1",
      "idx": 4,
      "wav": "vo/be4110218c0c.wav",
      "start": 65.562,
@@ -1254,6 +1255,7 @@
      "t": "The generator sits silent in the dark. Still warm. Still ticking as it cools.",
      "mood": "ominous",
      "cam": "wide",
+     "act": "T:walk 260; O:walk 470",
      "idx": 6,
      "wav": "vo/fd4a4d50230f.wav",
      "start": 75.23,
@@ -2012,8 +2014,8 @@
      "w": "N",
      "t": "Pell forces the broken valve open with a wrench. Mrs. Okafor holds the light. Mitts finds the bleed screw, and turns it.",
      "mood": "tense",
-     "cam": "two P",
-     "act": "M:pump",
+     "cam": "at 980 560 1.25",
+     "act": "P:walk 960; O:walk 600; M:crouch",
      "idx": 15,
      "wav": "vo/a24593c9e979.wav",
      "start": 117.599,
@@ -2332,8 +2334,8 @@
      "w": "N",
      "t": "He tightens the screw. Pell hits the starter. The generator coughs. Once. Twice.",
      "mood": "panic",
-     "cam": "wide",
-     "act": "M:stand",
+     "cam": "at 1250 560 1.0",
+     "act": "M:stand; P:walk 1385",
      "fx": "cough",
      "idx": 19,
      "wav": "vo/86e254ec2823.wav",
@@ -2841,27 +2843,27 @@
    "mood": "tense",
    "cast": {
     "M": [
-     700,
+     1130,
      "stand"
     ],
     "O": [
-     960,
+     880,
      "stand"
     ],
     "B": [
-     820,
+     1290,
      "stand"
     ],
     "P": [
-     1220,
+     620,
      "stand"
     ],
     "T": [
-     450,
+     300,
      "stand"
     ],
     "K": [
-     1700,
+     1750,
      "stand",
      -1
     ]
@@ -4138,8 +4140,8 @@
      "w": "N",
      "t": "And as they lead him away, Marlow whispers one more thing, only to Mitts.",
      "mood": "ominous",
-     "cam": "two K",
-     "act": "K:walk 2600",
+     "cam": "wide",
+     "act": "B:walk 1000; K:walk 1270",
      "idx": 15,
      "wav": "vo/f2ad8a0a3f44.wav",
      "start": 232.647,
@@ -4221,7 +4223,7 @@
      "w": "K",
      "t": "They know your name best of all, Mitts. They say it more than anyone's.",
      "mood": "whisper",
-     "cam": "close K",
+     "cam": "at 1200 470 2.0",
      "idx": 16,
      "wav": "vo/e99f42367df2.wav",
      "start": 237.79,
@@ -4305,6 +4307,7 @@
      "mood": "ominous",
      "cam": "wide",
      "hold": 2.0,
+     "act": "K:walk 3000",
      "idx": 17,
      "start": 241.951,
      "end": 243.951,

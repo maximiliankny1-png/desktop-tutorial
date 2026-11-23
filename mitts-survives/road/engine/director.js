@@ -114,21 +114,24 @@ function buildShots() {
   SC.forEach((S, si) => {
     if (['title', 'end'].includes(S.id)) { SHOTS.push({ si, t0: S.start, t1: S.start + S.dur, special: S.id, trans: ENTER[S.id] }); EV.push({ t: S.start, type: 'trans', name: ENTER[S.id] }); return; }
     S.lines.forEach((L, li) => {
-      const next = S.lines[li + 1], t1 = next ? next.start - .06 : S.start + S.dur, t0 = li === 0 ? S.start : L.start - .06;
-      let parts = (L.cam || 'wide').split(' '), base = parts[0], who = parts[1] || (SPEAKER[L.w] || null);
+      const next = S.lines[li + 1], T1 = next ? next.start - .06 : S.start + S.dur, T0 = li === 0 ? S.start : L.start - .06;
+      const segs = [[T0, L.cam || 'wide']]; if (L.cut) for (const tok of L.cut.split(';')) { const m = tok.trim().match(/^([\d.]+)(s?):(.*)$/); if (m) segs.push([m[2] ? L.start + +m[1] : L.start + (L.end - L.start) * +m[1], m[3].trim()]); }
+      segs.sort((a, b) => a[0] - b[0]);
+      segs.forEach(([t0, camStr], si2) => { const t1 = si2 < segs.length - 1 ? segs[si2 + 1][0] : T1;
+      let parts = camStr.split(' '), base = parts[0], who = parts[1] || (SPEAKER[L.w] || null);
       const dlg = !!SPEAKER[L.w] && (base === 'close' || base === 'two' || base === 'med') && (!parts[1] || parts[1] === SPEAKER[L.w]);
       if (dlg) { base = 'talk'; who = SPEAKER[L.w]; }
       // chunk by punctuation / length so the picture changes about every 2-4 s
-      const cuts = [t0]; const ws = L.words || [];
+      const cuts = [t0]; const ws = (L.words || []).filter(w => w.s > t0 + .2 && w.s < t1 - .2);
       for (let i = 1; i < ws.length; i++) { const prev = ws[i - 1].w, since = ws[i].s - cuts[cuts.length - 1]; if ((/[,.;:!?—-]$/.test(prev) && since > 1.7) || since > 3.7) cuts.push(ws[i].s - .06); }
       if (L.hold || dlg || base === 'at' || base === 'insert' || base === 'busint') { cuts.length = 1; }
       cuts.forEach((c0, k) => {
         const c1 = k < cuts.length - 1 ? cuts[k + 1] : t1; if (c1 - c0 < .25) return;
-        const kind = base === 'talk' || base === 'at' ? base : ALT[base] ? ALT[base][k % 3] : 'wide', first = k === 0 && li === 0;
+        const kind = base === 'talk' || base === 'at' ? base : ALT[base] ? ALT[base][k % 3] : 'wide', first = k === 0 && li === 0 && si2 === 0;
         let trans = first ? ENTER[S.id] : 'cut';
         SHOTS.push({ si, li, k, t0: c0, t1: c1, cam: base === 'busint' ? 'busint' : kind, who: base === 'busint' ? (parts[1] || null) : (who || null), base, trans, insert: base === 'insert' ? (parts[1] || 'radio') : null, at: base === 'at' ? parts.slice(1).map(Number) : null, dlg, set: L.set, mood: L.mood });
         if (trans !== 'cut') EV.push({ t: c0, type: 'trans', name: trans });
-      });
+      }); });
       if (L.card) EV.push({ t: L.start, type: 'card', name: L.card });
       if (L.fx) EV.push({ t: L.start, type: 'fx', name: L.fx });
     });
@@ -207,20 +210,22 @@ function drawChars(c, sh, t, cam) {
   layer(c, cam, 1, () => {
     const extras = extrasFor(sh, S, set, t);
     for (const e of extras.behind) paleFig(c, e);
-    carryFix(S, list, t);
-    for (const q of list) {
+    carryFix(S, list, t); beforeChars(c, S, set, t, list);
+    for (const q of list) { if (q.hidden) continue;
       const talk = L && SPEAKER[L.w] === q.id ? talkAt(L, t) : 0;
       const face = faceFor(S, L, q, t);
-      if (q.id === 'B') { biscuit(c, { crown: crownAt(S, t), turn: q.turn, x: q.x, y: q.y, s: q.s, t, pose: q.pose === 'push' ? 'walk' : q.pose, flip: q.flip, wag: q.pose === 'stand' || q.pose === 'sit' ? 8 : 14, eye: L && L.mood === 'panic' ? 'wide' : '' }); continue; }
+      if (q.id === 'B') { biscuit(c, { crown: crownAt(S, t), turn: q.turn, x: q.x, y: q.y, s: q.s, t, pose: q.pose === 'push' ? 'walk' : q.pose, flip: q.flip, wag: q.pose === 'stand' || q.pose === 'sit' ? 8 : 14, eye: L && L.mood === 'panic' ? 'wide' : '', alpha: q.alpha, ears: q.ears }); afterChar(c, S, set, q, t); continue; }
       const sick = q.id === 'T' && sickAt(S);
       const pose = q.pose === 'push' ? 'push' : q.pose;
       const reach = reachFor(S, set, q, t);
-      human(c, { from: q.from, blend: q.blend, fromPh: q.fromPh, fromSeat: q.fromSeat, turn: q.turn, reach, kind: KIND[q.id], id: q.id, x: q.x, y: q.y, s: q.s, t, pose, flip: q.flip, ph: q.ph, talk, face, sick, sleep: q.pose === 'lie' && q.id === 'T', pack: q.id === 'M' && packAt(S, t), cane: q.id === 'O', torn: q.id === 'O' && tornAt(sh.si, t), slump: q.pose === 'sit' && q.id === 'T' && sick && !q.bed, seat: q.seat, bed: q.bed,
-        cloth: q.id === 'T' && set === 'infirmary' && ['gen', 'dusk'].includes(S.id), prop: q.id === 'M' && q.pose === 'hammer' ? wrench : q.id === 'T' && S.id === 'dusk' && q.pose === 'sit' ? soup : q.id === 'O' && q.pose === 'pour' ? bottle : null });
-      if (q.pose === 'push') cartW(c, q.x, q.y, q.s, q.flip, cartCans(S, t), q.ph);
+      if (q.face) Object.assign(face, q.face);
+      human(c, { from: q.from, blend: q.blend, fromPh: q.fromPh, fromSeat: q.fromSeat, turn: q.turn, reach, reachB: q.reachB, lean2: q.lean2, kind: KIND[q.id], id: q.id, x: q.x, y: q.y, s: q.s, t, pose, flip: q.flip, ph: q.ph, talk, face, sick, sleep: q.pose === 'lie' && q.id === 'T', pack: q.id === 'M' && packAt(S, t), torn: q.id === 'O' && tornAt(sh.si, t), slump: q.pose === 'sit' && q.id === 'T' && sick && !q.bed, seat: q.seat, bed: q.bed,
+        cloth: q.id === 'T' && set === 'infirmary' && ['gen', 'dusk'].includes(S.id), prop: q.prop || null, alpha: q.alpha, lean: q.lean, headTilt: q.headTilt, handB: q.handB, cane: q.cane != null ? q.cane : q.id === 'O' });
+      afterChar(c, S, set, q, t);
+      if (q.pose === 'push' && !q.nocart) cartW(c, q.x, q.y, q.s, q.flip, cartCans(S, t), q.ph);
       else if (q.id === 'O' && (set === 'depot' || set === 'stadium')) { const pk = parkedCart(sh.si, t); if (pk) cartW(c, pk.x, q.y, q.s, pk.flip, cartCans(S, t), .5); }
     }
-    for (const e of extras.front) paleFig(c, e);
+    for (const e of extras.front) paleFig(c, e); afterChars(c, S, set, t, list);
     if (set === 'street' && S.id === 'rest') { const mx = 2400 + 160, y0 = 880 - 800 + 150, g = c.createLinearGradient(mx, 0, mx + 520, 0); g.addColorStop(0, 'rgba(10,12,14,0)'); g.addColorStop(1, 'rgba(10,12,14,.96)'); c.fillStyle = g; c.fillRect(mx, y0, 520, 884 - y0); c.fillStyle = 'rgba(10,12,14,.96)'; c.fillRect(mx + 520, y0, 2400, 884 - y0); }
   });
 }
