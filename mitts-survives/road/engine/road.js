@@ -235,7 +235,7 @@ drawInsert = function (c, name, lt, t, o) {
     for (let r = 0; r < 5; r++) for (let k = 0; k < 6; k++) { circ(c, -60 + k * 30, -30 + r * 34, 9); fl(c, '#1a1c20'); } circ(c, 120, -240, 14); fl(c, Math.floor(t * 3) % 2 ? '#ff5a4a' : '#5a1a14'); c.restore();
     for (let i = 0; i < 4; i++) { c.strokeStyle = `rgba(120,255,190,${.5 - i * .1})`; c.lineWidth = 7; c.beginPath(); c.arc(1080, 60, 50 + ((t * 90 + i * 45) % 180), -1.4, .3); c.stroke(); } glow(c, 980, 400, 700, 'rgba(90,255,160,A)', .16); return; }
   if (name === 'note') { vgrad(c, 0, 0, W, H, [[0, '#4a4a52'], [1, '#2a2a30']]); c.fillStyle = '#9aa6b0'; c.fillRect(260, 120, 1400, 840); c.strokeStyle = '#2a2a30'; c.lineWidth = 30; c.strokeRect(260, 120, 1400, 840); cap(c, 960, 120, 960, 960, 20, '#2a2a30');
-    c.save(); c.translate(960, 560); c.rotate(-.05); rr(c, -440, -260, 880, 520, 10); fl(c, '#3a3226'); const k = clamp(lt / 2.2); c.save(); c.beginPath(); c.rect(-420, -240, 840 * k, 480); c.clip(); label(c, 'TURN THE', 0, -110, 110, '#f4f2ea', 'center'); label(c, 'RADIO OFF.', 0, 20, 110, '#f4f2ea', 'center'); label(c, 'PLEASE', 0, 150, 90, '#e8b830', 'center'); c.restore(); c.restore();
+    c.save(); c.translate(960, 560); c.rotate(-.05); rr(c, -440, -260, 880, 520, 10); fl(c, '#3a3226'); const k = clamp(lt / 2.2); c.save(); c.beginPath(); c.rect(-420, -240, 840 * k, 480); c.clip(); label(c, 'TURN THE', 0, -110, 110, '#f4f2ea', 'center'); label(c, 'RADIO OFF.', 0, 20, 110, '#f4f2ea', 'center'); label(c, 'PLEASE', 0, 150, 90, '#f4f2ea', 'center'); c.restore(); c.restore();
     for (const hx of [440, 1480]) { circ(c, hx, 600, 70); fl(c, '#f4f2ea'); } return; }
 };
 

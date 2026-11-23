@@ -43,8 +43,8 @@ function simulate() {
       if (L.place) for (const tok of L.place.split(';')) { const m = tok.trim().match(/^(\w):(-?\d+)$/); if (m && S.chars[m[1]]) seg(m[1], { t0: L.start - .06, x0: +m[2], x1: +m[2], pose: 'stand', flip: 1, turn: true }); }
       L.set = cur;
       if (L.act) L.act.split(';').forEach(tok => {
-        const m = tok.trim().match(/^(\w):(\w+)(?:\s+(-?\d+))?(?:\s+@(\d+))?$/); if (!m) return; const [, id, pose, tx, at] = m; if (!S.chars[id]) return;
-        const l = last(id), t0 = L.start - .1, nowX = posAt(l, t0), sz = id === 'B' ? SZ.B : SZ[id];
+        const m = tok.trim().match(/^(\w):(\w+)(?:\s+(-?\d+))?(?:\s+@(\d+))?(?:\s+\+([\d.]+))?$/); if (!m) return; const [, id, pose, tx, at, dl] = m; if (!S.chars[id]) return;
+        const l = last(id), t0 = L.start - .1 + (dl ? +dl : 0), nowX = posAt(l, t0), sz = id === 'B' ? SZ.B : SZ[id];
         if (pose === 'face') { seg(id, { t0: t0 - .05, x0: nowX, x1: nowX, pose: (l.moving && t0 < l.t1) || l.pose === 'push' ? 'stand' : l.pose, flip: +tx < 0 ? -1 : 1, turn: true }); return; }
         if (tx != null && (pose === 'walk' || pose === 'run' || pose === 'push')) {
           const x1 = +tx, dist = Math.abs(x1 - nowX); let dur = Math.max(.5, dist / (SPEED[pose] * sz));
