@@ -158,7 +158,7 @@ for sc in TL["scenes"]:
         if "radio crackles" in tx: put(mix_sfx, l["start"], hp(lp(noise(1.2), 4000), 700) * env(1.2, .01, .4), .25)
         if "barks" in tx: put(mix_sfx, word_t(l, "barks"), lp(noise(.18), 1800) * env(.18, .004, .05) * 2, .5)
         if "tears" in tx: put(mix_sfx, word_t(l, "tears"), hp(noise(.5), 1200) * env(.5, .02, .18), .3)
-        if "knock" in tx and "door" in tx: [put(mix_sfx, word_t(l, "knock") + .6 + k * .42, lp(noise(.12), 700) * env(.12, .001, .03) * 2 + thump(90, .2, .04), .55) for k in range(3)]
+        if "knock" in tx and "door" in tx: [put(mix_sfx, word_t(l, "knock") + .6 + k * .42, lp(noise(.2), 700) * env(.2, .001, .03) * 2 + thump(90, .2, .04), .55) for k in range(3)]
         if tx.startswith("and roars"): put(mix_sfx, l["start"], (sine(60, 3.5) + .5 * sine(120, 3.5) + lp(noise(3.5), 800) * .6) * swell(3.5, .1), .6)
         if "turns the key" in tx or "slams the bus into gear" in tx: put(mix_sfx, word_t(l, "key|gear"), (sine(48, 2.5) + .5 * sine(96, 2.5) + lp(noise(2.5), 700) * .5) * swell(2.5, .25), .45)
         if "bolt snaps" in tx: put(mix_sfx, word_t(l, "snaps"), clang(1.2), .7); put(mix_sfx, word_t(l, "scream"), squeak(.9) + hp(noise(.9), 1800) * env(.9, .01, .3) * .3, .6)

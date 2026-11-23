@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build THE HAVEN:  bash make.sh out.mp4      (voices must be done: python voice.py)
+# Build THE ROAD TO THE SEA:  bash make.sh out.mp4      (voices must be done: python voice.py)
 # chunks are cached in seg/ so a restart only redoes what is missing:  rm -rf seg  to force a full re-render
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; cd "$HERE"; OUT="$(realpath -m "$1")"; CH=2400
