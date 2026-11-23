@@ -115,7 +115,7 @@ scene("bus", "stadium", "Old yellow", ("7:45", "8:20"), "warm", [
 scene("road", "road", "The road", ("9:10", "12:05"), "calm", [
     L("N", "Day three. The highway out of the city is a river of dead cars, and the bus weaves between them like a needle through cloth.", "calm", cam="wide"),
     L("O", "Hold on to something. I don't do slow.", "glad", cam="insert busfront"),
-    L("N", "Mitts rides up front with the map. Theo lies across the back seat. And Biscuit sticks his crowned head out of the window, ears flying.", "warm", cam="busint"),
+    L("N", "Mitts rides up front with the map. Theo lies across the back seat. And Biscuit sticks his crowned head out of the window, ears flying.", "warm", cam="busint", cut="0.6:at 1180 300 2.3"),
     L("M", "Eleven hundred kilometres. We just have to keep the wheels turning.", "glad", cam="busint M"),
     L("N", "The city thins out. Fields. Pylons. A green road sign, bent in half: Coast, one thousand and ninety kilometres.", "calm", cam="wide", card="route1"),
     L("O", "Ten kilometres down. Only one thousand and ninety to go. Somebody sing something.", "glad", cam="busint O"),

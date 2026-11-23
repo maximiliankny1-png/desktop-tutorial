@@ -23,8 +23,9 @@ function yellowBus(c, x, G, o = {}) {
   // windows (passengers), driver window, windscreen
   const wins = []; for (let i = 0; i < 7; i++) { const [wx, ww] = busWin(i); wins.push([wx, y0 + 108, ww, 172, i]); } wins.push([BUS_DRV[0], y0 + 100, BUS_DRV[1], 190, 'drv']);
   for (const [wx, wy, ww, wh] of wins) { rr(c, wx, wy, ww, wh, 14); fl(c, glass); c.fillStyle = mix('#3c4a58', '#141a26', night); c.fillRect(wx, wy + wh * .62, ww, wh * .38); }   // the back of the seats inside
-  for (const q of (o.crowd || [])) { const w = wins.find(w => w[4] === (q.win != null ? q.win : SEATOF[q.kind])); if (!w) continue; c.save(); rr(c, w[0], w[1], w[2], w[3], 14); c.clip(); busPerson(c, w[0] + w[2] * .5, w[1] + 70, q.kind, o.t || 0, night, q.talk || 0, q.ears); c.restore(); }
+  for (const q of (o.crowd || [])) { const w = wins.find(w => w[4] === (q.win != null ? q.win : SEATOF[q.kind])); if (!w || q.out) continue; c.save(); rr(c, w[0], w[1], w[2], w[3], 14); c.clip(); busPerson(c, w[0] + w[2] * .5, w[1] + 70, q.kind, o.t || 0, night, q.talk || 0, q.ears); c.restore(); }
   for (const [wx, wy, ww, wh] of wins) { c.save(); rr(c, wx, wy, ww, wh, 14); c.clip(); c.fillStyle = `rgba(255,255,255,${.16 - night * .1})`; poly(c, [[wx + ww * .15, wy], [wx + ww * .42, wy], [wx + ww * .18, wy + wh], [wx - ww * .1, wy + wh]]); c.fill(); c.restore(); c.strokeStyle = Y2; c.lineWidth = 9; rr(c, wx, wy, ww, wh, 14); c.stroke(); cap(c, wx + 4, wy + wh * .5, wx + ww - 4, wy + wh * .5, 5, Y2); }
+  for (const q of (o.crowd || [])) if (q.out) { const w = wins.find(w => w[4] === SEATOF[q.kind]); if (w) { c.save(); c.beginPath(); c.rect(w[0] - 400, w[1] - 300, w[2] + 800, w[3] + 296); c.clip(); busPerson(c, w[0] + w[2] * .78, w[1] + 38, q.kind, o.t || 0, night, 0, 'out'); const tt = o.t || 0; for (let k = 0; k < 4; k++) { const d = (tt * 2.2 + k / 4) % 1; cap(c, w[0] + w[2] + 90 - d * 500, w[1] + 20 + k * 30, w[0] + w[2] - d * 500 + 10, w[1] + 20 + k * 30, 3, `rgba(255,255,255,${.5 * (1 - d)})`); } c.restore(); } }
   poly(c, [[1890, y0 + 64], [1916, y0 + 64], [1966, y0 + 326], [1944, y0 + 326]], glass); cap(c, 1900, y0 + 90, 1940, y0 + 300, 4, 'rgba(255,255,255,.35)');
   // front: grille, headlight, bumpers, the wipers; rear: tail/brake light
   rr(c, 2150, y0 + 430, 30, BOT - 80 - (y0 + 430), 6); fl(c, '#4a4a52'); for (let k = 0; k < 5; k++) cap(c, 2154, y0 + 450 + k * 36, 2176, y0 + 450 + k * 36, 4, '#2a2a30');
@@ -50,8 +51,8 @@ function yellowBus(c, x, G, o = {}) {
 // a passenger seen through a side window: head + shoulders, facing the front of the bus
 function busPerson(c, x, y, kind, t, night, talk = 0, ears) {
   c.save(); c.translate(x, y); if (night) { c.globalAlpha = 1 - night * .35; }
-  if (kind === 'B') { const e = ears != null ? ears : Math.sin(t * 1.7) * .05; ell(c, -10, 110, 60, 50); fl(c, '#b9794a'); circ(c, 0, 20, 52); fl(c, '#b9794a'); ell(c, 44, 34, 34, 24); fl(c, '#e6c79a'); circ(c, 74, 26, 10); fl(c, '#24242c'); c.fillStyle = '#24242c'; ell(c, 18, 6, 7, 10); c.fill();
-    c.save(); c.translate(-28, -14); c.rotate(.3 + e); ell(c, -6, 30, 18, 38); fl(c, '#9a6038'); c.restore(); cap(c, -30, 68, 40, 72, 16, '#d6403f');
+  if (kind === 'B') { const out = ears === 'out', e = out ? 0 : ears != null ? ears : Math.sin(t * 1.7) * .05; ell(c, -10, 110, 60, 50); fl(c, '#b9794a'); circ(c, 0, 20, 52); fl(c, '#b9794a'); ell(c, 44, 34, 34, 24); fl(c, '#e6c79a'); circ(c, 74, 26, 10); fl(c, '#24242c'); c.fillStyle = '#24242c'; ell(c, 18, 6, 7, 10); c.fill();
+    if (out) { for (const [ox, ph] of [[-30, 0], [-14, 1.7]]) { c.save(); c.translate(ox, -10); c.rotate(-1.35 + Math.sin(t * 24 + ph) * .28 + Math.sin(t * 41 + ph) * .1); ell(c, 0, -40, 16, 44); fl(c, ph ? '#b0703f' : '#9a6038'); c.restore(); } } else { c.save(); c.translate(-28, -14); c.rotate(.3 + e); ell(c, -6, 30, 18, 38); fl(c, '#9a6038'); c.restore(); } cap(c, -30, 68, 40, 72, 16, '#d6403f');
     if (crownOn()) poly(c, [[-34, -26], [-34, -54], [-18, -36], [-4, -60], [10, -36], [24, -54], [26, -26]], '#f2c230'); c.restore(); return; }
   const top = { M: '#66714f', O: '#8d3a4c', T: '#737982', P: '#2f9a94' }[kind] || '#5a5a60'; rr(c, -62, 70, 124, 110, 40); fl(c, top);
   circ(c, 0, 0, 60); fl(c, kind === 'T' ? '#eee3d0' : '#f2ece0');
@@ -117,10 +118,12 @@ stadiumBuilding = function (c, t, night, towerOn, o) { _stadBld(c, t, night, tow
   cap(c, MWX, MWY - MWH / 2, MWX, MWY + MWH / 2, 8, '#3a4048'); rr(c, MWX - MWW / 2 - 20, MWY + MWH / 2 + 8, MWW + 40, 14, 4); fl(c, '#5a6068'); };
 // roadOpts: the bus leaving Haven through the empty city
 const _roadOpts = roadOpts;
-roadOpts = function (S, t, L) { const o = _roadOpts(S, t, L); if (S.id === 'bus') { o.variant = 'city'; o.dist = (t - lineIdx(S, 13).start + 1) * 1100; o.speed = 1; } return o; };
+roadOpts = function (S, t, L) { const o = _roadOpts(S, t, L); if (S.id === 'bus') { o.variant = 'city'; o.dist = (t - lineIdx(S, 13).start + 1) * 1100; o.speed = 1; }
+  if (S.id === 'road') { const tR = after(S, /city thins out/); o.variant = 'fields'; o.cityEnd = (tR - S.start) * 1500 + 1700; const L2 = lineIdx(S, 2), L3 = lineIdx(S, 3); o.map = t > L2.start - .2 && t < L3.end + .3; o.bout = t > L2.start + (L2.end - L2.start) * .6 - .1 && t < L2.end + .3; }
+  return o; };
 // the road set: seated passengers in the windows (not floating heads), Biscuit's ears out of the window
 SETS.road.draw = function (c, t, cam, o) { roadWorld(c, t, cam, o);
-  layer(c, cam, 1, () => { const bob = Math.sin(t * 9) * 2 * (o.speed || 0); c.save(); c.translate(0, bob); yellowBus(c, BUS_X, 880, { dist: o.dist, head: o.head, brake: o.brake, t, night: o.tod === 'night' ? 1 : o.tod === 'dusk' ? .3 : 0, cans: o.cans, door: 0, crowd: o.crowd || [{ kind: 'O' }, { kind: 'M' }, { kind: 'B', ears: o.ears }, { kind: 'T' }] }); c.restore();
+  layer(c, cam, 1, () => { const bob = Math.sin(t * 9) * 2 * (o.speed || 0); c.save(); c.translate(0, bob); yellowBus(c, BUS_X, 880, { dist: o.dist, head: o.head, brake: o.brake, t, night: o.tod === 'night' ? 1 : o.tod === 'dusk' ? .3 : 0, cans: o.cans, door: 0, crowd: o.crowd || [{ kind: 'O' }, { kind: 'M' }, { kind: 'B', out: o.bout }, { kind: 'T' }] }); c.restore();
     for (const q of (o.cling || [])) paleFig(c, q); if (o.after) o.after(c, t); }); };
 
 const _setOpts3 = setOpts;

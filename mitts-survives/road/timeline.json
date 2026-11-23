@@ -7020,6 +7020,7 @@
      "t": "Mitts rides up front with the map. Theo lies across the back seat. And Biscuit sticks his crowned head out of the window, ears flying.",
      "mood": "warm",
      "cam": "busint",
+     "cut": "0.6:at 1180 300 2.3",
      "idx": 2,
      "wav": "vo/f0400a79955c.wav",
      "start": 391.682,
