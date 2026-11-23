@@ -9363,19 +9363,19 @@
    "mood": "tense",
    "cast": {
     "M": [
-     700,
+     -235,
      "stand"
     ],
     "T": [
-     450,
+     -235,
      "stand"
     ],
     "O": [
-     960,
+     -235,
      "stand"
     ],
     "B": [
-     810,
+     -235,
      "stand"
     ]
    },
@@ -9529,7 +9529,7 @@
      "t": "The bus stops in the full sun, right next to the pumps.",
      "mood": "calm",
      "cam": "wide",
-     "act": "M:walk 900; T:walk 650; O:walk 1160; B:walk 1010",
+     "act": "O:walk 1160 +2.4; M:walk 900 +2.8; T:walk 650 +3.2; B:walk 1010 +3.5",
      "idx": 1,
      "wav": "vo/a3429b0c87c6.wav",
      "start": 540.154,
@@ -9818,6 +9818,7 @@
      "t": "Oh no.",
      "mood": "glad",
      "cam": "close M",
+     "act": "M:walk 995",
      "idx": 5,
      "wav": "vo/d3588cfc9f07.wav",
      "start": 554.115,
@@ -10682,6 +10683,7 @@
      "t": "Everybody in! Now!",
      "mood": "panic",
      "cam": "close O",
+     "act": "O:run -235; T:run 930 +0.2; M:run 1500 +0.2",
      "idx": 15,
      "wav": "vo/4a5491542c1e.wav",
      "start": 608.01,
@@ -10708,8 +10710,8 @@
      "w": "N",
      "t": "Mitts grabs the last can. Theo hauls Biscuit up the steps. And Mrs. Okafor slams the bus into gear before the door is even closed.",
      "mood": "panic",
-     "cam": "follow M",
-     "act": "M:run 500; T:run 450; O:run 560; B:run 520",
+     "cam": "at 300 560 .7",
+     "act": "T:run -235 +0.3; M:run -235 +0.8",
      "idx": 16,
      "wav": "vo/596b70b0b143.wav",
      "start": 610.07,
@@ -10846,7 +10848,7 @@
      "w": "N",
      "t": "The Pale pour out into the shade, fast, faster than anything should be. And the bus tears out of the forecourt with three of them clinging to the back.",
      "mood": "panic",
-     "cam": "wide",
+     "cam": "at 760 560 .62",
      "set2": "road",
      "idx": 17,
      "wav": "vo/ef4874e6a09f.wav",
@@ -11078,7 +11080,7 @@
      "w": "N",
      "t": "Mrs. Okafor swings the bus hard into the sunlight. The sun breaks through the clouds again, and the Pale let go, one by one, tumbling into the road with their hands over their faces.",
      "mood": "tense",
-     "cam": "wide",
+     "cam": "at 620 560 .62",
      "idx": 20,
      "wav": "vo/2c604c40f24c.wav",
      "start": 628.092,

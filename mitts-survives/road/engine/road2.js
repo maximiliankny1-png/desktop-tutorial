@@ -23,7 +23,7 @@ charState = function (si, id, t) {
 // ---- getting in / out of a vehicle: DOORS[scene] = { x: door x (or fn of t), rise: px, ev: { id: [[t, 'in'|'out'], ...] } }
 const DOORS = {};
 function doorFx(q, S, t) {
-  const D = DOORS[S.id] && DOORS[S.id](S); if (!D || !D.ev[q.id]) return; const ev = D.ev[q.id], rise = D.rise || 70, dur = .5;
+  if (q.pose === 'off') return; const D = DOORS[S.id] && DOORS[S.id](S); if (!D || !D.ev[q.id]) return; const ev = D.ev[q.id], rise = D.rise || 70, dur = .5;
   let last = null; for (const e of ev) if (t >= e[0]) last = e;
   if (!last) { if (ev[0][1] === 'out') q.pose = 'off'; return; }
   const k = clamp((t - last[0]) / dur), dx = typeof D.x === 'function' ? D.x(t) : D.x;

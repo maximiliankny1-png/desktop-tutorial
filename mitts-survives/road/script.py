@@ -147,11 +147,11 @@ scene("road", "road", "The road", ("9:10", "12:05"), "calm", [
 # ---------------------------------------------------------------- 3b. MARROW CREEK (the petrol station)
 scene("station", "station", "Marrow Creek", ("12:20", "13:05"), "tense", [
     L("N", "The town is called Marrow Creek. A main street, a little church, and a petrol station with a faded sign and a shop full of darkness.", "calm", cam="wide"),
-    L("N", "The bus stops in the full sun, right next to the pumps.", "calm", cam="wide", act="M:walk 900; T:walk 650; O:walk 1160; B:walk 1010"),
+    L("N", "The bus stops in the full sun, right next to the pumps.", "calm", cam="wide", act="O:walk 1160 +2.4; M:walk 900 +2.8; T:walk 650 +3.2; B:walk 1010 +3.5"),
     L("O", "The tanks under the ground still have fuel in them. Nobody has driven a car in three years.", "calm", cam="close O"),
     L("M", "How do we get it out with no power?", "tense", cam="close M"),
     L("O", "A hose, a bucket, and somebody with excellent lungs.", "glad", cam="close O"),
-    L("M", "Oh no.", "glad", cam="close M"),
+    L("M", "Oh no.", "glad", cam="close M", act="M:walk 995"),
     L("N", "Mitts siphons fuel from the underground tank, and gets a mouthful of diesel on the second try. Mrs. Okafor laughs so hard she has to sit down.", "warm", cam="med", act="M:crouch"),
     L("N", "Never start a siphon with your mouth. Push the hose all the way in, block the top with your thumb, pull it out lower than the tank, and let gravity do the work.", "calm", cam="wide", card="siphon"),
     L("M", "Note to self. Gravity. Not mouth.", "weak", cam="close M"),
@@ -161,16 +161,16 @@ scene("station", "station", "Marrow Creek", ("12:20", "13:05"), "tense", [
     L("T", "They can't come out. Not in the sun. Right?", "whisper", cam="close T"),
     L("N", "And then, the clouds come.", "ominous", cam="wide"),
     L("N", "A shadow slides across the forecourt. Across the pumps. Across the bus. And the shop door begins to open.", "panic", cam="wide", fx="dark"),
-    L("O", "Everybody in! Now!", "panic", cam="close O"),
-    L("N", "Mitts grabs the last can. Theo hauls Biscuit up the steps. And Mrs. Okafor slams the bus into gear before the door is even closed.", "panic", cam="follow M", act="M:run 500; T:run 450; O:run 560; B:run 520"),
-    L("N", "The Pale pour out into the shade, fast, faster than anything should be. And the bus tears out of the forecourt with three of them clinging to the back.", "panic", cam="wide", set2="road"),
+    L("O", "Everybody in! Now!", "panic", cam="close O", act="O:run -235; T:run 930 +0.2; M:run 1500 +0.2"),
+    L("N", "Mitts grabs the last can. Theo hauls Biscuit up the steps. And Mrs. Okafor slams the bus into gear before the door is even closed.", "panic", cam="at 300 560 .7", act="T:run -235 +0.3; M:run -235 +0.8"),
+    L("N", "The Pale pour out into the shade, fast, faster than anything should be. And the bus tears out of the forecourt with three of them clinging to the back.", "panic", cam="at 760 560 .62", set2="road"),
     L("M", "They're on the back! They're on the back!", "panic", cam="busint M"),
     L("O", "Hold on!", "panic", cam="busint O"),
-    L("N", "Mrs. Okafor swings the bus hard into the sunlight. The sun breaks through the clouds again, and the Pale let go, one by one, tumbling into the road with their hands over their faces.", "tense", cam="wide"),
+    L("N", "Mrs. Okafor swings the bus hard into the sunlight. The sun breaks through the clouds again, and the Pale let go, one by one, tumbling into the road with their hands over their faces.", "tense", cam="at 620 560 .62"),
     L("N", "Behind them, Marrow Creek shrinks to a dot.", "calm", cam="wide"),
     L("M", "I have diesel in my mouth, and fear in my heart.", "weak", cam="busint M"),
     L("O", "Welcome to bus travel, dear.", "warm", cam="busint O"),
-], cast={"M": (700, "stand"), "T": (450, "stand"), "O": (960, "stand"), "B": (810, "stand")}, day=3)
+], cast={"M": (-235, "stand"), "T": (-235, "stand"), "O": (-235, "stand"), "B": (-235, "stand")}, day=3)
 
 # ---------------------------------------------------------------- 4. THE RING OF LIGHT (night in a field)
 scene("ring", "camp", "The ring of light", ("19:40", "21:10"), "warm", [

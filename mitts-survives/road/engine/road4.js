@@ -8,7 +8,7 @@ const ridge = (u, a, s) => Math.sin(u * .0011 * s + a) * .5 + Math.sin(u * .0023
 function roadWorld(c, t, cam, o) {
   const tod = o.tod || 'day', dist = o.dist || 0, night = tod === 'night' ? 1 : tod === 'dusk' ? .35 : tod === 'dawn' ? .25 : 0, grey = o.grey || 0, G = 880;
   const isCity = u => o.variant === 'city' || (o.cityEnd != null && u < o.cityEnd), mtn = o.variant === 'mountain';
-  const nc = (a, b) => mix(a, b, night), gc = (col) => grey ? mix(col, '#8a9096', grey * .35) : col;
+  const nc = (a, b) => mix(a, b, night), gc = col => col;
   layer(c, cam, 0, () => { skyFor(c, tod, o.sunX || 1500, o.sunY || (tod === 'dusk' ? 600 : 330)); if (grey > 0) { c.fillStyle = `rgba(110,118,130,${.55 * grey})`; c.fillRect(0, 0, W, H); for (let i = 0; i < 9; i++) { const x = ((i * 380 - t * 18) % 2600 + 2600) % 2600 - 400; ell(c, x, 120 + (i % 4) * 60, 300, 60); c.fillStyle = `rgba(80,86,98,${.6 * grey})`; c.fill(); } } });
   // far ridge (smooth, a function of the world position)
   layer(c, cam, .06, () => { const off = dist * .06, r = visRange(cam, .06);
@@ -59,6 +59,7 @@ function roadWorld(c, t, cam, o) {
     if (o.jam != null) { const jx = BUS_X + BUS_L + 260 + o.jam; for (let k = 0; k < 9; k++) { wreck(c, jx + k * 430, G - 60 + (k % 2) * 40, 420, ['#8a4b3a', '#4a6a8a', '#c9a23a', '#5a6a50', '#6a5a6a'][k % 5], k % 2 ? 1 : -1, k + 40); if (k % 3 === 1) wreck(c, jx + k * 430 + 140, G - 140, 380, '#7a7a80', 1, k + 60); } }
     if (o.sign) { const sx = 2900 - o.sign; cap(c, sx, G - 160, sx, G - 640, 14, '#7a7e84'); cap(c, sx + 360, G - 160, sx + 360, G - 640, 14, '#7a7e84'); c.save(); c.translate(sx + 180, G - 690); c.rotate(.12); rr(c, -230, -110, 460, 220, 16); fl(c, '#2f7a4a'); c.strokeStyle = '#f4f2ea'; c.lineWidth = 6; rr(c, -214, -94, 428, 188, 10); c.stroke(); c.fillStyle = '#f4f2ea'; c.font = '700 50px Poppins'; c.textAlign = 'center'; c.fillText('COAST', 0, -14); c.font = '700 64px Poppins'; c.fillText('1090 km', 0, 62); c.restore(); }
   });
+  if (grey > 0) { c.save(); c.setTransform(SS, 0, 0, SS, 0, 0); c.fillStyle = `rgba(60,66,82,${.3 * grey})`; c.fillRect(0, 0, W, H); c.restore(); }
   // foreground grass rushing past (soft, nearer than the road)
   if ((o.speed || 0) > .2 && !o.noFore) layer(c, cam, 1.35, () => { const r = visRange(cam, 1.35); c.save(); c.filter = 'blur(5px)'; tiles(dist * 1.35, 240, r, (n, x) => { for (let k = 0; k < 3; k++) { const gx = x + hash(n, k) * 200, gh = 50 + hash(n, k + 3) * 60; c.beginPath(); c.moveTo(gx - 8, 1300); c.quadraticCurveTo(gx - 4, 1300 - gh, gx + 6, 1300 - gh * 1.6); c.quadraticCurveTo(gx + 4, 1300 - gh, gx + 10, 1300); c.closePath(); fl(c, gc(nc(isCity(dist + 1200) ? '#5a6a50' : '#4f7a3a', '#101a12'))); } }); c.restore(); });
 }
