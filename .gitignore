@@ -12,3 +12,13 @@ mitts-survives/haven/*.mp4
 mitts-survives/haven/tiktok/
 mitts-survives/style-test2/stills/
 mitts-survives/style-test2/*.mp4
+mitts-survives/road/vo/*.wav
+mitts-survives/road/vo/words.json
+mitts-survives/road/seg/
+mitts-survives/road/audio.wav
+mitts-survives/road/stills/
+mitts-survives/road/*.log
+mitts-survives/road/events.json
+mitts-survives/road/__pycache__/
+mitts-survives/road/lint*.json
+mitts-survives/road/*.mp4
