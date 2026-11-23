@@ -67,7 +67,7 @@ function reachFor(S, set, q, t) {
   const tr = torchOf(S, t); if (tr && tr.who === q.id) { const h = torchHand(q, tr, t); return [h[0], h[1]]; }
   if (q.reachTo) return q.reachTo;
   if (set === 'rail' && (q.id === 'M' || q.id === 'T') && !q.noPump) { const a = Math.sin(railPump(S, t)) * .28, hx = RAIL_X + 560 + (q.id === 'M' ? -330 : 330) * Math.cos(a), hy = 880 - 340 + (q.id === 'M' ? -330 : 330) * Math.sin(a) + 40; return [hx, hy]; }
-  if (set === 'bridge' && S.id === 'bridge' && q.id === 'O' && t > after(S, /drips the last/) && t < after(S, /drips the last/, 4)) return [BR_RAIL + 560, 880 - 360];
+  if (set === 'bridge' && S.id === 'bridge' && q.id === 'O' && t > after(S, /drips the last/) && t < after(S, /drips the last/, 4)) return [RC0 + 560, 880 - 470];
   return null;
 }
 // the dark: everything black except the beam from the lens (and moonlight / the window)

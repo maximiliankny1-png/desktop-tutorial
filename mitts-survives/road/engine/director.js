@@ -12,7 +12,7 @@ const FORM = {
   gen: { M: [1050, 'stand'], P: [1350, 'stand'], B: [900, 'stand'], O: [650, 'stand'], T: [450, 'stand'] },
   road: {}, busint: {},
   camp: { M: [2126, 'stand', -1], B: [2126, 'stand', -1], O: [2126, 'stand', -1], T: [2126, 'stand', -1] },
-  bridge: { M: [700, 'stand'], T: [450, 'stand'], O: [960, 'stand'], B: [810, 'stand'] },
+  bridge: { M: [480, 'stand'], T: [220, 'stand'], O: [900, 'stand', -1], B: [340, 'stand'] },
   rail: { M: [470, 'stand'], T: [1250, 'stand', -1], O: [800, 'sit'], B: [1340, 'stand'] },
   sea: { M: [480, 'stand'], T: [230, 'stand'], O: [740, 'stand'], B: [590, 'stand'] },
 };
