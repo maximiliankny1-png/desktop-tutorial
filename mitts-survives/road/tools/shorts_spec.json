@@ -1,0 +1,20 @@
+[
+ {"end": "The buses will hold", "title": "LIGHTS OUT", "head": ["HAVEN", "WENT DARK!"], "f": 10, "cx": 0.7, "br": 1.7},
+ {"end": "One of the buses in the wall is moving", "title": "THE GENERATOR", "head": ["THE WALL", "IS MOVING!"], "f": 118, "cx": 0.58, "br": 1.4},
+ {"end": "Don't you tell me what he is", "title": "MARLOW", "head": ["HE TURNED", "IT OFF!"], "f": 170, "cx": 0.26, "br": 1.15},
+ {"end": "Today is the first", "title": "FOUR DAYS", "head": ["4 DAYS.", "1,100 KM."], "f": 264, "cx": 0.34, "br": 1},
+ {"end": "climbs into the driver's seat", "title": "THE YELLOW BUS", "head": ["WE HAVE", "A BUS!"], "f": 325, "cx": 0.32, "br": 1},
+ {"end": "A green road sign", "title": "DON'T ANSWER IT", "head": ["TURN THE", "RADIO OFF!"], "f": 365, "cx": 0.55, "br": 1},
+ {"end": "The white room", "title": "THE WHITE ROOM", "head": ["THEO", "REMEMBERS…"], "f": 470, "cx": 0.37, "br": 1},
+ {"end": "The bus stops in the full sun", "title": "COUNTED TWICE", "head": ["THE ROAD", "IS BLOCKED!"], "f": 518, "cx": 0.45, "br": 1},
+ {"end": "They're on the back!", "title": "MARROW CREEK", "head": ["THEY'RE ON", "THE BACK!"], "f": 622, "cx": 0.22, "br": 1},
+ {"end": "why did you really come", "title": "THE RING OF LIGHT", "head": ["LIGHT", "IS A WALL"], "f": 700, "cx": 0.38, "br": 1.2},
+ {"end": "Watching. Whispering his name.", "title": "THE WHISPER", "head": ["THEY KNOW", "HIS NAME!"], "f": 750, "cx": 0.45, "br": 1.2},
+ {"end": "The back of the bus glows red", "title": "BRAKE LIGHTS", "head": ["LET US", "IN…"], "f": 800, "cx": 0.72, "br": 1.3},
+ {"end": "Half of the bridge is gone", "title": "THE BRIDGE", "head": ["THE BRIDGE", "IS GONE!"], "f": 885, "cx": 0.6, "br": 1},
+ {"end": "Halfway across, a bolt snaps", "title": "THE WALKWAY", "head": ["DON'T", "LOOK DOWN!"], "f": 955, "cx": 0.2, "br": 1},
+ {"end": "Do you think mine is in that notebook", "title": "401 NAMES", "head": ["IS MY NAME", "IN IT?"], "f": 1038, "cx": 0.65, "br": 1},
+ {"end": "He's staring at a dark shape", "title": "DOWNHILL", "head": ["WHAT'S ON", "THE TRACKS?"], "f": 1100, "cx": 0.5, "br": 1},
+ {"end": "Mitts unwraps the radio", "title": "THE SEA", "head": ["WE MADE", "IT!"], "f": 1160, "cx": 0.5, "br": 1},
+ {"end": null, "title": "WELCOME, MITTS", "head": ["HE NEVER", "SAID HIS", "NAME…"], "f": 1207, "cx": 0.46, "br": 1}
+]
