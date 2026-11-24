@@ -73,3 +73,8 @@ const _drawInsert6 = drawInsert;
 drawInsert = function (c, name, lt, t, o) { _drawInsert6(c, name, lt, t, o); const S = SC[sceneAt(t)]; if (name !== 'radio2' || S.id !== 'ring') return; const L = lineIdx(S, 18); if (t < L.start - .1 || t > L.end + .5) return;
   const k = eio(clamp((t - L.start) / 1.6)), hx = lerp(2100, 1150, k) + (k >= 1 ? Math.sin(t * 28) * 4 : 0), hy = lerp(760, 520, k);
   c.setTransform(SS, 0, 0, SS, 0, 0); cap(c, 2300, 900, hx + 60, hy + 40, 90, '#737982'); cap(c, hx + 70, hy + 46, hx, hy, 70, '#eee3d0'); for (let f = 0; f < 4; f++) cap(c, hx, hy - 10 + f * 16, hx - 50 + f * 4, hy - 20 + f * 18, 18, '#eee3d0'); circ(c, hx + 20, hy + 6, 10); fl(c, 'rgba(196,66,63,.75)'); };
+// v3: at the campfire Mrs. Okafor puts her cane down: it lies on the grass beside her while she sits
+{ const _ch = CHOREO.ring; CHOREO.ring = (q, S, si, t) => { _ch(q, S, si, t); if (q.id === 'O' && q.pose === 'sit') q.cane = false; }; }
+{ const _b = BEFORE.ring; BEFORE.ring = (c, S, set, t, list) => { if (_b) _b(c, S, set, t, list); if (set !== 'camp') return; const q = list.find(p => p.id === 'O' && p.pose === 'sit'); if (!q) return;
+  const s = q.s || SZ.O, x0 = q.x - (q.flip || 1) * .34 * s, G = q.y; c.save(); c.lineCap = 'round'; c.lineWidth = .028 * s; c.strokeStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.moveTo(x0, G + 4); c.lineTo(x0 + q.flip * .5 * s, G + 4); c.stroke();
+  c.strokeStyle = '#6a4a30'; c.beginPath(); c.moveTo(x0, G - .014 * s); c.lineTo(x0 + q.flip * .46 * s, G - .014 * s); c.quadraticCurveTo(x0 + q.flip * .54 * s, G - .02 * s, x0 + q.flip * .53 * s, G - .08 * s); c.stroke(); c.restore(); }; }

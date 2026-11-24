@@ -147,7 +147,7 @@ scene("road", "road", "The road", ("9:10", "12:05"), "calm", [
 # ---------------------------------------------------------------- 3b. MARROW CREEK (the petrol station)
 scene("station", "station", "Marrow Creek", ("12:20", "13:05"), "tense", [
     L("N", "The town is called Marrow Creek. A main street, a little church, and a petrol station with a faded sign and a shop full of darkness.", "calm", cam="wide"),
-    L("N", "The bus stops in the full sun, right next to the pumps.", "calm", cam="wide", act="O:walk 1160 +2.4; M:walk 900 +2.8; T:walk 650 +3.2; B:walk 1010 +3.5"),
+    L("N", "The bus stops in the full sun, right next to the pumps.", "calm", cam="wide", act="O:walk 540 +2.4; M:walk 900 +2.8; T:walk 150 +3.2; B:walk 1010 +3.5"),
     L("O", "The tanks under the ground still have fuel in them. Nobody has driven a car in three years.", "calm", cam="close O"),
     L("M", "How do we get it out with no power?", "tense", cam="close M"),
     L("O", "A hose, a bucket, and somebody with excellent lungs.", "glad", cam="close O"),
@@ -175,11 +175,11 @@ scene("station", "station", "Marrow Creek", ("12:20", "13:05"), "tense", [
 # ---------------------------------------------------------------- 4. THE RING OF LIGHT (night in a field)
 scene("ring", "camp", "The ring of light", ("19:40", "21:10"), "warm", [
     L("N", "By sunset, they've driven four hundred kilometres. Mrs. Okafor's hands are shaking on the wheel.", "calm", cam="wide", bus=True, set2="road", cut="0.55:busint O"),
-    L("N", "The rule is daylight only. So when the sun touches the hills, they pull off into an open field, far from any building, far from any shadow.", "calm", cam="wide", set2="camp", act="O:walk 1480 +4.1; T:walk 1130 +4.5; M:walk 520 +4.9; B:walk 380 +5.2"),
+    L("N", "The rule is daylight only. So when the sun touches the hills, they pull off into an open field, far from any building, far from any shadow.", "calm", cam="wide", set2="camp", act="O:walk 1560 +4.1; T:walk 1070 +4.5; M:walk 520 +4.9; B:walk 380 +5.2"),
     L("O", "A circle of light. Like Haven. Every lamp we have, every torch, and the headlights.", "calm", cam="close O"),
     L("N", "They make a ring. Six camping lanterns, two flashlights, the bus headlights on low, and Theo's little fire right in the middle.", "warm", cam="wide", card="ring", act="T:walk 990; T:crouch +0.7; M:walk 330; M:crouch +0.9"),
     L("N", "Mrs. Okafor parks the bus facing the road. If you ever have to leave in a hurry, you never want to be reversing.", "calm", cam="wide", card="park"),
-    L("N", "They eat cold beans out of the can. Biscuit gets the last sausage, and falls asleep with his crown over one eye.", "warm", cam="wide", cut="0.6:close B", act="M:walk 520; M:sit +0.6; T:walk 1130; T:face -1 +0.4; T:sit +0.5; O:sit; B:face 1; B:lie +0.3"),
+    L("N", "They eat cold beans out of the can. Biscuit gets the last sausage, and falls asleep with his crown over one eye.", "warm", cam="wide", cut="0.6:close B", act="M:walk 520; M:sit +0.6; T:walk 1070; T:face -1 +0.4; T:sit +0.5; O:sit; B:face 1; B:lie +0.3"),
     L("M", "Mrs. Okafor, why did you really come? You could have stayed in Haven.", "calm", cam="two O"),
     L("O", "Because you're a terrible driver, Mitts.", "glad", cam="close O"),
     L("O", "And because your grandmother made me promise. The winter before the bomb. She said, if anything ever happens, you find my boy. You keep him warm.", "warm", cam="close O"),

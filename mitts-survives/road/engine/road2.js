@@ -34,18 +34,22 @@ function insideAt(S, id, t) { const D = DOORS[S.id] && DOORS[S.id](S); if (!D ||
 
 // ===================================================================== FLASHLIGHT
 const GEN_VALVE = [800, 880 - 280], GEN_BLEED = [1318, 880 - 175], GEN_START = [1460, 880 - 330];
-function torchOf(S, t) {
+function torchOf(S, t) { // smoothed: the beam glides between targets instead of jumping
+  const r0 = torchRaw(S, t); if (!r0 || !(S && (S.id === 'dark' || S.id === 'cold'))) return r0; let n = 1, x = r0.x, y = r0.y;
+  for (let k = 1; k <= 7; k++) { const r = torchRaw(S, t - k * .09); if (r && r.who === r0.who) { const w = 1 - k / 9; x += r.x * w; y += r.y * w; n += w; } } return { who: r0.who, x: x / n, y: y / n, shake: r0.shake };
+}
+function torchRaw(S, t) {
   if (!S) return null; const set = setAt(S, t), si = SI(S);
   if (S.id === 'cold' && set === 'radioroom') { if (t < after(S, /flashlight clicks on/, .6)) return null;
     const L = lineAt(S, t); let tid = L && SPEAKER[L.w] && SPEAKER[L.w] !== 'P' ? SPEAKER[L.w] : (L && L.w === 'P' ? 'M' : 'M'); if (L && /east stand/.test(L.t)) return { who: 'P', x: 1880, y: 400, shake: 1 };
     const q = charStateRaw(si, tid, t); if (!q) return null; const sz = tid === 'B' ? SZ.B : SZ[tid]; return { who: 'P', x: q.x, y: 880 - sz * .82, shake: 1 }; }
   if (S.id === 'dark' && set === 'gen' && t < after(S, /And roars/, .15)) {
-    if (t >= after(S, /forces the broken valve/, .4)) { const k = t < wordT(S, /forces the broken valve/, 'mitts') ? 0 : 1; return { who: 'O', x: k ? GEN_BLEED[0] : GEN_VALVE[0], y: k ? GEN_BLEED[1] : GEN_VALVE[1], shake: .25 }; }
+    if (t >= after(S, /forces the broken valve/, .4)) { const k = t < wordT(S, /forces the broken valve/, 'mitts') ? 0 : 1; return { who: 'O', x: k ? GEN_BLEED[0] : GEN_VALVE[0], y: k ? GEN_BLEED[1] : GEN_VALVE[1], shake: .1 }; }
     const P = charStateRaw(si, 'P', t), a = SC[si].chars.P, g = a.find(g => g.moving && t >= g.t0 && t < g.t1);
-    if (g) return { who: 'P', x: P.x + 700, y: 880 - 380 + Math.sin(t * 2.6) * 170, shake: .4 };
-    const L = lineAt(S, t); if (L && /valve is shut/.test(L.t)) return { who: 'P', x: GEN_VALVE[0], y: GEN_VALVE[1], shake: .2 };
-    if (t > lineIdx(S, 4).start - .3 && t < lineIdx(S, 6).start) return { who: 'P', x: cabX(S, t), y: 880 - 300, shake: .2 };
-    return { who: 'P', x: 1700 + Math.sin(t * .33) * 420, y: 880 - 380 + Math.sin(t * .57) * 120, shake: .2 }; }
+    if (g) return { who: 'P', x: P.x + 700, y: 880 - 330 + Math.sin(t * 2.6) * 14, shake: .15 };
+    const L = lineAt(S, t); if (L && /valve is shut/.test(L.t)) return { who: 'P', x: GEN_VALVE[0], y: GEN_VALVE[1], shake: .1 };
+    if (t > lineIdx(S, 4).start - .3 && t < lineIdx(S, 6).start) return { who: 'P', x: cabX(S, t), y: 880 - 300, shake: .1 };
+    return { who: 'P', x: 1500 + Math.sin(t * .21) * 60, y: 600 + Math.sin(t * .37) * 18, shake: .1 }; }
   return null;
 }
 function torchHand(q, tr, t) { // where the hand holding the light goes: arm raised toward the target, a little sway (and a tremble for Pell in the dark)

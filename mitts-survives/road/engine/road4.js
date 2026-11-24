@@ -90,15 +90,27 @@ SETS.busint = { cx: 1000, ground: () => 880, spots: { reveal: [1000, 520], shado
       c.fillStyle = mix('#a8a08a', '#1c1c22', night); for (let x = -880; x < 2600; x += 60) c.fillRect(x, G - 70, 40, 40); c.fillStyle = mix('#6a6458', '#16161c', night); c.fillRect(-900, G - 76, 3600, 8);   // heater vent
       c.fillStyle = mix('#4a4640', '#141418', night); c.fillRect(-900, G, 3600, 400); c.fillStyle = mix('#5a564e', '#1a1a20', night); for (let x = -880; x < 2600; x += 26) c.fillRect(x, G + 10, 12, 300);   // ribbed rubber floor
       // seats: back on the LEFT (behind the passenger), cushion, chrome grab bar, the frame down to the floor
-      for (const sx of SEATX) { const seat = mix('#4f7a5a', '#1c2a22', night), seat2 = mix('#3f6a4a', '#16241c', night);
+      for (const sx of SEATX) { if (sx === 1560) continue; const seat = mix('#4f7a5a', '#1c2a22', night), seat2 = mix('#3f6a4a', '#16241c', night);
         rr(c, sx - 126, G - 470, 44, 300, 18); fl(c, seat2); rr(c, sx - 120, G - 462, 30, 280, 12); fl(c, seat); cap(c, sx - 126, G - 470, sx - 82, G - 470, 12, metal);
         rr(c, sx - 110, G - 214, 220, 40, 14); fl(c, seat); c.fillStyle = 'rgba(255,255,255,.12)'; c.fillRect(sx - 100, G - 210, 200, 6); cap(c, sx - 90, G - 176, sx - 90, G - 4, 10, metal); cap(c, sx + 90, G - 176, sx + 90, G - 4, 10, metal); cap(c, sx - 110, G - 6, sx + 110, G - 6, 8, metal);
         cap(c, sx - 104, G - 470, sx - 104, 180, 7, metal); }
       // back of the bus: the jerrycans and the bags; front: the dashboard, the windscreen pillar, the extinguisher
       for (let i = 0; i < 4; i++) { rr(c, -620 + i * 70, G - 120, 60, 120, 10); fl(c, mix('#c8412d', '#3a1a16', night)); rr(c, -606 + i * 70, G - 134, 30, 16, 5); fl(c, mix('#8a2a1e', '#2a1410', night)); } rr(c, -330, G - 110, 150, 110, 30); fl(c, mix('#6a5a3a', '#201c14', night)); rr(c, 1980, 600, 300, G - 600, 10); fl(c, mix('#3a3a40', '#141418', night));
-      poly(c, [[1880, 140], [1920, 140], [1990, 600], [1955, 600]], mix('#2a2a30', '#101014', night)); rr(c, 1780, G - 300, 300, 70, 16); fl(c, mix('#2f3036', '#121216', night)); for (let k = 0; k < 3; k++) { circ(c, 1850 + k * 70, G - 266, 22); fl(c, '#e9e9e4'); cap(c, 1850 + k * 70, G - 266, 1850 + k * 70 + 10, G - 280, 4, '#d6403f'); }
-      if (o.dash) glow(c, 1920, G - 266, 220, 'rgba(120,255,180,A)', .25 * o.dash);
-      rr(c, 1640, G - 330, 36, 110, 14); fl(c, '#c8412d'); cap(c, 1960, G - 230, 1990, G - 120, 14, mix('#2a2a30', '#101014', night));
+      poly(c, [[1880, 140], [1920, 140], [1990, 600], [1955, 600]], mix('#2a2a30', '#101014', night)); { const d1 = mix('#2f3036', '#121216', night), d2 = mix('#3c3d44', '#18181c', night), d3 = mix('#24252a', '#0e0e12', night);
+        // driver's seat: pedestal on the floor, cushion, tall back with a headrest (she sits ON it)
+        const DX = 1720; rr(c, DX - 40, G - 180, 80, 180, 6); fl(c, d3); rr(c, DX - 80, G - 14, 160, 14, 4); fl(c, d1);
+        rr(c, DX - 130, G - 520, 50, 340, 18); fl(c, mix('#3a3c44', '#14161a', night)); rr(c, DX - 124, G - 584, 40, 70, 12); fl(c, mix('#44464e', '#16181c', night)); cap(c, DX - 104, G - 520, DX - 104, G - 512, 8, metal);
+        rr(c, DX - 112, G - 214, 224, 42, 14); fl(c, mix('#44464e', '#1a1c20', night)); c.fillStyle = 'rgba(255,255,255,.1)'; c.fillRect(DX - 100, G - 210, 200, 6);
+        // dashboard: one solid moulding from the windscreen down, open leg-room under it, firewall + pedals
+        poly(c, [[1800, G - 236], [1826, G - 300], [1960, G - 318], [2100, G - 330], [2100, G - 220], [1820, G - 220]], d1);
+        cap(c, 1826, G - 302, 2100, G - 332, 8, d2); rr(c, 1960, G - 230, 140, 230, 6); fl(c, d3);
+        for (const px of [1905, 1945]) { poly(c, [[px, G - 14], [px + 26, G - 14], [px + 30, G - 54], [px + 6, G - 54]], '#16161a'); cap(c, px + 18, G - 54, px + 40, G - 120, 6, '#16161a'); }
+        // instrument binnacle sitting ON the dash top: hood + speedometer, fuel, temp set into it
+        poly(c, [[1838, G - 300], [1846, G - 352], [2056, G - 368], [2066, G - 318]], d3); cap(c, 1846, G - 352, 2056, G - 368, 10, d2);
+        for (let k = 0; k < 3; k++) { const gx = 1890 + k * 62, gy = G - 328 - k * 4, r = k === 0 ? 24 : 19; circ(c, gx, gy, r + 4); fl(c, '#101012'); circ(c, gx, gy, r); fl(c, night ? '#cfd8c8' : '#e9e9e4');
+          const na = -2.4 + (k === 0 ? 1.4 + Math.sin(t * .7) * .12 : k === 1 ? .9 : 1.1); cap(c, gx, gy, gx + Math.cos(na) * r * .8, gy + Math.sin(na) * r * .8, 3.5, '#d6403f'); circ(c, gx, gy, 3); fl(c, '#222'); } }
+      if (o.dash) glow(c, 1950, G - 330, 220, 'rgba(120,255,180,A)', .25 * o.dash);
+      rr(c, 1500, G - 330, 36, 110, 14); fl(c, '#c8412d'); cap(c, 1960, G - 230, 1990, G - 120, 14, mix('#2a2a30', '#101014', night));
       if (o.brake) glow(c, -300, 400, 900, GL_RED, .45 * o.brake);
     });
   } };
@@ -113,7 +125,7 @@ function drawBusInt(c, sh, t) {
     for (const id of ['T', 'B', 'M', 'O']) { const x = BUSIN[id], talk = L && SPEAKER[L.w] === id ? talkAt(L, t) : 0;
       if (id === 'B') { if (S.id === 'ring' && !crownAt(S, t) && false) continue; biscuit(c, { x, y: G - 200, s: SZ.B, t, pose: S.id === 'ring' ? 'lie' : 'sit', flip: 1, crown: crownAt(S, t), wag: 10 }); continue; }
       const q = { id, x, y: G, s: SZ[id], pose: 'sit', flip: 1 }, face = faceFor(S, L, q, t);
-      const ho = id === 'O' ? { reach: o.key ? [1990, G - 262 + Math.sin(t * 9) * 3] : rim(-.55 + steer), reachB: rim(.45 + steer) } : id === 'M' && o.map ? { reach: [x + 150, G - 360], reachB: [x + 100, G - 350] } : {};
+      const ho = id === 'O' ? { reach: o.key ? [1990, G - 300 + Math.sin(t * 9) * 3] : rim(-.55 + steer), reachB: rim(.45 + steer) } : id === 'M' && o.map ? { reach: [x + 150, G - 360], reachB: [x + 100, G - 350] } : {};
       human(c, Object.assign({ kind: KIND[id], id, x, y: G, s: SZ[id], t, pose: 'sit', seat: 200 / SZ[id], flip: 1, talk, face, pack: false, cane: false, torn: id === 'O' }, ho));
       if (id === 'M' && o.map) { c.save(); c.translate(x + 132, G - 386); c.rotate(-.12); rr(c, -70, -50, 150, 104, 4); fl(c, '#efe5cf'); c.strokeStyle = '#c9b88f'; c.lineWidth = 3; for (let k = 1; k < 3; k++) { c.beginPath(); c.moveTo(-70 + k * 50, -50); c.lineTo(-70 + k * 50, 54); c.stroke(); } cap(c, -50, 20, 40, -20, 5, '#e8483f'); c.restore(); circ(c, x + 150, G - 360, .045 * SZ.M); fl(c, LOOKS.mitts.hand); }
     }
