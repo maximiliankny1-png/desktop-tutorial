@@ -15,17 +15,17 @@ Follow Mitts's story: new Mitts Survives every week. Subscribe: @mitts_survives
 
 CHAPTERS
 0:00 Lights out
-0:45 The dark
+0:46 The dark
 2:44 Marlow
 4:05 The deal
 5:17 Old yellow
-6:21 The road
-8:50 Marrow Creek
-10:45 The ring of light
-14:03 The bridge
-16:47 The rails
-18:50 The sea
-20:41 To be continued
+6:22 The road
+8:51 Marrow Creek
+10:47 The ring of light
+14:05 The bridge
+16:49 The rails
+18:51 The sea
+20:43 To be continued
 
 **Tags:** mitts survives, animated survival story, post apocalyptic animation, stickman survival, zombie animation, survival story, apocalypse animation, mitts and biscuit, the pale, road to the sea, school bus, the haven, animated story, stick figure animation, survival series
 
