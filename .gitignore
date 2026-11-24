@@ -22,3 +22,4 @@ mitts-survives/road/events.json
 mitts-survives/road/__pycache__/
 mitts-survives/road/lint*.json
 mitts-survives/road/*.mp4
+mitts-survives/road/shorts/*.mp4
