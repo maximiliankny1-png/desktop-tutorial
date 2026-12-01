@@ -44,5 +44,13 @@ What I check every time the project is pushed. Order = priority.
 - [ ] No crash when engine is busy and you click fast / start a new game mid-analysis.
 - [ ] Size check: installer < 40 MB total (with engine + Maia + puzzles).
 
+## 7. Visual QA (zoom in, every screen)
+- [ ] Pieces centred in squares, same size on every theme, not blurry at any window size (SVG, not PNG).
+- [ ] Nothing overlaps: move list, eval bar, clocks, buttons at the smallest window size.
+- [ ] Highlight colours readable on every board theme (last move, check, legal dots, selected square).
+- [ ] Promotion picker, game-over dialog, empty states (no games yet, no puzzles left) all look finished.
+- [ ] Light and dark app theme both checked.
+
 ## Review log
 - 2026-12-01: plan + piece set made. Project not pushed to GitHub yet, so nothing to review.
+- 2026-12-01: pieces 12% bigger; black rook rebuilt from parts (no white lines); king cross no longer cuts through its dome; pawn base narrower; knights checked facing left. Zoomed check: `qa_sheet.png`.
