@@ -67,6 +67,12 @@ export default function App() {
 
   useEffect(() => setMore(false), [nav]);
 
+  // each page opens at the top instead of inheriting the previous page's scroll position
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    document.querySelectorAll("main, .main, .content").forEach((e) => (e.scrollTop = 0));
+  }, [nav.page]);
+
   let content: JSX.Element;
   switch (nav.page) {
     case "play":
