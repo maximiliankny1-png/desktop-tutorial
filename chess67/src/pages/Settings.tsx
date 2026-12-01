@@ -1,0 +1,186 @@
+import { useState } from "react";
+import Board from "../components/Board.tsx";
+import { Seg, Switch, Modal } from "../components/common.tsx";
+import { BOARD_THEMES, settingsStore, useSettings } from "../lib/store.ts";
+import { playSound } from "../lib/sound.ts";
+import { toast } from "../lib/toast.ts";
+
+const PREVIEW_FEN = "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4";
+
+export default function Settings() {
+  const s = useSettings();
+  const set = settingsStore.set;
+  const [confirmReset, setConfirmReset] = useState(false);
+
+  return (
+    <div className="page">
+      <h1>Settings</h1>
+      <div className="muted" style={{ marginBottom: 20 }}>
+        Everything is stored locally on this computer.
+      </div>
+
+      <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 340px", gap: 20, alignItems: "start" }}>
+        <div className="col" style={{ gap: 16 }}>
+          <div className="card col" style={{ gap: 14 }}>
+            <h2>Board</h2>
+            <div className="theme-grid">
+              {BOARD_THEMES.map((t) => (
+                <div
+                  key={t.id}
+                  className={`theme-swatch ${s.boardTheme === t.id ? "on" : ""}`}
+                  onClick={() => set({ boardTheme: t.id })}
+                  style={{ "--light": t.light, "--dark": t.dark } as React.CSSProperties}
+                >
+                  <div className="mini" />
+                  {t.name}
+                </div>
+              ))}
+              <div
+                className={`theme-swatch ${s.boardTheme === "custom" ? "on" : ""}`}
+                onClick={() => set({ boardTheme: "custom" })}
+                style={{ "--light": s.customLight, "--dark": s.customDark } as React.CSSProperties}
+              >
+                <div className="mini" />
+                Custom
+              </div>
+            </div>
+            {s.boardTheme === "custom" && (
+              <div className="row" style={{ gap: 20 }}>
+                <label className="row">
+                  <input type="color" value={s.customLight} onChange={(e) => set({ customLight: e.target.value })} />
+                  Light squares
+                </label>
+                <label className="row">
+                  <input type="color" value={s.customDark} onChange={(e) => set({ customDark: e.target.value })} />
+                  Dark squares
+                </label>
+              </div>
+            )}
+            <div className="col" style={{ gap: 0 }}>
+              <Switch label="Show coordinates" checked={s.coordinates} onChange={(v) => set({ coordinates: v })} />
+              <Switch label="Show legal moves" checked={s.showDests} onChange={(v) => set({ showDests: v })} />
+              <Switch label="Highlight last move" checked={s.highlightLastMove} onChange={(v) => set({ highlightLastMove: v })} />
+              <Switch label="Piece animation" checked={s.animation} onChange={(v) => set({ animation: v })} />
+              <Switch label="Always promote to queen" checked={s.autoQueen} onChange={(v) => set({ autoQueen: v })} />
+            </div>
+          </div>
+
+          <div className="card col" style={{ gap: 12 }}>
+            <h2>App theme</h2>
+            <Seg
+              value={s.appTheme ?? "dark"}
+              options={[
+                { value: "dark", label: "🌙 Dark" },
+                { value: "light", label: "☀️ Light" },
+              ]}
+              onChange={(v) => set({ appTheme: v })}
+            />
+          </div>
+
+          <div className="card col" style={{ gap: 12 }}>
+            <h2>Sound</h2>
+            <Switch label="Move sounds" checked={s.sound} onChange={(v) => set({ sound: v })} />
+            <div className="row">
+              <span style={{ width: 70 }} className="muted">
+                Volume
+              </span>
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.05}
+                value={s.volume}
+                onChange={(e) => set({ volume: Number(e.target.value) })}
+                onMouseUp={() => playSound("move")}
+              />
+            </div>
+          </div>
+
+          <div className="card col" style={{ gap: 14 }}>
+            <h2>Engine & bots</h2>
+            <div className="col">
+              <span className="label">Game review depth</span>
+              <Seg
+                value={s.reviewDepth}
+                options={[
+                  { value: 11, label: "Fast (11)" },
+                  { value: 14, label: "Normal (14)" },
+                  { value: 16, label: "Strong (16)" },
+                  { value: 22, label: "Deep (22)" },
+                ]}
+                onChange={(v) => set({ reviewDepth: v })}
+              />
+              <span className="faint small">Deeper is more accurate but slower. Reviews use several CPU cores in parallel.</span>
+            </div>
+            <div className="col">
+              <span className="label">Bot thinking speed (untimed games)</span>
+              <Seg
+                value={s.botSpeed}
+                options={[
+                  { value: "instant", label: "Instant" },
+                  { value: "fast", label: "Fast" },
+                  { value: "normal", label: "Natural" },
+                  { value: "realistic", label: "Realistic" },
+                ]}
+                onChange={(v) => set({ botSpeed: v })}
+              />
+            </div>
+          </div>
+
+          <div className="card col" style={{ gap: 10 }}>
+            <h2>About</h2>
+            <div className="muted small" style={{ lineHeight: 1.7 }}>
+              <b style={{ color: "var(--text)" }}>Chess 67</b> v1.0, a personal chess trainer.
+              <br />
+              Engine: Stockfish 18 (lite WASM build by Nathan Rugg / Chess.com, GPLv3).
+              <br />
+              Human bots: Maia chess networks by the CSSLab, University of Toronto (GPLv3).
+              <br />
+              Puzzles & opening names: lichess.org open database (CC0).
+              <br />
+              Pieces: original Chess 67 set. Board: chessground (GPLv3).
+            </div>
+            <div>
+              <button className="btn danger" onClick={() => setConfirmReset(true)}>
+                Reset all data
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="card" style={{ position: "sticky", top: 0 }}>
+          <span className="label">Preview</span>
+          <div style={{ width: "100%", aspectRatio: "1", marginTop: 10 }}>
+            <Board fen={PREVIEW_FEN} orientation="white" movable="both" lastMove={["d1", "h5"]} />
+          </div>
+        </div>
+      </div>
+
+      {confirmReset && (
+        <Modal onClose={() => setConfirmReset(false)} width={380}>
+          <div className="col" style={{ gap: 14 }}>
+            <h2>Reset all data?</h2>
+            <div className="muted">This deletes your saved games, reviews, puzzle rating and settings. This can't be undone.</div>
+            <div className="row">
+              <button className="btn grow" onClick={() => setConfirmReset(false)}>
+                Cancel
+              </button>
+              <button
+                className="btn grow danger"
+                onClick={() => {
+                  Object.keys(localStorage)
+                    .filter((k) => k.startsWith("c67:"))
+                    .forEach((k) => localStorage.removeItem(k));
+                  toast("All data reset");
+                  setTimeout(() => location.reload(), 600);
+                }}
+              >
+                Delete everything
+              </button>
+            </div>
+          </div>
+        </Modal>
+      )}
+    </div>
+  );
+}

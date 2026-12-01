@@ -1,0 +1,80 @@
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useIsMobile } from "../lib/mobile.ts";
+
+/**
+ * Page layout: [evalbar] [board with player bars above/below] [side panel].
+ * The board is sized to the largest square that fits.
+ */
+export default function BoardLayout(props: {
+  top?: ReactNode;
+  bottom?: ReactNode;
+  board: ReactNode;
+  evalBar?: ReactNode;
+  panel: ReactNode;
+  panelWidth?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState(560);
+  const panelWidth = props.panelWidth ?? 400;
+  const hasBars = !!(props.top || props.bottom);
+  const hasEval = !!props.evalBar;
+  const mobile = useIsMobile();
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => {
+      const r = el.getBoundingClientRect();
+      if (window.matchMedia("(max-width: 760px)").matches) {
+        setSize(Math.floor(r.width - (hasEval ? 18 + 6 : 0) - 12));
+        return;
+      }
+      const padding = 40;
+      const gap = 20;
+      const barH = hasBars ? 2 * (40 + 8) : 0;
+      const evalW = hasEval ? 26 + 8 : 0;
+      const pw = r.width < 1000 ? Math.min(panelWidth, 330) : panelWidth;
+      const availH = r.height - padding - barH;
+      const availW = r.width - padding - gap - pw - evalW;
+      const s = Math.floor(Math.max(280, Math.min(availH, availW)) / 8) * 8;
+      setSize(s);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [hasBars, hasEval, panelWidth, mobile]);
+
+  if (mobile) {
+    return (
+      <div className="board-page mobile" ref={ref}>
+        {props.top}
+        <div className="row" style={{ alignItems: "stretch", gap: 6, height: size }}>
+          {props.evalBar}
+          <div style={{ width: size, height: size, position: "relative", flex: "none" }}>{props.board}</div>
+        </div>
+        {props.bottom}
+        <div className="side-panel mobile">{props.panel}</div>
+      </div>
+    );
+  }
+
+  const narrow = (ref.current?.getBoundingClientRect().width ?? 1200) < 1000;
+  const pw = narrow ? Math.min(panelWidth, 330) : panelWidth;
+
+  return (
+    <div className="board-page" ref={ref}>
+      <div className="col" style={{ gap: 8, width: size + (hasEval ? 34 : 0), flex: "none" }}>
+        {props.top && <div style={{ marginLeft: hasEval ? 34 : 0 }}>{props.top}</div>}
+        <div className="row" style={{ alignItems: "stretch", gap: 8, height: size }}>
+          {props.evalBar}
+          <div style={{ width: size, height: size, position: "relative", flex: "none" }}>{props.board}</div>
+        </div>
+        {props.bottom && <div style={{ marginLeft: hasEval ? 34 : 0 }}>{props.bottom}</div>}
+      </div>
+      <div className="side-panel" style={{ width: pw, height: size + (hasBars ? 96 : 0) }}>
+        {props.panel}
+      </div>
+    </div>
+  );
+}

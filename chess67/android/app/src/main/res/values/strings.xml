@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Chess 67</string>
+    <string name="title_activity_main">Chess 67</string>
+    <string name="package_name">com.chess67.app</string>
+    <string name="custom_url_scheme">com.chess67.app</string>
+</resources>

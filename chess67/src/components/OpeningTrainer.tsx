@@ -1,0 +1,296 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Chess } from "chess.js";
+import Board, { type Arrow } from "./Board.tsx";
+import { createStore } from "../lib/store.ts";
+import { playSound, soundForMove } from "../lib/sound.ts";
+
+type Line = [eco: string, name: string, pgn: string];
+
+interface Card {
+  due: number; // ms timestamp
+  ivl: number; // days
+  ease: number;
+  reps: number;
+  lapses: number;
+}
+
+const DAY = 86400000;
+
+/** Most common openings at club level, learned first. */
+const POPULAR_FAMILIES = [
+  "Italian Game",
+  "Ruy Lopez",
+  "Sicilian Defense",
+  "French Defense",
+  "Caro-Kann Defense",
+  "Queen's Gambit Declined",
+  "Queen's Gambit Accepted",
+  "Slav Defense",
+  "London System",
+  "Scotch Game",
+  "Scandinavian Defense",
+  "King's Indian Defense",
+  "English Opening",
+  "Vienna Game",
+  "Petrov's Defense",
+  "Nimzo-Indian Defense",
+  "Pirc Defense",
+  "Two Knights Defense",
+  "Four Knights Game",
+  "Dutch Defense",
+];
+export const trainerStore = createStore<{ cards: Record<string, Card>; newPerDay: number; filter: string; newToday: { day: string; n: number } }>(
+  "openingTrainer",
+  { cards: {}, newPerDay: 10, filter: "", newToday: { day: "", n: 0 } },
+);
+
+const today = () => new Date().toISOString().slice(0, 10);
+
+function lineMoves(pgn: string): string[] {
+  const c = new Chess();
+  c.loadPgn(pgn);
+  return c.history({ verbose: true }).map((m) => m.from + m.to + (m.promotion ?? ""));
+}
+
+/** Schedule a card after a review (SM-2 style). grade: 0 again, 1 hard, 2 good. */
+function schedule(card: Card | undefined, grade: 0 | 1 | 2): Card {
+  const c: Card = card ? { ...card } : { due: 0, ivl: 0, ease: 2.5, reps: 0, lapses: 0 };
+  const now = Date.now();
+  if (grade === 0) {
+    c.lapses++;
+    c.ease = Math.max(1.3, c.ease - 0.2);
+    c.ivl = 0;
+    c.due = now + 10 * 60000; // see it again in 10 minutes
+    return c;
+  }
+  c.reps++;
+  if (grade === 1) {
+    c.ease = Math.max(1.3, c.ease - 0.15);
+    c.ivl = Math.max(1, c.ivl * 1.2);
+  } else {
+    c.ivl = c.reps === 1 ? 1 : c.reps === 2 ? 3 : Math.round(c.ivl * c.ease);
+  }
+  c.due = now + c.ivl * DAY;
+  return c;
+}
+
+export default function OpeningTrainer({ lines }: { lines: Line[] }) {
+  const st = trainerStore.use();
+  const [current, setCurrent] = useState<{ line: Line; isNew: boolean } | null>(null);
+  const [fen, setFen] = useState(new Chess().fen());
+  const [last, setLast] = useState<[string, string] | null>(null);
+  const [mode, setMode] = useState<"learn" | "test" | "done">("test");
+  const [mistakes, setMistakes] = useState(0);
+  const [arrow, setArrow] = useState<Arrow[]>([]);
+  const [flash, setFlash] = useState<string | null>(null);
+  const run = useRef<{ chess: Chess; moves: string[]; idx: number; user: "w" | "b" } | null>(null);
+  const curRef = useRef<{ line: Line; isNew: boolean } | null>(null);
+  const mistakesRef = useRef(0);
+  const [nonce, setNonce] = useState(0);
+
+  const filtered = useMemo(() => {
+    const f = st.filter.trim().toLowerCase();
+    const base = f ? lines.filter((l) => (l[0] + " " + l[1]).toLowerCase().includes(f)) : lines;
+    // popular families first, then shorter (more basic) lines
+    const rank = (l: Line) => {
+      const i = POPULAR_FAMILIES.findIndex((f) => l[1].startsWith(f));
+      return i < 0 ? POPULAR_FAMILIES.length : i;
+    };
+    return base.slice().sort((a, b) => rank(a) - rank(b) || a[2].length - b[2].length);
+  }, [lines, st.filter]);
+
+  const now = Date.now();
+  const due = filtered.filter((l) => st.cards[l[2]] && st.cards[l[2]].due <= now);
+  const learned = filtered.filter((l) => st.cards[l[2]]?.reps > 0).length;
+  const newLeft = Math.max(0, st.newPerDay - (st.newToday.day === today() ? st.newToday.n : 0));
+  const fresh = filtered.filter((l) => !st.cards[l[2]]);
+
+  const pickNext = () => {
+    if (due.length) return { line: due.sort((a, b) => st.cards[a[2]].due - st.cards[b[2]].due)[0], isNew: false };
+    if (newLeft > 0 && fresh.length) return { line: fresh[0], isNew: true };
+    return null;
+  };
+
+  const begin = (item: { line: Line; isNew: boolean } | null) => {
+    setCurrent(item);
+    curRef.current = item;
+    mistakesRef.current = 0;
+    setMistakes(0);
+    setArrow([]);
+    setFlash(null);
+    if (!item) return;
+    const moves = lineMoves(item.line[2]);
+    const user = moves.length % 2 === 1 ? "w" : "b";
+    const chess = new Chess();
+    run.current = { chess, moves, idx: 0, user };
+    setFen(chess.fen());
+    setLast(null);
+    setMode(item.isNew ? "learn" : "test");
+    setTimeout(() => advance(item.isNew ? "learn" : "test"), 300);
+  };
+
+  // auto-play the opponent's moves; show arrows in learn mode
+  const advance = (m: "learn" | "test") => {
+    const r = run.current;
+    if (!r) return;
+    if (r.idx >= r.moves.length) {
+      finishCard(m);
+      return;
+    }
+    const sideToMove = r.chess.turn();
+    const u = r.moves[r.idx];
+    if (sideToMove !== r.user) {
+      setTimeout(() => {
+        const mv = r.chess.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
+        soundForMove(mv);
+        r.idx++;
+        setFen(r.chess.fen());
+        setLast([mv.from, mv.to]);
+        advance(m);
+      }, 380);
+    } else if (m === "learn") {
+      setArrow([{ from: u.slice(0, 2), to: u.slice(2, 4), color: "green" }]);
+    }
+  };
+
+  const finishCard = (m: "learn" | "test") => {
+    const r = run.current;
+    const current = curRef.current;
+    if (!r || !current) return;
+    const mistakes = mistakesRef.current;
+    if (m === "learn") {
+      // learned for the first time: test it again in a few minutes
+      trainerStore.set((s) => ({
+        cards: { ...s.cards, [current.line[2]]: { due: Date.now() + 5 * 60000, ivl: 0, ease: 2.5, reps: 0, lapses: 0 } },
+        newToday: { day: today(), n: (s.newToday.day === today() ? s.newToday.n : 0) + 1 },
+      }));
+    } else {
+      const grade: 0 | 1 | 2 = mistakes === 0 ? 2 : mistakes === 1 ? 1 : 0;
+      trainerStore.set((s) => ({ cards: { ...s.cards, [current.line[2]]: schedule(s.cards[current.line[2]], grade) } }));
+      playSound(grade === 2 ? "correct" : "wrong");
+    }
+    setMode("done");
+  };
+
+  const onMove = (from: string, to: string, promotion?: string) => {
+    const r = run.current;
+    if (!r || mode === "done" || r.chess.turn() !== r.user) return;
+    const want = r.moves[r.idx];
+    const uci = from + to + (promotion ?? "");
+    if (uci !== want && !(want.length === 5 && uci === want.slice(0, 4))) {
+      playSound("wrong");
+      setFlash(to);
+      setTimeout(() => setFlash(null), 500);
+      const n = mistakesRef.current + 1;
+      mistakesRef.current = n;
+      setMistakes(n);
+      if (n >= 2 || mode === "learn") setArrow([{ from: want.slice(0, 2), to: want.slice(2, 4), color: "green" }]);
+      setNonce((x) => x + 1);
+      return;
+    }
+    const mv = r.chess.move({ from: want.slice(0, 2), to: want.slice(2, 4), promotion: want[4] });
+    soundForMove(mv);
+    r.idx++;
+    setArrow([]);
+    setFen(r.chess.fen());
+    setLast([mv.from, mv.to]);
+    advance(mode === "learn" ? "learn" : "test");
+  };
+
+  useEffect(() => {
+    if (!current) begin(pickNext());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lines.length]);
+
+  const r = run.current;
+  const orient = r?.user === "b" ? "black" : "white";
+  return (
+    <div className="col" style={{ gap: 14 }}>
+      <div className="row wrap" style={{ gap: 18 }}>
+        <div className="stat">
+          <span className="v">
+            {learned}
+            <span className="faint" style={{ fontSize: 16 }}>/{filtered.length}</span>
+          </span>
+          <span className="k">Lines learned</span>
+        </div>
+        <div className="stat">
+          <span className="v">{due.length}</span>
+          <span className="k">Due for review</span>
+        </div>
+        <div className="stat">
+          <span className="v">{newLeft}</span>
+          <span className="k">New left today</span>
+        </div>
+        <div className="col grow" style={{ gap: 6, minWidth: 220 }}>
+          <input
+            type="search"
+            placeholder="Focus on an opening family (e.g. Sicilian, Italian)…"
+            value={st.filter}
+            onChange={(e) => trainerStore.set({ filter: e.target.value })}
+          />
+          <div className="row small muted">
+            New lines per day
+            <select value={st.newPerDay} onChange={(e) => trainerStore.set({ newPerDay: Number(e.target.value) })}>
+              {[5, 10, 20, 50].map((n) => (
+                <option key={n} value={n}>
+                  {n}
+                </option>
+              ))}
+            </select>
+            <button className="btn" onClick={() => begin(pickNext())}>
+              Apply
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {!current ? (
+        <div className="card muted" style={{ textAlign: "center", padding: 30 }}>
+          🎉 All caught up! No reviews due and today's new lines are done. Raise "new lines per day" or come back tomorrow.
+        </div>
+      ) : (
+        <div className="lesson-board-wrap">
+          <div className="lesson-board">
+            <Board
+              fen={fen}
+              resetKey={nonce}
+              orientation={orient}
+              movable={mode !== "done" && r && r.chess.turn() === r.user ? orient : null}
+              lastMove={last}
+              onMove={onMove}
+              arrows={arrow}
+              highlights={flash ? [{ square: flash, className: "bad" }] : []}
+            />
+          </div>
+          <div className="col" style={{ gap: 10, flex: 1, minWidth: 240 }}>
+            <span className="pill" style={{ alignSelf: "flex-start" }}>
+              {current.isNew ? "New line" : "Review"} · you play {orient}
+            </span>
+            <div style={{ fontWeight: 800, fontSize: 17 }}>
+              {mode === "done" || current.isNew ? `${current.line[0]} · ${current.line[1]}` : `${current.line[0]} · ???`}
+            </div>
+            {(mode !== "test") && <div className="muted small">{current.line[2]}</div>}
+            <div className="muted" style={{ lineHeight: 1.5 }}>
+              {mode === "learn"
+                ? "Follow the green arrows to learn this line. You'll be tested on it again in a few minutes."
+                : mode === "test"
+                  ? "Play the book moves for your side from memory."
+                  : mistakes === 0
+                    ? "✅ Perfect! See you again later."
+                    : mistakes === 1
+                      ? "👍 One slip. It'll come back a bit sooner."
+                      : "🔁 Needs more practice. You'll see it again in 10 minutes."}
+            </div>
+            {mode !== "done" && <div className="faint small">Mistakes: {mistakes}</div>}
+            {mode === "done" && (
+              <button className="btn primary big" onClick={() => begin(pickNext())}>
+                Next line
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

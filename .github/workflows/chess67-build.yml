@@ -1,0 +1,73 @@
+name: chess67-build
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["chess67-v*"]
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-latest
+            bundles: nsis
+            args: ""
+          - platform: macos-latest
+            bundles: dmg
+            args: "--target universal-apple-darwin"
+          - platform: ubuntu-22.04
+            bundles: appimage,deb
+            args: ""
+    runs-on: ${{ matrix.platform }}
+    defaults:
+      run:
+        working-directory: chess67
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+      - name: Linux dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - run: npm ci
+      - run: npx tauri build ${{ matrix.args }} --bundles ${{ matrix.bundles }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chess67-${{ matrix.platform }}
+          path: |
+            chess67/src-tauri/target/**/release/bundle/**/*.exe
+            chess67/src-tauri/target/**/release/bundle/**/*.dmg
+            chess67/src-tauri/target/**/release/bundle/**/*.AppImage
+            chess67/src-tauri/target/**/release/bundle/**/*.deb
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/chess67-v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: Chess 67 ${{ github.ref_name }}
+          body: |
+            Chess 67 for Windows (.exe), macOS (.dmg), Linux (.AppImage/.deb) and Android (.apk).
+            Unsigned apps: Windows "More info > Run anyway", macOS right-click > Open, Android "Install unknown apps".
+          files: |
+            artifacts/**/*.exe
+            artifacts/**/*.dmg
+            artifacts/**/*.AppImage
+            artifacts/**/*.deb
+            chess67/dist/Chess67.apk

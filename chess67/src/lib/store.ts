@@ -1,0 +1,224 @@
+import { useSyncExternalStore } from "react";
+
+// Tiny persistent store on top of localStorage (WebView2 keeps it in the app's data folder).
+
+export function load<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem("c67:" + key);
+    if (raw == null) return fallback;
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+export function save<T>(key: string, value: T) {
+  try {
+    localStorage.setItem("c67:" + key, JSON.stringify(value));
+  } catch {
+    /* storage full or unavailable */
+  }
+}
+
+export function createStore<T>(key: string, initial: T) {
+  let state: T = { ...initial, ...load<Partial<T>>(key, {}) } as T;
+  const subs = new Set<() => void>();
+  return {
+    get: () => state,
+    set(patch: Partial<T> | ((s: T) => Partial<T>)) {
+      const p = typeof patch === "function" ? (patch as (s: T) => Partial<T>)(state) : patch;
+      state = { ...state, ...p };
+      save(key, state);
+      subs.forEach((f) => f());
+    },
+    subscribe(f: () => void) {
+      subs.add(f);
+      return () => {
+        subs.delete(f);
+      };
+    },
+    use(): T {
+      return useSyncExternalStore(this.subscribe, this.get);
+    },
+  };
+}
+
+// ------------------------------------------------------------------ settings
+
+export interface BoardTheme {
+  id: string;
+  name: string;
+  light: string;
+  dark: string;
+}
+
+export const BOARD_THEMES: BoardTheme[] = [
+  { id: "green", name: "Green", light: "#eeeed2", dark: "#769656" },
+  { id: "brown", name: "Brown", light: "#f0d9b5", dark: "#b58863" },
+  { id: "blue", name: "Blue", light: "#dee3e6", dark: "#8ca2ad" },
+  { id: "grey", name: "Grey", light: "#e8e8e8", dark: "#9a9a9a" },
+  { id: "mono", name: "Black & White", light: "#f0f0f0", dark: "#4a4a4a" },
+  { id: "purple", name: "Purple", light: "#efeaf6", dark: "#8877b7" },
+  { id: "ice", name: "Ice", light: "#eef5fb", dark: "#7aa6c9" },
+  { id: "coral", name: "Coral", light: "#f6e5d5", dark: "#d58c6e" },
+];
+
+/** The single, user-approved Chess 67 piece set (original design). */
+export const PIECE_SETS = [{ id: "chess67", name: "Chess 67" }];
+
+export interface Settings {
+  boardTheme: string;
+  customLight: string;
+  customDark: string;
+  pieceSet: string;
+  coordinates: boolean;
+  showDests: boolean;
+  animation: boolean;
+  sound: boolean;
+  volume: number;
+  autoQueen: boolean;
+  reviewDepth: number;
+  analysisLines: number;
+  highlightLastMove: boolean;
+  chessComUser: string;
+  lichessUser: string;
+  botSpeed: "instant" | "fast" | "normal" | "realistic";
+  appTheme: "dark" | "light";
+}
+
+export const settingsStore = createStore<Settings>("settings", {
+  boardTheme: "green",
+  customLight: "#eeeed2",
+  customDark: "#769656",
+  pieceSet: "chess67",
+  coordinates: true,
+  showDests: true,
+  animation: true,
+  sound: true,
+  volume: 0.6,
+  autoQueen: false,
+  reviewDepth: 14,
+  analysisLines: 3,
+  highlightLastMove: true,
+  chessComUser: "",
+  lichessUser: "",
+  botSpeed: "normal",
+  appTheme: "dark",
+});
+
+// only one piece set exists now; migrate old saved values
+if (settingsStore.get().pieceSet !== "chess67") settingsStore.set({ pieceSet: "chess67" });
+
+export function useSettings() {
+  return settingsStore.use();
+}
+
+export function boardColors(s: Settings): { light: string; dark: string } {
+  if (s.boardTheme === "custom") return { light: s.customLight, dark: s.customDark };
+  const t = BOARD_THEMES.find((b) => b.id === s.boardTheme) ?? BOARD_THEMES[0];
+  return { light: t.light, dark: t.dark };
+}
+
+// ------------------------------------------------------------------ games library
+
+export interface SavedGame {
+  id: string;
+  pgn: string;
+  white: string;
+  black: string;
+  result: string;
+  date: string; // ISO
+  source: "bot" | "chess.com" | "lichess" | "pgn";
+  whiteElo?: string;
+  blackElo?: string;
+  timeControl?: string;
+  /** which side the user played, if known */
+  userColor?: "w" | "b";
+  accuracy?: { w: number; b: number };
+  opening?: string;
+  /** cached review, keyed by ply */
+  review?: unknown;
+}
+
+const GAMES_KEY = "games";
+
+export const gamesStore = createStore<{ games: SavedGame[] }>(GAMES_KEY, { games: [] });
+
+export function saveGame(g: SavedGame) {
+  gamesStore.set((s) => {
+    const others = s.games.filter((x) => x.id !== g.id);
+    return { games: [g, ...others].slice(0, 500) };
+  });
+}
+
+export function updateGame(id: string, patch: Partial<SavedGame>) {
+  gamesStore.set((s) => ({ games: s.games.map((g) => (g.id === id ? { ...g, ...patch } : g)) }));
+}
+
+export function deleteGame(id: string) {
+  gamesStore.set((s) => ({ games: s.games.filter((g) => g.id !== id) }));
+}
+
+export function newId(): string {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+}
+
+// ------------------------------------------------------------------ puzzle progress
+
+export interface PuzzleAttempt {
+  id: string;
+  rating: number;
+  solved: boolean;
+  date: number;
+  ratingAfter: number;
+}
+
+export interface PuzzleState {
+  rating: number;
+  games: number;
+  history: PuzzleAttempt[];
+  bestRush: number;
+  bestStreak: number;
+  seen: string[];
+  /** rating offset for rated puzzles: -600 (easiest) .. +600 (hardest) */
+  difficulty: number;
+}
+
+export const puzzleStore = createStore<PuzzleState>("puzzles", {
+  rating: 1200,
+  games: 0,
+  history: [],
+  bestRush: 0,
+  bestStreak: 0,
+  seen: [],
+  difficulty: 0,
+});
+
+// ------------------------------------------------------------------ play preferences
+
+export interface PlayPrefs {
+  elo: number;
+  color: "w" | "b" | "random";
+  time: string; // "none" or "min+inc"
+  takebacks: boolean;
+  hints: boolean;
+  botResigns: boolean;
+  stats: { [elo: string]: { w: number; d: number; l: number } };
+  /** your own rating from games vs Sev */
+  rating: number;
+  ratingGames: number;
+  ratingHistory: { t: number; r: number; opp: number; s: number }[];
+}
+
+export const playStore = createStore<PlayPrefs>("play", {
+  elo: 1200,
+  color: "random",
+  time: "none",
+  takebacks: true,
+  hints: false,
+  botResigns: true,
+  stats: {},
+  rating: 1000,
+  ratingGames: 0,
+  ratingHistory: [],
+});

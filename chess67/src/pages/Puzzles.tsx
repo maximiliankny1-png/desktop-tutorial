@@ -1,0 +1,631 @@
+import { useEffect, useReducer, useRef, useState } from "react";
+import { Chess } from "chess.js";
+import Board, { type Arrow } from "../components/Board.tsx";
+import BoardLayout from "../components/BoardLayout.tsx";
+import { Icon } from "../components/icons.tsx";
+import { navigate } from "../lib/nav.ts";
+import {
+  allThemes,
+  loadPuzzles,
+  pickPuzzle,
+  themeKeys,
+  themeLabel,
+  updatedRating,
+  type Puzzle,
+} from "../lib/puzzles.ts";
+import { playSound, soundForMove } from "../lib/sound.ts";
+import { puzzleStore } from "../lib/store.ts";
+import { formatClock } from "../components/common.tsx";
+
+type Mode = "rated" | "themes" | "rush" | "streak";
+type Status = "loading" | "opponent" | "turn" | "wrong" | "solved" | "failed";
+
+interface Run {
+  p: Puzzle;
+  chess: Chess;
+  idx: number;
+  failed: boolean;
+  recorded: boolean;
+  last: [string, string] | null;
+  userColor: "w" | "b";
+}
+
+const RUSH_MS = 3 * 60 * 1000;
+
+export default function Puzzles() {
+  const ps = puzzleStore.use();
+  const [loaded, setLoaded] = useState(false);
+  const [mode, setMode] = useState<Mode>("rated");
+  const [theme, setTheme] = useState<number | null>(null);
+  const [status, setStatus] = useState<Status>("loading");
+  const [hint, setHint] = useState(0);
+  const [delta, setDelta] = useState<number | null>(null);
+  const [, rerender] = useReducer((x: number) => x + 1, 0);
+  const run = useRef<Run | null>(null);
+  const timers = useRef<number[]>([]);
+  const [wrongFlash, setWrongFlash] = useState<string | null>(null);
+
+  // rush / streak
+  const [challenge, setChallenge] = useState<{
+    active: boolean;
+    score: number;
+    strikes: number;
+    level: number;
+    endsAt: number;
+    over: boolean;
+  } | null>(null);
+  const challengeRef = useRef(challenge);
+  challengeRef.current = challenge;
+  const [, tick] = useReducer((x: number) => x + 1, 0);
+
+  const later = (fn: () => void, ms: number) => {
+    const id = window.setTimeout(fn, ms);
+    timers.current.push(id);
+  };
+  const clearTimers = () => {
+    timers.current.forEach((t) => clearTimeout(t));
+    timers.current = [];
+  };
+
+  useEffect(() => {
+    loadPuzzles().then(() => setLoaded(true));
+    return clearTimers;
+  }, []);
+
+  const startPuzzle = (p: Puzzle) => {
+    clearTimers();
+    const chess = new Chess(p.fen);
+    const userColor = chess.turn() === "w" ? "b" : "w";
+    run.current = { p, chess, idx: 0, failed: false, recorded: false, last: null, userColor };
+    (window as unknown as { __c67puzzle?: Puzzle }).__c67puzzle = p; // used by automated UI tests
+    setHint(0);
+    setDelta(null);
+    setWrongFlash(null);
+    setStatus("opponent");
+    rerender();
+    later(() => {
+      const r = run.current;
+      if (!r || r.p !== p) return;
+      const m = r.chess.move({ from: p.moves[0].slice(0, 2), to: p.moves[0].slice(2, 4), promotion: p.moves[0][4] });
+      r.idx = 1;
+      r.last = [m.from, m.to];
+      soundForMove(m);
+      setStatus("turn");
+      rerender();
+    }, 650);
+  };
+
+  const exclude = () => new Set(ps.seen);
+
+  const nextPuzzle = (overrideLevel?: number) => {
+    const ch = challengeRef.current;
+    let target = ps.rating + (ps.difficulty ?? 0);
+    let th = mode === "themes" ? theme : null;
+    if ((mode === "rush" || mode === "streak") && ch) {
+      target = overrideLevel ?? ch.level;
+      th = null;
+    }
+    const p = pickPuzzle(target, { theme: th, exclude: exclude(), spread: mode === "rush" ? 60 : 100 });
+    if (p) {
+      puzzleStore.set((s) => ({ seen: [...s.seen.slice(-3000), p.id] }));
+      startPuzzle(p);
+    }
+  };
+
+  // first puzzle once loaded / when mode or theme changes
+  useEffect(() => {
+    if (!loaded) return;
+    if (mode === "rush" || mode === "streak") {
+      clearTimers();
+      run.current = null;
+      setChallenge(null);
+      setStatus("loading");
+      return;
+    }
+    nextPuzzle();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loaded, mode, theme]);
+
+  const record = (solved: boolean) => {
+    const r = run.current;
+    if (!r || r.recorded) return;
+    r.recorded = true;
+    if (mode !== "rated" && mode !== "themes") return;
+    puzzleStore.set((s) => {
+      const after = updatedRating(s.rating, r.p.rating, solved, s.games);
+      setDelta(after - s.rating);
+      return {
+        rating: after,
+        games: s.games + 1,
+        history: [...s.history.slice(-499), { id: r.p.id, rating: r.p.rating, solved, date: Date.now(), ratingAfter: after }],
+      };
+    });
+  };
+
+  const challengeProgress = (solved: boolean) => {
+    const ch = challengeRef.current;
+    if (!ch || !ch.active) return;
+    if (mode === "rush") {
+      const strikes = ch.strikes + (solved ? 0 : 1);
+      const score = ch.score + (solved ? 1 : 0);
+      const level = solved ? ch.level + 55 : ch.level;
+      const over = strikes >= 3;
+      setChallenge({ ...ch, strikes, score, level, over, active: !over });
+      if (over) endChallenge(score);
+      else later(() => nextPuzzle(level), solved ? 250 : 700);
+    } else {
+      if (solved) {
+        const level = ch.level + 45;
+        setChallenge({ ...ch, score: ch.score + 1, level });
+        later(() => nextPuzzle(level), 600);
+      } else {
+        setChallenge({ ...ch, over: true, active: false });
+        endChallenge(ch.score);
+      }
+    }
+  };
+
+  const endChallenge = (score: number) => {
+    playSound("end");
+    if (mode === "rush") puzzleStore.set((s) => ({ bestRush: Math.max(s.bestRush, score) }));
+    else puzzleStore.set((s) => ({ bestStreak: Math.max(s.bestStreak, score) }));
+  };
+
+  const onMove = (from: string, to: string, promotion?: string) => {
+    const r = run.current;
+    if (!r || status !== "turn") return;
+    const expected = r.p.moves[r.idx];
+    const uci = from + to + (promotion ?? "");
+    let ok = uci === expected;
+    if (!ok) {
+      // any checkmate is accepted
+      const c = new Chess(r.chess.fen());
+      try {
+        c.move({ from, to, promotion });
+        if (c.isCheckmate()) ok = true;
+      } catch {
+        /* illegal */
+      }
+    }
+    if (ok) {
+      const m = r.chess.move({ from, to, promotion });
+      r.last = [m.from, m.to];
+      r.idx++;
+      soundForMove(m);
+      setHint(0);
+      if (r.idx >= r.p.moves.length || r.chess.isCheckmate()) {
+        setStatus("solved");
+        playSound("correct");
+        record(!r.failed);
+        if (mode === "rush" || mode === "streak") challengeProgress(true);
+        rerender();
+        return;
+      }
+      setStatus("opponent");
+      rerender();
+      later(() => {
+        const rr = run.current;
+        if (rr !== r) return;
+        const reply = r.p.moves[r.idx];
+        const m2 = r.chess.move({ from: reply.slice(0, 2), to: reply.slice(2, 4), promotion: reply[4] });
+        r.last = [m2.from, m2.to];
+        r.idx++;
+        soundForMove(m2);
+        setStatus("turn");
+        rerender();
+      }, 420);
+    } else {
+      playSound("wrong");
+      r.failed = true;
+      record(false);
+      setWrongFlash(to);
+      setStatus("wrong");
+      rerender();
+      if (mode === "rush" || mode === "streak") {
+        challengeProgress(false);
+        return;
+      }
+      later(() => {
+        if (run.current !== r) return;
+        setWrongFlash(null);
+        setStatus("turn");
+      }, 900);
+    }
+  };
+
+  const showSolution = () => {
+    const r = run.current;
+    if (!r) return;
+    r.failed = true;
+    record(false);
+    clearTimers();
+    setStatus("failed");
+    const step = () => {
+      if (run.current !== r || r.idx >= r.p.moves.length) {
+        rerender();
+        return;
+      }
+      const mv = r.p.moves[r.idx];
+      const m = r.chess.move({ from: mv.slice(0, 2), to: mv.slice(2, 4), promotion: mv[4] });
+      r.last = [m.from, m.to];
+      r.idx++;
+      soundForMove(m);
+      rerender();
+      later(step, 700);
+    };
+    later(step, 200);
+  };
+
+  const retry = () => {
+    const r = run.current;
+    if (!r) return;
+    const p = r.p;
+    startPuzzle(p);
+    if (run.current) {
+      run.current.failed = true;
+      run.current.recorded = true;
+    }
+  };
+
+  const analyze = () => {
+    const r = run.current;
+    if (!r) return;
+    navigate("analysis", { fen: r.p.fen, moves: r.p.moves });
+  };
+
+  // rush timer
+  useEffect(() => {
+    if (!challenge?.active || mode !== "rush") return;
+    const id = setInterval(() => {
+      const ch = challengeRef.current;
+      if (!ch || !ch.active) return;
+      if (Date.now() >= ch.endsAt) {
+        setChallenge({ ...ch, active: false, over: true });
+        clearTimers();
+        setStatus("failed");
+        endChallenge(ch.score);
+      }
+      tick();
+    }, 200);
+    return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [challenge?.active, mode]);
+
+  const startChallenge = () => {
+    const level = mode === "rush" ? 600 : 800;
+    setChallenge({ active: true, score: 0, strikes: 0, level, endsAt: Date.now() + RUSH_MS, over: false });
+    challengeRef.current = { active: true, score: 0, strikes: 0, level, endsAt: Date.now() + RUSH_MS, over: false };
+    nextPuzzle(level);
+  };
+
+  // keyboard: space/enter for next
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.key === "Enter" || e.key === " ") && (status === "solved" || status === "failed") && (mode === "rated" || mode === "themes")) {
+        e.preventDefault();
+        nextPuzzle();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  // ------------------------------------------------------------- render
+  const r = run.current;
+  const fen = r ? r.chess.fen() : "8/8/8/8/8/8/8/8 w - - 0 1";
+  const orientation = r?.userColor === "b" ? "black" : "white";
+  const arrows: Arrow[] = [];
+  const highlights: { square: string; className: string }[] = [];
+  if (r && status === "turn" && hint > 0) {
+    const mv = r.p.moves[r.idx];
+    if (hint === 1) highlights.push({ square: mv.slice(0, 2), className: "hint" });
+    else arrows.push({ from: mv.slice(0, 2), to: mv.slice(2, 4), color: "blue" });
+  }
+  if (wrongFlash) highlights.push({ square: wrongFlash, className: "bad" });
+  if (r && status === "solved" && r.last) highlights.push({ square: r.last[1], className: "good" });
+
+  const board = (
+    <Board
+      fen={fen}
+      orientation={orientation}
+      movable={status === "turn" ? orientation : null}
+      lastMove={r?.last ?? null}
+      onMove={onMove}
+      arrows={arrows}
+      highlights={highlights}
+    />
+  );
+
+  const recent = ps.history.slice(-24);
+  const solvedPct = ps.history.length ? Math.round((ps.history.filter((h) => h.solved).length / ps.history.length) * 100) : 0;
+  const toMove = r ? (r.userColor === "w" ? "White" : "Black") : "";
+  const themes = loaded ? allThemes() : [];
+  const ch = challenge;
+  const isChallenge = mode === "rush" || mode === "streak";
+
+  const statusBox = () => {
+    if (!r) return null;
+    if (status === "solved")
+      return (
+        <div className="puzzle-status ok">
+          <span style={{ fontSize: 28 }}>✅</span>
+          <div className="col" style={{ gap: 2 }}>
+            <span className="big">{r.failed ? "Solved (with help)" : "Correct! Puzzle solved"}</span>
+            {delta !== null && (
+              <span className="small">
+                Rating {ps.rating} ({delta >= 0 ? "+" : ""}
+                {delta})
+              </span>
+            )}
+          </div>
+        </div>
+      );
+    if (status === "failed")
+      return (
+        <div className="puzzle-status fail">
+          <span style={{ fontSize: 28 }}>📖</span>
+          <div className="col" style={{ gap: 2 }}>
+            <span className="big">Solution shown</span>
+            {delta !== null && (
+              <span className="small">
+                Rating {ps.rating} ({delta})
+              </span>
+            )}
+          </div>
+        </div>
+      );
+    if (status === "wrong")
+      return (
+        <div className="puzzle-status fail">
+          <span style={{ fontSize: 28 }}>❌</span>
+          <div className="col" style={{ gap: 2 }}>
+            <span className="big">That's not the move</span>
+            <span className="small">{isChallenge ? "" : "Try again, or view the solution."}</span>
+          </div>
+        </div>
+      );
+    return (
+      <div className="puzzle-status turn">
+        <div className={`turn-dot ${r.userColor}`} />
+        <div className="col" style={{ gap: 2 }}>
+          <span className="big">{status === "opponent" ? "..." : `${toMove} to move`}</span>
+          <span className="small muted">
+            {r.idx <= 1 ? `Find the best move for ${toMove.toLowerCase()}.` : "Keep going, find the next move."}
+          </span>
+        </div>
+      </div>
+    );
+  };
+
+  const panel = (
+    <>
+      <div className="seg" style={{ flex: "none", display: "flex" }}>
+        {(
+          [
+            ["rated", "Rated", Icon.target],
+            ["themes", "Themes", Icon.puzzle],
+            ["rush", "Rush", Icon.bolt],
+            ["streak", "Streak", Icon.fire],
+          ] as const
+        ).map(([m, label, Ico]) => (
+          <button
+            key={m}
+            className={mode === m ? "on" : ""}
+            style={{ flex: 1, display: "flex", gap: 6, alignItems: "center", justifyContent: "center" }}
+            onClick={() => setMode(m)}
+          >
+            <span style={{ width: 16, height: 16, display: "inline-flex" }}>
+              <Ico />
+            </span>
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {!loaded && (
+        <div className="card row">
+          <div className="spinner" /> Loading puzzles...
+        </div>
+      )}
+
+      {mode === "themes" && loaded && (
+        <div className="card col" style={{ flex: "none", padding: 12 }}>
+          <span className="label">Theme</span>
+          <div className="theme-chips">
+            <button className={`chip ${theme === null ? "on" : ""}`} onClick={() => setTheme(null)}>
+              All
+            </button>
+            {themes.map((t) => (
+              <button key={t.id} className={`chip ${theme === t.id ? "on" : ""}`} onClick={() => setTheme(t.id)}>
+                {t.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {mode === "rated" && loaded && (
+        <div className="col" style={{ flex: "none", gap: 6 }}>
+          <span className="label">Difficulty</span>
+          <div className="seg" style={{ display: "flex", flexWrap: "nowrap" }}>
+            {(
+              [
+                [-600, "Easiest"],
+                [-300, "Easier"],
+                [0, "Normal"],
+                [300, "Harder"],
+                [600, "Hardest"],
+              ] as const
+            ).map(([v, l]) => (
+              <button
+                key={v}
+                className={(ps.difficulty ?? 0) === v ? "on" : ""}
+                style={{ flex: 1, padding: "6px 0", fontSize: 13 }}
+                onClick={() => puzzleStore.set({ difficulty: v })}
+              >
+                {l}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {isChallenge && loaded && (!ch || ch.over) && (
+        <div className="card col" style={{ gap: 12, alignItems: "center", textAlign: "center", padding: 24 }}>
+          <div style={{ fontSize: 40 }}>{mode === "rush" ? "⚡" : "🔥"}</div>
+          <h2>{mode === "rush" ? "Puzzle Rush" : "Puzzle Streak"}</h2>
+          <div className="muted" style={{ lineHeight: 1.5 }}>
+            {mode === "rush"
+              ? "Solve as many puzzles as you can in 3 minutes. They get harder as you go. Three mistakes and you're out."
+              : "Puzzles get harder with every solve. One mistake ends the streak."}
+          </div>
+          {ch?.over && (
+            <div className="col" style={{ gap: 0 }}>
+              <span className="faint small">Your score</span>
+              <span style={{ fontSize: 40, fontWeight: 800 }}>{ch.score}</span>
+            </div>
+          )}
+          <div className="muted small">Best: {mode === "rush" ? ps.bestRush : ps.bestStreak}</div>
+          <button className="btn primary big" onClick={startChallenge}>
+            {ch?.over ? "Play again" : "Start"}
+          </button>
+        </div>
+      )}
+
+      {isChallenge && ch?.active && (
+        <div className="card row" style={{ justifyContent: "space-around", flex: "none" }}>
+          {mode === "rush" && (
+            <div className="stat" style={{ alignItems: "center" }}>
+              <span className="v" style={{ color: ch.endsAt - Date.now() < 20000 ? "var(--red)" : undefined }}>
+                {formatClock(ch.endsAt - Date.now()).replace(/\.\d$/, "")}
+              </span>
+              <span className="k">Time</span>
+            </div>
+          )}
+          <div className="stat" style={{ alignItems: "center" }}>
+            <span className="v">{ch.score}</span>
+            <span className="k">Solved</span>
+          </div>
+          {mode === "rush" && (
+            <div className="stat" style={{ alignItems: "center" }}>
+              <span className="v">
+                {[0, 1, 2].map((i) => (
+                  <span key={i} style={{ opacity: i < ch.strikes ? 1 : 0.18 }}>
+                    ✗
+                  </span>
+                ))}
+              </span>
+              <span className="k">Strikes</span>
+            </div>
+          )}
+        </div>
+      )}
+
+      {(!isChallenge || ch?.active) && statusBox()}
+
+      {!isChallenge && r && (
+        <div className="col" style={{ flex: "none" }}>
+          {status === "turn" || status === "wrong" || status === "opponent" ? (
+            <div className="row">
+              <button className="btn grow" onClick={() => setHint((h) => Math.min(2, h + 1))} disabled={status !== "turn" || hint >= 2}>
+                <Icon.bulb /> {hint === 0 ? "Hint" : "More hint"}
+              </button>
+              <button className="btn grow" onClick={showSolution}>
+                <Icon.eye /> Solution
+              </button>
+            </div>
+          ) : (
+            <>
+              <button className="btn primary big wide" onClick={() => nextPuzzle()}>
+                Next puzzle <span className="kbd" style={{ marginLeft: 6 }}>Enter</span>
+              </button>
+              <div className="row">
+                <button className="btn grow" onClick={retry}>
+                  <Icon.refresh /> Retry
+                </button>
+                <button className="btn grow" onClick={analyze}>
+                  <Icon.analysis /> Analyze
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+      )}
+
+      {r && (status === "solved" || status === "failed") && !isChallenge && (
+        <div className="card col" style={{ gap: 6, flex: "none", padding: 12 }}>
+          <div className="row">
+            <span className="grow" style={{ fontWeight: 700 }}>
+              Puzzle {r.p.id}
+            </span>
+            <span className="pill">Rating {r.p.rating}</span>
+          </div>
+          <div className="row wrap" style={{ gap: 4 }}>
+            {themeKeys(r.p)
+              .filter((k) => !["short", "long", "veryLong", "oneMove"].includes(k))
+              .map((k) => (
+                <span key={k} className="pill">
+                  {themeLabel(k)}
+                </span>
+              ))}
+          </div>
+        </div>
+      )}
+
+      <div style={{ flex: 1 }} />
+
+      {!isChallenge && (
+        <div className="card col" style={{ gap: 12, flex: "none" }}>
+          <div className="row" style={{ justifyContent: "space-between" }}>
+            <div className="stat">
+              <span className="v">{ps.rating}</span>
+              <span className="k">Puzzle rating</span>
+            </div>
+            <div className="stat" style={{ alignItems: "flex-end" }}>
+              <span className="v">{ps.games}</span>
+              <span className="k">Played · {solvedPct}% solved</span>
+            </div>
+          </div>
+          {recent.length > 0 && (
+            <div className="row wrap" style={{ gap: 4 }}>
+              {recent.map((h, i) => (
+                <span
+                  key={i}
+                  title={`${h.rating}`}
+                  style={{
+                    width: 14,
+                    height: 14,
+                    borderRadius: 3,
+                    background: h.solved ? "var(--accent)" : "var(--red)",
+                    opacity: 0.85,
+                  }}
+                />
+              ))}
+            </div>
+          )}
+          <RatingChart history={ps.history} />
+        </div>
+      )}
+    </>
+  );
+
+  return <BoardLayout board={board} panel={panel} />;
+}
+
+function RatingChart({ history }: { history: { ratingAfter: number }[] }) {
+  const pts = history.slice(-60).map((h) => h.ratingAfter);
+  if (pts.length < 2) return null;
+  const min = Math.min(...pts) - 20;
+  const max = Math.max(...pts) + 20;
+  const w = 360;
+  const h = 60;
+  const d = pts
+    .map((v, i) => `${i === 0 ? "M" : "L"}${((i / (pts.length - 1)) * w).toFixed(1)},${(h - ((v - min) / (max - min)) * h).toFixed(1)}`)
+    .join(" ");
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} style={{ width: "100%", height: 60 }} preserveAspectRatio="none">
+      <path d={d + ` L${w},${h} L0,${h} Z`} fill="rgba(129,182,76,0.15)" />
+      <path d={d} fill="none" stroke="var(--accent)" strokeWidth={2} vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}

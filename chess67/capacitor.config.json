@@ -1,0 +1,9 @@
+{
+  "appId": "com.chess67.app",
+  "appName": "Chess 67",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#121417",
+    "allowMixedContent": false
+  }
+}
