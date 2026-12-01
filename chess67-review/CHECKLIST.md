@@ -53,4 +53,4 @@ What I check every time the project is pushed. Order = priority.
 
 ## Review log
 - 2026-12-01: plan + piece set made. Project not pushed to GitHub yet, so nothing to review.
-- 2026-12-01: pieces 12% bigger; black rook rebuilt from parts (no white lines); king cross no longer cuts through its dome; pawn base narrower; knights checked facing left. Zoomed check: `qa_sheet.png`.
+- 2026-12-01: king redesigned (wide curved crown, flared body, double base, orb + cross); pieces 12% bigger; black rook rebuilt from parts (no white lines); king cross no longer cuts through its dome; pawn base narrower; knights checked facing left. Zoomed check: `qa_sheet.png`.
