@@ -42,6 +42,14 @@ What I check every time the project is pushed. Order = priority.
 - [ ] Android `.apk` (signed, sideloadable). No iOS.
 - [ ] Tap-to-move, full-width board, bottom tabs, safe areas, works offline.
 
+## 5c. Learning (user's main point, 1 Dec)
+- [ ] Courses for every topic (openings, middlegame, endgame, tactics...) built from free YouTube videos (embedded).
+- [ ] Lesson flow: video > AI summary of main points (pre-generated JSON) > practice position/puzzle or a guided bot game > exam questions with score.
+- [ ] Openings trainer: every book opening (Lichess chess-openings), spaced repetition.
+- [ ] One bot, adjustable Elo, personality (chat + move comments).
+- [ ] User Elo rating + history; chess.com username link (ratings + game import).
+- [ ] Research notes on chess.com features used as reference.
+
 ## 6. Data + polish
 - [ ] Local storage (SQLite or JSON in app data dir): games, analysis, puzzle history, rating, settings.
 - [ ] Stats page: rating over time, accuracy trend, most common mistake type.
