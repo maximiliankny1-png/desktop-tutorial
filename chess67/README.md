@@ -25,9 +25,9 @@ A personal chess learning app for **Windows** and **Android** (macOS/Linux build
 
 | Platform | File | Notes |
 | --- | --- | --- |
-| Windows 10/11 | `dist/Chess 67_1.1.0_x64-setup.exe` | Not code-signed: if SmartScreen appears, click **More info → Run anyway**. Installs per user, no admin. |
-| Android 6+ | `dist/Chess67.apk` | Signed with a self-made key; v1.1 uses the same key, so it installs over v1.0 and keeps your progress. On the phone allow **Install unknown apps** for your browser/file manager, then open the APK. |
-| Linux | GitHub release `chess67-v1.1.0` | `.AppImage` / `.deb`, built by the `chess67-build` workflow. |
+| Windows 10/11 | `release/Chess 67_1.1.1_x64-setup.exe` | Not code-signed: if SmartScreen appears, click **More info → Run anyway**. Installs per user, no admin. |
+| Android 6+ | `release/Chess67.apk` | Signed with a self-made key; v1.1 uses the same key, so it installs over v1.0 and keeps your progress. On the phone allow **Install unknown apps** for your browser/file manager, then open the APK. |
+| Linux | GitHub release `chess67-v1.1.1` | `.AppImage` / `.deb`, built by the `chess67-build` workflow. |
 | macOS | `chess67-build` workflow, **Run workflow** with *macos* ticked | macOS runners are only started on manual trigger. macOS: right-click the app → **Open** the first time (unsigned). |
 
 Everything except the YouTube videos and the chess.com/lichess import works offline.

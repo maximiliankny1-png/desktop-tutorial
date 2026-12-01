@@ -3,7 +3,7 @@ dist
 src-tauri/target
 src-tauri/gen
 *.log
-release
+
 
 signing/
 android/app/build

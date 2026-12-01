@@ -17,4 +17,4 @@ Keep going with what you're doing now. Don't restart. When the current step is d
    - MY ELO: give me my own rating that changes as I play the bot, and a history graph.
    - CHESS.COM LINK: enter my chess.com username to show my chess.com ratings and import my games for review (free public API at api.chess.com/pub/player/<user>, no login).
 
-4. Commit and push everything to maximiliankny1-png/desktop-tutorial (folder `chess67/`, merged into main), including the APK as a GitHub release or in `chess67/dist/`. The reviewer checks it against `chess67-review/CHECKLIST.md`.
+4. Commit and push everything to maximiliankny1-png/desktop-tutorial (folder `chess67/`, merged into main), including the APK as a GitHub release or in `chess67/release/` (not `chess67/dist/`: every web build wipes it). The reviewer checks it against `chess67-review/CHECKLIST.md`.

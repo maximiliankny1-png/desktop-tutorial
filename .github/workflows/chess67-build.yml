@@ -46,9 +46,9 @@ jobs:
         with:
           name: chess67-${{ matrix.platform }}
           path: |
-            chess67/src-tauri/target/**/release/bundle/**/*.exe
-            chess67/src-tauri/target/**/release/bundle/**/*.AppImage
-            chess67/src-tauri/target/**/release/bundle/**/*.deb
+            chess67/src-tauri/target/**/release/bundle/nsis/Chess 67_*.exe
+            chess67/src-tauri/target/**/release/bundle/appimage/Chess 67_*.AppImage
+            chess67/src-tauri/target/**/release/bundle/deb/Chess 67_*.deb
 
   macos:
     if: github.event_name == 'workflow_dispatch' && inputs.macos
@@ -69,7 +69,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: chess67-macos
-          path: chess67/src-tauri/target/**/release/bundle/**/*.dmg
+          path: chess67/src-tauri/target/**/release/bundle/dmg/Chess 67_*.dmg
 
   release:
     needs: build
@@ -90,7 +90,7 @@ jobs:
             macOS: run the chess67-build workflow by hand with "macos" ticked.
             Unsigned apps: Windows "More info > Run anyway", Android "Install unknown apps".
           files: |
-            artifacts/**/*.exe
-            artifacts/**/*.AppImage
-            artifacts/**/*.deb
-            chess67/dist/Chess67.apk
+            artifacts/**/Chess 67_*.exe
+            artifacts/**/Chess 67_*.AppImage
+            artifacts/**/Chess 67_*.deb
+            chess67/release/Chess67.apk

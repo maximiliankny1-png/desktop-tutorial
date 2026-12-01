@@ -130,7 +130,7 @@ export default function Settings() {
           <div className="card col" style={{ gap: 10 }}>
             <h2>About</h2>
             <div className="muted small" style={{ lineHeight: 1.7 }}>
-              <b style={{ color: "var(--text)" }}>Chess 67</b> v1.1, a personal chess trainer.
+              <b style={{ color: "var(--text)" }}>Chess 67</b> v1.1.1, a personal chess trainer.
               <br />
               Engine: Stockfish 18 (lite WASM build by Nathan Rugg / Chess.com, GPLv3).
               <br />
