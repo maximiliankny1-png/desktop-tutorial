@@ -13,7 +13,7 @@ What I check every time the project is pushed. Order = priority.
 - [ ] Rules via `chess.js` (castling through check, en passant, promotion picker, stalemate, threefold, 50-move, insufficient material).
 - [ ] Drag AND click-to-move, legal-move dots, last-move + check highlight, flip board, move sounds.
 - [ ] Themes: Green (#eeeed2/#769656), Grey (#e8e8e8/#9a9a9a), Black & White (#f0f0f0/#4a4a4a), Blue. Saved in settings.
-- [ ] Pieces: Chess 67 set in `chess67-review/pieces/` (12 SVGs, 45x45, ~0.5 KB each, original so no licence issue).
+- [ ] Pieces: **FINAL, user-approved** Chess 67 set in `chess67-review/pieces/` (see `HANDOFF.md`).
 - [ ] Move list (SAN), back/forward with arrow keys, PGN copy/export.
 
 ## 3. Human bot (the important part)
@@ -37,6 +37,10 @@ What I check every time the project is pushed. Order = priority.
 - [ ] Theme filter (fork, pin, mate in 2, endgame...), hint, show solution, retry failed.
 - [ ] Opponent's first move auto-plays; wrong move = fail, but let you continue.
 - [ ] Bonus: turn your own blunders from analysed games into puzzles.
+
+## 5b. Phones
+- [ ] Android `.apk` (signed, sideloadable). iOS: Xcode-signed build or TestFlight, PWA as free fallback (see `HANDOFF.md`).
+- [ ] Tap-to-move, full-width board, bottom tabs, safe areas, works offline.
 
 ## 6. Data + polish
 - [ ] Local storage (SQLite or JSON in app data dir): games, analysis, puzzle history, rating, settings.
