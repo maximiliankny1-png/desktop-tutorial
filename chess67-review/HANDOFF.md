@@ -9,7 +9,7 @@
 
 ## 2. Phones
 - **Android:** ship an `.apk` (Tauri 2: `tauri android build --apk`, or Capacitor). Sign it with a self-made keystore so friends can sideload ("install unknown apps").
-- **iOS:** there is no APK on iPhone. Options: (a) Tauri 2 / Capacitor iOS build signed with a free Apple ID from Xcode on a Mac (only the user's own phone, re-sign every 7 days), (b) TestFlight for friends (Apple Developer $99/yr), (c) free fallback: same app as an installable PWA (Safari > Share > Add to Home Screen), full screen and offline.
+- **No iOS** (user dropped it, 1 Dec). Android APK only.
 - Mobile UI: board full width, tap-to-move (no drag-only), bottom tab bar (Play / Puzzles / Analyse / Settings), safe-area insets, no hover-only controls.
 - Engines on phones: Stockfish WASM (lite, single-thread fallback when SharedArrayBuffer isn't available) and Maia via onnxruntime-web; keep each Maia net lazy-loaded so the APK stays small (target < 40 MB).
 

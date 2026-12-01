@@ -39,7 +39,7 @@ What I check every time the project is pushed. Order = priority.
 - [ ] Bonus: turn your own blunders from analysed games into puzzles.
 
 ## 5b. Phones
-- [ ] Android `.apk` (signed, sideloadable). iOS: Xcode-signed build or TestFlight, PWA as free fallback (see `HANDOFF.md`).
+- [ ] Android `.apk` (signed, sideloadable). No iOS.
 - [ ] Tap-to-move, full-width board, bottom tabs, safe areas, works offline.
 
 ## 6. Data + polish
