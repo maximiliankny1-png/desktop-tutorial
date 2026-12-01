@@ -16,10 +16,10 @@ export default function Settings() {
     <div className="page">
       <h1>Settings</h1>
       <div className="muted" style={{ marginBottom: 20 }}>
-        Everything is stored locally on this computer.
+        Everything is stored locally on this device.
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 340px", gap: 20, alignItems: "start" }}>
+      <div className="settings-layout">
         <div className="col" style={{ gap: 16 }}>
           <div className="card col" style={{ gap: 14 }}>
             <h2>Board</h2>
@@ -70,10 +70,10 @@ export default function Settings() {
             <Seg
               value={s.appTheme ?? "dark"}
               options={[
-                { value: "dark", label: "🌙 Dark" },
                 { value: "light", label: "☀️ Light" },
+                { value: "dark", label: "🌙 Dark" },
               ]}
-              onChange={(v) => set({ appTheme: v })}
+              onChange={(v) => set({ appTheme: v, themeChosen: true })}
             />
           </div>
 
@@ -130,7 +130,7 @@ export default function Settings() {
           <div className="card col" style={{ gap: 10 }}>
             <h2>About</h2>
             <div className="muted small" style={{ lineHeight: 1.7 }}>
-              <b style={{ color: "var(--text)" }}>Chess 67</b> v1.0, a personal chess trainer.
+              <b style={{ color: "var(--text)" }}>Chess 67</b> v1.1, a personal chess trainer.
               <br />
               Engine: Stockfish 18 (lite WASM build by Nathan Rugg / Chess.com, GPLv3).
               <br />
@@ -148,7 +148,7 @@ export default function Settings() {
           </div>
         </div>
 
-        <div className="card" style={{ position: "sticky", top: 0 }}>
+        <div className="card settings-preview">
           <span className="label">Preview</span>
           <div style={{ width: "100%", aspectRatio: "1", marginTop: 10 }}>
             <Board fen={PREVIEW_FEN} orientation="white" movable="both" lastMove={["d1", "h5"]} />

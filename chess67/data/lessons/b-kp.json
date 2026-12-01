@@ -1,0 +1,64 @@
+{
+ "summary": [
+  "Rule 1: the king leads the way. Don't rush the pawn. Put your king in front of it and let the king clear the path ('walk the pawn down the aisle').",
+  "Once your king stands on the 6th rank in front of the pawn, it's a win whoever is to move (except with rook pawns, which are often drawn).",
+  "From there: if the enemy king steps aside, advance your king; if you're to move, step to the side, push the pawn and squeeze the king out.",
+  "Rule 2: opposition. Face the enemy king with one square between you; the side that must move has to give way (zugzwang).",
+  "Use the opposition and outflanking (stepping diagonally past) to keep advancing your king towards the 6th rank.",
+  "Pushing the pawn too early, without your king in front, usually throws the win away.",
+  "Opposition is universal: it also decides endings with more pawns. In complex positions, trade into a pawn ending you know is winning."
+ ],
+ "keyIdea": "King in front of the pawn, win the opposition, reach the 6th rank.",
+ "exam": [
+  {
+   "q": "What is the first rule of king and pawn endgames in the video?",
+   "options": [
+    "Push the pawn as fast as possible",
+    "Your king leads the way, in front of the pawn",
+    "Keep your king behind the pawn",
+    "Trade the pawn"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Which position always wins (for a non-rook pawn)?",
+   "options": [
+    "Your king on the 6th rank in front of your pawn",
+    "Your pawn on the 4th rank",
+    "Kings facing each other anywhere",
+    "Your king on the first rank"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which pawn is the exception that often only draws?",
+   "options": [
+    "The e-pawn",
+    "The rook (a/h) pawn",
+    "The d-pawn",
+    "The c-pawn"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is opposition?",
+   "options": [
+    "Kings facing each other with one square between them, so the side to move must give way",
+    "Pawns blocking each other",
+    "Two rooks on one file",
+    "A stalemate trick"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is outflanking?",
+   "options": [
+    "Stepping your king diagonally past the enemy king to keep advancing",
+    "Promoting to a knight",
+    "Castling",
+    "Moving the pawn sideways"
+   ],
+   "answer": 0
+  }
+ ]
+}

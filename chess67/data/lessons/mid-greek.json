@@ -1,0 +1,83 @@
+{
+ "id": "mid-greek",
+ "title": "The Greek Gift sacrifice",
+ "video": {
+  "id": "ps61M78Lef0",
+  "title": "The GREEK GIFT Sacrifice: Fully Explained!",
+  "author": "LionChess",
+  "minutes": 10
+ },
+ "summary": [
+  "The Greek Gift is Bxh7+ against a kingside-castled king, followed by Ng5+ and Qh5 (or Qg4/Qh4), often leading to mate or a big material gain.",
+  "The 'attacking pawn' on e5 matters: it drives away or prevents the f6 knight, the key defender of h7.",
+  "Conditions: the defender must take with the king; you control g5; your knight can reach g5; your queen can join; the defender can't easily cover h7 or reorganise.",
+  "If a black bishop sits on e7, you need a pawn on h4 so hxg5 opens the h-file for your rook. That's a reason to delay castling.",
+  "Main line: ...Kg8 Qh5 and mate on h7 is unstoppable. If ...Re8 to free f8, Qxf7+ first, then Qh8+.",
+  "If ...Kg6, keep checking with Qg4 or h4-h5, using discovered attacks by the knight.",
+  "It FAILS when the defender can cover h7 in time: ...Nf6, a bishop to f5, or ...Qd3-h7."
+ ],
+ "keyIdea": "Check the conditions before Bxh7+: g5 control, knight to g5, queen to the h-file, no ...Nf6 defence.",
+ "practice": {
+  "type": "find",
+  "fen": "r1b2rk1/ppqn1ppp/2n1p3/2bpP3/8/2PB1N2/PP1N1PPP/R1BQ1RK1 w - - 1 11",
+  "line": "1. d4 d5 2. Nf3 Nf6 3. e3 e6 4. Bd3 c5 5. c3 Nc6 6. Nbd2 Bd6 7. O-O O-O 8. dxc5 Bxc5 9. e4 Qc7 10. e5 Nd7",
+  "side": "w",
+  "best": [
+   "d3h7"
+  ],
+  "elo": 1700,
+  "goal": "Black's knight left f6 and White has the e5 pawn. Find the sacrifice, then finish the attack against the bot."
+ },
+ "exam": [
+  {
+   "q": "Which three moves make up the classic Greek Gift?",
+   "options": [
+    "Bxh7+, Ng5+, Qh5",
+    "Qh5, Bc4, Qxf7",
+    "Nf5, Qg4, Rh3",
+    "e5, f4, f5"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why is the pawn on e5 called the 'attacking pawn'?",
+   "options": [
+    "It can promote",
+    "It removes or prevents a knight on f6, the key defender of h7",
+    "It attacks the queen",
+    "It protects the king"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "If Black has a bishop on e7, what extra condition is needed?",
+   "options": [
+    "A pawn on h4 so the h-file can open for the rook",
+    "A queen on a4",
+    "Castling queenside",
+    "Nothing"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which defensive resource can make the sacrifice fail?",
+   "options": [
+    "Bringing a piece to cover h7, like ...Nf6",
+    "Pushing the a-pawn",
+    "Castling queenside",
+    "Trading rooks"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "After Bxh7+ Kxh7 Ng5+ Kg8 Qh5 Re8, what does the video recommend?",
+   "options": [
+    "Qxf7+ first, then Qh8+ and mate",
+    "Retreat the knight",
+    "Castle",
+    "Trade queens"
+   ],
+   "answer": 0
+  }
+ ]
+}

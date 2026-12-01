@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "A pawn breakthrough: sacrifice one or more pawns to create a passed pawn that promotes.",
+  "Classic case: White pawns on a5, b5, c5 against Black's a7, b7, c7. With White to move, b6! wins: after …axb6 c6!, or …cxb6 a6!, a passed pawn breaks through.",
+  "It works because White's pawns are further advanced, so a symmetrical-looking position isn't equal at all.",
+  "Breakthroughs are rarely natural-looking moves. In the second example …b4!, onto a square guarded by two pawns, smashed through and promoted after any capture.",
+  "Train yourself to consider 'impossible' pawn pushes. They expand the moves you look at.",
+  "Count the race: make sure your new passed pawn queens before the enemy king catches it or their pawns promote."
+ ],
+ "keyIdea": "Sacrifice pawns to clear a path: advanced pawns can break through even a solid-looking wall.",
+ "exam": [
+  {
+   "q": "What is a pawn breakthrough?",
+   "options": [
+    "Sacrificing pawns to create a passed pawn that promotes",
+    "Capturing en passant",
+    "Promoting to a knight",
+    "Advancing the king"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In the a/b/c-pawn example, what is White's first move?",
+   "options": [
+    "b6!",
+    "a6",
+    "c6",
+    "Kf2"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why does the symmetrical example favour White?",
+   "options": [
+    "White's pawns are further advanced",
+    "White has an extra pawn",
+    "Black's king is in check",
+    "It's Black to move"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did the video say about breakthrough moves?",
+   "options": [
+    "They are rarely natural moves; you must think outside the box",
+    "They're always obvious",
+    "They only work with rooks on the board",
+    "They're illegal in blitz"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In the second example, which move broke through?",
+   "options": [
+    "…b4!",
+    "…f5",
+    "…Kd6",
+    "…a5"
+   ],
+   "answer": 0
+  }
+ ]
+}

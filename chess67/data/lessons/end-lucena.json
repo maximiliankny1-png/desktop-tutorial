@@ -1,0 +1,79 @@
+{
+ "id": "end-lucena",
+ "title": "The Lucena position",
+ "video": {
+  "id": "kd8SjTdCBt4",
+  "title": "The Lucena Position In A Nutshell | GM Jesse Kraai",
+  "author": "ChessDojo",
+  "minutes": 6
+ },
+ "summary": [
+  "Rook endgames split into Philidor (the defending king blocks the pawn) and Lucena (the defending king has been cut away from the queening square).",
+  "The algorithm (works for any pawn except a- and h-pawns): check the enemy king away first.",
+  "Then the 'magic' Rf4 (rook to the 4th rank). When your king steps out and the checks start, the rook blocks them: you 'build a bridge'.",
+  "If the defender stops checking, calmly bring the rook back (Rf5) to build the bridge anyway. If his king returns, control the queening square (Rf8).",
+  "Short side vs long side: the defender needs his rook on the long side to check from a distance. Precise moves like Ke8 decide 'barely winning' positions.",
+  "Learn this cold: it's a gateway to all rook endgames."
+ ],
+ "keyIdea": "Check the king away, rook to the 4th, then build the bridge.",
+ "practice": {
+  "type": "game",
+  "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+  "side": "w",
+  "elo": 3000,
+  "coach": "endgame",
+  "goal": "The Lucena position. Check the king away (Rd1+), bring the rook to the 4th rank and build the bridge to promote."
+ },
+ "exam": [
+  {
+   "q": "What separates a Lucena position from a Philidor?",
+   "options": [
+    "In the Lucena, the defending king has been cut off from the queening square",
+    "There are no rooks in the Lucena",
+    "The Lucena is always a draw",
+    "The Philidor has two pawns"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the first step of the Lucena algorithm?",
+   "options": [
+    "Push the pawn",
+    "Check the defending king away",
+    "Trade rooks",
+    "Move the king to the corner"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Where does the 'magic' rook move go?",
+   "options": [
+    "To the 4th rank, to build a bridge against checks",
+    "To the 8th rank",
+    "To the a-file",
+    "Behind the pawn"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "For which pawns does the standard Lucena method NOT work?",
+   "options": [
+    "a- and h-pawns",
+    "d- and e-pawns",
+    "c- and f-pawns",
+    "It works for all"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does 'short side vs long side' refer to?",
+   "options": [
+    "Which side of the pawn the defending king and rook stand on",
+    "The length of the game",
+    "Kingside vs queenside castling",
+    "Time controls"
+   ],
+   "answer": 0
+  }
+ ]
+}

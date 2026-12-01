@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "Capablanca often seemed to 'do nothing' and then win the endgame. Against top players he made subtle improvements; against weaker players he simplified.",
+  "In this game he played the London System (1.d4 d5 2.Nf3 Nf6 3.Bf4), rare at the time; …c5 and …Qb6 against b2 was the known worry.",
+  "Key habit: almost every time he could exchange pieces, he did, steering towards an endgame where his technique was superior.",
+  "Bd3 (instead of the modern Nbd2) and trading on d6 even let Black equalise, but Capablanca kept simplifying.",
+  "Bb5+ forced a block and allowed more trades; Qa4 stopped Black from castling for the moment.",
+  "The lesson: simple, clean play and a good endgame can beat opponents who can't match your technique."
+ ],
+ "keyIdea": "Simplify into an endgame where your technique decides: trade pieces whenever it's safe.",
+ "exam": [
+  {
+   "q": "What impression do Capablanca's games often give, according to the video?",
+   "options": [
+    "He seems to do nothing, then wins the endgame",
+    "He attacks wildly from move one",
+    "He always plays gambits",
+    "He avoids endgames"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which opening did Capablanca play in the featured game?",
+   "options": [
+    "The London System",
+    "The King's Gambit",
+    "The Sicilian",
+    "The Catalan"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was his main strategy in the game?",
+   "options": [
+    "Exchange pieces whenever possible and head for the endgame",
+    "Keep all pieces on",
+    "Sacrifice for an attack",
+    "Push the h-pawn"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did Bb5+ achieve?",
+   "options": [
+    "It forced a block and allowed more exchanges",
+    "It won the queen",
+    "It was checkmate",
+    "It lost a piece"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the main lesson?",
+   "options": [
+    "Clean simplification plus endgame technique can beat weaker opponents",
+    "Always avoid trades",
+    "Openings don't matter",
+    "Never play the London"
+   ],
+   "answer": 0
+  }
+ ]
+}

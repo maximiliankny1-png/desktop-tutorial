@@ -4,47 +4,21 @@ import Board from "../components/Board.tsx";
 import PuzzleRunner from "../components/PuzzleRunner.tsx";
 import { Icon } from "../components/icons.tsx";
 import { navigate } from "../lib/nav.ts";
-import { createStore, puzzleStore } from "../lib/store.ts";
+import { puzzleStore } from "../lib/store.ts";
 import { playSound } from "../lib/sound.ts";
-
-export interface Lesson {
-  id: string;
-  title: string;
-  video: { id: string; title: string; author: string; minutes: number };
-  summary: string[];
-  keyIdea: string;
-  practice:
-    | { type: "puzzles"; themes: string[]; count: number; maxRating: number }
-    | { type: "game"; fen: string; line?: string; side: "w" | "b"; elo: number; coach: string; goal: string }
-    | { type: "find"; fen: string; line?: string; side: "w" | "b"; best: string[]; elo: number; goal: string };
-  exam: { q: string; options: string[]; answer: number }[];
-}
-export interface Course {
-  id: string;
-  title: string;
-  level: string;
-  color: string;
-  description: string;
-  lessons: Lesson[];
-}
-
-let cache: Course[] | null = null;
-export async function loadCourses(): Promise<Course[]> {
-  if (!cache) cache = (await fetch("/courses.json").then((r) => r.json())).courses as Course[];
-  return cache;
-}
-
-export interface LessonProgress {
-  watched?: boolean;
-  read?: boolean;
-  practiced?: boolean;
-  best?: number; // best exam score (0..1)
-  passed?: boolean;
-}
-export const courseStore = createStore<{ progress: Record<string, LessonProgress> }>("courses", { progress: {} });
-export function markLesson(id: string, patch: Partial<LessonProgress>) {
-  courseStore.set((s) => ({ progress: { ...s.progress, [id]: { ...s.progress[id], ...patch } } }));
-}
+import {
+  courseStore,
+  loadCourses,
+  markLesson,
+  LEVELS,
+  LEVEL_COLOR,
+  LEVEL_ICON,
+  levelStats,
+  nextLesson,
+  type Course,
+  type Lesson,
+} from "../lib/courses.ts";
+import { addXp, checkAchievements, XP } from "../lib/progress.ts";
 
 type Step = "video" | "summary" | "practice" | "exam";
 const STEPS: { id: Step; label: string }[] = [
@@ -57,79 +31,153 @@ const STEPS: { id: Step; label: string }[] = [
 export default function Courses({ lessonId }: { lessonId?: string }) {
   const [courses, setCourses] = useState<Course[] | null>(null);
   const [open, setOpen] = useState<string | null>(lessonId ?? null);
-  const { progress } = courseStore.use();
+  const { progress, filter } = courseStore.use();
 
   useEffect(() => {
-    void loadCourses().then(setCourses);
+    void loadCourses().then((c) => {
+      setCourses(c);
+      checkAchievements();
+    });
   }, []);
 
-  if (!courses) return <div className="page row"><span className="spinner" /> Loading courses…</div>;
+  if (!courses)
+    return (
+      <div className="page row">
+        <span className="spinner" /> Loading courses…
+      </div>
+    );
 
   const all = courses.flatMap((c) => c.lessons.map((l) => ({ c, l })));
   const found = open ? all.find((x) => x.l.id === open) : null;
   if (found) {
     const idx = all.indexOf(found);
     const nextL = all[idx + 1];
-    return <LessonView course={found.c} lesson={found.l} onBack={() => setOpen(null)} onNext={nextL ? () => setOpen(nextL.l.id) : undefined} />;
+    return (
+      <LessonView
+        key={found.l.id}
+        course={found.c}
+        lesson={found.l}
+        onBack={() => setOpen(null)}
+        onNext={nextL ? () => setOpen(nextL.l.id) : undefined}
+      />
+    );
   }
 
   const total = all.length;
   const passed = all.filter((x) => progress[x.l.id]?.passed).length;
+  const next = nextLesson(courses);
+  const levels = filter === "All" ? LEVELS : [filter];
+
   return (
-    <div className="page">
-      <div className="row" style={{ alignItems: "flex-end", marginBottom: 6 }}>
+    <div className="page" style={{ maxWidth: 1240 }}>
+      <div className="page-head">
+        <span className="sec-icon" style={{ "--sec": "var(--c-courses)" } as React.CSSProperties}>
+          <Icon.book />
+        </span>
         <div className="grow">
           <h1>Courses</h1>
-          <div className="muted">Watch a lesson, review the key points, practise it on the board, then pass the exam.</div>
+          <div className="muted">
+            {courses.length} courses · {total} lessons. Watch, read the key points, practise on the board, pass the exam.
+          </div>
         </div>
-        <div className="stat" style={{ alignItems: "flex-end" }}>
+        <div className="stat hide-phone" style={{ alignItems: "flex-end" }}>
           <span className="v">
             {passed}/{total}
           </span>
           <span className="k">Lessons passed</span>
         </div>
       </div>
-      <div style={{ height: 6, background: "#2a2f37", borderRadius: 3, overflow: "hidden", margin: "10px 0 22px" }}>
-        <div style={{ height: "100%", width: `${(passed / total) * 100}%`, background: "var(--accent)" }} />
+
+      <div className="level-filter">
+        {(["All", ...LEVELS] as const).map((lv) => (
+          <button
+            key={lv}
+            className={`level-chip ${filter === lv ? "on" : ""}`}
+            style={{ "--lv": lv === "All" ? "var(--c-courses)" : LEVEL_COLOR[lv] } as React.CSSProperties}
+            onClick={() => courseStore.set({ filter: lv })}
+          >
+            {lv === "All" ? "All levels" : `${LEVEL_ICON[lv]} ${lv}`}
+          </button>
+        ))}
       </div>
-      <div className="col" style={{ gap: 18 }}>
-        {courses.map((c) => {
-          const done = c.lessons.filter((l) => progress[l.id]?.passed).length;
-          return (
-            <div key={c.id} className="card col" style={{ gap: 12, borderLeft: `4px solid ${c.color}` }}>
-              <div className="row">
-                <div className="grow">
-                  <h2>{c.title}</h2>
-                  <div className="muted small" style={{ marginTop: 3 }}>
-                    {c.description}
-                  </div>
+
+      {next && filter === "All" && (
+        <div
+          className="continue-card"
+          style={{ "--lv": LEVEL_COLOR[next.course.level] } as React.CSSProperties}
+          onClick={() => setOpen(next.lesson.id)}
+        >
+          <img src={`https://i.ytimg.com/vi/${next.lesson.video.id}/mqdefault.jpg`} alt="" />
+          <div className="col grow" style={{ gap: 4, minWidth: 0 }}>
+            <span className="eyebrow">Continue learning · {next.course.level}</span>
+            <span className="title">{next.lesson.title}</span>
+            <span className="muted small">{next.course.title}</span>
+          </div>
+          <button className="btn primary">
+            Start <Icon.next />
+          </button>
+        </div>
+      )}
+
+      {levels.map((lv) => {
+        const st = levelStats(courses, lv);
+        const list = courses.filter((c) => c.level === lv);
+        if (!list.length) return null;
+        return (
+          <section key={lv} className="level-section" style={{ "--lv": LEVEL_COLOR[lv] } as React.CSSProperties}>
+            <div className="level-head">
+              <span
+                className={`badge ${st.complete ? "earned" : ""}`}
+                title={st.complete ? `${lv} badge earned` : `Pass every ${lv} exam to earn this badge`}
+              >
+                {LEVEL_ICON[lv]}
+              </span>
+              <div className="grow">
+                <h2>{lv}</h2>
+                <div className="muted small">
+                  {list.length} course{list.length === 1 ? "" : "s"} · {st.passed}/{st.total} lessons passed{st.complete ? " · Badge earned 🎉" : ""}
                 </div>
-                <span className="pill">{c.level}</span>
-                <span className={`pill ${done === c.lessons.length ? "win" : ""}`}>
-                  {done}/{c.lessons.length}
-                </span>
               </div>
-              <div className="lesson-grid">
-                {c.lessons.map((l, k) => {
-                  const pr = progress[l.id];
-                  return (
-                    <div key={l.id} className="lesson-card" onClick={() => setOpen(l.id)}>
-                      <img className="thumb" src={`https://i.ytimg.com/vi/${l.video.id}/mqdefault.jpg`} alt="" loading="lazy" />
-                      <div className="col" style={{ gap: 2, padding: "8px 10px 10px" }}>
-                        <span className="faint small">Lesson {k + 1} · {l.video.minutes} min</span>
-                        <span style={{ fontWeight: 700 }}>{l.title}</span>
-                        <span className="small" style={{ color: pr?.passed ? "var(--accent)" : "var(--faint)" }}>
-                          {pr?.passed ? `✓ Passed (${Math.round((pr.best ?? 0) * 100)}%)` : pr?.watched ? "In progress" : "Not started"}
-                        </span>
-                      </div>
-                    </div>
-                  );
-                })}
+              <div className="level-bar hide-phone">
+                <div style={{ width: `${(st.passed / Math.max(1, st.total)) * 100}%` }} />
               </div>
             </div>
-          );
-        })}
-      </div>
+            <div className="course-grid">
+              {list.map((c) => {
+                const done = c.lessons.filter((l) => progress[l.id]?.passed).length;
+                return (
+                  <div key={c.id} className="course-card">
+                    <div className="row">
+                      <h3 className="grow">{c.title}</h3>
+                      <span className={`pill ${done === c.lessons.length ? "win" : ""}`}>
+                        {done}/{c.lessons.length}
+                      </span>
+                    </div>
+                    <div className="muted small" style={{ lineHeight: 1.45 }}>
+                      {c.description}
+                    </div>
+                    <div className="mini-bar">
+                      <div style={{ width: `${(done / c.lessons.length) * 100}%` }} />
+                    </div>
+                    <div className="lesson-list">
+                      {c.lessons.map((l, k) => {
+                        const pr = progress[l.id];
+                        return (
+                          <button key={l.id} className="lesson-row" onClick={() => setOpen(l.id)}>
+                            <span className={`dotnum ${pr?.passed ? "done" : pr?.watched ? "started" : ""}`}>{pr?.passed ? "✓" : k + 1}</span>
+                            <span className="grow">{l.title}</span>
+                            <span className="faint small">{l.video.minutes} min</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
     </div>
   );
 }
@@ -198,7 +246,15 @@ function LessonView({ course, lesson, onBack, onNext }: { course: Course; lesson
         </div>
       )}
 
-      {step === "practice" && <Practice lesson={lesson} onDone={() => markLesson(lesson.id, { practiced: true })} />}
+      {step === "practice" && (
+        <Practice
+          lesson={lesson}
+          onDone={() => {
+            if (!courseStore.get().progress[lesson.id]?.practiced) addXp("practice", XP.practice, true);
+            markLesson(lesson.id, { practiced: true });
+          }}
+        />
+      )}
 
       {step === "exam" && <Exam lesson={lesson} onNext={onNext} />}
 
@@ -332,7 +388,9 @@ function Exam({ lesson, onNext }: { lesson: Lesson; onNext?: () => void }) {
   const submit = () => {
     setSubmitted(true);
     const prev = courseStore.get().progress[lesson.id]?.best ?? 0;
-    markLesson(lesson.id, { best: Math.max(prev, pct), passed: courseStore.get().progress[lesson.id]?.passed || pass });
+    const wasPassed = !!courseStore.get().progress[lesson.id]?.passed;
+    markLesson(lesson.id, { best: Math.max(prev, pct), passed: wasPassed || pass, ...(pass && !wasPassed ? { passedAt: Date.now() } : {}) });
+    if (pass && !wasPassed) addXp("exam", XP.exam, true);
     playSound(pass ? "correct" : "wrong");
   };
 

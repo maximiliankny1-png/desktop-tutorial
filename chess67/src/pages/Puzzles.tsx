@@ -6,6 +6,7 @@ import { Icon } from "../components/icons.tsx";
 import { navigate } from "../lib/nav.ts";
 import {
   allThemes,
+  dailyPuzzle,
   loadPuzzles,
   pickPuzzle,
   themeKeys,
@@ -15,9 +16,11 @@ import {
 } from "../lib/puzzles.ts";
 import { playSound, soundForMove } from "../lib/sound.ts";
 import { puzzleStore } from "../lib/store.ts";
+import { addXp, dailySolvedToday, dailyStreak, markDailySolved, progressStore, today, XP } from "../lib/progress.ts";
+import { mistakePuzzles, type MistakePuzzle } from "../lib/mistakes.ts";
 import { formatClock } from "../components/common.tsx";
 
-type Mode = "rated" | "themes" | "rush" | "streak";
+type Mode = "rated" | "themes" | "daily" | "mine" | "rush" | "streak";
 type Status = "loading" | "opponent" | "turn" | "wrong" | "solved" | "failed";
 
 interface Run {
@@ -32,10 +35,13 @@ interface Run {
 
 const RUSH_MS = 3 * 60 * 1000;
 
-export default function Puzzles() {
+export default function Puzzles({ mode: initialMode }: { mode?: string }) {
   const ps = puzzleStore.use();
   const [loaded, setLoaded] = useState(false);
-  const [mode, setMode] = useState<Mode>("rated");
+  const [mode, setMode] = useState<Mode>((initialMode as Mode) ?? "rated");
+  const mineRef = useRef<{ list: MistakePuzzle[]; i: number } | null>(null);
+  const [mineInfo, setMineInfo] = useState<{ label: string; played: string; n: number; of: number } | null>(null);
+  const daily = progressStore.use().daily;
   const [theme, setTheme] = useState<number | null>(null);
   const [status, setStatus] = useState<Status>("loading");
   const [hint, setHint] = useState(0);
@@ -98,6 +104,27 @@ export default function Puzzles() {
   const exclude = () => new Set(ps.seen);
 
   const nextPuzzle = (overrideLevel?: number) => {
+    if (mode === "daily") {
+      const p = dailyPuzzle(today());
+      if (p) startPuzzle(p);
+      return;
+    }
+    if (mode === "mine") {
+      if (!mineRef.current) mineRef.current = { list: mistakePuzzles(), i: -1 };
+      const m = mineRef.current;
+      if (!m.list.length) {
+        run.current = null;
+        setMineInfo(null);
+        setStatus("loading");
+        rerender();
+        return;
+      }
+      m.i = (m.i + 1) % m.list.length;
+      const p = m.list[m.i];
+      setMineInfo({ label: p.label, played: p.played, n: m.i + 1, of: m.list.length });
+      startPuzzle(p);
+      return;
+    }
     const ch = challengeRef.current;
     let target = ps.rating + (ps.difficulty ?? 0);
     let th = mode === "themes" ? theme : null;
@@ -130,6 +157,15 @@ export default function Puzzles() {
     const r = run.current;
     if (!r || r.recorded) return;
     r.recorded = true;
+    if (mode === "daily") {
+      if (solved) markDailySolved();
+      return;
+    }
+    if (mode === "mine") {
+      if (solved) addXp("puzzle", XP.puzzle, true);
+      return;
+    }
+    addXp("puzzle", solved ? XP.puzzle : XP.puzzleFail, solved);
     if (mode !== "rated" && mode !== "themes") return;
     puzzleStore.set((s) => {
       const after = updatedRating(s.rating, r.p.rating, solved, s.games);
@@ -399,10 +435,12 @@ export default function Puzzles() {
 
   const panel = (
     <>
-      <div className="seg" style={{ flex: "none", display: "flex" }}>
+      <div className="seg mode-grid" style={{ flex: "none" }}>
         {(
           [
             ["rated", "Rated", Icon.target],
+            ["daily", "Daily", Icon.calendar],
+            ["mine", "My mistakes", Icon.refresh],
             ["themes", "Themes", Icon.puzzle],
             ["rush", "Rush", Icon.bolt],
             ["streak", "Streak", Icon.fire],
@@ -521,6 +559,34 @@ export default function Puzzles() {
         </div>
       )}
 
+      {mode === "daily" && loaded && (
+        <div className="card row" style={{ flex: "none", padding: 12, gap: 12 }}>
+          <span style={{ fontSize: 26 }}>🔥</span>
+          <div className="col grow" style={{ gap: 1 }}>
+            <b>
+              {dailyStreak()} day streak{dailySolvedToday() ? " · solved today ✓" : ""}
+            </b>
+            <span className="faint small">
+              Best {daily.best} · a new puzzle every day. Solve it without help to keep the streak.
+            </span>
+          </div>
+        </div>
+      )}
+      {mode === "mine" && loaded && !r && (
+        <div className="card empty">
+          <div className="art">🔍</div>
+          <div className="title">No mistakes to train yet</div>
+          <div>Review your games (your bot games or imported chess.com games). Every mistake you make becomes a puzzle here.</div>
+          <button className="btn primary" onClick={() => navigate("library")}>
+            Go to My games
+          </button>
+        </div>
+      )}
+      {mode === "mine" && mineInfo && r && (
+        <div className="card small muted" style={{ flex: "none", padding: 10 }}>
+          Mistake {mineInfo.n} of {mineInfo.of}: {mineInfo.label}. In the game you played <b>{mineInfo.played}</b>. Find the better move.
+        </div>
+      )}
       {(!isChallenge || ch?.active) && statusBox()}
 
       {!isChallenge && r && (
@@ -536,8 +602,9 @@ export default function Puzzles() {
             </div>
           ) : (
             <>
-              <button className="btn primary big wide" onClick={() => nextPuzzle()}>
-                Next puzzle <span className="kbd" style={{ marginLeft: 6 }}>Enter</span>
+              <button className="btn primary big wide" onClick={() => (mode === "daily" ? setMode("rated") : nextPuzzle())}>
+                {mode === "daily" ? "Continue with rated puzzles" : "Next puzzle"}
+                {mode !== "daily" && <span className="kbd" style={{ marginLeft: 6 }}>Enter</span>}
               </button>
               <div className="row">
                 <button className="btn grow" onClick={retry}>

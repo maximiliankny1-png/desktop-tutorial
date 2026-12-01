@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "In the example, the natural b7 push is wrong: after …Rb8 the pawn is lost and White's king is too far away, so it's a draw.",
+  "Advanced passed pawns are strong because they tie down the enemy rook, but the winning plan needs your king.",
+  "Correct plan: activate the king first (g4/h4 and the king marching towards the key square e6), then sacrifice the b-pawn to promote a kingside pawn.",
+  "Don't rush the pawn again even after the king starts moving: each premature push lets the defender reach the drawing setup.",
+  "For the defender, a king move (…Kb7) gives more practical drawing chances than a passive rook move.",
+  "General lesson: in rook endgames activity of the king and rook usually matters more than material."
+ ],
+ "keyIdea": "Activate your king before pushing: active pieces win rook endgames.",
+ "exam": [
+  {
+   "q": "Why is b7 a mistake in the starting position?",
+   "options": [
+    "After …Rb8 the pawn falls and White's king is too far away",
+    "It's illegal",
+    "It loses the rook",
+    "It's stalemate"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is White's winning plan?",
+   "options": [
+    "Activate the king, then give up the b-pawn to promote another pawn",
+    "Push the b-pawn immediately",
+    "Trade rooks at once",
+    "Move the rook to the 1st rank"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which square is key for White's king?",
+   "options": [
+    "e6",
+    "a1",
+    "h1",
+    "b8"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which defensive try gives Black the most practical chances?",
+   "options": [
+    "A king move (…Kb7) rather than a rook move",
+    "Resigning",
+    "…Rb1",
+    "…h5"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the general lesson?",
+   "options": [
+    "Activity of king and rook often matters more than material",
+    "Always push passed pawns at once",
+    "Rooks belong in front of pawns",
+    "Kings should hide in endgames"
+   ],
+   "answer": 0
+  }
+ ]
+}

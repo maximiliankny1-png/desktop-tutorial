@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "The London: 1.d4 and Bf4, with e3, c3, Nf3/Nd2 and Bd3: a solid pyramid you can play against almost anything.",
+  "If Black offers a dark-squared bishop trade with …Bd6, slide your bishop back to g3: after …Bxg3 hxg3 the h-file opens for your rook.",
+  "Complete the c3/e3/d4 pawn pyramid before the queen's knight goes to d2, so Black can't jump into b4.",
+  "e5 is the 'million-dollar square': don't let Black play …e5 freely (that equalises). Jump your knight to e5 yourself at the right moment, supported by d4, the bishop and later f4 (a 'Stonewall-style' bind).",
+  "Kingside attack ideas: knight on e5, f4, queen to h5/f3/h3, bishop on d3 aiming at h7.",
+  "Against an early …c5 and …Qb6 (hitting b2): Nc3! is a tricky answer, since taking on b2 runs into Nd5/Nc7 ideas and the queen can get trapped."
+ ],
+ "keyIdea": "Same solid setup every game: control e5, then attack the kingside.",
+ "exam": [
+  {
+   "q": "Which bishop move defines the London System?",
+   "options": [
+    "Bf4 early",
+    "Bg5",
+    "Bb5+",
+    "Fianchetto on g2"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "If Black plays …Bd6 to trade bishops, what does the video recommend?",
+   "options": [
+    "Retreat the bishop to g3",
+    "Take on d6",
+    "Ignore it and castle",
+    "Play Bb5"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which square is called the 'million-dollar square'?",
+   "options": [
+    "e5",
+    "d5",
+    "c4",
+    "h7"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why play c3 before Nd2?",
+   "options": [
+    "So Black's knight can't use b4",
+    "To trap the queen",
+    "To prepare castling long",
+    "It doesn't matter"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the tricky answer to an early …Qb6 hitting b2?",
+   "options": [
+    "Nc3, since taking on b2 is too dangerous",
+    "Qc1",
+    "b3",
+    "Resign the pawn"
+   ],
+   "answer": 0
+  }
+ ]
+}

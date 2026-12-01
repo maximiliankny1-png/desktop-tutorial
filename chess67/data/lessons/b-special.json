@@ -1,0 +1,21 @@
+{
+ "title": "Special moves & official rules",
+ "summary": [
+  "Stalemate: the player to move is not in check but has no legal move. It's a draw, no matter how much material the other side has.",
+  "En passant ('in passing'): a pawn may capture an enemy pawn that has just advanced two squares from its starting square, as if it had moved only one.",
+  "Promotion: a pawn that reaches the last rank becomes a queen, rook, bishop or knight. Choosing anything except a queen is called under-promotion.",
+  "Touch-move: if you touch one of your pieces you must move it; if you touch an opponent's piece you must capture it (if legal). To castle, touch the king first. Touching the rook first means you must move the rook.",
+  "50-move rule: after 50 moves by each side with no capture and no pawn move you may claim a draw. At 75 such moves the game is drawn automatically.",
+  "Illegal moves in blitz: if your opponent makes an illegal move and you don't play on, you can claim the win (Carlsen lost a game this way in 2017).",
+  "Tournament etiquette: no talking during play, move and press the clock with the same hand, shake hands before and after the game.",
+  "Insufficient losing chances: with under 5 minutes left in a dead-drawn position, you can claim a draw if your opponent is just playing for time."
+ ],
+ "keyIdea": "Know the rules: stalemate is a draw, en passant and under-promotion exist, and touch-move is binding.",
+ "exam": [
+  { "q": "What is stalemate?", "options": ["The king is in check and can't escape", "The player to move is not in check but has no legal moves: a draw", "A player runs out of time", "Both players agree to a draw"], "answer": 1 },
+  { "q": "When can a pawn capture en passant?", "options": ["Any time it is next to an enemy pawn", "Right after an enemy pawn advances two squares from its start and lands beside it", "Only on the 8th rank", "Only when giving check"], "answer": 1 },
+  { "q": "What is under-promotion?", "options": ["Promoting a pawn to anything other than a queen", "Promoting on the 7th rank", "Refusing to promote", "Promoting two pawns at once"], "answer": 0 },
+  { "q": "Under touch-move, how should you start castling?", "options": ["Touch the rook first", "Touch the king first", "Touch both at once", "It doesn't matter"], "answer": 1 },
+  { "q": "What happens after 75 moves with no capture and no pawn move?", "options": ["Nothing, play continues", "You may claim a draw", "The game is drawn automatically", "The player with more material wins"], "answer": 2 }
+ ]
+}

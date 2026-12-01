@@ -12,34 +12,60 @@ import Settings from "./pages/Settings.tsx";
 import Learn from "./pages/Learn.tsx";
 import Editor from "./pages/Editor.tsx";
 import Courses from "./pages/Courses.tsx";
+import Coords from "./pages/Coords.tsx";
+import Achievements from "./pages/Achievements.tsx";
 import { loadOpenings } from "./lib/openings.ts";
 import { subscribeToast } from "./lib/toast.ts";
+import { subscribeXp } from "./lib/progress.ts";
 
-const NAV: { page: Page; label: string; icon: () => JSX.Element }[] = [
-  { page: "home", label: "Home", icon: Icon.home },
-  { page: "courses", label: "Courses", icon: Icon.book },
-  { page: "puzzles", label: "Puzzles", icon: Icon.puzzle },
-  { page: "play", label: "Play", icon: Icon.play },
-  { page: "learn", label: "Openings", icon: Icon.target },
-  { page: "analysis", label: "Analysis", icon: Icon.analysis },
-  { page: "import", label: "Import games", icon: Icon.import },
-  { page: "library", label: "My games", icon: Icon.library },
-  { page: "settings", label: "Settings", icon: Icon.settings },
+export interface NavEntry {
+  page: Page;
+  label: string;
+  icon: () => JSX.Element;
+  /** section accent colour (CSS var) */
+  sec: string;
+}
+
+export const NAV: NavEntry[] = [
+  { page: "home", label: "Home", icon: Icon.home, sec: "var(--c-home)" },
+  { page: "courses", label: "Courses", icon: Icon.book, sec: "var(--c-courses)" },
+  { page: "puzzles", label: "Puzzles", icon: Icon.puzzle, sec: "var(--c-puzzles)" },
+  { page: "play", label: "Play", icon: Icon.play, sec: "var(--c-play)" },
+  { page: "learn", label: "Openings", icon: Icon.target, sec: "var(--c-openings)" },
+  { page: "coords", label: "Board vision", icon: Icon.grid, sec: "var(--c-import)" },
+  { page: "analysis", label: "Analysis", icon: Icon.analysis, sec: "var(--c-analysis)" },
+  { page: "import", label: "Import games", icon: Icon.import, sec: "var(--c-import)" },
+  { page: "library", label: "My games", icon: Icon.library, sec: "var(--c-library)" },
+  { page: "achievements", label: "Achievements", icon: Icon.trophy, sec: "var(--c-courses)" },
+  { page: "settings", label: "Settings", icon: Icon.settings, sec: "var(--c-settings)" },
 ];
+
+const TABS: Page[] = ["home", "courses", "puzzles", "play", "analysis"];
+const MORE: Page[] = ["learn", "coords", "import", "library", "achievements", "settings"];
 
 export default function App() {
   const nav = useNav();
   const mobile = useIsMobile();
   const [toast, setToast] = useState<string | null>(null);
+  const [more, setMore] = useState(false);
 
   useEffect(() => {
     void loadOpenings();
-    return subscribeToast((msg) => {
+    let t: number | undefined;
+    const show = (msg: string) => {
       setToast(msg);
-      const t = setTimeout(() => setToast(null), 2200);
-      return () => clearTimeout(t);
-    });
+      clearTimeout(t);
+      t = window.setTimeout(() => setToast(null), 2400);
+    };
+    const a = subscribeToast(show);
+    const b = subscribeXp(show);
+    return () => {
+      a();
+      b();
+    };
   }, []);
+
+  useEffect(() => setMore(false), [nav]);
 
   let content: JSX.Element;
   switch (nav.page) {
@@ -47,7 +73,7 @@ export default function App() {
       content = <Play key={nav.params?.key ?? "p"} params={nav.params} />;
       break;
     case "puzzles":
-      content = <Puzzles />;
+      content = <Puzzles key={nav.params?.key ?? "z"} mode={nav.params?.tab} />;
       break;
     case "analysis":
       content = <Analysis key={nav.params?.key ?? "a"} params={nav.params} />;
@@ -60,6 +86,12 @@ export default function App() {
       break;
     case "learn":
       content = <Learn />;
+      break;
+    case "coords":
+      content = <Coords />;
+      break;
+    case "achievements":
+      content = <Achievements />;
       break;
     case "import":
       content = <Import />;
@@ -74,8 +106,11 @@ export default function App() {
       content = <Home />;
   }
 
+  const current = NAV.find((n) => n.page === nav.page || (nav.page === "editor" && n.page === "analysis"));
+  const moreActive = MORE.includes(nav.page);
+
   return (
-    <div className="app">
+    <div className="app" style={{ "--sec": current?.sec ?? "var(--accent)" } as React.CSSProperties}>
       <nav className="sidebar">
         <div className="logo">
           <img src="/favicon.svg" alt="" />
@@ -86,7 +121,8 @@ export default function App() {
         {NAV.map((n) => (
           <button
             key={n.page}
-            className={`nav-item ${nav.page === n.page || (nav.page === "editor" && n.page === "analysis") ? "active" : ""}`}
+            className={`nav-item ${current === n ? "active" : ""}`}
+            style={{ "--sec": n.sec } as React.CSSProperties}
             onClick={() => navigate(n.page)}
           >
             <n.icon />
@@ -94,29 +130,49 @@ export default function App() {
           </button>
         ))}
         <div className="spacer" />
-        <div className="version">v1.0 · Stockfish 18 · Maia</div>
+        <div className="version">v1.1 · Stockfish 18 · Maia</div>
       </nav>
-      <main className="main">
-        {mobile && nav.page !== "home" && nav.page !== "courses" && nav.page !== "play" && nav.page !== "puzzles" && nav.page !== "analysis" && (
-          <div className="mobile-back">
-            <button className="btn ghost" onClick={() => navigate("home")}>
-              <Icon.prev /> Home
-            </button>
+      <main className="main">{content}</main>
+      {mobile && more && (
+        <>
+          <div className="sheet-back" onClick={() => setMore(false)} />
+          <div className="sheet" role="dialog" aria-label="More">
+            <div className="grab" />
+            {MORE.map((p) => {
+              const n = NAV.find((x) => x.page === p)!;
+              return (
+                <button key={p} className="sheet-item" style={{ "--sec": n.sec } as React.CSSProperties} onClick={() => navigate(p)}>
+                  <span className="sec-icon">
+                    <n.icon />
+                  </span>
+                  {n.label}
+                </button>
+              );
+            })}
           </div>
-        )}
-        {content}
-      </main>
+        </>
+      )}
       {mobile && (
         <nav className="bottom-nav">
-          {(["home", "courses", "play", "puzzles", "analysis"] as Page[]).map((p) => {
+          {TABS.map((p) => {
             const n = NAV.find((x) => x.page === p)!;
+            const on = !more && (nav.page === p || (p === "analysis" && nav.page === "editor"));
             return (
-              <button key={p} className={nav.page === p ? "on" : ""} onClick={() => navigate(p)}>
+              <button key={p} className={on ? "on" : ""} style={{ "--sec": n.sec } as React.CSSProperties} onClick={() => navigate(p)}>
                 <n.icon />
                 <span>{p === "analysis" ? "Analyse" : n.label}</span>
               </button>
             );
           })}
+          <button
+            className={more || moreActive ? "on" : ""}
+            style={{ "--sec": "var(--accent)" } as React.CSSProperties}
+            onClick={() => setMore((m) => !m)}
+            aria-expanded={more}
+          >
+            <Icon.more />
+            <span>More</span>
+          </button>
         </nav>
       )}
       {toast && <div className="toast">{toast}</div>}

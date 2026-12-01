@@ -1,0 +1,79 @@
+{
+ "id": "end-philidor",
+ "title": "The Philidor draw",
+ "video": {
+  "id": "oxgi0NsITU4",
+  "title": "The Philidor Position Explained: Never Lose This Endgame Again",
+  "author": "Checkmate with Blake",
+  "minutes": 4
+ },
+ "summary": [
+  "The Philidor position is a known theoretical draw for the side with rook vs rook and pawn, if you set it up correctly.",
+  "Put your king in front of the pawn, and your rook on your third rank (the 6th from the attacker's side) BEFORE the pawn gets there.",
+  "With the rook on the third rank, the attacking king can't come forward. Just make waiting moves along that rank.",
+  "When the pawn advances to the third rank, swing your rook to your back rank and check the king from behind. It can never hide.",
+  "Keep checking the king away from the pawn. If the king leaves the pawn, attack the pawn and win it.",
+  "If the enemy king gets to your third rank first, bring your rook back to the third rank and use the same idea."
+ ],
+ "keyIdea": "Rook on the third rank; once the pawn advances, checks from behind.",
+ "practice": {
+  "type": "game",
+  "fen": "4k3/7R/r7/4PK2/8/8/8/8 b - - 0 1",
+  "side": "b",
+  "elo": 3000,
+  "coach": "endgame",
+  "goal": "You're Black in a Philidor setup. Hold the draw against full-strength Stockfish: keep the rook on the 6th rank until the pawn advances, then check from behind."
+ },
+ "exam": [
+  {
+   "q": "What is the theoretical result of the Philidor position?",
+   "options": [
+    "A win for the side with the pawn",
+    "A draw",
+    "A win for the defender",
+    "It depends on the time control"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Where should the defending rook be placed?",
+   "options": [
+    "On the defender's third rank, before the pawn gets there",
+    "Behind the pawn immediately",
+    "In the corner",
+    "On the 7th rank"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where should the defending king be?",
+   "options": [
+    "In front of the pawn",
+    "In the opposite corner",
+    "Next to its rook",
+    "Anywhere"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What should the defender do once the pawn advances to the third rank?",
+   "options": [
+    "Swing the rook to the back rank and give checks from behind",
+    "Trade rooks",
+    "Move the king away",
+    "Push their own pawns"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "If the attacking king walks away from its pawn to escape the checks, what happens?",
+   "options": [
+    "The defender can win the pawn",
+    "The attacker promotes",
+    "It's stalemate",
+    "Nothing changes"
+   ],
+   "answer": 0
+  }
+ ]
+}

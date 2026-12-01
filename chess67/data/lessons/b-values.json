@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "Standard values: pawn 1, knight 3, bishop 3 (some say 3.5), rook 5, queen about 9–10. The king is priceless.",
+  "The rook is worth more than the bishop because it can reach squares of both colours; a bishop is stuck on one colour.",
+  "Knights can reach any colour and jump over pieces, so they're good in crowded positions, but they're weak on the edge (only two squares from a corner).",
+  "The queen radiates power in all directions and is the most dangerous attacking piece.",
+  "Count material like a football score to judge trades: give up less than you get.",
+  "Values are guidelines: activity and position can make a piece worth more or less."
+ ],
+ "keyIdea": "Pawn 1, knight 3, bishop 3, rook 5, queen 9: count before you trade.",
+ "exam": [
+  {
+   "q": "How many points is a rook worth?",
+   "options": [
+    "5",
+    "3",
+    "1",
+    "9"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why is a rook worth more than a bishop?",
+   "options": [
+    "It can reach squares of both colours",
+    "It can jump",
+    "It moves diagonally",
+    "It protects the king"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where is a knight weakest?",
+   "options": [
+    "In a corner or on the edge",
+    "In the centre",
+    "Next to the enemy king",
+    "On a dark square"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which piece is the most powerful?",
+   "options": [
+    "The queen",
+    "The rook",
+    "The knight",
+    "The bishop"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Are piece values absolute rules?",
+   "options": [
+    "No, they're guidelines that depend on the position",
+    "Yes, always",
+    "Only in the opening",
+    "Only for pawns"
+   ],
+   "answer": 0
+  }
+ ]
+}

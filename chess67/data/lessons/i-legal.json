@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "Legal's trap: 1.e4 e5 2.Nf3 Nc6 3.Bc4 d6 (Philidor-style) 4.Nc3 Bg4. Black pins the knight to the queen.",
+  "Play 5.h3 first. If the bishop keeps the pin with …Bh5, then 6.Nxe5! offers the queen.",
+  "If Black takes the queen (…Bxd1), then 7.Bxf7+ Ke7 8.Nd5# is checkmate. The knights and bishop cover every square.",
+  "Why h3 first? If you play Nxe5 immediately (bishop still on g4), Black just plays …Nxe5 and the bishop on g4 stays protected by the knight, so you've lost a knight for a pawn.",
+  "With the bishop on h5, after …Nxe5 you can take the bishop (Qxh5), and you also have Qb5+ forking ideas to stay a pawn up.",
+  "How Black avoids it: take on f3 straight away (…Bxf3) instead of keeping the pin, or don't walk into the pin."
+ ],
+ "keyIdea": "h3 first, then Nxe5! If the queen is taken, Bxf7+ and Nd5# mate.",
+ "exam": [
+  {
+   "q": "Which piece does White offer in Legal's trap?",
+   "options": [
+    "The queen",
+    "A rook",
+    "The c4 bishop",
+    "A pawn on h3"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "If Black grabs the queen, how does White finish?",
+   "options": [
+    "Bxf7+ Ke7 Nd5#",
+    "Qh5#",
+    "Rxe5+",
+    "O-O"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why does the video recommend h3 before Nxe5?",
+   "options": [
+    "So that after …Nxe5 the bishop is no longer defended by the knight",
+    "To make luft",
+    "To stop …Qg5",
+    "It's just a waiting move"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Black opening setup leads to the trap in the video?",
+   "options": [
+    "The Philidor-style …d6",
+    "The Sicilian",
+    "The French",
+    "The Caro-Kann"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How can Black avoid the trap?",
+   "options": [
+    "Capture on f3 instead of keeping the pin",
+    "Castle queenside",
+    "Push …f5",
+    "Play …Qe7"
+   ],
+   "answer": 0
+  }
+ ]
+}

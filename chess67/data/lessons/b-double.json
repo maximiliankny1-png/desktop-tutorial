@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "A fork (double attack): one piece attacks two or more enemy pieces at once, so the opponent can't save both.",
+  "Any piece can fork: knights are famous for it, but pawns, queens, bishops, rooks and kings fork too.",
+  "Queen checks are great forking moves: in the c3-Sicilian trap, Qa4+ hits the king and the loose knight on e4.",
+  "Forks work best against undefended pieces and the king, because a check must be answered first.",
+  "Deflection can set up forks: remove a defender, then fork.",
+  "Practise forks from easy (level 1) to hard: the pattern stays the same, only the preparation gets deeper."
+ ],
+ "keyIdea": "One piece, two targets: forks win material because only one can be saved.",
+ "exam": [
+  {
+   "q": "What is a fork?",
+   "options": [
+    "One piece attacking two or more enemy pieces at once",
+    "Two pieces attacking one",
+    "A pinned piece",
+    "A pawn promotion"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which pieces can fork?",
+   "options": [
+    "Any piece, including pawns and the king",
+    "Only knights",
+    "Only queens",
+    "Only bishops"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In the c3-Sicilian example, which move forked king and knight?",
+   "options": [
+    "Qa4+",
+    "Nf3",
+    "Bb5",
+    "e5"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why are forks with check so effective?",
+   "options": [
+    "The check must be answered first, so the other piece falls",
+    "Checks win the queen",
+    "They force stalemate",
+    "They let you castle"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which targets are best for forks?",
+   "options": [
+    "The king and undefended pieces",
+    "Defended pawns",
+    "Your own pieces",
+    "Empty squares"
+   ],
+   "answer": 0
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "Prophylaxis means meeting the opponent's ideas before they happen. GM Johan Hellsten's chapter covers several forms.",
+  "Overprotection: protect weak spots (usually pawns) before they're attacked.",
+  "Withdraw pieces from exposed squares before they get hit, and anticipate the opponent's defence even while you attack.",
+  "Nimzowitsch's 'mysterious rook' (a rook on a file that may open later) and early king moves before checks arrive are prophylactic too.",
+  "Restriction vs prophylaxis: in an Alapin Sicilian with White preparing the Bc2 + Qd3 battery on h7, …Ba6 is restrictive (it stops Qd3).",
+  "The prophylactic alternative lets White play Qd3 but removes its sting: …Re8 and …Nf8 overprotect h7, so Black never has to weaken the king with …g6."
+ ],
+ "keyIdea": "Ask what your opponent wants, then either stop it (restriction) or make it harmless (prophylaxis).",
+ "exam": [
+  {
+   "q": "What is prophylaxis?",
+   "options": [
+    "Anticipating and neutralising the opponent's ideas in advance",
+    "A quick checkmate",
+    "Trading all pieces",
+    "Opening theory"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is overprotection?",
+   "options": [
+    "Defending weak spots before they are attacked",
+    "Defending a piece three times by accident",
+    "Castling twice",
+    "Protecting the queen with the king"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who coined the 'mysterious rook' idea?",
+   "options": [
+    "Nimzowitsch",
+    "Tal",
+    "Morphy",
+    "Carlsen"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In the Alapin example, what was the restrictive move?",
+   "options": [
+    "…Ba6, stopping Qd3",
+    "…g6",
+    "…Nf8",
+    "…Qc7"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was the prophylactic approach?",
+   "options": [
+    "Allow Qd3 but overprotect h7 with …Re8 and …Nf8",
+    "Push …g6 immediately",
+    "Trade queens",
+    "Attack on the queenside"
+   ],
+   "answer": 0
+  }
+ ]
+}

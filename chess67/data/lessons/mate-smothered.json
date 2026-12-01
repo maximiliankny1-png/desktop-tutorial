@@ -1,0 +1,78 @@
+{
+ "id": "mate-smothered",
+ "title": "Smothered mate in action",
+ "video": {
+  "id": "AALJTAo_8tg",
+  "title": "Every chess player should know: Smothered Mate",
+  "author": "The Mysterious Knight",
+  "minutes": 3
+ },
+ "summary": [
+  "In a smothered mate, all the king's escape squares are blocked by its own pieces, and a knight gives the mate.",
+  "Basic picture: king on h8, rook g8, pawns g7/h7, so Nf7 is mate in one.",
+  "Because a knight jumps, the blocking pieces can't interpose. Only capturing the knight would help.",
+  "It can even happen in the opening: in a Sicilian line where Black blocks his own king with ...Ne7, Nd6 is smothered mate.",
+  "Whenever the enemy king is surrounded by its own pieces, check which squares your knights can reach."
+ ],
+ "keyIdea": "A king surrounded by its own pieces is vulnerable to a single knight check.",
+ "practice": {
+  "type": "puzzles",
+  "themes": [
+   "smotheredMate"
+  ],
+  "count": 4,
+  "maxRating": 2000
+ },
+ "exam": [
+  {
+   "q": "What blocks the king's escape squares in a smothered mate?",
+   "options": [
+    "The opponent's pawns",
+    "The king's own pieces",
+    "The edge of the board only",
+    "The enemy queen"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "In the first example (king h8, rook g8, pawns g7 and h7), which move mates?",
+   "options": [
+    "Qh7",
+    "Nf7",
+    "Rg8",
+    "Bh6"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Why can't the defender block a knight check?",
+   "options": [
+    "Knights jump, so there's no line to block",
+    "Because it's a pin",
+    "The rules forbid it",
+    "Blocking is always illegal"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Can smothered mate happen in the opening, according to the video?",
+   "options": [
+    "No, only in endgames",
+    "Yes, e.g. after a self-blocking ...Ne7, Nd6 is mate",
+    "Only with two knights",
+    "Only after castling"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Which piece gave mate in the opening example?",
+   "options": [
+    "A knight on d6",
+    "A queen on f7",
+    "A bishop on b5",
+    "A rook on e8"
+   ],
+   "answer": 0
+  }
+ ]
+}

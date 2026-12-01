@@ -15,6 +15,7 @@ import { copyText, downloadText, toast } from "../lib/toast.ts";
 import { navigate, type NavState } from "../lib/nav.ts";
 import { loadOpenings, openingOf } from "../lib/openings.ts";
 import Practice, { type PracticeHooks } from "./Practice.tsx";
+import { addXp, XP } from "../lib/progress.ts";
 import HumanMoves from "../components/HumanMoves.tsx";
 
 type Tab = "moves" | "review" | "human" | "load";
@@ -108,6 +109,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
     if (!r || signal.cancelled) return;
     setProgress(null);
     setReview(r);
+    addXp("review", XP.review, true);
     setReviewIds(main.map((n) => n.id));
     if (gameIdRef.current) {
       save<StoredReview>("review:" + gameIdRef.current, { review: r, ucis });

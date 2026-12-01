@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "The Catalan: a solid, reliable setup for White: pawns on d4 and c4, Nf3, the bishop fianchettoed on g2, and castle.",
+  "You often gambit the c4 pawn (early or 'delayed'). If Black takes, the Bg2 diagonal opens, and Ne5 can hit c6/b7 while rerouting to win the pawn back.",
+  "In the ideal case you regain the pawn and Black has traded the d-pawn for your c-pawn, so you keep two central pawns and more space.",
+  "If Black hangs on with …b5, undermine with a4 and b3.",
+  "Typical plans: Qb3 or Qc2 when b7 is weak, the e4 push to take the centre, rooks to the central files, or a queenside pawn expansion.",
+  "It's a slow, positional opening: no knockout punch, steady pressure instead."
+ ],
+ "keyIdea": "d4 + c4 + Bg2: gambit c4 if needed, regain it, and squeeze along the long diagonal.",
+ "exam": [
+  {
+   "q": "Where does White's light-squared bishop go in the Catalan?",
+   "options": [
+    "g2 (fianchetto)",
+    "c4",
+    "b5",
+    "d3"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What happens if Black takes the c4 pawn?",
+   "options": [
+    "The g2 bishop's diagonal opens and White often regains the pawn",
+    "White loses immediately",
+    "Black wins a piece",
+    "The game is drawn"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How does White fight a black …b5 holding the pawn?",
+   "options": [
+    "Undermine with a4 and b3",
+    "Push h4",
+    "Castle long",
+    "Trade queens"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "When is Qb3 especially useful?",
+   "options": [
+    "When b7 is a weakness after Black's bishop moves",
+    "Always on move 2",
+    "Never",
+    "Only in endgames"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How does the video characterise the Catalan?",
+   "options": [
+    "Slow and positional, with steady pressure",
+    "A sharp attacking gambit",
+    "A drawish trap",
+    "Only for beginners"
+   ],
+   "answer": 0
+  }
+ ]
+}

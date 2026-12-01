@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "The French: 1.e4 e6 2.d4 d5. White can push (e5), take (exd5) or defend the e4 pawn.",
+  "Against the Advance (3.e5), lash out immediately with …c5 to undermine White's centre.",
+  "Keep non-stop pressure on d4: …Nc6 and …Qb6. If White captures on c5, the bishop recaptures.",
+  "Don't grab the d4 pawn too early: tricks like Bd3/Bb5+ can win your queen. Finish development first (…Bd7 is useful).",
+  "Bring the king's knight to f5 (via h6 or e7) to add pressure on d4. …Nh6 looks odd, and Bxh6 doubles your pawns, but it's fine for Black.",
+  "The light-squared 'French bishop' is blocked in for now. That's the price of the solid structure."
+ ],
+ "keyIdea": "Against the Advance: …c5, …Nc6, …Qb6 and a knight to f5, all hitting d4.",
+ "exam": [
+  {
+   "q": "What are Black's first two moves in the French?",
+   "options": [
+    "…e6 and …d5",
+    "…c6 and …d5",
+    "…e5 and …Nf6",
+    "…d6 and …e5"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is Black's key reply to the Advance variation (3.e5)?",
+   "options": [
+    "…c5, undermining the centre",
+    "…f6 immediately",
+    "…Bd7",
+    "…a6"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which squares does Black's pressure focus on?",
+   "options": [
+    "d4",
+    "h2",
+    "a2",
+    "e1"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where should Black's king's knight go in the Advance?",
+   "options": [
+    "f5 (via h6 or e7)",
+    "a6",
+    "e4",
+    "g4"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the 'French bishop'?",
+   "options": [
+    "Black's light-squared bishop, blocked by the e6 pawn",
+    "White's dark-squared bishop",
+    "A bishop on b5",
+    "A fianchettoed bishop"
+   ],
+   "answer": 0
+  }
+ ]
+}

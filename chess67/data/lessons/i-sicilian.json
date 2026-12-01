@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "1.e4 c5 is the Sicilian. GothamChess's honest advice: it's one of the most complex systems, ideally for players around 2000+. Lower-rated players should pick trickier, simpler lines.",
+  "Branches: the Open Sicilian (Nf3 + d4, trading in the centre), the Closed Sicilian (Nc3, g3, Bg2, no d4), the Grand Prix (f4), gambits (Smith-Morra with c3, the Wing gambit with b4) and sidelines like the Alapin (c3).",
+  "Pick a system against the Open Sicilian that overlaps with your setup against the closed lines: e.g. the Dragon / Accelerated Dragon (…Nc6, …g6, …Bg7) develops the same way against everything.",
+  "Against the Closed Sicilian (Nc3) an early …a6 and …b5 fights back on the queenside right away.",
+  "…e6 Sicilians are recommended for lower-rated players: e.g. the Pin variation (…Nf6, …Bb4) and the Four/Two Knights with tricky …Qb6 ideas.",
+  "Other branches: the Classical (…Nc6, …d6), the Kalashnikov/Sveshnikov with an early …e5, and the Najdorf (…a6)."
+ ],
+ "keyIdea": "Choose one coherent Sicilian system, ideally one that also works against the closed lines.",
+ "exam": [
+  {
+   "q": "Which move defines the Sicilian Defence?",
+   "options": [
+    "1…c5 against 1.e4",
+    "1…e5",
+    "1…c6",
+    "1…d5"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the Open Sicilian?",
+   "options": [
+    "White plays Nf3 and d4, trading in the centre",
+    "White plays g3 without d4",
+    "White plays b4",
+    "Black plays …e5 first"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does the video say about rating and the Sicilian?",
+   "options": [
+    "Ideally play it around 2000+, since it's very complex",
+    "It's only for beginners",
+    "It's unsound",
+    "It's the easiest opening"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which setup is recommended against the Closed Sicilian (Nc3)?",
+   "options": [
+    "An early …a6 and …b5",
+    "…Qa5 and …Qxa2",
+    "…h5 and …h4",
+    "Copying White's moves"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Sicilian family does the video recommend for lower-rated players?",
+   "options": [
+    "…e6 Sicilians like the Pin variation",
+    "The Najdorf main line",
+    "The Dragon Yugoslav Attack",
+    "None"
+   ],
+   "answer": 0
+  }
+ ]
+}

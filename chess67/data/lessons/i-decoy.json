@@ -1,0 +1,64 @@
+{
+ "summary": [
+  "A decoy lures an enemy piece (usually the king or queen) onto a 'poison square' where it walks into a tactic, normally via a sacrifice.",
+  "Example: Bb5 pins the queen to the king. If …Qxb5, Nc7+ forks king and queen. The bishop was indirectly defended by the knight fork.",
+  "When judging whether a piece is protected, look beyond direct recaptures: tactics can defend it indirectly.",
+  "Decoys don't always win material: in Petrosian–Pachman, Qxf6+!! dragged the king to f6, and Be5+ and Bg7 built a mating net.",
+  "Classic pattern: Bxf7+ forces the king to f7 (it can't go to d7), removing the only defender of the queen on d8.",
+  "Sometimes you decoy the king to a square like d8 to start a mating attack rather than to win material.",
+  "Ask yourself: which square would be terrible for their king or queen, and can I force it there?"
+ ],
+ "keyIdea": "Sacrifice to drag the king or queen onto a poisoned square.",
+ "exam": [
+  {
+   "q": "What is a 'poison square'?",
+   "options": [
+    "A square where a piece will run into a tactic",
+    "A square attacked only by a pawn",
+    "The promotion square",
+    "A corner square"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In the Bb5 example, what punished …Qxb5?",
+   "options": [
+    "Nc7+, forking king and queen",
+    "Castling",
+    "A back-rank mate",
+    "A promotion"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In Petrosian–Pachman, what was the decoy for?",
+   "options": [
+    "To expose the king to a mating pattern",
+    "To win a pawn",
+    "To force a queen trade",
+    "To avoid stalemate"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why does Bxf7+ win the queen on d8 in the example?",
+   "options": [
+    "The king must recapture, and it was the only defender of the queen",
+    "It traps the rook",
+    "It's checkmate",
+    "It promotes a pawn"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which pieces are most often decoyed?",
+   "options": [
+    "The king and queen",
+    "Pawns",
+    "Knights only",
+    "Rooks only"
+   ],
+   "answer": 0
+  }
+ ]
+}

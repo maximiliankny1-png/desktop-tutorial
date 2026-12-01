@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "A hanging piece is one that is undefended (or insufficiently defended) and can be captured for free.",
+  "Every move, scan the board: which of the opponent's pieces are undefended? Which of yours are?",
+  "Combine hanging pieces with checks: a check that also attacks a loose piece (a fork like Qd5+) wins it.",
+  "When two pieces hang, take the more valuable one, e.g. the rook rather than the bishop, if the other stays attacked.",
+  "Undefended pieces are the raw material for almost every tactic: forks, pins, skewers and discovered attacks.",
+  "Keep your own pieces protected to avoid giving your opponent these chances."
+ ],
+ "keyIdea": "Loose pieces drop off: always scan for undefended pieces, theirs and yours.",
+ "exam": [
+  {
+   "q": "What is a hanging piece?",
+   "options": [
+    "An undefended piece that can be taken for free",
+    "A pinned piece",
+    "A piece on the edge",
+    "A promoted pawn"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What should you scan for every move?",
+   "options": [
+    "Undefended pieces on both sides",
+    "Only your king",
+    "Only pawns",
+    "Nothing"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why is a check like Qd5+ powerful against loose pieces?",
+   "options": [
+    "It can fork the king and a hanging piece",
+    "It always mates",
+    "It traps the queen",
+    "It forces a draw"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "If a rook and a bishop both hang, which should you usually take?",
+   "options": [
+    "The rook, if possible",
+    "The bishop",
+    "Neither",
+    "It doesn't matter"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How can you protect yourself from hanging-piece tactics?",
+   "options": [
+    "Keep your pieces defended",
+    "Move the king every turn",
+    "Trade queens early",
+    "Never castle"
+   ],
+   "answer": 0
+  }
+ ]
+}

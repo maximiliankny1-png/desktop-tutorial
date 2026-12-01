@@ -1,0 +1,64 @@
+{
+ "summary": [
+  "When White aims Bc4 + Qh5 (or Qf3) at f7, don't panic: defend f7, then hit the queen with your developing moves.",
+  "After 1.e4 e5 2.Bc4 Nc6 3.Qh5, answer the mate threat (…g6 attacks the queen) and keep developing: …Nf6, …Bg7, castle.",
+  "If the queen retreats to f3 and threatens f7 again, simply develop the knight to f6 to block the f-file.",
+  "Every time the early queen is attacked, White loses time while you develop. 'If my opponent attacks on the side, I counter in the centre' (…d5).",
+  "Beware greedy captures by White: in the video the queen grabs a pawn and gets trapped.",
+  "Double attacks punish loose pieces: a pawn push can attack a bishop while your bishop hits the queen.",
+  "Bringing the queen out early is bad opening play: Black ends up better developed with a big advantage."
+ ],
+ "keyIdea": "Block f7, then gain tempo by attacking the early queen while you develop.",
+ "exam": [
+  {
+   "q": "Which square does Scholar's Mate target?",
+   "options": [
+    "f7 (f2 for White)",
+    "e5",
+    "h7",
+    "d5"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "After White's Qf3 threatening f7 again, what does the video recommend?",
+   "options": [
+    "Resign",
+    "Develop the knight to f6 to block",
+    "Move the king",
+    "Push the a-pawn"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is the main benefit of attacking White's early queen?",
+   "options": [
+    "It wins material immediately",
+    "You develop with tempo while White wastes moves",
+    "It forces a draw",
+    "It stops castling forever"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Which motto about counter-play does the video give?",
+   "options": [
+    "Attack on the side when attacked in the centre",
+    "If attacked on the side, counter in the centre",
+    "Always trade queens",
+    "Never move pawns"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What happened to the greedy queen in the video?",
+   "options": [
+    "It mated Black",
+    "It got trapped after grabbing a pawn",
+    "It was traded",
+    "It promoted"
+   ],
+   "answer": 1
+  }
+ ]
+}

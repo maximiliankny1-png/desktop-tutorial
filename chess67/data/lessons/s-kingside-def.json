@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "A kingside attack is the ability to bring more pieces to the king than the opponent can defend with: count attackers vs defenders.",
+  "A correct wing attack needs one condition: the opponent must have no strong counterplay in the centre. That's why good attacks usually start when you dominate the centre or it's closed.",
+  "So the best defence against an incorrect wing attack is a central break that creates counterplay.",
+  "In the example, after Black's …g5 (planning …g4), White struck with d4-d5 and Black's position collapsed.",
+  "If Black continues with …g4, White wins material in the centre; if Black takes on d5, Nb5 and opening the c-file create deadly threats (even a smothered mate).",
+  "Opening central files gives your pieces targets near the enemy king faster than their pawn storm arrives."
+ ],
+ "keyIdea": "Meet a flank attack with a counter-blow in the centre.",
+ "exam": [
+  {
+   "q": "How does the video define a kingside attack?",
+   "options": [
+    "Bringing more pieces to the kingside than the opponent can defend with",
+    "Pushing all kingside pawns",
+    "Castling kingside",
+    "Trading queens"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What condition must hold for a wing attack to work?",
+   "options": [
+    "The opponent has no strong counterplay in the centre",
+    "You have the bishop pair",
+    "Queens are traded",
+    "It is an endgame"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How should you respond to an incorrect kingside attack?",
+   "options": [
+    "Create counterplay with a central break",
+    "Retreat all pieces to the king",
+    "Push your own kingside pawns",
+    "Offer a draw"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which break did White play in the example?",
+   "options": [
+    "d4-d5",
+    "f4",
+    "h4",
+    "b4"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "After …g4 in the example, what was the outcome?",
+   "options": [
+    "White won material in the centre with no real attack against White's king",
+    "Black mated",
+    "A draw",
+    "White lost a rook"
+   ],
+   "answer": 0
+  }
+ ]
+}

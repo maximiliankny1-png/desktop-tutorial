@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "Space means your pawns are more advanced (in the centre, on the kingside or queenside).",
+  "It only becomes a space advantage when the opponent is squeezed: their bishops and knights have no good squares (e.g. a bishop stuck on c8, a knight on d7).",
+  "Space mainly restricts minor pieces (and the king in endgames). Rooks care about open lines, but the side with more space can also lift rooks for an attack.",
+  "When you lack space: trade minor pieces, ideally without damaging your structure, and look for pawn breaks (…a6/…b5, …e6, …f5) to win space back.",
+  "When you have space: avoid trades and stop the opponent's freeing breaks.",
+  "With fewer minor pieces, or if the opponent's pieces are active (a bishop on the long diagonal), extra space may not be an advantage at all."
+ ],
+ "keyIdea": "Space is only an advantage if it cramps their minor pieces: keep pieces on and stop their pawn breaks.",
+ "exam": [
+  {
+   "q": "What is space in chess?",
+   "options": [
+    "Having more advanced pawns",
+    "Having more pieces",
+    "An empty file",
+    "A castled king"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "When does space become an advantage?",
+   "options": [
+    "When the opponent's minor pieces are cramped with no good squares",
+    "Always",
+    "Only in the endgame",
+    "Only with rooks"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which pieces does space mainly restrict?",
+   "options": [
+    "Bishops and knights (and the king in endgames)",
+    "Rooks",
+    "Queens",
+    "Pawns"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What should the side with less space try to do?",
+   "options": [
+    "Trade minor pieces and find pawn breaks",
+    "Keep all pieces on",
+    "Push the king forward",
+    "Avoid all pawn moves"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why was White's space not an advantage in the second example?",
+   "options": [
+    "Two pairs of minor pieces were gone and Black's pieces were active",
+    "White had no pawns",
+    "Black had an extra queen",
+    "It was stalemate"
+   ],
+   "answer": 0
+  }
+ ]
+}

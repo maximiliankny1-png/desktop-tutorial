@@ -1,0 +1,80 @@
+{
+ "id": "tac-skewer",
+ "title": "The skewer",
+ "video": {
+  "id": "2KlDixnZMhM",
+  "title": "The Skewer | Chess Tactics | ChessKid",
+  "author": "ChessKid",
+  "minutes": 5
+ },
+ "summary": [
+  "A skewer happens when two enemy pieces stand on the same line and you attack the more important one in front.",
+  "Unlike a pin (where the front piece can't move), in a skewer the front piece must move, and you take the piece behind it.",
+  "King and queen on the same rank: Rh5+ forces the king away and wins the queen.",
+  "Look along ranks, files and diagonals for two pieces lined up. Bishops, rooks and queens can all skewer.",
+  "Make sure the skewering piece is safe: Qa2+ skewers king and knight but just loses the queen to Qxq.",
+  "Josh Waitzkin's pawn race (Searching for Bobby Fischer): both sides queen, but White's new queen skewers the king and wins Black's queen.",
+  "Sacrifices can create a skewer: Rxe6! lines up king and queen, and whichever way Black recaptures, a bishop pins or skewers them."
+ ],
+ "keyIdea": "Two pieces on one line plus the more valuable one in front: skewer it.",
+ "practice": {
+  "type": "puzzles",
+  "themes": [
+   "skewer"
+  ],
+  "count": 4,
+  "maxRating": 1600
+ },
+ "exam": [
+  {
+   "q": "In a skewer, which piece is in front?",
+   "options": [
+    "The less valuable piece",
+    "The more important piece",
+    "Always a pawn",
+    "Always the king's own rook"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is the key difference from a pin, according to the video?",
+   "options": [
+    "In a skewer the front piece has to move",
+    "In a skewer nothing is captured",
+    "Pins only happen on diagonals",
+    "Skewers need two pieces"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why was Queen a2 check called a skewer you should NOT play?",
+   "options": [
+    "It's illegal",
+    "The queen just gets captured on the next move",
+    "It's stalemate",
+    "It allows castling"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Which movie is mentioned in the video?",
+   "options": [
+    "The Queen's Gambit",
+    "Searching for Bobby Fischer",
+    "Pawn Sacrifice",
+    "Queen of Katwe"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "In the final example, what first move set up the pin/skewer?",
+   "options": [
+    "Bishop c4",
+    "Rook takes the bishop on e6 (Rxe6)",
+    "Queen h5",
+    "King f1"
+   ],
+   "answer": 1
+  }
+ ]
+}

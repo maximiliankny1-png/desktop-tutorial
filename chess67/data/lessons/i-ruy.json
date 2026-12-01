@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "The Ruy Lopez (Spanish): 1.e4 e5 2.Nf3 Nc6 3.Bb5. Every world champion has played it. Bb5 pressures the knight that defends e5.",
+  "Typical amateur replies: …a6 to chase the bishop, …d6 to defend e5. Keep the bishop (Ba4) and simply castle.",
+  "After …b5 Bb3 and …Bg4 pinning your knight, play h3. If …Bxf3, Qxf3 is active and you're doing well; if …Bh5 keeps the pin, Nxe5! is a trap.",
+  "The trap: …Bxd1 Bxf7+ Ke7 Nxc6+! (fork) and Nxd8: after the trades White ends up two pawns up in the endgame.",
+  "Against …Nf6 play solidly with c3 and d4 (the classical plan), or go for aggressive Ng5 ideas against f7.",
+  "If Black grabs the e4 pawn too early, Bd5 hits several pieces on the diagonals and wins material."
+ ],
+ "keyIdea": "Pressure e5, castle, then c3 + d4 and watch for tactics against a pinning bishop.",
+ "exam": [
+  {
+   "q": "What does 3.Bb5 attack in the Ruy Lopez?",
+   "options": [
+    "The knight that defends e5",
+    "The black queen",
+    "The f7 pawn directly",
+    "The black king"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "After …Bg4 pinning your knight, what does the video recommend first?",
+   "options": [
+    "h3, asking the bishop",
+    "Qd2",
+    "Nc3",
+    "Resign the pawn"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the trap when the bishop retreats to h5?",
+   "options": [
+    "Nxe5! offering the queen",
+    "Qxh5",
+    "g4",
+    "Bxf7+ immediately"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is White's classical plan against …Nf6?",
+   "options": [
+    "c3 and d4",
+    "a4 and b4",
+    "f4 and g4",
+    "Qh5"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What punishes Black grabbing e4 too early in the video?",
+   "options": [
+    "Bd5, attacking pieces along the diagonals",
+    "Rf1",
+    "Ng1",
+    "a3"
+   ],
+   "answer": 0
+  }
+ ]
+}

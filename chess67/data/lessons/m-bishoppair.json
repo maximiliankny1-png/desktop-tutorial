@@ -1,0 +1,62 @@
+{
+ "summary": [
+  "The bishop pair is a major strategic advantage: two bishops together cover both colours and take away a huge number of squares.",
+  "Concept 1: the bishops cripple the opponent's pieces. In the first example, Bb6! left Black with almost no useful moves, a big advantage despite equal material.",
+  "Beginners reflexively trade pieces; strong players keep the bishops and squeeze, taking squares away move by move.",
+  "With the bishops controlling the board, ideas like Bb7 or a rook swing win pawns because the opponent can't challenge anything.",
+  "The video covers how the pair dominates, how to open the position for it, and how to convert the advantage."
+ ],
+ "keyIdea": "Keep the bishop pair, open the position and take away squares until the opponent runs out of moves.",
+ "exam": [
+  {
+   "q": "Why is the bishop pair strong?",
+   "options": [
+    "Together the bishops cover both colours and take away many squares",
+    "Bishops can jump",
+    "They're worth 5 points each",
+    "They protect the king"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In the first example, how did the position look on the surface?",
+   "options": [
+    "Equal material and structure, but White was close to winning",
+    "White a queen up",
+    "Black winning",
+    "A forced draw"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which move left Black almost without useful moves?",
+   "options": [
+    "Bb6",
+    "Bxf6",
+    "Qh5",
+    "Rxd8"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What do beginners tend to do according to the video?",
+   "options": [
+    "Trade pieces reflexively instead of keeping the bishops",
+    "Never trade",
+    "Always castle long",
+    "Push the h-pawn"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What kind of position favours the bishop pair?",
+   "options": [
+    "An open position",
+    "A completely blocked position",
+    "A position with no pawns at all",
+    "It doesn't matter"
+   ],
+   "answer": 0
+  }
+ ]
+}

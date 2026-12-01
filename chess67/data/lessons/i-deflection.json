@@ -1,0 +1,64 @@
+{
+ "summary": [
+  "Deflection (some call it a decoy): lure or force a defending piece away from what it guards, then win the thing it was guarding.",
+  "Basic case: with the queens facing each other, first capture with check to drag the king away from defending its queen, then take the queen for free.",
+  "Look for pieces with only one defender: if only the queen guards a bishop, capture something so the queen has to leave its post.",
+  "If the opponent tries to trade first, look for an in-between capture with check.",
+  "A rook sacrifice can deflect the queen from guarding a rook: whichever capture the opponent chooses, you come out a piece up.",
+  "Set it up with a check first (e.g. Qd8+ forcing a block), then deflect the king from the piece it protects.",
+  "In endgames, a knight 'fork' like …Ne2+ can deflect the blocker from the promotion square so your pawn queens."
+ ],
+ "keyIdea": "Find the overworked defender and give it a reason to leave.",
+ "exam": [
+  {
+   "q": "What is a deflection?",
+   "options": [
+    "Forcing a defending piece away from what it protects",
+    "Retreating your queen",
+    "A type of castling",
+    "Blocking a check"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In the first example, why capture with check before taking the queen?",
+   "options": [
+    "To drag the king away from defending its queen",
+    "To win a pawn",
+    "To avoid stalemate",
+    "Because it's mate"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "After White's mistake Bh6, what was the only defender of the bishop?",
+   "options": [
+    "The queen on d2",
+    "A knight",
+    "The king",
+    "A pawn"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In the pawn-race ending, which move deflected the knight from the queening square?",
+   "options": [
+    "…Ne2+",
+    "…Kf2",
+    "…Rb8",
+    "…Qa1"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does the video say makes deflections hard in real games?",
+   "options": [
+    "They're mixed in with many other things going on",
+    "They only happen in the opening",
+    "They need two queens",
+    "They're illegal in blitz"
+   ],
+   "answer": 0
+  }
+ ]
+}

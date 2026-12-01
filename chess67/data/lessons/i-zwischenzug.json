@@ -1,0 +1,64 @@
+{
+ "summary": [
+  "An in-between move (zwischenzug, intermezzo) is a move played instead of the expected one, usually instead of an automatic recapture.",
+  "It typically gives check or makes a strong threat, so the opponent must answer it first. Then you make the expected move anyway.",
+  "Example: before recapturing the queen, the knight takes a rook with check. The queen can't escape, so you win the rook as well.",
+  "Example: instead of instantly recapturing on d8, …Bxf3+ first, leaving you with rook vs bishop instead of an even trade.",
+  "When your opponent wins material with a pin or a capture, look for a counter-threat (like …Qg4 threatening mate) before you recapture.",
+  "If your queen is lost anyway, take the most valuable thing you can with it first.",
+  "Habit: whenever you're about to recapture automatically, pause and look for checks and threats first."
+ ],
+ "keyIdea": "Before the 'obvious' recapture, look for a check or threat in between.",
+ "exam": [
+  {
+   "q": "What is a zwischenzug?",
+   "options": [
+    "An in-between move played instead of the expected recapture",
+    "A pawn promotion",
+    "A castling trick",
+    "A drawn position"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What kind of move is an in-between move typically?",
+   "options": [
+    "A quiet pawn move",
+    "A check or strong threat the opponent must answer",
+    "A king retreat",
+    "A resignation"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "In the first example, what did the knight do before recapturing the queen?",
+   "options": [
+    "Captured a rook with check",
+    "Retreated",
+    "Captured a pawn",
+    "Blocked a check"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which other name for it does the video mention?",
+   "options": [
+    "Intermezzo / intermediate move",
+    "Fianchetto",
+    "En passant",
+    "Zugzwang"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What habit does the lesson teach?",
+   "options": [
+    "Always recapture instantly",
+    "Before recapturing, look for a better in-between move",
+    "Never capture with check",
+    "Trade queens early"
+   ],
+   "answer": 1
+  }
+ ]
+}

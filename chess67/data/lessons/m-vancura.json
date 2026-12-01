@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "The Vancura position: rook + a-pawn (rook pawn on the 6th, rook in front of it) vs rook. With correct defence, it's a draw.",
+  "The defending king belongs on g7 (or h7). Don't approach the pawn with the king: …Ke7 runs into a6-a7 tricks (a rook skewer) and loses.",
+  "If White pushes the pawn, just keep the king on g7/h7 and move the rook; even with an extra g- or h-pawn it's still a draw.",
+  "The key manoeuvre: when White's king heads for the pawn (to free its rook), give a check and put your rook on the 6th rank (e.g. …Rf1+ and …Rf6), attacking the a6 pawn from the side.",
+  "From the side, the rook ties White's rook to the defence of the pawn and keeps checking the king from the side when it approaches.",
+  "Rook on f6, not g6: from f6 you can still give the necessary side checks."
+ ],
+ "keyIdea": "King on g7, rook attacking the a-pawn from the side on the 6th rank: White can't make progress.",
+ "exam": [
+  {
+   "q": "What is the result of the Vancura position with correct defence?",
+   "options": [
+    "A draw",
+    "A win for the side with the pawn",
+    "A win for the defender",
+    "Unclear"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where should the defending king stand?",
+   "options": [
+    "g7 (or h7)",
+    "Next to the pawn",
+    "a8",
+    "In the centre"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why shouldn't the king go towards the pawn?",
+   "options": [
+    "It allows a rook skewer trick that wins the rook",
+    "It's stalemate",
+    "It's illegal",
+    "The pawn promotes immediately"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where does the defending rook go in the key manoeuvre?",
+   "options": [
+    "To the 6th rank, attacking the pawn from the side",
+    "Behind the pawn on the a-file",
+    "To the 1st rank",
+    "To h8"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why f6 rather than g6 for the rook?",
+   "options": [
+    "From f6 it can still give the needed side checks",
+    "g6 is attacked by the pawn",
+    "f6 protects the king",
+    "No reason"
+   ],
+   "answer": 0
+  }
+ ]
+}

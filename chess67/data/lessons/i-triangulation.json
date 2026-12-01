@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "Triangulation is a king manoeuvre that 'loses a tempo' to hand the move to the opponent.",
+  "Problem: you want your king on a key square, but every time you approach, the enemy king mirrors you (like the opposition).",
+  "Solution: instead of stepping straight in, walk in a triangle (e.g. Ke4, Kf4, Ke5), arriving back on the same square with the opponent to move.",
+  "Why it works: your king can return to a square in an odd number of moves (three), while the defending king, restricted by pawns, can only shuttle back and forth (an even number).",
+  "Once it's their move in the critical position, they must give way and your king reaches the key square (g6 in the example).",
+  "Understand the why (odd vs even moves) and you can find triangulation in any pawn ending where you need to pass the move."
+ ],
+ "keyIdea": "Take three moves to come back to the same square, so the opponent has to move instead of you.",
+ "exam": [
+  {
+   "q": "What is triangulation used for?",
+   "options": [
+    "Losing a tempo to pass the move to the opponent",
+    "Winning a piece",
+    "Castling",
+    "Promoting faster"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why couldn't the king simply walk in at the start?",
+   "options": [
+    "The enemy king mirrored every move",
+    "It was in check",
+    "A pawn blocked it",
+    "It was stalemate"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many moves does the triangle take to return to the same square?",
+   "options": [
+    "Three (an odd number)",
+    "Two",
+    "Four",
+    "One"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why can't the defending king copy the triangle?",
+   "options": [
+    "Pawns restrict it to shuttling back and forth (an even number of moves)",
+    "It's checkmated",
+    "It has no legal moves",
+    "It can only move diagonally"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which concept is triangulation closely related to?",
+   "options": [
+    "Opposition / zugzwang",
+    "Castling",
+    "En passant",
+    "Fianchetto"
+   ],
+   "answer": 0
+  }
+ ]
+}

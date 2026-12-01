@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "Paris, 1858: 21-year-old Paul Morphy plays the Duke of Brunswick and Count Isouard in their box at the opera (Norma), with his back to the stage.",
+  "Opening: 1.e4 e5 2.Nf3 d6 (Philidor) 3.d4 Bg4?! (theory then, considered bad today) 4.dxe5 Bxf3 5.Qxf3 dxe5 6.Bc4. Mate on f7 is already threatened.",
+  "7.Qb3 attacks f7 and b7. Instead of grabbing b7 ('a butcher's move'), Morphy chose rapid development with 8.Nc3 and 9.Bg5.",
+  "10.Nxb5! cxb5 11.Bxb5+: sacrificing material to open lines while the black king is still in the centre.",
+  "Pins everywhere: 12.O-O-O, 13.Rxd7 Rxd7 14.Rd1, and finally the queen sacrifice 16.Qb8+! Nxb8 17.Rd8#.",
+  "Lessons: develop fast, open lines towards an uncastled king, and value initiative over material."
+ ],
+ "keyIdea": "Development and initiative beat material: open lines against the uncastled king and finish with a sacrifice.",
+ "exam": [
+  {
+   "q": "Where was the Opera Game played?",
+   "options": [
+    "In an opera box in Paris, 1858",
+    "In a London coffee house",
+    "In New Orleans in 1900",
+    "Online"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which opening did Black choose?",
+   "options": [
+    "The Philidor Defence (…d6)",
+    "The Sicilian",
+    "The French",
+    "The King's Gambit"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why didn't Morphy play Qxb7?",
+   "options": [
+    "He preferred rapid development over grabbing material",
+    "It was illegal",
+    "It lost the queen",
+    "He didn't see it"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was Morphy's 10th move?",
+   "options": [
+    "Nxb5!, a sacrifice to open lines",
+    "Qxb7",
+    "O-O",
+    "h3"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How did the game end?",
+   "options": [
+    "Qb8+! Nxb8 Rd8#",
+    "Qxf7#",
+    "A draw",
+    "Black resigned after losing a rook"
+   ],
+   "answer": 0
+  }
+ ]
+}

@@ -84,6 +84,8 @@ export interface Settings {
   lichessUser: string;
   botSpeed: "instant" | "fast" | "normal" | "realistic";
   appTheme: "dark" | "light";
+  /** true once the user picked a theme themselves */
+  themeChosen?: boolean;
 }
 
 export const settingsStore = createStore<Settings>("settings", {
@@ -103,11 +105,13 @@ export const settingsStore = createStore<Settings>("settings", {
   chessComUser: "",
   lichessUser: "",
   botSpeed: "normal",
-  appTheme: "dark",
+  appTheme: "light",
 });
 
 // only one piece set exists now; migrate old saved values
 if (settingsStore.get().pieceSet !== "chess67") settingsStore.set({ pieceSet: "chess67" });
+// v1.1: bright theme is the default unless the user chose dark themselves
+if (!settingsStore.get().themeChosen && settingsStore.get().appTheme !== "light") settingsStore.set({ appTheme: "light" });
 
 export function useSettings() {
   return settingsStore.use();

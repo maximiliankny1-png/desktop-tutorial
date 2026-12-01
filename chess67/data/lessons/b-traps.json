@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "Legal's mate: 1.e4 e5 2.Nf3 Nc6 3.Bc4 d6 4.Nc3 Bg4 5.h3 Bh5? 6.Nxe5! If …Bxd1, then Bxf7+ Ke7 and Nd5# with two knights and a bishop.",
+  "ICBM trap: 1.Nf3 d5 2.e4 dxe4 3.Ng5 Nf6 4.d3 exd3 5.Bxd3 h6? 6.Nxf7! Kxf7 7.Bg6+! Kxg6 and the queen flies across the board to take Black's queen (Qxd8).",
+  "Fried Liver: in the Two Knights (…Nf6 against Bc4), Ng5 hits f7. After …d5 exd5 Nxd5?, Nxf7! forks queen and rook; after …Kxf7 Qf3+ forks king and knight.",
+  "In the Fried Liver, …Na5 (instead of …Nxd5) is the correct theoretical reply. Natural recaptures can be traps.",
+  "Common thread: weak f7/f2, pinned or loose pieces, and a king stuck in the centre.",
+  "Know these traps from both sides: to win quick games, and to avoid falling into them yourself."
+ ],
+ "keyIdea": "Most opening traps hit f7, exploit a pin or catch a loose queen: know them so you never fall for them.",
+ "exam": [
+  {
+   "q": "In Legal's mate, which piece does White offer?",
+   "options": [
+    "The queen",
+    "A rook",
+    "A bishop",
+    "Nothing"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which pieces deliver Legal's mate?",
+   "options": [
+    "Two knights and a bishop",
+    "Queen and rook",
+    "Two rooks",
+    "King and pawn"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does 'ICBM' stand for in the trap's name?",
+   "options": [
+    "Intercontinental ballistic missile",
+    "International Chess Board Master",
+    "It's a player's initials",
+    "Immediate Checkmate By Mate"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In the Fried Liver, what is Black's correct reply instead of recapturing …Nxd5?",
+   "options": [
+    "…Na5",
+    "…Qe7",
+    "…Bc5",
+    "…f6"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which weak square do many of these traps target?",
+   "options": [
+    "f7 / f2",
+    "a7",
+    "h8",
+    "d1"
+   ],
+   "answer": 0
+  }
+ ]
+}

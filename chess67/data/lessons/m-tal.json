@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "Training game: Mikhail Tal ('the Magician from Riga') vs his trainer Alexander Koblents, a Sicilian Najdorf.",
+  "Tal played Bg5, f4, Qf3 and castled long. Instead of the main move g4, he chose Be2.",
+  "After …b5, e5! hit the rook and knight; when …Bb7 attacked his queen, Tal ignored it and played exf6!? (sacrifice #1).",
+  "Then Nxe6! (sacrifice #2) exposed the king on the diagonal, followed by Bh5+, Bxf7+ and fxe7+, ripping the king's cover apart.",
+  "Rook to e6 (sacrifice #3), then f5 with a discovered attack on the queen. Tal kept the initiative with every move.",
+  "Tal's style: sacrifices create practical problems; the defender must find many only-moves while the attacker plays freely."
+ ],
+ "keyIdea": "Sacrifice to keep the initiative: every forcing move gives the defender another problem to solve.",
+ "exam": [
+  {
+   "q": "Who was Tal's opponent in this training game?",
+   "options": [
+    "Alexander Koblents, his trainer",
+    "Mikhail Botvinnik",
+    "Bobby Fischer",
+    "Anatoly Karpov"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which opening was played?",
+   "options": [
+    "Sicilian Najdorf",
+    "Queen's Gambit",
+    "Ruy Lopez",
+    "French Defence"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did Tal do when his queen was attacked by …Bb7?",
+   "options": [
+    "He ignored it and captured on f6",
+    "He retreated the queen",
+    "He traded queens",
+    "He resigned"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why was Nxe6 strong?",
+   "options": [
+    "It exposed the black king on a dangerous diagonal",
+    "It won the queen immediately",
+    "It was checkmate",
+    "It defended his own king"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many sacrifices does the video highlight?",
+   "options": [
+    "At least three",
+    "None",
+    "Exactly one",
+    "Ten"
+   ],
+   "answer": 0
+  }
+ ]
+}

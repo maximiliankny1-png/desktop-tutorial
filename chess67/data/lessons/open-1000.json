@@ -1,0 +1,81 @@
+{
+ "id": "open-1000",
+ "title": "Opening rules to reach 1000",
+ "video": {
+  "id": "AoU1oU9JOGo",
+  "title": "Opening Principles Every Chess Beginner Should Know (Get to 1000 Elo)",
+  "author": "Tamara",
+  "minutes": 11
+ },
+ "summary": [
+  "The three golden rules: centre control, piece development and king safety. Learning them early is the fastest way past 1000.",
+  "If your opponent doesn't contest the centre (e.g. 1...b6), take more of it with a second centre pawn (2.d4).",
+  "Develop towards the centre and don't move the same piece twice: each wasted move (a tempo) lets your opponent get ahead in development.",
+  "Develop knights before bishops. A knight on the rim is dim, and a knight on e2 would block your own bishop.",
+  "Don't bring the queen out early: it gets chased around and your opponent develops with tempo.",
+  "Don't attack before your pieces are developed. You'd be attacking with too few pieces, and against good defence you fall behind.",
+  "Castle early to protect the king and develop a rook, then connect the rooks and put them on central files (d/e).",
+  "Pawn moves are commitments: in the opening, push mainly the centre pawns or pawns that let a piece develop (like a fianchetto)."
+ ],
+ "keyIdea": "Knights before bishops, queen last, castle early and don't attack until you've developed.",
+ "practice": {
+  "type": "game",
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "side": "b",
+  "elo": 1000,
+  "coach": "opening",
+  "goal": "Play Black and apply the rules: answer in the centre, develop knights first, keep the queen home and castle."
+ },
+ "exam": [
+  {
+   "q": "What are the three 'golden rules' named in the video?",
+   "options": [
+    "Attack, sacrifice, checkmate",
+    "Centre control, king safety, piece development",
+    "Queen out, push pawns, trade pieces",
+    "Castle, fianchetto, pin"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is a tempo, as explained in the video?",
+   "options": [
+    "A type of checkmate",
+    "A single move/turn: wasting one lets your opponent develop more",
+    "A pawn on the 5th rank",
+    "A time control"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Which saying about knights is quoted?",
+   "options": [
+    "A knight on the rim is dim",
+    "Knights belong in the corner",
+    "Knights before pawns",
+    "Never trade a knight"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why should you not bring the queen out too early?",
+   "options": [
+    "It can't move backwards",
+    "It becomes a target and your opponent develops while chasing it",
+    "It's against the rules before move 5",
+    "The queen is weak in the opening"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Where does the video suggest rooks usually belong once the opening is finished?",
+   "options": [
+    "On the a- and h-files",
+    "On the central d- and e-files",
+    "In front of the king",
+    "On the 2nd rank only"
+   ],
+   "answer": 1
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "New York, 1956: 13-year-old Bobby Fischer (Black) vs Donald Byrne, multiple-time US champion. The game made Fischer world-famous.",
+  "A Grünfeld-style opening: …d5, then …dxc4 forcing White's queen to recapture and lose time.",
+  "Byrne broke an opening rule by moving the same piece twice (Bg5), and Fischer punished it with 11…Na4!!, offering the knight.",
+  "If Nxa4, then …Nxe4 hits queen and bishop with a strong position for Black. Byrne declined with Qa3, but the attack continued.",
+  "The famous 17…Be6!!: Fischer allows his queen to be captured, getting a rook, two bishops and a pawn plus a crushing attack in return.",
+  "A 'windmill' of discovered checks then collected material and Fischer finished with a mating net."
+ ],
+ "keyIdea": "Punish slow play in the opening with energetic piece play; a queen can be worth giving for pieces and an attack.",
+ "exam": [
+  {
+   "q": "How old was Fischer when he played the Game of the Century?",
+   "options": [
+    "13",
+    "18",
+    "21",
+    "10"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who was Fischer's opponent?",
+   "options": [
+    "Donald Byrne",
+    "Boris Spassky",
+    "Samuel Reshevsky",
+    "Mikhail Tal"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which opening rule did Byrne break?",
+   "options": [
+    "Moving the same piece twice in the opening",
+    "Castling too early",
+    "Not controlling the centre",
+    "Moving the queen too late"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was Fischer's famous 11th move?",
+   "options": [
+    "…Na4!!",
+    "…Qb6",
+    "…Be6",
+    "…Rfe8"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What happened after 17…Be6!!?",
+   "options": [
+    "Fischer gave up his queen for pieces and a decisive attack",
+    "Fischer resigned",
+    "The game was drawn",
+    "Byrne got mated immediately"
+   ],
+   "answer": 0
+  }
+ ]
+}

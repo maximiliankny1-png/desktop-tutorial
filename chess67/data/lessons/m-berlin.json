@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "The Berlin Defence answers the Ruy Lopez with 3…Nf6. It's one of the most solid openings for Black and a regular guest in world championships.",
+  "Early trap: if White takes on c6 and grabs e5, …Qd4 hits e4/e5 with check ideas, and after the trades White can't castle.",
+  "Main line: 4.O-O Nxe4 5.d4 Nd6 6.Bxc6 dxc6 7.dxe5 Nf5 8.Qxd8+ Kxd8: the famous Berlin endgame.",
+  "Black loses castling rights, but the queens are gone, so king safety is no problem. Black has the bishop pair as compensation.",
+  "White's rooks want the d- and e-files; Black's king can stay in the centre and help.",
+  "It's highly theoretical and very drawish: a good weapon when a draw against a stronger opponent is welcome."
+ ],
+ "keyIdea": "Trade into the queenless Berlin endgame: Black's bishop pair and solid structure make it very hard to beat.",
+ "exam": [
+  {
+   "q": "The Berlin Defence is a reply to which opening?",
+   "options": [
+    "The Ruy Lopez",
+    "The Italian Game",
+    "The London System",
+    "The English Opening"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Black move characterises the Berlin?",
+   "options": [
+    "3…Nf6",
+    "3…a6",
+    "3…f5",
+    "3…d6"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the main line called after 8.Qxd8+ Kxd8?",
+   "options": [
+    "The Berlin endgame",
+    "The Marshall Attack",
+    "The Fried Liver",
+    "The Exchange Slav"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What compensation does Black have for losing castling rights?",
+   "options": [
+    "The bishop pair, with queens already off",
+    "An extra queen",
+    "A passed a-pawn",
+    "Nothing"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "When is the Berlin especially useful according to the video?",
+   "options": [
+    "When you're happy with a draw against a stronger opponent",
+    "When you must win at all costs",
+    "Only in blitz",
+    "Only against 1.d4"
+   ],
+   "answer": 0
+  }
+ ]
+}

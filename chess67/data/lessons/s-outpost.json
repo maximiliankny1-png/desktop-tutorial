@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "An outpost is a square protected by your pawn that no enemy pawn can attack.",
+  "Put a minor piece (usually a knight) there. If the opponent has no minor piece that can take it, they can only challenge it with something more valuable.",
+  "Example: pawns on b5 and g5 create outposts on c6 and f6. A knight on c6 or a bishop on f6 can't be chased away and applies huge pressure.",
+  "Plan your route: in the game example the knight went d2 → e4 → d6, a perfect outpost that cramped Black and cut their position in two.",
+  "A piece on a deep outpost restricts the opponent's coordination: their pieces struggle to work together around it.",
+  "When you look at a position, scan the pawn structure for holes the opponent can never cover with a pawn."
+ ],
+ "keyIdea": "Find a hole the enemy pawns can't cover, and plant a knight there.",
+ "exam": [
+  {
+   "q": "What is an outpost?",
+   "options": [
+    "A square protected by your pawn that enemy pawns can't attack",
+    "A rook on the 7th rank",
+    "The king's castled position",
+    "A square in the corner"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why is a knight on an outpost so strong?",
+   "options": [
+    "It can't be chased away and only more valuable pieces can take it",
+    "It can't move",
+    "It protects the king",
+    "It can promote"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "With white pawns on b5 and g5, which squares are outposts?",
+   "options": [
+    "c6 and f6",
+    "a6 and h6",
+    "d4 and e4",
+    "b6 and g6"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What route did the knight take in the game example?",
+   "options": [
+    "d2 → e4 → d6",
+    "f3 → g5 → h7",
+    "b1 → a3 → b5",
+    "c3 → d5 → f6"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "If the opponent can only capture your outpost knight with a rook, how is that trade?",
+   "options": [
+    "Good for you: knight for rook",
+    "Bad for you",
+    "Equal",
+    "Impossible"
+   ],
+   "answer": 0
+  }
+ ]
+}

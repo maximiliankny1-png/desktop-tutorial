@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "An isolated queen's pawn (IQP) is a d-pawn with no friendly pawns on the c- or e-files. It can reach the board from the Caro-Kann, the Queen's Gambit and many other openings.",
+  "It's a weakness (it can't be defended by pawns, and the square in front of it is a hole), but it also gives space and active pieces for an attack.",
+  "The defender wants to trade pieces and blockade the square in front of the pawn (d5/d4) so it can't advance.",
+  "The first and most important plan for the IQP side: push d4-d5 at the right moment, liquidate the pawn and use the better-placed pieces in the opened position.",
+  "In Vaganian's example, a3 kept Black's knight out of b4. Black's slow …a6 and …b5 lost time, and the d5 break unleashed a fast attack (queen to h5 ideas against the king).",
+  "Against an IQP, don't waste time: develop quickly and keep control of d5 (…b6 and …Bb7 was the better setup)."
+ ],
+ "keyIdea": "IQP owner: attack, and break with d5 when your pieces are ready. Opponent: blockade d5 and trade pieces.",
+ "exam": [
+  {
+   "q": "What makes the queen's pawn 'isolated'?",
+   "options": [
+    "No friendly pawns on the neighbouring c- and e-files",
+    "It is doubled",
+    "It is on the 7th rank",
+    "It is pinned"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the first, most important plan for the side with the IQP?",
+   "options": [
+    "Advance the pawn to d5 at the right moment and open the position",
+    "Trade queens",
+    "Keep the pawn on d4 forever",
+    "Castle long"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does the side playing against the IQP want?",
+   "options": [
+    "Trade pieces and blockade the square in front of the pawn",
+    "Keep all pieces on",
+    "Push their own d-pawn",
+    "Attack on the queenside only"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why did White play a3 in the game example?",
+   "options": [
+    "To keep Black's knight out of b4",
+    "To attack the king",
+    "To prepare castling",
+    "It was a waiting move"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "According to the video, what was Black's mistake?",
+   "options": [
+    "Wasting time with …a6 and …b5 instead of developing (e.g. …b6/…Bb7)",
+    "Castling",
+    "Trading queens",
+    "Taking the pawn"
+   ],
+   "answer": 0
+  }
+ ]
+}

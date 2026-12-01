@@ -1,0 +1,80 @@
+{
+ "id": "mid-hanging",
+ "title": "Hanging pawns",
+ "video": {
+  "id": "Tgi7Fcv1gxk",
+  "title": "Strategy Lesson #6: Hanging Pawns | Kasparov's Game",
+  "author": "michechess",
+  "minutes": 9
+ },
+ "summary": [
+  "Hanging pawns are two side-by-side pawns (typically c4/d4 or c5/d5) on the 4th rank with no pawns on the neighbouring files.",
+  "They're neither good nor bad by themselves. It depends on the position and how each side handles them.",
+  "With hanging pawns: play the middlegame. Use your space and central control, threaten breaks like d5 or c5, and consider a kingside attack.",
+  "Against hanging pawns: head for the endgame, trade pieces, and attack the pawns. They can only be defended by pieces, which become passive.",
+  "Provoke a premature advance (with ...b5 or ...e5 ideas) to create holes in front of the pawns.",
+  "Kasparov–Portisch 1983: Kasparov broke with d5, opening lines for his two bishops, then sacrificed on g7 for a winning attack."
+ ],
+ "keyIdea": "Owner: keep pieces on and break with d5/c5. Opponent: trade pieces and attack the pawns.",
+ "practice": {
+  "type": "game",
+  "fen": "rnr3k1/4qpp1/p3b2p/1Bpp4/8/Q3PN2/PP3PPP/2R2RK1 b - - 1 16",
+  "line": "1. c4 e6 2. Nf3 d5 3. d4 Nf6 4. Nc3 Be7 5. Bg5 O-O 6. e3 h6 7. Bh4 b6 8. cxd5 Nxd5 9. Bxe7 Qxe7 10. Nxd5 exd5 11. Rc1 Be6 12. Qa4 c5 13. Qa3 Rc8 14. Bb5 a6 15. dxc5 bxc5 16. O-O",
+  "side": "w",
+  "elo": 1700,
+  "coach": "hanging",
+  "goal": "This is Fischer–Spassky, 1972 (game 6). Black has hanging pawns on c5/d5. As White, trade pieces and pile up on them."
+ },
+ "exam": [
+  {
+   "q": "What are hanging pawns?",
+   "options": [
+    "Two side-by-side pawns on the 4th rank with no pawns on the neighbouring files",
+    "Pawns that are undefended",
+    "Doubled pawns",
+    "Pawns on the 7th rank"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Are hanging pawns good or bad, according to the video?",
+   "options": [
+    "Always good",
+    "Always bad",
+    "It depends on the position",
+    "They're illegal"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "What does the side WITH hanging pawns usually want?",
+   "options": [
+    "To trade queens",
+    "To play the middlegame, using space and breaks like d5",
+    "To reach a pawn endgame",
+    "To castle queenside"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What does the side playing AGAINST hanging pawns want?",
+   "options": [
+    "Keep all the pieces on",
+    "Trade pieces, go towards the endgame and attack the pawns",
+    "Push their own pawns",
+    "Attack on the kingside"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Which break did Kasparov play against Portisch?",
+   "options": [
+    "d5",
+    "a4",
+    "g4",
+    "f3"
+   ],
+   "answer": 0
+  }
+ ]
+}

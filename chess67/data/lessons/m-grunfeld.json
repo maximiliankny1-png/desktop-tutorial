@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "The Grünfeld: 1.d4 Nf6 2.c4 g6 3.Nc3 d5. Black gives up central pawn occupation for rapid development and piece pressure.",
+  "The whole strategy targets d4: trade the d-pawn, then hit d4 with the g7 bishop, …c5, knights and sometimes the queen.",
+  "Black 'lures' White into building a big pawn centre with the plan of attacking it later. It's double-edged: glorious success or disaster.",
+  "Advanced pawns give space and squares, but they leave weak squares behind them because pawns can't move backwards.",
+  "Exchange variation: 4.cxd5 Nxd5 5.e4 Nxc3 6.bxc3 Bg7. White has the big centre (c3, d4, e4); Black continues …c5, …Nc6, …Qa5/…Bg4 against d4.",
+  "Both sides take a clear risk: White's space vs Black's development and pressure."
+ ],
+ "keyIdea": "Let White build the centre, then attack d4 with …c5, the g7 bishop and your pieces.",
+ "exam": [
+  {
+   "q": "Which move defines the Grünfeld after 1.d4 Nf6 2.c4 g6 3.Nc3?",
+   "options": [
+    "3…d5",
+    "3…Bg7",
+    "3…e5",
+    "3…c5"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which central point does Black target?",
+   "options": [
+    "d4",
+    "e5",
+    "f2",
+    "a2"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the downside of advancing pawns mentioned in the video?",
+   "options": [
+    "They leave weak squares behind them",
+    "They can't be defended",
+    "They block the king",
+    "They lose material"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the main book line called after 4.cxd5 Nxd5 5.e4 Nxc3 6.bxc3?",
+   "options": [
+    "The Exchange variation",
+    "The Najdorf",
+    "The Berlin",
+    "The Marshall"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How does the video describe the Grünfeld strategy?",
+   "options": [
+    "Double-edged: big success or disaster",
+    "Completely safe",
+    "A forced draw",
+    "Only for White"
+   ],
+   "answer": 0
+  }
+ ]
+}

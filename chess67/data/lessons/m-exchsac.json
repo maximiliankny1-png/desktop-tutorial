@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "An exchange sacrifice gives up a rook for a minor piece (bishop or knight). It's a weapon for both attack and defence.",
+  "Attacking example: after …Ng3 deflected White's second knight, …Rxc3! destroyed the king's cover. bxc3 would allow …Qxa2+ and …Qa1#.",
+  "Timing matters: the same …Rxc3 one move earlier failed because the king had an escape square on d2.",
+  "Positional exchange sacrifice (Andersson): Rxb5 gave a rook for a knight and pawn, but gained a passed c-pawn, two strong bishops and passive black rooks.",
+  "Defensive use: a future world champion gave the exchange to fix a weak pawn structure and stop the opponent's simple plan.",
+  "Judge it by what you get: attack, passed pawns, strong minor pieces, or killing the opponent's activity."
+ ],
+ "keyIdea": "A rook for a minor piece is worth it when you get attack, structure or dominant pieces in return.",
+ "exam": [
+  {
+   "q": "What is an exchange sacrifice?",
+   "options": [
+    "Giving a rook for a bishop or knight",
+    "Giving the queen for a rook",
+    "Trading equal pieces",
+    "Sacrificing a pawn"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why did …Rxc3 work in the game but not one move earlier?",
+   "options": [
+    "The deflecting …Ng3 removed a key defender first",
+    "It was always winning",
+    "The queen was pinned",
+    "White had already castled"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did White get for the exchange in Andersson's positional sacrifice?",
+   "options": [
+    "A passed pawn, two strong bishops and passive enemy rooks",
+    "A mating attack",
+    "Nothing",
+    "An extra queen"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Can an exchange sacrifice be used defensively?",
+   "options": [
+    "Yes",
+    "No, only for attack",
+    "Only in the opening",
+    "Only by White"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How should you judge an exchange sacrifice?",
+   "options": [
+    "By the compensation: attack, structure, piece activity",
+    "Only by material count",
+    "By how many checks follow",
+    "It's always bad"
+   ],
+   "answer": 0
+  }
+ ]
+}

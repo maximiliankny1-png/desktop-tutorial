@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "A discovered attack: you move one piece out of the way and unleash a long-range piece (bishop, rook or queen) behind it.",
+  "A discovered check is the same idea when the unleashed piece attacks the king.",
+  "The power: the moving piece can make its own threat at the same time, a double threat like a fork.",
+  "Example: with a bishop on b2 lined up on a rook, a knight move such as Nd5 or Na4 that also attacks the queen wins material.",
+  "Look for long-range pieces lined up on something valuable with one of your pieces in between: that piece is ready to 'discover' an attack.",
+  "Defend against them by noticing those lines and unpinning or moving your valuable pieces off them."
+ ],
+ "keyIdea": "Move the front piece with a threat of its own, and the piece behind it attacks too.",
+ "exam": [
+  {
+   "q": "What is a discovered attack?",
+   "options": [
+    "Moving a piece to unleash an attack by a piece behind it",
+    "Attacking with a pawn",
+    "A check with the queen",
+    "Castling with check"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which pieces can be unleashed in a discovered attack?",
+   "options": [
+    "Long-range pieces: bishop, rook, queen",
+    "Only knights",
+    "Only the king",
+    "Only pawns"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why are discovered attacks so strong?",
+   "options": [
+    "The moving piece can create a second threat at the same time",
+    "They're always checkmate",
+    "They can't be defended",
+    "They win the king"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is a discovered check?",
+   "options": [
+    "A discovered attack where the unleashed piece checks the king",
+    "A check by the knight",
+    "A stalemate",
+    "A blocked check"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What should you look for to find them?",
+   "options": [
+    "A long-range piece lined up on a target with your piece in between",
+    "Pawns on the 7th rank",
+    "Kings in the centre",
+    "Open h-files"
+   ],
+   "answer": 0
+  }
+ ]
+}

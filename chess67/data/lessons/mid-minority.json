@@ -1,0 +1,80 @@
+{
+ "id": "mid-minority",
+ "title": "The minority attack",
+ "video": {
+  "id": "sJqxsDUdk8Y",
+  "title": "How to Minority Attack in Chess",
+  "author": "NM Sean Lei",
+  "minutes": 6
+ },
+ "summary": [
+  "A minority attack uses fewer pawns on one wing (e.g. White's a- and b-pawns against Black's a-, b- and c-pawns) to attack the larger group.",
+  "The point is not to win pawns directly but to create weaknesses: after b4-b5 and an exchange, Black is left with a weak c6 pawn or an isolated pawn.",
+  "Prepare the pawn break (a4, then b5). Black can capture, ignore it, or push past. Each option leaves a weakness.",
+  "Exchanges open a semi-open file (like the c-file) for your rooks. Double them and attack the weak pawn.",
+  "Attacking rooks are active while defending rooks are stuck, which is why the attacker usually wins the pawn.",
+  "Don't trade ALL the pieces: in a pure pawn ending the defender's outside passed pawn can turn the tables. Keeping queens helps."
+ ],
+ "keyIdea": "Use fewer pawns to create a weak pawn, then pile your rooks on it.",
+ "practice": {
+  "type": "game",
+  "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 b - - 5 11",
+  "line": "1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 Nbd7 7. cxd5 exd5 8. Bd3 c6 9. Qc2 Re8 10. O-O Nf8 11. Rab1",
+  "side": "w",
+  "elo": 1500,
+  "coach": "minority",
+  "goal": "The classic Carlsbad structure. Play the minority attack: b4, b5 and pressure on the c-file. Stockfish's top plan here is b4."
+ },
+ "exam": [
+  {
+   "q": "What is a minority attack?",
+   "options": [
+    "Attacking with all your minor pieces",
+    "Using fewer pawns on one wing to attack the opponent's pawn majority there",
+    "Sacrificing the queen",
+    "Attacking only with the king"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is the main purpose of the minority attack?",
+   "options": [
+    "To checkmate quickly",
+    "To create weaknesses in the opponent's pawn structure",
+    "To promote a pawn immediately",
+    "To trade queens"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "In the example, which move prepared the b5 break?",
+   "options": [
+    "a4",
+    "h4",
+    "e4",
+    "Kh1"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What do the exchanges open up for your rooks?",
+   "options": [
+    "A semi-open file",
+    "The back rank",
+    "The long diagonal",
+    "Nothing"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What warning does the video give?",
+   "options": [
+    "Never push the b-pawn",
+    "Don't trade all the pieces: the defender may get an outside passed pawn",
+    "Always trade queens first",
+    "Avoid doubling rooks"
+   ],
+   "answer": 1
+  }
+ ]
+}

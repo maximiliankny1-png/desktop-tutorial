@@ -1,0 +1,18 @@
+{
+ "summary": [
+  "Many tactics revolve around a piece that is attacked and defended. Instead of adding attackers, go after the defenders.",
+  "Simplest form: capture a defender. If a bishop is attacked twice and defended twice, taking one defender (e.g. Bxc6) means the bishop falls after the recapture.",
+  "Threaten a defender with a cheaper piece. Then the opponent can't save both: if they save one piece, you win the other. A mere trade offer (like Bb5 offering a swap) is not enough.",
+  "Overworked defenders: one piece guarding two things. Capture one target; when it recaptures, it no longer guards the second.",
+  "Deflection is the most common form: a rook guarding both the queen and the back rank can be lured away with a check, then the queen falls.",
+  "Always check the opponent's best defence. In the last puzzle only the right deflection (Qxpawn) gains material; the similar-looking alternative lets Black retreat and hold."
+ ],
+ "keyIdea": "Don't just attack the target: capture, chase or overload the piece that defends it.",
+ "exam": [
+  { "q": "What is 'removing the defender'?", "options": ["Attacking the target piece more times", "Capturing, chasing away or overloading the piece that defends a target", "Trading queens", "Defending your own pieces"], "answer": 1 },
+  { "q": "Why didn't Bb5 (offering a bishop trade) work in the video?", "options": ["It's illegal", "It was only a single threat: Black simply moved the bishop away", "It lost the queen", "It allowed mate"], "answer": 1 },
+  { "q": "What did work instead?", "options": ["Attacking a defender with a cheaper piece", "Castling", "Pushing the h-pawn", "Retreating"], "answer": 0 },
+  { "q": "What is an 'overworked' piece?", "options": ["A piece that has moved many times", "A piece defending two things at once", "A trapped piece", "A pinned pawn"], "answer": 1 },
+  { "q": "In the rook example, why could Black's rook not keep guarding the queen?", "options": ["It had to recapture on the back rank after a check", "It was pinned", "It was captured first", "Black ran out of time"], "answer": 0 }
+ ]
+}

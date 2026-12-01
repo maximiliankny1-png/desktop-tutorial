@@ -1,0 +1,82 @@
+{
+ "id": "mate-four",
+ "title": "Back rank, blind swine, hook, smothered",
+ "video": {
+  "id": "rjKGq1duYP0",
+  "title": "Episode 2: MOST Important Mating Patterns: Backrank, Blind Swine, Hook & Smothered",
+  "author": "michechess",
+  "minutes": 14
+ },
+ "summary": [
+  "Back rank mate: the king is blocked by its own pieces (usually pawns) and mated on the back rank. Beginners should 'open a window' (luft) in the middlegame.",
+  "In a Capablanca game, the back-rank weakness was hidden: a queen sacrifice deflected the overloaded defenders and the back rank fell.",
+  "Defenders that guard two things (the back rank and a pawn) are overloaded: look for moves that make them choose.",
+  "Blind swine mate: two rooks on the 7th rank give check-check-mate. Getting both rooks to the 7th usually wins the game.",
+  "In the example, White gave up a piece (Rxf7 then Ke5) because Black couldn't stop the doubled rooks returning to the 7th.",
+  "Hook mate: a rook mates next to the king, protected by a knight that is itself protected by a pawn (or another piece).",
+  "Smothered mate: the king is boxed in by its own pieces and a knight mates. Often a queen sacrifice forces a rook onto the blocking square first."
+ ],
+ "keyIdea": "Overloaded defenders and boxed-in kings are mating patterns waiting to happen.",
+ "practice": {
+  "type": "puzzles",
+  "themes": [
+   "backRankMate",
+   "hookMate",
+   "smotheredMate"
+  ],
+  "count": 5,
+  "maxRating": 1900
+ },
+ "exam": [
+  {
+   "q": "What advice does the video give beginners to avoid back rank mate?",
+   "options": [
+    "Never castle",
+    "Open a window (make an escape square) in the middlegame",
+    "Keep the queen on the back rank",
+    "Push all pawns"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "In the blind swine mate, what are the two rooks doing?",
+   "options": [
+    "Defending the king",
+    "Attacking on the 7th rank",
+    "Controlling the a-file",
+    "Blocking pawns"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What does the video say about getting both rooks to the 7th rank?",
+   "options": [
+    "It's usually a mistake",
+    "It usually wins the game",
+    "It's only good in the opening",
+    "It's illegal"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "In the basic hook mate, what protects the rook?",
+   "options": [
+    "A bishop",
+    "A knight (itself protected by a pawn)",
+    "The king",
+    "Nothing"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "In the smothered mate examples, what usually comes before the knight mate?",
+   "options": [
+    "A queen sacrifice",
+    "Castling",
+    "A pawn promotion",
+    "A bishop retreat"
+   ],
+   "answer": 0
+  }
+ ]
+}

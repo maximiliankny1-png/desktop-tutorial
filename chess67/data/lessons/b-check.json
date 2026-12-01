@@ -1,0 +1,62 @@
+{
+ "summary": [
+  "Check: the king is attacked and could be captured on the next move. The king is never actually captured in chess.",
+  "To get out of check you can move the king to a safe square, block the attack with a piece, or capture the attacking piece.",
+  "Checkmate: the king is in check and there is no legal way out. The game ends and the checkmated side loses.",
+  "Typical mates: queen + rook on the edge, queen supported by the king, two rooks covering two files or ranks, rook + king, and two bishops + king.",
+  "Stalemate: the side to move has no legal moves but is not in check. The game is a draw, so be careful when you are winning!"
+ ],
+ "keyIdea": "Check = attacked; checkmate = attacked with no escape; stalemate = no legal move without check, a draw.",
+ "exam": [
+  {
+   "q": "What is check?",
+   "options": [
+    "The king is attacked",
+    "The king is captured",
+    "The game is drawn",
+    "A piece is pinned"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which is NOT a way to get out of check?",
+   "options": [
+    "Castling",
+    "Moving the king",
+    "Blocking",
+    "Capturing the attacker"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is checkmate?",
+   "options": [
+    "Check with no legal way out",
+    "Any check",
+    "A draw",
+    "Losing your queen"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Is the king ever actually captured?",
+   "options": [
+    "No, the game ends at checkmate",
+    "Yes, then the game ends",
+    "Only in blitz",
+    "Only by a pawn"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is stalemate?",
+   "options": [
+    "No legal moves but not in check: a draw",
+    "A win for the attacker",
+    "A checkmate with two rooks",
+    "Running out of time"
+   ],
+   "answer": 0
+  }
+ ]
+}

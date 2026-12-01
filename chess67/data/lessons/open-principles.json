@@ -1,0 +1,80 @@
+{
+ "id": "open-principles",
+ "title": "The three opening principles",
+ "video": {
+  "id": "27tTpm_suWU",
+  "title": "Chess Lesson: Basic Opening Principles",
+  "author": "chessvideos",
+  "minutes": 5
+ },
+ "summary": [
+  "When you face an opening you don't know, judge every move by three principles instead of trying to memorise moves.",
+  "1. Control the centre: d4, e4, d5 and e5 are the crossroads of the board, and the side controlling them moves its pieces more efficiently.",
+  "2. Develop your pieces: get the knights and bishops out (later rooks and queen). Don't leave pieces at home or move the same piece over and over.",
+  "3. Protect your king: a king in the centre gets trapped when the position opens, so castle. Castling also brings a rook towards the centre.",
+  "Example vs the English (1.c4): 1...e5 is better than a random move because it grabs the centre and frees the bishop and queen.",
+  "Even pressure counts as central control: a bishop on b4 pinning/threatening the c3 knight weakens White's hold on the centre.",
+  "Against surprise openings like the Bird (1.f4) just answer with central pawns (1...d5), develop and castle quickly."
+ ],
+ "keyIdea": "Centre, development, king safety: three questions you can ask about any move.",
+ "practice": {
+  "type": "game",
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "side": "w",
+  "elo": 900,
+  "coach": "opening",
+  "goal": "Play the first 12 moves following the three principles. Your coach comments on centre, development and castling."
+ },
+ "exam": [
+  {
+   "q": "Which squares does the video call the most important squares in the opening?",
+   "options": [
+    "The four corner squares",
+    "The four centre squares (d4, e4, d5, e5)",
+    "The squares in front of your king",
+    "The 7th rank"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "According to the video, what should you do when you face an opening you've never seen?",
+   "options": [
+    "Copy your opponent's moves",
+    "Play a pawn on the edge of the board",
+    "Follow the opening principles instead of memorised moves",
+    "Bring the queen out to attack early"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Why is castling recommended?",
+   "options": [
+    "It protects the king and also develops a rook towards the centre",
+    "It wins a pawn",
+    "It is required before move 10",
+    "It stops all checks"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Against 1.c4 (the English), which reply did the video prefer because it follows all the principles?",
+   "options": [
+    "1...a6",
+    "1...Nh6",
+    "1...e5",
+    "1...h5"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Against the Bird Opening (1.f4), what did the video suggest instead of 1...e5?",
+   "options": [
+    "1...d5",
+    "1...g5",
+    "1...Qh4",
+    "1...b5"
+   ],
+   "answer": 0
+  }
+ ]
+}

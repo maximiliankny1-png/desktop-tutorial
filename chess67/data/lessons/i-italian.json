@@ -1,0 +1,64 @@
+{
+ "summary": [
+  "After 1.e4 e5 2.Nf3, sidelines: against 2…d6 (Philidor) play 3.d4 and enjoy more space; against 2…Nf6 (Petrov) play 3.d4 and strike the centre.",
+  "Main line: 2…Nc6 3.Bc4. The bishop eyes f7 and you're ready to castle.",
+  "Against 3…Bc5 (Giuoco Piano): play 4.c3, preparing d4. Black can't easily stop it, and you get a big centre.",
+  "After 4…Nf6 5.d4 exd4 6.cxd4 Bb4+, block with 7.Bd2 and offer the bishop trade, keeping two strong centre pawns.",
+  "If Black grabs e4 (…Bxd2+ Nbxd2 Nxe4), the trick Bxf7+! and Qb3+ forks gives White a comfortable position with Black's king stuck on f7.",
+  "Against 3…Nf6 (Two Knights) you'll meet sharper lines. Keep developing, castle and fight for d4.",
+  "Main plans: castle, c3 + d4 for the centre, put pressure on f7."
+ ],
+ "keyIdea": "Bc4, c3 and d4: build a big centre and castle fast.",
+ "exam": [
+  {
+   "q": "What does Bc4 target in the Italian Game?",
+   "options": [
+    "The f7 pawn",
+    "The a7 pawn",
+    "The black queen",
+    "The h8 rook"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Against the Giuoco Piano (3…Bc5), which move does the video recommend?",
+   "options": [
+    "4.c3, preparing d4",
+    "4.a4",
+    "4.Ng5",
+    "4.Qe2"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "After …Bb4+ in the main line, how does White respond?",
+   "options": [
+    "Bd2, offering a trade",
+    "Kf1",
+    "Nc3 losing a pawn",
+    "Qd2"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Against 2…d6 (Philidor), what should White play?",
+   "options": [
+    "3.d4, gaining space",
+    "3.Bb5",
+    "3.h3",
+    "3.a3"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What tactic works if Black greedily takes on e4?",
+   "options": [
+    "Bxf7+ followed by Qb3+ with a fork",
+    "A back-rank mate",
+    "A smothered mate",
+    "En passant"
+   ],
+   "answer": 0
+  }
+ ]
+}

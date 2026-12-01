@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "Wijk aan Zee, 1999: Garry Kasparov vs Veselin Topalov, 'Kasparov's Immortal'.",
+  "Topalov surprised him with the Pirc (1…d6) to avoid preparation. Kasparov played Be3, Qd2, f3 and exchanged dark-squared bishops with Bh6, so Black couldn't castle kingside.",
+  "Both kings went queenside. Kasparov rerouted the knight via c1-b3-a5 and set up g3, Bh3 and Qf4+: every piece pointed at Black's king.",
+  "After …d4, Nd5! traded off a defender. Then came the legendary 24.Rxd4!!, a rook sacrifice that drags the king into the open.",
+  "Kasparov calculated an extremely long forced sequence; the black king was chased across the board.",
+  "Lesson: when all your pieces are aimed at the king, look for the sacrifice that removes the last shelter."
+ ],
+ "keyIdea": "Aim every piece at the king, remove defenders, then sacrifice to open it up.",
+ "exam": [
+  {
+   "q": "Who did Kasparov beat in his 'Immortal' game?",
+   "options": [
+    "Veselin Topalov",
+    "Anatoly Karpov",
+    "Viswanathan Anand",
+    "Vladimir Kramnik"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which opening did Topalov surprise Kasparov with?",
+   "options": [
+    "The Pirc Defence (1…d6)",
+    "The Sicilian",
+    "The French",
+    "The Berlin"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why did Kasparov play Bh6 early?",
+   "options": [
+    "To trade bishops so Black couldn't castle kingside safely",
+    "To win a pawn",
+    "To trap the queen",
+    "To prepare castling"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where did Kasparov's knight go via c1 and b3?",
+   "options": [
+    "a5",
+    "f5",
+    "h4",
+    "e6"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was the famous 24th move?",
+   "options": [
+    "Rxd4!!",
+    "Qxb7+",
+    "Nd5",
+    "O-O-O"
+   ],
+   "answer": 0
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "summary": [
+  "Overloading: one piece or pawn has more than one job (guarding two pieces or squares). Overload it and one job fails.",
+  "Example: after …Bxd5, the knight on f6 guards both the rook on g4 and the bishop on d5. Rxg4! Nxg4 leaves d5 hanging, and Rxd5 wins material.",
+  "Decoy: force a piece onto a square it doesn't want. Bb5 pins the queen, …Qxb5 is forced, and Nxc7+ forks king and queen.",
+  "Removing the guard: attack or capture the defender. Nd5 hits the knight on f6 that guards h7; once it's gone, Qxh7 is mate with the bishop's help.",
+  "Before you let one piece guard several things, check whether the opponent can exploit it."
+ ],
+ "keyIdea": "A defender with two jobs can't do both: make it choose.",
+ "exam": [
+  {
+   "q": "What is an overloaded piece?",
+   "options": [
+    "A piece giving support to more than one piece or square at once",
+    "A piece that has moved twice",
+    "A pinned king",
+    "A doubled pawn"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In the first example, which piece was overloaded?",
+   "options": [
+    "The knight on f6 (guarding the rook on g4 and the bishop on d5)",
+    "The white king",
+    "The queen on c2",
+    "The a-pawn"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is a decoy?",
+   "options": [
+    "Forcing an enemy piece to a square it doesn't want to go to",
+    "Moving a piece back",
+    "Castling long",
+    "Trading rooks"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does 'removing the guard' mean?",
+   "options": [
+    "Capturing or chasing away a piece that protects something",
+    "Moving your king forward",
+    "Promoting a pawn",
+    "Trading queens"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In the last example, what was the knight on f6 guarding?",
+   "options": [
+    "The h7 pawn (and so the king)",
+    "The a8 rook",
+    "The e5 pawn",
+    "Nothing"
+   ],
+   "answer": 0
+  }
+ ]
+}

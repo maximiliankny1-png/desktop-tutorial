@@ -1,0 +1,64 @@
+{
+ "summary": [
+  "The Queen's Gambit: 1.d4 d5 2.c4. You offer a pawn to win central control; ideally you later regain it and have two centre pawns against one.",
+  "Queen's Gambit Accepted (2…dxc4): take the full centre with e4 and develop. If Black tries to hold the pawn with …b5, a4 undermines it.",
+  "If Black spends the opening defending the extra pawn, they fall behind in development.",
+  "Queen's Gambit Declined (2…e6): rock-solid and played at every level: …Nf6, …Be7 and castle. Sidelines include the Tarrasch (…c5), the Ragozin (…Bb4) and the Semi-Slav (…c6).",
+  "Recommended setup for White: Nc3 and Nf3 (two knights), then Bf4 or Bg5.",
+  "With Bg5 you don't always have to castle early: Qc2 lines up on h7, and the 'fishing pole' h4 idea can open the h-file if Black plays …h6 and takes on g5.",
+  "Don't memorise everything: build a solid foundation, then add theory as your rating grows."
+ ],
+ "keyIdea": "c4 challenges d5; aim for a big centre and fast, natural development.",
+ "exam": [
+  {
+   "q": "What is the point of 2.c4 in the Queen's Gambit?",
+   "options": [
+    "Give up a pawn temporarily for central control",
+    "Win a piece",
+    "Prepare to castle long",
+    "Trap the queen"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the Queen's Gambit Accepted?",
+   "options": [
+    "Black captures with 2…dxc4",
+    "Black plays 2…e6",
+    "Black plays 2…c6",
+    "White plays 2.Bf4"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How does the video describe the Queen's Gambit Declined?",
+   "options": [
+    "A very solid opening that hasn't been broken in years",
+    "A losing gambit",
+    "An opening only for beginners",
+    "A trap"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which setup does the video recommend for White?",
+   "options": [
+    "Two knights, then Bf4 or Bg5",
+    "Early queen sortie",
+    "Fianchetto both bishops",
+    "f4 and g4"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the 'fishing pole'?",
+   "options": [
+    "Leaving a piece on g5 so that …hxg5 opens the h-file for White",
+    "A queen trap on a5",
+    "A rook lift",
+    "A knight tour"
+   ],
+   "answer": 0
+  }
+ ]
+}

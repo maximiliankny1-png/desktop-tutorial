@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "The Caro-Kann: 1.e4 c6 and 2…d5. White can push e5, capture on d5, or defend/leave the e4 pawn.",
+  "Exchange variation (exd5 cxd5): develop knights before bishops (…Nc6, …Nf6), decide on the light bishop (f5 or g4), then …e6, develop the dark bishop and castle.",
+  "If White plays an early c4 (Panov), play solidly with …e6, then castle and fianchetto with …b6 and …Bb7. Capture on c4 when it makes White's bishop move twice.",
+  "If White defends e4 with Nc3 (classical), take on e4: after Nxe4 you can challenge with …Nf6 (Tartakower or the sharper …gxf6 Bronstein-Larsen) or develop the bishop with …Bf5.",
+  "Against the Blackmar-Diemer style gambit (f3), give the pawn back by pushing and keep developing.",
+  "The Caro-Kann's strength: a solid pawn chain and a light-squared bishop that gets outside the chain before …e6."
+ ],
+ "keyIdea": "c6 + d5, then develop knights, place the light bishop and castle: solid and simple.",
+ "exam": [
+  {
+   "q": "What are Black's first two moves in the Caro-Kann?",
+   "options": [
+    "…c6 and …d5",
+    "…e6 and …d5",
+    "…c5 and …d6",
+    "…d6 and …g6"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In the Exchange variation, which pieces come out first?",
+   "options": [
+    "Knights before bishops",
+    "The queen",
+    "Rooks",
+    "The king"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does the video recommend against an early c4 (Panov)?",
+   "options": [
+    "Play solidly with …e6, then …b6 and …Bb7",
+    "Resign the d-pawn",
+    "Play …g5",
+    "Trade queens immediately"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "If White defends e4 with Nc3, what should Black do?",
+   "options": [
+    "Take on e4",
+    "Push …d4",
+    "Play …f5",
+    "Retreat"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the …gxf6 recapture line called in the video?",
+   "options": [
+    "Bronstein-Larsen",
+    "Tartakower",
+    "Panov",
+    "Advance"
+   ],
+   "answer": 0
+  }
+ ]
+}

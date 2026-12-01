@@ -1,0 +1,64 @@
+{
+ "summary": [
+  "Can a lone pawn outrun the enemy king? You could calculate move by move, but the rule of the square answers in seconds.",
+  "Draw a diagonal from the pawn to the promotion rank; it forms a square from the pawn's file to the queening square.",
+  "If the defending king can step into the square on its move, it catches the pawn. If it can't, the pawn promotes.",
+  "The square shrinks as the pawn advances, so check it again each move.",
+  "A pawn on its starting square can move two steps: draw the square from where it lands after the double step.",
+  "If the king can reach the square, don't push the pawn alone. Bring your own king to help.",
+  "A passed pawn is a pawn with no enemy pawns in front of it or on the neighbouring files."
+ ],
+ "keyIdea": "Draw the square from pawn to queening rank: if the king can enter it, it catches the pawn.",
+ "exam": [
+  {
+   "q": "What does the rule of the square tell you?",
+   "options": [
+    "Whether a king can catch a passed pawn",
+    "How to castle",
+    "Where to put your rook",
+    "Whether a position is stalemate"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How is the square drawn?",
+   "options": [
+    "Diagonally from the pawn to the last rank, forming a square towards the defending king",
+    "Around the king only",
+    "Along the 4th rank",
+    "From the corner to the centre"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "If the defending king can step into the square on its move, then…",
+   "options": [
+    "The pawn promotes anyway",
+    "The king catches the pawn",
+    "It's always stalemate",
+    "You must resign"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What changes when the pawn is still on its starting square?",
+   "options": [
+    "Nothing",
+    "It can move two steps, so draw the square from where it lands",
+    "It can't be caught",
+    "It moves diagonally"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What should you do if the enemy king can reach the square?",
+   "options": [
+    "Push the pawn anyway",
+    "Bring your own king to support the pawn",
+    "Trade the pawn",
+    "Offer a draw"
+   ],
+   "answer": 1
+  }
+ ]
+}

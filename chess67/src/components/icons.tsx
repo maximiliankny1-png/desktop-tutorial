@@ -150,6 +150,31 @@ export const Icon = {
       <path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" />
     </svg>
   ),
+  grid: () => (
+    <svg viewBox="0 0 24 24" {...P}>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M3 9h18M3 15h18M9 3v18M15 3v18" />
+    </svg>
+  ),
+  trophy: () => (
+    <svg viewBox="0 0 24 24" {...P}>
+      <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" />
+      <path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3" />
+    </svg>
+  ),
+  more: () => (
+    <svg viewBox="0 0 24 24" {...P}>
+      <circle cx="5" cy="12" r="1.6" />
+      <circle cx="12" cy="12" r="1.6" />
+      <circle cx="19" cy="12" r="1.6" />
+    </svg>
+  ),
+  calendar: () => (
+    <svg viewBox="0 0 24 24" {...P}>
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M3 10h18M8 3v4M16 3v4" />
+    </svg>
+  ),
   engine: () => (
     <svg viewBox="0 0 24 24" {...P}>
       <rect x="5" y="5" width="14" height="14" rx="2" />

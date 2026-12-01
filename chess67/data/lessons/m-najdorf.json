@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "The Najdorf: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6. It was the favourite of Fischer and Kasparov.",
+  "1…c5 means Black can recapture a d4 pawn with a flank pawn, keeping a central pawn majority.",
+  "2…d6 controls e5, which matters later: White can't simply play e4-e5.",
+  "After 4.Nxd4 White's knight is beautifully centralised. White would love c4 to grip d5, so Black plays …Nf6 first, inviting Nc3, which blocks the c-pawn.",
+  "If White avoids Nc3 with f3 (to play c4), …Nc6 and …Qb6 generate quick pressure on b2 and d4.",
+  "5…a6 is the signature move: a flexible useful move that prepares …e5 or …e6 and …b5 queenside expansion, and keeps White's pieces off b5."
+ ],
+ "keyIdea": "…d6 controls e5, …Nf6 forces Nc3, and …a6 keeps every plan flexible.",
+ "exam": [
+  {
+   "q": "What is the signature move of the Najdorf?",
+   "options": [
+    "5…a6",
+    "5…g6",
+    "5…e5",
+    "5…Nc6"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which world champions used the Najdorf to great effect?",
+   "options": [
+    "Fischer and Kasparov",
+    "Capablanca and Tal",
+    "Steinitz and Lasker",
+    "Botvinnik and Smyslov"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does 2…d6 control?",
+   "options": [
+    "The e5 square",
+    "The h-file",
+    "The a8 corner",
+    "Nothing"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why does Black play …Nf6 before White gets c4?",
+   "options": [
+    "To invite Nc3, which blocks the c-pawn",
+    "To attack the queen",
+    "To castle quickly",
+    "To trade knights"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "If White plays f3 instead of Nc3, which plan creates pressure?",
+   "options": [
+    "…Nc6 and …Qb6",
+    "…h5",
+    "…Kd7",
+    "…Rb8"
+   ],
+   "answer": 0
+  }
+ ]
+}

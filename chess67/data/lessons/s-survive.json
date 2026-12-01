@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "With opposite-side castling (e.g. a Sämisch King's Indian with White castled long), expect a pawn storm against your king.",
+  "Defending technique: don't open files for the attacker. When a storming pawn arrives, keep the structure closed (push past it) rather than capture.",
+  "Counter-attack on the other wing. In opposite-side castling the race matters, and every tempo counts.",
+  "Know your opening: in the Sämisch, …Nh5 with …Qh4+ ideas, or even a queen sacrifice for two bishops and pawns, are known resources.",
+  "Keep an eye out for tactics in the middle of the storm: the opponent missed a strong shot in the game, and the defender must check those first.",
+  "Calm, concrete defence and a timely counterattack turned the game around."
+ ],
+ "keyIdea": "Keep the files closed in front of your king, and counter-attack on the other wing.",
+ "exam": [
+  {
+   "q": "Which castling situation leads to pawn storms in the game?",
+   "options": [
+    "Opposite-side castling",
+    "Both kings uncastled",
+    "Same-side castling only",
+    "No castling"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which opening was played in the example game?",
+   "options": [
+    "King's Indian, Sämisch variation",
+    "Sicilian Najdorf",
+    "French Advance",
+    "London System"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the main defensive technique against the storm?",
+   "options": [
+    "Avoid opening files for the attacker",
+    "Capture every storming pawn",
+    "Move the king to the centre",
+    "Trade your rooks"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What should the defender do on the other side of the board?",
+   "options": [
+    "Create counterplay / counter-attack",
+    "Nothing",
+    "Push only the h-pawn",
+    "Offer a draw"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What queen-sacrifice line was mentioned in the Sämisch?",
+   "options": [
+    "…Nh5 and …Qh4+ ideas giving the queen for two bishops and pawns",
+    "…Qxb2",
+    "…Qa5+",
+    "…Qe8"
+   ],
+   "answer": 0
+  }
+ ]
+}

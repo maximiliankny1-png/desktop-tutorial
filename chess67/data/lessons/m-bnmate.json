@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "Bishop + knight vs king is the hardest basic checkmate (two knights can't force mate at all).",
+  "You can only mate in a corner of the same colour as your bishop (a dark-squared bishop mates on a1 or h8).",
+  "A good defender runs to the opposite-coloured corner, so you need a technique to drive the king along the edge to the right corner.",
+  "First phase: bring your king close to the enemy king and use the bishop and knight as barriers to push it to the edge.",
+  "When the king hides in the wrong corner, use the knight to control the corner square (defended by your king) and drive the king out along the edge towards the bishop's corner.",
+  "Practise against an engine until the pattern is automatic: in a game you have 50 moves to mate."
+ ],
+ "keyIdea": "Mate only happens in a corner of your bishop's colour: herd the king there with king, knight and bishop together.",
+ "exam": [
+  {
+   "q": "Which corner can you checkmate in with bishop and knight?",
+   "options": [
+    "A corner of the same colour as your bishop",
+    "Any corner",
+    "The opposite colour of your bishop",
+    "Only a1"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where will a smart defender run?",
+   "options": [
+    "To a corner of the opposite colour",
+    "To the centre",
+    "Next to your king",
+    "To the bishop's corner"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which of these can't force mate at all?",
+   "options": [
+    "Two knights alone",
+    "King and queen",
+    "King and rook",
+    "Two bishops"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the first phase of the technique?",
+   "options": [
+    "Bring your king close and push the enemy king to the edge",
+    "Sacrifice the knight",
+    "Promote a pawn",
+    "Check with the bishop every move"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many moves do you have to deliver mate under the 50-move rule?",
+   "options": [
+    "50 moves",
+    "100 moves",
+    "20 moves",
+    "Unlimited"
+   ],
+   "answer": 0
+  }
+ ]
+}

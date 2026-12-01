@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "Chess looks complicated with 16 pieces per side, but there are only six kinds of piece; learn them one at a time.",
+  "Rook: up, down and side to side, any distance. It looks like a castle tower and 'builds walls'.",
+  "Bishop: diagonally only, so it always stays on the colour it starts on.",
+  "Queen: the most powerful piece, moving like a rook and a bishop combined.",
+  "Knight: jumps in an L shape (two squares one way, one square sideways) and can hop over pieces.",
+  "King: one square in any direction. Pawn: forward one square (two on its first move), captures diagonally, and never moves backwards."
+ ],
+ "keyIdea": "Six piece types, six movement patterns: master them one by one.",
+ "exam": [
+  {
+   "q": "How does the rook move?",
+   "options": [
+    "Up, down and sideways any distance",
+    "Diagonally",
+    "In an L shape",
+    "One square at a time"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which statement about the bishop is true?",
+   "options": [
+    "It always stays on squares of its starting colour",
+    "It can jump over pieces",
+    "It moves like a rook",
+    "It can only move forward"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "The queen moves like which two pieces combined?",
+   "options": [
+    "Rook and bishop",
+    "Knight and king",
+    "Pawn and rook",
+    "Bishop and knight"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which piece can jump over other pieces?",
+   "options": [
+    "The knight",
+    "The bishop",
+    "The queen",
+    "The rook"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How does a pawn capture?",
+   "options": [
+    "Diagonally forward",
+    "Straight forward",
+    "Backwards",
+    "Sideways"
+   ],
+   "answer": 0
+  }
+ ]
+}

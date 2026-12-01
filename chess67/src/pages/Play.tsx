@@ -16,7 +16,8 @@ import {
   type ChatLine,
   type CoachState,
 } from "../engines/commentary.ts";
-import { markLesson } from "./Courses.tsx";
+import { markLesson } from "../lib/courses.ts";
+import { addXp, XP } from "../lib/progress.ts";
 import { maiaPreload, nearestMaiaLevel } from "../engines/maia/client.ts";
 import { Stockfish, whiteCp } from "../engines/stockfish.ts";
 import { navigate, type NavState } from "../lib/nav.ts";
@@ -269,6 +270,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
       });
     }
     if (st.lesson) markLesson(st.lesson, { practiced: true });
+    addXp("game", res.result === "1/2-1/2" ? XP.gameDraw : userWon ? XP.gameWin : XP.gameLoss, userWon);
     say({ from: "bot", text: farewell(res.result === "1/2-1/2" ? "draw" : userWon ? "win" : "loss") });
     setShowResult(true);
     rerender();

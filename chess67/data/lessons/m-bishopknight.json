@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "Bishop and knight are both worth about 3 points; which is better depends on the position and the stage of the game.",
+  "Opening: they're equal. Both simply need to be developed.",
+  "Middlegame: bishops apply long-range pressure (e.g. Bc2 aiming at h7, then Bh6 and pins), while knights attack but are easily kicked by pawns.",
+  "A knight on an outpost that no equal or lower-value piece can challenge can dominate the game. Knights thrive in closed, crowded positions.",
+  "Endgame: positions open up, so the bishop usually takes the lead.",
+  "Fork trick: a knight on one colour only attacks squares of the opposite colour, so keep your valuable pieces on the knight's own colour to be safe from forks."
+ ],
+ "keyIdea": "Bishops for open positions and long-range pressure; knights for closed positions and unassailable outposts.",
+ "exam": [
+  {
+   "q": "What is the usual value of bishops and knights?",
+   "options": [
+    "About 3 points each",
+    "Bishop 5, knight 3",
+    "Knight 4, bishop 2",
+    "Both 1"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which positions do knights do well?",
+   "options": [
+    "Closed or crowded positions",
+    "Open endgames",
+    "Positions with no pawns",
+    "Never"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which piece usually takes the lead in the endgame?",
+   "options": [
+    "The bishop",
+    "The knight",
+    "Neither",
+    "It's always equal"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What makes a knight dominant in the middlegame?",
+   "options": [
+    "An outpost where no equal or cheaper piece can chase it",
+    "Being on the edge",
+    "Staying on its starting square",
+    "Being next to the king"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the fork trick?",
+   "options": [
+    "A knight only attacks squares of the opposite colour to the one it stands on",
+    "Knights can't fork kings",
+    "Forks only work on the 7th rank",
+    "Bishops can fork too"
+   ],
+   "answer": 0
+  }
+ ]
+}

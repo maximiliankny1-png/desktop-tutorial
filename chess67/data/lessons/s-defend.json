@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "You defend when you're down material, or when material is level but you're under attack somewhere.",
+  "Level 1 of defence: see the threat and parry it solidly. Against a pawn attack, don't grab the pawn or ignore it; bring reinforcements and consolidate (e.g. b3, c4).",
+  "Be careful pushing pawns in front of your own king while defending: each push can create a new weakness.",
+  "Level 2: the counter-attack. Look for an equal or bigger threat of your own instead of passively defending (the stunning …Nxe5 idea in the example).",
+  "When the opponent counter-attacks, find the only move that holds (Rf1! in the game) before continuing your own plan.",
+  "Defending well means calculating concretely: what is their threat, and can my threat come first?"
+ ],
+ "keyIdea": "First parry the threat solidly; then look for a counter-attack that's at least as dangerous.",
+ "exam": [
+  {
+   "q": "When are you 'defending', according to the video?",
+   "options": [
+    "When down material or under attack with level material",
+    "Only when in check",
+    "Only in the endgame",
+    "Never with White"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is level 1 of defending?",
+   "options": [
+    "Seeing the threat and avoiding it solidly with reinforcements",
+    "Sacrificing a piece",
+    "Offering a draw",
+    "Moving the king to the centre"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is level 2 of defending?",
+   "options": [
+    "The counter-attack: creating an equal or bigger threat",
+    "Resigning",
+    "Trading queens",
+    "Pushing all pawns"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What warning does the video give about pawns while defending?",
+   "options": [
+    "Pushing pawns near your king can create weaknesses",
+    "Always push them",
+    "Pawns can't defend",
+    "Trade them all"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Against a pawn attack, what does the video recommend?",
+   "options": [
+    "Don't take or ignore it: reinforce and consolidate",
+    "Always capture it",
+    "Ignore it completely",
+    "Move the king away"
+   ],
+   "answer": 0
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "Opposite-coloured bishops: even two extra connected pawns may not win, because the defending bishop can sacrifice itself for both pawns, leaving insufficient mating material.",
+  "White's winning plan in the example: get a pawn to e6, bring the king to e5, then push f6 with the king's support. Once that's achieved, it's an easy win.",
+  "So Black must stop that setup, and there's only one correct plan, with many ways to go wrong.",
+  "A wrong try like …Bb3 (eyeing e6) loses: White checks with the bishop, walks the king to the opposite side (d4–c5–d6) and pushes e6 with support.",
+  "The defending bishop is tied to a diagonal: if it leaves (e.g. to attack f5), the e6 push comes immediately.",
+  "The correct defence blockades the pawns on the bishop's colour, so the defending king and bishop stop the advance and the bishop can always sacrifice itself if needed."
+ ],
+ "keyIdea": "With opposite bishops the defender blockades on its bishop's colour; the attacker needs king-supported pawn pushes.",
+ "exam": [
+  {
+   "q": "Why are opposite-coloured bishop endings drawish?",
+   "options": [
+    "The defending bishop can sacrifice itself for the pawns and the bishops never fight over the same squares",
+    "Bishops can't move",
+    "Kings can't approach",
+    "It's a rule"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is White's winning setup in the example?",
+   "options": [
+    "Pawn on e6, king on e5, then push f6 with support",
+    "Trade bishops",
+    "Push the pawns without the king",
+    "Bring the king to a8"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why does …Bb3 lose?",
+   "options": [
+    "White checks and walks the king to support e6",
+    "It hangs the bishop",
+    "It's stalemate",
+    "It allows mate in one"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What happens if Black's bishop leaves its diagonal to attack f5?",
+   "options": [
+    "e6 is pushed immediately",
+    "Black wins a pawn",
+    "White must resign",
+    "Nothing"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many correct defensive plans does Black have, according to the video?",
+   "options": [
+    "Only one, with many ways to go wrong",
+    "Dozens",
+    "None, it's lost",
+    "Two"
+   ],
+   "answer": 0
+  }
+ ]
+}

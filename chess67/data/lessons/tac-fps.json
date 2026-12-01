@@ -1,0 +1,82 @@
+{
+ "id": "tac-fps",
+ "title": "Forks, pins and skewers",
+ "video": {
+  "id": "6RQJ8AuIzAE",
+  "title": "Chess Tactics for Beginners: Forks, Pins & Skewers Explained",
+  "author": "Robert Plunkett's Chess Lab",
+  "minutes": 5
+ },
+ "summary": [
+  "Forks, pins and skewers are basic tactics that win material.",
+  "Fork: one piece attacks two pieces at once. Example: a pawn push e5 hitting a bishop and a knight; one of them will fall.",
+  "Knights are the most common forking piece: Ng5 hitting f7, then a fork of queen and rook on f7.",
+  "Pin: a piece can't move because a more valuable piece behind it would be captured, like ...Bg4 pinning the f3 knight to the queen.",
+  "Break a pin early by 'putting the question' to the bishop (h3). If you ignore it, the opponent piles up on the pinned piece.",
+  "Skewer: like a pin, but the more valuable piece is in front, so when it moves the piece behind is captured (e.g. Bb4 hitting queen and king).",
+  "Tactics combine: after a skewer, look for a follow-up fork (Nxc2+ winning the queen)."
+ ],
+ "keyIdea": "Double attacks win material. Always check whether one move can hit two targets.",
+ "practice": {
+  "type": "puzzles",
+  "themes": [
+   "fork",
+   "pin",
+   "skewer"
+  ],
+  "count": 4,
+  "maxRating": 1500
+ },
+ "exam": [
+  {
+   "q": "In the video's definition, what is a fork?",
+   "options": [
+    "A piece attacking two pieces at the same time",
+    "A pawn promotion",
+    "Castling queenside",
+    "Trading queens"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which piece does the video call a very common forking piece?",
+   "options": [
+    "The king",
+    "The knight",
+    "The rook",
+    "The bishop"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is the recommended way to deal with a bishop pinning your knight to your queen?",
+   "options": [
+    "Ignore it",
+    "Move the queen to the edge",
+    "Put the question to the bishop with h3",
+    "Resign"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "How is a skewer different from a pin?",
+   "options": [
+    "In a skewer the more valuable piece is in front",
+    "A skewer only uses knights",
+    "A skewer is a checkmate",
+    "There is no difference"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In the skewer example, after Queen takes the bishop, what follow-up won the queen?",
+   "options": [
+    "A back-rank mate",
+    "A knight fork, Nxc2+",
+    "Castling",
+    "A pawn promotion"
+   ],
+   "answer": 1
+  }
+ ]
+}

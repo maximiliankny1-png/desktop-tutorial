@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "Imbalances are the differences between the two positions (weak pawns, piece quality, space, open files) and they tell you what to do.",
+  "Topalov–Kiran (2007): Black had a potentially weak c7 pawn, a weak d5 pawn and a passive light-squared bishop, but active pieces aimed at the kingside.",
+  "White had queenside space and active pieces, except the bishop on b2 'hitting a wall'.",
+  "So Topalov traded his worst piece for Black's best: Ba3, exchanging dark-squared bishops and removing a key attacker.",
+  "Then he played on the imbalances, not personal taste: trade rooks, chase the active knight (f3), aim pieces at d5, and gain kingside space.",
+  "The famous attacking player chose a slow positional plan because the board demanded it."
+ ],
+ "keyIdea": "List the imbalances, trade your worst piece for their best, and attack their structural weaknesses.",
+ "exam": [
+  {
+   "q": "What are imbalances?",
+   "options": [
+    "Differences between the two sides' positions that guide your plan",
+    "Material only",
+    "Time on the clock",
+    "Opening names"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which game was analysed in the video?",
+   "options": [
+    "Topalov vs Kiran, 2007",
+    "Kasparov vs Topalov, 1999",
+    "Morphy vs Duke of Brunswick",
+    "Carlsen vs Anand"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why did White play Ba3?",
+   "options": [
+    "To trade his worst piece for Black's best (the d6 bishop)",
+    "To attack the king",
+    "To win a pawn",
+    "To prepare castling"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Black pawn became a long-term weakness?",
+   "options": [
+    "d5",
+    "h7",
+    "a7",
+    "g7"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What principle did Topalov follow?",
+   "options": [
+    "Play what the board dictates, not personal taste",
+    "Always attack the king",
+    "Never trade pieces",
+    "Keep queens on at all costs"
+   ],
+   "answer": 0
+  }
+ ]
+}

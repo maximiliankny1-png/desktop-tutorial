@@ -1,0 +1,82 @@
+{
+ "id": "tac-cct",
+ "title": "Checks, captures and threats",
+ "video": {
+  "id": "u2o4M87hmDQ",
+  "title": "How to Calculate Checks, Captures and Threats",
+  "author": "FM ChessTrainer International",
+  "minutes": 12
+ },
+ "summary": [
+  "Calculation is the most important skill in chess. The method: list ALL checks, captures, direct attacks (threats) and pawn contacts/breaks.",
+  "Why list everything? Your brain automatically throws away candidates that look like they hang a piece, and that's often where the winning move hides.",
+  "Use the full method in training, not move-by-move in games. Training it makes your brain notice these moves automatically during play.",
+  "A direct attack must really threaten something: hitting a defended piece doesn't count.",
+  "Then cross out candidates one by one, checking the opponent's forcing replies (like a back-rank check).",
+  "In the example, the 'hanging' Nf5 was the only move that worked, and it set up Qg7+! Bxg7 with mate.",
+  "Write the candidates on paper at first; with practice you'll do it in your head."
+ ],
+ "keyIdea": "Don't let your brain skip forcing moves. Even 'stupid' checks can be winning.",
+ "practice": {
+  "type": "puzzles",
+  "themes": [
+   "mateIn2",
+   "crushing",
+   "discoveredAttack"
+  ],
+  "count": 4,
+  "maxRating": 1800
+ },
+ "exam": [
+  {
+   "q": "Which moves does the method ask you to list?",
+   "options": [
+    "Only quiet moves",
+    "Checks, captures, direct attacks and pawn breaks",
+    "Only queen moves",
+    "Only moves that develop"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Why does our mind miss good moves, according to the video?",
+   "options": [
+    "We play too slowly",
+    "It automatically deletes candidates that look like they hang a piece",
+    "Engines are better",
+    "We don't know the rules"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "When should you use the full listing method?",
+   "options": [
+    "Every move in blitz games",
+    "Mainly in training, so it becomes automatic in games",
+    "Only in the endgame",
+    "Never"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What counts as a direct attack in the video?",
+   "options": [
+    "Any move towards the enemy king",
+    "A move that actually threatens to win something",
+    "Attacking a well-defended piece",
+    "Any pawn move"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What was the solution to the example position?",
+   "options": [
+    "Queen f5 check",
+    "Bishop takes f4",
+    "Knight f5, followed by a queen sacrifice on g7 and mate",
+    "Bishop a4"
+   ],
+   "answer": 2
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "summary": [
+  "Anastasia's mate: the king has been driven out of its castled position to the edge; a rook (or queen) mates along the edge file while a knight covers the escape squares.",
+  "Typical pattern: Ne7+ forces …Kh8, then a queen sacrifice on h7 (Qxh7+ Kxh7) opens the h-file and Rh5# finishes. The knight on e7 covers g6 and g8, and Black's own g-pawn blocks the king.",
+  "The knight on e7 (or e2 for Black) is the key piece: it controls the flight squares next to the king.",
+  "It appeared in an Open Ruy Lopez blitz game after a careless rook move left the king short of defenders.",
+  "It also shows up from the Schliemann (Jaenisch) Ruy Lopez: …Qe5 invites a greedy queen to grab a rook on the back rank, and the knight jump to e2 starts the mating net.",
+  "Grabbing material on the back rank while your king is weak is often punished by this pattern.",
+  "Learn the 'skeleton': edge king, knight two squares away covering escape squares, heavy piece on the open edge file."
+ ],
+ "keyIdea": "Knight on e7 boxes the king in; open the h-file (often with a queen sac) and mate with the rook.",
+ "exam": [
+  {
+   "q": "Which two pieces form Anastasia's mate?",
+   "options": [
+    "Knight and rook (or queen)",
+    "Two bishops",
+    "Queen and king",
+    "Two knights"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the knight's job in the pattern?",
+   "options": [
+    "To cover the king's flight squares",
+    "To give the final check",
+    "To defend its own king",
+    "To block the h-file"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In the typical sequence, why sacrifice the queen on h7?",
+   "options": [
+    "To open the h-file for the rook",
+    "To win the rook back",
+    "To avoid stalemate",
+    "To promote a pawn"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which opening did the first game in the video come from?",
+   "options": [
+    "The Open Ruy Lopez",
+    "The Sicilian Najdorf",
+    "The London System",
+    "The French Defence"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What mistake often leads to this mate?",
+   "options": [
+    "Grabbing material on the back rank while the king is weak",
+    "Castling queenside",
+    "Trading queens early",
+    "Pushing the a-pawn"
+   ],
+   "answer": 0
+  }
+ ]
+}

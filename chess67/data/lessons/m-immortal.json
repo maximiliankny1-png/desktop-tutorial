@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "London, 1851: Adolf Anderssen vs Lionel Kieseritzky, the original 'Immortal Game', a showcase of romantic-era chess.",
+  "King's Gambit / Bishop's Gambit: 1.e4 e5 2.f4 exf4 3.Bc4 Qh4+ 4.Kf1. White loses castling but gains time attacking the queen.",
+  "4…b5?! (to deflect the bishop) is considered bad today; Kasparov said he'd never play it as Black.",
+  "White repeatedly harasses the black queen (Nf3, Nh4, Nf5, g4, h4-h5) while developing.",
+  "Anderssen gives away a bishop, both rooks and finally the queen: Rg1, Nd5, Bd6!, e5, and after …Qxa1+ the final blow 22.Qf6+!! Nxf6 23.Be7#.",
+  "The mating net is made of minor pieces: the knight on g7, the bishop on e7 and a pawn. Activity, not material, decided the game."
+ ],
+ "keyIdea": "Massive sacrifices work when your remaining pieces coordinate against an exposed king.",
+ "exam": [
+  {
+   "q": "Who played the Immortal Game?",
+   "options": [
+    "Anderssen vs Kieseritzky",
+    "Morphy vs the Duke",
+    "Fischer vs Byrne",
+    "Kasparov vs Topalov"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which opening was played?",
+   "options": [
+    "The King's Gambit (Bishop's Gambit)",
+    "The Ruy Lopez",
+    "The Sicilian",
+    "The London System"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did Kasparov say about 4…b5?",
+   "options": [
+    "He would never play that position as Black",
+    "It's the best move",
+    "It wins for Black",
+    "He played it often"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which pieces did Anderssen sacrifice?",
+   "options": [
+    "A bishop, both rooks and the queen",
+    "Only a pawn",
+    "Only the queen",
+    "Nothing"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was the final move?",
+   "options": [
+    "Be7# after Qf6+ Nxf6",
+    "Qxf7#",
+    "Rd8#",
+    "Nf7#"
+   ],
+   "answer": 0
+  }
+ ]
+}

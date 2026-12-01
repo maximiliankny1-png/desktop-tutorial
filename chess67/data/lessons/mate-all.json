@@ -1,0 +1,85 @@
+{
+ "id": "mate-all",
+ "title": "Every checkmate pattern",
+ "video": {
+  "id": "bDqmIYepVVc",
+  "title": "Every Checkmate Pattern Explained In 10 Minutes!",
+  "author": "Know Chess",
+  "minutes": 10
+ },
+ "summary": [
+  "Back rank mate: the king is stuck behind its own unmoved pawns and a rook or queen mates along the rank. Prevent it by making 'luft' (an escape square).",
+  "Smothered mate: a knight mates a king surrounded by its own pieces, often after a queen sacrifice (Qg8+ Rxg8 Nf7#).",
+  "Ladder (rook roll) mate: two heavy pieces take turns checking to push the king to the edge.",
+  "Scholar's mate (Bc4 + Qh5 hitting f7) and Fool's mate (f3/g4 then ...Qh4#) punish weak early play but are easy to defend against.",
+  "Rook + knight teamwork: Arabian mate (king in the corner) and Anastasia's mate (rook mates on the edge, knight covers escape squares).",
+  "Epaulette mate: the king's own pieces block both sides. Boden's mate: two bishops on crossing diagonals.",
+  "Blind swine mate: two rooks on the 7th rank dominate the king.",
+  "Knowing the patterns matters because they appear again and again in real games."
+ ],
+ "keyIdea": "Most mates are patterns. Learn the shapes and you'll spot them instantly.",
+ "practice": {
+  "type": "puzzles",
+  "themes": [
+   "backRankMate",
+   "smotheredMate",
+   "anastasiaMate",
+   "arabianMate",
+   "bodenMate"
+  ],
+  "count": 5,
+  "maxRating": 1700
+ },
+ "exam": [
+  {
+   "q": "What usually causes a back rank mate?",
+   "options": [
+    "The king is trapped behind its own unmoved pawns",
+    "Too many pieces developed",
+    "Castling queenside",
+    "A pawn promotion"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which piece delivers a smothered mate?",
+   "options": [
+    "Bishop",
+    "Rook",
+    "Knight",
+    "Queen"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "What is Fool's mate?",
+   "options": [
+    "Mate with two bishops",
+    "The fastest mate: after f3 and g4, ...Qh4#",
+    "A back-rank mate with a rook",
+    "A mate in the endgame"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Which two pieces work together in Arabian and Anastasia's mates?",
+   "options": [
+    "Two bishops",
+    "Rook and knight",
+    "Queen and king",
+    "Two knights"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "In the blind swine mate, where are the two rooks?",
+   "options": [
+    "On the first rank",
+    "On the 7th rank",
+    "On the a-file",
+    "Defending their king"
+   ],
+   "answer": 1
+  }
+ ]
+}

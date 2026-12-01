@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "The rule of +2: to break through or mate, you usually need two more attacking pieces than the defender has defending pieces near the king.",
+  "Count attackers vs defenders before you sacrifice. A sacrifice is justified if you still have the piece majority around the king afterwards.",
+  "Pushing pawns on the side where you're being attacked (like …g5) often helps the attacker: it opens lines and can invite a sacrifice like Nxg5.",
+  "After a sacrifice, keep forcing: look for checks and the most forcing moves. In the example Bxf6 and Qg5+ broke the king's cover.",
+  "Defender's tip: if you're outnumbered (4 attackers vs 0 defenders), trade attacking pieces (e.g. swap off the light-squared bishop) instead of playing slow moves.",
+  "Pawn levers like f4-f5 or h4-h5 add attackers when pieces alone aren't enough."
+ ],
+ "keyIdea": "Attack when you have two more pieces near the king than the defender; defend by trading attackers.",
+ "exam": [
+  {
+   "q": "What is the rule of +2?",
+   "options": [
+    "You need two more attacking pieces than there are defenders",
+    "Always attack with two pawns",
+    "Castle within two moves",
+    "Sacrifice two pieces"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why was …g5 a mistake in the first example?",
+   "options": [
+    "It pushed pawns on the side being attacked and allowed a sacrifice",
+    "It lost the queen",
+    "It was illegal",
+    "It allowed stalemate"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "After a sacrifice, what should the attacker look for?",
+   "options": [
+    "Checks and the most forcing moves",
+    "Quiet consolidation",
+    "A queen trade",
+    "A draw"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What should the defender do when badly outnumbered around the king?",
+   "options": [
+    "Trade off attacking pieces",
+    "Push more pawns",
+    "Move the queen away",
+    "Ignore it"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "When is a sacrifice justified, according to the video?",
+   "options": [
+    "When you still have the piece majority around the king afterwards",
+    "Whenever it gives check",
+    "Only in the endgame",
+    "Never"
+   ],
+   "answer": 0
+  }
+ ]
+}

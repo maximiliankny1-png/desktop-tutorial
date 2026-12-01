@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "The Scotch: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4. White opens the centre immediately.",
+  "The most common amateur mistake is 4…Nxd4? 5.Qxd4: White's queen dominates the centre and Black's development lags.",
+  "After 5.Qxd4, …Nf6? allows e5, kicking the knight back to g8. …c5 chasing the queen also leads nowhere.",
+  "A trap after …d5: exd5+ and Bb5 can win decisive material against careless play.",
+  "Database stats: masters almost never play …Nxd4 (average rating of those who do: about 1500), while …Bc5 and …Nf6 are the strong replies.",
+  "The video then shows the main line plans (rapid development and central control) against the better replies."
+ ],
+ "keyIdea": "Open the centre with d4; if Black trades on d4, your queen rules the board.",
+ "exam": [
+  {
+   "q": "Which move starts the Scotch Game after 1.e4 e5 2.Nf3 Nc6?",
+   "options": [
+    "3.d4",
+    "3.Bb5",
+    "3.Bc4",
+    "3.Nc3"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the most common amateur mistake according to the video?",
+   "options": [
+    "4…Nxd4, letting the queen recapture centrally",
+    "4…Bc5",
+    "4…Nf6",
+    "4…Qh4"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "After 5.Qxd4 Nf6, what does White play?",
+   "options": [
+    "e5, kicking the knight",
+    "Qa4",
+    "Bg5",
+    "Nc3"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did the database statistics show?",
+   "options": [
+    "Masters almost never play …Nxd4; it's popular around 1500",
+    "Everyone plays …Nxd4",
+    "White always loses",
+    "The Scotch is unplayable"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which replies are stronger for Black?",
+   "options": [
+    "…Bc5 or …Nf6",
+    "…Nxd4",
+    "…f6",
+    "…Ke7"
+   ],
+   "answer": 0
+  }
+ ]
+}

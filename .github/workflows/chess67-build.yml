@@ -1,9 +1,17 @@
 name: chess67-build
 
+# Windows + Linux build on every chess67-v* tag. macOS only when started by hand
+# (Actions > chess67-build > Run workflow > macos: true): macOS runners are scarce
+# and cost 10x the minutes on a private repo.
 on:
-  workflow_dispatch:
   push:
     tags: ["chess67-v*"]
+  workflow_dispatch:
+    inputs:
+      macos:
+        description: "Also build the macOS .dmg"
+        type: boolean
+        default: false
 
 jobs:
   build:
@@ -14,9 +22,6 @@ jobs:
           - platform: windows-latest
             bundles: nsis
             args: ""
-          - platform: macos-latest
-            bundles: dmg
-            args: "--target universal-apple-darwin"
           - platform: ubuntu-22.04
             bundles: appimage,deb
             args: ""
@@ -25,13 +30,11 @@ jobs:
       run:
         working-directory: chess67
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
       - name: Linux dependencies
         if: matrix.platform == 'ubuntu-22.04'
         run: |
@@ -39,14 +42,34 @@ jobs:
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
       - run: npm ci
       - run: npx tauri build ${{ matrix.args }} --bundles ${{ matrix.bundles }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: chess67-${{ matrix.platform }}
           path: |
             chess67/src-tauri/target/**/release/bundle/**/*.exe
-            chess67/src-tauri/target/**/release/bundle/**/*.dmg
             chess67/src-tauri/target/**/release/bundle/**/*.AppImage
             chess67/src-tauri/target/**/release/bundle/**/*.deb
+
+  macos:
+    if: github.event_name == 'workflow_dispatch' && inputs.macos
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: chess67
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      - run: npm ci
+      - run: npx tauri build --target universal-apple-darwin --bundles dmg
+      - uses: actions/upload-artifact@v7
+        with:
+          name: chess67-macos
+          path: chess67/src-tauri/target/**/release/bundle/**/*.dmg
 
   release:
     needs: build
@@ -55,19 +78,19 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           path: artifacts
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           name: Chess 67 ${{ github.ref_name }}
           body: |
-            Chess 67 for Windows (.exe), macOS (.dmg), Linux (.AppImage/.deb) and Android (.apk).
-            Unsigned apps: Windows "More info > Run anyway", macOS right-click > Open, Android "Install unknown apps".
+            Chess 67 for Windows (.exe), Linux (.AppImage / .deb) and Android (.apk).
+            macOS: run the chess67-build workflow by hand with "macos" ticked.
+            Unsigned apps: Windows "More info > Run anyway", Android "Install unknown apps".
           files: |
             artifacts/**/*.exe
-            artifacts/**/*.dmg
             artifacts/**/*.AppImage
             artifacts/**/*.deb
             chess67/dist/Chess67.apk

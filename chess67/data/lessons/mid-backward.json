@@ -1,0 +1,80 @@
+{
+ "id": "mid-backward",
+ "title": "Beating the backward pawn",
+ "video": {
+  "id": "D6uNg6NamOw",
+  "title": "How to Beat Backward Pawns | Chess Middlegame Strategy Explained",
+  "author": "Master your Chess with Coach B.",
+  "minutes": 8
+ },
+ "summary": [
+  "A backward pawn can't advance with the support of a friendly pawn: if it moves forward it gets captured, so it becomes a target.",
+  "It's a real weakness when it sits on an open file (like d6 in many Sicilians). The square in front of it is a 'hole'.",
+  "Rules against a backward pawn: trade minor pieces, blockade the square in front of it, and usually keep the queens on.",
+  "Pile up attackers on it; tactics like Rxe5 or a timely pawn push (e5) often win it.",
+  "Keep the pawn backward: if you occupy the hole with a knight, recapture with a piece, not a pawn, or the weakness disappears.",
+  "As the defender, avoid getting a backward pawn (recapture with the b-pawn, not the rook) or break free by trading off the pawn that holds it back (...f5)."
+ ],
+ "keyIdea": "Fix it, blockade it, attack it, and recapture on the hole with a piece.",
+ "practice": {
+  "type": "game",
+  "fen": "rn1q1rk1/1p2bppp/p2pbn2/4p3/4P3/1NN1B3/PPP1BPPP/R2Q1RK1 w - - 6 10",
+  "line": "1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be2 e5 7. Nb3 Be7 8. O-O O-O 9. Be3 Be6",
+  "side": "w",
+  "elo": 1500,
+  "coach": "backward",
+  "goal": "Black's d6 pawn is backward and d5 is a hole. Fight for d5 (Stockfish likes Nd5) and pressure d6."
+ },
+ "exam": [
+  {
+   "q": "What makes a pawn 'backward'?",
+   "options": [
+    "It has moved backwards",
+    "It can't advance with the support of a friendly pawn",
+    "It's on the back rank",
+    "It's doubled"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "When is a backward pawn an especially big weakness?",
+   "options": [
+    "When it's on an open file",
+    "When the queens are traded",
+    "When it's on the a-file",
+    "Never"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which is one of the rules for playing against a backward pawn?",
+   "options": [
+    "Trade the queens immediately",
+    "Trade minor pieces and place a piece in front of the pawn",
+    "Attack on the other wing only",
+    "Push your own pawns"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "If you put a knight on the hole and it's captured, how should you recapture?",
+   "options": [
+    "With a pawn",
+    "With a piece, so the pawn stays backward",
+    "Don't recapture",
+    "With the king"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How can the defender avoid a backward pawn in the video's example?",
+   "options": [
+    "Recapture with the b-pawn instead of the rook",
+    "Castle queenside",
+    "Trade queens",
+    "Push the h-pawn"
+   ],
+   "answer": 0
+  }
+ ]
+}

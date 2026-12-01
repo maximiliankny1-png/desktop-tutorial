@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "A weakness is a piece or pawn that can be attacked, or a set of squares that are unguarded or guarded only by the king or queen.",
+  "Example: h6! against a castled king. Taking weakens the dark squares (and you're the side with the dark-squared bishop), while ignoring it lets you build a mating attack.",
+  "Pawns all on one colour weaken the squares of the other colour. Spot this and aim your pieces (like a knight on e5) at those squares.",
+  "Trading the defender of a colour complex (e.g. the fianchettoed bishop) leaves those squares permanently weak.",
+  "Dominating one colour complex lets you attack pawns and the king, or switch to the other colour when the defence overloads.",
+  "The king itself is a weakness only if there's a concrete way to attack it, e.g. stuck on an open file."
+ ],
+ "keyIdea": "Find squares only the king or queen defends, and aim your pieces at that colour complex.",
+ "exam": [
+  {
+   "q": "How does the video define a weakness?",
+   "options": [
+    "Something attackable, or squares guarded by nothing (or only the king or queen)",
+    "Any pawn on the 2nd rank",
+    "A piece that has moved twice",
+    "A doubled rook"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why was h6 strong in the first example?",
+   "options": [
+    "Taking it weakens the dark squares, and only White had a dark-squared bishop",
+    "It promoted",
+    "It won a rook",
+    "It forced stalemate"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "If a player has many pawns on light squares, which squares become weak?",
+   "options": [
+    "The dark squares",
+    "The light squares",
+    "Only the corners",
+    "None"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "When is the king a weakness?",
+   "options": [
+    "When there's a concrete way to attack it",
+    "Always",
+    "Never",
+    "Only after castling"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What happens when the defence is overloaded on one colour complex?",
+   "options": [
+    "Weaknesses on the other colour can appear",
+    "The game is drawn",
+    "Nothing changes",
+    "You must trade queens"
+   ],
+   "answer": 0
+  }
+ ]
+}

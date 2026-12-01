@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "Judge a bishop by two things: are its own pawns blocking it, and does it have targets (enemy pawns on its colour)?",
+  "Good bishop: its pawns are on the opposite colour, so it moves freely and attacks enemy pawns that stand on its colour.",
+  "Bad bishop: blocked in by its own pawns on its colour, with no targets. The enemy king can sit safely on the other colour.",
+  "Not every position has one good and one bad bishop. Evaluate each side separately.",
+  "Practical rule: trade your bad bishop for the opponent's good bishop. In the example, …Bg4 offers exactly that trade.",
+  "Put your pawns on the opposite colour of your bishop so it stays active."
+ ],
+ "keyIdea": "A bishop is bad when its own pawns block it: trade it, or move the pawns off its colour.",
+ "exam": [
+  {
+   "q": "What makes a bishop 'good'?",
+   "options": [
+    "It isn't blocked by its own pawns and has targets",
+    "It's on the long diagonal",
+    "It has been developed first",
+    "It's protected by a pawn"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What makes a bishop 'bad'?",
+   "options": [
+    "It's blocked in by its own pawns on its colour",
+    "It's attacked by a knight",
+    "It's on the edge",
+    "It's pinned"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What practical move did the video recommend for Black's bad bishop?",
+   "options": [
+    "…Bg4, offering to trade it for White's good bishop",
+    "…Bf8, hiding it",
+    "…a5",
+    "Resign"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where should your pawns go relative to your bishop?",
+   "options": [
+    "On the opposite colour",
+    "On the same colour",
+    "On the edge",
+    "It doesn't matter"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Does every position have one good and one bad bishop?",
+   "options": [
+    "No, evaluate each side separately",
+    "Yes, always",
+    "Only in endgames",
+    "Only after castling"
+   ],
+   "answer": 0
+  }
+ ]
+}

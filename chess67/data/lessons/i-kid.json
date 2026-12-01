@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "The King's Indian setup is a system you can play with both colours: knight to f3/f6, fianchetto (g3/…g6, Bg2/…Bg7), castle and play d3/…d6.",
+  "d3 (…d6) holds back the opponent's e-pawn so your setup can't be pushed around.",
+  "Finish development: commit the other bishop (to g5 or via b3/b2), then prepare one central pawn push: e4 (…e5) or c4 (…c5), but not both, or you'll block your pieces in.",
+  "The typical plan is a kingside attack: retreat the knight (to e1/h4, or e8/h5 for Black) so the f-pawn can advance (f4/…f5).",
+  "Expanding on the queenside is also a reasonable plan.",
+  "As Black against 1.e4, move the pawn first (…d6), since playing …Nf6 first leads to the Alekhine instead. Then …Nf6, …g6, …Bg7, …O-O and the same plans."
+ ],
+ "keyIdea": "Knight, fianchetto, castle, d-pawn one step; then one central break and an f-pawn attack.",
+ "exam": [
+  {
+   "q": "Which colours can play the King's Indian setup, per the video?",
+   "options": [
+    "Both White and Black",
+    "Only Black",
+    "Only White",
+    "Only against 1.e4"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the fianchetto in this setup?",
+   "options": [
+    "g3/…g6 with the bishop on g2/g7",
+    "Bishop to b5",
+    "Queen to a4",
+    "Rook to the 3rd rank"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why push only one of the e- and c-pawns in the centre?",
+   "options": [
+    "Pushing both blocks in your pieces",
+    "It's illegal",
+    "It loses a pawn",
+    "It prevents castling"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why retreat the knight in the kingside-attack plan?",
+   "options": [
+    "To free the f-pawn to advance",
+    "To trade it",
+    "To defend the queen",
+    "To stop a check"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "As Black against 1.e4, what should you play first?",
+   "options": [
+    "The pawn (…d6), not the knight",
+    "…Nf6 immediately",
+    "…c5",
+    "…e5"
+   ],
+   "answer": 0
+  }
+ ]
+}

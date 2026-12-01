@@ -1,0 +1,79 @@
+{
+ "id": "end-opposition",
+ "title": "Opposition and key squares",
+ "video": {
+  "id": "WTUtqOAtVfM",
+  "title": "Opposition in Pawn Endgames | Chess Endgame Basics #4",
+  "author": "GM Huschenbeth",
+  "minutes": 13
+ },
+ "summary": [
+  "Opposition: the two kings face each other with one square between them. The side that just moved into it 'has the opposition' and the other king must give way.",
+  "With K+P vs K, the defender draws by keeping his king in front of the pawn. Often the right move is a king move, not a pawn push.",
+  "Key squares: if your king reaches one of the three squares two ranks in front of your pawn (e.g. d6/e6/f6 for an e4/e5 pawn), you win, whoever has the opposition.",
+  "Distant opposition: kings on the same file with three (or five) squares between them. Sometimes it's the only drawing move (...Kd8!).",
+  "The farther your king is in front of the pawn, the better: the pawn then gives you a spare waiting move to regain the opposition.",
+  "Knight pawns: be careful of stalemate tricks. Rook pawns: the key squares are b7/b8 (a-pawn) or g7/g8 (h-pawn), and the defender often draws."
+ ],
+ "keyIdea": "King before pawn: take the opposition and head for the key squares.",
+ "practice": {
+  "type": "game",
+  "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+  "side": "w",
+  "elo": 3000,
+  "coach": "endgame",
+  "goal": "Your king is on a key square. Win against perfect defence: use the opposition and don't push too early."
+ },
+ "exam": [
+  {
+   "q": "Who 'has the opposition' when the kings face each other?",
+   "options": [
+    "The side to move",
+    "The side that just moved into it (the other side must move)",
+    "Always White",
+    "The side with more pawns"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "In the first example, what was White's only winning move?",
+   "options": [
+    "Pushing the pawn",
+    "Placing the king on e5 (a king move)",
+    "Resigning",
+    "A rook move"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What are key squares?",
+   "options": [
+    "Squares that, once your king reaches them, win the pawn ending",
+    "Corner squares",
+    "Squares the pawn promotes on",
+    "Squares attacked by the enemy king"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is distant opposition?",
+   "options": [
+    "Kings on the same file with three squares between them",
+    "Kings on opposite corners",
+    "A rook defending from far away",
+    "A pawn on the 7th rank"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "For an a-pawn, which are the key squares?",
+   "options": [
+    "b7 and b8",
+    "a7 and a8",
+    "c6 and d6",
+    "h7 and h8"
+   ],
+   "answer": 0
+  }
+ ]
+}

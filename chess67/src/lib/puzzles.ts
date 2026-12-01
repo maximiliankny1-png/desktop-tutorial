@@ -96,6 +96,15 @@ export function pickPuzzle(target: number, opts: { theme?: number | null; exclud
   return any.length ? any[Math.floor(Math.random() * any.length)] : null;
 }
 
+/** One puzzle per calendar day, the same for everyone (1300-1900, at least two moves to find). */
+export function dailyPuzzle(day: string): Puzzle | null {
+  if (!puzzles) return null;
+  const pool = puzzles.filter((p) => p.rating >= 1300 && p.rating <= 1900 && p.moves.length >= 4);
+  let h = 2166136261;
+  for (const ch of day) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  return pool[h % pool.length] ?? null;
+}
+
 /** Elo-style update for the user's puzzle rating. */
 export function updatedRating(user: number, puzzle: number, solved: boolean, games: number): number {
   const k = games < 20 ? 40 : games < 60 ? 28 : 18;

@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "Two rooks can mate a lone king in about seven moves with the ladder (or 'rook roller'): no king help needed.",
+  "One rook cuts off a rank; the other rook gives check on the next rank. The king has to step back.",
+  "The rooks take turns, climbing like a staircase, each one cutting off a rank, until the king is on the edge.",
+  "On the back rank the next rook check is checkmate, because the other rook covers the escape rank.",
+  "If the king comes close to attack a rook, just slide that rook far away along the same rank; it still controls the whole rank.",
+  "The same works with files instead of ranks, and with queen + rook."
+ ],
+ "keyIdea": "Rooks take turns checking on the next rank, climbing like a ladder until mate.",
+ "exam": [
+  {
+   "q": "Does the ladder mate need the attacking king's help?",
+   "options": [
+    "No, the two rooks do it alone",
+    "Yes, always",
+    "Only in the corner",
+    "Only with a pawn"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does each rook do in the ladder?",
+   "options": [
+    "Cuts off one rank at a time",
+    "Attacks pawns",
+    "Stays on the back rank",
+    "Protects the other rook"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What if the enemy king attacks one of your rooks?",
+   "options": [
+    "Slide the rook far away along the same rank",
+    "Give up the rook",
+    "Trade rooks",
+    "Move your king"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where is the king checkmated?",
+   "options": [
+    "On the edge of the board",
+    "In the centre",
+    "Next to your rooks",
+    "Anywhere"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Roughly how many moves does the ladder take?",
+   "options": [
+    "About seven",
+    "About 50",
+    "Exactly 2",
+    "About 30"
+   ],
+   "answer": 0
+  }
+ ]
+}

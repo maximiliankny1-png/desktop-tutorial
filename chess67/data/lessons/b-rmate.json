@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "King + rook vs king is a forced win, but only on the edge of the board, and only with your king's help.",
+  "The rook builds a 'box' the enemy king can't leave. Your goal is to keep making the box smaller.",
+  "First bring your king up so it defends the rook.",
+  "If a rook move shrinks the box safely, play it; if no rook move works (it would hang the rook or let the king out), make a king move instead.",
+  "Push the king to the edge, then deliver mate with the rook along the edge while your king covers the escape squares.",
+  "Watch out for stalemate when the box is very small: always leave the enemy king a legal move until the mating check."
+ ],
+ "keyIdea": "Shrink the box with the rook; when you can't, move your king.",
+ "exam": [
+  {
+   "q": "Where must the enemy king be to checkmate with king and rook?",
+   "options": [
+    "On the edge of the board",
+    "In the centre",
+    "Next to its pawns",
+    "Anywhere"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Can you mate with the rook alone, without your king?",
+   "options": [
+    "No, the king must help",
+    "Yes, always",
+    "Only in the corner",
+    "Only with a check"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does the rook create in this technique?",
+   "options": [
+    "A box the king can't leave",
+    "A fork",
+    "A pin",
+    "A fortress"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "If no rook move makes the box smaller, what do you do?",
+   "options": [
+    "Make a king move",
+    "Give a random check",
+    "Offer a draw",
+    "Move the rook back"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What danger must you avoid when the box is tiny?",
+   "options": [
+    "Stalemate",
+    "Losing on time",
+    "Promotion",
+    "Castling"
+   ],
+   "answer": 0
+  }
+ ]
+}

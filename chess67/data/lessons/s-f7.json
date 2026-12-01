@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "f7 (f2 for White) is the most vulnerable square early in the game: only the king defends it, and it's the doorway to the king.",
+  "Scandinavian pattern: when Black pins with …Bg4, Nxe5!? (or Bxf7+ first) can offer the queen. If …Bxd1, Bxf7+ and a knight move delivers mate (the Legal-style idea).",
+  "Whenever …Bg4 (or Bg5) appears in a game, check Nxe5 / Bxf7+ tactics. They work in many openings.",
+  "Scotch Gambit: after Ng5 and …h6?!, the sacrifice Nxf7! Kxf7 Bc4+ drags the king out. …Ke8? loses to Qh5+ and a hunt.",
+  "Other openings in the video show the same theme: pieces gang up on f7/f2 with a bishop on c4, a knight on g5 and the queen on h5/f3.",
+  "When you sacrifice on f7, follow up with checks so the exposed king never gets time to hide."
+ ],
+ "keyIdea": "Count attackers on f7 in every opening: bishop c4, knight g5 and queen h5 often crash through.",
+ "exam": [
+  {
+   "q": "Why is f7 weak early in the game?",
+   "options": [
+    "Only the king defends it",
+    "It is attacked by the queen",
+    "It is on the edge",
+    "It can't be defended"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which black move often allows the Nxe5 / Bxf7+ tactics?",
+   "options": [
+    "…Bg4 pinning the knight",
+    "…a6",
+    "…O-O",
+    "…c5"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In the Scotch Gambit trap, what follows Nxf7 Kxf7?",
+   "options": [
+    "Bc4+ checking the exposed king",
+    "Retreating the bishop",
+    "Castling",
+    "Trading queens"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which king move loses quickly after Bc4+ in that line?",
+   "options": [
+    "…Ke8, allowing Qh5+",
+    "…Kg6",
+    "…Kf8",
+    "…Ke7"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which pieces typically gang up on f7?",
+   "options": [
+    "Bishop on c4, knight on g5 and queen on h5",
+    "Two rooks on the a-file",
+    "Only pawns",
+    "The king and a rook"
+   ],
+   "answer": 0
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "An outside passed pawn is a pawn far away from the other pawns (often on the edge). It's a huge endgame asset even if it isn't advanced.",
+  "The idea: the enemy king must run over to stop it. While it's busy, your king walks into the centre and eats the other pawns.",
+  "In the example, White's h-pawn decoyed the black king to the h-file; White's king then took the e-pawn and created connected passers that promoted first.",
+  "Even if the opponent is a tempo ahead, the outside pawn usually wins the race, because their king ends up too far away.",
+  "You need targets on the other side: there must be pawns your king can win while their king chases the outside pawn.",
+  "Sometimes you create an outside passer with a pawn sacrifice (like f5!), but calculate concretely: one wrong king move can throw the win away."
+ ],
+ "keyIdea": "Use the far-away pawn as a decoy, then win the pawns your opponent left behind.",
+ "exam": [
+  {
+   "q": "What is an outside passed pawn?",
+   "options": [
+    "A passed pawn far away from the other pawns, often on the edge",
+    "A pawn on the 7th rank",
+    "A doubled pawn",
+    "A pawn that can't move"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why is it so strong?",
+   "options": [
+    "It drags the enemy king away so your king can take other pawns",
+    "It promotes immediately",
+    "It protects your king",
+    "It can't be captured"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What must exist for the plan to work?",
+   "options": [
+    "Targets (pawns) on the other side for your king",
+    "Rooks on the board",
+    "Both queens",
+    "Opposite-coloured bishops"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In the second example, how did White create an outside passer?",
+   "options": [
+    "With a pawn sacrifice (f5)",
+    "By promoting",
+    "By trading rooks",
+    "By castling"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What warning does the video give?",
+   "options": [
+    "Calculate concretely: the wrong king move can lose",
+    "Never push the outside pawn",
+    "Always trade into a queen ending",
+    "Avoid pawn endgames"
+   ],
+   "answer": 0
+  }
+ ]
+}

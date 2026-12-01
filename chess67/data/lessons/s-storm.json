@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "Pawn storms happen mostly with opposite-side castling: each side throws pawns at the other king.",
+  "The real point of a pawn storm is not to win material but to trade pawns and open files for the rooks behind them.",
+  "One pawn alone rarely opens a file: if a lone pawn reaches h6, the defender answers …g6 and the files stay closed.",
+  "Defending: when a single pawn arrives (e.g. on g5 or h5), usually push past it rather than capture. Capturing opens the file for the attacking rook.",
+  "The attacker needs several pawns (h- and g-pawns together) to force open lines.",
+  "Speed matters: in opposite-side castling the side whose storm arrives first usually wins, so don't waste tempi."
+ ],
+ "keyIdea": "Storm to open files for your rooks; when defending, don't open them yourself.",
+ "exam": [
+  {
+   "q": "When do pawn storms usually happen?",
+   "options": [
+    "With opposite-side castling",
+    "Only in endgames",
+    "Only in the opening",
+    "When both kings are in the centre"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the main point of a pawn storm?",
+   "options": [
+    "To trade pawns and open files for the rooks",
+    "To win pawns",
+    "To promote quickly",
+    "To force a draw"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why does a single advanced pawn usually not work?",
+   "options": [
+    "The defender can keep files closed (e.g. …g6 against h6)",
+    "It's illegal",
+    "It always gets captured",
+    "It blocks your own queen"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How should the defender usually react to a lone pawn arriving?",
+   "options": [
+    "Push past it instead of capturing",
+    "Always capture it",
+    "Move the king away",
+    "Resign"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why can capturing the storming pawn be bad?",
+   "options": [
+    "It opens the file for the attacker's rook",
+    "It loses a tempo",
+    "It's illegal",
+    "It wins material"
+   ],
+   "answer": 0
+  }
+ ]
+}

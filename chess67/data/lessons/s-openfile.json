@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "Rooks belong on open files (no pawns), semi-open files (only the enemy pawn) or files that are about to open.",
+  "Once you control a file, invade: the 7th and 8th ranks are where rooks do the most damage.",
+  "Example (1000-rated game): Rfc1, then Rc7 hitting several targets, then the second rook to the 7th. Two connected rooks there capture everything protected only once and often mate.",
+  "The side that failed to activate its rooks lost, purely because of rook activity.",
+  "When a position seems stuck (good knight vs bad bishop, but no breakthrough), bring the passive rook into the game first. In the grandmaster example …Qf8 and …Ra8 seized the a-file.",
+  "Watch for tactics that stop the opponent invading your position (like the discovered attack …Nf3)."
+ ],
+ "keyIdea": "Open file first, then the 7th rank: active rooks win games.",
+ "exam": [
+  {
+   "q": "Where do rooks belong?",
+   "options": [
+    "On open or semi-open files",
+    "Behind their own pawns",
+    "In the corner",
+    "On the 2nd rank"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "After controlling a file, where should the rook go?",
+   "options": [
+    "Invade, usually on the 7th or 8th rank",
+    "Back to the first rank",
+    "In front of its own pawns",
+    "Next to the king"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What are two rooks on the 7th rank good at?",
+   "options": [
+    "Capturing pawns protected only once and creating mating threats",
+    "Defending their own king",
+    "Blocking passed pawns",
+    "Nothing"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In the grandmaster example, how did Black activate the rook?",
+   "options": [
+    "…Qf8 and then …Ra8 on the a-file",
+    "…Rh8",
+    "Castling",
+    "…Rb1"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is a semi-open file?",
+   "options": [
+    "A file where only one player has a pawn",
+    "A file with no pawns",
+    "A diagonal",
+    "The 7th rank"
+   ],
+   "answer": 0
+  }
+ ]
+}

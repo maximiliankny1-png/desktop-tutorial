@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "The Tarrasch rule: put your rook behind passed pawns, both your own and your opponent's.",
+  "Behind your own passer, the rook supports it as it advances; behind the enemy's, it keeps attacking it and stops it promoting.",
+  "Combine it with the trading rule: when you're a pawn down, trade pawns; when you're a pawn up, trade pieces, not pawns. Positions like 4 vs 3 become winning once you create a passer.",
+  "Alekhine–Capablanca example: the active Rd4 (staying on the 4th rank) beats the passive Rd1. It cuts off the enemy king and lets your own king advance.",
+  "A rook stuck in front of a pawn (like a rook 'stuck on the 6th floor') is passive. The rook behind the pawn becomes more active as the pawn advances.",
+  "Forgetting this rule is a common way to throw away won rook endgames."
+ ],
+ "keyIdea": "Rooks belong behind passed pawns: yours and theirs.",
+ "exam": [
+  {
+   "q": "What does the Tarrasch rule say?",
+   "options": [
+    "Put your rook behind passed pawns, yours or your opponent's",
+    "Put your rook in front of passed pawns",
+    "Keep your rook on the 1st rank",
+    "Trade rooks immediately"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "If you're a pawn down in a rook endgame, what should you trade?",
+   "options": [
+    "Pawns",
+    "Rooks",
+    "Nothing",
+    "Your king"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "If you're a pawn up, what should you trade?",
+   "options": [
+    "Pieces, not pawns",
+    "Pawns",
+    "Nothing",
+    "All pieces and pawns"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In the Alekhine–Capablanca example, which rook move was best?",
+   "options": [
+    "Rd4, staying active on the 4th rank",
+    "Rd1",
+    "Ra1",
+    "Rh8"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why is a rook in front of a passed pawn usually worse?",
+   "options": [
+    "It becomes passive and loses activity",
+    "It can be captured by the pawn",
+    "It's illegal",
+    "It blocks the king"
+   ],
+   "answer": 0
+  }
+ ]
+}

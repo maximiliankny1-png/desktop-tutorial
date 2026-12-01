@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "Richard Réti's 1921 study (White Kh8, Pc6; Black Ka6, Ph5): White looks hopelessly lost but draws.",
+  "The white king can't catch the h-pawn and can't reach its own pawn in time, or so it seems.",
+  "The secret is king geometry: moving diagonally, the king makes progress in two directions at once.",
+  "1.Kg7! heads towards both pawns. After …h4 2.Kf6! threatens to catch the h-pawn; after …h3 3.Ke7 (or Ke6) the king arrives to support c6, and both sides queen: a draw.",
+  "If Black takes on c6 instead, the king steps into the square of the h-pawn (Kf4) and catches it.",
+  "It's a double attack by the king: two threats at once. Look for diagonal king walks in your own endgames."
+ ],
+ "keyIdea": "A king walking diagonally chases two goals at once: catch their pawn or support yours.",
+ "exam": [
+  {
+   "q": "Who composed the famous study in the video?",
+   "options": [
+    "Richard Réti",
+    "Paul Morphy",
+    "Mikhail Tal",
+    "Magnus Carlsen"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is White's first move?",
+   "options": [
+    "Kg7",
+    "c7",
+    "Kh7",
+    "Kg8"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why does the diagonal king move work?",
+   "options": [
+    "It approaches both pawns at once",
+    "It gives check",
+    "It traps the black king",
+    "It promotes the c-pawn"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the final result of the study?",
+   "options": [
+    "A draw",
+    "White wins",
+    "Black wins",
+    "Stalemate on move 2"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which fundamental tactic does the king's play illustrate?",
+   "options": [
+    "The double attack (two threats at once)",
+    "The pin",
+    "The skewer",
+    "The discovered check"
+   ],
+   "answer": 0
+  }
+ ]
+}

@@ -3,6 +3,7 @@ import { Chess } from "chess.js";
 import Board, { type Arrow } from "./Board.tsx";
 import { createStore } from "../lib/store.ts";
 import { playSound, soundForMove } from "../lib/sound.ts";
+import { addXp, progressStore, XP } from "../lib/progress.ts";
 
 type Line = [eco: string, name: string, pgn: string];
 
@@ -166,7 +167,12 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
       }));
     } else {
       const grade: 0 | 1 | 2 = mistakes === 0 ? 2 : mistakes === 1 ? 1 : 0;
+      const firstTime = (trainerStore.get().cards[current.line[2]]?.reps ?? 0) === 0;
       trainerStore.set((s) => ({ cards: { ...s.cards, [current.line[2]]: schedule(s.cards[current.line[2]], grade) } }));
+      if (grade > 0) {
+        if (firstTime) progressStore.set((s) => ({ openingsLearned: s.openingsLearned + 1 }));
+        addXp("opening", XP.opening, true);
+      }
       playSound(grade === 2 ? "correct" : "wrong");
     }
     setMode("done");

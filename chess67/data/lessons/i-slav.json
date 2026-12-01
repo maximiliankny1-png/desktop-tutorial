@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "The Slav: the …d5 + …c6 setup against 1.d4 and 2.c4 (the same structure as the Caro-Kann against 1.e4).",
+  "Main position: 3.Nf3 Nf6 4.Nc3. Black chooses between the Open Slav (…dxc4 and natural development), the Semi-Slav (…e6 'triangle'), the Chebanenko (…a6 and …b5) and the Schlechter (…g6).",
+  "In the Open Slav White usually plays a4 to stop …b5. The e4 Geller gambit is another try to know.",
+  "Semi-Slav plan: …Nbd7, develop the bishop to d6 or e7, then …b6 and …Bb7. Very solid, though a strong White player will break with e4 at the right moment.",
+  "Recapture on d5 with the e-pawn when it opens your light-squared bishop.",
+  "You can reach Slav setups against almost anything except 1.e4 (where it becomes the Caro-Kann)."
+ ],
+ "keyIdea": "…d5 and …c6: a sturdy centre, then pick the Open Slav or the Semi-Slav plan.",
+ "exam": [
+  {
+   "q": "Which pawn moves define the Slav?",
+   "options": [
+    "…d5 and …c6",
+    "…e6 and …d5",
+    "…g6 and …d6",
+    "…c5 and …d5"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the Semi-Slav setup?",
+   "options": [
+    "Adding …e6 for a triangle of pawns",
+    "Taking on c4 and holding it with …b5",
+    "Fianchettoing with …g6",
+    "Playing …e5 early"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why does White often play a4 in the Open Slav?",
+   "options": [
+    "To stop …b5 holding the c4 pawn",
+    "To attack the king",
+    "To trap the queen",
+    "To prepare castling"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the main drawback of the solid Semi-Slav setup mentioned?",
+   "options": [
+    "A good White player breaks with e4 at the right moment",
+    "It loses a piece",
+    "It can't castle",
+    "It's illegal against 1.d4"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does the …d5/…c6 setup become against 1.e4?",
+   "options": [
+    "The Caro-Kann",
+    "The French",
+    "The Sicilian",
+    "The Pirc"
+   ],
+   "answer": 0
+  }
+ ]
+}

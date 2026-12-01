@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "A fortress is a position where the stronger side, despite a big material or positional advantage, can't make progress. It's the main drawing method in opposite-coloured bishop endings.",
+  "In the example Black is two pawns up with 4 vs 1 on the kingside, yet White draws.",
+  "Key observation: most of Black's pawns stand on the colour of Black's own bishop (dark squares). Only the e6 pawn was on a light square.",
+  "White sacrifices the c5 pawn at once to force …e5, so every black pawn is on a dark square.",
+  "Then White blockades on the light squares: the bishop on the h3-c8 diagonal (e.g. e6), the king on e4. The squares f5 and g4 are controlled twice, so the pawns can't advance.",
+  "The defender just shuffles the bishop along the diagonal. Black's bishop can't help because it controls the other colour."
+ ],
+ "keyIdea": "Blockade the squares of your bishop's colour: if their pawns can't advance, extra material doesn't matter.",
+ "exam": [
+  {
+   "q": "What is a fortress?",
+   "options": [
+    "A position where the stronger side can't make progress despite an advantage",
+    "A castled king with all pawns unmoved",
+    "A rook on the 7th rank",
+    "A pawn chain"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which endings is the fortress the main drawing method in the video?",
+   "options": [
+    "Opposite-coloured bishop endgames",
+    "Queen endgames",
+    "Knight endgames",
+    "Pawn endgames"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why did White sacrifice the c5 pawn immediately?",
+   "options": [
+    "To force …e5 so all Black pawns stand on dark squares",
+    "To win the bishop",
+    "To promote faster",
+    "To trade bishops"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "On which colour does White set up the blockade?",
+   "options": [
+    "Light squares (the opposite colour of Black's bishop)",
+    "Dark squares",
+    "Both",
+    "Neither"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why can't Black's bishop help break the blockade?",
+   "options": [
+    "It controls the other colour",
+    "It is pinned",
+    "It was traded",
+    "It is trapped"
+   ],
+   "answer": 0
+  }
+ ]
+}

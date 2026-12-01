@@ -1,3 +1,4 @@
+import { registerPlugin } from "@capacitor/core";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App.tsx";
@@ -37,8 +38,14 @@ const cap = (window as unknown as { Capacitor?: { getPlatform?: () => string } }
 if (cap?.getPlatform?.() === "android") document.documentElement.classList.add("native-android");
 
 // App theme (dark / light)
+const isAndroid = cap?.getPlatform?.() === "android";
+const ThemeBars = registerPlugin<{ set(o: { light: boolean }): Promise<void> }>("ThemeBars");
 const applyTheme = () => {
-  document.documentElement.dataset.theme = settingsStore.get().appTheme === "light" ? "light" : "dark";
+  const dark = settingsStore.get().appTheme === "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#121417" : "#faf6ef");
+  // Android: match the status/nav bar icon colour to the theme (native ThemeBars plugin in MainActivity).
+  if (isAndroid) ThemeBars.set({ light: !dark }).catch(() => {});
 };
 applyTheme();
 settingsStore.subscribe(applyTheme);

@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "Pawns are the fence of the position: many pawns mean a closed game; trades open it up and change its character.",
+  "Every pawn move or trade changes the position: ask which files and diagonals it opens and for whom.",
+  "Pawns as spatial barriers: in Nepomniachtchi–Svidler (a Ruy Lopez), White's pawns restricted Black's knight until it was nearly trapped.",
+  "Use pawn moves to create escape squares (…a5 to free a6) and watch for pins that stop recaptures (b4 tricks).",
+  "Don't push lots of pawns early. If your opponent hasn't castled, look to break open the centre (as Giri did with a timely capture).",
+  "Examples from the Legends of Chess tournament show pawns used to gain space, open lines against the king, and fix weaknesses."
+ ],
+ "keyIdea": "Every pawn move changes the position: use pawns to restrict pieces and open lines at the right moment.",
+ "exam": [
+  {
+   "q": "How does the video describe pawns?",
+   "options": [
+    "The fence/barrier of the position",
+    "The weakest pieces with no role",
+    "Only defenders",
+    "Pieces you should trade first"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What happens when central pawns are traded?",
+   "options": [
+    "Files and diagonals open up and the position becomes more open",
+    "Nothing changes",
+    "The game is drawn",
+    "Kings become safe"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In Nepomniachtchi–Svidler, what did White's pawns do to Black's knight?",
+   "options": [
+    "Restricted it until it was almost trapped",
+    "Protected it",
+    "Promoted next to it",
+    "Nothing"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What should you do if your opponent hasn't castled yet?",
+   "options": [
+    "Look to break open the centre",
+    "Close the position",
+    "Push edge pawns",
+    "Trade queens"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which tournament were the examples taken from?",
+   "options": [
+    "The Legends of Chess",
+    "The Candidates",
+    "The Olympiad",
+    "Titled Tuesday"
+   ],
+   "answer": 0
+  }
+ ]
+}

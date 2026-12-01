@@ -1,0 +1,63 @@
+{
+ "summary": [
+  "A system to find the best move, used by strong players: ask two questions, then sort your candidate moves into two categories.",
+  "Question 1: what is the purpose of my opponent's last move? (What does it threaten or plan?)",
+  "Question 2: what is the drawback of that move? (What did it stop guarding?) In the first example c4 left the bishop on d4 undefended, which Nf3 exploited.",
+  "Dynamic candidates, in priority order: checks, captures, threats, pawn breaks.",
+  "Static candidates: improve your worst piece, or play prophylaxis (prevent the opponent's plan).",
+  "Karpov's example: he answered White's kingside attacking plan with a prophylactic central move, then improved a badly placed knight and went on to win."
+ ],
+ "keyIdea": "Ask 'why did they play that?' and 'what did it weaken?', then check dynamic moves before quiet improvements.",
+ "exam": [
+  {
+   "q": "What is the first question to ask about the opponent's last move?",
+   "options": [
+    "What is its purpose?",
+    "How long did they think?",
+    "Was it a pawn move?",
+    "Can I copy it?"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the second question?",
+   "options": [
+    "What is its drawback?",
+    "Is it a book move?",
+    "Did it give check?",
+    "Should I resign?"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which moves are 'dynamic' candidates?",
+   "options": [
+    "Checks, captures, threats and pawn breaks",
+    "King moves only",
+    "Retreats",
+    "Quiet rook moves"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which moves are 'static' candidates?",
+   "options": [
+    "Improving pieces and prophylaxis",
+    "Checks",
+    "Captures",
+    "Sacrifices"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Whose games illustrated prophylactic thinking in the video?",
+   "options": [
+    "Anatoly Karpov",
+    "Mikhail Tal",
+    "Paul Morphy",
+    "Bobby Fischer"
+   ],
+   "answer": 0
+  }
+ ]
+}

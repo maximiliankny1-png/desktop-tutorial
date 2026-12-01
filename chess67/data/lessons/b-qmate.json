@@ -1,0 +1,19 @@
+{
+ "summary": [
+  "Goal: drive the lone king into a corner. Pick a corner away from your own king so your king doesn't get in the way.",
+  "Put your queen a knight's jump away from the enemy king. This builds a 'box' the king can't leave.",
+  "Then simply copy the king: when it moves up, you move up; sideways, you move sideways. Always keep the knight's-jump distance. The box shrinks every move.",
+  "Stop once the king reaches the corner. Following it further now would be stalemate! Leave it two squares to shuffle between.",
+  "Bring your own king (keep it outside the box), ideally to the square diagonally opposite the corner.",
+  "Finish with the queen one square diagonally from the corner, protected by your king: checkmate.",
+  "With two queens you don't need your king: give checks and block lines with the queens, and the king is mated on any edge. Checking constantly also rules out stalemate."
+ ],
+ "keyIdea": "Queen a knight's jump away, shadow the king into a corner, stop, bring your king, mate.",
+ "exam": [
+  { "q": "Which corner should you aim for?", "options": ["The one closest to your king", "One far from your own king, so your king doesn't interfere", "Always a1", "The middle of the board"], "answer": 1 },
+  { "q": "Where should your queen be relative to the enemy king?", "options": ["Right next to it", "A knight's jump away", "On the opposite edge", "On the same diagonal"], "answer": 1 },
+  { "q": "What do you do once the enemy king touches the corner?", "options": ["Keep following it with the queen", "Stop following and bring your own king", "Trade queens", "Give a check"], "answer": 1 },
+  { "q": "What is the danger if you keep shadowing the king in the corner?", "options": ["Losing the queen", "Stalemate", "Threefold repetition", "Nothing"], "answer": 1 },
+  { "q": "With two queens, what is the simple safe method?", "options": ["Bring your king first", "Keep giving checks while blocking lines, so stalemate can't happen", "Trade one queen", "Push pawns"], "answer": 1 }
+ ]
+}
