@@ -1,0 +1,48 @@
+# Chess 67: build plan + review checklist
+
+What I check every time the project is pushed. Order = priority.
+
+## 1. App shell (small, downloadable)
+- [ ] **Tauri** (Rust + system webview), not Electron. Installer ~5-15 MB vs ~150 MB.
+- [ ] Builds: Windows `.msi/.exe`, macOS `.dmg`, Linux `.AppImage`. One GitHub Release with all three, so friends just download.
+- [ ] Works fully offline (engine, puzzles, analysis bundled).
+- [ ] App name "Chess 67", own icon, remembers window size + settings.
+- [ ] Unsigned-app note for friends: Windows "More info > Run anyway", macOS right-click > Open.
+
+## 2. Board
+- [ ] Rules via `chess.js` (castling through check, en passant, promotion picker, stalemate, threefold, 50-move, insufficient material).
+- [ ] Drag AND click-to-move, legal-move dots, last-move + check highlight, flip board, move sounds.
+- [ ] Themes: Green (#eeeed2/#769656), Grey (#e8e8e8/#9a9a9a), Black & White (#f0f0f0/#4a4a4a), Blue. Saved in settings.
+- [ ] Pieces: Chess 67 set in `chess67-review/pieces/` (12 SVGs, 45x45, ~0.5 KB each, original so no licence issue).
+- [ ] Move list (SAN), back/forward with arrow keys, PGN copy/export.
+
+## 3. Human bot (the important part)
+- [ ] **Maia** nets (Lc0 weights trained on real human games per rating: 1100-1900, ~3 MB each). It plays the move a human at that Elo plays, so mistakes are natural, not random blunders. Run via ONNX Runtime (or bundled `lc0`).
+- [ ] Sample from Maia's policy (low temperature) so it doesn't play the same game every time.
+- [ ] Elo slider. Below 1100: Maia-1100 with higher temperature. Above 1900: Stockfish `UCI_LimitStrength` + `UCI_Elo`.
+- [ ] Human-ish move delay (fast in openings/obvious recaptures, slower in complex spots).
+- [ ] Time controls (none / 10+0 / 5+3 / 3+2), resign, draw, takeback toggle.
+- [ ] RED FLAG to check: if the bot is just "Stockfish + random bad move", it's not what you asked for.
+
+## 4. Analysis (free "Game Review")
+- [ ] Stockfish 17 (native sidecar binary, or `stockfish.js` lite WASM ~7 MB). Multi-threaded if native.
+- [ ] Inputs: bot games auto-saved; paste PGN; **chess.com username import** via the free public API (`api.chess.com/pub/player/<user>/games/archives`, no login, no subscription).
+- [ ] Per move: eval, best move arrow, classification (Best / Excellent / Good / Inaccuracy / Mistake / Blunder) by win-% drop, not raw centipawns.
+- [ ] Accuracy % per side, eval bar, eval graph (click to jump), "show best line" and "try from here vs bot".
+- [ ] Depth setting (quick ~14 / deep ~22), progress bar, results cached so re-opening is instant.
+
+## 5. Puzzles
+- [ ] Lichess puzzle database (CC0). Ship a 20-50k subset (~3-6 MB), not the full 4M.
+- [ ] Your own puzzle rating (Glicko-style), puzzles picked near your rating.
+- [ ] Theme filter (fork, pin, mate in 2, endgame...), hint, show solution, retry failed.
+- [ ] Opponent's first move auto-plays; wrong move = fail, but let you continue.
+- [ ] Bonus: turn your own blunders from analysed games into puzzles.
+
+## 6. Data + polish
+- [ ] Local storage (SQLite or JSON in app data dir): games, analysis, puzzle history, rating, settings.
+- [ ] Stats page: rating over time, accuracy trend, most common mistake type.
+- [ ] No crash when engine is busy and you click fast / start a new game mid-analysis.
+- [ ] Size check: installer < 40 MB total (with engine + Maia + puzzles).
+
+## Review log
+- 2026-12-01: plan + piece set made. Project not pushed to GitHub yet, so nothing to review.
