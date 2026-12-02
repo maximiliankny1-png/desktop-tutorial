@@ -4,6 +4,7 @@ import Board from "../components/Board.tsx";
 import { Seg, Switch, Modal } from "../components/common.tsx";
 import { BOARD_THEMES, PIECE_SETS, settingsStore, useSettings } from "../lib/store.ts";
 import { DEFAULT_SOUND_SET, SOUND_SETS, playSound, previewSoundSet } from "../lib/sound.ts";
+import { MUSIC_TRACKS, musicCredit } from "../lib/music.ts";
 import { copyText, downloadText, readClipboard, toast } from "../lib/toast.ts";
 import { APP_VERSION, WEBSITE, canPromptInstall, isIOS, isNativeApp, isStandalone, onInstallAvailable, promptInstall } from "../lib/platform.ts";
 import { backupFilename, backupJson, describeBackup, parseBackup, restoreBackup, type Backup } from "../lib/backup.ts";
@@ -102,6 +103,11 @@ export default function Settings() {
               <Switch label="Highlight last move" checked={s.highlightLastMove} onChange={(v) => set({ highlightLastMove: v })} />
               <Switch label="Piece animation" checked={s.animation} onChange={(v) => set({ animation: v })} />
               <Switch label="Always promote to queen" checked={s.autoQueen} onChange={(v) => set({ autoQueen: v })} />
+              <Switch label="Premoves in puzzles" checked={s.puzzlePremoves} onChange={(v) => set({ puzzlePremoves: v })} />
+              <span className="faint small">
+                Premoves: while the opponent thinks, play your next moves ahead; they turn red and play one per reply. Right-click, or tap an empty
+                square, to clear them.
+              </span>
             </div>
           </div>
 
@@ -177,7 +183,27 @@ export default function Settings() {
                   );
                 })}
               </div>
-              <span className="faint small">Tap a sound to hear it. Real recordings of wooden pieces (CC0).</span>
+              <span className="faint small">Tap a sound to hear it. Real recordings (CC0): wood, marble, plastic and a quiet UI tick.</span>
+            </div>
+            <div className="col" style={{ gap: 8 }}>
+              <span className="label">Music</span>
+              <Switch label="Music on the Home page" checked={s.music} onChange={(v) => set({ music: v })} />
+              <div className="row">
+                <span style={{ width: 70 }} className="muted">
+                  Volume
+                </span>
+                <input
+                  type="range"
+                  min={0}
+                  max={1}
+                  step={0.05}
+                  value={s.musicVolume}
+                  disabled={!s.music}
+                  aria-label="Music volume"
+                  onChange={(e) => set({ musicVolume: Number(e.target.value) })}
+                />
+              </div>
+              <span className="faint small">Calm piano tracks by Kevin MacLeod. They play only on Home and fade out as soon as you open anything else.</span>
             </div>
           </div>
 
@@ -293,10 +319,23 @@ export default function Settings() {
               <br />
               Puzzles & opening names: lichess.org open database (CC0).
               <br />
-              Pieces: Staunty and Maestro by sadsnake1 (CC BY-NC-SA 4.0), Classic by Colin M.L. Burnett (GPLv2+), via lichess.org; Chess 67
-              original set. Board: chessground (GPLv3).
+              Pieces (via lichess.org): Staunty, Maestro, Cardinal, Fresca and Tatiana by sadsnake1, California by Jerry S. (CC BY-NC-SA
+              4.0); Classic by Colin M.L. Burnett and Merida by Armando Hernandez Marroquin (GPLv2+); Pirouetti by pirouetti (AGPLv3+);
+              Chess 67 original set. Board: chessground (GPLv3).
               <br />
-              Sounds: real wooden-piece recordings from Freesound by Amatsuuu, JJTaynos, MattyCauldron and taure (all CC0).
+              Sounds: recordings from Freesound by Amatsuuu, JJTaynos, MattyCauldron, taure, IENBA, loganzsound and DesignDean (all CC0).
+              <br />
+              Type: Archivo by Omnibus-Type and DSEG7 by keshikan (SIL Open Font License 1.1).
+              <br />
+              Music:
+              {MUSIC_TRACKS.map((t) => (
+                <span key={t.file} className="credit-line">
+                  {musicCredit(t.title)},{" "}
+                  <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
+                    http://creativecommons.org/licenses/by/4.0/
+                  </a>
+                </span>
+              ))}
             </div>
             <div>
               <button className="btn danger" onClick={() => setConfirmReset(true)}>

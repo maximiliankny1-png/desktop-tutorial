@@ -2,6 +2,7 @@ import { useEffect, useReducer, useRef, useState } from "react";
 import { Chess } from "chess.js";
 import Board, { type Arrow } from "../components/Board.tsx";
 import BoardLayout from "../components/BoardLayout.tsx";
+import { FocusButton, MoveBar } from "../components/FocusLayout.tsx";
 import { Icon } from "../components/icons.tsx";
 import { navigate } from "../lib/nav.ts";
 import {
@@ -15,10 +16,11 @@ import {
   type Puzzle,
 } from "../lib/puzzles.ts";
 import { playSound, soundForMove } from "../lib/sound.ts";
-import { puzzleStore } from "../lib/store.ts";
+import { puzzleStore, useSettings } from "../lib/store.ts";
 import { addXp, dailySolvedToday, dailyStreak, markDailySolved, progressStore, today, XP } from "../lib/progress.ts";
 import { mistakePuzzles, type MistakePuzzle } from "../lib/mistakes.ts";
 import { formatClock } from "../components/common.tsx";
+import { boardIntoView } from "../lib/mobile.ts";
 
 type Mode = "rated" | "themes" | "daily" | "mine" | "rush" | "streak";
 type Status = "loading" | "opponent" | "turn" | "wrong" | "solved" | "failed";
@@ -37,6 +39,7 @@ const RUSH_MS = 3 * 60 * 1000;
 
 export default function Puzzles({ mode: initialMode }: { mode?: string }) {
   const ps = puzzleStore.use();
+  const settings = useSettings();
   const [loaded, setLoaded] = useState(false);
   const [mode, setMode] = useState<Mode>((initialMode as Mode) ?? "rated");
   const mineRef = useRef<{ list: MistakePuzzle[]; i: number } | null>(null);
@@ -104,6 +107,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
   const exclude = () => new Set(ps.seen);
 
   const nextPuzzle = (overrideLevel?: number) => {
+    boardIntoView();
     if (mode === "daily") {
       const p = dailyPuzzle(today());
       if (p) startPuzzle(p);
@@ -361,11 +365,14 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
   if (wrongFlash) highlights.push({ square: wrongFlash, className: "bad" });
   if (r && status === "solved" && r.last) highlights.push({ square: r.last[1], className: "good" });
 
+  // premoves in puzzles only when switched on in Settings > Board
+  const premoves = settings.puzzlePremoves && (status === "turn" || status === "opponent");
   const board = (
     <Board
       fen={fen}
       orientation={orientation}
-      movable={status === "turn" ? orientation : null}
+      movable={status === "turn" || premoves ? orientation : null}
+      premove={premoves}
       lastMove={r?.last ?? null}
       onMove={onMove}
       arrows={arrows}
@@ -555,8 +562,8 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
             <div className="stat" style={{ alignItems: "center" }}>
               <span className="v">
                 {[0, 1, 2].map((i) => (
-                  <span key={i} style={{ opacity: i < ch.strikes ? 1 : 0.18 }}>
-                    ✗
+                  <span key={i} className="strike" style={{ opacity: i < ch.strikes ? 1 : 0.18 }}>
+                    <Icon.x />
                   </span>
                 ))}
               </span>
@@ -573,7 +580,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
           </span>
           <div className="col grow" style={{ gap: 1 }}>
             <b>
-              {dailyStreak()} day streak{dailySolvedToday() ? " · solved today ✓" : ""}
+              {dailyStreak()} day streak{dailySolvedToday() ? " · solved today" : ""}
             </b>
             <span className="faint small">
               Best {daily.best} · a new puzzle every day. Solve it without help to keep the streak.
@@ -610,6 +617,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
               <button className="btn grow" onClick={showSolution}>
                 <Icon.eye /> Solution
               </button>
+              <FocusButton />
             </div>
           ) : (
             <>
@@ -624,6 +632,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
                 <button className="btn grow" onClick={analyze}>
                   <Icon.analysis /> Analyze
                 </button>
+                <FocusButton />
               </div>
             </>
           )}
@@ -687,7 +696,39 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
     </>
   );
 
-  return <BoardLayout board={board} panel={panel} />;
+  const focusLabel = !r
+    ? ""
+    : status === "solved"
+      ? "Solved"
+      : status === "failed"
+        ? "Solution shown"
+        : status === "wrong"
+          ? "Not the move"
+          : status === "opponent"
+            ? "..."
+            : `${toMove} to move`;
+  return (
+    <BoardLayout
+      board={board}
+      panel={panel}
+      moveBar={
+        <MoveBar
+          label={focusLabel}
+          extra={
+            status === "solved" || status === "failed" ? (
+              <button className="btn primary" onClick={() => (mode === "daily" ? setMode("rated") : nextPuzzle())}>
+                Next
+              </button>
+            ) : status === "turn" ? (
+              <button className="btn" onClick={() => setHint((h) => Math.min(2, h + 1))} disabled={hint >= 2}>
+                <Icon.bulb /> Hint
+              </button>
+            ) : undefined
+          }
+        />
+      }
+    />
+  );
 }
 
 function RatingChart({ history }: { history: { ratingAfter: number }[] }) {

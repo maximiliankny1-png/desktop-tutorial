@@ -1,7 +1,7 @@
 // Board sounds.
 //
 // Moves, captures, castling, check, game start and game end play real recordings of
-// wooden pieces on a wooden board (CC0, see public/sounds/LICENSE.md). The small
+// pieces on a board (wood, marble, plastic or a UI tick; CC0, see public/sounds/LICENSE.md). The small
 // modal-synthesis knock below is only a fallback for the moment before the files have
 // loaded; puzzle feedback ("correct"/"wrong") uses a soft wooden-bar tone.
 import { settingsStore } from "./store.ts";
@@ -14,6 +14,10 @@ export const SOUND_SETS = [
   { id: "3_roomy_tock", name: "Roomy tock", desc: "Same pieces, a little room" },
   { id: "4_soft_felt", name: "Soft felt", desc: "Quiet, felt-bottomed pieces" },
   { id: "5_bright_click", name: "Bright click", desc: "Light and clicky" },
+  { id: "6_small_wood", name: "Small wood", desc: "A light travel set" },
+  { id: "7_marble", name: "Marble", desc: "Hard, bright stone" },
+  { id: "8_soft_plastic", name: "Soft plastic", desc: "Dull club-set plastic" },
+  { id: "9_minimal_click", name: "Minimal click", desc: "A quiet UI tick" },
 ] as const;
 export const DEFAULT_SOUND_SET = "2_crisp_tock";
 
@@ -123,8 +127,13 @@ let ctx: AudioContext | null = null;
 let noise: AudioBuffer | null = null;
 let master: GainNode | null = null;
 
-function ac(): AudioContext | null {
-  if (!settingsStore.get().sound) return null;
+/** the AudioContext if a tap has already created it (never creates one: before a gesture it would start suspended) */
+export function existingAudioContext(): AudioContext | null {
+  return ctx;
+}
+
+/** The one AudioContext of the app (board sounds and Home music), created on demand whatever the sound setting. */
+export function sharedAudioContext(): AudioContext | null {
   try {
     if (!ctx) {
       // older iPhones (iOS < 14.5) only have the prefixed constructor
@@ -142,15 +151,26 @@ function ac(): AudioContext | null {
       comp.release.value = 0.12;
       master = ctx.createGain();
       master.connect(comp).connect(ctx.destination);
-      loadSamples(ctx);
     }
     // iOS: "suspended" until a tap, "interrupted" after a call / app switch
     if (ctx.state !== "running") void ctx.resume().catch(() => {});
-    master!.gain.value = settingsStore.get().volume * 1.4;
     return ctx;
   } catch {
     return null;
   }
+}
+
+let samplesLoading = false;
+function ac(): AudioContext | null {
+  if (!settingsStore.get().sound) return null;
+  const c = sharedAudioContext();
+  if (!c) return null;
+  if (!samplesLoading) {
+    samplesLoading = true;
+    loadSamples(c);
+  }
+  master!.gain.value = settingsStore.get().volume * 1.4;
+  return c;
 }
 
 /**
@@ -159,8 +179,9 @@ function ac(): AudioContext | null {
  * Returns true once audio is running (or sound is off), so the caller can stop listening.
  */
 export function unlockAudio(): boolean {
-  const c = ac();
-  if (!c) return settingsStore.get().sound; // sound off: keep listening for when it is turned on
+  const st = settingsStore.get();
+  const c = st.sound ? ac() : st.music ? sharedAudioContext() : null;
+  if (!c) return st.sound || st.music; // both off: keep listening for when one is turned on
   try {
     const b = c.createBuffer(1, 1, c.sampleRate);
     const s = c.createBufferSource();

@@ -7,7 +7,8 @@ import { join, relative, resolve } from "node:path";
 const pkg = JSON.parse(readFileSync(resolve(__dirname, "package.json"), "utf8")) as { version: string };
 
 // Files the website never needs offline (Cloudflare config, the service worker itself, licence notes).
-const SKIP = /^(_headers|_redirects|sw\.js)$|\.map$|(^|\/)LICENSE\.md$|(^|\/)\./;
+// music/ is left out: it's fetched only when Home music plays, and cached then (sw-template.js, MUSIC_CACHE)
+const SKIP = /^(_headers|_redirects|sw\.js)$|\.map$|(^|\/)LICENSE\.md$|(^|\/)\.|^music\//;
 
 function walk(dir: string, root = dir, out: string[] = []): string[] {
   for (const name of readdirSync(dir)) {

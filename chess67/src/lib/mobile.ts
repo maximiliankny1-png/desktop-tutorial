@@ -16,3 +16,13 @@ export function useIsMobile(): boolean {
     isMobile,
   );
 }
+
+/**
+ * Phones: bring the whole board back into view (e.g. after tapping Play or Next puzzle at the bottom of the page).
+ * Otherwise the page stays scrolled down with the top ranks pushed up under the status bar, where iPhone Safari's
+ * translucent bar blurs them.
+ */
+export function boardIntoView() {
+  if (!isMobile()) return;
+  requestAnimationFrame(() => document.querySelector(".main")?.scrollTo({ top: 0, behavior: "smooth" }));
+}

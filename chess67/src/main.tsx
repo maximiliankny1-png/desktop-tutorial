@@ -3,9 +3,12 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App.tsx";
 import "./styles.css";
+import "./design-v14.css";
 import { PIECE_SETS, settingsStore } from "./lib/store.ts";
 import { isAndroidApp, isIOS, isStandalone, isWeb, registerServiceWorker } from "./lib/platform.ts";
 import { audioState, unlockAudio } from "./lib/sound.ts";
+import { musicState } from "./lib/music.ts";
+import { focusState } from "./lib/focus.ts";
 import { navigate } from "./lib/nav.ts";
 
 // Piece images for every set: .pieces-<set> piece.<role>.<color>
@@ -69,7 +72,7 @@ if (isAndroid) {
 const applyTheme = () => {
   const dark = settingsStore.get().appTheme === "dark";
   document.documentElement.dataset.theme = dark ? "dark" : "light";
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#121417" : "#faf6ef");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0e1310" : "#e8ece5");
   // Android: match the status/nav bar icon colour to the theme (native ThemeBars plugin in MainActivity).
   if (isAndroid) ThemeBars.set({ light: !dark }).catch(() => {});
 };
@@ -85,7 +88,7 @@ window.addEventListener("contextmenu", (e) => {
 registerServiceWorker();
 
 // small hook for the automated browser tests (scripts/test-web.mjs)
-(window as unknown as { __c67: unknown }).__c67 = { navigate, audioState };
+(window as unknown as { __c67: unknown }).__c67 = { navigate, audioState, musicState, focusState };
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

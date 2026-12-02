@@ -209,6 +209,23 @@ export const Icon = {
       <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
     </svg>
   ),
+  focus: () => (
+    <svg viewBox="0 0 24 24" {...P}>
+      <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />
+    </svg>
+  ),
+  unfocus: () => (
+    <svg viewBox="0 0 24 24" {...P}>
+      <path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" />
+    </svg>
+  ),
+  music: () => (
+    <svg viewBox="0 0 24 24" {...P}>
+      <path d="M9 18V5l11-2v13" />
+      <circle cx="6.5" cy="18" r="2.5" />
+      <circle cx="17.5" cy="16" r="2.5" />
+    </svg>
+  ),
   moon: () => (
     <svg viewBox="0 0 24 24" {...P}>
       <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />

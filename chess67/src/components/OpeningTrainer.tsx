@@ -4,6 +4,7 @@ import Board, { type Arrow } from "./Board.tsx";
 import { createStore } from "../lib/store.ts";
 import { playSound, soundForMove } from "../lib/sound.ts";
 import { addXp, progressStore, XP } from "../lib/progress.ts";
+import { FocusButton, FocusLayout, MoveBar, useFocusLeaveOnUnmount, useFocusMode } from "./FocusLayout.tsx";
 
 type Line = [eco: string, name: string, pgn: string];
 
@@ -76,6 +77,8 @@ function schedule(card: Card | undefined, grade: 0 | 1 | 2): Card {
 }
 
 export default function OpeningTrainer({ lines }: { lines: Line[] }) {
+  const focus = useFocusMode();
+  useFocusLeaveOnUnmount();
   const st = trainerStore.use();
   const [current, setCurrent] = useState<{ line: Line; isNew: boolean } | null>(null);
   const [fen, setFen] = useState(new Chess().fen());
@@ -258,18 +261,39 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
         </div>
       ) : (
         <div className="lesson-board-wrap">
-          <div className="lesson-board">
-            <Board
-              fen={fen}
-              resetKey={nonce}
-              orientation={orient}
-              movable={mode !== "done" && r && r.chess.turn() === r.user ? orient : null}
-              lastMove={last}
-              onMove={onMove}
-              arrows={arrow}
-              highlights={flash ? [{ square: flash, className: "bad" }] : []}
-            />
-          </div>
+          {(() => {
+            const boardEl = (
+              <Board
+                fen={fen}
+                resetKey={nonce}
+                orientation={orient}
+                movable={mode !== "done" && r && r.chess.turn() === r.user ? orient : null}
+                lastMove={last}
+                onMove={onMove}
+                arrows={arrow}
+                highlights={flash ? [{ square: flash, className: "bad" }] : []}
+              />
+            );
+            return focus ? (
+              <FocusLayout
+                board={boardEl}
+                moveBar={
+                  <MoveBar
+                    label={mode === "done" ? (mistakes === 0 ? "Line done, no mistakes" : `Line done · ${mistakes} mistake${mistakes > 1 ? "s" : ""}`) : `${current.line[0]} · you play ${orient}`}
+                    extra={
+                      mode === "done" ? (
+                        <button className="btn primary" onClick={() => begin(pickNext())}>
+                          Next line
+                        </button>
+                      ) : undefined
+                    }
+                  />
+                }
+              />
+            ) : (
+              <div className="lesson-board">{boardEl}</div>
+            );
+          })()}
           <div className="col" style={{ gap: 10, flex: 1, minWidth: 240 }}>
             <span className="pill" style={{ alignSelf: "flex-start" }}>
               {current.isNew ? "New line" : "Review"} · you play {orient}
@@ -290,6 +314,9 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
                       : "Needs more practice. You'll see it again in 10 minutes."}
             </div>
             {mode !== "done" && <div className="faint small">Mistakes: {mistakes}</div>}
+            <div className="row">
+              <FocusButton className="btn" />
+            </div>
             {mode === "done" && (
               <button className="btn primary big" onClick={() => begin(pickNext())}>
                 Next line

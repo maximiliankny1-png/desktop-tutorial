@@ -2,6 +2,8 @@ import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { Chess } from "chess.js";
 import Board, { type Arrow } from "../components/Board.tsx";
 import BoardLayout from "../components/BoardLayout.tsx";
+import { FocusButton, MoveBar } from "../components/FocusLayout.tsx";
+import { Lcd } from "../components/Lcd.tsx";
 import { Modal, PlayerBar, Seg, Switch, formatClock } from "../components/common.tsx";
 import { Icon } from "../components/icons.tsx";
 import { botName, botStyle, chooseBotMove } from "../engines/bot.ts";
@@ -26,6 +28,7 @@ import { load, newId, playStore, save, saveGame, useSettings } from "../lib/stor
 import { toast } from "../lib/toast.ts";
 import { START_FEN, today } from "../lib/tree.ts";
 import { openingOf } from "../lib/openings.ts";
+import { boardIntoView } from "../lib/mobile.ts";
 
 type Phase = "setup" | "playing";
 
@@ -399,7 +402,9 @@ export default function Play({ params }: { params?: NavState["params"] }) {
       }
 
       const elapsed = performance.now() - t0;
-      await sleep(Math.max(0, mv.thinkMs - elapsed));
+      // automated tests (scripts/test-web.mjs) can hold Sev's reply to queue premoves
+      const testDelay = (window as unknown as { __c67botDelay?: number }).__c67botDelay ?? 0;
+      await sleep(Math.max(0, mv.thinkMs - elapsed, testDelay - elapsed));
       if (myGen !== gen.current || st.result) return;
       applyMove(mv.uci.slice(0, 2), mv.uci.slice(2, 4), mv.uci[4]);
     } catch (e) {
@@ -454,6 +459,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
     setShowResult(false);
     setUnfinished(null);
     setPhase("playing");
+    boardIntoView();
     playSound("start");
     persist();
     if (sideToMove !== color) setTimeout(() => void botTurn(), 400);
@@ -496,6 +502,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
     setShowResult(false);
     setUnfinished(null);
     setPhase("playing");
+    boardIntoView();
     if (chess.turn() !== sv.userColor) setTimeout(() => void botTurn(), 400);
   };
 
@@ -627,7 +634,12 @@ export default function Play({ params }: { params?: NavState["params"] }) {
     if (!st?.clock || phase !== "playing") return undefined;
     const ms = remaining(st.clock, side);
     const active = st.clock.running === side && !st.result;
-    return <div className={`clock ${active ? "active" : ""} ${ms < 20000 ? "low" : ""}`}>{formatClock(ms)}</div>;
+    return (
+      <div className={`clock ${active ? "active" : ""} ${ms < 20000 ? "low" : ""}`} aria-label={`${side === "w" ? "White" : "Black"} clock ${formatClock(ms)}`}>
+        <span className="clock-led" aria-hidden />
+        <Lcd value={formatClock(ms)} />
+      </div>
+    );
   };
 
   const botBar = (
@@ -697,7 +709,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
           </div>
         )}
         <div className="row" style={{ alignItems: "flex-end", gap: 14 }}>
-          <div className="elo-display">{prefs.elo}</div>
+          <Lcd className="elo-display" value={prefs.elo} />
           <div className="col" style={{ gap: 0, paddingBottom: 4 }}>
             <span style={{ fontWeight: 700, fontSize: 16 }}>{botStyle(prefs.elo)}</span>
             <span className="faint small">Elo rating</span>
@@ -850,6 +862,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
           <button className="btn icon" title="Live" onClick={() => setViewIdx(null)}>
             <Icon.last />
           </button>
+          <FocusButton />
         </div>
         {!over ? (
           <div className="row" style={{ flex: "none" }}>
@@ -893,7 +906,28 @@ export default function Play({ params }: { params?: NavState["params"] }) {
   const userWon = r && r.result !== "1/2-1/2" && (r.result === "1-0") === (st!.userColor === "w");
   return (
     <>
-      <BoardLayout top={botBar} bottom={userBar} board={board} panel={panel} />
+      <BoardLayout
+        top={botBar}
+        bottom={userBar}
+        board={board}
+        panel={panel}
+        moveBar={
+          st ? (
+            <MoveBar
+              onPrev={() => setViewIdx((v) => Math.max(0, (v ?? st.moves.length) - 1))}
+              onNext={() => setViewIdx((v) => (v === null || v + 1 >= st.moves.length ? null : v + 1))}
+              onLast={() => setViewIdx(null)}
+              label={
+                st.result
+                  ? `${st.result.result} · ${st.result.reason}`
+                  : shownIdx > 0
+                    ? `${Math.ceil(shownIdx / 2)}${shownIdx % 2 ? "." : "..."} ${st.moves[shownIdx - 1].san}${live ? "" : " (viewing)"}`
+                    : "Start"
+              }
+            />
+          ) : undefined
+        }
+      />
       {showResult && r && (
         <Modal onClose={() => setShowResult(false)} width={360}>
           <div className="result-banner">

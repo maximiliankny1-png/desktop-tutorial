@@ -1,0 +1,105 @@
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { enterFocus, exitFocus, useFocusMode } from "../lib/focus.ts";
+import { Icon } from "./icons.tsx";
+
+/** Largest board edge (CSS px) for the space, rounded so every square is a whole number of device pixels. */
+export function crispBoardSize(px: number): number {
+  const dpr = window.devicePixelRatio || 1;
+  return Math.max(8, (Math.floor((px * dpr) / 8) * 8) / dpr);
+}
+
+/** The button that opens focus mode; goes in each board page's controls. */
+export function FocusButton({ className = "btn icon" }: { className?: string }) {
+  return (
+    <button className={`${className} focus-btn`} title="Focus mode: board only (Esc leaves)" aria-label="Focus mode" onClick={() => void enterFocus()}>
+      <Icon.focus />
+    </button>
+  );
+}
+
+/**
+ * Board-only layout over the whole screen: [top player/clock] [board] [bottom player/clock] [move bar].
+ * The board is the largest square that fits.
+ */
+export function FocusLayout(props: { board: ReactNode; top?: ReactNode; bottom?: ReactNode; moveBar?: ReactNode }) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const topRef = useRef<HTMLDivElement>(null);
+  const botRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState(320);
+
+  useLayoutEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const measure = () => {
+      const cs = getComputedStyle(el);
+      const w = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const h = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const gap = 8;
+      const used = [topRef, botRef, barRef].reduce((n, r) => n + (r.current ? r.current.offsetHeight + gap : 0), 0);
+      setSize(crispBoardSize(Math.min(w, h - used)));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    for (const r of [topRef, botRef, barRef]) if (r.current) ro.observe(r.current);
+    return () => ro.disconnect();
+  }, []);
+
+  return (
+    <div className="focus-layer" ref={wrap} role="dialog" aria-label="Focus mode">
+      <button className="focus-exit" onClick={() => void exitFocus()} title="Leave focus mode (Esc)" aria-label="Leave focus mode">
+        <Icon.unfocus />
+      </button>
+      <div className="focus-stack" style={{ width: size }}>
+        {props.top && <div ref={topRef}>{props.top}</div>}
+        <div className="focus-board" style={{ width: size, height: size }}>
+          {props.board}
+        </div>
+        {props.bottom && <div ref={botRef}>{props.bottom}</div>}
+        {props.moveBar && (
+          <div ref={barRef} className="focus-movebar">
+            {props.moveBar}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** For pages without BoardLayout (openings trainer, lesson practice): focus layout while focus mode is on. */
+export function useFocusLeaveOnUnmount() {
+  useEffect(() => () => void exitFocus(), []);
+}
+
+export { useFocusMode };
+
+/** Minimal move bar: back / current move / forward (and first/last when given). */
+export function MoveBar(props: { label?: ReactNode; onFirst?: () => void; onPrev?: () => void; onNext?: () => void; onLast?: () => void; extra?: ReactNode }) {
+  return (
+    <div className="movebar">
+      {props.onFirst && (
+        <button className="btn icon" onClick={props.onFirst} aria-label="First move">
+          <Icon.first />
+        </button>
+      )}
+      {props.onPrev && (
+        <button className="btn icon" onClick={props.onPrev} aria-label="Previous move">
+          <Icon.prev />
+        </button>
+      )}
+      <div className="movebar-label">{props.label}</div>
+      {props.onNext && (
+        <button className="btn icon" onClick={props.onNext} aria-label="Next move">
+          <Icon.next />
+        </button>
+      )}
+      {props.onLast && (
+        <button className="btn icon" onClick={props.onLast} aria-label="Last move">
+          <Icon.last />
+        </button>
+      )}
+      {props.extra}
+    </div>
+  );
+}

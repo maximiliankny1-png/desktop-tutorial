@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useIsMobile } from "../lib/mobile.ts";
+import { FocusLayout, crispBoardSize, useFocusLeaveOnUnmount, useFocusMode } from "./FocusLayout.tsx";
 
 /**
  * Page layout: [evalbar] [board with player bars above/below] [side panel].
@@ -12,6 +13,10 @@ export default function BoardLayout(props: {
   evalBar?: ReactNode;
   panel: ReactNode;
   panelWidth?: number;
+  /** phones: shown right under the board (e.g. Game Review's move navigation) */
+  underBoard?: ReactNode;
+  /** minimal move bar shown under the board in focus mode */
+  moveBar?: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState(560);
@@ -19,6 +24,8 @@ export default function BoardLayout(props: {
   const hasBars = !!(props.top || props.bottom);
   const hasEval = !!props.evalBar;
   const mobile = useIsMobile();
+  const focus = useFocusMode();
+  useFocusLeaveOnUnmount();
 
   useEffect(() => {
     const el = ref.current;
@@ -26,7 +33,7 @@ export default function BoardLayout(props: {
     const measure = () => {
       const r = el.getBoundingClientRect();
       if (window.matchMedia("(max-width: 760px)").matches) {
-        setSize(Math.floor(r.width - (hasEval ? 18 + 6 : 0) - 12));
+        setSize(crispBoardSize(r.width - (hasEval ? 18 + 6 : 0) - 12));
         return;
       }
       const padding = 40;
@@ -36,14 +43,16 @@ export default function BoardLayout(props: {
       const pw = r.width < 1000 ? Math.min(panelWidth, 330) : panelWidth;
       const availH = r.height - padding - barH;
       const availW = r.width - padding - gap - pw - evalW;
-      const s = Math.floor(Math.max(280, Math.min(availH, availW)) / 8) * 8;
+      const s = crispBoardSize(Math.max(280, Math.min(availH, availW)));
       setSize(s);
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [hasBars, hasEval, panelWidth, mobile]);
+  }, [hasBars, hasEval, panelWidth, mobile, focus]);
+
+  if (focus) return <FocusLayout board={props.board} top={props.top} bottom={props.bottom} moveBar={props.moveBar} />;
 
   if (mobile) {
     return (
@@ -54,6 +63,7 @@ export default function BoardLayout(props: {
           <div style={{ width: size, height: size, position: "relative", flex: "none" }}>{props.board}</div>
         </div>
         {props.bottom}
+        {props.underBoard}
         <div className="side-panel mobile">{props.panel}</div>
       </div>
     );

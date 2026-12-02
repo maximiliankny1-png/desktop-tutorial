@@ -18,6 +18,7 @@ import {
   type Lesson,
 } from "../lib/courses.ts";
 import { addXp, checkAchievements, XP } from "../lib/progress.ts";
+import { FocusButton, FocusLayout, MoveBar, useFocusLeaveOnUnmount, useFocusMode } from "../components/FocusLayout.tsx";
 
 type Step = "video" | "summary" | "practice" | "exam";
 const STEPS: { id: Step; label: string }[] = [
@@ -274,7 +275,14 @@ function LessonView({ course, lesson, onBack, onNext }: { course: Course; lesson
   );
 }
 
+/** the lesson board in focus mode (board + a one-line goal), or just the board */
+function FocusOrInline({ on, label, children }: { on: boolean; label: React.ReactNode; children: React.ReactElement }) {
+  return on ? <FocusLayout board={children} moveBar={<MoveBar label={label} />} /> : children;
+}
+
 function Practice({ lesson, onDone }: { lesson: Lesson; onDone: () => void }) {
+  const focus = useFocusMode();
+  useFocusLeaveOnUnmount();
   const p = lesson.practice;
   const rating = puzzleStore.get().rating;
   const [finished, setFinished] = useState<string | null>(null);
@@ -314,7 +322,11 @@ function Practice({ lesson, onDone }: { lesson: Lesson; onDone: () => void }) {
   return (
     <div className="card col" style={{ gap: 12 }}>
       <div className="lesson-board-wrap">
-        <div className="lesson-board">
+        <div className={focus ? "" : "lesson-board"}>
+          <FocusOrInline
+            on={focus}
+            label={p.type === "find" ? (findState === "ok" ? "Found it" : findState === "wrong" ? "Not this time" : p.goal) : p.goal}
+          >
           <Board
             fen={fen}
             orientation={orient}
@@ -335,9 +347,13 @@ function Practice({ lesson, onDone }: { lesson: Lesson; onDone: () => void }) {
               }
             }}
           />
+          </FocusOrInline>
         </div>
         <div className="col" style={{ gap: 10, flex: 1, minWidth: 220 }}>
-          <span className="label">{p.type === "find" ? "Find the move" : "Guided game"}</span>
+          <div className="row">
+            <span className="label grow">{p.type === "find" ? "Find the move" : "Guided game"}</span>
+            <FocusButton />
+          </div>
           <div style={{ lineHeight: 1.5 }}>{p.goal}</div>
           {p.line && <div className="faint small">Position after {p.line}</div>}
           {p.type === "find" && findState === "wrong" && <div className="error">Not this time. Look again!</div>}

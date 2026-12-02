@@ -6,6 +6,9 @@
 // Checks: every page in light + dark (0 page errors, nothing under the tab bar / status bar, no overlapping buttons,
 // no sideways scrolling), a game vs Sev, a Game Review, a lesson video embed, a puzzle, sounds after a tap,
 // offline reload (service worker) with Stockfish + Maia, data export / import, and the iPhone install hint.
+// v1.4: focus mode (board fills the screen, Esc / exit button leaves), a queue of 3 premoves vs Sev (numbered red
+// squares, played one per reply, cleared by tapping an empty square), Game Review navigation visible under the board
+// on phones without scrolling (swipe bar works), and Home music that plays only on Home.
 // Screenshots: scripts/../web-test-shots/ (or TEST_SHOTS=dir).
 import { preview } from "vite";
 import { chromium, webkit, devices } from "playwright-core";
@@ -207,6 +210,192 @@ async function playVsSev(page, dev, label) {
   check(ok, `${label}: game vs Sev (2 moves, Sev replied both times)`);
 }
 
+
+/** v1.4 focus mode: the board becomes the largest square that fits, everything but players/clocks/move bar is hidden */
+async function focusMode(page, dev) {
+  await page.locator(".focus-btn").first().click();
+  await page.waitForSelector(".focus-layer", { timeout: 5000 });
+  await page.waitForTimeout(500);
+  const f = await page.evaluate(() => {
+    const layer = document.querySelector(".focus-layer").getBoundingClientRect();
+    const b = document.querySelector(".focus-layer cg-board").getBoundingClientRect();
+    const stack = document.querySelector(".focus-stack").getBoundingClientRect();
+    // what's on top in the middle of where the side panel / tab bar would be: must be the focus layer
+    const covered = [document.querySelector(".side-panel"), document.querySelector(".bottom-nav"), document.querySelector(".sidebar")]
+      .filter((e) => e && getComputedStyle(e).display !== "none")
+      .every((e) => {
+        const r = e.getBoundingClientRect();
+        const x = Math.min(innerWidth - 2, Math.max(1, r.left + r.width / 2));
+        const y = Math.min(innerHeight - 2, Math.max(1, r.top + r.height / 2));
+        return !!document.elementFromPoint(x, y)?.closest(".focus-layer");
+      });
+    const cs = getComputedStyle(document.querySelector(".focus-layer"));
+    const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+    const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    return {
+      w: b.width,
+      h: b.height,
+      inView: b.top >= layer.top - 1 && b.bottom <= layer.bottom + 1 && stack.bottom <= innerHeight + 1,
+      fitsW: innerWidth - padX - b.width,
+      fitsH: innerHeight - padY - stack.height,
+      covered,
+      state: window.__c67.focusState(),
+      hasExit: !!document.querySelector(".focus-exit"),
+      hasBar: !!document.querySelector(".focus-movebar .movebar"),
+    };
+  });
+  // largest square: limited either by the width or by the height (whichever runs out first), within a few px
+  const largest = f.fitsW < 12 || f.fitsH < 12;
+  check(
+    Math.abs(f.w - f.h) < 1 && f.inView && largest && f.covered && f.hasExit && f.hasBar,
+    `${dev.name}: focus mode (board ${Math.round(f.w)}px, spare ${Math.round(f.fitsW)}x${Math.round(f.fitsH)}, ${f.state.kind}, rest hidden: ${f.covered})`,
+  );
+  await page.screenshot({ path: join(shots, `${dev.name}-focus.png`) });
+  if (dev.opts.hasTouch) await page.locator(".focus-exit").tap();
+  else await page.keyboard.press("Escape");
+  await page.waitForTimeout(400);
+  const left = await page.locator(".focus-layer").count();
+  check(left === 0 && !(await page.evaluate(() => window.__c67.focusState().on)), `${dev.name}: focus mode left with ${dev.opts.hasTouch ? "the exit button" : "Esc"}`);
+}
+
+/** v1.4 premove queue: 3 premoves while Sev thinks, shown as numbered red squares, played one per reply */
+async function premoveQueue(page, dev) {
+  await go(page, "play", { key: "premoves" }); // a fresh Play page (the game from the previous check is still open)
+  await page.locator("button.btn.primary.big", { hasText: "Play" }).click();
+  await page.waitForSelector(".board-cg piece.white.pawn");
+  await page.waitForTimeout(400);
+  await page.evaluate(() => (window.__c67botDelay = 6000));
+  await move(page, dev, "e2e4");
+  await page.waitForTimeout(250);
+  for (const u of ["d2d4", "g1f3", "f1c4"]) {
+    await move(page, dev, u);
+    await page.waitForTimeout(200);
+  }
+  const q = await page.evaluate(() => ({
+    n: Number(document.querySelector(".board-outer").dataset.premoves),
+    red: document.querySelectorAll(".board-cg square.pmq").length,
+    nums: [...document.querySelectorAll(".board-cg square.pmq-to")].map((e) => getComputedStyle(e, "::after").content).sort().join(""),
+  }));
+  check(q.n === 3 && q.red >= 6 && q.nums === '"1""2""3"', `${dev.name}: 3 premoves queued (${q.n} queued, ${q.red} red squares, numbers ${q.nums})`);
+  await page.screenshot({ path: join(shots, `${dev.name}-premoves.png`) });
+  await page.evaluate(() => (window.__c67botDelay = 2500));
+  // Sev replies: the first premove (d2-d4) plays straight after, the rest wait for the next replies
+  await page.waitForFunction(() => Number(document.querySelector(".board-outer").dataset.premoves) < 3, null, { timeout: 30000 }).catch(() => {});
+  await page.waitForTimeout(400);
+  const after1 = await page.evaluate(() => ({
+    n: Number(document.querySelector(".board-outer").dataset.premoves),
+    moves: [...document.querySelectorAll(".moves .move")].map((m) => m.textContent.trim()),
+  }));
+  const played = after1.moves[2] === "d4";
+  check(played && (after1.n === 2 || after1.n === 0), `${dev.name}: first premove played after Sev's reply (moves ${after1.moves.join(" ")}, ${after1.n} left)`);
+  // the rest play out over the next replies (or the queue is dropped if a move became illegal)
+  await page.waitForFunction(() => Number(document.querySelector(".board-outer").dataset.premoves) === 0, null, { timeout: 30000 }).catch(() => {});
+  const moves = await page.evaluate(() => [...document.querySelectorAll(".moves .move")].map((m) => m.textContent.trim()));
+  const whites = moves.filter((_, i) => i % 2 === 0);
+  check(
+    (await page.evaluate(() => Number(document.querySelector(".board-outer").dataset.premoves))) === 0 && whites[1] === "d4",
+    `${dev.name}: premove queue played one per reply (${moves.join(" ")})`,
+  );
+  // clearing: queue two, then tap an empty square
+  await page.evaluate(() => (window.__c67botDelay = 8000));
+  const turnWhite = await page.evaluate(() => [...document.querySelectorAll(".moves .move")].length % 2 === 0);
+  if (turnWhite) {
+    // our move first (any legal quiet move: the a-pawn), then queue two premoves
+    await move(page, dev, "a2a3");
+    await page.waitForTimeout(250);
+  }
+  await move(page, dev, "h2h3");
+  await page.waitForTimeout(150);
+  await move(page, dev, "b1c3");
+  await page.waitForTimeout(150);
+  const before = await page.evaluate(() => Number(document.querySelector(".board-outer").dataset.premoves));
+  await tapSquare(page, dev, "e5"); // empty in this game? if not, use h5 / a5
+  await page.waitForTimeout(150);
+  let n = await page.evaluate(() => Number(document.querySelector(".board-outer").dataset.premoves));
+  if (n) {
+    await tapSquare(page, dev, "h5");
+    await page.waitForTimeout(150);
+    n = await page.evaluate(() => Number(document.querySelector(".board-outer").dataset.premoves));
+  }
+  check(before === 2 && n === 0, `${dev.name}: tapping an empty square clears the premove queue (${before} -> ${n})`);
+  await page.evaluate(() => (window.__c67botDelay = 0));
+}
+
+/** v1.4 phones: Game Review move navigation right under the board, reachable without scrolling */
+async function reviewNav(page, dev) {
+  const nav = await page.evaluate(() => {
+    const main = document.querySelector(".main");
+    main.scrollTop = 0;
+    const el = document.querySelector(".review-nav");
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    const bar = document.querySelector(".bottom-nav");
+    const limit = bar && getComputedStyle(bar).display !== "none" ? bar.getBoundingClientRect().top : innerHeight;
+    const board = document.querySelector(".board-cg").getBoundingClientRect();
+    return { top: r.top, bottom: r.bottom, limit, boardBottom: board.bottom };
+  });
+  check(!!nav && nav.bottom <= nav.limit + 1 && nav.top >= nav.boardBottom - 1, `${dev.name}: review navigation under the board without scrolling${nav ? ` (nav ${Math.round(nav.top)}-${Math.round(nav.bottom)}, tab bar at ${Math.round(nav.limit)})` : " (missing)"}`);
+  if (!nav) return;
+  // step forward with the arrow: the current move and its classification show
+  await page.locator(".review-nav button[aria-label='Start']").click();
+  for (let i = 0; i < 5; i++) await page.locator(".review-nav button[aria-label='Next move']").click();
+  await page.waitForTimeout(300);
+  const now = await page.evaluate(() => ({ move: document.querySelector(".review-nav .nav-move")?.textContent, cls: document.querySelector(".review-nav .nav-cls")?.textContent }));
+  check(now.move === "3. Bc4" && !!now.cls, `${dev.name}: review nav shows the current move and its classification (${now.move} · ${now.cls})`);
+  // the swipe bar scrubs through the game
+  const box = await page.locator(".swipebar").boundingBox();
+  await page.mouse.move(box.x + 4, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.5, box.y + box.height / 2, { steps: 6 });
+  await page.mouse.move(box.x + box.width - 2, box.y + box.height / 2, { steps: 6 });
+  await page.mouse.up();
+  await page.waitForTimeout(300);
+  const end = await page.evaluate(() => document.querySelector(".review-nav .nav-move")?.textContent);
+  check(end === "7. Nd5#", `${dev.name}: swipe bar scrubs to the last move (${end})`);
+  await page.screenshot({ path: join(shots, `${dev.name}-review-nav.png`) });
+}
+
+/** v1.4 music: plays on Home after a tap, fades out on every other page, comes back on Home */
+async function musicOnlyHome(page, dev) {
+  const hasAudio = await page.evaluate(() => !!(window.AudioContext || window.webkitAudioContext));
+  if (!hasAudio) {
+    console.log(`SKIP ${dev.name}: music (this Playwright browser build has no Web Audio; real Safari does)`);
+    return;
+  }
+  // turn music on through the Settings switch (the store keeps its own copy of localStorage)
+  await go(page, "settings");
+  await page.waitForTimeout(300);
+  const sw = page.locator(".switch", { hasText: "Music on the Home page" });
+  const on = await page.evaluate(() => window.__c67.musicState().enabled);
+  if (!on) await sw.click();
+  await go(page, "home");
+  await page.waitForTimeout(300);
+  // a tap on a plain heading (the next-lesson card itself would open Courses, which rightly stops the music)
+  await page.locator(".home .card h2").first().click();
+  const playing = await page.waitForFunction(() => window.__c67.musicState().playing && window.__c67.musicState().gain > 0.01, null, { timeout: 20000 }).then(() => true, () => false);
+  const st = await page.evaluate(() => window.__c67.musicState());
+  check(playing, `${dev.name}: music plays on Home after a tap (${st.track}, gain ${st.gain.toFixed(2)})`);
+  for (const p of ["play", "puzzles", "analysis", "courses"]) {
+    await go(page, p);
+    await page.waitForTimeout(1500);
+    const m = await page.evaluate(() => window.__c67.musicState());
+    check(!m.playing && m.gain < 0.01, `${dev.name}: no music on ${p} (playing ${m.playing}, gain ${m.gain.toFixed(2)})`);
+  }
+  await go(page, "home");
+  await page.mouse.click(5, 5);
+  const back = await page.waitForFunction(() => window.__c67.musicState().playing, null, { timeout: 10000 }).then(() => true, () => false);
+  check(back, `${dev.name}: music comes back on Home`);
+  // not part of the first visit: the service worker doesn't precache it
+  const pre = await page.evaluate(async () => {
+    const sw = await fetch("/sw.js").then((x) => x.text()).catch(() => "");
+    return /\/music\//.test(sw.match(/const FILES = (\{.*?\});/s)?.[1] ?? "") ;
+  });
+  check(!pre, `${dev.name}: music is not precached (loaded only when Home music plays)`);
+  await go(page, "settings");
+  await page.waitForTimeout(200);
+  if (await page.evaluate(() => window.__c67.musicState().enabled)) await sw.click();
+}
+
 async function runDevice(dev) {
   const browser = await dev.engine.launch(dev.engine === chromium ? { channel: "chrome" } : {});
   console.log(`\n== ${dev.name} ==`);
@@ -248,6 +437,9 @@ async function runDevice(dev) {
 
   await playVsSev(page, dev, dev.name);
   await page.screenshot({ path: join(shots, `${dev.name}-game.png`) });
+  await focusMode(page, dev);
+  await premoveQueue(page, dev);
+  await musicOnlyHome(page, dev);
 
   // game review
   await page.evaluate(() => (window.__c67review = undefined));
@@ -259,6 +451,7 @@ async function runDevice(dev) {
   check(!rv.error && rv.w > 0, `${dev.name}: Game Review finished (${rv.error ?? `accuracy W ${rv.w?.toFixed(1)} / B ${rv.b?.toFixed(1)}`})`);
   await page.waitForTimeout(800);
   await page.screenshot({ path: join(shots, `${dev.name}-review.png`) });
+  if (dev.name !== "desktop") await reviewNav(page, dev);
 
   // lesson video (YouTube embed)
   const lessonId = JSON.parse(readFileSync(join(root, "public/courses.json"), "utf8")).courses[0].lessons[0].id;

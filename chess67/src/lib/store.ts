@@ -53,6 +53,7 @@ export interface BoardTheme {
 }
 
 export const BOARD_THEMES: BoardTheme[] = [
+  { id: "vinyl", name: "Vinyl", light: "#e6e8d6", dark: "#5a8467" },
   { id: "green", name: "Green", light: "#eeeed2", dark: "#769656" },
   { id: "brown", name: "Brown", light: "#f0d9b5", dark: "#b58863" },
   { id: "blue", name: "Blue", light: "#dee3e6", dark: "#8ca2ad" },
@@ -68,6 +69,12 @@ export const PIECE_SETS = [
   { id: "staunty", name: "Staunty", credit: "sadsnake1, CC BY-NC-SA 4.0" },
   { id: "cburnett", name: "Classic", credit: "Colin M.L. Burnett, GPLv2+" },
   { id: "maestro", name: "Maestro", credit: "sadsnake1, CC BY-NC-SA 4.0" },
+  { id: "merida", name: "Merida", credit: "Armando Hernandez Marroquin, GPLv2+" },
+  { id: "california", name: "California", credit: "Jerry S., CC BY-NC-SA 4.0" },
+  { id: "cardinal", name: "Cardinal", credit: "sadsnake1, CC BY-NC-SA 4.0" },
+  { id: "fresca", name: "Fresca", credit: "sadsnake1, CC BY-NC-SA 4.0" },
+  { id: "tatiana", name: "Tatiana", credit: "sadsnake1, CC BY-NC-SA 4.0" },
+  { id: "pirouetti", name: "Pirouetti", credit: "pirouetti, AGPLv3+" },
   { id: "chess67", name: "Chess 67", credit: "original Chess 67 design" },
 ];
 
@@ -93,12 +100,19 @@ export interface Settings {
   lichessUser: string;
   botSpeed: "instant" | "fast" | "normal" | "realistic";
   appTheme: "dark" | "light";
+  /** v1.4: calm background music on the Home page only */
+  music: boolean;
+  musicVolume: number;
+  /** v1.4: queue several premoves (vs Sev); in puzzles only when this is on */
+  puzzlePremoves: boolean;
+  /** set once the v1.4 board migration has run (green -> vinyl, once) */
+  boardMigrated14?: boolean;
   /** true once the user picked a theme themselves */
   themeChosen?: boolean;
 }
 
 export const settingsStore = createStore<Settings>("settings", {
-  boardTheme: "green",
+  boardTheme: "vinyl",
   customLight: "#eeeed2",
   customDark: "#769656",
   pieceSet: "staunty",
@@ -116,8 +130,14 @@ export const settingsStore = createStore<Settings>("settings", {
   lichessUser: "",
   botSpeed: "normal",
   appTheme: "light",
+  music: true,
+  musicVolume: 0.25,
+  puzzlePremoves: false,
 });
 
+// v1.4: the vinyl board is the new default; boards left on the old default move over once
+if (!settingsStore.get().boardMigrated14)
+  settingsStore.set((st) => ({ boardTheme: st.boardTheme === "green" ? "vinyl" : st.boardTheme, boardMigrated14: true }));
 // v1.2: Staunty replaces the old Chess 67 set as the default (the old set stays selectable).
 // Existing users move to the new default once; after that their own choice sticks.
 if (!settingsStore.get().pieceSetMigrated) settingsStore.set({ pieceSet: "staunty", pieceSetMigrated: true });

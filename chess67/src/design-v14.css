@@ -1,0 +1,1207 @@
+/* =================================================================================
+   Chess 67 v1.4 design: "the club tournament kit".
+   The look comes from what a club player handles every week: the roll-up vinyl board (its greens are the
+   grounds), the digital chess clock (seven-segment LCD numerals, keys that press down) and the scoresheet
+   (ruled rows for moves). Loaded after styles.css, so it overrides the v1.0-v1.3 layers.
+   Type: Archivo (OFL) for text, condensed caps for headings; DSEG7 Classic (OFL) for clock-style numbers.
+   ================================================================================= */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "DSEG7";
+  src: url("/fonts/DSEG7Classic-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: block;
+}
+
+/* ------------------------------------------------------------------ tokens */
+:root {
+  /* daylight: a well-used green vinyl board under hall lights */
+  --bg: #e8ece5;
+  --bg2: #f1f4ee;
+  --panel: #fafbf8;
+  --panel2: #e2e7de;
+  --surface-3: #dde3d8;
+  --line: #c6cfc0;
+  --border: #d2d9cc;
+  --border-strong: #a9b4a2;
+  --hover: #eef2eb;
+  --hover-strong: #e3e9df;
+  --selected: #d5e4d8;
+  --text: #13201a;
+  --muted: #47564c;
+  --faint: #66756a;
+  --accent: #24503a; /* the app icon's green */
+  --accent-hi: #2c6147;
+  --accent-ink: #f2f6ef;
+  --accent-soft: #d5e4d8;
+  --key-edge: #a3ae9c;
+  --key-edge-primary: #10291c;
+  --success-bg: #dbeadf;
+  --success-line: #9fc3aa;
+  --success-ink: #1e4f34;
+  --danger-bg: #f6e1dc;
+  --danger-line: #e0aa9e;
+  --danger-ink: #9c2e1c;
+  --signal: #c8452f; /* the clock's flag / premove red */
+  --amber: #c98a12;
+  /* LCD: the grey-green glass of a clock display */
+  --lcd-bg: #bac6a8;
+  --lcd-edge: #8d9b7c;
+  --lcd-ink: #16200f;
+  --lcd-ghost: rgba(22, 32, 15, 0.085);
+  --radius: 6px;
+  --shadow-sm: none;
+  --shadow: 0 1px 0 rgba(19, 32, 26, 0.06), 0 14px 34px rgba(19, 32, 26, 0.16);
+  --font-text: "Archivo", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-lcd: "DSEG7", ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --lv-beginner: #3f7f55;
+  --lv-intermediate: #3f6893;
+  --lv-skilled: #74609a;
+  --lv-master: #9b6f12;
+}
+:root[data-theme="dark"] {
+  /* the same hall at night: board almost black, the clock's LCD backlit green */
+  --bg: #0e1310;
+  --bg2: #111813;
+  --panel: #161f19;
+  --panel2: #1d2820;
+  --surface-3: #1f2b23;
+  --line: #2b3a30;
+  --border: #243028;
+  --border-strong: #3a4c3f;
+  --hover: #1b261e;
+  --hover-strong: #223026;
+  --selected: #213a2a;
+  --text: #e3eae1;
+  --muted: #a2b1a5;
+  --faint: #7f9083;
+  --accent: #7fc596;
+  --accent-hi: #96d4aa;
+  --accent-ink: #0a1610;
+  --accent-soft: #1d3426;
+  --key-edge: #060a07;
+  --key-edge-primary: #3f7653;
+  --success-bg: #18301f;
+  --success-line: #2f5a3d;
+  --success-ink: #a7dcb8;
+  --danger-bg: #36191a;
+  --danger-line: #6a2c2a;
+  --danger-ink: #ff9a8a;
+  --signal: #f06a52;
+  --amber: #e7b44a;
+  --lcd-bg: #121d0f;
+  --lcd-edge: #2b3a24;
+  --lcd-ink: #b4ea86;
+  --lcd-ghost: rgba(180, 234, 134, 0.07);
+  --shadow: 0 1px 0 rgba(0, 0, 0, 0.4), 0 16px 40px rgba(0, 0, 0, 0.5);
+  --lv-beginner: #79bd8f;
+  --lv-intermediate: #82a6d2;
+  --lv-skilled: #ac98cf;
+  --lv-master: #d9ad55;
+}
+
+/* ------------------------------------------------------------------ type */
+html,
+body,
+#root {
+  font-family: var(--font-text);
+  font-size: 14.5px;
+  font-stretch: 100%;
+  line-height: 1.5;
+  font-feature-settings: "ss01" 0;
+}
+h1,
+h2,
+h3,
+.eyebrow,
+.label,
+.poster,
+.hero-title,
+.logo {
+  font-family: var(--font-text);
+}
+h1 {
+  font-size: 34px;
+  font-weight: 780;
+  font-stretch: 68%;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.98;
+  margin: 0 0 6px;
+}
+h2 {
+  font-size: 15px;
+  font-weight: 760;
+  font-stretch: 78%;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+  line-height: 1.2;
+}
+h3 {
+  font-size: 15px;
+  font-weight: 680;
+  font-stretch: 90%;
+}
+.label,
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  font-stretch: 85%;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.stat .v,
+.week-stats b,
+.rv-acc,
+.rv-elo,
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+.stat .v {
+  font-size: 26px;
+  font-weight: 780;
+  font-stretch: 75%;
+  letter-spacing: 0;
+}
+.stat .k {
+  font-size: 11px;
+  font-weight: 700;
+  font-stretch: 85%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ LCD readouts */
+.lcd {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.lcd-digits {
+  display: grid;
+  font-family: var(--font-lcd);
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--lcd-ink);
+}
+.lcd-digits > span {
+  grid-area: 1 / 1;
+  text-align: right;
+  white-space: pre;
+}
+.lcd-ghost {
+  color: var(--lcd-ghost);
+}
+.lcd-label {
+  font-size: 10.5px;
+  font-weight: 750;
+  font-stretch: 80%;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--lcd-ink) 62%, transparent);
+}
+
+/* ------------------------------------------------------------------ app shell */
+.sidebar {
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  width: 214px;
+  padding: 18px 10px 14px;
+  gap: 2px;
+}
+.logo {
+  gap: 10px;
+  padding: 0 8px 20px;
+  font-size: 22px;
+  font-weight: 800;
+  font-stretch: 70%;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.logo img {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+}
+.logo span b {
+  font-family: var(--font-lcd);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-left: 3px;
+  letter-spacing: 0.02em;
+}
+.nav-item {
+  font-size: 14px;
+  font-weight: 560;
+  padding: 8px 12px;
+  border-radius: 5px;
+  color: var(--muted);
+  transition: background-color 120ms ease, color 120ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-item:hover {
+    background: var(--hover-strong);
+    color: var(--text);
+  }
+}
+.nav-item.active {
+  background: var(--selected);
+  color: var(--text);
+  box-shadow: inset 3px 0 0 var(--accent);
+  font-weight: 650;
+}
+.nav-item svg {
+  width: 19px;
+  height: 19px;
+  color: var(--faint);
+}
+.nav-item.active svg {
+  color: var(--accent);
+}
+.sidebar .version {
+  font-size: 11px;
+  color: var(--faint);
+  letter-spacing: 0.01em;
+}
+
+/* phones: solid tab bar (no backdrop blur), the active tab gets the accent and a key-edge on top */
+@media (max-width: 760px) {
+  .bottom-nav {
+    background: var(--bg2);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-top: 1px solid var(--border);
+  }
+  .bottom-nav button {
+    font-size: 10.5px;
+    font-weight: 650;
+    font-stretch: 88%;
+    letter-spacing: 0.02em;
+    position: relative;
+  }
+  .bottom-nav button.on,
+  .bottom-nav button.on svg {
+    color: var(--accent);
+  }
+  .bottom-nav button.on::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 28%;
+    right: 28%;
+    height: 3px;
+    border-radius: 0 0 2px 2px;
+    background: var(--accent);
+  }
+}
+.sheet {
+  border-radius: 12px 12px 0 0;
+  background: var(--panel);
+}
+.sheet-item {
+  border-radius: 6px;
+}
+.page-head .sec-icon,
+.sheet-item .sec-icon {
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ------------------------------------------------------------------ surfaces */
+.card,
+.tile,
+.lesson-card,
+.engine-box,
+.moves,
+.feedback,
+.chat,
+.course-card,
+.continue-card,
+.hero-card,
+.list,
+.puzzle-status,
+.rv-moment,
+.sound-opt,
+.piece-opt,
+.theme-swatch {
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.modal {
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+}
+.toast {
+  border-radius: 6px;
+  font-weight: 600;
+  background: var(--text);
+  color: var(--bg2);
+  border: none;
+}
+
+/* ------------------------------------------------------------------ keys (buttons) */
+.btn {
+  font-weight: 650;
+  font-stretch: 92%;
+  letter-spacing: 0.005em;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--panel);
+  box-shadow: 0 2px 0 var(--key-edge);
+  transition: transform 100ms var(--ease-out), box-shadow 100ms var(--ease-out), background-color 120ms ease;
+  touch-action: manipulation;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not(:disabled) {
+    background: var(--hover);
+    border-color: var(--border-strong);
+  }
+}
+.btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--key-edge);
+}
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 2px 0 var(--key-edge-primary);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn.primary:hover:not(:disabled) {
+    background: var(--accent-hi);
+    border-color: var(--accent-hi);
+  }
+}
+.btn.big {
+  font-size: 16px;
+  font-weight: 720;
+  font-stretch: 85%;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 12px 22px;
+  border-radius: 7px;
+}
+.btn.ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn.ghost:hover:not(:disabled) {
+    background: var(--hover-strong);
+  }
+}
+.btn.ghost:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.btn.danger {
+  color: var(--danger-ink);
+}
+.btn:disabled {
+  box-shadow: none;
+  opacity: 0.45;
+}
+.btn:focus-visible,
+.chip:focus-visible,
+.nav-item:focus-visible,
+.key:focus-visible,
+.clockface:focus-visible,
+.swipebar:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.chip {
+  border-radius: 5px;
+  font-weight: 620;
+  font-stretch: 92%;
+  border: 1px solid var(--border-strong);
+  background: var(--panel);
+}
+.chip.on,
+.level-chip.on {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg2);
+}
+.pill {
+  border-radius: 4px;
+  font-weight: 650;
+  font-stretch: 90%;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+/* segmented control: a row of keys sharing one frame */
+.seg {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 3px;
+  gap: 3px;
+}
+.seg button {
+  border-radius: 5px;
+  font-weight: 620;
+  font-stretch: 92%;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.seg button.on {
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 1px 0 var(--key-edge), 0 0 0 1px var(--border-strong);
+}
+
+/* tabs: printed headings on the scoresheet, the current one underlined in green */
+.tabs {
+  border-bottom: 1px solid var(--border-strong);
+  gap: 2px;
+}
+.tabs button {
+  font-weight: 700;
+  font-stretch: 82%;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 12.5px;
+  border-radius: 0;
+}
+.tabs button.on {
+  color: var(--text);
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+/* switch: a slide key */
+.switch .knob {
+  border-radius: 4px;
+}
+.switch .knob::after {
+  border-radius: 3px;
+}
+
+input[type="range"] {
+  accent-color: var(--accent);
+}
+textarea,
+input[type="text"],
+input[type="number"],
+input[type="search"],
+select {
+  border-radius: 5px;
+  background: var(--panel);
+  border-color: var(--border-strong);
+}
+
+/* ------------------------------------------------------------------ board */
+.board-outer {
+  border-radius: 3px;
+  /* a crisp vinyl edge instead of a soft halo: nothing smudges the top rank */
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16), 0 2px 0 rgba(0, 0, 0, 0.1);
+}
+/* pieces sit in the board's own layer: per-piece GPU layers (chessground's will-change) were resampled on
+   phones at fractional positions; only moving pieces get their own layer now */
+.cg-wrap piece {
+  will-change: auto;
+}
+.cg-wrap piece.anim,
+.cg-wrap piece.dragging,
+.cg-wrap piece.fading {
+  will-change: transform;
+}
+cg-board square.last-move {
+  will-change: auto;
+}
+
+/* premove queue: from/to squares red, fading with each later move; the order number on each target square */
+cg-board square.pmq {
+  background-color: rgba(205, 48, 36, 0.66);
+}
+cg-board square.pmq-2 {
+  background-color: rgba(205, 48, 36, 0.5);
+}
+cg-board square.pmq-3 {
+  background-color: rgba(205, 48, 36, 0.38);
+}
+cg-board square.pmq-4 {
+  background-color: rgba(205, 48, 36, 0.28);
+}
+cg-board square.pmq-to::after {
+  position: absolute;
+  top: 3%;
+  right: 6%;
+  font: 800 clamp(9px, 2.4vmin, 13px) / 1 var(--font-text);
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+cg-board square.pmq-n1::after { content: "1"; }
+cg-board square.pmq-n2::after { content: "2"; }
+cg-board square.pmq-n3::after { content: "3"; }
+cg-board square.pmq-n4::after { content: "4"; }
+cg-board square.pmq-n5::after { content: "5"; }
+cg-board square.pmq-n6::after { content: "6"; }
+cg-board square.pmq-n7::after { content: "7"; }
+cg-board square.pmq-n8::after { content: "8"; }
+cg-board square.pmq-n9::after { content: "9"; }
+
+/* ------------------------------------------------------------------ player bars + clock */
+.player-bar {
+  gap: 10px;
+}
+.player-bar .avatar {
+  border-radius: 5px;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+}
+.player-bar .name {
+  font-weight: 760;
+  font-stretch: 82%;
+  font-size: 15.5px;
+  letter-spacing: 0.01em;
+}
+.player-bar .rating {
+  font-variant-numeric: tabular-nums;
+}
+.clock {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 8px;
+  border-radius: 5px;
+  background: var(--lcd-bg);
+  border: 1px solid var(--lcd-edge);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.14);
+  color: var(--lcd-ink);
+  min-width: 0;
+  font-size: 19px;
+  transition: background-color 160ms ease, opacity 160ms ease;
+}
+.clock .lcd-digits {
+  font-size: 19px;
+}
+.clock:not(.active) {
+  opacity: 0.62;
+}
+.clock.active,
+:root[data-theme="dark"] .clock.active {
+  background: var(--lcd-bg);
+  color: var(--lcd-ink);
+  opacity: 1;
+}
+.clock-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--lcd-ink) 18%, transparent);
+}
+.clock.active .clock-led {
+  background: var(--signal);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--signal) 70%, transparent);
+}
+.clock.low.active,
+:root[data-theme="dark"] .clock.low.active {
+  background: color-mix(in srgb, var(--signal) 26%, var(--lcd-bg));
+  color: var(--lcd-ink);
+}
+.elo-display {
+  align-items: flex-start;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--lcd-bg);
+  border: 1px solid var(--lcd-edge);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+.elo-display .lcd-digits {
+  font-size: 34px;
+}
+
+/* ------------------------------------------------------------------ move list: a scoresheet */
+.moves {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.moves .mrow {
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+}
+.moves .mrow:nth-child(even) {
+  background: transparent;
+}
+.moves .mno {
+  font-weight: 650;
+  color: var(--faint);
+  border-right: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
+.move {
+  border-radius: 4px;
+  font-weight: 620;
+}
+.move.cur {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.chat {
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+/* ------------------------------------------------------------------ minimal move bar (focus mode) */
+.movebar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+.movebar-label {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-weight: 700;
+  font-stretch: 88%;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.movebar .nav-now {
+  justify-content: center;
+}
+
+/* ------------------------------------------------------------------ focus mode */
+.focus-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  padding: calc(14px + max(env(safe-area-inset-top, 0px), var(--sat, 0px))) calc(14px + env(safe-area-inset-right, 0px))
+    calc(14px + max(env(safe-area-inset-bottom, 0px), var(--sab, 0px))) calc(14px + env(safe-area-inset-left, 0px));
+  overflow: hidden;
+  animation: focus-in 180ms var(--ease-out);
+}
+@keyframes focus-in {
+  from {
+    opacity: 0;
+  }
+}
+.focus-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.focus-board {
+  position: relative;
+  flex: none;
+}
+.focus-exit {
+  position: absolute;
+  z-index: 2;
+  top: calc(8px + max(env(safe-area-inset-top, 0px), var(--sat, 0px)));
+  right: calc(8px + env(safe-area-inset-right, 0px));
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 120ms ease, transform 100ms var(--ease-out);
+}
+.focus-exit:hover {
+  opacity: 1;
+}
+.focus-exit:active {
+  transform: scale(0.95);
+}
+.focus-exit svg {
+  width: 18px;
+  height: 18px;
+}
+.focus-movebar .btn.icon {
+  width: 40px;
+  height: 40px;
+}
+html.focus-mode .main,
+html.focus-mode .bottom-nav,
+html.focus-mode .install-hint {
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------ Game Review navigation on phones */
+.review-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 4px 0 2px;
+  flex: none;
+}
+.review-nav-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.review-nav-row .btn.icon {
+  width: 42px;
+  height: 40px;
+  flex: none;
+}
+.nav-now {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  line-height: 1.15;
+}
+.nav-move {
+  font-weight: 780;
+  font-stretch: 82%;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.nav-cls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 720;
+  white-space: nowrap;
+}
+
+.swipebar {
+  position: relative;
+  padding: 11px 2px;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.swipebar-track {
+  position: relative;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+}
+.swipebar-tick {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--border-strong);
+  border-radius: 1px;
+}
+.swipebar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  pointer-events: none;
+}
+.swipebar-thumb {
+  position: absolute;
+  top: -6px;
+  width: 4px;
+  height: 20px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--text);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ Home */
+.home .home-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 18px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+.next-up {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px 20px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: inset 5px 0 0 var(--lv, var(--accent));
+  cursor: pointer;
+  min-width: 0;
+}
+.next-up.skeleton {
+  min-height: 190px;
+}
+.next-up .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.poster {
+  font-size: clamp(34px, 4.6vw, 62px);
+  font-weight: 820;
+  font-stretch: 64%;
+  line-height: 0.92;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  margin: 2px 0 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.next-meta {
+  color: var(--muted);
+  font-size: 14px;
+}
+.next-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.next-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  min-width: 180px;
+}
+.next-progress .xp-bar {
+  flex: 1;
+}
+.xp-bar {
+  display: block;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--panel2);
+  overflow: hidden;
+}
+.xp-bar > span,
+.xp-bar > div {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+/* the "clock face": two LCD windows like a tournament clock */
+.clockface {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--text);
+  color: var(--bg2);
+  border: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--text) 70%, #000);
+  transition: transform 100ms var(--ease-out), box-shadow 100ms var(--ease-out);
+}
+:root[data-theme="dark"] .clockface {
+  background: #1a241d;
+  color: var(--text);
+  box-shadow: 0 3px 0 #050806, inset 0 0 0 1px var(--border);
+}
+.clockface:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 transparent;
+}
+.clockface-windows {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.clockface .lcd {
+  padding: 12px 12px 8px;
+  border-radius: 5px;
+  background: var(--lcd-bg);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.22);
+  align-items: flex-end;
+}
+.clockface .lcd-digits {
+  font-size: 30px;
+}
+.clockface-foot {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 650;
+  font-stretch: 88%;
+  letter-spacing: 0.02em;
+}
+.clockface-foot .xp-bar {
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+.clockface-foot .xp-bar > span {
+  background: var(--lcd-bg);
+}
+:root[data-theme="dark"] .clockface-foot .xp-bar > span {
+  background: var(--accent);
+}
+
+/* quick actions: four keys in one strip */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.key {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px 14px 14px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--panel);
+  box-shadow: 0 3px 0 var(--key-edge);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  transition: transform 100ms var(--ease-out), box-shadow 100ms var(--ease-out), background-color 120ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .key:hover {
+    background: var(--hover);
+  }
+}
+.key:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--key-edge);
+}
+.key .ico {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.key .ico svg {
+  width: 20px;
+  height: 20px;
+}
+.key .tile-title {
+  font-weight: 760;
+  font-stretch: 82%;
+  font-size: 15.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.key .chev {
+  color: var(--faint);
+  display: grid;
+}
+.key .chev svg {
+  width: 16px;
+  height: 16px;
+}
+@media (max-width: 1180px) {
+  .keys {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 980px) {
+  .home .home-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .home .home-head {
+    gap: 12px;
+  }
+  .next-up {
+    padding: 16px 16px 14px 18px;
+  }
+  .poster {
+    font-size: 40px;
+  }
+  .next-progress {
+    margin-left: 0;
+    width: 100%;
+  }
+  .clockface .lcd-digits {
+    font-size: 26px;
+  }
+  .keys {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .key {
+    padding: 12px;
+  }
+}
+
+/* week bars: tally marks on the scoresheet */
+.week-bars .bar-track {
+  border-radius: 2px;
+  background: var(--panel2);
+}
+.week-bars .bar-fill {
+  border-radius: 1px;
+  background: var(--accent);
+}
+.week-stats b {
+  font-weight: 780;
+  font-stretch: 78%;
+  font-size: 22px;
+}
+
+/* lists (games, lessons) read as ruled rows */
+.list-item {
+  border-radius: 0;
+  border-bottom: 1px solid var(--border);
+}
+.list-item:last-child {
+  border-bottom: none;
+}
+.src-tag {
+  border-radius: 3px;
+  font-stretch: 85%;
+}
+
+/* small things */
+.empty .art,
+.state-icon {
+  border-radius: 8px;
+}
+.strike {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  color: var(--signal);
+}
+.credit-line {
+  display: block;
+  padding-left: 10px;
+}
+.level-pill {
+  border-radius: 6px;
+}
+.course-card,
+.lesson-card {
+  border-radius: var(--radius);
+}
+.puzzle-status {
+  border-radius: var(--radius);
+}
+
+/* page heads */
+.page > h1:first-child,
+.page-head h1 {
+  margin-top: 2px;
+}
+@media (max-width: 760px) {
+  h1 {
+    font-size: 30px;
+  }
+}
+
+/* ------------------------------------------------------------------ motion */
+.page,
+.board-page {
+  animation: c67-in 180ms var(--ease-out);
+}
+@keyframes c67-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.home .home-head,
+.home .keys,
+.home .home-cards {
+  animation: c67-in 220ms var(--ease-out) both;
+}
+.home .keys {
+  animation-delay: 40ms;
+}
+.home .home-cards {
+  animation-delay: 80ms;
+}
+.home .home-cards + .home-cards {
+  animation-delay: 120ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .board-page,
+  .home .home-head,
+  .home .keys,
+  .home .home-cards,
+  .focus-layer {
+    animation: none;
+  }
+  .btn,
+  .key,
+  .clockface {
+    transition: none;
+  }
+}
+
+/* clock face: the streak window spans both columns; the windows fill the face's height */
+.clockface {
+  justify-content: space-between;
+}
+.clockface-windows {
+  flex: 1;
+}
+.clockface .lcd {
+  justify-content: flex-end;
+}
+.clockface .lcd.wide {
+  grid-column: 1 / -1;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.clockface .lcd.wide .lcd-digits {
+  font-size: 24px;
+}

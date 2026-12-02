@@ -35,6 +35,7 @@ export interface BoardProps {
   arrows?: Arrow[];
   badge?: SquareBadge | null;
   highlights?: { square: string; className: string }[];
+  /** allow premoves (several can be queued; they play one per turn) */
   premove?: boolean;
   /** hide coordinates regardless of settings */
   noCoords?: boolean;
@@ -57,6 +58,74 @@ function computeDests(fen: string, color: Color | "both"): Map<Key, Key[]> {
     if (ms.length) dests.set(s as Key, ms.map((m) => m.to as Key));
   }
   return dests;
+}
+
+export interface Premove {
+  from: string;
+  to: string;
+}
+
+/**
+ * The position as it will look once the queued premoves are played: pieces simply move (no legality check, the
+ * opponent's replies are unknown), castling moves the rook too, a pawn reaching the last rank becomes a queen.
+ */
+export function applyPremoves(fen: string, queue: Premove[]): string {
+  if (!queue.length) return fen;
+  const [placement, ...rest] = fen.split(" ");
+  const board: (string | null)[][] = placement.split("/").map((row) => {
+    const out: (string | null)[] = [];
+    for (const ch of row) {
+      if (/\d/.test(ch)) for (let i = 0; i < Number(ch); i++) out.push(null);
+      else out.push(ch);
+    }
+    return out;
+  });
+  const at = (sq: string): [number, number] => [8 - Number(sq[1]), sq.charCodeAt(0) - 97];
+  for (const { from, to } of queue) {
+    const [fr, fc] = at(from);
+    const [tr, tc] = at(to);
+    const p = board[fr][fc];
+    if (!p) continue;
+    board[fr][fc] = null;
+    // castling: the king moves two files (or onto its own rook)
+    if (p.toLowerCase() === "k" && fr === tr && Math.abs(tc - fc) >= 2) {
+      const right = tc > fc;
+      const rookFrom = right ? 7 : 0;
+      const rook = board[fr][rookFrom];
+      if (rook && rook.toLowerCase() === "r") {
+        board[fr][rookFrom] = null;
+        board[tr][right ? 5 : 3] = rook;
+      }
+      board[tr][right ? 6 : 2] = p;
+      continue;
+    }
+    board[tr][tc] = p.toLowerCase() === "p" && (tr === 0 || tr === 7) ? (p === "P" ? "Q" : "q") : p;
+  }
+  const rows = board.map((row) => {
+    let out = "";
+    let n = 0;
+    for (const c of row) {
+      if (!c) n++;
+      else {
+        if (n) out += n;
+        n = 0;
+        out += c;
+      }
+    }
+    return out + (n ? n : "");
+  });
+  return [rows.join("/"), ...rest].join(" ");
+}
+
+/** chessground custom-highlight classes for the queue: from/to squares red and fading, the number on the target */
+function premoveMarks(queue: Premove[]): Map<Key, string> {
+  const m = new Map<Key, string>();
+  queue.forEach((q, i) => {
+    const fade = `pmq pmq-${Math.min(i + 1, 4)}`;
+    if (!m.has(q.from as Key)) m.set(q.from as Key, fade);
+    m.set(q.to as Key, `${fade} pmq-to pmq-n${Math.min(i + 1, 9)}`);
+  });
+  return m;
 }
 
 /** right-click drawings by the user: chess.com-style yellow arrows and red square marks */
@@ -85,8 +154,20 @@ export default function Board(props: BoardProps) {
   const [userShapes, setUserShapes] = useState<DrawShape[]>([]);
   const [drawing, setDrawing] = useState<{ orig: string; dest?: string } | null>(null);
   const marksRef = useRef<Map<Key, string>>(new Map());
+  // premove queue (chessground keeps only one premove, so we keep our own list)
+  const [queue, setQueueState] = useState<Premove[]>([]);
+  const queueRef = useRef<Premove[]>([]);
+  const setQueue = (q: Premove[]) => {
+    queueRef.current = q;
+    setQueueState(q);
+  };
 
   const turnColor: Color = props.fen.split(" ")[1] === "b" ? "black" : "white";
+  const myTurn = props.movable === "both" || props.movable === turnColor;
+  /** what the board shows: the real position, plus the queued premoves while waiting for the opponent */
+  const shownFen = queue.length && !myTurn ? applyPremoves(props.fen, queue) : props.fen;
+  const shownFenRef = useRef(shownFen);
+  shownFenRef.current = shownFen;
   const inCheck = useMemo(() => {
     try {
       return new Chess(props.fen).inCheck();
@@ -94,6 +175,13 @@ export default function Board(props: BoardProps) {
       return false;
     }
   }, [props.fen]);
+
+  /** the user's red right-click marks plus the premove queue */
+  const allMarks = () => {
+    const m = new Map(marksRef.current);
+    for (const [k, v] of premoveMarks(queueRef.current)) m.set(k, v);
+    return m;
+  };
 
   const handleMove = (orig: Key, dest: Key) => {
     const p = propsRef.current;
@@ -121,14 +209,14 @@ export default function Board(props: BoardProps) {
     const movableColor = p.movable ?? undefined;
     const isMyTurn = p.movable === "both" || p.movable === turnColor;
     return {
-      fen: p.fen,
+      fen: shownFenRef.current,
       orientation: p.orientation,
       turnColor,
       check: inCheck ? turnColor : false,
       lastMove: p.lastMove ? (p.lastMove as Key[]) : undefined,
       coordinates: !p.noCoords && settings.coordinates,
       animation: { enabled: settings.animation, duration: 180 },
-      highlight: { lastMove: settings.highlightLastMove, check: true, custom: marksRef.current },
+      highlight: { lastMove: settings.highlightLastMove, check: true, custom: allMarks() },
       movable: {
         free: false,
         color: movableColor,
@@ -139,7 +227,13 @@ export default function Board(props: BoardProps) {
       premovable: {
         enabled: !!p.premove,
         showDests: true,
-        events: {},
+        events: {
+          // chessground holds one premove: move it into our queue and free the slot for the next one
+          set: (orig, dest) => {
+            setQueue([...queueRef.current, { from: orig, to: dest }]);
+            setTimeout(() => api.current?.cancelPremove(), 0);
+          },
+        },
       },
       draggable: { enabled: true, showGhost: true },
       selectable: { enabled: true },
@@ -195,8 +289,11 @@ export default function Board(props: BoardProps) {
   // update
   useEffect(() => {
     if (!api.current) return;
+    if (!props.premove) {
+      api.current.cancelPremove();
+      if (queueRef.current.length) setQueue([]);
+    }
     api.current.set(config());
-    if (!props.premove) api.current.cancelPremove();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     props.fen,
@@ -206,28 +303,82 @@ export default function Board(props: BoardProps) {
     props.lastMove?.[1],
     props.premove,
     props.resetKey,
+    shownFen,
+    queue,
     settings.coordinates,
     settings.animation,
     settings.showDests,
     settings.highlightLastMove,
   ]);
 
-  // premove: play queued premove once it's our turn
+  // premoves: once it's our turn, play the first queued move if it's legal now; if not, drop the whole queue
   useEffect(() => {
-    if (!api.current || !props.premove) return;
-    const isMyTurn = props.movable === turnColor;
-    if (isMyTurn) {
-      const t = setTimeout(() => api.current?.playPremove(), 30);
-      return () => clearTimeout(t);
-    }
+    if (!props.premove || !queueRef.current.length) return;
+    if (props.movable !== turnColor) return;
+    const t = setTimeout(() => {
+      const [first, ...rest] = queueRef.current;
+      if (!first) return;
+      let legal: { promotion?: string } | undefined;
+      try {
+        legal = new Chess(propsRef.current.fen).moves({ verbose: true }).find((m) => m.from === first.from && m.to === first.to);
+      } catch {
+        legal = undefined;
+      }
+      if (!legal) {
+        setQueue([]);
+        return;
+      }
+      setQueue(rest);
+      propsRef.current.onMove?.(first.from, first.to, legal.promotion ? "q" : undefined);
+    }, 30);
+    return () => clearTimeout(t);
   }, [props.fen, props.premove, props.movable, turnColor]);
+
+  // clear the whole queue: right-click anywhere on the board, or tap/click an empty square with nothing selected
+  useEffect(() => {
+    const wrap = el.current;
+    if (!wrap) return;
+    const squareAt = (x: number, y: number): string | null => {
+      const r = wrap.querySelector("cg-board")?.getBoundingClientRect();
+      if (!r || x < r.left || y < r.top || x > r.right || y > r.bottom) return null;
+      let f = Math.floor(((x - r.left) / r.width) * 8);
+      let rk = 7 - Math.floor(((y - r.top) / r.height) * 8);
+      if (propsRef.current.orientation === "black") {
+        f = 7 - f;
+        rk = 7 - rk;
+      }
+      return String.fromCharCode(97 + f) + (rk + 1);
+    };
+    let lastDown = 0;
+    const onDown = (e: PointerEvent | MouseEvent) => {
+      if (!queueRef.current.length) return;
+      // pointerdown and the mousedown that follows it are one press
+      if (e.type === "mousedown" && performance.now() - lastDown < 400) return;
+      if (e.type === "pointerdown") lastDown = performance.now();
+      if (e.button === 2) {
+        e.stopPropagation();
+        e.preventDefault();
+        setQueue([]);
+        return;
+      }
+      if (e.button !== 0 || api.current?.state.selected) return;
+      const sq = squareAt(e.clientX, e.clientY);
+      if (sq && !api.current?.state.pieces.get(sq as Key)) setQueue([]);
+    };
+    wrap.addEventListener("pointerdown", onDown, true);
+    wrap.addEventListener("mousedown", onDown, true);
+    return () => {
+      wrap.removeEventListener("pointerdown", onDown, true);
+      wrap.removeEventListener("mousedown", onDown, true);
+    };
+  }, []);
 
   // right-clicked squares (no drag) become red square marks, rendered under the pieces
   useEffect(() => {
     const m = new Map<Key, string>();
     for (const sh of userShapes) if (!sh.dest) m.set(sh.orig, "user-mark");
     marksRef.current = m;
-    api.current?.set({ highlight: { custom: m } });
+    api.current?.set({ highlight: { custom: allMarks() } });
   }, [userShapes]);
 
   const colors = boardColors(settings);
@@ -246,7 +397,7 @@ export default function Board(props: BoardProps) {
   };
 
   return (
-    <div className="board-outer" style={style}>
+    <div className="board-outer" style={style} data-premoves={queue.length}>
       <div ref={el} className={`cg-wrap board-cg pieces-${settings.pieceSet}`} />
       <ArrowLayer
         orientation={props.orientation}

@@ -18,6 +18,9 @@ import Practice, { type PracticeHooks } from "./Practice.tsx";
 import { addXp, XP } from "../lib/progress.ts";
 import HumanMoves from "../components/HumanMoves.tsx";
 import ClsIcon from "../components/ClsIcon.tsx";
+import SwipeBar from "../components/SwipeBar.tsx";
+import { FocusButton, MoveBar } from "../components/FocusLayout.tsx";
+import { useIsMobile } from "../lib/mobile.ts";
 import { summarizeGame, moverOf, moveLabel } from "../lib/reviewSummary.ts";
 
 type Tab = "moves" | "review" | "human" | "load";
@@ -56,6 +59,7 @@ function numberedLine(fen: string, sans: string[]): string {
 
 export default function Analysis({ params }: { params?: NavState["params"] }) {
   const settings = useSettings();
+  const mobile = useIsMobile();
   const treeRef = useRef<GameTree>(new GameTree());
   const tree = treeRef.current;
   const [cur, setCur] = useState<TreeNode>(tree.root);
@@ -666,6 +670,51 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
     </div>
   );
 
+  // ------------------------------------------------------------ move navigation (phones: right under the board)
+  const goEnd = () => {
+    let n = cur;
+    while (n.children[0]) n = n.children[0];
+    go(n);
+  };
+  const mainPos = main.findIndex((n) => n.id === cur.id);
+  const NOTABLE = ["brilliant", "great", "miss", "inaccuracy", "mistake", "blunder"];
+  const tickColors = main.slice(1).map((n) => {
+    const rv = reviewByNode.get(n.id);
+    return rv && NOTABLE.includes(rv.cls) ? CLS_INFO[rv.cls].color : undefined;
+  });
+  const curLabel = cur.parent ? `${Math.floor((cur.ply - 1) / 2) + 1}${cur.ply % 2 === 1 ? "." : "..."} ${cur.san}` : "Start position";
+  const navLabel = (
+    <span className="nav-now">
+      <span className="nav-move tnum">{curLabel}</span>
+      {curReview && (
+        <span className="nav-cls" style={{ color: CLS_INFO[curReview.cls].color }}>
+          <ClsIcon cls={curReview.cls} size={18} title="" />
+          {CLS_INFO[curReview.cls].label}
+        </span>
+      )}
+    </span>
+  );
+  const reviewNav = !practice && main.length > 1 && (
+    <div className="review-nav">
+      <div className="review-nav-row">
+        <button className="btn icon" aria-label="Start" onClick={() => go(tree.root)}>
+          <Icon.first />
+        </button>
+        <button className="btn icon" aria-label="Previous move" onClick={() => go(cur.parent)}>
+          <Icon.prev />
+        </button>
+        {navLabel}
+        <button className="btn icon" aria-label="Next move" onClick={() => go(cur.children[0])}>
+          <Icon.next />
+        </button>
+        <button className="btn icon" aria-label="Last move" onClick={goEnd}>
+          <Icon.last />
+        </button>
+      </div>
+      <SwipeBar count={main.length - 1} index={mainPos} colors={tickColors} onIndex={(i) => go(main[i])} />
+    </div>
+  );
+
   const panel = practice && review ? (
     <Practice
       tree={tree}
@@ -818,26 +867,22 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
       )}
 
       <div className="controls" style={{ flex: "none" }}>
-        <button className="btn icon" title="Start (↑)" onClick={() => go(tree.root)}>
-          <Icon.first />
-        </button>
-        <button className="btn icon" title="Back (←)" onClick={() => go(cur.parent)}>
-          <Icon.prev />
-        </button>
-        <button className="btn icon" title="Forward (→)" onClick={() => go(cur.children[0])}>
-          <Icon.next />
-        </button>
-        <button
-          className="btn icon"
-          title="End (↓)"
-          onClick={() => {
-            let n = cur;
-            while (n.children[0]) n = n.children[0];
-            go(n);
-          }}
-        >
-          <Icon.last />
-        </button>
+        {!(mobile && reviewNav) && (
+          <>
+            <button className="btn icon" title="Start (↑)" onClick={() => go(tree.root)}>
+              <Icon.first />
+            </button>
+            <button className="btn icon" title="Back (←)" onClick={() => go(cur.parent)}>
+              <Icon.prev />
+            </button>
+            <button className="btn icon" title="Forward (→)" onClick={() => go(cur.children[0])}>
+              <Icon.next />
+            </button>
+            <button className="btn icon" title="End (↓)" onClick={goEnd}>
+              <Icon.last />
+            </button>
+          </>
+        )}
         <button className="btn icon" title="Flip board (F)" onClick={() => setOrientation((o) => (o === "white" ? "black" : "white"))}>
           <Icon.flip />
         </button>
@@ -849,6 +894,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
         >
           <Icon.play />
         </button>
+        <FocusButton />
       </div>
       <div className="row" style={{ flex: "none" }}>
         <button className="btn grow" title="Copy PGN" onClick={() => copyText(exportPgn(), "PGN copied")}>
@@ -919,6 +965,8 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
       evalBar={<EvalBar cp={evalCp} mate={evalMate} orientation={orientation} />}
       board={board}
       panel={panel}
+      underBoard={mobile ? reviewNav || undefined : undefined}
+      moveBar={<MoveBar onFirst={() => go(tree.root)} onPrev={() => go(cur.parent)} onNext={() => go(cur.children[0])} onLast={goEnd} label={navLabel} />}
     />
   );
 }

@@ -3,9 +3,12 @@ import { Chess } from "chess.js";
 import Board from "./Board.tsx";
 import { loadPuzzles, pickPuzzle, themeIdByKey, type Puzzle } from "../lib/puzzles.ts";
 import { playSound, soundForMove } from "../lib/sound.ts";
+import { FocusButton, FocusLayout, MoveBar, useFocusLeaveOnUnmount, useFocusMode } from "./FocusLayout.tsx";
 
 /** A small self-contained puzzle set (used for lesson practice). */
 export default function PuzzleRunner(props: { themes: string[]; count: number; maxRating: number; target: number; onDone: (solved: number) => void }) {
+  const focus = useFocusMode();
+  useFocusLeaveOnUnmount();
   const [list, setList] = useState<Puzzle[] | null>(null);
   const [i, setI] = useState(0);
   const [fen, setFen] = useState("8/8/8/8/8/8/8/8 w - - 0 1");
@@ -107,9 +110,31 @@ export default function PuzzleRunner(props: { themes: string[]; count: number; m
 
   return (
     <div className="lesson-board-wrap">
-      <div className="lesson-board">
-        <Board fen={fen} orientation={userColor} movable={status === "turn" ? userColor : null} lastMove={last} onMove={onMove} />
-      </div>
+      {focus ? (
+        <FocusLayout
+          board={<Board fen={fen} orientation={userColor} movable={status === "turn" ? userColor : null} lastMove={last} onMove={onMove} />}
+          moveBar={
+            <MoveBar
+              label={status === "ok" ? "Solved" : status === "fail" ? "Not the move" : `Puzzle ${i + 1} of ${list.length} · ${userColor === "white" ? "White" : "Black"} to move`}
+              extra={
+                status === "ok" ? (
+                  <button className="btn primary" onClick={next}>
+                    {i + 1 >= list.length ? "Finish" : "Next"}
+                  </button>
+                ) : status === "fail" ? (
+                  <button className="btn" onClick={() => setStatus("turn")}>
+                    Try again
+                  </button>
+                ) : undefined
+              }
+            />
+          }
+        />
+      ) : (
+        <div className="lesson-board">
+          <Board fen={fen} orientation={userColor} movable={status === "turn" ? userColor : null} lastMove={last} onMove={onMove} />
+        </div>
+      )}
       <div className="col" style={{ gap: 10, minWidth: 220, flex: 1 }}>
         <span className="label">
           Puzzle {i + 1} of {list.length} · rating {p?.rating}
@@ -142,7 +167,10 @@ export default function PuzzleRunner(props: { themes: string[]; count: number; m
             {i + 1 >= list.length ? "Finish practice" : "Next puzzle"}
           </button>
         )}
-        <div className="faint small">Solved first try: {solved}</div>
+        <div className="row">
+          <span className="faint small grow">Solved first try: {solved}</span>
+          <FocusButton />
+        </div>
       </div>
     </div>
   );

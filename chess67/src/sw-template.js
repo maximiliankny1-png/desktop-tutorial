@@ -7,6 +7,8 @@ const BUILD = __BUILD__;
 const FILES = __FILES__;
 const CACHE = "chess67-" + BUILD;
 const META = "/__chess67_files.json";
+// Home music: not precached (it isn't needed for the first visit); kept across builds once it has played
+const MUSIC_CACHE = "c67-music-v1";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -76,6 +78,20 @@ self.addEventListener("fetch", (event) => {
         } catch {
           return (await caches.match("/", { cacheName: CACHE })) || (await caches.match("/")) || Response.error();
         }
+      })(),
+    );
+    return;
+  }
+
+  if (url.pathname.startsWith("/music/")) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(MUSIC_CACHE);
+        const hit = await cache.match(url.pathname);
+        if (hit) return hit;
+        const r = await fetch(req);
+        if (r.ok && r.status === 200) cache.put(url.pathname, r.clone()).catch(() => {});
+        return r;
       })(),
     );
     return;

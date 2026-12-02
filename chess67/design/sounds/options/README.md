@@ -9,3 +9,9 @@ Five sound sets for the user to choose from. Each folder holds drop-in files for
 | `3_roomy_tock` | the same pieces, a little room sound | 733932 "Chess Pieces Move (Far)" by JJTaynos |
 | `4_soft_felt` | quiet, soft (felt-bottomed pieces) | 765866 "Chess Pieces" by MattyCauldron |
 | `5_bright_click` | bright, clicky | 629182 "Chess_foley_1" by Amatsuuu |
+
+## v1.4 sets (`make_v14.py`)
+Four more CC0 sets, levelled to the v1.2.1 loudness (RMS of the first 150 ms: moves -24.5 dB, capture -21.5, check/castle -22).
+Sources (download the `-hq.mp3` previews into `fs/<id>.mp3` to rebuild): 849792 "Small Chess Set" by IENBA (`6_small_wood`),
+875428 "Marble Coaster Hard Clicks" by loganzsound (`7_marble`), 569788 "Board game taps and clatter" by taure (`8_soft_plastic`),
+538236 "Minimal UI pack: pops clicks ticks" by DesignDean (`9_minimal_click`). Licences checked on each Freesound page (CC0 1.0).

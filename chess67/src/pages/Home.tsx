@@ -9,6 +9,8 @@ import { navigate } from "../lib/nav.ts";
 import { gamesStore, playStore, puzzleStore, SOURCE_TAG } from "../lib/store.ts";
 import { MyEloCard, ChessComCard, InsightsCard } from "../components/ProfileCards.tsx";
 import { CAT_ICON } from "./Achievements.tsx";
+import { enterHome, leaveHome } from "../lib/music.ts";
+import { Lcd } from "../components/Lcd.tsx";
 
 /** Your accuracy in reviewed games where we know which side you played. */
 function AccuracyTrend() {
@@ -48,6 +50,11 @@ export default function Home() {
   const prog = progressStore.use();
   const cs = courseStore.use();
   const [courses, setCourses] = useState<Course[] | null>(coursesCached());
+  // Home is the only page with music: it fades in here and out as soon as Home closes
+  useEffect(() => {
+    enterHome();
+    return () => leaveHome();
+  }, []);
   useEffect(() => {
     void loadCourses().then((c) => {
       setCourses(c);
@@ -74,7 +81,7 @@ export default function Home() {
   const tiles = [
     {
       title: "Daily puzzle",
-      text: solvedToday ? `Solved ✓ · ${streak}-day streak` : streak ? `Keep your ${streak}-day streak alive` : "One new puzzle every day",
+      text: solvedToday ? `Solved today · ${streak}-day streak` : streak ? `Keep your ${streak}-day streak alive` : "One new puzzle every day",
       icon: Icon.calendar,
       sec: "var(--c-puzzles)",
       badge: streak ? streak : null,
@@ -108,83 +115,70 @@ export default function Home() {
 
   return (
     <div className="page home">
-      <div className="home-top">
-        <div className="grow">
-          <h1>{greet}</h1>
-          <div className="muted">Learn, play and review. Everything runs on your device.</div>
-        </div>
-        <div className="level-pill" onClick={() => navigate("achievements")} title="Your level">
-          <span className="lvl">{lv.level}</span>
-          <div className="col" style={{ gap: 3, minWidth: 120 }}>
-            <span className="small" style={{ fontWeight: 700 }}>
-              {levelTitle(lv.level)} · {prog.xp} XP
-            </span>
-            <div className="xp-bar thin">
-              <div style={{ width: `${lv.pct * 100}%` }} />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {next ? (
-        <div
-          className="hero-card"
-          style={{ "--lv": LEVEL_COLOR[next.course.level] } as React.CSSProperties}
-          onClick={() => navigate("courses", { lesson: next.lesson.id })}
-        >
-          <div className="hero-thumb">
-            <img src={`https://i.ytimg.com/vi/${next.lesson.video.id}/mqdefault.jpg`} alt="" />
-            <span className="play-dot">▶</span>
-          </div>
-          <div className="col grow" style={{ gap: 6, minWidth: 0 }}>
+      <section className="home-head">
+        {next ? (
+          <div className="next-up" onClick={() => navigate("courses", { lesson: next.lesson.id })} style={{ "--lv": LEVEL_COLOR[next.course.level] } as React.CSSProperties}>
             <span className="eyebrow">
-              {passedLessons ? "Continue learning" : "Start learning"} · {next.course.level}
+              {greet} · {passedLessons ? "next lesson" : "first lesson"} · <span className="lv-dot" /> {next.course.level}
             </span>
-            <span className="hero-title">{next.lesson.title}</span>
-            <span className="muted small">
-              {next.course.title} · {next.lesson.video.minutes} min video, key points, practice and a short exam
+            <h1 className="poster">{next.lesson.title}</h1>
+            <span className="next-meta">
+              {next.course.title} · {next.lesson.video.minutes} min video, key points, practice, exam
             </span>
-            <div className="row" style={{ gap: 10, marginTop: 4 }}>
-              <div className="xp-bar grow" style={{ maxWidth: 260 }}>
-                <div style={{ width: `${(passedLessons / Math.max(1, allLessons)) * 100}%`, background: "var(--lv)" }} />
-              </div>
-              <span className="faint small">
-                {passedLessons}/{allLessons} lessons
+            <div className="next-actions">
+              <button className="btn primary big">
+                {passedLessons ? "Continue" : "Start"} <Icon.next />
+              </button>
+              <button
+                className="btn ghost"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  navigate("courses");
+                }}
+              >
+                All courses
+              </button>
+              <span className="next-progress">
+                <span className="xp-bar">
+                  <span style={{ width: `${(passedLessons / Math.max(1, allLessons)) * 100}%` }} />
+                </span>
+                <span className="faint small tnum">
+                  {passedLessons}/{allLessons} lessons
+                </span>
               </span>
             </div>
           </div>
-          <div className="col hero-actions" style={{ gap: 8 }}>
-            <button className="btn primary big">
-              {passedLessons ? "Continue" : "Start"} <Icon.next />
-            </button>
-            <button
-              className="btn ghost"
-              onClick={(e) => {
-                e.stopPropagation();
-                navigate("courses");
-              }}
-            >
-              All courses
-            </button>
+        ) : courses ? (
+          <div className="next-up" onClick={() => navigate("courses")}>
+            <span className="eyebrow">{greet}</span>
+            <h1 className="poster">Every lesson passed</h1>
+            <span className="next-meta">All {allLessons} lessons done. Replay any course to refresh it.</span>
           </div>
-        </div>
-      ) : courses ? (
-        <div className="hero-card done" onClick={() => navigate("courses")}>
-          <span className="state-icon good">
-            <Icon.cap />
-          </span>
-          <div className="col grow">
-            <span className="hero-title">Every lesson passed!</span>
-            <span className="muted">You've completed all {allLessons} lessons. Replay any course to refresh.</span>
-          </div>
-        </div>
-      ) : (
-        <div className="hero-card skeleton" />
-      )}
+        ) : (
+          <div className="next-up skeleton" />
+        )}
 
-      <div className="home-grid">
+        <button className="clockface" onClick={() => navigate("achievements")} aria-label="Your ratings and level">
+          <span className="clockface-windows">
+            <Lcd value={play.rating ?? 1000} label="My Elo" />
+            <Lcd value={ps.rating} label="Puzzles" />
+            <Lcd className="wide" value={String(streak).padStart(3, "!")} label={solvedToday ? "Day streak · solved today" : "Day streak"} />
+          </span>
+          <span className="clockface-foot">
+            <span className="tnum">
+              Level {lv.level} · {levelTitle(lv.level)}
+            </span>
+            <span className="xp-bar thin">
+              <span style={{ width: `${lv.pct * 100}%` }} />
+            </span>
+            <span className="tnum">{prog.xp} XP</span>
+          </span>
+        </button>
+      </section>
+
+      <div className="keys">
         {tiles.map((t) => (
-          <button key={t.title} className="tile tile-row" onClick={t.go}>
+          <button key={t.title} className="key" onClick={t.go}>
             <span className="ico">
               <t.icon />
             </span>

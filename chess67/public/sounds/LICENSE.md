@@ -1,7 +1,7 @@
 # Sound credits
 
-Real recordings of wooden chess pieces (no synthesis). Single hits were cut, trimmed and lightly EQ'd for
-Chess 67 (`design/sounds/make_sounds.py`, `design/sounds/options/make_options.py`). Every source is public
+Real recordings (no synthesis): wooden chess pieces, a marble coaster, plastic board-game pieces and UI clicks. Single hits were cut, trimmed and lightly EQ'd for
+Chess 67 (`design/sounds/make_sounds.py`, `design/sounds/options/make_options.py`, v1.4 sets: `design/sounds/options/make_v14.py`, levelled to the same loudness). Every source is public
 domain (CC0 1.0) and credited here anyway.
 
 ## Move sound sets (Settings > Sound > Move sound)
@@ -14,6 +14,10 @@ Each set has `move1-3`, `capture`, `check` and `castle`.
 | `3_roomy_tock/` | the same pieces with a little room sound | [Chess Pieces Move (Far)](https://freesound.org/people/JJTaynos/sounds/733932/) | JJTaynos | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `4_soft_felt/` | quiet, soft (felt-bottomed pieces) | [Chess Pieces](https://freesound.org/people/MattyCauldron/sounds/765866/) | MattyCauldron | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `5_bright_click/` | bright, clicky | [Chess_foley_1](https://freesound.org/people/Amatsuuu/sounds/629182/) | Amatsuuu | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `6_small_wood/` | small wooden set, lighter than the tocks | [Small Chess Set](https://freesound.org/people/IENBA/sounds/849792/) | IENBA | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `7_marble/` | hard, bright stone click | [Marble Coaster Hard Clicks](https://freesound.org/people/loganzsound/sounds/875428/) | loganzsound | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `8_soft_plastic/` | dull, soft plastic tap | [Board game taps and clatter](https://freesound.org/people/taure/sounds/569788/) | taure | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `9_minimal_click/` | quiet minimal UI tick | [Minimal UI pack: pops, clicks, ticks](https://freesound.org/people/DesignDean/sounds/538236/) | DesignDean | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 ## Shared by every set
 | File | Source | Author | Licence |
