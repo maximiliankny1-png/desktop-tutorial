@@ -1,13 +1,14 @@
 {
   "name": "chess67",
   "private": true,
-  "version": "1.2.1",
+  "version": "1.2.2",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "tauri": "tauri",
-    "test": "node --experimental-strip-types --no-warnings scripts/test-maia.ts"
+    "test": "node --experimental-strip-types --no-warnings scripts/test-maia.ts",
+    "test:review": "node scripts/test-review.mjs"
   },
   "dependencies": {
     "@capacitor/core": "^7.6.11",
@@ -24,6 +25,7 @@
     "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^4.7.0",
+    "playwright-core": "^1.65.2",
     "typescript": "5.7",
     "vite": "^6.4.6"
   }

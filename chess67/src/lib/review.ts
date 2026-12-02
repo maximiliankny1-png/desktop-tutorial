@@ -205,6 +205,16 @@ function emptyCounts(): Record<Cls, number> {
 }
 
 /**
+ * Node budget per position for a review-strength setting (the old "depth" values).
+ * A fixed node count on a single-threaded engine with the hash cleared before every
+ * position makes a review reproducible: the same game + setting always gives the same result.
+ */
+export function reviewNodes(setting: number): number {
+  const table: Record<number, number> = { 11: 150_000, 14: 400_000, 16: 1_000_000, 22: 3_000_000 };
+  return table[setting] ?? Math.round(400_000 * Math.pow(1.6, setting - 14));
+}
+
+/**
  * Analyse every position of a mainline in parallel engine workers and classify each move.
  * @param fens positions of the mainline, fens[0] = start position
  * @param ucis moves, ucis[i] leads from fens[i] to fens[i+1]
@@ -218,6 +228,7 @@ export async function reviewGame(
   signal: { cancelled: boolean },
 ): Promise<GameReview | null> {
   const total = fens.length;
+  const nodes = reviewNodes(depth);
   const evals: (PosEval | null)[] = new Array(total).fill(null);
   let done = 0;
   const queue: number[] = [];
@@ -236,12 +247,12 @@ export async function reviewGame(
   try {
     await Promise.all(
       engines.map(async (eng) => {
-        eng.newGame();
         while (queue.length && !signal.cancelled) {
           const i = queue.shift()!;
           const fen = fens[i];
           const whiteToMove = fen.split(" ")[1] === "w";
-          const res = await eng.analyze({ fen, depth, multipv: 2 });
+          eng.newGame(); // clear the hash: results must not depend on which worker saw which position before
+          const res = await eng.analyze({ fen, nodes, multipv: 2 });
           evals[i] = toPosEval(res.lines, whiteToMove, res.depth);
           done++;
           onProgress(done, total);
@@ -268,52 +279,88 @@ export async function reviewGame(
     }
   }
 
+  // engine for re-searches (played move == engine's best but it still loses: find the real alternative)
+  let altEngine: Stockfish | null = null;
+  const altSearch = async (fen: string, exclude: string): Promise<PosEval | null> => {
+    const c = new Chess(fen);
+    const others = c
+      .moves({ verbose: true })
+      .map((m) => m.from + m.to + (m.promotion ?? ""))
+      .filter((u) => u !== exclude);
+    if (!others.length) return null;
+    altEngine ??= new Stockfish();
+    altEngine.newGame();
+    const res = await altEngine.analyze({ fen, nodes, multipv: 1, searchmoves: others });
+    if (!res.lines.length) return null;
+    return toPosEval(res.lines, fen.split(" ")[1] === "w", res.depth);
+  };
+
+  try {
   for (let i = 1; i < total; i++) {
-    const before = ev[i - 1];
+    let before = ev[i - 1];
     const after = ev[i];
     const moverWhite = fens[i - 1].split(" ")[1] === "w";
     const sign = moverWhite ? 1 : -1;
-    const winBefore = winPercent(sign * before.cp);
-    const winAfter = winPercent(sign * after.cp);
-    const loss = Math.max(0, winBefore - winAfter);
     const uci = ucis[i - 1];
-    const isBest = before.best === uci;
-    let cls: Cls;
-    if (i <= bookUntil) cls = "book";
-    else if (isBest || loss < 0.6) {
-      cls = "best";
-      // only-move: second best is much worse
-      if (before.secondCp !== null && isBest) {
-        const secondWin = winPercent(sign * before.secondCp);
-        if (winAfter - secondWin >= 18 && winBefore < 97 && winAfter > 30) cls = "great";
-      }
-    } else if (loss < 2.5) cls = "excellent";
-    else if (loss < 6) cls = "good";
-    else if (loss < 12) cls = "inaccuracy";
-    else if (loss < 22) cls = "mistake";
-    else cls = "blunder";
+    const winAfter = winPercent(sign * after.cp);
 
-    // brilliant (rare): a real sacrifice that is the best or near-best move and isn't losing.
-    // Not in the opening book, not when already totally winning (unless it forces mate),
-    // and the sacrifice must still hold up at the engine's next move (no instant refutation).
-    const forcesMate = after.mate !== null && sign * after.mate > 0;
-    if ((cls === "best" || cls === "great" || (cls === "excellent" && loss < 1.5)) && winAfter >= 50 && (winBefore < 95 || forcesMate)) {
-      if (isSacrifice(fens[i - 1], uci) && (after.mate === null || sign * after.mate > 0)) cls = "brilliant";
-    }
-    // missed: opponent just erred and we didn't punish it
-    if ((cls === "inaccuracy" || cls === "mistake" || cls === "blunder") && moves.length) {
-      const prev = moves[moves.length - 1];
-      if ((prev.cls === "mistake" || prev.cls === "blunder" || prev.cls === "miss") && winAfter < 75 && winBefore >= 60 && cls !== "blunder") {
-        cls = "miss";
+    const classify = (bef: PosEval) => {
+      const winBefore = winPercent(sign * bef.cp);
+      const loss = Math.max(0, winBefore - winAfter);
+      const isBest = bef.best === uci;
+      let cls: Cls;
+      if (i <= bookUntil) cls = "book";
+      else if (isBest || loss < 0.6) {
+        cls = "best";
+        // only-move: second best is much worse
+        if (bef.secondCp !== null && isBest) {
+          const secondWin = winPercent(sign * bef.secondCp);
+          if (winAfter - secondWin >= 18 && winBefore < 97 && winAfter > 30) cls = "great";
+        }
+      } else if (loss < 2.5) cls = "excellent";
+      else if (loss < 6) cls = "good";
+      else if (loss < 12) cls = "inaccuracy";
+      else if (loss < 22) cls = "mistake";
+      else cls = "blunder";
+
+      // brilliant (rare): a real sacrifice that is the best or near-best move and isn't losing.
+      // Not when already totally winning (unless it forces mate), and not refuted by the reply.
+      const forcesMate = after.mate !== null && sign * after.mate > 0;
+      if ((cls === "best" || cls === "great" || (cls === "excellent" && loss < 1.5)) && winAfter >= 50 && (winBefore < 95 || forcesMate)) {
+        if (isSacrifice(fens[i - 1], uci) && (after.mate === null || sign * after.mate > 0)) cls = "brilliant";
+      }
+      // missed: opponent just erred and we didn't punish it
+      if ((cls === "inaccuracy" || cls === "mistake" || cls === "blunder") && moves.length) {
+        const prev = moves[moves.length - 1];
+        if ((prev.cls === "mistake" || prev.cls === "blunder" || prev.cls === "miss") && winAfter < 75 && winBefore >= 60 && cls !== "blunder") {
+          cls = "miss";
+        }
+      }
+      // taking a piece the opponent just blundered is the obvious move, not a "great" one
+      if (cls === "great" && sans[i - 1].includes("x") && moves.length && ["blunder", "mistake", "miss"].includes(moves[moves.length - 1].cls)) cls = "best";
+      // allowing a forced mate (that wasn't already on the board) is at least a mistake
+      const allowsMate = after.mate !== null && sign * after.mate < 0 && !(bef.mate !== null && sign * bef.mate < 0);
+      if (allowsMate && loss >= 3 && (cls === "best" || cls === "excellent" || cls === "good" || cls === "inaccuracy")) cls = winBefore >= 20 ? "blunder" : "mistake";
+      // mate missed while still winning: treat as miss rather than blunder
+      if (cls === "blunder" && bef.mate !== null && sign * bef.mate > 0 && winAfter > 80) cls = "miss";
+      return { cls, loss };
+    };
+
+    let { cls, loss } = classify(before);
+    // The played move is the engine's own choice (or there is no choice), yet it rates as a mistake:
+    // the "before" search didn't see far enough. Search again without the played move. If another
+    // move really is better, that's the better move (same node budget); if not, the move was best.
+    const isBadCls = (c: Cls) => c === "inaccuracy" || c === "mistake" || c === "miss" || c === "blunder";
+    if (isBadCls(cls) && (!before.best || before.best === uci) && !signal.cancelled) {
+      const alt = await altSearch(fens[i - 1], uci);
+      if (alt && alt.best && winPercent(sign * alt.cp) > winAfter + 2) {
+        before = { ...alt, secondCp: null };
+        ({ cls, loss } = classify(before));
+      } else {
+        cls = "best";
+        loss = 0;
       }
     }
-    // taking a piece the opponent just blundered is the obvious move, not a "great" one
-    if (cls === "great" && sans[i - 1].includes("x") && moves.length && ["blunder", "mistake", "miss"].includes(moves[moves.length - 1].cls)) cls = "best";
-    // allowing a forced mate (that wasn't already on the board) is at least a mistake
-    const allowsMate = after.mate !== null && sign * after.mate < 0 && !(before.mate !== null && sign * before.mate < 0);
-    if (allowsMate && loss >= 3 && (cls === "best" || cls === "excellent" || cls === "good" || cls === "inaccuracy")) cls = winBefore >= 20 ? "blunder" : "mistake";
-    // mate missed while still winning: treat as miss rather than blunder
-    if (cls === "blunder" && before.mate !== null && sign * before.mate > 0 && winAfter > 80) cls = "miss";
 
     const bestSan = sanOf(fens[i - 1], before.best);
     const cpOf = (e: PosEval) => Math.max(-1000, Math.min(1000, sign * e.cp));
@@ -336,6 +383,7 @@ export async function reviewGame(
         mateAfter: after.mate === null ? null : sign * after.mate,
         bad,
         miss: cls === "miss",
+        brilliant: cls === "brilliant",
       });
       problem = ex.problem;
       better = ["best", "book", "brilliant", "great"].includes(cls) ? null : ex.better;
@@ -359,6 +407,10 @@ export async function reviewGame(
       cpLoss,
     });
   }
+  } finally {
+    (altEngine as Stockfish | null)?.terminate();
+  }
+  if (signal.cancelled) return null;
 
   const counts = { w: emptyCounts(), b: emptyCounts() };
   moves.forEach((m, i) => {
@@ -390,7 +442,7 @@ export function clsSentence(cls: Cls, san: string, problem: string | undefined, 
     case "book":
       return `${san} is a well-known opening move.`;
     case "brilliant":
-      return `Brilliant! ${san} gives up material for a stronger position, and the engine agrees it works.${problem ? " " + problem : ""}`;
+      return `Brilliant! ${problem || `${san} gives up material for a stronger position, and the engine agrees it works.`}`;
     case "great":
       return `Great move. ${san} is the only move that keeps your position together.${problem ? " " + problem : ""}`;
     case "best":

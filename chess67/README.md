@@ -14,7 +14,7 @@ A personal chess learning app for **Windows** and **Android** (macOS/Linux build
 - **Board vision**: a 30-second coordinates trainer (find the square), as White or Black.
 - **Wooden move sounds**: real recordings of wooden pieces on a wooden board (CC0, Freesound), in **five sets** to choose from in Settings → Sound (Deep thud, Crisp tock (default), Roomy tock, Soft felt, Bright click; tap one to hear it). Each set has three move variants, capture, check (the set's own, firmer move sound) and castle; game start and end are shared. See `public/sounds/LICENSE.md`.
 - **Puzzles**: 39,000 rated lichess puzzles (CC0), 60+ themes, difficulty levels, Puzzle Rush and Streak.
-- **Game review**: Stockfish 18 classifies every move (Brilliant, Great, Best, Excellent, Good, Book, Inaccuracy, Mistake, Miss, Blunder) with our own round icons on the board, in the move list and in the review panel. Every non-best move gets a coach note written locally from the engine line and simple detectors (hangs a piece, allows a fork/pin/skewer or mate, misses a win, king safety, development, open files...), e.g. "Rxg3 allows Bxf4+, forking your king and rook. Better was Be5...", with the better move as a green arrow, the eval swing and **Show line**. The overview shows each side's accuracy, an estimated game rating (accuracy + average centipawn loss), clickable counts per move class, a clickable eval graph and a written summary (opening, where it was decided, best and worst moments, one thing to work on). Brilliant is kept rare: a real sacrifice that's the best or near-best move and not losing. Then **practise your mistakes**.
+- **Game review**: Stockfish 18 classifies every move (Brilliant, Great, Best, Excellent, Good, Book, Inaccuracy, Mistake, Miss, Blunder) with our own round icons on the board, in the move list and in the review panel. Every non-best move gets a coach note written locally from the engine line and simple detectors (hangs a piece, allows a fork/pin/skewer or mate, misses a win, king safety, development, open files...), e.g. "Rxg3 allows Bxf4+, forking your king and rook. Better was Be5...", with the better move as a green arrow, the eval swing and **Show line**. The overview shows each side's accuracy, an estimated game rating (accuracy + average centipawn loss), clickable counts per move class, a clickable eval graph and a written summary (opening, where it was decided, best and worst moments, one thing to work on). Brilliant is kept rare: a real sacrifice that's the best or near-best move and not losing, and its note says what was given up and what it forces ("Qb8+ sacrifices the queen: after Nxb8, Rd8 is checkmate"). Reviews are reproducible: the same game and strength setting always give the same result. Then **practise your mistakes**.
 - **Sev, the one bot**: adjustable Elo (400–3000). It plays human moves via [Maia](https://maiachess.com) networks trained on real games, so its mistakes are human ones, not random blunders. It **chats** and comments on your moves, and coaches you in lesson games.
 - **My Elo**: your own rating, updated after every rated game against Sev, with a history graph.
 - **Openings trainer**: all 3,865 lichess book lines, drilled with **spaced repetition** (SM-2); popular openings first. Plus an opening explorer, "what do humans play here?" (Maia), and endgame drills.
@@ -26,9 +26,9 @@ A personal chess learning app for **Windows** and **Android** (macOS/Linux build
 
 | Platform | File | Notes |
 | --- | --- | --- |
-| Windows 10/11 | `release/Chess 67_1.2.1_x64-setup.exe` | Not code-signed: if SmartScreen appears, click **More info → Run anyway**. Installs per user, no admin. |
+| Windows 10/11 | `release/Chess 67_1.2.2_x64-setup.exe` | Not code-signed: if SmartScreen appears, click **More info → Run anyway**. Installs per user, no admin. |
 | Android 6+ | `release/Chess67.apk` | Signed with a self-made key; v1.1 uses the same key, so it installs over v1.0 and keeps your progress. On the phone allow **Install unknown apps** for your browser/file manager, then open the APK. |
-| Linux | GitHub release `chess67-v1.2.1` | `.AppImage` / `.deb`, built by the `chess67-build` workflow. |
+| Linux | GitHub release `chess67-v1.2.2` | `.AppImage` / `.deb`, built by the `chess67-build` workflow. |
 | macOS | `chess67-build` workflow, **Run workflow** with *macos* ticked | macOS runners are only started on manual trigger. macOS: right-click the app → **Open** the first time (unsigned). |
 
 Everything except the YouTube videos and the chess.com/lichess import works offline.
@@ -48,6 +48,8 @@ cd android && ./gradlew assembleRelease   # -> android/app/build/outputs/apk/rel
 ```
 
 Android signing reads `signing/keystore.properties` (not committed; create your own keystore with `keytool`).
+
+Tests: `npm test` (Maia), `npm run test:review` (Game Review regression in Chrome: reproducibility, Opera Game, Legal's mate).
 
 Data scripts: `scripts/build_puzzles.py` (lichess puzzle subset), `scripts/build-openings.ts` (opening names/lines). Course content lives in `public/courses.json`; sources and research notes are in `docs/RESEARCH.md`.
 

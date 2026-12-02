@@ -27,6 +27,8 @@ export interface ExplainInput {
   mateAfter: number | null;
   bad: boolean;
   miss: boolean;
+  /** brilliant moves get a note on what was sacrificed and what it forces */
+  brilliant?: boolean;
 }
 
 export interface Explanation {
@@ -241,6 +243,48 @@ function positionalReason(before: Chess, after: Chess, m: Move): string | null {
 
 const queensOn = (c: Chess) => piecesOf(c, "w").some((p) => p.type === "q") || piecesOf(c, "b").some((p) => p.type === "q");
 
+/** SANs of a line from `fen` (stops at the first illegal move) */
+function lineSans(fen: string, pv: string[], n: number): string[] {
+  const c = new Chess(fen);
+  const out: string[] = [];
+  for (const u of pv.slice(0, n)) {
+    try {
+      out.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san);
+    } catch {
+      break;
+    }
+  }
+  return out;
+}
+
+/** "Qb8+ sacrifices the queen: after Nxb8, Rd8 is checkmate." */
+function sacrificeNote(x: ExplainInput): string {
+  const played = play(x.fenBefore, x.uci);
+  if (!played) return `${x.san} gives up material for a stronger position.`;
+  const m = played.m;
+  const piece = NAME[m.promotion ?? m.piece];
+  const offered = m.captured ? `gives up the ${piece} for a ${NAME[m.captured]}` : `sacrifices the ${piece}`;
+  const line = lineSans(x.fenAfter, x.replyPv, 6);
+  const reply = line[0];
+  const side = played.c.turn() === "w" ? "b" : "w";
+  // forced mate: spell out a short one, otherwise give the length
+  if (x.mateAfter !== null && x.mateAfter > 0) {
+    if (line.length >= 2 && x.mateAfter <= 2 && line[line.length - 1]?.includes("#")) {
+      const rest = line.slice(1);
+      const last = rest[rest.length - 1].replace("#", "");
+      const middle = rest.slice(0, -1);
+      return `${x.san} ${offered}: after ${reply}${middle.length ? `, ${middle.join(" ")}` : ""}, ${last} is checkmate.`;
+    }
+    return `${x.san} ${offered}${reply ? `: after ${reply}` : ""} it forces mate in ${x.mateAfter}.`;
+  }
+  // otherwise: what the follow-up wins back, or the lasting gain
+  const swing = materialSwing(x.fenBefore, [x.uci, ...x.replyPv], side, 6);
+  if (swing.net >= 1 && reply && line[1])
+    return `${x.san} ${offered}: after ${reply}, ${line[1]} wins ${article(describe(swing.net, swing.wonTypes, swing.lostTypes, 1))} back with interest.`;
+  if (x.cpAfter >= 150) return `${x.san} ${offered}, and the attack it opens is worth more than the material (about +${(x.cpAfter / 100).toFixed(1)}).`;
+  return `${x.san} ${offered} for activity, and the engine confirms it holds up.`;
+}
+
 // ----------------------------------------------------------------- main
 export function explain(x: ExplainInput): Explanation {
   const side = new Chess(x.fenBefore).turn();
@@ -267,7 +311,7 @@ export function explain(x: ExplainInput): Explanation {
         const defended = bp.c.attackers(bp.m.to, opp).length > 0;
         if (!defended && !fork) reasons.push(`takes the undefended ${NAME[bp.m.captured]} on ${bp.m.to}`);
       }
-      if (!reasons.length && swing.net >= 1) reasons.push(`wins ${describe(swing.net, swing.wonTypes, swing.lostTypes, 1)}`);
+      if (!reasons.length && swing.net >= 1) reasons.push(`wins ${article(describe(swing.net, swing.wonTypes, swing.lostTypes, 1))}`);
       if (bp.m.flags.includes("k") || bp.m.flags.includes("q")) reasons.push("gets your king safe by castling");
       // defending: the played move lost material (counting the move itself), the better move doesn't
       const playedSwing = materialSwing(x.fenBefore, [x.uci, ...x.replyPv], side, 5);
@@ -301,6 +345,7 @@ export function explain(x: ExplainInput): Explanation {
   }
 
   // ---------- what was wrong with the played move
+  if (x.brilliant) return { problem: sacrificeNote(x), better: null };
   if (!x.bad && !x.miss) {
     if (x.mateAfter !== null && x.mateAfter > 0) return { problem: `Keeps a forced mate in ${x.mateAfter}.`, better: null };
     return { problem: "", better };

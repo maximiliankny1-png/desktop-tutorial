@@ -25,6 +25,8 @@ export interface AnalyzeOptions {
   nodes?: number;
   infinite?: boolean;
   multipv?: number;
+  /** restrict the search to these moves (UCI searchmoves) */
+  searchmoves?: string[];
 }
 
 interface Job {
@@ -113,10 +115,11 @@ export class Stockfish {
     const moves = o.moves && o.moves.length ? ` moves ${o.moves.join(" ")}` : "";
     this.send(`position fen ${o.fen}${moves}`);
     job.started = true;
-    if (o.infinite) this.send("go infinite");
-    else if (o.movetime) this.send(`go movetime ${o.movetime}${o.depth ? ` depth ${o.depth}` : ""}`);
-    else if (o.nodes) this.send(`go nodes ${o.nodes}`);
-    else this.send(`go depth ${o.depth ?? 16}`);
+    const sm = o.searchmoves && o.searchmoves.length ? ` searchmoves ${o.searchmoves.join(" ")}` : "";
+    if (o.infinite) this.send(`go infinite${sm}`);
+    else if (o.movetime) this.send(`go movetime ${o.movetime}${o.depth ? ` depth ${o.depth}` : ""}${sm}`);
+    else if (o.nodes) this.send(`go nodes ${o.nodes}${sm}`);
+    else this.send(`go depth ${o.depth ?? 16}${sm}`);
   }
 
   /**

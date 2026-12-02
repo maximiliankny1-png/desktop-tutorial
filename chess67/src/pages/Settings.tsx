@@ -165,18 +165,18 @@ export default function Settings() {
           <div className="card col" style={{ gap: 14 }}>
             <h2>Engine & bots</h2>
             <div className="col">
-              <span className="label">Game review depth</span>
+              <span className="label">Game review strength</span>
               <Seg
                 value={s.reviewDepth}
                 options={[
-                  { value: 11, label: "Fast (11)" },
-                  { value: 14, label: "Normal (14)" },
-                  { value: 16, label: "Strong (16)" },
-                  { value: 22, label: "Deep (22)" },
+                  { value: 11, label: "Fast" },
+                  { value: 14, label: "Normal" },
+                  { value: 16, label: "Strong" },
+                  { value: 22, label: "Deep" },
                 ]}
                 onChange={(v) => set({ reviewDepth: v })}
               />
-              <span className="faint small">Deeper is more accurate but slower. Reviews use several CPU cores in parallel.</span>
+              <span className="faint small">Stronger is more accurate but slower. Each position gets a fixed amount of engine work, so reviewing the same game twice gives the same result.</span>
             </div>
             <div className="col">
               <span className="label">Bot thinking speed (untimed games)</span>
@@ -196,7 +196,7 @@ export default function Settings() {
           <div className="card col" style={{ gap: 10 }}>
             <h2>About</h2>
             <div className="muted small" style={{ lineHeight: 1.7 }}>
-              <b style={{ color: "var(--text)" }}>Chess 67</b> v1.2.1, a personal chess trainer.
+              <b style={{ color: "var(--text)" }}>Chess 67</b> v1.2.2, a personal chess trainer.
               <br />
               Engine: Stockfish 18 (lite WASM build by Nathan Rugg / Chess.com, GPLv3).
               <br />

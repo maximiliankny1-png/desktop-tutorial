@@ -8,7 +8,7 @@ import { Icon } from "../components/icons.tsx";
 import { PlayerBar } from "../components/common.tsx";
 import { Stockfish, formatScore, whiteCp, type EngineLine } from "../engines/stockfish.ts";
 import { GameTree, splitPgn, type TreeNode } from "../lib/tree.ts";
-import { CLS_INFO, CLS_ORDER, reviewGame, type GameReview, type MoveReview } from "../lib/review.ts";
+import { CLS_INFO, CLS_ORDER, clsSentence, reviewGame, reviewNodes, type GameReview, type MoveReview } from "../lib/review.ts";
 import { gamesStore, load, newId, save, saveGame, updateGame, useSettings, settingsStore } from "../lib/store.ts";
 import { soundForMove } from "../lib/sound.ts";
 import { copyText, downloadText, toast } from "../lib/toast.ts";
@@ -500,7 +500,6 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
     const e = review?.evals[k];
     return e ? formatScore({ cp: e.cp, mate: e.mate ?? undefined }, true) : "";
   };
-  const isBadCls = (c: string) => ["inaccuracy", "mistake", "miss", "blunder"].includes(c);
 
   const feedback = curReview ? (
     <div className={`feedback rv-feedback cls-${curReview.cls}`}>
@@ -521,7 +520,8 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
       <div className="rv-text">
         {curReview.problem !== undefined ? (
           <>
-            {curReview.problem ? <p>{curReview.problem}</p> : !isBadCls(curReview.cls) && curReview.explain ? <p>{curReview.explain}</p> : null}
+            {/* the better move is shown once, as its own line below */}
+            <p>{curReview.problem || clsSentence(curReview.cls, curReview.san, undefined, null)}</p>
             {curReview.better && (
               <p className="rv-better">
                 <span className="rv-better-dot" aria-hidden />
@@ -660,7 +660,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
         )}
       </div>
       <div className="faint small" style={{ textAlign: "center" }}>
-        Stockfish 18 · depth {review.depth}
+        Stockfish 18 · {Math.round(reviewNodes(review.depth) / 1000)}k nodes per position
         {review.acpl ? ` · avg. centipawn loss ${Math.round(review.acpl.w)} / ${Math.round(review.acpl.b)}` : ""}
       </div>
     </div>
@@ -751,7 +751,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
                 <Icon.target /> Practice your mistakes
               </button>
               <button className="btn wide" onClick={() => void startReview()}>
-                <Icon.refresh /> Re-run review (depth {settings.reviewDepth})
+                <Icon.refresh /> Re-run review
               </button>
             </>
           ) : (
