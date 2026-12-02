@@ -1,3 +1,28 @@
+# Chess 67: reviewer handoff (cloud chat, 2 Dec 2026, evening)
+
+## Roles
+- **Builder:** the user's terminal Claude Code on their Windows PC (`C:\Chess 67`, sync with `powershell -ExecutionPolicy Bypass -File "C:\Chess 67\sync.ps1"`). Writes the app, holds the Android signing key (cert SHA-256 `8878ca3b`), builds, signs, tags, deploys the website (`npm run deploy`).
+- **Reviewer (cloud chat):** can't reach the PC (Remote Control folders are listed but not offered to cloud sessions; Desktop Commander runs in the cloud container, not on the PC) and can't type into the PC terminal. Works through GitHub only: pull `main`, build, screenshot every page (desktop 1366x820, Pixel 7, iPhone 14 size; light + dark; overlap check), test the live site https://chess-67.pages.dev, check Actions/releases with `gh api`, log in `CHECKLIST.md`, write paste-ready prompts for the builder. Commit on a `claude/...` branch, fast-forward `main`, push both.
+- Cloud tips: `npm ci` before `npm run test:review` (playwright-core is a devDependency; the script wants Chrome, so swap in the preinstalled Playwright + `chromium.launch()`); no WebKit in the container, emulate iPhone in Chromium; dismiss the iOS install hint with localStorage `c67:installHintSeen = true`; settings key `c67:settings` (`{appTheme, themeChosen}`). macOS builds: dispatch `chess67-build.yml` with `inputs[macos]=true` on the tag (runners are scarce, re-run if cancelled); the .dmg is an Actions artifact only, not on the release page.
+
+## Status
+- **Latest: v1.3.0** (tag + GitHub release with .exe/.AppImage/.deb/APK, versionCode 7) and the **website https://chess-67.pages.dev** (Cloudflare Pages project `chess-67`, PWA, offline). Reviewed and passed (see `CHECKLIST.md`).
+- Since v1.2: Staunty pieces (+ Classic, Maestro, Chess 67), knight icon, 106 lessons / 23 courses, 96 achievements, 5 selectable CC0 wooden sound sets (`design/sounds/options/`, made by the reviewer from Freesound), red premoves, thick yellow arrows with L-shaped knight arrows, red right-click squares, chess.com-style Game Review (own icons, coach notes with better move, accuracy + game rating, summary, reproducible fixed-node reviews), web/PWA build with data export/import.
+- Showcase screenshots of v1.3 were sent to the user (scratchpad only, not committed).
+- A Mac .dmg of v1.2.2 was built once via Actions and sent to the user. No Mac build for v1.3.0 yet.
+
+## Open
+1. **User:** add GitHub secrets `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` and switch the `website` job on (steps in `CHECKLIST.md`, "Waiting for the user"). Never let the builder read the Windows credential store for this.
+2. **User:** check sounds by ear on a real phone (nobody has heard them), especially iPhone Safari after the first tap.
+3. Re-check the 21 v1.2 chapter-based lessons against real transcripts when YouTube allows.
+4. Review nits (not blocking): a move that allows mate when already losing counts as Mistake, not Blunder; "Qxd7, which wins a bishop" wording; generous game ratings for weak play; quiet positional notes are generic.
+5. No scheduled checks are active.
+
+## How the user works
+Short casual messages; wants finished results and paste-ready prompts, terse replies. Send files (APK/exe/dmg/screenshots) with SendUserFile. Don't schedule anything unless asked. Never touch their Gmail.
+
+---
+
 # Session handoff: v1.3.0 website (2 Dec 2026, builder on the PC)
 
 **Live: https://chess-67.pages.dev** (`chess67.pages.dev` was already taken by someone else, so the Cloudflare project is `chess-67`.)
