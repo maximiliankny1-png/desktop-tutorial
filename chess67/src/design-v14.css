@@ -1205,3 +1205,29 @@ html.focus-mode .install-hint {
 .clockface .lcd.wide .lcd-digits {
   font-size: 24px;
 }
+
+/* v1.4.1 phones: a clear gap under the status bar on every page. Phone browsers (iPhone Safari above all) blur
+   whatever sits in the strip just under the status bar, so content, the board included, starts well below it. */
+@media (max-width: 760px) {
+  :root {
+    --top-gap: 36px;
+  }
+  .main {
+    padding-top: calc(env(safe-area-inset-top, 0px) + var(--top-gap));
+  }
+  .native-android .main {
+    padding-top: calc(var(--sat, 30px) + var(--top-gap));
+  }
+  .focus-layer {
+    padding-top: calc(14px + var(--top-gap) + max(env(safe-area-inset-top, 0px), var(--sat, 0px)));
+  }
+  .focus-exit {
+    top: calc(8px + var(--top-gap) / 2 + max(env(safe-area-inset-top, 0px), var(--sat, 0px)));
+  }
+}
+@media (max-width: 760px) {
+  /* iPhone Safari may report no inset while its status bar still overlays the page: never start above 64px there */
+  .web.ios .main {
+    padding-top: max(64px, calc(env(safe-area-inset-top, 0px) + var(--top-gap)));
+  }
+}

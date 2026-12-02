@@ -1,3 +1,9 @@
+# Session handoff: v1.4.1 (3 Dec 2026, builder on the PC)
+
+Fix on request: on phones every page now starts well below the status bar (36px extra, at least 64px on iPhone Safari) so nothing sits in the blurred strip at the top. Live (build 1.4.1), tag `chess67-v1.4.1`, APK versionCode 9, Windows 1.4.1 installed on the user's PC. Open: user to confirm on the real phone. Everything else as in the v1.4.0 handoff below.
+
+---
+
 # Session handoff: v1.4.0 (2 Dec 2026, late evening, builder on the PC)
 
 **Live: https://chess-67.pages.dev** (build 1.4.0). Tag `chess67-v1.4.0` pushed; `release/` has `Chess67.apk` (versionCode 8, cert 8878ca3b) and `Chess 67_1.4.0_x64-setup.exe`.
