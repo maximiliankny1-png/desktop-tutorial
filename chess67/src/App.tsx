@@ -17,6 +17,8 @@ import Achievements from "./pages/Achievements.tsx";
 import { loadOpenings } from "./lib/openings.ts";
 import { subscribeToast } from "./lib/toast.ts";
 import { subscribeXp } from "./lib/progress.ts";
+import { APP_VERSION } from "./lib/platform.ts";
+import InstallHint from "./components/InstallHint.tsx";
 
 export interface NavEntry {
   page: Page;
@@ -136,7 +138,7 @@ export default function App() {
           </button>
         ))}
         <div className="spacer" />
-        <div className="version">v1.2.2 · Stockfish 18 · Maia</div>
+        <div className="version">v{APP_VERSION} · Stockfish 18 · Maia</div>
       </nav>
       <main className="main">{content}</main>
       {mobile && more && (
@@ -181,6 +183,7 @@ export default function App() {
           </button>
         </nav>
       )}
+      <InstallHint />
       {toast && <div className="toast">{toast}</div>}
     </div>
   );

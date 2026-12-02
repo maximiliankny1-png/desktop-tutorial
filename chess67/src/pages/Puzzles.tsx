@@ -352,6 +352,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
   const orientation = r?.userColor === "b" ? "black" : "white";
   const arrows: Arrow[] = [];
   const highlights: { square: string; className: string }[] = [];
+  (window as unknown as { __c67puzzleStatus?: Status }).__c67puzzleStatus = status; // used by automated UI tests
   if (r && status === "turn" && hint > 0) {
     const mv = r.p.moves[r.idx];
     if (hint === 1) highlights.push({ square: mv.slice(0, 2), className: "hint" });

@@ -1,6 +1,6 @@
 [package]
 name = "chess67"
-version = "1.2.2"
+version = "1.3.0"
 description = "Chess 67"
 authors = ["Chess 67"]
 license = "GPL-3.0"

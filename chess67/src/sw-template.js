@@ -1,0 +1,96 @@
+// Chess 67 service worker (website only). vite.config.ts fills in BUILD and FILES at build time.
+// - install: precache every file of the build; files whose hash didn't change are copied from the old cache
+// - fetch:   page loads go network-first (so updates arrive), everything else cache-first; other sites
+//            (YouTube, chess.com, lichess) are never touched
+/* eslint-disable */
+const BUILD = __BUILD__;
+const FILES = __FILES__;
+const CACHE = "chess67-" + BUILD;
+const META = "/__chess67_files.json";
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    (async () => {
+      const cache = await caches.open(CACHE);
+      // previous build's file hashes, to skip re-downloading unchanged files (the Maia nets alone are 12 MB)
+      let old = null;
+      let oldHashes = {};
+      for (const name of await caches.keys()) {
+        if (name === CACHE || !name.startsWith("chess67-")) continue;
+        const c = await caches.open(name);
+        const m = await c.match(META);
+        if (m) {
+          old = c;
+          oldHashes = await m.json().catch(() => ({}));
+        }
+      }
+      const urls = Object.keys(FILES);
+      let i = 0;
+      const worker = async () => {
+        while (i < urls.length) {
+          const url = urls[i++];
+          if (old && oldHashes[url] === FILES[url]) {
+            const r = await old.match(url);
+            if (r) {
+              await cache.put(url, r);
+              continue;
+            }
+          }
+          const r = await fetch(url, { cache: "no-cache" });
+          if (!r.ok) throw new Error("precache failed: " + url + " " + r.status);
+          await cache.put(url, r);
+        }
+      };
+      await Promise.all([worker(), worker(), worker(), worker()]);
+      await cache.put(META, new Response(JSON.stringify(FILES), { headers: { "Content-Type": "application/json" } }));
+      await self.skipWaiting();
+    })(),
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    (async () => {
+      for (const name of await caches.keys()) if (name.startsWith("chess67-") && name !== CACHE) await caches.delete(name);
+      await self.clients.claim();
+    })(),
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (req.mode === "navigate") {
+    event.respondWith(
+      (async () => {
+        try {
+          const r = await fetch(req);
+          if (r.ok) {
+            const cache = await caches.open(CACHE);
+            await cache.put("/", r.clone());
+          }
+          return r;
+        } catch {
+          return (await caches.match("/", { cacheName: CACHE })) || (await caches.match("/")) || Response.error();
+        }
+      })(),
+    );
+    return;
+  }
+
+  event.respondWith(
+    (async () => {
+      const hit = await caches.match(url.pathname, { cacheName: CACHE });
+      if (hit) return hit;
+      const r = await fetch(req);
+      if (r.ok && r.type === "basic" && !url.search) {
+        const cache = await caches.open(CACHE);
+        cache.put(url.pathname, r.clone()).catch(() => {});
+      }
+      return r;
+    })(),
+  );
+});

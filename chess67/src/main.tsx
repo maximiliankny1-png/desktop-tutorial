@@ -4,6 +4,9 @@ import ReactDOM from "react-dom/client";
 import App from "./App.tsx";
 import "./styles.css";
 import { PIECE_SETS, settingsStore } from "./lib/store.ts";
+import { isAndroidApp, isIOS, isStandalone, isWeb, registerServiceWorker } from "./lib/platform.ts";
+import { audioState, unlockAudio } from "./lib/sound.ts";
+import { navigate } from "./lib/nav.ts";
 
 // Piece images for every set: .pieces-<set> piece.<role>.<color>
 const roles: Record<string, string> = { pawn: "P", knight: "N", bishop: "B", rook: "R", queen: "Q", king: "K" };
@@ -34,11 +37,21 @@ document.addEventListener("click", (e) => {
 
 // Android (Capacitor): the WebView is edge-to-edge but reports no safe-area insets,
 // so reserve space for the status bar and gesture bar ourselves.
-const cap = (window as unknown as { Capacitor?: { getPlatform?: () => string } }).Capacitor;
-if (cap?.getPlatform?.() === "android") document.documentElement.classList.add("native-android");
+if (isAndroidApp) document.documentElement.classList.add("native-android");
+// Website: iOS home-screen app draws under the status bar (black-translucent), so pad with env(safe-area-inset-*).
+if (isWeb) document.documentElement.classList.add("web");
+if (isWeb && isIOS) document.documentElement.classList.add("ios");
+if (isWeb && isStandalone()) document.documentElement.classList.add("standalone");
+
+// iOS Safari (and Chrome's autoplay policy) only allow sound after a user gesture: unlock audio on the first tap/key.
+const unlockEvents = ["touchend", "pointerup", "click", "keydown"] as const;
+const onFirstGesture = () => {
+  if (unlockAudio()) unlockEvents.forEach((ev) => window.removeEventListener(ev, onFirstGesture, true));
+};
+unlockEvents.forEach((ev) => window.addEventListener(ev, onFirstGesture, true));
 
 // App theme (dark / light)
-const isAndroid = cap?.getPlatform?.() === "android";
+const isAndroid = isAndroidApp;
 const ThemeBars = registerPlugin<{ set(o: { light: boolean }): Promise<void>; insets(): Promise<{ top: number; bottom: number }> }>("ThemeBars");
 // Android: use the real status bar / gesture bar heights (camera cutouts make them vary per phone).
 if (isAndroid) {
@@ -68,6 +81,11 @@ window.addEventListener("contextmenu", (e) => {
   const t = e.target as HTMLElement;
   if (!(t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement)) e.preventDefault();
 });
+
+registerServiceWorker();
+
+// small hook for the automated browser tests (scripts/test-web.mjs)
+(window as unknown as { __c67: unknown }).__c67 = { navigate, audioState };
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

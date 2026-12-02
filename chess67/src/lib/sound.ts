@@ -127,7 +127,10 @@ function ac(): AudioContext | null {
   if (!settingsStore.get().sound) return null;
   try {
     if (!ctx) {
-      ctx = new AudioContext();
+      // older iPhones (iOS < 14.5) only have the prefixed constructor
+      const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
       noise = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.25), ctx.sampleRate);
       const d = noise.getChannelData(0);
       for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -141,12 +144,46 @@ function ac(): AudioContext | null {
       master.connect(comp).connect(ctx.destination);
       loadSamples(ctx);
     }
-    if (ctx.state === "suspended") void ctx.resume();
+    // iOS: "suspended" until a tap, "interrupted" after a call / app switch
+    if (ctx.state !== "running") void ctx.resume().catch(() => {});
     master!.gain.value = settingsStore.get().volume * 1.4;
     return ctx;
   } catch {
     return null;
   }
+}
+
+/**
+ * Call from a user gesture (tap, click, key). iOS Safari keeps Web Audio silent until it is resumed
+ * inside a gesture, and only "unlocks" once a sound has started there, so play one silent frame.
+ * Returns true once audio is running (or sound is off), so the caller can stop listening.
+ */
+export function unlockAudio(): boolean {
+  const c = ac();
+  if (!c) return settingsStore.get().sound; // sound off: keep listening for when it is turned on
+  try {
+    const b = c.createBuffer(1, 1, c.sampleRate);
+    const s = c.createBufferSource();
+    s.buffer = b;
+    s.connect(c.destination);
+    s.start(0);
+  } catch {
+    /* ignore */
+  }
+  return c.state === "running";
+}
+
+/** for automated tests: AudioContext state and which samples of the current set have loaded */
+export function audioState() {
+  const id = currentSet();
+  return { state: ctx?.state ?? "none", set: id, loaded: Object.keys(setBuffers[id] ?? {}), shared: Object.keys(sharedBuffers) };
+}
+
+// iOS suspends audio when the app goes to the background; wake it again on return
+if (typeof document !== "undefined") {
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && ctx && ctx.state !== "running") void ctx.resume().catch(() => {});
+  });
 }
 
 const vary = (x: number, amt = 0.05) => x * (1 + (Math.random() * 2 - 1) * amt);

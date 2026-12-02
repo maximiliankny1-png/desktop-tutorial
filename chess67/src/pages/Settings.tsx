@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "../components/icons.tsx";
 import Board from "../components/Board.tsx";
 import { Seg, Switch, Modal } from "../components/common.tsx";
 import { BOARD_THEMES, PIECE_SETS, settingsStore, useSettings } from "../lib/store.ts";
 import { DEFAULT_SOUND_SET, SOUND_SETS, playSound, previewSoundSet } from "../lib/sound.ts";
-import { toast } from "../lib/toast.ts";
+import { copyText, downloadText, readClipboard, toast } from "../lib/toast.ts";
+import { APP_VERSION, WEBSITE, canPromptInstall, isIOS, isNativeApp, isStandalone, onInstallAvailable, promptInstall } from "../lib/platform.ts";
+import { backupFilename, backupJson, describeBackup, parseBackup, restoreBackup, type Backup } from "../lib/backup.ts";
 
 const PREVIEW_FEN = "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4";
 
@@ -12,6 +14,23 @@ export default function Settings() {
   const s = useSettings();
   const set = settingsStore.set;
   const [confirmReset, setConfirmReset] = useState(false);
+  const [pending, setPending] = useState<Backup | null>(null);
+  const [pasteOpen, setPasteOpen] = useState(false);
+  const [pasteText, setPasteText] = useState("");
+  const [importError, setImportError] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [, setInstallTick] = useState(0);
+  useEffect(() => onInstallAvailable(() => setInstallTick((n) => n + 1)), []);
+
+  const tryImport = (text: string) => {
+    try {
+      setPending(parseBackup(text));
+      setImportError(null);
+      setPasteOpen(false);
+    } catch (e) {
+      setImportError((e as Error).message);
+    }
+  };
 
   return (
     <div className="page">
@@ -193,10 +212,80 @@ export default function Settings() {
             </div>
           </div>
 
+          <div className="card col" style={{ gap: 12 }} id="data">
+            <h2>Data</h2>
+            <div className="muted small">
+              Your games, reviews, puzzle rating, course progress, achievements and settings are saved on this device only. Export them to a file and
+              import it on your phone, PC, the website or the apps to carry your progress over.
+            </div>
+            <div className="row wrap" style={{ gap: 8 }}>
+              <button className="btn primary" onClick={() => downloadText(backupFilename(), backupJson(), "application/json")}>
+                <Icon.download /> Export my data
+              </button>
+              <button className="btn" onClick={() => fileRef.current?.click()}>
+                <Icon.import /> Import my data
+              </button>
+              <input
+                ref={fileRef}
+                type="file"
+                accept=".json,application/json"
+                hidden
+                onChange={async (e) => {
+                  const f = e.target.files?.[0];
+                  e.target.value = "";
+                  if (f) tryImport(await f.text());
+                }}
+              />
+            </div>
+            <div className="row wrap" style={{ gap: 8 }}>
+              <button className="btn small-btn" onClick={() => copyText(backupJson(), "Backup copied")}>
+                <Icon.copy /> Copy as text
+              </button>
+              <button
+                className="btn small-btn"
+                onClick={() => {
+                  setPasteText("");
+                  setImportError(null);
+                  setPasteOpen(true);
+                }}
+              >
+                Paste backup text
+              </button>
+            </div>
+            {importError && !pasteOpen && <div className="error">{importError}</div>}
+          </div>
+
+          {!isNativeApp && !isStandalone() && (isIOS || canPromptInstall()) && (
+            <div className="card col" style={{ gap: 10 }}>
+              <h2>Install</h2>
+              {isIOS ? (
+                <div className="muted small">
+                  In Safari, tap <b style={{ color: "var(--text)" }}>Share</b>, then <b style={{ color: "var(--text)" }}>Add to Home Screen</b>. Chess 67 then
+                  opens full screen like an app and works offline.
+                </div>
+              ) : (
+                <div>
+                  <button
+                    className="btn primary"
+                    onClick={async () => {
+                      if (await promptInstall()) toast("Chess 67 installed");
+                      setInstallTick((n) => n + 1);
+                    }}
+                  >
+                    <Icon.download /> Install Chess 67
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
           <div className="card col" style={{ gap: 10 }}>
             <h2>About</h2>
             <div className="muted small" style={{ lineHeight: 1.7 }}>
-              <b style={{ color: "var(--text)" }}>Chess 67</b> v1.2.2, a personal chess trainer.
+              <b style={{ color: "var(--text)" }}>Chess 67</b> v{APP_VERSION}, a personal chess trainer. Website:{" "}
+              <a href={WEBSITE} target="_blank" rel="noreferrer">
+                chess67.pages.dev
+              </a>
               <br />
               Engine: Stockfish 18 (lite WASM build by Nathan Rugg / Chess.com, GPLv3).
               <br />
@@ -224,6 +313,58 @@ export default function Settings() {
           </div>
         </div>
       </div>
+
+      {pasteOpen && (
+        <Modal onClose={() => setPasteOpen(false)} width={440}>
+          <div className="col" style={{ gap: 12 }}>
+            <h2>Paste backup text</h2>
+            <textarea rows={6} value={pasteText} onChange={(e) => setPasteText(e.target.value)} placeholder='{"app":"chess67", ...}' />
+            {importError && <div className="error">{importError}</div>}
+            <div className="row">
+              <button
+                className="btn grow"
+                onClick={async () => {
+                  const t = await readClipboard();
+                  if (t != null) setPasteText(t);
+                  else toast("Long-press the box and tap Paste");
+                }}
+              >
+                <Icon.copy /> Paste
+              </button>
+              <button className="btn grow primary" disabled={!pasteText.trim()} onClick={() => tryImport(pasteText)}>
+                Continue
+              </button>
+            </div>
+          </div>
+        </Modal>
+      )}
+
+      {pending && (
+        <Modal onClose={() => setPending(null)} width={400}>
+          <div className="col" style={{ gap: 14 }}>
+            <h2>Replace data on this device?</h2>
+            <div className="muted">
+              The backup has {describeBackup(pending)}. It replaces everything Chess 67 has saved on this device. Export first if you want to keep it.
+            </div>
+            <div className="row">
+              <button className="btn grow" onClick={() => setPending(null)}>
+                Cancel
+              </button>
+              <button
+                className="btn grow primary"
+                onClick={() => {
+                  restoreBackup(pending);
+                  setPending(null);
+                  toast("Data imported");
+                  setTimeout(() => location.reload(), 600);
+                }}
+              >
+                Import
+              </button>
+            </div>
+          </div>
+        </Modal>
+      )}
 
       {confirmReset && (
         <Modal onClose={() => setConfirmReset(false)} width={380}>

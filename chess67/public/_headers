@@ -1,0 +1,49 @@
+# Cloudflare Pages headers for chess67.pages.dev
+# No COOP/COEP: cross-origin isolation would break the YouTube lesson embeds (Stockfish is single-threaded anyway).
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/index.html
+  Cache-Control: no-cache
+
+/
+  Cache-Control: no-cache
+
+/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: no-cache
+
+# Vite's content-hashed bundles never change
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/engine/*.wasm
+  Content-Type: application/wasm
+
+/engine/*
+  Cache-Control: public, max-age=604800
+
+/maia/*
+  Cache-Control: public, max-age=604800
+
+/sounds/*
+  Cache-Control: public, max-age=604800
+
+/pieces/*
+  Cache-Control: public, max-age=604800
+
+/icons/*
+  Cache-Control: public, max-age=604800
+
+# data files change between releases: always revalidate (the service worker keeps them offline)
+/*.json
+  Cache-Control: no-cache
+
+/puzzles/*
+  Cache-Control: no-cache

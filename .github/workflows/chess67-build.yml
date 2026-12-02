@@ -1,6 +1,6 @@
 name: chess67-build
 
-# Windows + Linux build on every chess67-v* tag. macOS only when started by hand
+# Windows + Linux build on every chess67-v* tag, and the website (https://chess67.pages.dev) is redeployed. macOS only when started by hand
 # (Actions > chess67-build > Run workflow > macos: true): macOS runners are scarce
 # and cost 10x the minutes on a private repo.
 on:
@@ -71,6 +71,24 @@ jobs:
           name: chess67-macos
           path: chess67/src-tauri/target/**/release/bundle/dmg/Chess 67_*.dmg
 
+  # Website on Cloudflare Pages. Needs repo secrets CLOUDFLARE_API_TOKEN (Pages: Edit) and CLOUDFLARE_ACCOUNT_ID.
+  website:
+    if: startsWith(github.ref, 'refs/tags/chess67-v')
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: chess67
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
   release:
     needs: build
     if: startsWith(github.ref, 'refs/tags/chess67-v')
@@ -87,6 +105,7 @@ jobs:
           name: Chess 67 ${{ github.ref_name }}
           body: |
             Chess 67 for Windows (.exe), Linux (.AppImage / .deb) and Android (.apk).
+            Website (any browser, iPhone too, installable and works offline): https://chess67.pages.dev
             macOS: run the chess67-build workflow by hand with "macos" ticked.
             Unsigned apps: Windows "More info > Run anyway", Android "Install unknown apps".
           files: |

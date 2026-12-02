@@ -11,7 +11,7 @@ import { GameTree, splitPgn, type TreeNode } from "../lib/tree.ts";
 import { CLS_INFO, CLS_ORDER, clsSentence, reviewGame, reviewNodes, type GameReview, type MoveReview } from "../lib/review.ts";
 import { gamesStore, load, newId, save, saveGame, updateGame, useSettings, settingsStore } from "../lib/store.ts";
 import { soundForMove } from "../lib/sound.ts";
-import { copyText, downloadText, toast } from "../lib/toast.ts";
+import { copyText, downloadText, readClipboard, toast } from "../lib/toast.ts";
 import { navigate, type NavState } from "../lib/nav.ts";
 import { loadOpenings, openingOf } from "../lib/openings.ts";
 import Practice, { type PracticeHooks } from "./Practice.tsx";
@@ -113,7 +113,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
     setReview(r);
     setTab("review");
     // dev builds only: let the browser tests read the review
-    if (import.meta.env.DEV) (window as unknown as { __c67review?: GameReview }).__c67review = r;
+    (window as unknown as { __c67review?: GameReview }).__c67review = r; // used by the automated tests
     addXp("review", XP.review, true);
     setReviewIds(main.map((n) => n.id));
     if (gameIdRef.current) {
@@ -795,11 +795,9 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
             <button
               className="btn grow"
               onClick={async () => {
-                try {
-                  setLoadText(await navigator.clipboard.readText());
-                } catch {
-                  toast("Press Ctrl+V in the box to paste");
-                }
+                const t = await readClipboard();
+                if (t != null) setLoadText(t);
+                else toast(matchMedia("(pointer: coarse)").matches ? "Long-press the box and tap Paste" : "Press Ctrl+V in the box to paste");
               }}
             >
               <Icon.copy /> Paste

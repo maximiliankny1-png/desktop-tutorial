@@ -12,28 +12,51 @@ export function subscribeToast(l: Listener) {
   };
 }
 
+/** Clipboard: navigator.clipboard where allowed, else a hidden textarea + execCommand (older Safari, WebViews). */
 export async function copyText(text: string, what = "Copied") {
   try {
+    if (!navigator.clipboard?.writeText) throw new Error("no clipboard API");
     await navigator.clipboard.writeText(text);
     toast(`${what} to clipboard`);
   } catch {
     const ta = document.createElement("textarea");
     ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
     document.body.appendChild(ta);
     ta.select();
-    document.execCommand("copy");
+    ta.setSelectionRange(0, text.length); // iOS needs an explicit range
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch {
+      ok = false;
+    }
     ta.remove();
-    toast(`${what} to clipboard`);
+    toast(ok ? `${what} to clipboard` : "Couldn't copy: your browser blocked the clipboard");
   }
 }
 
-export function downloadText(filename: string, text: string) {
-  const blob = new Blob([text], { type: "application/x-chess-pgn" });
+/** Reads text from the clipboard, or null when the browser doesn't allow it (then ask the user to paste). */
+export async function readClipboard(): Promise<string | null> {
+  try {
+    if (!navigator.clipboard?.readText) return null;
+    return await navigator.clipboard.readText();
+  } catch {
+    return null;
+  }
+}
+
+/** Saves a text file through a Blob link (works in browsers, iOS Safari 13+, and the desktop app). */
+export function downloadText(filename: string, text: string, type = "application/x-chess-pgn") {
+  const blob = new Blob([text], { type });
+  const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
+  a.href = url;
   a.download = filename;
+  a.rel = "noopener";
   document.body.appendChild(a);
   a.click();
   a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
 }

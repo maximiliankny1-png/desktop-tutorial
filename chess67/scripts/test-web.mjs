@@ -1,0 +1,371 @@
+// Website test (chess67.pages.dev): `npm run build && npm run test:web` tests the built site through `vite preview`;
+// `npm run test:web -- https://chess67.pages.dev` tests the live site.
+// Needs Google Chrome and Playwright WebKit (`npx playwright-core install webkit`).
+//
+// Devices: desktop Chrome, Pixel 7 (Chrome) and iPhone 14 (WebKit, home-screen app: notch + home bar insets simulated).
+// Checks: every page in light + dark (0 page errors, nothing under the tab bar / status bar, no overlapping buttons,
+// no sideways scrolling), a game vs Sev, a Game Review, a lesson video embed, a puzzle, sounds after a tap,
+// offline reload (service worker) with Stockfish + Maia, data export / import, and the iPhone install hint.
+// Screenshots: scripts/../web-test-shots/ (or TEST_SHOTS=dir).
+import { preview } from "vite";
+import { chromium, webkit, devices } from "playwright-core";
+import { mkdirSync, readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const shots = process.env.TEST_SHOTS || join(root, "web-test-shots");
+mkdirSync(shots, { recursive: true });
+const only = process.env.TEST_DEVICES?.split(",");
+
+let base = process.argv[2];
+let server;
+if (!base) {
+  server = await preview({ root, preview: { port: 4199, strictPort: true }, logLevel: "error" });
+  base = "http://localhost:4199";
+}
+base = base.replace(/\/$/, "");
+console.log(`Testing ${base}`);
+
+let failed = 0;
+const check = (ok, msg) => {
+  console.log(`${ok ? "PASS" : "FAIL"} ${msg}`);
+  if (!ok) failed++;
+};
+
+const PAGES = ["home", "courses", "puzzles", "play", "learn", "coords", "analysis", "editor", "import", "library", "achievements", "settings"];
+const LEGAL = '[White "Legal"]\n[Black "Saint Brie"]\n[Result "1-0"]\n\n1. e4 e5 2. Nf3 d6 3. Bc4 Bg4 4. Nc3 g6 5. Nxe5 Bxd1 6. Bxf7+ Ke7 7. Nd5# 1-0';
+const IPHONE_INSETS = { top: 47, bottom: 34, left: 0, right: 0 };
+
+const DEVICES = [
+  { name: "desktop", engine: chromium, opts: { viewport: { width: 1366, height: 860 } } },
+  { name: "pixel7", engine: chromium, opts: { ...devices["Pixel 7"] } },
+  // the home-screen app on iPhone 14 uses the whole 390x844 screen, under the notch and home bar
+  { name: "iphone14", engine: webkit, opts: { ...devices["iPhone 14"], viewport: { width: 390, height: 844 } }, insets: IPHONE_INSETS },
+].filter((d) => !only || only.includes(d.name));
+
+async function newContext(browser, dev, theme, { hintSeen = true } = {}) {
+  const ctx = await browser.newContext({ ...dev.opts, acceptDownloads: true });
+  await ctx.addInitScript(
+    ({ theme, hintSeen }) => {
+      if (sessionStorage.getItem("c67test")) return; // only seed on the first load of this tab
+      sessionStorage.setItem("c67test", "1");
+      const s = JSON.parse(localStorage.getItem("c67:settings") || "{}");
+      Object.assign(s, { appTheme: theme, themeChosen: true, botSpeed: "instant", reviewDepth: 8 });
+      localStorage.setItem("c67:settings", JSON.stringify(s));
+      const p = JSON.parse(localStorage.getItem("c67:play") || "{}");
+      Object.assign(p, { color: "w", time: "none", elo: 1100 });
+      localStorage.setItem("c67:play", JSON.stringify(p));
+      if (hintSeen) localStorage.setItem("c67:installHintSeen", "true");
+    },
+    { theme, hintSeen },
+  );
+  return ctx;
+}
+
+/** iPhone notch/home bar: WebKit in Playwright reports no safe-area insets, so bake them into the CSS. */
+async function fakeInsets(page, insets) {
+  if (!insets) return;
+  await page.evaluate(async (ins) => {
+    document.documentElement.classList.add("standalone");
+    for (const l of [...document.querySelectorAll('link[rel="stylesheet"]')]) {
+      const css = await (await fetch(l.href)).text();
+      const s = document.createElement("style");
+      s.textContent = css.replace(/env\(\s*safe-area-inset-(top|bottom|left|right)\s*(,[^)]*)?\)/g, (_, k) => ins[k] + "px");
+      document.head.appendChild(s);
+      l.remove();
+    }
+  }, insets);
+}
+
+async function open(page, dev) {
+  await page.goto(base + "/", { waitUntil: "load" });
+  await page.waitForSelector(".main");
+  await fakeInsets(page, dev.insets);
+}
+
+const go = (page, p, params) => page.evaluate(([p, params]) => window.__c67.navigate(p, params), [p, params]);
+
+/** Layout problems on the current page: things under the tab bar / status bar, overlapping buttons, sideways scroll. */
+async function layoutIssues(page) {
+  return page.evaluate(async () => {
+    const issues = [];
+    const main = document.querySelector(".main");
+    const nav = document.querySelector(".bottom-nav");
+    const navTop = nav && getComputedStyle(nav).display !== "none" ? nav.getBoundingClientRect().top : Infinity;
+    const topInset = parseFloat(getComputedStyle(document.body, "::before").height) || 0;
+    const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const visible = (el) => {
+      const r = el.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2) return null;
+      const cs = getComputedStyle(el);
+      if (cs.visibility === "hidden" || cs.opacity === "0") return null;
+      if (el.closest(".modal-back, .sheet, .toast, .install-hint")) return null;
+      return r;
+    };
+    const name = (el) => (el.innerText || el.getAttribute("aria-label") || el.tagName).trim().split("\n")[0].slice(0, 30);
+    const sel = "button, a[href], input, select, textarea, [role=button], h1, h2, .card";
+    const clipped = (el, r) => {
+      // inside a scroll box that hides it (e.g. a sideways chip row): not on screen
+      for (let p = el.parentElement; p && p !== main; p = p.parentElement) {
+        const cs = getComputedStyle(p);
+        if (/(auto|scroll|hidden)/.test(cs.overflow + cs.overflowX + cs.overflowY)) {
+          const pr = p.getBoundingClientRect();
+          if (r.bottom <= pr.top || r.top >= pr.bottom || r.right <= pr.left || r.left >= pr.right) return true;
+        }
+      }
+      return false;
+    };
+    // top: at scroll 0 nothing may start under the status bar
+    main.scrollTop = 0;
+    await frame();
+    if (topInset > 0)
+      for (const el of main.querySelectorAll(sel)) {
+        const r = visible(el);
+        if (r && r.top < topInset - 1 && r.bottom > 0 && !clipped(el, r)) issues.push(`under status bar: ${name(el)} (top ${Math.round(r.top)})`);
+      }
+    // bottom: scrolled all the way down, nothing may sit under the tab bar
+    main.scrollTop = main.scrollHeight;
+    window.scrollTo(0, document.body.scrollHeight);
+    await frame();
+    for (const el of main.querySelectorAll(sel)) {
+      const r = visible(el);
+      if (r && r.bottom > navTop + 1 && r.top < innerHeight && !clipped(el, r)) issues.push(`under tab bar: ${name(el)} (bottom ${Math.round(r.bottom)} > ${Math.round(navTop)})`);
+      if (r && r.bottom > innerHeight + 1 && main.scrollHeight - main.clientHeight - main.scrollTop < 2 && !clipped(el, r) && navTop === Infinity && getComputedStyle(main).overflowY !== "visible")
+        issues.push(`cut off at the bottom: ${name(el)}`);
+    }
+    // overlapping controls
+    const btns = [...main.querySelectorAll("button, a[href], input, select, [role=button]")]
+      .map((el) => [el, visible(el)])
+      .filter(([el, r]) => r && !clipped(el, r));
+    for (let i = 0; i < btns.length; i++)
+      for (let j = i + 1; j < btns.length; j++) {
+        const [a, ra] = btns[i];
+        const [b, rb] = btns[j];
+        if (a.contains(b) || b.contains(a)) continue;
+        const w = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
+        const h = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+        if (w > 3 && h > 3) issues.push(`overlap: "${name(a)}" / "${name(b)}"`);
+      }
+    // sideways scrolling
+    if (document.documentElement.scrollWidth > innerWidth + 1) issues.push(`page scrolls sideways (${document.documentElement.scrollWidth} > ${innerWidth})`);
+    if (main.scrollWidth > main.clientWidth + 1) issues.push(`main scrolls sideways (${main.scrollWidth} > ${main.clientWidth})`);
+    main.scrollTop = 0;
+    return [...new Set(issues)].slice(0, 12);
+  });
+}
+
+/** centre of a square on the (white-oriented) board in page coordinates */
+async function squareXY(page, sq) {
+  const r = await page.locator(".board-cg cg-board").first().boundingBox();
+  const f = sq.charCodeAt(0) - 97;
+  const rank = Number(sq[1]);
+  return { x: r.x + ((f + 0.5) * r.width) / 8, y: r.y + ((8 - rank + 0.5) * r.height) / 8 };
+}
+async function tapSquare(page, dev, sq) {
+  const { x, y } = await squareXY(page, sq);
+  if (dev.opts.hasTouch) await page.touchscreen.tap(x, y);
+  else await page.mouse.click(x, y);
+}
+async function move(page, dev, uci) {
+  await tapSquare(page, dev, uci.slice(0, 2));
+  await page.waitForTimeout(120);
+  await tapSquare(page, dev, uci.slice(2, 4));
+}
+const blackPieces = (page) => page.evaluate(() => [...document.querySelectorAll(".board-cg piece.black")].map((p) => p.className + p.style.transform).sort().join("|"));
+
+async function playVsSev(page, dev, label) {
+  await go(page, "play");
+  await page.locator("button.btn.primary.big", { hasText: "Play" }).click();
+  await page.waitForSelector(".board-cg piece.white.pawn");
+  await page.waitForTimeout(500);
+  let ok = true;
+  for (const uci of ["e2e4", "d2d4"]) {
+    const before = await blackPieces(page);
+    await move(page, dev, uci);
+    try {
+      await page.waitForFunction((b) => [...document.querySelectorAll(".board-cg piece.black")].map((p) => p.className + p.style.transform).sort().join("|") !== b, before, { timeout: 45000 });
+      await page.waitForTimeout(400);
+    } catch {
+      ok = false;
+      break;
+    }
+  }
+  check(ok, `${label}: game vs Sev (2 moves, Sev replied both times)`);
+}
+
+async function runDevice(dev) {
+  const browser = await dev.engine.launch(dev.engine === chromium ? { channel: "chrome" } : {});
+  console.log(`\n== ${dev.name} ==`);
+
+  // ---- every page, light + dark
+  for (const theme of ["light", "dark"]) {
+    const ctx = await newContext(browser, dev, theme);
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on("pageerror", (e) => !/ResizeObserver loop/.test(e.message) && errors.push(e.message));
+    await open(page, dev);
+    for (const p of PAGES) {
+      await go(page, p);
+      await page.waitForTimeout(p === "home" || p === "courses" || p === "puzzles" ? 1500 : 800);
+      await page.screenshot({ path: join(shots, `${dev.name}-${theme}-${p}.png`) });
+      const issues = await layoutIssues(page);
+      check(issues.length === 0, `${dev.name} ${theme} ${p}: layout${issues.length ? " -> " + issues.join("; ") : ""}`);
+    }
+    check(errors.length === 0, `${dev.name} ${theme}: no page errors${errors.length ? " -> " + errors.slice(0, 3).join(" | ") : ""}`);
+    await ctx.close();
+  }
+
+  // ---- features (light theme)
+  const ctx = await newContext(browser, dev, "light");
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => !/ResizeObserver loop/.test(e.message) && errors.push(e.message));
+  await open(page, dev);
+
+  // sounds: unlocked by the first tap, all samples of the chosen set decoded
+  await go(page, "settings");
+  await page.locator("h1").first().click();
+  await page.waitForFunction(() => window.__c67.audioState().loaded.length >= 6, null, { timeout: 20000 }).catch(() => {});
+  const audio = await page.evaluate(() => window.__c67.audioState());
+  const hasAudio = await page.evaluate(() => !!(window.AudioContext || window.webkitAudioContext));
+  if (!hasAudio) console.log(`SKIP ${dev.name}: sounds (this Playwright browser build has no Web Audio; real Safari does)`);
+  else check(audio.loaded.length >= 6 && audio.shared.length >= 2, `${dev.name}: sound files decoded (${audio.set}: ${audio.loaded.join(",")}; shared ${audio.shared.join(",")})`);
+  if (hasAudio) check(audio.state === "running", `${dev.name}: audio running after the first tap (state ${audio.state})`);
+
+  await playVsSev(page, dev, dev.name);
+  await page.screenshot({ path: join(shots, `${dev.name}-game.png`) });
+
+  // game review
+  await page.evaluate(() => (window.__c67review = undefined));
+  await go(page, "analysis", { pgn: LEGAL, review: true });
+  const rv = await page
+    .waitForFunction(() => window.__c67review, null, { timeout: 300000 })
+    .then(() => page.evaluate(() => ({ w: window.__c67review.accuracy.w, b: window.__c67review.accuracy.b, n: window.__c67review.moves?.length })))
+    .catch((e) => ({ error: e.message.split("\n")[0] }));
+  check(!rv.error && rv.w > 0, `${dev.name}: Game Review finished (${rv.error ?? `accuracy W ${rv.w?.toFixed(1)} / B ${rv.b?.toFixed(1)}`})`);
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: join(shots, `${dev.name}-review.png`) });
+
+  // lesson video (YouTube embed)
+  const lessonId = JSON.parse(readFileSync(join(root, "public/courses.json"), "utf8")).courses[0].lessons[0].id;
+  await go(page, "courses", { lesson: lessonId });
+  const iframe = page.locator('iframe[src*="youtube"]').first();
+  const hasFrame = await iframe.waitFor({ timeout: 15000 }).then(() => true, () => false);
+  let frameText = "";
+  if (hasFrame) {
+    await page.waitForTimeout(5000);
+    const f = page.frames().find((fr) => fr.url().includes("youtube"));
+    frameText = f ? await f.evaluate(() => document.body?.innerText ?? "").catch(() => "") : "";
+  }
+  const vErr = /error\s*1\d\d|unavailable|not available|playback.*(disabled|error)|watch.*on youtube.*only/i.test(frameText);
+  check(hasFrame && !vErr, `${dev.name}: lesson video embed loads${vErr ? " -> " + frameText.slice(0, 80) : ""}`);
+  await page.screenshot({ path: join(shots, `${dev.name}-lesson.png`) });
+
+  // puzzle: solve the loaded puzzle with its own solution
+  await page.evaluate(() => (window.__c67puzzle = undefined));
+  await go(page, "puzzles");
+  // the page opens on today's daily puzzle (or a rated one); read whichever is on the board once it has settled
+  let puzzle = await page.waitForFunction(() => window.__c67puzzle, null, { timeout: 20000 }).then(() => true, () => false);
+  await page.waitForTimeout(1500);
+  puzzle = puzzle ? await page.evaluate(() => window.__c67puzzle) : null;
+  if (puzzle) {
+    const flipped = puzzle.fen.split(" ")[1] === "w"; // the opponent moves first, you play the other side
+    const sqT = (s) => (flipped ? String.fromCharCode(201 - s.charCodeAt(0)) + String(9 - Number(s[1])) : s);
+    let status = "";
+    for (let i = 1; i < puzzle.moves.length; i += 2) {
+      await page.waitForFunction(() => window.__c67puzzleStatus === "turn", null, { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(300);
+      const u = puzzle.moves[i];
+      await move(page, dev, sqT(u.slice(0, 2)) + sqT(u.slice(2, 4)));
+      if (u.length > 4) await page.locator(".promo piece, .promotion piece, [class*=promo] piece").first().click().catch(() => {});
+      await page.waitForTimeout(700);
+      status = await page.evaluate(() => window.__c67puzzleStatus);
+      if (status === "wrong" || status === "failed") break;
+    }
+    await page.waitForFunction(() => window.__c67puzzleStatus === "solved", null, { timeout: 8000 }).catch(() => {});
+    status = await page.evaluate(() => window.__c67puzzleStatus);
+    check(status === "solved", `${dev.name}: puzzle loads and is solved with its solution (${puzzle.id}, status ${status})`);
+  } else check(false, `${dev.name}: puzzle loads`);
+  await page.screenshot({ path: join(shots, `${dev.name}-puzzle.png`) });
+
+  // data export / import
+  await go(page, "settings");
+  await page.waitForTimeout(400);
+  const before = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("c67:")).length);
+  const dl = page.waitForEvent("download", { timeout: 15000 });
+  await page.locator("button", { hasText: "Export my data" }).click();
+  const download = await dl.catch(() => null);
+  let backupPath = null;
+  if (download) backupPath = await download.path().catch(() => null);
+  const backup = backupPath ? JSON.parse(readFileSync(backupPath, "utf8")) : null;
+  check(!!backup && backup.app === "chess67" && Object.keys(backup.data).length === before, `${dev.name}: export my data (${download ? download.suggestedFilename() : "no download"}, ${backup ? Object.keys(backup.data).length : 0} keys)`);
+  if (backup) {
+    await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("c67:")).forEach((k) => localStorage.removeItem(k)));
+    await page.reload({ waitUntil: "load" });
+    await fakeInsets(page, dev.insets);
+    await go(page, "settings");
+    await page.locator('input[type="file"]').setInputFiles(backupPath);
+    await page.locator(".modal button", { hasText: /^Import$/ }).click();
+    await page.waitForEvent("load", { timeout: 15000 }).catch(() => {});
+    await page.waitForSelector(".main");
+    const restored = await page.evaluate(() => JSON.parse(localStorage.getItem("c67:settings") || "{}").botSpeed);
+    const keys = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("c67:")).length);
+    check(restored === "instant" && keys >= Object.keys(backup.data).length, `${dev.name}: import my data restores everything (${keys} keys)`);
+  }
+
+  // offline: service worker caches the whole app, reload with the network off, engine + Sev still work
+  if (base.startsWith("http://localhost") || base.startsWith("https://")) {
+    const ready = await page
+      .waitForFunction(
+        async () => {
+          if (!navigator.serviceWorker?.controller) return false;
+          for (const k of await caches.keys()) if (k.startsWith("chess67-") && (await (await caches.open(k)).match("/__chess67_files.json"))) return true;
+          return false;
+        },
+        null,
+        { timeout: 180000, polling: 1000 },
+      )
+      .then(() => true, () => false);
+    check(ready, `${dev.name}: service worker installed and precached`);
+    if (ready) {
+      await ctx.setOffline(true);
+      await page.reload({ waitUntil: "load" }).catch(() => {});
+      const up = await page.waitForSelector(".main", { timeout: 15000 }).then(() => true, () => false);
+      await fakeInsets(page, dev.insets).catch(() => {});
+      const files = up
+        ? await page.evaluate(async () => {
+            const urls = ["/engine/stockfish-18-lite-single.wasm", "/maia/maia-1100.bin", "/sounds/2_crisp_tock/move1.mp3", "/puzzles/puzzles.txt", "/courses.json"];
+            const r = await Promise.all(urls.map((u) => fetch(u).then((x) => x.ok, () => false)));
+            return urls.filter((_, i) => !r[i]);
+          })
+        : ["app"];
+      check(up && files.length === 0, `${dev.name}: offline reload works${files.length ? " -> missing " + files.join(", ") : ""}`);
+      if (up) await playVsSev(page, dev, `${dev.name} offline`);
+      await ctx.setOffline(false);
+    }
+  }
+  check(errors.length === 0, `${dev.name} features: no page errors${errors.length ? " -> " + errors.slice(0, 3).join(" | ") : ""}`);
+  await ctx.close();
+
+  // iPhone: the "Add to Home Screen" hint shows once in Safari, then never again
+  if (dev.name === "iphone14") {
+    const c2 = await newContext(browser, { ...dev, opts: devices["iPhone 14"] }, "light", { hintSeen: false });
+    const p2 = await c2.newPage();
+    await p2.goto(base + "/", { waitUntil: "load" });
+    const shown = await p2.waitForSelector(".install-hint", { timeout: 8000 }).then(() => true, () => false);
+    await p2.screenshot({ path: join(shots, `iphone14-install-hint.png`) });
+    if (shown) await p2.locator(".install-hint button").click();
+    await p2.reload({ waitUntil: "load" });
+    await p2.waitForTimeout(4500);
+    const again = await p2.locator(".install-hint").count();
+    check(shown && again === 0, `iphone14: install hint shown once and dismissible`);
+    await c2.close();
+  }
+  await browser.close();
+}
+
+for (const dev of DEVICES) await runDevice(dev);
+if (server) await new Promise((r) => server.httpServer.close(r));
+console.log(failed ? `\n${failed} check(s) FAILED` : "\nAll web checks passed");
+process.exit(failed ? 1 : 0);
