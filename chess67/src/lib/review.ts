@@ -1,6 +1,7 @@
 import { Chess } from "chess.js";
 import { Stockfish, whiteCp, winPercent, type EngineLine } from "../engines/stockfish.ts";
 import { lookupOpening } from "./openings.ts";
+import { explain } from "./explain.ts";
 
 export type Cls =
   | "brilliant"
@@ -14,17 +15,18 @@ export type Cls =
   | "miss"
   | "blunder";
 
+/** Chess 67's own classification palette (icons: components/ClsIcon.tsx). */
 export const CLS_INFO: Record<Cls, { label: string; color: string; sym: string; text: string }> = {
-  brilliant: { label: "Brilliant", color: "#1baca6", sym: "!!", text: "is brilliant" },
-  great: { label: "Great", color: "#5b8bb0", sym: "!", text: "is a great move" },
-  best: { label: "Best", color: "#81b64c", sym: "★", text: "is best" },
-  excellent: { label: "Excellent", color: "#96bc4b", sym: "☆", text: "is excellent" },
-  good: { label: "Good", color: "#77915f", sym: "✓", text: "is good" },
-  book: { label: "Book", color: "#a88865", sym: "≡", text: "is a book move" },
-  inaccuracy: { label: "Inaccuracy", color: "#f0c15c", sym: "?!", text: "is an inaccuracy" },
-  mistake: { label: "Mistake", color: "#e6912c", sym: "?", text: "is a mistake" },
-  miss: { label: "Miss", color: "#ee6b55", sym: "✗", text: "is a miss" },
-  blunder: { label: "Blunder", color: "#ca3431", sym: "??", text: "is a blunder" },
+  brilliant: { label: "Brilliant", color: "#1f9e95", sym: "!!", text: "is brilliant" },
+  great: { label: "Great", color: "#3f78b0", sym: "!", text: "is a great move" },
+  best: { label: "Best", color: "#5c9a37", sym: "★", text: "is best" },
+  excellent: { label: "Excellent", color: "#6fa54a", sym: "☆", text: "is excellent" },
+  good: { label: "Good", color: "#7e9468", sym: "✓", text: "is good" },
+  book: { label: "Book", color: "#9b7a57", sym: "≡", text: "is a book move" },
+  inaccuracy: { label: "Inaccuracy", color: "#d9a92c", sym: "?!", text: "is an inaccuracy" },
+  mistake: { label: "Mistake", color: "#e0812a", sym: "?", text: "is a mistake" },
+  miss: { label: "Miss", color: "#dd5a48", sym: "×", text: "is a miss" },
+  blunder: { label: "Blunder", color: "#c4302b", sym: "??", text: "is a blunder" },
 };
 
 export const CLS_ORDER: Cls[] = [
@@ -63,8 +65,14 @@ export interface MoveReview {
   bestPv: string[];
   san: string;
   uci: string;
-  /** short coaching explanation */
+  /** short coaching explanation (problem + better, as one string; kept for saved reviews and PGN) */
   explain?: string;
+  /** what the played move did wrong (empty for good moves) */
+  problem?: string;
+  /** "Better was X, which ..." */
+  better?: string | null;
+  /** centipawns lost by the mover (0..1000) */
+  cpLoss?: number;
 }
 
 export interface GameReview {
@@ -75,6 +83,8 @@ export interface GameReview {
   opening: string | null;
   depth: number;
   estimatedElo: { w: number; b: number };
+  /** average centipawn loss per side */
+  acpl?: { w: number; b: number };
 }
 
 const PIECE_VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
@@ -140,115 +150,6 @@ function sanOf(fen: string, uci: string | null): string | null {
   }
 }
 
-const PIECE_NAME: Record<string, string> = { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen" };
-
-function materialOf(c: Chess, color: "w" | "b"): Record<string, number> {
-  const out: Record<string, number> = { p: 0, n: 0, b: 0, r: 0, q: 0 };
-  for (const row of c.board()) for (const sq of row) if (sq && sq.color === color && sq.type !== "k") out[sq.type]++;
-  return out;
-}
-
-/**
- * Play a principal variation and report the material change for `side`.
- * Returns net change in points and the most valuable piece type lost / won.
- */
-function materialSwing(fen: string, pv: string[], side: "w" | "b", plies = 4) {
-  const c = new Chess(fen);
-  const opp = side === "w" ? "b" : "w";
-  const myBefore = materialOf(c, side);
-  const oppBefore = materialOf(c, opp);
-  let n = 0;
-  for (const u of pv) {
-    if (n >= plies) {
-      // keep going while the line is still capturing, so we don't stop mid-exchange
-      const last = c.history({ verbose: true }).at(-1);
-      if (!last || !last.captured || n >= plies + 4) break;
-    }
-    try {
-      c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
-    } catch {
-      break;
-    }
-    n++;
-  }
-  const myAfter = materialOf(c, side);
-  const oppAfter = materialOf(c, opp);
-  let net = 0;
-  const perType: Record<string, number> = {};
-  for (const t of ["q", "r", "b", "n", "p"]) {
-    const v = (myAfter[t] - myBefore[t] - (oppAfter[t] - oppBefore[t])) * PIECE_VALUE[t];
-    perType[t] = v;
-    net += v;
-  }
-  return { net, lost: describeSwing(perType, net, -1), won: describeSwing(perType, net, 1) };
-}
-
-/** Name what was won (dir=1) or lost (dir=-1), e.g. "knight", "pawn", "the exchange", "material". */
-function describeSwing(perType: Record<string, number>, net: number, dir: 1 | -1): string | null {
-  if (net * dir < 1) return null;
-  const order = ["q", "r", "b", "n", "p"];
-  const against = order.filter((t) => perType[t] * dir > 0);
-  const compensation = order.filter((t) => perType[t] * dir < 0);
-  if (against.length === 1 && compensation.length === 0) {
-    const t = against[0];
-    const count = Math.round((perType[t] * dir) / PIECE_VALUE[t]);
-    if (t === "p" && count > 1) return `${count} pawns`;
-    return PIECE_NAME[t];
-  }
-  // rook for a minor piece
-  if (perType.r * dir > 0 && (perType.b + perType.n) * dir < 0 && Math.abs(net) <= 3) return "the exchange";
-  const v = Math.abs(net);
-  if (v >= 8) return "queen";
-  if (v >= 5) return "rook";
-  if (v >= 3) return "piece";
-  if (v >= 2) return "2 pawns";
-  return "pawn";
-}
-
-function explainMove(
-  cls: Cls,
-  fenBefore: string,
-  fenAfter: string,
-  before: PosEval,
-  after: PosEval,
-  moverWhite: boolean,
-  bestSan: string | null,
-): string {
-  const side = moverWhite ? "w" : "b";
-  const sign = moverWhite ? 1 : -1;
-  const san = (fen: string, uci?: string) => (uci ? sanOf(fen, uci) : null);
-  const bad = cls === "inaccuracy" || cls === "mistake" || cls === "miss" || cls === "blunder";
-  if (cls === "book") return "A well-known opening move.";
-  if (cls === "brilliant") return "A brilliant sacrifice! The engine agrees it works.";
-  if (cls === "great") return "The only move that keeps the advantage here. Well found!";
-  if (after.mate === 0) return "Checkmate!";
-  if (!bad) {
-    if (after.mate !== null && sign * after.mate > 0) return `Keeps a forced mate in ${Math.abs(after.mate)}.`;
-    return cls === "best" ? "The best move in the position." : cls === "excellent" ? "Almost as good as the engine's choice." : "A decent move, but there was something more precise.";
-  }
-  if (after.mate !== null && sign * after.mate < 0) {
-    const reply = san(fenAfter, after.pv[0]);
-    return `Allows a forced mate in ${Math.abs(after.mate)}${reply ? ` starting with ${reply}` : ""}.`;
-  }
-  if (before.mate !== null && sign * before.mate > 0) {
-    return `Misses a forced mate in ${Math.abs(before.mate)}${bestSan ? ` with ${bestSan}` : ""}.`;
-  }
-  const article = (w: string) => (/^\d|^the /.test(w) ? w : /^[aeiou]/.test(w) ? `an ${w}` : `a ${w}`);
-  const opp = materialSwing(fenAfter, after.pv, side);
-  if (opp.lost) {
-    const reply = san(fenAfter, after.pv[0]);
-    if (["knight", "bishop", "rook", "queen"].includes(opp.lost))
-      return `Hangs your ${opp.lost}${reply ? `: ${reply} wins it` : ""}.`;
-    return `Loses ${article(opp.lost)}${reply ? ` after ${reply}` : ""}.`;
-  }
-  const best = materialSwing(fenBefore, before.pv, side, 5);
-  if (best.won && bestSan) {
-    return `${bestSan} was stronger, winning ${article(best.won)}.`;
-  }
-  if (cls === "miss") return `Misses the chance to punish your opponent's mistake${bestSan ? ` with ${bestSan}` : ""}.`;
-  return bestSan ? `${bestSan} was stronger. This lets your opponent improve their position.` : "There was a stronger move.";
-}
-
 export function moveAccuracy(loss: number): number {
   const a = 103.1668 * Math.exp(-0.04354 * loss) - 3.1669;
   return Math.max(0, Math.min(100, a));
@@ -288,9 +189,14 @@ function gameAccuracy(wins: number[], moves: MoveReview[], color: "w" | "b", fir
   return (weighted + harmonic) / 2;
 }
 
-/** Very rough performance estimate from accuracy (for fun, like chess.com's "game rating"). */
-function estimateElo(acc: number): number {
-  const e = 400 + Math.pow(Math.max(0, acc - 35) / 65, 1.6) * 2600;
+/**
+ * Estimated playing strength for one game, from accuracy and average centipawn loss (averaged).
+ * Anchors: near-perfect play (97%, ACPL ~8) is ~2700; a blunder-heavy game (55%, ACPL ~120) is ~750.
+ */
+export function estimateElo(acc: number, acpl?: number): number {
+  const fromAcc = 400 + Math.pow(Math.max(0, acc - 35) / 65, 1.6) * 2600;
+  const fromAcpl = acpl === undefined ? fromAcc : 3000 * Math.exp(-0.012 * Math.max(0, acpl));
+  const e = (fromAcc + fromAcpl) / 2;
   return Math.round(Math.max(200, Math.min(3200, e)) / 50) * 50;
 }
 
@@ -387,11 +293,12 @@ export async function reviewGame(
     else if (loss < 22) cls = "mistake";
     else cls = "blunder";
 
-    // brilliant: good sacrifice that keeps a good position
-    // (a sacrifice that forces mate counts even if the position was already winning)
+    // brilliant (rare): a real sacrifice that is the best or near-best move and isn't losing.
+    // Not in the opening book, not when already totally winning (unless it forces mate),
+    // and the sacrifice must still hold up at the engine's next move (no instant refutation).
     const forcesMate = after.mate !== null && sign * after.mate > 0;
-    if ((cls === "best" || cls === "great" || cls === "excellent") && winAfter >= 50 && (winBefore < 96 || forcesMate)) {
-      if (isSacrifice(fens[i - 1], uci)) cls = "brilliant";
+    if ((cls === "best" || cls === "great" || (cls === "excellent" && loss < 1.5)) && winAfter >= 50 && (winBefore < 95 || forcesMate)) {
+      if (isSacrifice(fens[i - 1], uci) && (after.mate === null || sign * after.mate > 0)) cls = "brilliant";
     }
     // missed: opponent just erred and we didn't punish it
     if ((cls === "inaccuracy" || cls === "mistake" || cls === "blunder") && moves.length) {
@@ -400,15 +307,41 @@ export async function reviewGame(
         cls = "miss";
       }
     }
+    // taking a piece the opponent just blundered is the obvious move, not a "great" one
+    if (cls === "great" && sans[i - 1].includes("x") && moves.length && ["blunder", "mistake", "miss"].includes(moves[moves.length - 1].cls)) cls = "best";
+    // allowing a forced mate (that wasn't already on the board) is at least a mistake
+    const allowsMate = after.mate !== null && sign * after.mate < 0 && !(before.mate !== null && sign * before.mate < 0);
+    if (allowsMate && loss >= 3 && (cls === "best" || cls === "excellent" || cls === "good" || cls === "inaccuracy")) cls = winBefore >= 20 ? "blunder" : "mistake";
     // mate missed while still winning: treat as miss rather than blunder
     if (cls === "blunder" && before.mate !== null && sign * before.mate > 0 && winAfter > 80) cls = "miss";
 
     const bestSan = sanOf(fens[i - 1], before.best);
-    let explain: string | undefined;
+    const cpOf = (e: PosEval) => Math.max(-1000, Math.min(1000, sign * e.cp));
+    const cpLoss = cls === "book" ? 0 : Math.max(0, cpOf(before) - cpOf(after));
+    let problem: string | undefined;
+    let better: string | null = null;
+    let text: string | undefined;
     try {
-      explain = explainMove(cls, fens[i - 1], fens[i], before, after, moverWhite, bestSan);
+      const bad = cls === "inaccuracy" || cls === "mistake" || cls === "blunder";
+      const ex = explain({
+        fenBefore: fens[i - 1],
+        fenAfter: fens[i],
+        uci,
+        san: sans[i - 1],
+        bestPv: before.pv,
+        replyPv: after.pv,
+        cpBefore: sign * before.cp,
+        cpAfter: sign * after.cp,
+        mateBefore: before.mate === null ? null : sign * before.mate,
+        mateAfter: after.mate === null ? null : sign * after.mate,
+        bad,
+        miss: cls === "miss",
+      });
+      problem = ex.problem;
+      better = ["best", "book", "brilliant", "great"].includes(cls) ? null : ex.better;
+      text = clsSentence(cls, sans[i - 1], problem, better);
     } catch {
-      explain = undefined;
+      text = undefined;
     }
     moves.push({
       ply: i,
@@ -420,7 +353,10 @@ export async function reviewGame(
       bestPv: before.pv,
       san: sans[i - 1],
       uci,
-      explain,
+      explain: text,
+      problem,
+      better,
+      cpLoss,
     });
   }
 
@@ -431,6 +367,11 @@ export async function reviewGame(
   });
   const accW = gameAccuracy(wins, moves, "w", firstWhite);
   const accB = gameAccuracy(wins, moves, "b", firstWhite);
+  const acplOf = (white: boolean) => {
+    const xs = moves.filter((_, i) => (i % 2 === 0) === firstWhite === white).map((m) => m.cpLoss ?? 0);
+    return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0;
+  };
+  const acpl = { w: acplOf(true), b: acplOf(false) };
   return {
     evals: ev,
     moves,
@@ -438,6 +379,24 @@ export async function reviewGame(
     counts,
     opening,
     depth,
-    estimatedElo: { w: estimateElo(accW), b: estimateElo(accB) },
+    estimatedElo: { w: estimateElo(accW, acpl.w), b: estimateElo(accB, acpl.b) },
+    acpl,
   };
+}
+
+/** One readable paragraph: "Blunder. Nf3 leaves your queen undefended. Better was Qd2, which ..." */
+export function clsSentence(cls: Cls, san: string, problem: string | undefined, better: string | null): string {
+  switch (cls) {
+    case "book":
+      return `${san} is a well-known opening move.`;
+    case "brilliant":
+      return `Brilliant! ${san} gives up material for a stronger position, and the engine agrees it works.${problem ? " " + problem : ""}`;
+    case "great":
+      return `Great move. ${san} is the only move that keeps your position together.${problem ? " " + problem : ""}`;
+    case "best":
+      return problem ? `${san} is the best move. ${problem}` : `${san} is the best move in the position.`;
+  }
+  const head = CLS_INFO[cls].label + ".";
+  const body = problem || (cls === "excellent" ? `${san} is almost as good as the engine's choice.` : cls === "good" ? `${san} is fine, but there was something more precise.` : "");
+  return [head, body, better ?? ""].filter(Boolean).join(" ");
 }

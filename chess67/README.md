@@ -12,22 +12,23 @@ A personal chess learning app for **Windows** and **Android** (macOS/Linux build
 - **Home**: a big "Continue learning" card with your next lesson, the daily puzzle, a weekly progress summary and your level.
 - **Daily puzzle + streak**, **XP and levels** (Pawn → King), **96 achievements** in 8 categories with progress bars, and **puzzles from your own blunders** (made from your reviewed games).
 - **Board vision**: a 30-second coordinates trainer (find the square), as White or Black.
-- **Wooden move sounds**: real recordings of wooden pieces on a wooden board (CC0, Freesound): three move variants, capture, castle, check, game start and game end (pieces swept into the box). See `public/sounds/LICENSE.md`.
+- **Wooden move sounds**: real recordings of wooden pieces on a wooden board (CC0, Freesound), in **five sets** to choose from in Settings → Sound (Deep thud, Crisp tock (default), Roomy tock, Soft felt, Bright click; tap one to hear it). Each set has three move variants, capture, check (the set's own, firmer move sound) and castle; game start and end are shared. See `public/sounds/LICENSE.md`.
 - **Puzzles**: 39,000 rated lichess puzzles (CC0), 60+ themes, difficulty levels, Puzzle Rush and Streak.
-- **Game review**: Stockfish 18 classifies every move (Brilliant → Blunder), computes accuracy, draws an eval graph, shows best lines, explains in plain English *why* a move was bad ("Hangs your knight: Nxe5 wins it", "Allows a forced mate in 2"), and lets you **practise your mistakes**.
+- **Game review**: Stockfish 18 classifies every move (Brilliant, Great, Best, Excellent, Good, Book, Inaccuracy, Mistake, Miss, Blunder) with our own round icons on the board, in the move list and in the review panel. Every non-best move gets a coach note written locally from the engine line and simple detectors (hangs a piece, allows a fork/pin/skewer or mate, misses a win, king safety, development, open files...), e.g. "Rxg3 allows Bxf4+, forking your king and rook. Better was Be5...", with the better move as a green arrow, the eval swing and **Show line**. The overview shows each side's accuracy, an estimated game rating (accuracy + average centipawn loss), clickable counts per move class, a clickable eval graph and a written summary (opening, where it was decided, best and worst moments, one thing to work on). Brilliant is kept rare: a real sacrifice that's the best or near-best move and not losing. Then **practise your mistakes**.
 - **Sev, the one bot**: adjustable Elo (400–3000). It plays human moves via [Maia](https://maiachess.com) networks trained on real games, so its mistakes are human ones, not random blunders. It **chats** and comments on your moves, and coaches you in lesson games.
 - **My Elo**: your own rating, updated after every rated game against Sev, with a history graph.
 - **Openings trainer**: all 3,865 lichess book lines, drilled with **spaced repetition** (SM-2); popular openings first. Plus an opening explorer, "what do humans play here?" (Maia), and endgame drills.
 - **chess.com link**: enter your username to see your chess.com ratings and import your games for free review (public API, no login). Lichess and PGN import too.
+- **Board drawing like chess.com**: right-drag for thick yellow arrows (knight moves drawn as an L), right-click a square to fill it red, right-click again to clear, left-click clears all. **Premoves** show as red squares.
 - Analysis board with live Stockfish, variations, board editor, PGN export, My games library, insights (your most common mistake types), a bright light theme (default) and a dark mode, 8 board themes, and four piece sets: **Staunty** (default, chess.com-style), **Classic** (cburnett), **Maestro** and the original **Chess 67** set (Settings → Board → Pieces).
 
 ## Install
 
 | Platform | File | Notes |
 | --- | --- | --- |
-| Windows 10/11 | `release/Chess 67_1.2.0_x64-setup.exe` | Not code-signed: if SmartScreen appears, click **More info → Run anyway**. Installs per user, no admin. |
+| Windows 10/11 | `release/Chess 67_1.2.1_x64-setup.exe` | Not code-signed: if SmartScreen appears, click **More info → Run anyway**. Installs per user, no admin. |
 | Android 6+ | `release/Chess67.apk` | Signed with a self-made key; v1.1 uses the same key, so it installs over v1.0 and keeps your progress. On the phone allow **Install unknown apps** for your browser/file manager, then open the APK. |
-| Linux | GitHub release `chess67-v1.2.0` | `.AppImage` / `.deb`, built by the `chess67-build` workflow. |
+| Linux | GitHub release `chess67-v1.2.1` | `.AppImage` / `.deb`, built by the `chess67-build` workflow. |
 | macOS | `chess67-build` workflow, **Run workflow** with *macos* ticked | macOS runners are only started on manual trigger. macOS: right-click the app → **Open** the first time (unsigned). |
 
 Everything except the YouTube videos and the chess.com/lichess import works offline.
@@ -61,4 +62,4 @@ Data scripts: `scripts/build_puzzles.py` (lichess puzzle subset), `scripts/build
 
 ## Credits & licences
 
-Stockfish 18 via stockfish.js (GPLv3) · Maia Chess networks, CSSLab University of Toronto (GPLv3) · lichess puzzle & opening databases (CC0) · chessground (GPLv3) · chess.js (BSD) · Tauri · Capacitor · lessons by the YouTube creators credited in each lesson · pieces: Staunty and Maestro by sadsnake1 (CC BY-NC-SA 4.0), Classic by Colin M.L. Burnett (GPLv2+), via lichess.org, plus the original Chess 67 set (`public/pieces/LICENSE.md`) · sounds: Amatsuuu and taure on Freesound (CC0) · app icon and avatars: original (`design/icon/`). Chess 67 is GPLv3.
+Stockfish 18 via stockfish.js (GPLv3) · Maia Chess networks, CSSLab University of Toronto (GPLv3) · lichess puzzle & opening databases (CC0) · chessground (GPLv3) · chess.js (BSD) · Tauri · Capacitor · lessons by the YouTube creators credited in each lesson · pieces: Staunty and Maestro by sadsnake1 (CC BY-NC-SA 4.0), Classic by Colin M.L. Burnett (GPLv2+), via lichess.org, plus the original Chess 67 set (`public/pieces/LICENSE.md`) · sounds: Amatsuuu, JJTaynos, MattyCauldron and taure on Freesound (CC0) · app icon and avatars: original (`design/icon/`). Chess 67 is GPLv3.

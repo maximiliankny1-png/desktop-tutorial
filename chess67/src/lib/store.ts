@@ -82,6 +82,8 @@ export interface Settings {
   showDests: boolean;
   animation: boolean;
   sound: boolean;
+  /** move-sound set (public/sounds/<id>/) */
+  moveSound: string;
   volume: number;
   autoQueen: boolean;
   reviewDepth: number;
@@ -104,6 +106,7 @@ export const settingsStore = createStore<Settings>("settings", {
   showDests: true,
   animation: true,
   sound: true,
+  moveSound: "2_crisp_tock",
   volume: 0.6,
   autoQueen: false,
   reviewDepth: 14,

@@ -1,0 +1,381 @@
+// Coach explanations for Game Review, generated locally from Stockfish output (no AI at runtime).
+//
+// For each move we look at two things:
+//  1. what the played move allowed (the engine's best reply in the new position), and
+//  2. what the engine's preferred move would have done instead,
+// using simple board detectors: hanging pieces, forks, pins, skewers, mates, material swings,
+// king safety (castling, pawn shield) and queen trades into won endgames.
+import { Chess, type Move, type Square } from "chess.js";
+
+export const VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+export const NAME: Record<string, string> = { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen", k: "king" };
+
+export interface ExplainInput {
+  fenBefore: string;
+  fenAfter: string;
+  uci: string;
+  san: string;
+  /** engine line from fenBefore (best move first) */
+  bestPv: string[];
+  /** engine line from fenAfter (opponent's best reply first) */
+  replyPv: string[];
+  /** mover-POV centipawns before / after the move (mates mapped to +-10000) */
+  cpBefore: number;
+  cpAfter: number;
+  /** mover-POV mate distance (positive = mover mates) or null */
+  mateBefore: number | null;
+  mateAfter: number | null;
+  bad: boolean;
+  miss: boolean;
+}
+
+export interface Explanation {
+  /** what the played move did wrong (or right) */
+  problem: string;
+  /** why the engine's move is better, starting with the move, e.g. "Qd2 keeps the queen protected." */
+  better: string | null;
+}
+
+// ----------------------------------------------------------------- helpers
+function play(fen: string, uci: string): { c: Chess; m: Move } | null {
+  const c = new Chess(fen);
+  try {
+    const m = c.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+    return { c, m };
+  } catch {
+    return null;
+  }
+}
+
+export function sanOf(fen: string, uci: string | null | undefined): string | null {
+  if (!uci) return null;
+  return play(fen, uci)?.m.san ?? null;
+}
+
+function piecesOf(c: Chess, color: "w" | "b") {
+  const out: { sq: Square; type: string }[] = [];
+  for (const row of c.board()) for (const p of row) if (p && p.color === color) out.push({ sq: p.square, type: p.type });
+  return out;
+}
+
+const article = (w: string) => (/^\d|^the |^your |^their |^an? |^material|^2 pawns/.test(w) ? w : /^[aeiou]/.test(w) ? `an ${w}` : `a ${w}`);
+const list = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+
+/** material balance change for `side` along a line (keeps going while captures continue) */
+export function materialSwing(fen: string, pv: string[], side: "w" | "b", plies = 4) {
+  const c = new Chess(fen);
+  const count = () => {
+    let me = 0;
+    let them = 0;
+    const lost: string[] = [];
+    for (const row of c.board()) for (const p of row) if (p && p.type !== "k") p.color === side ? (me += VALUE[p.type]) : (them += VALUE[p.type]);
+    return { me, them, lost };
+  };
+  const start = count();
+  const lostTypes: string[] = [];
+  const wonTypes: string[] = [];
+  let n = 0;
+  for (const u of pv) {
+    if (n >= plies) {
+      const last = c.history({ verbose: true }).at(-1);
+      if (!last || !last.captured || n >= plies + 4) break;
+    }
+    let m: Move;
+    try {
+      m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
+    } catch {
+      break;
+    }
+    if (m.captured) (m.color === side ? wonTypes : lostTypes).push(m.captured);
+    n++;
+  }
+  const end = count();
+  const net = end.me - start.me - (end.them - start.them);
+  return { net, lostTypes, wonTypes };
+}
+
+/** "knight", "the exchange", "2 pawns", "queen"... for a net gain (dir=1) or loss (dir=-1) */
+function describe(net: number, gained: string[], given: string[], dir: 1 | -1): string {
+  const v = net * dir;
+  const g = gained.filter((t) => t !== "p");
+  const giv = given.filter((t) => t !== "p");
+  if (g.length === 1 && giv.length === 1 && g[0] === "r" && (giv[0] === "b" || giv[0] === "n")) return "the exchange";
+  if (g.length === 1 && giv.length === 0 && v >= VALUE[g[0]] - 1) return NAME[g[0]];
+  if (!g.length && !giv.length) return v >= 2 ? `${Math.round(v)} pawns` : "a pawn";
+  if (v < 3) return v >= 2 ? "2 pawns' worth of material" : "material";
+  if (v >= 8) return "the queen";
+  if (v >= 5) return "a rook's worth of material";
+  if (v >= 3) return "a piece";
+  return v >= 2 ? "2 pawns" : "a pawn";
+}
+
+/** enemy pieces the piece on `sq` attacks that are worth attacking (undefended, or worth more than the attacker) */
+function targetsOf(c: Chess, sq: Square, attackerColor: "w" | "b") {
+  const me = c.get(sq);
+  if (!me) return [];
+  const enemy = attackerColor === "w" ? "b" : "w";
+  const out: { sq: Square; type: string }[] = [];
+  for (const p of piecesOf(c, enemy)) {
+    if (!c.attackers(p.sq, attackerColor).includes(sq)) continue;
+    const defended = c.attackers(p.sq, enemy).length > 0;
+    if (p.type === "k" || !defended || VALUE[p.type] > VALUE[me.type]) out.push(p);
+  }
+  return out;
+}
+
+/** fork: the moved piece hits two worthwhile targets (king counts) */
+function forkAfter(c: Chess, m: Move): string | null {
+  const t = targetsOf(c, m.to, m.color).filter((p) => p.type === "k" || VALUE[p.type] >= 3);
+  if (t.length < 2) return null;
+  t.sort((a, b) => VALUE[b.type] - VALUE[a.type]);
+  return list(t.slice(0, 2).map((p) => `${NAME[p.type]}`));
+}
+
+const DIRS: Record<string, [number, number][]> = {
+  b: [[1, 1], [1, -1], [-1, 1], [-1, -1]],
+  r: [[1, 0], [-1, 0], [0, 1], [0, -1]],
+  q: [[1, 1], [1, -1], [-1, 1], [-1, -1], [1, 0], [-1, 0], [0, 1], [0, -1]],
+};
+const sqName = (f: number, r: number) => (String.fromCharCode(97 + f) + (r + 1)) as Square;
+
+/** pin or skewer created by a line piece standing on `sq` */
+function lineTactic(c: Chess, sq: Square, color: "w" | "b"): { kind: "pin" | "skewer"; front: string; back: string } | null {
+  const me = c.get(sq);
+  if (!me || !DIRS[me.type]) return null;
+  const f0 = sq.charCodeAt(0) - 97;
+  const r0 = Number(sq[1]) - 1;
+  for (const [df, dr] of DIRS[me.type]) {
+    const hits: { type: string; color: string }[] = [];
+    let f = f0 + df;
+    let r = r0 + dr;
+    while (f >= 0 && f < 8 && r >= 0 && r < 8 && hits.length < 2) {
+      const p = c.get(sqName(f, r));
+      if (p) hits.push(p);
+      f += df;
+      r += dr;
+    }
+    if (hits.length < 2 || hits[0].color === color || hits[1].color === color) continue;
+    const [a, b] = hits;
+    if (a.type === "p") continue;
+    if ((b.type === "k" || VALUE[b.type] > VALUE[a.type]) && VALUE[a.type] < VALUE[me.type] + (b.type === "k" ? 100 : 0))
+      return { kind: "pin", front: NAME[a.type], back: NAME[b.type] };
+    if ((a.type === "k" || VALUE[a.type] > VALUE[b.type]) && VALUE[b.type] >= 3) return { kind: "skewer", front: NAME[a.type], back: NAME[b.type] };
+  }
+  return null;
+}
+
+/** what the reply move captures, and whether that piece was simply undefended */
+function replyCapture(fenAfter: string, reply: string | undefined, side: "w" | "b") {
+  if (!reply) return null;
+  const c = new Chess(fenAfter);
+  const target = c.get(reply.slice(2, 4) as Square);
+  if (!target || target.color !== side) return null;
+  const undefended = c.attackers(reply.slice(2, 4) as Square, side).length === 0;
+  return { type: target.type, sq: reply.slice(2, 4), undefended };
+}
+
+/** first capture the moved piece threatens next move (for "...and threatens Bxh6") */
+function threatAfter(c: Chess, m: Move): string | null {
+  const t = targetsOf(c, m.to, m.color).filter((p) => p.type !== "k");
+  if (!t.length) return null;
+  t.sort((a, b) => VALUE[b.type] - VALUE[a.type]);
+  // write the threat as a move in SAN from a position where it's the mover's turn again
+  const fen = c.fen().split(" ");
+  fen[1] = m.color;
+  fen[3] = "-";
+  try {
+    const cc = new Chess(fen.join(" "));
+    const mv = cc.move({ from: m.to, to: t[0].sq });
+    return mv.san;
+  } catch {
+    return null;
+  }
+}
+
+function kingShieldBroken(fenBefore: string, m: Move): boolean {
+  // a pawn move in front of our own castled king (f/g/h or a/b/c pawn while the king sits on that wing)
+  if (m.piece !== "p") return false;
+  const c = new Chess(fenBefore);
+  const king = piecesOf(c, m.color).find((p) => p.type === "k");
+  if (!king) return false;
+  const kf = king.sq.charCodeAt(0) - 97;
+  const pf = m.from.charCodeAt(0) - 97;
+  const homeRank = m.color === "w" ? "1" : "8";
+  return king.sq[1] === homeRank && (kf >= 6 || kf <= 2) && Math.abs(pf - kf) <= 1 && !m.captured;
+}
+
+function isPassed(c: Chess, sq: Square, color: "w" | "b"): boolean {
+  const f = sq.charCodeAt(0) - 97;
+  const r = Number(sq[1]) - 1;
+  const dir = color === "w" ? 1 : -1;
+  for (let rr = r + dir; rr >= 0 && rr < 8; rr += dir)
+    for (let ff = Math.max(0, f - 1); ff <= Math.min(7, f + 1); ff++) {
+      const p = c.get(sqName(ff, rr));
+      if (p && p.type === "p" && p.color !== color) return false;
+    }
+  return true;
+}
+
+function fileIsOpen(c: Chess, file: string): boolean {
+  for (let r = 1; r <= 8; r++) {
+    const p = c.get((file + r) as Square);
+    if (p && p.type === "p") return false;
+  }
+  return true;
+}
+
+/** quiet, positional reasons a move is good (used when there's no tactic or material) */
+function positionalReason(before: Chess, after: Chess, m: Move): string | null {
+  const fullmove = Number(before.fen().split(" ")[5]) || 1;
+  const back = m.color === "w" ? "1" : "8";
+  const fewPieces = piecesOf(after, "w").length + piecesOf(after, "b").length <= 14;
+  if (m.san.includes("+")) return "gives check and keeps the initiative";
+  if ((m.piece === "n" || m.piece === "b") && m.from[1] === back && fullmove <= 15) return `develops your ${NAME[m.piece]}`;
+  if (m.piece === "p" && isPassed(after, m.to, m.color) && (m.color === "w" ? Number(m.to[1]) >= 5 : Number(m.to[1]) <= 4))
+    return "pushes your passed pawn";
+  if (m.piece === "p" && "cdef".includes(m.to[0]) && fullmove <= 20) return "fights for the centre";
+  if (m.piece === "r" && m.from[0] !== m.to[0] && fileIsOpen(after, m.to[0])) return `puts the rook on the open ${m.to[0]}-file`;
+  if (m.piece === "k" && fewPieces && !queensOn(after)) return "activates your king for the endgame";
+  return null;
+}
+
+const queensOn = (c: Chess) => piecesOf(c, "w").some((p) => p.type === "q") || piecesOf(c, "b").some((p) => p.type === "q");
+
+// ----------------------------------------------------------------- main
+export function explain(x: ExplainInput): Explanation {
+  const side = new Chess(x.fenBefore).turn();
+  const opp = side === "w" ? "b" : "w";
+  const reply = x.replyPv[0];
+  const replySan = sanOf(x.fenAfter, reply);
+  const best = x.bestPv[0];
+  const bestSan = sanOf(x.fenBefore, best);
+  const played = play(x.fenBefore, x.uci);
+
+  // ---------- why the engine move is better
+  let better: string | null = null;
+  if (best && bestSan && best !== x.uci) {
+    const bp = play(x.fenBefore, best);
+    const reasons: string[] = [];
+    if (x.mateBefore !== null && x.mateBefore > 0) reasons.push(`forces mate in ${x.mateBefore}`);
+    else if (bp) {
+      const fork = forkAfter(bp.c, bp.m);
+      const line = DIRS[bp.m.piece] ? lineTactic(bp.c, bp.m.to, side) : null;
+      const swing = materialSwing(x.fenBefore, x.bestPv, side, 5);
+      if (fork) reasons.push(`forks the ${fork}`);
+      else if (line) reasons.push(line.kind === "pin" ? `pins the ${line.front} to the ${line.back}` : `skewers the ${line.front} and the ${line.back}`);
+      if (bp.m.captured) {
+        const defended = bp.c.attackers(bp.m.to, opp).length > 0;
+        if (!defended && !fork) reasons.push(`takes the undefended ${NAME[bp.m.captured]} on ${bp.m.to}`);
+      }
+      if (!reasons.length && swing.net >= 1) reasons.push(`wins ${describe(swing.net, swing.wonTypes, swing.lostTypes, 1)}`);
+      if (bp.m.flags.includes("k") || bp.m.flags.includes("q")) reasons.push("gets your king safe by castling");
+      // defending: the played move lost material (counting the move itself), the better move doesn't
+      const playedSwing = materialSwing(x.fenBefore, [x.uci, ...x.replyPv], side, 5);
+      if (!reasons.length && (x.bad || x.miss) && playedSwing.net <= -1 && swing.net >= 0) {
+        const lostType = playedSwing.lostTypes.sort((a, b) => VALUE[b] - VALUE[a])[0];
+        reasons.push(lostType ? `keeps your ${NAME[lostType]} safe` : "keeps your material");
+      }
+      // queen trade into a won ending
+      if (!reasons.length && bp.m.captured === "q" && x.cpBefore >= 250) {
+        const after2 = x.bestPv[1] ? play(bp.c.fen(), x.bestPv[1]) : null;
+        if (after2 && !queensOn(after2.c)) reasons.push("trades queens into a winning endgame");
+      }
+      const threat = threatAfter(bp.c, bp.m);
+      if (threat && !fork) reasons.push(`threatens ${threat}`);
+      if (!reasons.length) {
+        const pos = positionalReason(new Chess(x.fenBefore), bp.c, bp.m);
+        if (pos) reasons.push(pos);
+      }
+    }
+    if (!reasons.length && !x.bad && !x.miss) {
+      better = `The engine slightly preferred ${bestSan}.`;
+    } else {
+      if (!reasons.length) {
+        const pawns = Math.abs(x.cpBefore) / 100;
+        if (x.cpBefore >= 150) reasons.push(`keeps your advantage (about +${pawns.toFixed(1)})`);
+        else if (x.cpBefore <= -150) reasons.push("keeps you in the game");
+        else reasons.push("keeps the position level");
+      }
+      better = `Better was ${bestSan}, which ${list(reasons.slice(0, 2))}.`;
+    }
+  }
+
+  // ---------- what was wrong with the played move
+  if (!x.bad && !x.miss) {
+    if (x.mateAfter !== null && x.mateAfter > 0) return { problem: `Keeps a forced mate in ${x.mateAfter}.`, better: null };
+    return { problem: "", better };
+  }
+
+  const what = played?.m;
+  // allowed mate
+  if (x.mateAfter !== null && x.mateAfter < 0)
+    return { problem: `${x.san} allows mate in ${-x.mateAfter}${replySan ? `, starting with ${replySan}` : ""}.`, better };
+  // missed mate
+  if (x.mateBefore !== null && x.mateBefore > 0 && !(x.mateAfter !== null && x.mateAfter > 0))
+    return { problem: `${x.san} misses a forced mate.`, better };
+
+  // the reply is a fork / pin / skewer against us
+  const rp0 = reply ? play(x.fenAfter, reply) : null;
+  if (rp0 && replySan) {
+    const fork = forkAfter(rp0.c, rp0.m);
+    if (fork && fork.includes("king") === rp0.m.san.includes("+")) return { problem: `${x.san} allows ${replySan}, forking your ${fork}.`, better };
+    const line = DIRS[rp0.m.piece] ? lineTactic(rp0.c, rp0.m.to, opp) : null;
+    if (line && (line.back === "king" || line.back === "queen" || line.front === "queen"))
+      return {
+        problem:
+          line.kind === "pin"
+            ? `${x.san} allows ${replySan}, pinning your ${line.front} to your ${line.back}.`
+            : `${x.san} allows ${replySan}, skewering your ${line.front} and ${line.back}.`,
+        better,
+      };
+  }
+
+  // the reply wins material (counting the played move itself, so a fair trade isn't a "loss")
+  const swing = materialSwing(x.fenBefore, [x.uci, ...x.replyPv], side, 5);
+  if (swing.net <= -1 && replySan) {
+    const cap = replyCapture(x.fenAfter, reply, side);
+    const lost = describe(swing.net, swing.lostTypes, swing.wonTypes, -1);
+    if (cap && what && cap.sq === what.to && cap.type !== "p")
+      return { problem: `${x.san} puts your ${NAME[cap.type]} where ${replySan} wins it.`, better };
+    if (cap && cap.undefended && cap.type !== "p")
+      return { problem: `${x.san} leaves your ${NAME[cap.type]} on ${cap.sq} undefended: ${replySan} takes it.`, better };
+    // the reply is a tactic rather than a capture
+    const rp = play(x.fenAfter, reply);
+    if (rp) {
+      const fork = forkAfter(rp.c, rp.m);
+      if (fork) return { problem: `${x.san} allows ${replySan}, forking your ${fork}.`, better };
+      const line = DIRS[rp.m.piece] ? lineTactic(rp.c, rp.m.to, opp) : null;
+      if (line)
+        return {
+          problem:
+            line.kind === "pin"
+              ? `${x.san} allows ${replySan}, pinning your ${line.front} to your ${line.back}.`
+              : `${x.san} allows ${replySan}, skewering your ${line.front} and ${line.back}.`,
+          better,
+        };
+    }
+    if (lost === "the exchange") return { problem: `${x.san} loses the exchange after ${replySan}.`, better };
+    return { problem: `${x.san} loses ${article(lost)} after ${replySan}.`, better };
+  }
+
+  // missed a win of material / didn't punish
+  const bestSwing = best ? materialSwing(x.fenBefore, x.bestPv, side, 5) : null;
+  if (x.miss || (bestSwing && bestSwing.net >= 2)) {
+    const won = bestSwing && bestSwing.net >= 1 ? describe(bestSwing.net, bestSwing.wonTypes, bestSwing.lostTypes, 1) : null;
+    return { problem: won ? `${x.san} misses the chance to win ${article(won)}.` : `${x.san} lets your opponent off the hook.`, better };
+  }
+
+  // king safety
+  if (what && what.piece === "k" && !what.flags.includes("k") && !what.flags.includes("q")) {
+    const c = new Chess(x.fenBefore);
+    if (c.moves({ verbose: true }).some((m) => m.flags.includes("k") || m.flags.includes("q")))
+      return { problem: `${x.san} gives up the right to castle and leaves your king exposed.`, better };
+  }
+  if (what && kingShieldBroken(x.fenBefore, what)) return { problem: `${x.san} weakens the pawns in front of your king.`, better };
+  if (what && what.piece === "n" && "ah".includes(what.to[0]) && !what.captured)
+    return { problem: `${x.san} puts the knight on the edge of the board, where it controls fewer squares.`, better };
+  if (what && what.piece === "q" && (Number(x.fenBefore.split(" ")[5]) || 1) <= 8 && !what.captured)
+    return { problem: `${x.san} brings the queen out early, where it can be chased with tempo.`, better };
+  if (what?.captured) return { problem: `Capturing with ${x.san} isn't the most accurate here.`, better };
+  return { problem: `${x.san} lets your opponent improve their position.`, better };
+}

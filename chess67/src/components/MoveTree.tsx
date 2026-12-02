@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
+import ClsIcon from "./ClsIcon.tsx";
 import type { GameTree, TreeNode } from "../lib/tree.ts";
 import { CLS_INFO, type MoveReview } from "../lib/review.ts";
 
@@ -35,7 +36,8 @@ export default function MoveTree(props: {
   const moveEl = (n: TreeNode, showClock = true) => {
     const rv = reviewByNode?.get(n.id);
     const info = rv ? CLS_INFO[rv.cls] : null;
-    const showCls = info && rv && !["best", "excellent", "good", "book"].includes(rv.cls);
+    const showCls = info && rv && rv.cls !== "good";
+    const colourSan = info && rv && !["best", "excellent", "good", "book"].includes(rv.cls);
     return (
       <span
         key={n.id}
@@ -43,12 +45,8 @@ export default function MoveTree(props: {
         onClick={() => onSelect(n)}
         title={info ? info.label : undefined}
       >
-        {showCls && (
-          <span className="cls" style={{ background: info!.color }}>
-            {info!.sym}
-          </span>
-        )}
-        <span style={showCls ? { color: info!.color } : undefined}>{n.san}</span>
+        {showCls && <ClsIcon cls={rv!.cls} size={16} title="" />}
+        <span style={colourSan ? { color: info!.color } : undefined}>{n.san}</span>
         {showClock && n.clock !== undefined && <span className="clk">{fmtClock(n.clock)}</span>}
       </span>
     );

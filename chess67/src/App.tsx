@@ -136,7 +136,7 @@ export default function App() {
           </button>
         ))}
         <div className="spacer" />
-        <div className="version">v1.2 · Stockfish 18 · Maia</div>
+        <div className="version">v1.2.1 · Stockfish 18 · Maia</div>
       </nav>
       <main className="main">{content}</main>
       {mobile && more && (

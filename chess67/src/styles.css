@@ -3168,3 +3168,338 @@ a.btn:visited {
 .native-android .sheet {
   padding-bottom: calc(80px + var(--sab, 24px));
 }
+
+/* ---------------------------------------------------------------- v1.2.1 board drawings + premoves */
+/* our own arrow layer replaces chessground's shape rendering (L-shaped knight arrows) */
+.board-cg svg.cg-shapes,
+.board-cg svg.cg-custom-svgs {
+  display: none;
+}
+.arrow-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3; /* above pieces (2), below a dragged piece (11) */
+  overflow: visible;
+}
+/* right-clicked square: chess.com-style red fill under the pieces */
+cg-board square.user-mark {
+  background-color: rgba(235, 97, 80, 0.8);
+}
+/* premoves: red, like chess.com */
+cg-board square.current-premove {
+  background-color: rgba(220, 52, 40, 0.62);
+}
+cg-board square.premove-dest {
+  background: radial-gradient(rgba(200, 40, 30, 0.5) 19%, rgba(0, 0, 0, 0) 20%);
+}
+cg-board square.oc.premove-dest {
+  background: radial-gradient(transparent 0%, transparent 79%, rgba(200, 40, 30, 0.5) 80%);
+}
+
+/* move-sound picker */
+.sound-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.sound-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--panel);
+  border: none;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.sound-opt:last-child {
+  border-bottom: none;
+}
+.sound-opt:hover:not(:disabled) {
+  background: var(--hover);
+}
+.sound-opt:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.sound-opt b {
+  font-weight: 600;
+}
+.sound-opt .radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.sound-opt.on .radio {
+  border-color: var(--accent);
+}
+.sound-opt.on .radio::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------------------------------------------------------------- v1.2.1 game review */
+.sq-badge.icon {
+  background: none;
+  border: none;
+  box-shadow: none;
+  width: 46%;
+  height: 46%;
+  top: -12%;
+  right: -12%;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
+}
+.sq-badge.icon svg {
+  width: 100%;
+  height: 100%;
+}
+.move .cls-icon {
+  margin-right: 2px;
+}
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.btn.small-btn {
+  padding: 6px 11px;
+  font-size: 13px;
+  gap: 6px;
+}
+.btn.small-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* move feedback card */
+.feedback.rv-feedback {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--panel);
+}
+.rv-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.rv-title {
+  font-weight: 650;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.rv-swing {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.rv-text p {
+  margin: 0;
+  line-height: 1.5;
+  font-size: 13.5px;
+}
+.rv-text p + p {
+  margin-top: 6px;
+}
+.rv-better {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.rv-better-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #15781b;
+  flex: none;
+  transform: translateY(-1px);
+}
+.rv-line-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  flex: none;
+}
+.rv-line-mark svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* overview */
+.rv-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+.rv-players {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.rv-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12px 8px;
+  border-radius: 10px;
+  background: var(--panel2);
+  min-width: 0;
+}
+.rv-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  max-width: 100%;
+  margin-bottom: 6px;
+}
+.rv-name .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  flex: none;
+}
+.rv-name .dot.w {
+  background: #fff;
+}
+.rv-name .dot.b {
+  background: #222;
+}
+.rv-acc {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.rv-elo {
+  font-size: 18px;
+  font-weight: 650;
+  margin-top: 8px;
+  line-height: 1.1;
+}
+.rv-player .label {
+  font-size: 10.5px;
+}
+.rv-graph-wrap .graph {
+  height: 80px;
+  border-radius: 8px;
+}
+.rv-counts {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 4px 0;
+}
+.rv-count-row {
+  display: grid;
+  grid-template-columns: 64px 1fr 64px;
+  align-items: center;
+  min-height: 32px;
+}
+.rv-count-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 550;
+}
+.rv-count {
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 5px 0;
+  border-radius: 7px;
+  cursor: pointer;
+  color: var(--faint);
+}
+.rv-count:hover:not(:disabled) {
+  background: var(--hover);
+}
+.rv-count:disabled {
+  cursor: default;
+  font-weight: 500;
+}
+.rv-summary h3 {
+  margin: 0 0 6px;
+}
+.rv-summary p {
+  margin: 0 0 6px;
+  line-height: 1.5;
+  font-size: 13.5px;
+}
+.rv-moments {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0;
+}
+.rv-moment {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--panel);
+  font: inherit;
+  font-size: 13px;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.rv-moment:hover {
+  background: var(--hover);
+}
+.rv-moment > svg:last-child {
+  width: 14px;
+  height: 14px;
+  color: var(--faint);
+}
+.rv-workon {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+}
+.rv-workon b {
+  display: block;
+  margin: 2px 0 4px;
+}
+.rv-workon p {
+  margin: 0;
+}
+/* current move: always readable on the accent fill, whatever the classification colour */
+.move.cur span {
+  color: var(--accent-ink) !important;
+}

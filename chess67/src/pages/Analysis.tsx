@@ -17,6 +17,8 @@ import { loadOpenings, openingOf } from "../lib/openings.ts";
 import Practice, { type PracticeHooks } from "./Practice.tsx";
 import { addXp, XP } from "../lib/progress.ts";
 import HumanMoves from "../components/HumanMoves.tsx";
+import ClsIcon from "../components/ClsIcon.tsx";
+import { summarizeGame, moverOf, moveLabel } from "../lib/reviewSummary.ts";
 
 type Tab = "moves" | "review" | "human" | "load";
 
@@ -109,6 +111,9 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
     if (!r || signal.cancelled) return;
     setProgress(null);
     setReview(r);
+    setTab("review");
+    // dev builds only: let the browser tests read the review
+    if (import.meta.env.DEV) (window as unknown as { __c67review?: GameReview }).__c67review = r;
     addXp("review", XP.review, true);
     setReviewIds(main.map((n) => n.id));
     if (gameIdRef.current) {
@@ -266,6 +271,43 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
   }, [review, reviewIds]);
   const mainIdx = reviewIds.indexOf(cur.id);
   const curReview = reviewByNode.get(cur.id) ?? null;
+  // when stepping through a better line (a side variation), remember where it branched off the game
+  const lineBase = useMemo(() => {
+    if (!review || mainIdx >= 0) return null;
+    let n: TreeNode | null = cur.parent;
+    let steps = 1;
+    while (n && !reviewIds.includes(n.id)) {
+      n = n.parent;
+      steps++;
+    }
+    return n ? { node: n, steps } : null;
+  }, [cur, review, reviewIds, mainIdx]);
+  const startFen = tree.root.fen;
+  const jumpToMove = (k: number) => go(treeRef.current.find(reviewIds[k + 1]));
+  const [cycle, setCycle] = useState<{ key: string; pos: number }>({ key: "", pos: -1 });
+  const summary = useMemo(() => {
+    if (!review) return null;
+    const hh = tree.headers;
+    const nm = (v: string | undefined, d: string) => (v && v !== "?" && v !== "-" ? v : d);
+    return summarizeGame(review, startFen, { w: nm(hh.White, "White"), b: nm(hh.Black, "Black") }, { result: hh.Result, focus: userColor ?? null });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [review, startFen, userColor, version]);
+  /** play the engine's better line as a variation and step into it */
+  const showBetterLine = (rv: MoveReview, from: TreeNode) => {
+    let n: TreeNode | null = from;
+    const pv = rv.bestPv.length ? rv.bestPv : rv.bestUci ? [rv.bestUci] : [];
+    let firstNode: TreeNode | null = null;
+    for (const u of pv.slice(0, 10)) {
+      n = treeRef.current.play(n!, { from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
+      if (!n) break;
+      if (!firstNode) firstNode = n;
+    }
+    if (firstNode) {
+      setCur(firstNode);
+      bump();
+      setTab("moves");
+    }
+  };
 
   const whiteToMove = cur.fen.split(" ")[1] === "w";
   const liveLines = lines.fen === cur.fen ? lines.lines : [];
@@ -293,7 +335,12 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
 
   const badge =
     curReview && cur.uci
-      ? { square: cur.uci.slice(2, 4), label: CLS_INFO[curReview.cls].sym, color: CLS_INFO[curReview.cls].color }
+      ? {
+          square: cur.uci.slice(2, 4),
+          label: CLS_INFO[curReview.cls].sym,
+          color: CLS_INFO[curReview.cls].color,
+          icon: <ClsIcon cls={curReview.cls} size={30} ring />,
+        }
       : null;
 
   const h = tree.headers;
@@ -449,90 +496,172 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
     </div>
   );
 
-  const feedback = curReview && (
-    <div className="feedback">
-      <div className="big-cls" style={{ background: CLS_INFO[curReview.cls].color }}>
-        {CLS_INFO[curReview.cls].sym}
-      </div>
-      <div className="col grow" style={{ gap: 4 }}>
-        <div style={{ fontWeight: 700, fontSize: 15 }}>
-          {curReview.san} {CLS_INFO[curReview.cls].text}
+  const fmtEval = (k: number) => {
+    const e = review?.evals[k];
+    return e ? formatScore({ cp: e.cp, mate: e.mate ?? undefined }, true) : "";
+  };
+  const isBadCls = (c: string) => ["inaccuracy", "mistake", "miss", "blunder"].includes(c);
+
+  const feedback = curReview ? (
+    <div className={`feedback rv-feedback cls-${curReview.cls}`}>
+      <div className="rv-head">
+        <ClsIcon cls={curReview.cls} size={34} title="" />
+        <div className="col grow" style={{ gap: 0, minWidth: 0 }}>
+          <div className="rv-title">
+            {moveLabel(mainIdx - 1, startFen, curReview.san)} <span style={{ color: CLS_INFO[curReview.cls].color }}>{CLS_INFO[curReview.cls].text}</span>
+          </div>
+          {mainIdx > 0 && review && (
+            <div className="rv-swing tnum" title="Evaluation before and after this move (White's view)">
+              {fmtEval(mainIdx - 1)} <span aria-hidden>→</span> {fmtEval(mainIdx)}
+              {curReview.cpLoss !== undefined && curReview.cpLoss >= 20 && <span className="faint"> · −{(curReview.cpLoss / 100).toFixed(1)}</span>}
+            </div>
+          )}
         </div>
-        {curReview.explain && <div className="small" style={{ lineHeight: 1.45 }}>{curReview.explain}</div>}
-        {curReview.bestSan && !["best", "book", "brilliant", "great"].includes(curReview.cls) && (
-          <div className="small muted">
-            Best was{" "}
-            <span
-              style={{ color: "var(--accent)", fontWeight: 700, cursor: "pointer" }}
-              onClick={() => {
-                const parent = cur.parent!;
-                let n: TreeNode | null = parent;
-                const pv = curReview.bestPv.length ? curReview.bestPv : [curReview.bestUci!];
-                let firstNode: TreeNode | null = null;
-                for (const u of pv.slice(0, 8)) {
-                  n = treeRef.current.play(n!, { from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
-                  if (!n) break;
-                  if (!firstNode) firstNode = n;
-                }
-                if (firstNode) {
-                  setCur(firstNode);
-                  bump();
-                }
-              }}
-            >
-              {curReview.bestSan}
-            </span>{" "}
-            <span className="faint">({pvToSan(cur.parent!.fen, curReview.bestPv, 5).join(" ")})</span>
-          </div>
+      </div>
+      <div className="rv-text">
+        {curReview.problem !== undefined ? (
+          <>
+            {curReview.problem ? <p>{curReview.problem}</p> : !isBadCls(curReview.cls) && curReview.explain ? <p>{curReview.explain}</p> : null}
+            {curReview.better && (
+              <p className="rv-better">
+                <span className="rv-better-dot" aria-hidden />
+                {curReview.better}
+              </p>
+            )}
+          </>
+        ) : (
+          curReview.explain && <p>{curReview.explain}</p>
         )}
-        {mainIdx > 0 && review && (
-          <div className="faint small">
-            Eval {formatScore({ cp: review.evals[mainIdx].cp, mate: review.evals[mainIdx].mate ?? undefined }, true)} · move accuracy{" "}
-            {curReview.accuracy.toFixed(0)}%
-          </div>
-        )}
+      </div>
+      {curReview.bestUci && !["best", "book", "brilliant", "great"].includes(curReview.cls) && cur.parent && (
+        <div className="row" style={{ gap: 8 }}>
+          <button className="btn small-btn" onClick={() => showBetterLine(curReview, cur.parent!)}>
+            <Icon.play /> Show line
+          </button>
+          <span className="faint small grow" style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+            {numberedLine(cur.parent.fen, pvToSan(cur.parent.fen, curReview.bestPv, 6))}
+          </span>
+        </div>
+      )}
+    </div>
+  ) : lineBase ? (
+    <div className="feedback rv-feedback rv-line">
+      <div className="rv-head">
+        <span className="rv-line-mark" aria-hidden>
+          <Icon.analysis />
+        </span>
+        <div className="col grow" style={{ gap: 0 }}>
+          <div className="rv-title">Better line · move {lineBase.steps}</div>
+          <div className="faint small">Step through it with the arrows below or ← →.</div>
+        </div>
+        <button className="btn small-btn" onClick={() => go(treeRef.current.find(reviewIds[reviewIds.indexOf(lineBase.node.id) + 1]) ?? lineBase.node)}>
+          Back to game
+        </button>
       </div>
     </div>
-  );
+  ) : null;
 
-  const reviewSummary = review && (
-    <div className="card col" style={{ gap: 12 }}>
-      <div className="review-summary">
-        <div className="lbl">
-          <span className="dot w" />
-          {nameOf("w")}
-        </div>
-        <div />
-        <div className="lbl">
-          <span className="dot b" />
-          {nameOf("b")}
-        </div>
-        <div className="acc w">{review.accuracy.w.toFixed(1)}</div>
-        <div className="lbl">Accuracy</div>
-        <div className="acc b">{review.accuracy.b.toFixed(1)}</div>
-        <div className="n faint">{review.estimatedElo.w}</div>
-        <div className="lbl">Game rating</div>
-        <div className="n faint">{review.estimatedElo.b}</div>
-        {CLS_ORDER.map((c) => (
-          <Fragmentish key={c}>
-            <div className="n" style={{ color: CLS_INFO[c].color }}>
-              {review.counts.w[c]}
+  const countButton = (c: "w" | "b", cls: (typeof CLS_ORDER)[number]) => {
+    const n = review!.counts[c][cls];
+    const key = c + cls;
+    return (
+      <button
+        className="rv-count tnum"
+        disabled={!n}
+        style={n ? { color: CLS_INFO[cls].color } : undefined}
+        title={n ? `Jump to ${c === "w" ? "White" : "Black"}'s ${CLS_INFO[cls].label.toLowerCase()} moves` : undefined}
+        onClick={() => {
+          const idxs = review!.moves.map((m, k) => (m.cls === cls && moverOf(k, startFen) === c ? k : -1)).filter((k) => k >= 0);
+          if (!idxs.length) return;
+          const pos = cycle.key === key ? (cycle.pos + 1) % idxs.length : 0;
+          setCycle({ key, pos });
+          jumpToMove(idxs[pos]);
+          setTab("moves");
+        }}
+      >
+        {n}
+      </button>
+    );
+  };
+
+  const reviewSummary = review && summary && (
+    <div className="rv-overview">
+      <div className="rv-players">
+        {(["w", "b"] as const).map((c) => (
+          <div key={c} className="rv-player">
+            <div className="rv-name">
+              <span className={`dot ${c}`} />
+              <span className="ellipsis">{nameOf(c)}</span>
             </div>
-            <div className="lbl">
-              <span className="cls-dot" style={{ background: CLS_INFO[c].color }}>
-                {CLS_INFO[c].sym}
-              </span>
-              {CLS_INFO[c].label}
+            <div className="rv-acc tnum">{review.accuracy[c].toFixed(1)}</div>
+            <div className="label">Accuracy</div>
+            <div className="rv-elo tnum" title="Estimated from this game's accuracy and average centipawn loss">
+              {review.estimatedElo[c]}
             </div>
-            <div className="n" style={{ color: CLS_INFO[c].color }}>
-              {review.counts.b[c]}
-            </div>
-          </Fragmentish>
+            <div className="label">Game rating</div>
+          </div>
         ))}
       </div>
-      {review.opening && <div className="faint small" style={{ textAlign: "center" }}>{review.opening}</div>}
+
+      <div className="rv-graph-wrap">
+        <EvalGraph
+          review={review}
+          currentIdx={Math.max(0, mainIdx)}
+          onSelect={(i) => {
+            go(treeRef.current.find(reviewIds[i]));
+            setTab("moves");
+          }}
+        />
+      </div>
+
+      <div className="rv-counts">
+        {CLS_ORDER.map((cls) => (
+          <div key={cls} className="rv-count-row">
+            {countButton("w", cls)}
+            <span className="rv-count-label">
+              <ClsIcon cls={cls} size={20} title="" />
+              {CLS_INFO[cls].label}
+            </span>
+            {countButton("b", cls)}
+          </div>
+        ))}
+      </div>
+
+      <div className="rv-summary">
+        <h3>Summary</h3>
+        {summary.lines.map((l, i) => (
+          <p key={i}>{l}</p>
+        ))}
+        <div className="rv-moments">
+          {(["w", "b"] as const).map((c) =>
+            [summary.best[c], summary.worst[c]].map(
+              (m, j) =>
+                m && (
+                  <button key={c + j} className="rv-moment" onClick={() => {
+                    jumpToMove(m.idx);
+                    setTab("moves");
+                  }}>
+                    <ClsIcon cls={m.cls} size={18} title="" />
+                    <span className="grow" style={{ minWidth: 0 }}>
+                      <b>{m.label}</b> <span className="faint">· {nameOf(c) === "You" ? "your" : `${nameOf(c)}'s`} {j === 0 ? "best" : "worst"} moment</span>
+                    </span>
+                    <Icon.next />
+                  </button>
+                ),
+            ),
+          )}
+        </div>
+        {summary.workOn && (
+          <div className="rv-workon">
+            <div className="label">Work on · {nameOf(summary.workOn.side)}</div>
+            <b>{summary.workOn.title}</b>
+            <p>{summary.workOn.tip}</p>
+          </div>
+        )}
+      </div>
       <div className="faint small" style={{ textAlign: "center" }}>
         Stockfish 18 · depth {review.depth}
+        {review.acpl ? ` · avg. centipawn loss ${Math.round(review.acpl.w)} / ${Math.round(review.acpl.b)}` : ""}
       </div>
     </div>
   );
@@ -794,8 +923,4 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
       panel={panel}
     />
   );
-}
-
-function Fragmentish({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
 }

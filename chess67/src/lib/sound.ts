@@ -7,45 +7,81 @@
 import { settingsStore } from "./store.ts";
 
 // --------------------------------------------------------------- recorded samples
-const SAMPLE_FILES = {
-  move1: 0.5,
-  move2: 0,
-  move3: -0.8,
-  capture: 1.5,
-  castle: 0,
-  check: 0.5,
-  start: 0,
-  end: -1.5,
-} as const; // per-file trim in dB so all moves sit at the same loudness
-type Sample = keyof typeof SAMPLE_FILES;
-const buffers: Partial<Record<Sample, AudioBuffer>> = {};
-let loading = false;
+/** Move-sound sets (public/sounds/<id>/). Each has move1-3, capture, check and castle. */
+export const SOUND_SETS = [
+  { id: "1_deep_thud", name: "Deep thud", desc: "Heavy, low wooden thud" },
+  { id: "2_crisp_tock", name: "Crisp tock", desc: "Short, close, clear" },
+  { id: "3_roomy_tock", name: "Roomy tock", desc: "Same pieces, a little room" },
+  { id: "4_soft_felt", name: "Soft felt", desc: "Quiet, felt-bottomed pieces" },
+  { id: "5_bright_click", name: "Bright click", desc: "Light and clicky" },
+] as const;
+export const DEFAULT_SOUND_SET = "2_crisp_tock";
+
+const SET_FILES = ["move1", "move2", "move3", "capture", "check", "castle"] as const;
+type SetSample = (typeof SET_FILES)[number];
+/** shared by every set, with a small level trim in dB */
+const SHARED = { start: 0, end: -1.5 } as const;
+type SharedSample = keyof typeof SHARED;
+type Sample = SetSample | SharedSample;
+
+const setBuffers: Record<string, Partial<Record<SetSample, AudioBuffer>>> = {};
+const sharedBuffers: Partial<Record<SharedSample, AudioBuffer>> = {};
+const setLoads = new Map<string, Promise<void>>();
+let sharedLoading = false;
+
+function loadFile(c: AudioContext, url: string): Promise<AudioBuffer> {
+  return fetch(url)
+    .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
+    .then((b) => c.decodeAudioData(b));
+}
+
+/** load one set once; resolves when its files are decoded (failed files keep the synthesised fallback) */
+function loadSet(c: AudioContext, id: string): Promise<void> {
+  let p = setLoads.get(id);
+  if (!p) {
+    const bufs = (setBuffers[id] ??= {});
+    p = Promise.all(
+      SET_FILES.map((n) =>
+        loadFile(c, `/sounds/${id}/${n}.mp3`)
+          .then((b) => {
+            bufs[n] = b;
+          })
+          .catch(() => {}),
+      ),
+    ).then(() => {});
+    setLoads.set(id, p);
+  }
+  return p;
+}
+
+function currentSet(): string {
+  const id = settingsStore.get().moveSound;
+  return SOUND_SETS.some((s) => s.id === id) ? id : DEFAULT_SOUND_SET;
+}
 
 function loadSamples(c: AudioContext) {
-  if (loading) return;
-  loading = true;
-  for (const name of Object.keys(SAMPLE_FILES) as Sample[]) {
-    fetch(`/sounds/${name}.mp3`)
-      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
-      .then((b) => c.decodeAudioData(b))
-      .then((buf) => {
-        buffers[name] = buf;
-      })
-      .catch(() => {
-        /* keep the synthesised fallback */
-      });
+  if (!sharedLoading) {
+    sharedLoading = true;
+    for (const n of Object.keys(SHARED) as SharedSample[])
+      loadFile(c, `/sounds/${n}.mp3`)
+        .then((b) => {
+          sharedBuffers[n] = b;
+        })
+        .catch(() => {});
   }
+  void loadSet(c, currentSet());
 }
 
 /** play a recorded sample; returns false if it isn't loaded yet */
-function sample(c: AudioContext, name: Sample, t: number, gainDb = 0, rate = 1): boolean {
-  const buf = buffers[name];
+function sample(c: AudioContext, name: Sample, t: number, gainDb = 0, rate = 1, setId = currentSet()): boolean {
+  const shared = name === "start" || name === "end";
+  const buf = shared ? sharedBuffers[name] : setBuffers[setId]?.[name];
   if (!buf) return false;
   const src = c.createBufferSource();
   src.buffer = buf;
   src.playbackRate.value = rate;
   const g = c.createGain();
-  g.gain.value = 10 ** ((SAMPLE_FILES[name] + gainDb) / 20);
+  g.gain.value = 10 ** (((shared ? SHARED[name] : 0) + gainDb) / 20);
   src.connect(g).connect(master!);
   src.start(t);
   return true;
@@ -53,12 +89,35 @@ function sample(c: AudioContext, name: Sample, t: number, gainDb = 0, rate = 1):
 
 let lastMove = -1;
 /** one of the three move recordings (never the same one twice in a row), with tiny pitch variation */
-function moveSample(c: AudioContext, t: number): boolean {
+function moveSample(c: AudioContext, t: number, setId?: string): boolean {
   let i = Math.floor(Math.random() * 3);
   if (i === lastMove) i = (i + 1) % 3;
   lastMove = i;
-  return sample(c, (["move1", "move2", "move3"] as const)[i], t, 0, 1 + (Math.random() * 2 - 1) * 0.025);
+  return sample(c, (["move1", "move2", "move3"] as const)[i], t, 0, 1 + (Math.random() * 2 - 1) * 0.025, setId);
 }
+
+/** Settings: let the user hear a set (a move, then a capture) when they pick it. */
+export async function previewSoundSet(id: string) {
+  const c = ac();
+  if (!c) return;
+  await loadSet(c, id);
+  const t = c.currentTime + 0.01;
+  moveSample(c, t, id);
+  sample(c, "capture", t + 0.42, 0, 1, id);
+}
+
+/** Tests/diagnostics: which samples of a set decoded. */
+export async function soundSetStatus(id: string): Promise<Record<string, boolean>> {
+  const c = ac();
+  if (!c) return {};
+  await loadSet(c, id);
+  return Object.fromEntries(SET_FILES.map((n) => [n, !!setBuffers[id]?.[n]]));
+}
+
+// load a newly chosen set straight away
+settingsStore.subscribe(() => {
+  if (ctx) void loadSet(ctx, currentSet());
+});
 
 let ctx: AudioContext | null = null;
 let noise: AudioBuffer | null = null;

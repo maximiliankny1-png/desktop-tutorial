@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { ReactElement } from "react";
 import { Chessground } from "chessground";
 import type { Api } from "chessground/api";
 import type { Config } from "chessground/config";
@@ -20,6 +21,8 @@ export interface SquareBadge {
   square: string;
   label: string;
   color: string;
+  /** optional icon (e.g. the move-classification badge) shown instead of the text label */
+  icon?: React.ReactNode;
 }
 
 export interface BoardProps {
@@ -56,6 +59,10 @@ function computeDests(fen: string, color: Color | "both"): Map<Key, Key[]> {
   return dests;
 }
 
+/** right-click drawings by the user: chess.com-style yellow arrows and red square marks */
+const USER_ARROW = "#ffaa00";
+const ARROW_OPACITY = 0.8;
+
 const ARROW_COLORS: Record<string, string> = {
   green: "#15781B",
   blue: "#003088",
@@ -74,6 +81,10 @@ export default function Board(props: BoardProps) {
   propsRef.current = props;
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
+  // user drawings (right-click): chessground handles the input, we draw them ourselves
+  const [userShapes, setUserShapes] = useState<DrawShape[]>([]);
+  const [drawing, setDrawing] = useState<{ orig: string; dest?: string } | null>(null);
+  const marksRef = useRef<Map<Key, string>>(new Map());
 
   const turnColor: Color = props.fen.split(" ")[1] === "b" ? "black" : "white";
   const inCheck = useMemo(() => {
@@ -117,7 +128,7 @@ export default function Board(props: BoardProps) {
       lastMove: p.lastMove ? (p.lastMove as Key[]) : undefined,
       coordinates: !p.noCoords && settings.coordinates,
       animation: { enabled: settings.animation, duration: 180 },
-      highlight: { lastMove: settings.highlightLastMove, check: true },
+      highlight: { lastMove: settings.highlightLastMove, check: true, custom: marksRef.current },
       movable: {
         free: false,
         color: movableColor,
@@ -137,9 +148,7 @@ export default function Board(props: BoardProps) {
         visible: true,
         defaultSnapToValidMove: true,
         eraseOnClick: true,
-        brushes: Object.fromEntries(
-          Object.entries(ARROW_COLORS).map(([k, c]) => [k, { key: k, color: c, opacity: 0.85, lineWidth: 10 }]),
-        ) as any,
+        onChange: (shapes) => setUserShapes([...shapes]),
       },
     };
   };
@@ -150,7 +159,32 @@ export default function Board(props: BoardProps) {
     api.current = Chessground(el.current, config());
     const ro = new ResizeObserver(() => api.current?.redrawAll());
     ro.observe(el.current);
+    // live preview of the arrow being drawn (chessground tracks it in state.drawable.current)
+    let raf = 0;
+    let grace = 0; // frames to wait for chessground to start the drawing
+    const watch = () => {
+      const cur = api.current?.state.drawable.current;
+      if (cur) {
+        grace = 0;
+        setDrawing((d) => (d && d.orig === cur.orig && d.dest === cur.dest ? d : { orig: cur.orig, dest: cur.dest }));
+        raf = requestAnimationFrame(watch);
+      } else if (grace-- > 0) {
+        raf = requestAnimationFrame(watch);
+      } else {
+        setDrawing(null);
+        raf = 0;
+      }
+    };
+    const onDown = () => {
+      grace = 4;
+      if (!raf) raf = requestAnimationFrame(watch);
+    };
+    const wrap = el.current;
+    // capture phase: chessground stops propagation of the board's mousedown
+    wrap.addEventListener("mousedown", onDown, true);
     return () => {
+      wrap.removeEventListener("mousedown", onDown, true);
+      cancelAnimationFrame(raf);
       ro.disconnect();
       api.current?.destroy();
       api.current = null;
@@ -188,17 +222,13 @@ export default function Board(props: BoardProps) {
     }
   }, [props.fen, props.premove, props.movable, turnColor]);
 
-  // arrows
+  // right-clicked squares (no drag) become red square marks, rendered under the pieces
   useEffect(() => {
-    if (!api.current) return;
-    const shapes: DrawShape[] = (props.arrows ?? []).map((a) => ({
-      orig: a.from as Key,
-      dest: a.to as Key,
-      brush: a.color ?? "green",
-      modifiers: a.width ? { lineWidth: a.width } : undefined,
-    }));
-    api.current.setAutoShapes(shapes);
-  }, [JSON.stringify(props.arrows)]);
+    const m = new Map<Key, string>();
+    for (const sh of userShapes) if (!sh.dest) m.set(sh.orig, "user-mark");
+    marksRef.current = m;
+    api.current?.set({ highlight: { custom: m } });
+  }, [userShapes]);
 
   const colors = boardColors(settings);
   const style = {
@@ -218,14 +248,31 @@ export default function Board(props: BoardProps) {
   return (
     <div className="board-outer" style={style}>
       <div ref={el} className={`cg-wrap board-cg pieces-${settings.pieceSet}`} />
+      <ArrowLayer
+        orientation={props.orientation}
+        arrows={[
+          ...(props.arrows ?? []).map((a) => ({
+            from: a.from,
+            to: a.to,
+            color: ARROW_COLORS[a.color ?? "green"] ?? ARROW_COLORS.green,
+            width: (a.width ?? 14) / 64,
+          })),
+          ...userShapes.filter((sh) => sh.dest).map((sh) => ({ from: sh.orig, to: sh.dest!, color: USER_ARROW, width: 0.22 })),
+          ...(drawing?.dest ? [{ from: drawing.orig, to: drawing.dest, color: USER_ARROW, width: 0.22 }] : []),
+        ]}
+      />
       {props.highlights?.map((h) => (
         <div key={h.square + h.className} className={`sq-hl ${h.className}`} style={squarePos(h.square)} />
       ))}
       {props.badge && (
         <div className="sq-badge-anchor" style={squarePos(props.badge.square)}>
-          <div className="sq-badge" style={{ background: props.badge.color }}>
-            {props.badge.label}
-          </div>
+          {props.badge.icon ? (
+            <div className="sq-badge icon">{props.badge.icon}</div>
+          ) : (
+            <div className="sq-badge" style={{ background: props.badge.color }}>
+              {props.badge.label}
+            </div>
+          )}
         </div>
       )}
       {promo && (
@@ -256,6 +303,84 @@ export default function Board(props: BoardProps) {
         </div>
       )}
     </div>
+  );
+}
+
+interface ArrowSpec {
+  from: string;
+  to: string;
+  color: string;
+  /** shaft width in squares */
+  width: number;
+}
+
+/** centre of a square in board units (0..8), honouring the orientation */
+function centre(sq: string, orientation: Color): [number, number] {
+  const f = sq.charCodeAt(0) - 97;
+  const r = Number(sq[1]) - 1;
+  return orientation === "white" ? [f + 0.5, 7 - r + 0.5] : [7 - f + 0.5, r + 0.5];
+}
+
+/**
+ * One arrow as a shaft polyline + head polygon in board units (one square = 1).
+ * Knight moves are drawn as an L like chess.com: two squares straight, then one sideways.
+ */
+export function arrowGeometry(from: string, to: string, orientation: Color, width: number) {
+  const [x1, y1] = centre(from, orientation);
+  const [x2, y2] = centre(to, orientation);
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const knight = (Math.abs(dx) === 1 && Math.abs(dy) === 2) || (Math.abs(dx) === 2 && Math.abs(dy) === 1);
+  const headLen = Math.max(0.38, width * 1.9);
+  const headW = Math.max(0.5, width * 2.5);
+  const tipPast = 0.16; // the tip reaches a little past the target square's centre
+  const start = 0.18; // start just off the moving piece's centre
+  // corner of the L: travel the 2-square leg first
+  const pts: [number, number][] = knight
+    ? [[x1, y1], Math.abs(dy) === 2 ? [x1, y2] : [x2, y1], [x2, y2]]
+    : [[x1, y1], [x2, y2]];
+  const unit = (a: [number, number], b: [number, number]): [number, number] => {
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    return [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
+  };
+  const u0 = unit(pts[0], pts[1]);
+  const un = unit(pts[pts.length - 2], pts[pts.length - 1]);
+  const tip: [number, number] = [x2 + un[0] * tipPast, y2 + un[1] * tipPast];
+  const neck: [number, number] = [tip[0] - un[0] * headLen, tip[1] - un[1] * headLen];
+  const first: [number, number] = [x1 + u0[0] * start, y1 + u0[1] * start];
+  const shaft = [first, ...pts.slice(1, -1), neck];
+  const n: [number, number] = [-un[1], un[0]];
+  const head = [
+    [neck[0] + (n[0] * headW) / 2, neck[1] + (n[1] * headW) / 2],
+    tip,
+    [neck[0] - (n[0] * headW) / 2, neck[1] - (n[1] * headW) / 2],
+  ];
+  const f = (p: number[]) => `${p[0].toFixed(3)},${p[1].toFixed(3)}`;
+  return { shaft: shaft.map(f).join(" "), head: head.map(f).join(" "), knight, corner: knight ? pts[1] : null };
+}
+
+/** SVG layer above the pieces for engine arrows and the user's right-click arrows. */
+function ArrowLayer({ arrows, orientation }: { arrows: ArrowSpec[]; orientation: Color }) {
+  if (!arrows.length) return null;
+  const seen = new Set<string>();
+  const items: ReactElement[] = [];
+  for (const a of arrows) {
+    const k = `${a.from}${a.to}${a.color}`;
+    if (a.from === a.to || seen.has(k)) continue;
+    seen.add(k);
+    const g = arrowGeometry(a.from, a.to, orientation, a.width);
+    // group opacity: shaft and head blend as one shape (no darker overlap where they meet)
+    items.push(
+      <g key={k} opacity={ARROW_OPACITY} data-arrow={`${a.from}${a.to}`} data-knight={g.knight ? "1" : undefined}>
+        <polyline points={g.shaft} fill="none" stroke={a.color} strokeWidth={a.width} strokeLinejoin="miter" strokeLinecap="butt" />
+        <polygon points={g.head} fill={a.color} />
+      </g>,
+    );
+  }
+  return (
+    <svg className="arrow-layer" viewBox="0 0 8 8" preserveAspectRatio="none" aria-hidden>
+      {items}
+    </svg>
   );
 }
 

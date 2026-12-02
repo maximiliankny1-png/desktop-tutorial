@@ -3,7 +3,7 @@ import { Icon } from "../components/icons.tsx";
 import Board from "../components/Board.tsx";
 import { Seg, Switch, Modal } from "../components/common.tsx";
 import { BOARD_THEMES, PIECE_SETS, settingsStore, useSettings } from "../lib/store.ts";
-import { playSound } from "../lib/sound.ts";
+import { DEFAULT_SOUND_SET, SOUND_SETS, playSound, previewSoundSet } from "../lib/sound.ts";
 import { toast } from "../lib/toast.ts";
 
 const PREVIEW_FEN = "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4";
@@ -129,6 +129,37 @@ export default function Settings() {
                 onPointerUp={() => playSound("move")}
               />
             </div>
+            <div className="col" style={{ gap: 8 }}>
+              <span className="label">Move sound</span>
+              <div className="sound-list" role="radiogroup" aria-label="Move sound">
+                {SOUND_SETS.map((o) => {
+                  const on = (s.moveSound || DEFAULT_SOUND_SET) === o.id;
+                  return (
+                    <button
+                      key={o.id}
+                      role="radio"
+                      aria-checked={on}
+                      className={`sound-opt ${on ? "on" : ""}`}
+                      disabled={!s.sound}
+                      onClick={() => {
+                        set({ moveSound: o.id });
+                        void previewSoundSet(o.id);
+                      }}
+                    >
+                      <span className="radio" aria-hidden />
+                      <span className="col grow" style={{ gap: 0, minWidth: 0 }}>
+                        <b>
+                          {o.name}
+                          {o.id === DEFAULT_SOUND_SET && <span className="faint small"> · default</span>}
+                        </b>
+                        <span className="faint small">{o.desc}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+              <span className="faint small">Tap a sound to hear it. Real recordings of wooden pieces (CC0).</span>
+            </div>
           </div>
 
           <div className="card col" style={{ gap: 14 }}>
@@ -165,7 +196,7 @@ export default function Settings() {
           <div className="card col" style={{ gap: 10 }}>
             <h2>About</h2>
             <div className="muted small" style={{ lineHeight: 1.7 }}>
-              <b style={{ color: "var(--text)" }}>Chess 67</b> v1.2.0, a personal chess trainer.
+              <b style={{ color: "var(--text)" }}>Chess 67</b> v1.2.1, a personal chess trainer.
               <br />
               Engine: Stockfish 18 (lite WASM build by Nathan Rugg / Chess.com, GPLv3).
               <br />
@@ -175,6 +206,8 @@ export default function Settings() {
               <br />
               Pieces: Staunty and Maestro by sadsnake1 (CC BY-NC-SA 4.0), Classic by Colin M.L. Burnett (GPLv2+), via lichess.org; Chess 67
               original set. Board: chessground (GPLv3).
+              <br />
+              Sounds: real wooden-piece recordings from Freesound by Amatsuuu, JJTaynos, MattyCauldron and taure (all CC0).
             </div>
             <div>
               <button className="btn danger" onClick={() => setConfirmReset(true)}>
