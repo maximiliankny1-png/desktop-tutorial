@@ -1,3 +1,25 @@
+# Session handoff: v1.4.0 (2 Dec 2026, late evening, builder on the PC)
+
+**Live: https://chess-67.pages.dev** (build 1.4.0). Tag `chess67-v1.4.0` pushed; `release/` has `Chess67.apk` (versionCode 8, cert 8878ca3b) and `Chess 67_1.4.0_x64-setup.exe`.
+
+## What's new
+- **New look** ("the club tournament kit"): Archivo type, LCD seven-segment readouts (clocks, Elo, puzzle rating, streak), vinyl-green grounds, clock-key buttons, a new Home (next lesson as the headline, LCD clock face, four keys), new default board "Vinyl". All in `src/design-v14.css`; rules in CLAUDE.md > Design.
+- **Focus mode** on every board page (fullscreen where possible, CSS on iPhone).
+- **Premove queue** (several premoves, numbered red squares).
+- **Phone fixes**: board scrolled back into view on game/puzzle start (the "blurred top" was the top ranks left under the status bar), lighter rendering; Game Review navigation + swipe bar under the board.
+- **6 more piece sets, 4 more sound sets, Home-only music** (Kevin MacLeod, CC BY 4.0).
+
+## Checked
+`npm test`, `npm run test:review`, build, `npm run test:web` locally and on the live URL (all passed). See CHECKLIST.md 2026-12-02 (v1.4.0).
+
+## Not checked / open
+1. **User:** listen on a real phone: move sounds (now 9 sets) and the Home music, especially iPhone Safari after the first tap (no emulator here has Web Audio).
+2. **User:** on a real iPhone, check the top of the board is sharp in Safari and as a home-screen app, and try focus mode.
+3. GitHub Actions run for the tag not checked from the PC (`gh` isn't logged in); the reviewer can check it with `gh api`.
+4. Still open from before: GitHub secrets for auto-deploy, re-checking the 21 chapter-based lessons against transcripts.
+
+---
+
 # Chess 67: reviewer handoff (cloud chat, 2 Dec 2026, evening)
 
 ## Roles
