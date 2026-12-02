@@ -1,0 +1,108 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=block" rel="stylesheet">
+<style>
+:root{--lamp:#2f5d46;--lamp2:#e4ece6;--mah:#7a3b2a;--ink:#1d211f;--mute:#6e766f;--rule:#d5ddd6;--bg:#f4f6f3}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 'Work Sans',sans-serif;overflow:hidden}
+.nw{font-family:'Newsreader',serif}
+.desk{display:none}.phome{display:none}.prev{display:none}
+[data-mode=desk] .desk{display:grid}[data-mode=phome] .phome{display:flex}[data-mode=prev] .prev{display:flex}
+.desk{width:1366px;height:820px;grid-template-columns:76px 300px auto 1fr}
+.rail{background:var(--lamp);display:flex;flex-direction:column;align-items:center;padding:22px 0;gap:6px}
+.rail .lg{font:600 22px/1 'Newsreader';color:#fff;margin-bottom:22px;text-align:center}
+.rail a{width:56px;height:52px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;font-weight:600;color:#b9cfc1;gap:3px}
+.rail a i{width:18px;height:18px;border:2px solid currentColor;border-radius:4px}
+.rail a.on{background:#fff;color:var(--lamp)}
+.margin{padding:44px 22px 0 34px;display:flex;flex-direction:column;gap:22px}
+.margin .k{font-size:11.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute)}
+.margin h1{font:500 34px/1.08 'Newsreader'}
+.mn{position:relative;padding-left:16px;border-left:2px solid var(--rule)}
+.mn.on{border-color:var(--lamp)}
+.mn .c{font-size:12px;font-weight:700;color:var(--lamp);letter-spacing:.5px}
+.mn p{font:400 18px/1.4 'Newsreader';margin-top:2px}
+.mn.dim p{font-size:15px;color:var(--mute)}
+.mn.dim .c{color:var(--mute)}
+.desk .mn.on::after{content:"";position:absolute;right:-40px;top:14px;width:36px;border-top:1.5px dashed var(--lamp)}
+.bd{padding:40px 10px 0}
+#b{width:600px;height:600px;position:relative;border-radius:4px;overflow:hidden;box-shadow:0 1px 0 #c8d2ca,0 18px 40px -18px rgba(30,50,40,.35)}
+.pl{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mute);padding:8px 2px}
+.pl b{color:var(--ink)}
+.idx{padding:44px 34px 0 30px;display:flex;flex-direction:column;gap:18px}
+.acc{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);border-radius:10px;background:#fff}
+.acc div{padding:12px 16px}.acc div+div{border-left:1px solid var(--rule)}
+.acc b{display:block;font:500 30px/1.1 'Newsreader'}
+.acc span{font-size:12.5px;color:var(--mute)}
+.ml{display:grid;grid-template-columns:28px 1fr 1fr;font-size:14px;row-gap:1px}
+.ml .n{color:#9aa39c;font-size:12px;padding:2px 0}
+.ml .m{padding:2px 8px;border-radius:4px}
+.ml .cur{background:var(--lamp);color:#fff;font-weight:600}
+.ctl{display:flex;gap:8px}
+.ctl button{flex:1;height:42px;border:1px solid var(--rule);background:#fff;border-radius:8px;font:600 15px 'Work Sans'}
+.ctl button.go{background:var(--lamp);color:#fff;border-color:var(--lamp);flex:2}
+.badge{width:24px;height:24px;border-radius:50%;background:var(--lamp);color:#fff;font:700 11px/24px 'Work Sans';text-align:center;box-shadow:0 0 0 2px #fff}
+.phome,.prev{width:412px;height:915px;flex-direction:column;position:relative;padding:46px 22px 0}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:78px;background:var(--lamp);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px 18px;gap:4px}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:600;color:#b9cfc1;border-radius:10px}
+.tabs a i{width:16px;height:16px;border:2px solid currentColor;border-radius:4px}
+.tabs a.on{background:#fff;color:var(--lamp)}
+.ph{font:500 36px/1.05 'Newsreader';margin-bottom:6px}
+.sub{color:var(--mute);font-size:14px;margin-bottom:24px}
+.reading{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:18px}
+.reading .k{font-size:11.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--lamp)}
+.reading h3{font:500 26px/1.1 'Newsreader';margin:6px 0 4px}
+.reading p{font:italic 400 16px/1.4 'Newsreader';color:var(--mute)}
+.reading .bar{height:4px;background:var(--lamp2);border-radius:2px;margin:14px 0}.reading .bar i{display:block;width:60%;height:100%;background:var(--lamp);border-radius:2px}
+.reading button{width:100%;height:46px;border:0;border-radius:9px;background:var(--lamp);color:#fff;font:600 16px 'Work Sans'}
+.shelf{margin-top:22px;display:flex;flex-direction:column;gap:16px}
+.shelf .mn p{font-size:17px}
+.shelf .mn span{font-size:13px;color:var(--mute)}
+#pb{width:368px;height:368px;position:relative;border-radius:4px;overflow:hidden}
+.pnav{display:grid;grid-template-columns:48px 1fr 48px;gap:8px;margin-top:10px}
+.pnav button{height:46px;border:1px solid var(--rule);background:#fff;border-radius:9px;font:600 18px 'Work Sans'}
+.pnav button.go{background:var(--lamp);color:#fff;border-color:var(--lamp)}
+.pnav div{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--mute)}
+.pnav .cur{background:var(--lamp);color:#fff;padding:4px 9px;border-radius:5px;font-weight:600}
+</style><link rel="stylesheet" href="ss.css"></head><body>
+<div class="desk">
+ <div class="rail"><div class="lg">C<br>67</div>
+  <a><i></i>Home</a><a><i></i>Play</a><a><i></i>Learn</a><a><i></i>Puzzles</a><a><i></i>Lines</a><a class="on"><i></i>Review</a><a><i></i>More</a></div>
+ <div class="margin">
+  <span class="k">Game review · margin notes</span>
+  <h1>The Opera Game</h1>
+  <div class="mn dim"><div class="c">15. Bxd7+</div><p>Takes the rook with check. Black has to take back with the knight.</p></div>
+  <div class="mn on"><div class="c">16. Qb8+ · Brilliant</div><p>Qb8+ sacrifices the queen: after Nxb8, Rd8 is checkmate.</p></div>
+  <div class="mn dim"><div class="c">Try it</div><p>Play this position against Sev and find the mate yourself.</p></div>
+ </div>
+ <div class="bd"><div class="pl"><span><b>Sev</b> · Black</span><span>1850</span></div><div id="b"></div><div class="pl"><span><b>You</b> · White</span><span>2300</span></div></div>
+ <div class="idx">
+  <div class="acc"><div><b>89.7</b><span>White accuracy</span></div><div><b>85.1</b><span>Black accuracy</span></div></div>
+  <div class="ml" id="ml"></div>
+  <div class="ctl"><button>‹</button><button class="go">Next ›</button></div>
+ </div>
+</div>
+<div class="phome">
+ <div class="ph">Your reading list</div>
+ <div class="sub">Rating 1412 · 9-day streak</div>
+ <div class="reading"><div class="k">Now reading · Tactics I</div><h3>The knight fork</h3><p>One knight, two targets. Lesson 3 of 5.</p><div class="bar"><i></i></div><button>Continue</button></div>
+ <div class="shelf">
+  <div class="mn on"><div class="c">Play</div><p>Sev, a human-like bot at 1500</p></div>
+  <div class="mn"><div class="c">Daily puzzle</div><p>Mate in 2 <span>· rated 1638</span></p></div>
+  <div class="mn"><div class="c">Openings due</div><p>6 lines <span>· Italian, Caro-Kann</span></p></div>
+  <div class="mn"><div class="c">Last game</div><p>Won in 17 <span>· one brilliant move</span></p></div>
+ </div>
+ <div class="tabs"><a class="on"><i></i>Home</a><a><i></i>Play</a><a><i></i>Learn</a><a><i></i>Puzzles</a><a><i></i>More</a></div>
+</div>
+<div class="prev">
+ <div class="ph" style="font-size:28px;margin-bottom:12px">The Opera Game</div>
+ <div id="pb"></div>
+ <div class="pnav"><button>‹</button><div><span>Nxd7</span><span class="cur">16. Qb8+</span><span>Nxb8</span></div><button class="go">›</button></div>
+ <div class="mn on" style="margin-top:18px"><div class="c">16. Qb8+ · Brilliant</div><p style="font:400 18px/1.4 'Newsreader'">Qb8+ sacrifices the queen: after Nxb8, Rd8 is checkmate.</p></div>
+ <div class="acc" style="margin-top:18px"><div><b>89.7</b><span>White</span></div><div><b>85.1</b><span>Black</span></div></div>
+ <div class="tabs"><a><i></i>Home</a><a><i></i>Play</a><a><i></i>Learn</a><a class="on"><i></i>Review</a><a><i></i>More</a></div>
+</div>
+<script src="board.js"></script>
+<script>
+const opt={set:'maestro',light:'#eef0e6',dark:'#7f9c86',hl:['b3','b8'],hlColor:'rgba(226,192,80,.5)',arrow:{from:'d1',to:'d8',color:'#2f5d46',width:.15,opacity:.7},badge:{sq:'b8',html:'!!'},coords:true,coordOnLight:'#6c8a74',coordOnDark:'#f2f5ef'};
+if(MODE==='desk'){board(document.getElementById('b'),opt);moves(document.getElementById('ml'),(n,w,b,c)=>`<span class="n">${n}</span><span class="m ${c==='w'?'cur':''}">${w}</span><span class="m ${c==='b'?'cur':''}">${b}</span>`);}
+if(MODE==='prev')board(document.getElementById('pb'),{...opt,coords:false});
+</script></body></html>

@@ -1,0 +1,111 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=block" rel="stylesheet">
+<style>
+:root{--bg:#1a2130;--panel:#222b3c;--line:#2f3a4f;--amber:#e3b456;--text:#e8e6df;--mute:#8e98aa;--ruby:#c4495a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.5 'Instrument Sans',sans-serif;overflow:hidden}
+.cr{font-family:'Crimson Pro',serif}
+.desk{display:none}.phome{display:none}.prev{display:none}
+[data-mode=desk] .desk{display:grid}[data-mode=phome] .phome{display:flex}[data-mode=prev] .prev{display:flex}
+.desk{width:1366px;height:820px;grid-template-columns:220px auto 1fr;gap:0}
+.side{padding:30px 18px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:600 24px 'Crimson Pro';margin:0 0 30px 6px}
+.logo svg{width:30px;height:30px}
+.side a{padding:10px 14px;font-weight:500;color:#c3c8d2;border-radius:6px}
+.side a.on{background:var(--panel);color:var(--amber);border-radius:22px 22px 6px 6px/14px 14px 6px 6px;box-shadow:inset 0 0 0 1px var(--line)}
+.side .me{margin-top:auto;padding:0 8px;font-size:13px;color:var(--mute)}
+.side .me b{display:block;font:500 28px/1.1 'Crimson Pro';color:var(--text)}
+.mid{padding:30px 40px 0}
+.pl{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mute);padding:7px 0}
+.pl b{color:var(--text)}
+.win{padding:6px;background:#11151e;border-radius:300px 300px 4px 4px/34px 34px 4px 4px;padding-top:26px;position:relative}
+.win .rose{position:absolute;top:5px;left:50%;transform:translateX(-50%);width:16px;height:16px}
+#b{width:580px;height:580px;position:relative}
+.right{padding:36px 40px 0 0;display:flex;flex-direction:column;gap:18px}
+.right .k{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute)}
+.right h1{font:500 40px/1.05 'Crimson Pro'}
+.acc{display:flex;gap:34px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.acc b{display:block;font:500 32px/1.05 'Crimson Pro'}
+.acc span{font-size:12.5px;color:var(--mute)}
+.note{background:var(--panel);border-radius:10px;padding:16px 18px;box-shadow:inset 3px 0 0 var(--amber)}
+.note .c{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--amber)}
+.note p{font:400 20px/1.35 'Crimson Pro';margin-top:4px}
+.ml{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:14px;color:#c3c8d2;line-height:1.9}
+.ml i{font-style:normal;color:#5f6a80}
+.ml .cur{background:var(--amber);color:#1a2130;padding:1px 6px;border-radius:4px;font-weight:700}
+.ctl{margin-top:auto;padding-bottom:34px;display:flex;gap:8px}
+.ctl button{height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:600 15px 'Instrument Sans'}
+.ctl button.go{background:var(--amber);color:#1a2130;border-color:var(--amber);padding:0 30px}
+.badge{width:24px;height:24px;border-radius:50%;background:#3fa776;color:#fff;font:700 11px/24px 'Instrument Sans';text-align:center;box-shadow:0 0 0 2px #11151e}
+.phome,.prev{width:412px;height:915px;flex-direction:column;position:relative;padding:46px 22px 0}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:78px;border-top:1px solid var(--line);background:#161c29;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px 18px;gap:4px}
+.tabs a{display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;color:var(--mute)}
+.tabs a.on{color:var(--amber);background:var(--panel);border-radius:20px 20px 6px 6px/14px 14px 6px 6px}
+.ph{font:500 36px/1.05 'Crimson Pro'}
+.sub{color:var(--mute);font-size:14px;margin:6px 0 22px}
+.lesson{background:var(--panel);border-radius:120px 120px 12px 12px/40px 40px 12px 12px;padding:34px 20px 20px;text-align:center}
+.lesson .k{font-size:11.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber)}
+.lesson h3{font:500 30px/1.1 'Crimson Pro';margin:6px 0 4px}
+.lesson p{color:var(--mute);font-size:14px}
+.lesson button{margin-top:16px;width:100%;height:46px;border:0;border-radius:9px;background:var(--amber);color:#1a2130;font:600 16px 'Instrument Sans'}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.two div{background:var(--panel);border-radius:12px;padding:14px}
+.two span{font-size:12.5px;color:var(--mute)}
+.two b{display:block;font:500 22px/1.15 'Crimson Pro';margin-top:4px}
+#pb{width:368px;height:368px;position:relative}
+.pnav{display:grid;grid-template-columns:48px 1fr 48px;gap:8px;margin-top:10px}
+.pnav button{height:46px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:600 18px 'Instrument Sans'}
+.pnav button.go{background:var(--amber);color:#1a2130;border-color:var(--amber)}
+.pnav div{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--mute)}
+.pnav .cur{background:var(--amber);color:#1a2130;padding:4px 9px;border-radius:5px;font-weight:700}
+</style><link rel="stylesheet" href="ss.css"></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><g id="rose"><circle r="48" fill="none" stroke="#e3b456" stroke-width="6"/><g id="pp"></g><circle r="10" fill="#e3b456"/></g></defs></svg>
+<div class="desk">
+ <div class="side">
+  <div class="logo"><svg viewBox="-50 -50 100 100"><use href="#rose"/></svg>Chess 67</div>
+  <a>Home</a><a>Play Sev</a><a>Courses</a><a>Puzzles</a><a>Openings</a><a class="on">Game review</a><a>More</a>
+  <div class="me"><b>1412</b>Your rating · 9-day streak</div>
+ </div>
+ <div class="mid">
+  <div class="pl"><span><b>Sev</b> · Black</span><span>1850</span></div>
+  <div class="win"><svg class="rose" viewBox="-50 -50 100 100"><use href="#rose"/></svg><div id="b"></div></div>
+  <div class="pl"><span><b>You</b> · White</span><span>2300</span></div>
+ </div>
+ <div class="right">
+  <span class="k">Game review · move 16 of 17</span>
+  <h1>The Opera Game</h1>
+  <div class="acc"><div><b>89.7</b><span>White accuracy</span></div><div><b>85.1</b><span>Black accuracy</span></div><div><b>1</b><span>Brilliant</span></div></div>
+  <div class="note"><div class="c">Brilliant · 16. Qb8+</div><p>Qb8+ sacrifices the queen: after Nxb8, Rd8 is checkmate.</p></div>
+  <div class="ml" id="ml"></div>
+  <div class="ctl"><button>«</button><button>‹ Back</button><button class="go">Next move ›</button><button>»</button></div>
+ </div>
+</div>
+<div class="phome">
+ <div class="ph">Good evening</div>
+ <div class="sub">Rating 1412 · 9-day streak</div>
+ <div class="lesson"><div class="k">Next lesson · Tactics I</div><h3>The knight fork</h3><p>Lesson 3 of 5 · about 6 minutes</p><button>Continue</button></div>
+ <div class="two">
+  <div><span>Play Sev</span><b>1500</b></div>
+  <div><span>Daily puzzle</span><b>Mate in 2</b></div>
+  <div><span>Openings due</span><b>6 lines</b></div>
+  <div><span>Last game</span><b>Won in 17</b></div>
+ </div>
+ <div class="tabs"><a class="on">Home</a><a>Play</a><a>Learn</a><a>Puzzles</a><a>More</a></div>
+</div>
+<div class="prev">
+ <div class="ph" style="font-size:28px;margin-bottom:12px">The Opera Game</div>
+ <div class="win" style="padding:5px;padding-top:22px"><svg class="rose" viewBox="-50 -50 100 100" style="width:13px;height:13px;top:4px"><use href="#rose"/></svg><div id="pb" style="width:358px;height:358px"></div></div>
+ <div class="pnav"><button>‹</button><div><span>Nxd7</span><span class="cur">16. Qb8+</span><span>Nxb8</span></div><button class="go">›</button></div>
+ <div class="note" style="margin-top:14px"><div class="c">Brilliant · 16. Qb8+</div><p>Qb8+ sacrifices the queen: after Nxb8, Rd8 is checkmate.</p></div>
+ <div class="acc" style="margin-top:6px;border-top:0"><div><b>89.7</b><span>White</span></div><div><b>85.1</b><span>Black</span></div><div><b>1</b><span>Brilliant</span></div></div>
+ <div class="tabs"><a>Home</a><a>Play</a><a>Learn</a><a class="on">Review</a><a>More</a></div>
+</div>
+<script src="board.js"></script>
+<script>
+let pp='';for(let i=0;i<8;i++)pp+=`<path transform="rotate(${i*45})" d="M0,-16 C7,-24 7,-34 0,-42 C-7,-34 -7,-24 0,-16Z" fill="#e3b456"/>`;document.getElementById('pp').innerHTML=pp;
+let s=5;const rnd=()=>((s=(s*9301+49297)%233280)/233280);
+const glass=(f,r,l)=>{const j=rnd();return `background:${l?`hsl(42,${45+j*10}%,${86+j*4}%)`:`hsl(218,${22+j*8}%,${50+j*5}%)`};box-shadow:inset 0 0 0 1px #11151e;`};
+const opt={set:'california',light:'#ece2c6',dark:'#6a7d9b',hl:['b3','b8'],hlColor:'rgba(227,180,86,.55)',arrow:{from:'d1',to:'d8',color:'#3fa776',width:.15,opacity:.85},badge:{sq:'b8',html:'!!'},coords:false};
+if(MODE==='desk'){board(document.getElementById('b'),opt);moves(document.getElementById('ml'),(n,w,b,c)=>`<span><i>${n}.</i> <span class="${c==='w'?'cur':''}">${w}</span> <span class="${c==='b'?'cur':''}">${b}</span></span>`);}
+if(MODE==='prev')board(document.getElementById('pb'),opt);
+</script></body></html>

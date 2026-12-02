@@ -1,0 +1,8 @@
+*{font-family:'Source Sans 3',system-ui,sans-serif!important;font-style:normal!important;font-variant-numeric:tabular-nums}
+.k,.c,.lab,.cls,.sub,.mark{text-transform:none!important;letter-spacing:0!important}
+.k,.c{font-size:13.5px!important;font-weight:600!important}
+h1,h2,h3,.ph,.hello,.logo,.t,.lg{font-weight:600!important;letter-spacing:-.01em!important}
+h1{font-size:34px!important}
+.acc b,.stats b,.sc b,.me b,.two b,.list em,.rows em,.ans{font-weight:600!important}
+p{font-weight:400!important}
+.note p,.ex p,.mn p{font-size:17px!important;line-height:1.45!important}

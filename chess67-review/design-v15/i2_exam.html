@@ -1,0 +1,113 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=block" rel="stylesheet">
+<style>
+:root{--paper:#fdfdfb;--ink:#191b20;--mute:#6f737c;--rule:#dfe6ef;--margin:#c9ced8;--navy:#1f3354;--pink:#1f3354;--red:#c0392b}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 'IBM Plex Sans',sans-serif;overflow:hidden}
+.se{font-family:'IBM Plex Serif',serif}.mo{font-family:'IBM Plex Mono',monospace}
+.desk{display:none}.phome{display:none}.prev{display:none}
+[data-mode=desk] .desk{display:grid}[data-mode=phome] .phome{display:flex}[data-mode=prev] .prev{display:flex}
+.desk{width:1366px;height:820px;grid-template-columns:170px auto 1fr}
+.mg{border-right:2px solid var(--margin);padding:28px 18px 24px 26px;display:flex;flex-direction:column;gap:2px}
+.mg .t{font:600 19px/1.2 'IBM Plex Serif';margin-bottom:26px}
+.mg .t small{display:block;font:500 11px 'IBM Plex Mono';color:var(--mute);margin-top:4px}
+.mg a{font:500 14.5px 'IBM Plex Sans';padding:7px 0;color:#454952;display:flex;gap:10px}
+.mg a span{font:400 12px/22px 'IBM Plex Mono';color:#a2a6ad;width:18px}
+.mg a.on{color:var(--navy);font-weight:700}.mg a.on span{color:var(--navy)}
+.mg .me{margin-top:auto;font-size:12.5px;color:var(--mute)}.mg .me b{display:block;font:500 26px 'IBM Plex Serif';color:var(--ink)}
+.q{padding:26px 34px 0}
+.q .h{display:flex;align-items:baseline;gap:14px;margin-bottom:12px}
+.q .h b{color:var(--navy)}
+.q .h span{font:400 22px 'IBM Plex Serif'}
+#b{width:600px;height:600px;position:relative;outline:1.5px solid var(--ink);outline-offset:3px}
+.q .pl{display:flex;justify-content:space-between;font:400 12.5px 'IBM Plex Mono';color:var(--mute);margin-top:12px}
+.a{padding:26px 40px 0 6px;display:flex;flex-direction:column;gap:16px;
+ }
+.a .k{font:600 12px 'IBM Plex Mono';letter-spacing:1px;color:var(--mute)}
+.ans{font:500 38px/1 'IBM Plex Mono';color:var(--navy);display:flex;align-items:center;gap:14px}
+.mark{font:600 13px 'IBM Plex Sans';color:#fff;background:#1b8a5a;padding:3px 10px;border-radius:20px}
+.ex{border:1.5px solid var(--ink);padding:14px 16px;background:var(--paper)}
+.ex .k{color:var(--navy)}
+.ex p{font:400 19px/1.4 'IBM Plex Serif';margin-top:4px}
+.sc{display:flex;gap:0;border:1.5px solid var(--ink);background:var(--paper);width:max-content}
+.sc div{padding:8px 18px}.sc div+div{border-left:1.5px solid var(--ink)}
+.sc b{display:block;font:500 26px/1.1 'IBM Plex Serif'}.sc span{font:400 11.5px 'IBM Plex Mono';color:var(--mute)}
+.ml{font:400 13.5px/32px 'IBM Plex Mono';color:#3c4048}
+.ml .cur{background:var(--navy);color:#fff;padding:2px 5px}
+.ml i{font-style:normal;color:#a2a6ad}
+.ctl{margin-top:auto;padding-bottom:30px;display:flex;gap:8px}
+.ctl button{height:44px;padding:0 18px;border:1.5px solid var(--ink);background:var(--paper);font:600 14px 'IBM Plex Sans'}
+.ctl button.go{background:var(--navy);color:#fff;border-color:var(--navy);padding:0 28px}
+.badge{width:24px;height:24px;border-radius:50%;background:#1b8a5a;color:#fff;font:600 11px/24px 'IBM Plex Mono';text-align:center;box-shadow:0 0 0 2px #fff}
+.phome,.prev{width:398px;height:915px;flex-direction:column;position:relative;padding:46px 22px 0 20px;border-left:2px solid var(--margin);margin-left:14px}
+.tabs{position:absolute;left:-16px;right:-14px;bottom:0;height:76px;border-top:1.5px solid var(--ink);background:var(--paper);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:14px}
+.tabs a{display:flex;align-items:center;justify-content:center;font:500 12.5px 'IBM Plex Sans';color:var(--mute)}
+.tabs a.on{color:var(--navy);font-weight:700;text-decoration:underline;text-decoration-color:var(--navy);text-underline-offset:6px;text-decoration-thickness:2px}
+.ph{font:400 32px/1.1 'IBM Plex Serif'}
+.sub{font:400 12.5px 'IBM Plex Mono';color:var(--mute);margin:6px 0 22px}
+.paper{border:1.5px solid var(--ink);padding:16px}
+.paper .k{color:var(--navy)}
+.paper h3{font:500 25px/1.15 'IBM Plex Serif';margin:6px 0 10px}
+.carn{display:flex;gap:14px;font:400 11.5px 'IBM Plex Mono';color:var(--mute)}
+.carn div{display:flex;align-items:center;gap:5px}
+.carn i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink)}
+.paper button{margin-top:14px;width:100%;height:46px;border:0;background:var(--navy);color:#fff;font:600 15px 'IBM Plex Sans'}
+.rows{margin-top:18px}
+.rows div{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
+.rows b{font-weight:600}.rows span{display:block;font:400 12px 'IBM Plex Mono';color:var(--mute)}
+.rows em{font:500 20px 'IBM Plex Serif';font-style:normal;color:var(--navy)}
+#pb{width:352px;height:352px;position:relative;outline:1.5px solid var(--ink);outline-offset:3px}
+.pnav{display:grid;grid-template-columns:46px 1fr 46px;gap:8px;margin-top:14px}
+.pnav button{height:46px;border:1.5px solid var(--ink);background:var(--paper);font:600 18px 'IBM Plex Sans'}
+.pnav button.go{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pnav div{display:flex;align-items:center;justify-content:center;gap:10px;font:400 14px 'IBM Plex Mono';color:var(--mute)}
+.pnav .cur{background:var(--navy);color:#fff;padding:3px 7px;font-weight:600}
+</style><link rel="stylesheet" href="ss.css"></head><body>
+<div class="desk">
+ <div class="mg">
+  <div class="t">Chess 67<small>Study, play, examine</small></div>
+  <a><span>1</span>Home</a><a><span>2</span>Play Sev</a><a><span>3</span>Courses</a><a><span>4</span>Puzzles</a><a><span>5</span>Openings</a><a class="on"><span>6</span>Game review</a><a><span>7</span>More</a>
+  <div class="me"><b>1412</b>rating · 9-day streak</div>
+ </div>
+ <div class="q">
+  <div class="h"><b>Move 16</b><span>The Opera Game, after 16. Qb8+</span></div>
+  <div id="b"></div>
+  <div class="pl"><span>Black: Sev (1850)</span><span>White: You (2300)</span></div>
+ </div>
+ <div class="a">
+  <span class="k">Your move</span>
+  <div class="ans">16. Qb8+ <span class="mark">Brilliant</span></div>
+  <div class="ex"><span class="k mo">Examiner's note</span><p>Qb8+ sacrifices the queen: after Nxb8, Rd8 is checkmate.</p></div>
+  <div class="sc"><div><b>89.7</b><span>White</span></div><div><b>85.1</b><span>Black</span></div><div><b>1</b><span>Brilliant</span></div><div><b>1</b><span>Blunder</span></div></div>
+  <div class="ml" id="ml"></div>
+  <div class="ctl"><button>«</button><button>‹ Back</button><button class="go">Next move ›</button><button>»</button></div>
+ </div>
+</div>
+<div class="phome">
+ <div class="ph">Good evening</div>
+ <div class="sub">Rating 1412 · 9-day streak</div>
+ <div class="paper"><span class="k">Next lesson · Tactics I</span><h3>The knight fork</h3>
+  <div class="carn"><div><i style="background:#fff"></i>video</div><div><i style="background:var(--pink)"></i>practice</div><div><i></i>exam</div></div>
+  <button>Continue</button></div>
+ <div class="rows">
+  <div><p><b>Play Sev</b><span>Human-like bot at 1500</span></p><em>›</em></div>
+  <div><p><b>Daily puzzle</b><span>Mate in 2</span></p><em>1638</em></div>
+  <div><p><b>Openings due</b><span>Italian, Caro-Kann</span></p><em>6</em></div>
+  <div><p><b>Last game</b><span>Won in 17 · 1 brilliant</span></p><em>›</em></div>
+ </div>
+ <div class="tabs"><a class="on">Home</a><a>Play</a><a>Learn</a><a>Puzzles</a><a>More</a></div>
+</div>
+<div class="prev">
+ <div class="ph" style="font-size:24px">Move 16 · Qb8+</div>
+ <div class="sub" style="margin-bottom:14px">The Opera Game · 89.7 / 85.1</div>
+ <div id="pb"></div>
+ <div class="pnav"><button>‹</button><div><span>Nxd7</span><span class="cur">16. Qb8+</span><span>Nxb8</span></div><button class="go">›</button></div>
+ <div class="ex" style="margin-top:14px"><span class="k mo">Examiner's note · Brilliant</span><p>Qb8+ sacrifices the queen: after Nxb8, Rd8 is checkmate.</p></div>
+ <div class="tabs"><a>Home</a><a>Play</a><a>Learn</a><a class="on">Review</a><a>More</a></div>
+</div>
+<script src="board.js"></script>
+<script>
+const opt={set:'cburnett',light:'#f3f1ea',dark:'#b6bfcc',hl:['b3','b8'],hlColor:'rgba(217,83,79,.28)',arrow:{from:'d1',to:'d8',color:'#1f3354',width:.12,opacity:.7,cap:'butt'},badge:{sq:'b8',html:'!!'},coords:true,coordOnLight:'#6f737c',coordOnDark:'#ffffff'};
+if(MODE==='desk'){board(document.getElementById('b'),opt);moves(document.getElementById('ml'),(n,w,b,c)=>`<i>${n}.</i>${c==='w'?`<span class="cur">${w}</span>`:w} ${c==='b'?`<span class="cur">${b}</span>`:b}&nbsp; `);}
+if(MODE==='prev')board(document.getElementById('pb'),{...opt,coords:false});
+</script></body></html>
