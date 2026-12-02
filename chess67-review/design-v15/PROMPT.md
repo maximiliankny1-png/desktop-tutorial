@@ -33,8 +33,8 @@ The approved mockups are in chess67-review/design-v15/: f2_blue, g2_reading, h2_
    - No gradients, glows or textures on any UI surface.
    - Board colours follow the theme by default; the board picker in Settings stays and overrides it.
 
-3. KEEP everything from v1.4.0:
-   - Focus mode, the premove queue and the phone fixes.
+3. KEEP everything from v1.4.x:
+   - Focus mode, the premove queue and the phone fixes (incl. v1.4.1 top spacing).
    - All piece sets and sound sets, and the Home-only music.
    - Pieces: keep each user's chosen set. New installs default to Staunty.
 
@@ -45,7 +45,7 @@ The approved mockups are in chess67-review/design-v15/: f2_blue, g2_reading, h2_
    - In Game Review on Pixel 7 and iPhone 14, the move bar must be visible without scrolling.
 
 5. RELEASE:
-   - Bump to 1.5.0 everywhere (versionCode 9) and sign the APK with the usual key (8878ca3b). Put the Windows installer in release/.
+   - Bump to 1.5.0 everywhere (versionCode 10) and sign the APK with the usual key (8878ca3b). Put the Windows installer in release/.
    - Tag chess67-v1.5.0, push, run npm run deploy, and check the live site.
    - Update the Design section of CLAUDE.md (replace the v1.4 notes with the theme table and font rules), add a v1.5.0 entry to chess67-review/CHECKLIST.md, update SESSION_HANDOFF.md, and push to main.
    - Tell me what you couldn't test.
