@@ -1,11 +1,64 @@
-// Warm wooden board sounds, synthesised (no audio files).
+// Board sounds.
 //
-// A wooden piece set down on a wooden board is mostly: a very short contact
-// transient (felt/wood on wood), the board's low "body" thump, and a couple of
-// short-lived wooden resonances. We model that with a filtered noise burst plus
-// a few exponentially decaying sine "modes" (modal synthesis), with a little
-// random variation so repeated moves never sound identical.
+// Moves, captures, castling, check, game start and game end play real recordings of
+// wooden pieces on a wooden board (CC0, see public/sounds/LICENSE.md). The small
+// modal-synthesis knock below is only a fallback for the moment before the files have
+// loaded; puzzle feedback ("correct"/"wrong") uses a soft wooden-bar tone.
 import { settingsStore } from "./store.ts";
+
+// --------------------------------------------------------------- recorded samples
+const SAMPLE_FILES = {
+  move1: 0.5,
+  move2: 0,
+  move3: -0.8,
+  capture: 1.5,
+  castle: 0,
+  check: 0.5,
+  start: 0,
+  end: -1.5,
+} as const; // per-file trim in dB so all moves sit at the same loudness
+type Sample = keyof typeof SAMPLE_FILES;
+const buffers: Partial<Record<Sample, AudioBuffer>> = {};
+let loading = false;
+
+function loadSamples(c: AudioContext) {
+  if (loading) return;
+  loading = true;
+  for (const name of Object.keys(SAMPLE_FILES) as Sample[]) {
+    fetch(`/sounds/${name}.mp3`)
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
+      .then((b) => c.decodeAudioData(b))
+      .then((buf) => {
+        buffers[name] = buf;
+      })
+      .catch(() => {
+        /* keep the synthesised fallback */
+      });
+  }
+}
+
+/** play a recorded sample; returns false if it isn't loaded yet */
+function sample(c: AudioContext, name: Sample, t: number, gainDb = 0, rate = 1): boolean {
+  const buf = buffers[name];
+  if (!buf) return false;
+  const src = c.createBufferSource();
+  src.buffer = buf;
+  src.playbackRate.value = rate;
+  const g = c.createGain();
+  g.gain.value = 10 ** ((SAMPLE_FILES[name] + gainDb) / 20);
+  src.connect(g).connect(master!);
+  src.start(t);
+  return true;
+}
+
+let lastMove = -1;
+/** one of the three move recordings (never the same one twice in a row), with tiny pitch variation */
+function moveSample(c: AudioContext, t: number): boolean {
+  let i = Math.floor(Math.random() * 3);
+  if (i === lastMove) i = (i + 1) % 3;
+  lastMove = i;
+  return sample(c, (["move1", "move2", "move3"] as const)[i], t, 0, 1 + (Math.random() * 2 - 1) * 0.025);
+}
 
 let ctx: AudioContext | null = null;
 let noise: AudioBuffer | null = null;
@@ -27,6 +80,7 @@ function ac(): AudioContext | null {
       comp.release.value = 0.12;
       master = ctx.createGain();
       master.connect(comp).connect(ctx.destination);
+      loadSamples(ctx);
     }
     if (ctx.state === "suspended") void ctx.resume();
     master!.gain.value = settingsStore.get().volume * 1.4;
@@ -107,36 +161,44 @@ export function playSound(kind: SoundKind) {
   const t = c.currentTime + 0.004;
   switch (kind) {
     case "move":
-      knock(c, t, 1, 1);
+      if (!moveSample(c, t)) knock(c, t, 1, 1);
       break;
     case "capture":
-      clack(c, t, 1);
-      knock(c, t + 0.028, 1.35, 0.92);
+      if (!sample(c, "capture", t)) {
+        clack(c, t, 1);
+        knock(c, t + 0.028, 1.35, 0.92);
+      }
       break;
     case "castle":
-      knock(c, t, 1.05, 0.96); // king
-      knock(c, t + 0.085, 0.95, 1.04); // rook
+      if (!sample(c, "castle", t)) {
+        knock(c, t, 1.05, 0.96); // king
+        knock(c, t + 0.085, 0.95, 1.04); // rook
+      }
       break;
     case "check":
-      // a firm, slightly brighter placement with a second small tap
-      knock(c, t, 1.25, 1.08);
-      clack(c, t + 0.004, 0.45);
-      knock(c, t + 0.11, 0.45, 1.25);
+      if (!sample(c, "check", t)) {
+        knock(c, t, 1.25, 1.08);
+        clack(c, t + 0.004, 0.45);
+        knock(c, t + 0.11, 0.45, 1.25);
+      }
       break;
     case "promote":
-      knock(c, t, 1.1, 1);
-      bar(c, t + 0.06, 784, 0.18, 0.12);
+      if (!moveSample(c, t)) knock(c, t, 1.1, 1);
+      bar(c, t + 0.07, 784, 0.14, 0.12);
       break;
     case "start":
-      knock(c, t, 0.8, 1.05);
-      knock(c, t + 0.12, 0.8, 1.15);
+      if (!sample(c, "start", t)) {
+        knock(c, t, 0.8, 1.05);
+        knock(c, t + 0.12, 0.8, 1.15);
+      }
       break;
     case "end":
-      // pieces being swept together: three settling knocks, then the board's low body
-      knock(c, t, 1.2, 0.95);
-      knock(c, t + 0.1, 0.9, 0.88);
-      knock(c, t + 0.19, 0.7, 0.8);
-      mode(c, t + 0.19, 110, 0.12, 0.45);
+      if (!sample(c, "end", t)) {
+        knock(c, t, 1.2, 0.95);
+        knock(c, t + 0.1, 0.9, 0.88);
+        knock(c, t + 0.19, 0.7, 0.8);
+        mode(c, t + 0.19, 110, 0.12, 0.45);
+      }
       break;
     case "correct":
       bar(c, t, 523, 0.3);
@@ -159,4 +221,12 @@ export function soundForMove(m: { flags: string; san: string }) {
   if (m.flags.includes("k") || m.flags.includes("q")) return playSound("castle");
   if (m.flags.includes("c") || m.flags.includes("e")) return playSound("capture");
   playSound("move");
+}
+
+// Create the audio context and start loading the recordings on the first tap/click,
+// so even the first move of a session plays the real sound.
+if (typeof window !== "undefined") {
+  const warm = () => void ac();
+  window.addEventListener("pointerdown", warm, { once: true, capture: true });
+  window.addEventListener("keydown", warm, { once: true, capture: true });
 }

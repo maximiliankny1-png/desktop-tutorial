@@ -159,7 +159,9 @@ export default function Practice(props: {
   if (!items.length) {
     return (
       <div className="card col" style={{ gap: 12, alignItems: "center", textAlign: "center", padding: 28 }}>
-        <div style={{ fontSize: 40 }}>🎉</div>
+        <div className="state-icon good">
+          <Icon.check />
+        </div>
         <h2>No mistakes to practice</h2>
         <div className="muted">No mistakes or blunders{userColor ? " by you" : ""} in this game. Nice!</div>
         <button className="btn primary" onClick={props.onExit}>
@@ -190,7 +192,7 @@ export default function Practice(props: {
                 flex: 1,
                 height: 5,
                 borderRadius: 3,
-                background: solved.has(i) ? "var(--accent)" : i === k ? "#5b9bd5" : "#343a44",
+                background: solved.has(i) ? "var(--accent)" : i === k ? "var(--muted)" : "var(--surface-3)",
               }}
             />
           ))}

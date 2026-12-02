@@ -1,0 +1,54 @@
+{
+ "title": "Knight endgames",
+ "summary": [
+  "Knight endgames are like pawn endgames: the side with the more active king and the better pawns usually wins.",
+  "A knight is a short-range piece. It struggles against passed pawns far apart on both wings.",
+  "Knights fork. In the endgame, watch for forks of king and pawn or king and knight, especially after a pawn promotes.",
+  "A knight in front of a passed pawn is a good blockader. A knight can stop a pawn more easily when it's not a rook pawn.",
+  "Pawn grabbing with the knight can work, but count tempi: the knight takes time to come back."
+ ],
+ "keyIdea": "In knight endings, king activity and passed pawns decide; knights hate pawns far apart on both wings.",
+ "exam": [
+  {
+   "q": "Knight endgames are most similar to which endgames?",
+   "options": [
+    "Pawn endgames",
+    "Queen endgames",
+    "Opening theory",
+    "Rook vs rook with no pawns"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What's hard for a knight?",
+   "options": [
+    "Stopping passed pawns far apart on both wings",
+    "Forking a king and a pawn",
+    "Blocking a single pawn",
+    "Moving to the centre"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What tactic should you always watch for with knights?",
+   "options": [
+    "Forks",
+    "Castling",
+    "En passant",
+    "Stalemate only"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why is grabbing pawns with the knight risky?",
+   "options": [
+    "The knight needs many moves to come back",
+    "Knights can't capture pawns",
+    "It's against the rules",
+    "Pawns are worth more than knights"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

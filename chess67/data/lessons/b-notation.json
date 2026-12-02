@@ -1,0 +1,54 @@
+{
+ "title": "Reading chess notation",
+ "summary": [
+  "Files are the columns a to h, ranks are the rows 1 to 8, so every square has a name like e4 or g7 (file first, then rank).",
+  "Pieces have capital letters: K king, Q queen, R rook, B bishop, N knight. Pawns have no letter: e4 means a pawn moves to e4.",
+  "x means a capture (Nxf7, exd5), + means check, # means checkmate, = shows promotion (e8=Q).",
+  "Castling is O-O on the king's side and O-O-O on the queen's side.",
+  "If two identical pieces can reach the same square, add the file or rank they come from: Nbd2 or R1e2."
+ ],
+ "keyIdea": "A move is written as piece letter + square (Nf3); pawns use only the square (e4).",
+ "exam": [
+  {
+   "q": "What does Nf3 mean?",
+   "options": [
+    "A knight moves to f3",
+    "A king moves to f3",
+    "A pawn captures on f3",
+    "The f3 pawn promotes"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does the # symbol mean?",
+   "options": [
+    "Checkmate",
+    "Check",
+    "Capture",
+    "Castling"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How is castling on the queen's side written?",
+   "options": [
+    "O-O-O",
+    "O-O",
+    "K-Q",
+    "Kc1#"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Two knights (on b1 and f3) can both go to d2. How do you write the b1 knight's move?",
+   "options": [
+    "Nbd2",
+    "Nd2",
+    "N1d2b",
+    "Kd2"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

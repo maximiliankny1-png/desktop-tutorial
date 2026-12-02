@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Icon } from "../components/icons.tsx";
 import { resultPill } from "../components/common.tsx";
 import { navigate } from "../lib/nav.ts";
-import { deleteGame, gamesStore } from "../lib/store.ts";
+import { deleteGame, gamesStore, SOURCE_TAG } from "../lib/store.ts";
 import { downloadText } from "../lib/toast.ts";
 
 const SOURCES = [
@@ -55,23 +55,31 @@ export default function Library() {
       </div>
 
       {!shown.length ? (
-        <div className="card muted" style={{ textAlign: "center", padding: 40 }}>
-          {games.length ? "No games match." : "No games yet. Play a bot or import your games from chess.com."}
-          <div className="row" style={{ justifyContent: "center", marginTop: 14 }}>
-            <button className="btn primary" onClick={() => navigate("play")}>
-              Play a bot
-            </button>
-            <button className="btn" onClick={() => navigate("import")}>
-              Import games
-            </button>
+        <div className="card empty">
+          <div className="art">{games.length ? <Icon.search /> : <Icon.library />}</div>
+          <div className="title">{games.length ? "No games match" : "No games yet"}</div>
+          <div>
+            {games.length
+              ? "Try a different name or opening, or clear the filter."
+              : "Games against Sev are saved here automatically. You can also import your chess.com or lichess games for a free review."}
           </div>
+          {!games.length && (
+            <div className="row" style={{ justifyContent: "center", marginTop: 4 }}>
+              <button className="btn primary" onClick={() => navigate("play")}>
+                Play Sev
+              </button>
+              <button className="btn" onClick={() => navigate("import")}>
+                Import games
+              </button>
+            </div>
+          )}
         </div>
       ) : (
         <div className="card" style={{ padding: 8 }}>
           <div className="list">
             {shown.map((g) => (
               <div key={g.id} className="list-item game-row" onClick={() => navigate("analysis", { gameId: g.id })}>
-                <span style={{ fontSize: 18 }}>{g.source === "bot" ? "🤖" : g.source === "chess.com" ? "♟" : g.source === "lichess" ? "🐴" : "📄"}</span>
+                <span className="src-tag">{SOURCE_TAG[g.source]}</span>
                 <div className="players">
                   <span>
                     <span className="dot w" />

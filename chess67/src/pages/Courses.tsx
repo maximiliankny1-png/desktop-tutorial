@@ -12,7 +12,6 @@ import {
   markLesson,
   LEVELS,
   LEVEL_COLOR,
-  LEVEL_ICON,
   levelStats,
   nextLesson,
   type Course,
@@ -96,7 +95,8 @@ export default function Courses({ lessonId }: { lessonId?: string }) {
             style={{ "--lv": lv === "All" ? "var(--c-courses)" : LEVEL_COLOR[lv] } as React.CSSProperties}
             onClick={() => courseStore.set({ filter: lv })}
           >
-            {lv === "All" ? "All levels" : `${LEVEL_ICON[lv]} ${lv}`}
+            {lv !== "All" && <span className="lv-dot" />}
+            {lv === "All" ? "All levels" : lv}
           </button>
         ))}
       </div>
@@ -130,12 +130,15 @@ export default function Courses({ lessonId }: { lessonId?: string }) {
                 className={`badge ${st.complete ? "earned" : ""}`}
                 title={st.complete ? `${lv} badge earned` : `Pass every ${lv} exam to earn this badge`}
               >
-                {LEVEL_ICON[lv]}
+                <Icon.trophy />
               </span>
               <div className="grow">
-                <h2>{lv}</h2>
+                <h2>
+                  <span className="lv-dot" />
+                  {lv}
+                </h2>
                 <div className="muted small">
-                  {list.length} course{list.length === 1 ? "" : "s"} · {st.passed}/{st.total} lessons passed{st.complete ? " · Badge earned 🎉" : ""}
+                  {list.length} course{list.length === 1 ? "" : "s"} · {st.passed}/{st.total} lessons passed{st.complete ? " · Badge earned" : ""}
                 </div>
               </div>
               <div className="level-bar hide-phone">
@@ -236,13 +239,15 @@ function LessonView({ course, lesson, onBack, onNext }: { course: Course; lesson
 
       {step === "summary" && (
         <div className="card col" style={{ gap: 12 }}>
-          <div className="key-idea">💡 {lesson.keyIdea}</div>
+          <div className="key-idea">{lesson.keyIdea}</div>
           <ul className="summary-list">
             {lesson.summary.map((s, i) => (
               <li key={i}>{s}</li>
             ))}
           </ul>
-          <div className="faint small">Summary written from the video's transcript.</div>
+          <div className="faint small">
+            {lesson.basis === "chapters" ? "Key points follow the video's chapters." : "Summary written from the video's transcript."}
+          </div>
         </div>
       )}
 
@@ -419,7 +424,7 @@ function Exam({ lesson, onNext }: { lesson: Lesson; onNext?: () => void }) {
         </button>
       ) : (
         <div className={`puzzle-status ${pass ? "ok" : "fail"}`}>
-          <span style={{ fontSize: 30 }}>{pass ? "🎓" : "📚"}</span>
+          <span className={`state-icon ${pass ? "good" : ""}`}>{pass ? <Icon.cap /> : <Icon.book />}</span>
           <div className="col grow" style={{ gap: 4 }}>
             <span className="big">
               {score}/{qs.length} · {pass ? "Passed!" : "Not passed yet"}

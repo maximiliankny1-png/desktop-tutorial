@@ -1,0 +1,54 @@
+{
+ "title": "How to make a plan",
+ "summary": [
+  "A plan starts from the position: look at pawn structure, weak squares, open files and where the kings are.",
+  "Tactical plans aim at concrete targets: a weak king, an undefended piece, a pinned piece.",
+  "Attack on the side of the board where you have more space or where your pawn chain points.",
+  "Positional plans improve your position slowly: put pieces on their best squares, take open files, create weaknesses.",
+  "Pawn moves change the structure for good, so use them with purpose (open a file, gain space, fix a weakness). The best plans join strategy and tactics."
+ ],
+ "keyIdea": "Read the position (pawns, weaknesses, kings), pick a target, and move every piece toward it.",
+ "exam": [
+  {
+   "q": "What should a plan be based on?",
+   "options": [
+    "Features of the position: pawn structure, weaknesses, open files, king safety",
+    "The move you played last game",
+    "Moving every piece once",
+    "Whatever the opponent did last"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where should you usually attack?",
+   "options": [
+    "Where you have more space or where your pawns point",
+    "Always on the queenside",
+    "Where the opponent is strongest",
+    "Nowhere, just wait"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What's special about pawn moves?",
+   "options": [
+    "They can't go back, so they change the structure permanently",
+    "They can be taken back next move",
+    "They don't matter in the middlegame",
+    "They are always attacking moves"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What's an example of a positional plan?",
+   "options": [
+    "Putting a rook on an open file",
+    "Giving a random check",
+    "Moving the king to the centre in the middlegame",
+    "Trading your best piece for a pawn"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

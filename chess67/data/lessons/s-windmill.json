@@ -1,0 +1,54 @@
+{
+ "title": "The windmill",
+ "summary": [
+  "A windmill is a repeated discovered check: one piece gives check, the other piece moves away, capturing something, uncovering check again, and so on.",
+  "Classic setup: a rook on the seventh rank and a bishop (or queen) giving check along a diagonal to a king on g8 or h8.",
+  "The king can only shuffle between two squares, so each turn the moving piece grabs another piece or pawn.",
+  "Remove or deflect defenders first, and make sure the opponent can't block the check or escape the cycle.",
+  "The most famous example is Torre against Lasker (1925); Fischer also used windmill ideas."
+ ],
+ "keyIdea": "Repeat discovered checks so one piece can capture something every move while the king shuffles.",
+ "exam": [
+  {
+   "q": "What is a windmill?",
+   "options": [
+    "Repeated discovered checks that let a piece capture every move",
+    "A king walk across the board",
+    "A double pawn push",
+    "Castling twice"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What's a classic windmill setup?",
+   "options": [
+    "A rook on the seventh and a bishop checking along a diagonal",
+    "Two knights on the first rank",
+    "All pawns on the same file",
+    "Queens traded off"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why does the windmill keep working?",
+   "options": [
+    "The king can only shuffle between two squares while the other piece takes material",
+    "The opponent must resign",
+    "Checks are illegal to answer",
+    "The board rotates"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which famous game is the classic windmill?",
+   "options": [
+    "Torre vs Lasker, 1925",
+    "The Immortal Game, 1851",
+    "Deep Blue vs Kasparov, 1997",
+    "Kasparov vs Topalov, 1999"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

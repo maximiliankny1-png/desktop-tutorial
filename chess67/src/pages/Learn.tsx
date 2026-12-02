@@ -206,7 +206,7 @@ export default function Learn() {
                   onClick={() => setDrill(d)}
                   onDoubleClick={() => startDrill(d)}
                 >
-                  <span style={{ fontSize: 20 }}>{d.goal.startsWith("Draw") ? "🛡️" : "🏁"}</span>
+                  <span className="src-tag">{d.goal.startsWith("Draw") ? "Draw" : "Win"}</span>
                   <div className="col grow" style={{ gap: 1 }}>
                     <span style={{ fontWeight: 600 }}>{d.title}</span>
                     <span className="faint small">{d.goal}</span>
@@ -254,7 +254,7 @@ export default function Learn() {
                 <div style={{ fontWeight: 700, fontSize: 16 }}>{drill.title}</div>
                 <div style={{ color: "var(--accent)", fontWeight: 600, marginTop: 2 }}>{drill.goal}</div>
                 <div className="muted small" style={{ marginTop: 8, lineHeight: 1.55 }}>
-                  💡 {drill.tip}
+                  {drill.tip}
                 </div>
               </div>
               <button className="btn primary big wide" onClick={() => startDrill(drill)}>

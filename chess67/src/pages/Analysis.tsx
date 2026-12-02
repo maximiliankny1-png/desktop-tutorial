@@ -770,7 +770,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
           fen={cur.fen}
           startFen={tree.root.fen}
           extra={accOf(topColor)}
-          avatar={topColor === "w" ? "♔" : "♚"}
+          avatar={<img src={`/pieces/${settingsStore.get().pieceSet}/${topColor === "w" ? "w" : "b"}K.svg`} alt="" />}
         />
       }
       bottom={
@@ -786,7 +786,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
               {opening && <span className="faint small" style={{ marginLeft: 12, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: 260 }}>{opening}</span>}
             </>
           }
-          avatar={botColor === "w" ? "♔" : "♚"}
+          avatar={<img src={`/pieces/${settingsStore.get().pieceSet}/${botColor === "w" ? "w" : "b"}K.svg`} alt="" />}
         />
       }
       evalBar={<EvalBar cp={evalCp} mate={evalMate} orientation={orientation} />}

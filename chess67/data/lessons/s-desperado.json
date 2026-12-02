@@ -1,0 +1,54 @@
+{
+ "title": "The desperado",
+ "summary": [
+  "A desperado is a piece that's going to be lost anyway, so it sells itself as dearly as possible before it's captured.",
+  "Typical case: in a trade, instead of recapturing at once, a doomed piece takes something else first (often with check) so you come out ahead.",
+  "Desperados often appear together with in-between moves (zwischenzug) and when both sides have pieces hanging at the same time.",
+  "Calculate carefully: when several pieces are attacked, ask which of yours is lost anyway and what the most it can grab is.",
+  "Watch for your opponent's desperados too: don't assume a trade goes as planned if their attacked piece can take something first."
+ ],
+ "keyIdea": "If a piece is lost anyway, make it take as much as possible on its way out.",
+ "exam": [
+  {
+   "q": "What is a desperado?",
+   "options": [
+    "A doomed piece that grabs as much material as it can before being taken",
+    "A piece that hides in the corner",
+    "A king walk",
+    "A pawn that can't move"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "When do desperados usually appear?",
+   "options": [
+    "When both sides have pieces hanging at the same time",
+    "Only in the opening",
+    "Only after castling",
+    "Only in pawn endgames"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which idea often goes together with a desperado?",
+   "options": [
+    "The in-between move (zwischenzug)",
+    "Castling queenside",
+    "Underpromotion to a bishop",
+    "The fifty-move rule"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In a trade, what should you watch for?",
+   "options": [
+    "The opponent's attacked piece taking something else first",
+    "Nothing, trades always go as planned",
+    "The clock only",
+    "Whose king is bigger"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

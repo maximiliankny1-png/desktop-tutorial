@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { progressStore, levelInfo, levelTitle, weekSummary, dailyStreak, dailySolvedToday, ACHIEVEMENTS, checkAchievements } from "../lib/progress.ts";
-import { courseStore, coursesCached, loadCourses, nextLesson, LEVEL_COLOR, LEVEL_ICON, type Course } from "../lib/courses.ts";
+import { courseStore, coursesCached, loadCourses, nextLesson, LEVEL_COLOR, type Course } from "../lib/courses.ts";
 import { loadPuzzles } from "../lib/puzzles.ts";
 import { Icon } from "../components/icons.tsx";
 import { resultPill } from "../components/common.tsx";
 import { navigate } from "../lib/nav.ts";
-import { gamesStore, playStore, puzzleStore } from "../lib/store.ts";
+import { gamesStore, playStore, puzzleStore, SOURCE_TAG } from "../lib/store.ts";
 import { MyEloCard, ChessComCard, InsightsCard } from "../components/ProfileCards.tsx";
+import { CAT_ICON } from "./Achievements.tsx";
 
 /** Your accuracy in reviewed games where we know which side you played. */
 function AccuracyTrend() {
@@ -31,9 +32,9 @@ function AccuracyTrend() {
         <span className="small muted">avg {avg.toFixed(1)}%</span>
       </div>
       <svg viewBox={`0 0 ${w} ${h}`} style={{ width: "100%", height: 70 }} preserveAspectRatio="none">
-        <line x1={0} x2={w} y1={y(avg)} y2={y(avg)} stroke="#4a505a" strokeDasharray="4 3" vectorEffect="non-scaling-stroke" />
-        <path d={d + ` L${w},${h} L0,${h} Z`} fill="rgba(91,155,213,0.15)" />
-        <path d={d} fill="none" stroke="#5b9bd5" strokeWidth={2} vectorEffect="non-scaling-stroke" />
+        <line x1={0} x2={w} y1={y(avg)} y2={y(avg)} style={{ stroke: "var(--border-strong)" }} strokeDasharray="4 3" vectorEffect="non-scaling-stroke" />
+        <path d={d + ` L${w},${h} L0,${h} Z`} style={{ fill: "color-mix(in srgb, var(--accent) 14%, transparent)" }} />
+        <path d={d} fill="none" style={{ stroke: "var(--accent)" }} strokeWidth={2} vectorEffect="non-scaling-stroke" />
       </svg>
     </div>
   );
@@ -74,7 +75,7 @@ export default function Home() {
       text: solvedToday ? `Solved ✓ · ${streak}-day streak` : streak ? `Keep your ${streak}-day streak alive` : "One new puzzle every day",
       icon: Icon.calendar,
       sec: "var(--c-puzzles)",
-      badge: streak ? `🔥 ${streak}` : null,
+      badge: streak ? streak : null,
       go: () => navigate("puzzles", { tab: "daily" }),
     },
     {
@@ -135,7 +136,7 @@ export default function Home() {
           </div>
           <div className="col grow" style={{ gap: 6, minWidth: 0 }}>
             <span className="eyebrow">
-              {passedLessons ? "Continue learning" : "Start learning"} · {LEVEL_ICON[next.course.level]} {next.course.level}
+              {passedLessons ? "Continue learning" : "Start learning"} · {next.course.level}
             </span>
             <span className="hero-title">{next.lesson.title}</span>
             <span className="muted small">
@@ -167,7 +168,9 @@ export default function Home() {
         </div>
       ) : courses ? (
         <div className="hero-card done" onClick={() => navigate("courses")}>
-          <span style={{ fontSize: 40 }}>🎓</span>
+          <span className="state-icon good">
+            <Icon.cap />
+          </span>
           <div className="col grow">
             <span className="hero-title">Every lesson passed!</span>
             <span className="muted">You've completed all {allLessons} lessons. Replay any course to refresh.</span>
@@ -179,16 +182,25 @@ export default function Home() {
 
       <div className="home-grid">
         {tiles.map((t) => (
-          <div key={t.title} className="tile" style={{ "--sec": t.sec } as React.CSSProperties} onClick={t.go}>
-            <div className="row">
-              <div className="ico">
-                <t.icon />
-              </div>
-              {t.badge && <span className="streak-badge">{t.badge}</span>}
-            </div>
-            <h3>{t.title}</h3>
-            <p>{t.text}</p>
-          </div>
+          <button key={t.title} className="tile tile-row" onClick={t.go}>
+            <span className="ico">
+              <t.icon />
+            </span>
+            <span className="col grow" style={{ gap: 1, minWidth: 0 }}>
+              <span className="tile-title">
+                {t.title}
+                {t.badge && (
+                  <span className="streak-badge" aria-label={`${t.badge}-day streak`}>
+                    <Icon.fire /> {t.badge}
+                  </span>
+                )}
+              </span>
+              <span className="tile-text">{t.text}</span>
+            </span>
+            <span className="chev" aria-hidden>
+              <Icon.next />
+            </span>
+          </button>
         ))}
       </div>
 
@@ -246,8 +258,13 @@ export default function Home() {
           </div>
           {recentAch.length ? (
             recentAch.map((a) => (
-              <div key={a.id} className="row">
-                <span style={{ fontSize: 24 }}>{a.icon}</span>
+              <div key={a.id} className="row ach-mini">
+                <span className="ach-icon" aria-hidden>
+                  {(() => {
+                    const I = CAT_ICON[a.cat];
+                    return <I />;
+                  })()}
+                </span>
                 <div className="col" style={{ gap: 0 }}>
                   <b>{a.title}</b>
                   <span className="faint small">{a.desc}</span>
@@ -256,7 +273,9 @@ export default function Home() {
             ))
           ) : (
             <div className="empty" style={{ padding: 12 }}>
-              <div className="art">🏆</div>
+              <div className="art">
+                <Icon.trophy />
+              </div>
               <div>Solve a puzzle or pass a lesson to unlock your first achievement.</div>
             </div>
           )}
@@ -298,7 +317,9 @@ export default function Home() {
         </div>
         {games.length === 0 ? (
           <div className="empty">
-            <div className="art">♟️</div>
+            <div className="art">
+              <Icon.play />
+            </div>
             <div className="title">No games yet</div>
             <div>Play Sev or import your chess.com games. Every game gets a free Stockfish review.</div>
             <div className="row">
@@ -314,7 +335,7 @@ export default function Home() {
           <div className="list">
             {games.slice(0, 6).map((g) => (
               <div key={g.id} className="list-item" onClick={() => navigate("analysis", { gameId: g.id })}>
-                <span style={{ fontSize: 17 }}>{g.source === "bot" ? "🤖" : g.source === "chess.com" ? "♟" : g.source === "lichess" ? "🐴" : "📄"}</span>
+                <span className="src-tag">{SOURCE_TAG[g.source]}</span>
                 <div className="grow col" style={{ gap: 1, minWidth: 0 }}>
                   <span style={{ fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                     {g.white} vs {g.black}

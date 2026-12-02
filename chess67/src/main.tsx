@@ -39,7 +39,20 @@ if (cap?.getPlatform?.() === "android") document.documentElement.classList.add("
 
 // App theme (dark / light)
 const isAndroid = cap?.getPlatform?.() === "android";
-const ThemeBars = registerPlugin<{ set(o: { light: boolean }): Promise<void> }>("ThemeBars");
+const ThemeBars = registerPlugin<{ set(o: { light: boolean }): Promise<void>; insets(): Promise<{ top: number; bottom: number }> }>("ThemeBars");
+// Android: use the real status bar / gesture bar heights (camera cutouts make them vary per phone).
+if (isAndroid) {
+  const readInsets = (tries: number) =>
+    ThemeBars.insets()
+      .then(({ top, bottom }) => {
+        if (top > 0) {
+          document.documentElement.style.setProperty("--sat", `${top}px`);
+          document.documentElement.style.setProperty("--sab", `${bottom}px`);
+        } else if (tries > 0) setTimeout(() => readInsets(tries - 1), 300);
+      })
+      .catch(() => {});
+  readInsets(10);
+}
 const applyTheme = () => {
   const dark = settingsStore.get().appTheme === "dark";
   document.documentElement.dataset.theme = dark ? "dark" : "light";

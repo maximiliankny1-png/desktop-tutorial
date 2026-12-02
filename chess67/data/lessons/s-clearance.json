@@ -1,0 +1,54 @@
+{
+ "title": "The clearance sacrifice",
+ "summary": [
+  "A clearance sacrifice gives up a piece (often with tempo) to empty a square, file or diagonal for another piece.",
+  "The sacrificed piece is in the way: once it's gone, a stronger piece can use the line or square it was blocking.",
+  "Clearance often comes with a check or a capture so the opponent has no time to react.",
+  "In positions with opposite-coloured bishops, clearing a diagonal for your bishop can make an attack on the king unstoppable.",
+  "Ask: which of my pieces is blocking a better piece? Can I move it away with a threat?"
+ ],
+ "keyIdea": "Move or sacrifice a piece that's in the way so a stronger piece can use the square or line.",
+ "exam": [
+  {
+   "q": "What is a clearance sacrifice?",
+   "options": [
+    "Giving up a piece to free a square or line for another piece",
+    "Trading queens to clear the board",
+    "Moving the king to clear the back rank",
+    "Promoting a pawn"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why is clearance often done with a check or capture?",
+   "options": [
+    "So the opponent has no time to react",
+    "Because the rules require it",
+    "To lose material on purpose",
+    "It never is"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What question helps you spot clearance ideas?",
+   "options": [
+    "Which of my pieces is blocking a better piece?",
+    "Which piece did I move last?",
+    "How many pawns do I have?",
+    "Is it my turn?"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which kind of position were clearance attacks shown?",
+   "options": [
+    "Opposite-coloured bishops in the middlegame",
+    "Pawn endgames with no pieces",
+    "Before any piece has moved",
+    "Positions with only kings"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

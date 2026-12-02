@@ -1,0 +1,54 @@
+{
+ "title": "A thinking routine for every move",
+ "summary": [
+  "Before every move, list the forcing moves first: checks, then captures, then threats. Forcing moves limit your opponent's replies, so they are the easiest to calculate.",
+  "Do it for both sides: what checks, captures and threats does your opponent have? Their best forcing move is often the danger you must stop.",
+  "A move that comes with a threat (attacks a piece, threatens mate) keeps the initiative because your opponent has to answer it.",
+  "With kings castled on opposite sides, forcing moves against the king matter most: whoever attacks first with checks and threats often wins the race.",
+  "Forcing moves aren't always best, but checking them first means you rarely miss a tactic for either side."
+ ],
+ "keyIdea": "Look at every check, capture and threat, for both sides, before choosing a move.",
+ "exam": [
+  {
+   "q": "In what order does the CCT method look at moves?",
+   "options": [
+    "Checks, then captures, then threats",
+    "Threats, then quiet moves, then checks",
+    "Pawn moves first, then pieces",
+    "Only captures"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why look at forcing moves first?",
+   "options": [
+    "They limit the opponent's replies, so they're easiest to calculate",
+    "They are always the best move",
+    "They save time on the clock no matter what",
+    "They never lose material"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Whose checks, captures and threats should you look at?",
+   "options": [
+    "Both yours and your opponent's",
+    "Only yours",
+    "Only your opponent's",
+    "Only the queen's"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does a move 'with a threat' do?",
+   "options": [
+    "Forces the opponent to respond, keeping the initiative",
+    "Lets the opponent choose freely",
+    "Always wins the game at once",
+    "Ends your turn twice"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

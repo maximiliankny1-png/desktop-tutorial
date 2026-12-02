@@ -1,0 +1,54 @@
+{
+ "title": "Winning a won game",
+ "summary": [
+  "A winning position still has to be won. Conversion is a technique: improve slowly, take no risks, keep control.",
+  "First stop counterplay: secure your king, cover entry squares, and don't let the opponent get active pieces or checks.",
+  "Trade pieces (not pawns) when you're ahead in material. Fewer pieces means fewer chances for the opponent.",
+  "Rubinstein's games show the method: put every piece on its best square, then break through on the side where you're stronger.",
+  "Don't rush: if there's no forced win, the safe improving move is usually better than a speculative attack."
+ ],
+ "keyIdea": "When winning: prevent counterplay first, trade pieces, then convert slowly and safely.",
+ "exam": [
+  {
+   "q": "What comes first when converting an advantage?",
+   "options": [
+    "Stopping the opponent's counterplay",
+    "Attacking at any cost",
+    "Trading all the pawns",
+    "Offering a draw"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "When ahead in material, what should you trade?",
+   "options": [
+    "Pieces rather than pawns",
+    "Pawns rather than pieces",
+    "Nothing at all",
+    "Only your king"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why don't you need to rush in a won position?",
+   "options": [
+    "The advantage stays; a slow safe plan wins with less risk",
+    "Because the clock stops",
+    "Because the opponent can't move",
+    "Rushing is always best"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which player's games are a classic model of technique?",
+   "options": [
+    "Akiba Rubinstein",
+    "Paul Morphy only in blitz",
+    "Nobody plays endgames",
+    "Only engines"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

@@ -238,6 +238,68 @@
    ]
   },
   {
+   "id": "b-thinking",
+   "level": "Beginner",
+   "title": "Think Before You Move",
+   "description": "A simple thinking routine: look for checks, captures and threats, blunder-check, read notation and use your clock.",
+   "lessons": [
+    {
+     "id": "b-cct",
+     "video": "3nauCob1ZMQ",
+     "title": "A thinking routine for every move",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "hangingPiece",
+       "fork"
+      ],
+      "count": 5,
+      "maxRating": 1100
+     }
+    },
+    {
+     "id": "b-blunders",
+     "video": "tis2YH_-pKs",
+     "title": "The blunder check",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "hangingPiece"
+      ],
+      "count": 5,
+      "maxRating": 1000
+     }
+    },
+    {
+     "id": "b-notation",
+     "video": "b6PR885Rgb8",
+     "title": "Reading chess notation",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "mateIn1"
+      ],
+      "count": 4,
+      "maxRating": 900
+     }
+    },
+    {
+     "id": "b-clock",
+     "video": "wdwxErflrY0",
+     "title": "Using your clock well",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "mateIn1",
+       "fork"
+      ],
+      "count": 5,
+      "maxRating": 1000
+     }
+    }
+   ]
+  },
+  {
    "id": "i-tactics",
    "level": "Intermediate",
    "title": "Tactics Toolkit",
@@ -564,6 +626,127 @@
    ]
   },
   {
+   "id": "i-middlegame",
+   "level": "Intermediate",
+   "title": "Middlegame Plans",
+   "description": "What to do after the opening: making a plan, improving your worst piece, trading at the right moment and converting an advantage.",
+   "lessons": [
+    {
+     "id": "i-plan",
+     "video": "u8MKyE9Qt8I",
+     "title": "How to make a plan",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "advantage"
+      ],
+      "count": 4,
+      "maxRating": 1500
+     }
+    },
+    {
+     "id": "i-worst",
+     "video": "lc4eh5gqIn4",
+     "title": "Improve your worst piece",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "quietMove"
+      ],
+      "count": 4,
+      "maxRating": 1600
+     }
+    },
+    {
+     "id": "i-trades",
+     "video": "IyCwrtM3BSk",
+     "title": "When to trade pieces",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "advantage",
+       "capturingDefender"
+      ],
+      "count": 4,
+      "maxRating": 1500
+     }
+    },
+    {
+     "id": "i-convert",
+     "video": "BVYZh6LZTd8",
+     "title": "Winning a won game",
+     "practice": {
+      "type": "game",
+      "fen": "r5k1/pp3ppp/2p5/8/3P4/2P5/PP3PPP/R3R1K1 w - - 0 25",
+      "side": "w",
+      "elo": 1600,
+      "coach": "generic",
+      "goal": "You're a rook up. Take the open file, stop counterplay, trade the other rook and push your extra pawns home."
+     }
+    }
+   ]
+  },
+  {
+   "id": "i-endings",
+   "level": "Intermediate",
+   "title": "Endgame Essentials II",
+   "description": "Knight endings, the wrong-coloured bishop draw, queen against a pawn on the seventh and rook against pawn.",
+   "lessons": [
+    {
+     "id": "i-knightend",
+     "video": "Q0JWBcmVHsQ",
+     "title": "Knight endgames",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "knightEndgame"
+      ],
+      "count": 4,
+      "maxRating": 1600
+     }
+    },
+    {
+     "id": "i-wrongbishop",
+     "video": "VJ3eB6_Ol24",
+     "title": "The wrong-coloured bishop",
+     "practice": {
+      "type": "game",
+      "fen": "7k/8/5K1P/8/8/8/4B3/8 b - - 0 1",
+      "side": "b",
+      "elo": 3000,
+      "coach": "endgame",
+      "goal": "You're Black. White's light-squared bishop can't control h8: keep your king in the corner and hold the draw."
+     }
+    },
+    {
+     "id": "i-qvp",
+     "video": "WFwuuR60o3k",
+     "title": "Queen against a pawn on the seventh",
+     "practice": {
+      "type": "game",
+      "fen": "Q7/8/8/8/8/8/3pk3/7K w - - 0 1",
+      "side": "w",
+      "elo": 3000,
+      "coach": "endgame",
+      "goal": "Stop the d-pawn: check or pin until the black king has to stand in front of its pawn, bring your king one step closer each time, then win the pawn and mate."
+     }
+    },
+    {
+     "id": "i-rvp",
+     "video": "Sf4DzGWYR7U",
+     "title": "Rook against pawn",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "rookEndgame"
+      ],
+      "count": 4,
+      "maxRating": 1600
+     }
+    }
+   ]
+  },
+  {
    "id": "s-positional",
    "level": "Skilled",
    "title": "Positional Play",
@@ -848,6 +1031,80 @@
       "themes": [
        "rookEndgame",
        "advancedPawn"
+      ],
+      "count": 4,
+      "maxRating": 2000
+     }
+    }
+   ]
+  },
+  {
+   "id": "s-tactics",
+   "level": "Skilled",
+   "title": "Advanced Tactics",
+   "description": "Tactics beyond forks and pins: clearance, interference, X-ray, desperado and the windmill.",
+   "lessons": [
+    {
+     "id": "s-clearance",
+     "video": "FKWgi4N2CJ8",
+     "title": "The clearance sacrifice",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "clearance"
+      ],
+      "count": 4,
+      "maxRating": 2000
+     }
+    },
+    {
+     "id": "s-interference",
+     "video": "0ehLrDd2pn4",
+     "title": "Interference",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "interference"
+      ],
+      "count": 4,
+      "maxRating": 2100
+     }
+    },
+    {
+     "id": "s-xray",
+     "video": "Bw8VIZGhfgI",
+     "title": "The X-ray",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "xRayAttack"
+      ],
+      "count": 4,
+      "maxRating": 1900
+     }
+    },
+    {
+     "id": "s-desperado",
+     "video": "L9B9mQO-CvI",
+     "title": "The desperado",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "intermezzo",
+       "sacrifice"
+      ],
+      "count": 4,
+      "maxRating": 1900
+     }
+    },
+    {
+     "id": "s-windmill",
+     "video": "q5xDT62LrQE",
+     "title": "The windmill",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "discoveredCheck"
       ],
       "count": 4,
       "maxRating": 2000
@@ -1147,6 +1404,68 @@
       ],
       "elo": 2200,
       "goal": "Kasparov found one of the deepest sacrifices ever played here. Find it."
+     }
+    }
+   ]
+  },
+  {
+   "id": "m-thinking",
+   "level": "Master",
+   "title": "Thinking Like a Master",
+   "description": "Zugzwang, the principle of two weaknesses, the initiative and disciplined calculation.",
+   "lessons": [
+    {
+     "id": "m-zugzwang",
+     "video": "yfHdvxgBiDk",
+     "title": "Zugzwang",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "zugzwang"
+      ],
+      "count": 4,
+      "maxRating": 2300
+     }
+    },
+    {
+     "id": "m-twoweak",
+     "video": "5UdQGKpxM94",
+     "title": "The principle of two weaknesses",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "rookEndgame",
+       "advantage"
+      ],
+      "count": 4,
+      "maxRating": 2200
+     }
+    },
+    {
+     "id": "m-initiative",
+     "video": "4hQIKlwW1x4",
+     "title": "The initiative",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "exposedKing",
+       "attraction"
+      ],
+      "count": 4,
+      "maxRating": 2200
+     }
+    },
+    {
+     "id": "m-calc",
+     "video": "C81vrCD0RcA",
+     "title": "Disciplined calculation",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "veryLong"
+      ],
+      "count": 4,
+      "maxRating": 2200
      }
     }
    ]

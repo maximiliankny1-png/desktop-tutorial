@@ -1,0 +1,54 @@
+{
+ "title": "Zugzwang",
+ "summary": [
+  "Zugzwang (German: 'compulsion to move') is a position where any move makes things worse, and passing isn't allowed.",
+  "It's most common in endgames and in blocked positions where few useful moves remain.",
+  "Opposition in king and pawn endings is a zugzwang weapon: the side to move has to give way.",
+  "Create it by taking away useful waiting moves: fix pawns, control key squares, keep a spare tempo (a pawn move) for yourself.",
+  "When nothing seems to work, ask: what if it were my opponent's move? If they'd be worse off, find a way to pass the move to them (triangulation, waiting move)."
+ ],
+ "keyIdea": "Zugzwang: every move hurts. Take away your opponent's waiting moves and keep a spare one yourself.",
+ "exam": [
+  {
+   "q": "What does zugzwang mean?",
+   "options": [
+    "Any move worsens the position, but you must move",
+    "A draw by agreement",
+    "A special pawn capture",
+    "Castling through check"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where is zugzwang most common?",
+   "options": [
+    "In endgames and blocked positions",
+    "In the first five moves",
+    "Only in queen endgames",
+    "Never in real games"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How can you keep the zugzwang in your favour?",
+   "options": [
+    "Keep a spare tempo (a waiting move) for yourself",
+    "Trade all pawns quickly",
+    "Give lots of checks",
+    "Move the king to the corner"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which technique passes the move to your opponent in a king ending?",
+   "options": [
+    "Triangulation",
+    "Castling",
+    "En passant",
+    "Underpromotion"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

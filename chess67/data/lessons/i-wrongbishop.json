@@ -1,0 +1,54 @@
+{
+ "title": "The wrong-coloured bishop",
+ "summary": [
+  "King, bishop and rook pawn (a- or h-pawn) against a lone king is often only a draw.",
+  "It's a draw when the bishop doesn't control the promotion square (the 'wrong' colour) and the defending king reaches the corner.",
+  "Example: an h-pawn promotes on h8, a dark square. A light-squared bishop can never drive the king out of h8, and the defender just shuffles between h8 and g8 (or h7).",
+  "With the right-coloured bishop, or with any other pawn, the extra bishop and pawn normally win.",
+  "Know this before trading into it: a whole extra bishop can be worth nothing here."
+ ],
+ "keyIdea": "Rook pawn + bishop that can't cover the corner = draw if the defending king gets to the corner.",
+ "exam": [
+  {
+   "q": "Which pawns can give the 'wrong bishop' draw?",
+   "options": [
+    "Rook pawns (a- and h-pawns)",
+    "Centre pawns",
+    "Any doubled pawn",
+    "Only knight pawns"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "When is the bishop the 'wrong colour'?",
+   "options": [
+    "When it can't control the promotion square",
+    "When it's dark-squared",
+    "When it's light-squared",
+    "When it's on the back rank"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where must the defending king go to draw?",
+   "options": [
+    "The promotion corner",
+    "The centre",
+    "The opposite corner",
+    "Next to the bishop"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "h-pawn promoting on h8 (dark square) with a light-squared bishop: what's the result if Black's king reaches h8?",
+   "options": [
+    "Draw",
+    "White wins easily",
+    "Black wins",
+    "White wins only with a queen sacrifice"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

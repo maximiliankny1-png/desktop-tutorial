@@ -1,0 +1,54 @@
+{
+ "title": "The principle of two weaknesses",
+ "summary": [
+  "One weakness can usually be defended. To win, create a second weakness far from the first.",
+  "Attack the first weakness to tie the defender's pieces down, then switch to the other side of the board.",
+  "The defender can't cover both: their pieces are too slow to switch, so one weakness falls.",
+  "Weaknesses aren't only pawns: an exposed king, a weak square, or a passive piece count too.",
+  "Top-level games such as So against Mamedyarov (2022) show the method: patient pressure, then a second front."
+ ],
+ "keyIdea": "One weakness can be defended, two far apart usually can't: open a second front.",
+ "exam": [
+  {
+   "q": "What does the principle of two weaknesses say?",
+   "options": [
+    "Create a second weakness far from the first so the defender can't hold both",
+    "Never attack weaknesses",
+    "Two pawns are always better than one",
+    "Trade queens to win"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why attack the first weakness first?",
+   "options": [
+    "To tie the defender's pieces to it",
+    "To win it immediately every time",
+    "To trade your rooks",
+    "To lose a tempo on purpose"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which of these can count as a weakness?",
+   "options": [
+    "An exposed king or a weak square",
+    "A well-protected passed pawn",
+    "A castled king with all pawns",
+    "A bishop on a long open diagonal"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where should the second weakness be?",
+   "options": [
+    "Far from the first, on the other side of the board",
+    "Right next to the first",
+    "Behind your own pawns",
+    "It doesn't matter"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

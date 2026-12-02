@@ -1,0 +1,54 @@
+{
+ "title": "Improve your worst piece",
+ "summary": [
+  "When you don't know what to do, find your worst-placed piece and improve it.",
+  "A checklist for a bad piece: does it have few safe squares? Is it blocked by its own pawns? Is it doing no job (not attacking or defending anything)?",
+  "Typical bad pieces: a bishop behind its own pawns, a knight on the rim, a rook on a closed file, a passive queen.",
+  "Fix it by rerouting it to a better square, opening lines for it, or trading it for a good enemy piece.",
+  "Use the same checklist on your opponent: keep their worst piece bad and avoid trading it off for them."
+ ],
+ "keyIdea": "If you have no clear plan, find your worst piece and give it a better job.",
+ "exam": [
+  {
+   "q": "What's a sign of a badly placed piece?",
+   "options": [
+    "It has few safe squares and no job to do",
+    "It is defended by a pawn",
+    "It's in the centre",
+    "It was the last piece moved"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which is typically a bad bishop?",
+   "options": [
+    "One blocked by its own pawns on its colour",
+    "One on a long open diagonal",
+    "One pinning a knight",
+    "One that has just captured"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which is NOT a way to improve a bad piece?",
+   "options": [
+    "Leaving it where it is forever",
+    "Rerouting it to a better square",
+    "Opening lines for it",
+    "Trading it for a good enemy piece"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What should you do about your opponent's worst piece?",
+   "options": [
+    "Keep it bad and avoid trading it off",
+    "Trade your best piece for it",
+    "Ignore it completely",
+    "Help it get active"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

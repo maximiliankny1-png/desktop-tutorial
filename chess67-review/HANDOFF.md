@@ -1,11 +1,16 @@
 # For the Claude building Chess 67: read this when you're done
 
-## 1. Piece set (FINAL, approved by the user, use as is)
-- `chess67-review/pieces/` on `main`: `wK wQ wR wB wN wP bK bQ bR bB bN bP` `.svg`, 45x45 viewBox, ~0.5 KB each, original design (no licence issue).
-- Make it the default (and only needed) piece set. Copy the 12 files into the app's assets, e.g. `src/assets/pieces/`.
-- chessground: map CSS `.cg-wrap piece.white.king { background-image: url(pieces/wK.svg) }` etc.
-- react-chessboard: `customPieces` with `<img src="pieces/wK.svg">` per key (`wK`, `bQ`, ...).
-- Render as SVG (never rasterise) so they stay sharp. Don't edit the shapes; regenerate with `python3 make_pieces.py pieces` if needed.
+## 1. Piece sets (v1.2, 2 Dec 2026)
+- **Default: Staunty** (sadsnake1, CC BY-NC-SA 4.0, as shipped by lichess.org). The user found the custom set irritating and asked for a professional, freely licensed 2D set in the chess.com style; Staunty is the closest match (Staunton shapes, soft shading, clear outlines). Compared at 72 px and 110 px against cburnett, maestro, merida, cardinal and california.
+- Also in Settings → Board → Pieces: **Classic** (cburnett, Colin M.L. Burnett, GPLv2+), **Maestro** (sadsnake1, CC BY-NC-SA 4.0) and the original **Chess 67** set (this folder's `pieces/`, kept unchanged).
+- Files: `chess67/public/pieces/<set>/wK.svg` ... `bP.svg`, unmodified. Credits: `chess67/public/pieces/LICENSE.md` + Settings → About. CC BY-NC-SA means the app must stay free/non-commercial unless those sets are swapped out.
+- chessground CSS per set is generated in `src/main.tsx` (`.pieces-<set> piece.<role>.<color>`). Existing users are moved to Staunty once (`pieceSetMigrated`), then their own choice sticks.
+- Never copy chess.com's own pieces or sounds (copyrighted).
+
+## 1b. Icon, avatars, sounds (v1.2)
+- App icon: an original cream knight with a carved mane on forest green `#24503a`; generator + sources in `chess67/design/icon/` (Tauri icons via `npx tauri icon`, Android adaptive foreground/legacy/round, favicon). Checked at 16/32/48/96/192/512 px and in round and squircle masks.
+- Avatars: `public/avatars/you.svg` (pawn) for the player, `sev.svg` (knight) for Sev.
+- Sounds: real CC0 recordings (Freesound 629181 Amatsuuu, 555190 taure), cut by `chess67/design/sounds/make_sounds.py`; credits in `public/sounds/LICENSE.md`. lichess's wooden set is not free, don't use it.
 
 ## 2. Phones
 - **Android:** ship an `.apk` (Tauri 2: `tauri android build --apk`, or Capacitor). Sign it with a self-made keystore so friends can sideload ("install unknown apps").

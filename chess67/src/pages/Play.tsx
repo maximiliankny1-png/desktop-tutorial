@@ -637,13 +637,13 @@ export default function Play({ params }: { params?: NavState["params"] }) {
       color={botColor}
       fen={fen}
       startFen={barStart}
-      avatar={<span style={{ fontSize: 20 }}>🤖</span>}
+      avatar={<img src="/avatars/sev.svg" alt="" />}
       clock={clockEl(botColor)}
       extra={thinking ? <span className="spinner" style={{ marginLeft: 10, width: 14, height: 14 }} /> : null}
     />
   );
   const userBar = (
-    <PlayerBar name="You" color={userColor} fen={fen} startFen={barStart} avatar={<span style={{ fontSize: 19 }}>🙂</span>} clock={clockEl(userColor)} />
+    <PlayerBar name="You" color={userColor} fen={fen} startFen={barStart} avatar={<img src="/avatars/you.svg" alt="" />} clock={clockEl(userColor)} />
   );
 
   const board = (
@@ -897,7 +897,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
       {showResult && r && (
         <Modal onClose={() => setShowResult(false)} width={360}>
           <div className="result-banner">
-            <div style={{ fontSize: 44 }}>{r.result === "1/2-1/2" ? "🤝" : userWon ? "🏆" : "😔"}</div>
+            <div className={`state-icon ${userWon ? "good" : ""}`}>{r.result === "1/2-1/2" ? <Icon.handshake /> : userWon ? <Icon.trophy /> : <Icon.flag />}</div>
             <div className="title">{r.result === "1/2-1/2" ? "Draw" : userWon ? "You won!" : `${botName(st!.elo)} won`}</div>
             <div className="muted">by {r.reason}</div>
             <div className="col" style={{ width: "100%", marginTop: 14 }}>

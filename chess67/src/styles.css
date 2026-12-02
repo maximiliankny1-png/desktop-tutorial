@@ -926,8 +926,8 @@ cg-board square.check {
   background: var(--hover);
 }
 .move.cur {
-  background: var(--selected);
-  color: #fff;
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 .move .cls {
   width: 16px;
@@ -1248,6 +1248,7 @@ cg-board square.check {
 .piece-row {
   display: flex;
   gap: 10px;
+  flex-wrap: wrap;
 }
 .piece-opt {
   border: 2px solid transparent;
@@ -1452,7 +1453,7 @@ cg-board square.check {
 }
 .human-move .bar div {
   height: 100%;
-  background: linear-gradient(90deg, #5b9bd5, #81b64c);
+  background: var(--accent);
   border-radius: 5px;
 }
 .human-move .pct {
@@ -2093,9 +2094,8 @@ h1 {
   display: grid;
   place-items: center;
   font-weight: 900;
-  color: #fff;
-  background: linear-gradient(135deg, #f6b73c, #f08a24);
-  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.15);
+  color: var(--accent-ink);
+  background: var(--accent);
   flex: none;
 }
 .xp-bar {
@@ -2110,7 +2110,7 @@ h1 {
 .xp-bar > div {
   height: 100%;
   border-radius: 99px;
-  background: linear-gradient(90deg, #f6b73c, #f08a24);
+  background: var(--accent);
   transition: width 400ms var(--ease-out);
 }
 .hero-card {
@@ -2120,9 +2120,8 @@ h1 {
   padding: 18px;
   border-radius: 20px;
   cursor: pointer;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--lv, var(--c-courses)) 16%, var(--panel)), var(--panel) 70%);
-  border: 1px solid color-mix(in srgb, var(--lv, var(--c-courses)) 30%, var(--border));
-  box-shadow: var(--shadow);
+  background: var(--panel);
+  border: 1px solid var(--border);
   transition: transform 180ms var(--ease-out), box-shadow 200ms ease;
 }
 .hero-card:active {
@@ -2235,7 +2234,8 @@ h1 {
 .bar-fill {
   width: 100%;
   border-radius: 8px;
-  background: linear-gradient(180deg, #f6b73c, #f08a24);
+  background: var(--accent);
+  opacity: 0.85;
 }
 .week-stats {
   display: grid;
@@ -2285,9 +2285,8 @@ h1 {
   margin-bottom: 22px;
   border-radius: 18px;
   cursor: pointer;
-  background: linear-gradient(120deg, color-mix(in srgb, var(--lv) 14%, var(--panel)), var(--panel));
-  border: 1px solid color-mix(in srgb, var(--lv) 30%, var(--border));
-  box-shadow: var(--shadow-sm);
+  background: var(--panel);
+  border: 1px solid var(--border);
 }
 .continue-card img {
   width: 150px;
@@ -2492,32 +2491,87 @@ h1 {
   height: 56px;
   font-size: 22px;
 }
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 18px 0 6px;
+}
+.ach-section {
+  margin-top: 22px;
+}
+.section-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.section-title h2 {
+  margin: 0;
+  font-size: 17px;
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
 .ach-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 .ach {
   display: flex;
   gap: 12px;
-  align-items: center;
+  align-items: flex-start;
   padding: 14px;
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--panel);
   border: 1px solid var(--border);
-  opacity: 0.6;
+}
+.ach b {
+  font-size: 14px;
 }
 .ach .ach-icon {
-  font-size: 30px;
-  filter: grayscale(1);
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--panel2);
+  color: var(--faint);
+}
+.ach .ach-icon svg {
+  width: 19px;
+  height: 19px;
+}
+.ach:not(.on) b {
+  color: var(--muted);
 }
 .ach.on {
-  opacity: 1;
-  border-color: color-mix(in srgb, #f08a24 45%, var(--border));
-  background: linear-gradient(135deg, color-mix(in srgb, #f6b73c 14%, var(--panel)), var(--panel));
+  border-color: var(--border-strong);
 }
 .ach.on .ach-icon {
-  filter: none;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.ach-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.ach-progress .bar {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--panel2);
+  overflow: hidden;
+}
+.ach-progress .bar div {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 4px;
 }
 
 /* ---------------------------------------------------------------- phone */
@@ -2609,4 +2663,508 @@ h1 {
   background: var(--bg);
   z-index: 60;
   pointer-events: none;
+}
+
+/* small achievement row (Home) */
+.ach-mini .ach-icon {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.ach-mini .ach-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* =================================================================================
+   v1.2 design layer: one accent (the forest green of the app icon), neutral surfaces,
+   a real type scale, flat cards with hairline borders, no decorative gradients.
+   ================================================================================= */
+:root {
+  --bg: #f6f4ef;
+  --bg2: #ffffff;
+  --panel: #ffffff;
+  --panel2: #f1eee8;
+  --surface-3: #eeeae3;
+  --line: #e0dbd1;
+  --border: #e6e1d8;
+  --border-strong: #d2cbbe;
+  --hover: #f3f0ea;
+  --hover-strong: #ebe7df;
+  --selected: #e4ede7;
+  --text: #1d1c1a;
+  --muted: #625d55;
+  --faint: #958f85;
+  --accent: #2b6a46;
+  --accent-hi: #327852;
+  --accent-ink: #ffffff;
+  --accent-soft: #e4ede7;
+  --success-bg: #e6efe8;
+  --success-line: #b6d0bd;
+  --success-ink: #22573a;
+  --shadow-sm: none;
+  --shadow: 0 12px 32px rgba(30, 28, 24, 0.1), 0 2px 6px rgba(30, 28, 24, 0.05);
+  --radius: 12px;
+  /* sections share the one accent */
+  --c-home: var(--accent);
+  --c-courses: var(--accent);
+  --c-puzzles: var(--accent);
+  --c-play: var(--accent);
+  --c-openings: var(--accent);
+  --c-analysis: var(--accent);
+  --c-import: var(--accent);
+  --c-library: var(--accent);
+  --c-settings: var(--accent);
+  /* course levels: muted markers only */
+  --lv-beginner: #4f8a63;
+  --lv-intermediate: #4b6f98;
+  --lv-skilled: #7a6597;
+  --lv-master: #9c7629;
+}
+:root[data-theme="dark"] {
+  --bg: #121413;
+  --bg2: #171a18;
+  --panel: #1b1e1c;
+  --panel2: #232724;
+  --surface-3: #252a26;
+  --line: #2e332f;
+  --border: #282c29;
+  --border-strong: #3b413c;
+  --hover: #212522;
+  --hover-strong: #292e2a;
+  --selected: #24342a;
+  --text: #e8e9e6;
+  --muted: #a3a8a2;
+  --faint: #6f756f;
+  --accent: #6fb38a;
+  --accent-hi: #82c39c;
+  --accent-ink: #0d1a12;
+  --accent-soft: #22332a;
+  --success-bg: #1f3026;
+  --success-line: #355a43;
+  --success-ink: #a9dcbb;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --lv-beginner: #74b088;
+  --lv-intermediate: #7d9cc4;
+  --lv-skilled: #a491c2;
+  --lv-master: #c9a456;
+}
+
+/* type scale */
+html,
+body,
+#root {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1 {
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+}
+h2 {
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+.label,
+.eyebrow {
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.hero-title {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.stat .v,
+.week-stats b,
+.xp-level,
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+.stat .v {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* surfaces: flat, hairline borders; shadows only for things that float */
+.card,
+.tile,
+.lesson-card,
+.engine-box,
+.moves,
+.feedback,
+.chat,
+.course-card,
+.continue-card,
+.hero-card {
+  box-shadow: none;
+  border-radius: 12px;
+}
+.course-card {
+  border-top: 1px solid var(--border);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover,
+  .lesson-card:hover,
+  .course-card:hover,
+  .hero-card:hover,
+  .continue-card:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--border-strong);
+  }
+}
+.modal,
+.toast,
+.sheet {
+  box-shadow: var(--shadow);
+}
+
+/* buttons */
+.btn {
+  border-radius: 9px;
+  font-weight: 600;
+}
+.btn.primary {
+  box-shadow: none;
+}
+.btn:focus-visible,
+.chip:focus-visible,
+.nav-item:focus-visible,
+.level-chip:focus-visible,
+.piece-opt:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* navigation: neutral icons, the accent marks where you are */
+.logo {
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.logo img {
+  border-radius: 8px;
+}
+.logo span b {
+  color: var(--accent);
+  font-weight: 700;
+}
+.nav-item {
+  font-weight: 550;
+  font-size: 14px;
+  padding: 9px 12px;
+}
+.nav-item svg {
+  color: var(--faint);
+}
+.nav-item.active {
+  background: var(--selected);
+  color: var(--text);
+  box-shadow: none;
+}
+.nav-item.active svg {
+  color: var(--accent);
+}
+.bottom-nav button.on,
+.bottom-nav button.on svg {
+  color: var(--accent);
+}
+
+/* section icons (page heads, More sheet): quiet tinted square */
+.page-head .sec-icon,
+.sheet-item .sec-icon {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* home tiles: neutral icon well */
+.tile .ico {
+  background: var(--panel2);
+  color: var(--text);
+  border-radius: 10px;
+}
+.tile h3 {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+/* chips and filters */
+.chip {
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-weight: 550;
+}
+.chip.on {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg2);
+}
+.level-chip {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 600;
+  padding: 7px 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.level-chip.on {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg2);
+}
+.lv-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lv, var(--faint));
+  flex: none;
+  display: inline-block;
+}
+
+/* level sections on Courses: the colour is a marker, not a theme */
+.level-head {
+  border-bottom: 1px solid var(--border);
+}
+.level-head h2 {
+  color: var(--text);
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.badge {
+  font-size: 0;
+  border: 1.5px dashed var(--border-strong);
+  background: transparent;
+  filter: none;
+  opacity: 1;
+  color: var(--faint);
+}
+.badge svg {
+  width: 22px;
+  height: 22px;
+}
+.badge.earned {
+  background: var(--accent);
+  border: 1.5px solid var(--accent);
+  color: var(--accent-ink);
+  box-shadow: none;
+}
+.level-bar > div,
+.mini-bar > div {
+  background: var(--accent);
+}
+
+/* XP + streak */
+.level-pill {
+  box-shadow: none;
+  border-radius: 12px;
+  padding: 8px 14px 8px 8px;
+}
+.level-pill .lvl,
+.xp-level {
+  border-radius: 10px;
+  font-weight: 700;
+}
+.streak-badge,
+:root[data-theme="dark"] .streak-badge {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.streak-badge svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* empty / result states: a quiet icon instead of an emoji */
+.empty .art,
+.state-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--panel2);
+  color: var(--muted);
+  font-size: 0;
+  flex: none;
+}
+.empty .art svg,
+.state-icon svg {
+  width: 26px;
+  height: 26px;
+}
+.state-icon.good {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.state-icon.bad {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+}
+.empty .title {
+  font-weight: 650;
+}
+
+/* source marker in game lists (bot / chess.com / lichess / PGN) */
+.src-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--panel2);
+  border-radius: 5px;
+  padding: 2px 5px;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .board-page {
+    animation: none;
+  }
+}
+
+/* home quick actions: compact rows, not icon-on-top cards */
+.tile.tile-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px 14px 16px;
+  min-height: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  width: 100%;
+}
+.tile-row .ico {
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+.tile-row .ico svg {
+  width: 20px;
+  height: 20px;
+}
+.tile-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+  font-size: 14.5px;
+}
+.tile-title .streak-badge {
+  margin-left: 0;
+  font-size: 11.5px;
+  padding: 1px 7px;
+}
+.tile-text {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.tile-row .chev {
+  color: var(--faint);
+  display: grid;
+  flex: none;
+}
+.tile-row .chev svg {
+  width: 16px;
+  height: 16px;
+}
+.home .home-grid {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+@media (max-width: 1180px) {
+  .home .home-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .home .home-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+@media (max-width: 760px) {
+  /* phone: the quick actions read as one grouped list */
+  .home .home-grid {
+    gap: 0;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .home .home-grid .tile-row {
+    border: none;
+    border-radius: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .home .home-grid .tile-row:last-child {
+    border-bottom: none;
+  }
+}
+a.btn,
+a.btn:visited {
+  color: inherit;
+  text-decoration: none;
+}
+.clock.active {
+  background: var(--text);
+  color: var(--bg2);
+}
+.clock.low.active {
+  background: #d64541;
+  color: #fff;
+}
+.dotnum.started {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.dotnum.done {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Android: real system bar heights from the ThemeBars plugin (fallbacks = the old fixed values) */
+@media (max-width: 760px) {
+  .native-android .main {
+    padding-top: var(--sat, 30px);
+    padding-bottom: calc(92px + var(--sab, 24px));
+  }
+  .native-android .bottom-nav {
+    padding-bottom: var(--sab, 24px);
+  }
+}
+.native-android body::before {
+  height: var(--sat, 30px);
+}
+.native-android .sheet {
+  padding-bottom: calc(80px + var(--sab, 24px));
 }

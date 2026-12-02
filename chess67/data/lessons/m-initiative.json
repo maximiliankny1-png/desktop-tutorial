@@ -1,0 +1,54 @@
+{
+ "title": "The initiative",
+ "summary": [
+  "Having the initiative means making threats your opponent has to answer, so you decide what happens next.",
+  "Initiative isn't only checks: controlling key empty squares and creating positional threats also keep the opponent busy.",
+  "Moves that develop or improve a piece with a threat (gaining tempo) build the initiative.",
+  "X-ray pressure and quiet threats can keep the initiative going when direct attacks run out.",
+  "The initiative is temporary: use it to gain something lasting (material, a better structure, a weak king) before it fades."
+ ],
+ "keyIdea": "Keep making threats your opponent must answer, then cash the initiative in for something permanent.",
+ "exam": [
+  {
+   "q": "What does it mean to have the initiative?",
+   "options": [
+    "You make threats the opponent must answer",
+    "You have more pawns",
+    "You castled first",
+    "Your clock has more time"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How can a move gain a tempo?",
+   "options": [
+    "By improving a piece while making a threat",
+    "By moving a piece back",
+    "By offering a draw",
+    "By moving the king twice"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Is the initiative permanent?",
+   "options": [
+    "No, it fades, so convert it into something lasting",
+    "Yes, it lasts all game",
+    "Only in the endgame",
+    "Only with queens on the board"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Besides checks, what can keep the initiative?",
+   "options": [
+    "Controlling key empty squares and positional threats",
+    "Doing nothing",
+    "Trading every piece",
+    "Pushing the h-pawn without reason"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

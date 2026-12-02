@@ -42,6 +42,7 @@ for (const c of structure.courses) {
         keyIdea: text.keyIdea,
         practice,
         exam: text.exam,
+        ...(text.basis ? { basis: text.basis } : {}),
       };
     }
     for (const q of (lesson.exam as { options: string[]; answer: number }[]) ?? []) {

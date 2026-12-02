@@ -384,7 +384,9 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
     if (status === "solved")
       return (
         <div className="puzzle-status ok">
-          <span style={{ fontSize: 28 }}>✅</span>
+          <span className="state-icon good">
+            <Icon.check />
+          </span>
           <div className="col" style={{ gap: 2 }}>
             <span className="big">{r.failed ? "Solved (with help)" : "Correct! Puzzle solved"}</span>
             {delta !== null && (
@@ -399,7 +401,9 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
     if (status === "failed")
       return (
         <div className="puzzle-status fail">
-          <span style={{ fontSize: 28 }}>📖</span>
+          <span className="state-icon">
+            <Icon.book />
+          </span>
           <div className="col" style={{ gap: 2 }}>
             <span className="big">Solution shown</span>
             {delta !== null && (
@@ -413,7 +417,9 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
     if (status === "wrong")
       return (
         <div className="puzzle-status fail">
-          <span style={{ fontSize: 28 }}>❌</span>
+          <span className="state-icon bad">
+            <Icon.x />
+          </span>
           <div className="col" style={{ gap: 2 }}>
             <span className="big">That's not the move</span>
             <span className="small">{isChallenge ? "" : "Try again, or view the solution."}</span>
@@ -510,7 +516,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
 
       {isChallenge && loaded && (!ch || ch.over) && (
         <div className="card col" style={{ gap: 12, alignItems: "center", textAlign: "center", padding: 24 }}>
-          <div style={{ fontSize: 40 }}>{mode === "rush" ? "⚡" : "🔥"}</div>
+          <div className="state-icon">{mode === "rush" ? <Icon.bolt /> : <Icon.fire />}</div>
           <h2>{mode === "rush" ? "Puzzle Rush" : "Puzzle Streak"}</h2>
           <div className="muted" style={{ lineHeight: 1.5 }}>
             {mode === "rush"
@@ -561,7 +567,9 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
 
       {mode === "daily" && loaded && (
         <div className="card row" style={{ flex: "none", padding: 12, gap: 12 }}>
-          <span style={{ fontSize: 26 }}>🔥</span>
+          <span className="state-icon">
+            <Icon.fire />
+          </span>
           <div className="col grow" style={{ gap: 1 }}>
             <b>
               {dailyStreak()} day streak{dailySolvedToday() ? " · solved today ✓" : ""}
@@ -574,7 +582,9 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
       )}
       {mode === "mine" && loaded && !r && (
         <div className="card empty">
-          <div className="art">🔍</div>
+          <div className="art">
+            <Icon.search />
+          </div>
           <div className="title">No mistakes to train yet</div>
           <div>Review your games (your bot games or imported chess.com games). Every mistake you make becomes a puzzle here.</div>
           <button className="btn primary" onClick={() => navigate("library")}>

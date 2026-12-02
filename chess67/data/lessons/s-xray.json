@@ -1,0 +1,54 @@
+{
+ "title": "The X-ray",
+ "summary": [
+  "An X-ray is an attack or defence through another piece: a rook, bishop or queen acts along a line even though a piece stands in between.",
+  "X-ray attack: when the piece in between moves or is captured, your long-range piece suddenly hits what's behind it.",
+  "X-ray defence: a rook behind another rook still defends a square on that file through the enemy piece after exchanges.",
+  "X-rays matter when counting exchanges: a queen behind a rook adds an extra attacker on the same line.",
+  "Use X-rays to add pressure without a direct attack, especially on open files and long diagonals."
+ ],
+ "keyIdea": "A long-range piece works through the piece in front of it: count it in every exchange on that line.",
+ "exam": [
+  {
+   "q": "What is an X-ray?",
+   "options": [
+    "A long-range piece acting through another piece on the same line",
+    "A knight jumping over pieces",
+    "A pawn capturing backwards",
+    "A king moving two squares"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which pieces can X-ray?",
+   "options": [
+    "Rooks, bishops and queens",
+    "Only knights",
+    "Only pawns",
+    "Only kings"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why do X-rays matter when counting exchanges?",
+   "options": [
+    "The piece behind adds an extra attacker or defender",
+    "They make captures illegal",
+    "They end the game",
+    "They don't matter"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where are X-rays most common?",
+   "options": [
+    "On open files and long diagonals",
+    "Only on the back rank in the opening",
+    "Only in pawn endgames",
+    "Never in real games"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

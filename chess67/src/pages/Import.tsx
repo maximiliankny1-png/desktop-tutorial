@@ -43,18 +43,18 @@ function resultFor(g: ImportedGame): "win" | "loss" | "draw" | null {
 function timeClassIcon(tc?: string) {
   switch (tc) {
     case "bullet":
-      return "🔫";
+      return "Bullet";
     case "blitz":
-      return "⚡";
+      return "Blitz";
     case "rapid":
-      return "⏱️";
+      return "Rapid";
     case "daily":
     case "correspondence":
-      return "☀️";
+      return "Daily";
     case "classical":
-      return "🐢";
+      return "Classical";
     default:
-      return "♟";
+      return "Game";
   }
 }
 
@@ -335,7 +335,7 @@ export default function Import() {
                   onClick={() => navigate("analysis", { gameId: store(g), review: true })}
                   title="Review this game"
                 >
-                  <span style={{ fontSize: 18 }} title={g.timeClass}>
+                  <span className="src-tag" title={g.timeClass}>
                     {timeClassIcon(g.timeClass)}
                   </span>
                   <div className="players">

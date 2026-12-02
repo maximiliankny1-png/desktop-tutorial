@@ -8,7 +8,6 @@ export const LEVEL_COLOR: Record<Level, string> = {
   Skilled: "var(--lv-skilled)",
   Master: "var(--lv-master)",
 };
-export const LEVEL_ICON: Record<Level, string> = { Beginner: "🌱", Intermediate: "⚔️", Skilled: "🧠", Master: "👑" };
 
 export type Practice =
   | { type: "puzzles"; themes: string[]; count: number; maxRating: number }
@@ -23,6 +22,8 @@ export interface Lesson {
   keyIdea: string;
   practice: Practice;
   exam: { q: string; options: string[]; answer: number }[];
+  /** "chapters": key points written from the video's chapters + description (no transcript available) */
+  basis?: string;
 }
 export interface Course {
   id: string;

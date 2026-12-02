@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { Icon } from "../components/icons.tsx";
 import Board from "../components/Board.tsx";
 import { Seg, Switch, Modal } from "../components/common.tsx";
-import { BOARD_THEMES, settingsStore, useSettings } from "../lib/store.ts";
+import { BOARD_THEMES, PIECE_SETS, settingsStore, useSettings } from "../lib/store.ts";
 import { playSound } from "../lib/sound.ts";
 import { toast } from "../lib/toast.ts";
 
@@ -56,6 +57,26 @@ export default function Settings() {
                 </label>
               </div>
             )}
+            <div className="col" style={{ gap: 8 }}>
+              <span className="label">Pieces</span>
+              <div className="piece-row" role="radiogroup" aria-label="Piece set">
+                {PIECE_SETS.map((p) => (
+                  <button
+                    key={p.id}
+                    role="radio"
+                    aria-checked={s.pieceSet === p.id}
+                    className={`piece-opt ${s.pieceSet === p.id ? "on" : ""}`}
+                    onClick={() => set({ pieceSet: p.id })}
+                  >
+                    <span className="imgs">
+                      <img src={`/pieces/${p.id}/wN.svg`} alt="" />
+                      <img src={`/pieces/${p.id}/bQ.svg`} alt="" />
+                    </span>
+                    {p.name}
+                  </button>
+                ))}
+              </div>
+            </div>
             <div className="col" style={{ gap: 0 }}>
               <Switch label="Show coordinates" checked={s.coordinates} onChange={(v) => set({ coordinates: v })} />
               <Switch label="Show legal moves" checked={s.showDests} onChange={(v) => set({ showDests: v })} />
@@ -70,8 +91,22 @@ export default function Settings() {
             <Seg
               value={s.appTheme ?? "dark"}
               options={[
-                { value: "light", label: "☀️ Light" },
-                { value: "dark", label: "🌙 Dark" },
+                {
+                  value: "light",
+                  label: (
+                    <span className="row" style={{ gap: 6 }}>
+                      <Icon.sun /> Light
+                    </span>
+                  ),
+                },
+                {
+                  value: "dark",
+                  label: (
+                    <span className="row" style={{ gap: 6 }}>
+                      <Icon.moon /> Dark
+                    </span>
+                  ),
+                },
               ]}
               onChange={(v) => set({ appTheme: v, themeChosen: true })}
             />
@@ -91,7 +126,7 @@ export default function Settings() {
                 step={0.05}
                 value={s.volume}
                 onChange={(e) => set({ volume: Number(e.target.value) })}
-                onMouseUp={() => playSound("move")}
+                onPointerUp={() => playSound("move")}
               />
             </div>
           </div>
@@ -130,7 +165,7 @@ export default function Settings() {
           <div className="card col" style={{ gap: 10 }}>
             <h2>About</h2>
             <div className="muted small" style={{ lineHeight: 1.7 }}>
-              <b style={{ color: "var(--text)" }}>Chess 67</b> v1.1.1, a personal chess trainer.
+              <b style={{ color: "var(--text)" }}>Chess 67</b> v1.2.0, a personal chess trainer.
               <br />
               Engine: Stockfish 18 (lite WASM build by Nathan Rugg / Chess.com, GPLv3).
               <br />
@@ -138,7 +173,8 @@ export default function Settings() {
               <br />
               Puzzles & opening names: lichess.org open database (CC0).
               <br />
-              Pieces: original Chess 67 set. Board: chessground (GPLv3).
+              Pieces: Staunty and Maestro by sadsnake1 (CC BY-NC-SA 4.0), Classic by Colin M.L. Burnett (GPLv2+), via lichess.org; Chess 67
+              original set. Board: chessground (GPLv3).
             </div>
             <div>
               <button className="btn danger" onClick={() => setConfirmReset(true)}>

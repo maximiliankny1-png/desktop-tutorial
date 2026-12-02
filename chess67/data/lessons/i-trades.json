@@ -1,0 +1,54 @@
+{
+ "title": "When to trade pieces",
+ "summary": [
+  "Trade when you're ahead in material: fewer pieces left means your extra material counts more.",
+  "Trade when you're under attack: every swap removes an attacker.",
+  "Trade your bad pieces for their good ones, and trade off a defender of something you want to win.",
+  "Avoid trades when you're behind, when you're attacking, or when the trade improves your opponent's position (for example, a recapture that fixes their pawns or opens a file for them).",
+  "Before trading, compare piece activity and pawn structure after the swap, not just the material."
+ ],
+ "keyIdea": "Trade when ahead, when defending, or to remove a key defender; avoid trades that help your opponent.",
+ "exam": [
+  {
+   "q": "You're a piece up. Should you trade pieces?",
+   "options": [
+    "Yes, fewer pieces makes your extra piece count more",
+    "No, never trade when ahead",
+    "Only trade pawns",
+    "Only if you're short of time"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "You're attacking the king. What about trades?",
+   "options": [
+    "Usually avoid them, they remove attackers",
+    "Trade every piece you can",
+    "Trade your queen first",
+    "It never matters"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What's a good reason to trade a piece?",
+   "options": [
+    "To remove a defender of something you want to win",
+    "Because the piece looks nice",
+    "To give the opponent an open file",
+    "To fix your own pawn structure badly"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Besides material, what should you compare before trading?",
+   "options": [
+    "Piece activity and pawn structure afterwards",
+    "The number of moves played",
+    "The colour of the pieces",
+    "Nothing else"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

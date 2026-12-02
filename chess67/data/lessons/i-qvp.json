@@ -1,0 +1,54 @@
+{
+ "title": "Queen against a pawn on the seventh",
+ "summary": [
+  "Queen against a pawn on the seventh rank normally wins: the queen gives checks and pins until the enemy king has to block its own pawn.",
+  "Zig-zag method: each time the king steps in front of the pawn, you gain one free move to bring your own king closer. Repeat until you win the pawn.",
+  "Exception 1, rook pawn: the defending king hides in the corner and if you take away its moves it's stalemate, so it's usually a draw unless your king is already close.",
+  "Exception 2, bishop pawn: the defender can go to the corner too, because capturing the pawn would give stalemate. Again usually a draw unless your king is near.",
+  "If your king is already close (in the 'winning zone'), even the rook and bishop pawn cases can be won with mating ideas."
+ ],
+ "keyIdea": "Zig-zag checks force the king in front of its pawn; use each free tempo to bring your king closer.",
+ "exam": [
+  {
+   "q": "What is the zig-zag method's goal?",
+   "options": [
+    "Force the enemy king to stand in front of its own pawn",
+    "Promote your own pawn",
+    "Trade queens",
+    "Stalemate the opponent"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What do you do with the free move you gain?",
+   "options": [
+    "Bring your king one step closer",
+    "Move the queen back to its start square",
+    "Resign",
+    "Push a pawn on the other wing"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which pawns are the usual exceptions (often a draw)?",
+   "options": [
+    "Rook pawns and bishop pawns",
+    "Centre pawns and knight pawns",
+    "Only doubled pawns",
+    "There are no exceptions"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why can a bishop pawn be a draw?",
+   "options": [
+    "The defending king can go to the corner because taking the pawn would be stalemate",
+    "The queen can't check diagonally",
+    "Bishop pawns promote faster",
+    "The rules forbid it"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

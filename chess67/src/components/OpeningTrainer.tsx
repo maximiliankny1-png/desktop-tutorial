@@ -253,7 +253,7 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
 
       {!current ? (
         <div className="card muted" style={{ textAlign: "center", padding: 30 }}>
-          🎉 All caught up! No reviews due and today's new lines are done. Raise "new lines per day" or come back tomorrow.
+          All caught up. No reviews due and today's new lines are done. Raise "new lines per day" or come back tomorrow.
         </div>
       ) : (
         <div className="lesson-board-wrap">
@@ -283,10 +283,10 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
                 : mode === "test"
                   ? "Play the book moves for your side from memory."
                   : mistakes === 0
-                    ? "✅ Perfect! See you again later."
+                    ? "Perfect. See you again later."
                     : mistakes === 1
-                      ? "👍 One slip. It'll come back a bit sooner."
-                      : "🔁 Needs more practice. You'll see it again in 10 minutes."}
+                      ? "One slip. It'll come back a bit sooner."
+                      : "Needs more practice. You'll see it again in 10 minutes."}
             </div>
             {mode !== "done" && <div className="faint small">Mistakes: {mistakes}</div>}
             {mode === "done" && (

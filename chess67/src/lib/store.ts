@@ -63,14 +63,21 @@ export const BOARD_THEMES: BoardTheme[] = [
   { id: "coral", name: "Coral", light: "#f6e5d5", dark: "#d58c6e" },
 ];
 
-/** The single, user-approved Chess 67 piece set (original design). */
-export const PIECE_SETS = [{ id: "chess67", name: "Chess 67" }];
+/** Piece sets (credits and licences: public/pieces/LICENSE.md). The first one is the default. */
+export const PIECE_SETS = [
+  { id: "staunty", name: "Staunty", credit: "sadsnake1, CC BY-NC-SA 4.0" },
+  { id: "cburnett", name: "Classic", credit: "Colin M.L. Burnett, GPLv2+" },
+  { id: "maestro", name: "Maestro", credit: "sadsnake1, CC BY-NC-SA 4.0" },
+  { id: "chess67", name: "Chess 67", credit: "original Chess 67 design" },
+];
 
 export interface Settings {
   boardTheme: string;
   customLight: string;
   customDark: string;
   pieceSet: string;
+  /** set once the v1.2 default-piece migration has run */
+  pieceSetMigrated?: boolean;
   coordinates: boolean;
   showDests: boolean;
   animation: boolean;
@@ -92,7 +99,7 @@ export const settingsStore = createStore<Settings>("settings", {
   boardTheme: "green",
   customLight: "#eeeed2",
   customDark: "#769656",
-  pieceSet: "chess67",
+  pieceSet: "staunty",
   coordinates: true,
   showDests: true,
   animation: true,
@@ -108,8 +115,10 @@ export const settingsStore = createStore<Settings>("settings", {
   appTheme: "light",
 });
 
-// only one piece set exists now; migrate old saved values
-if (settingsStore.get().pieceSet !== "chess67") settingsStore.set({ pieceSet: "chess67" });
+// v1.2: Staunty replaces the old Chess 67 set as the default (the old set stays selectable).
+// Existing users move to the new default once; after that their own choice sticks.
+if (!settingsStore.get().pieceSetMigrated) settingsStore.set({ pieceSet: "staunty", pieceSetMigrated: true });
+if (!PIECE_SETS.some((p) => p.id === settingsStore.get().pieceSet)) settingsStore.set({ pieceSet: "staunty" });
 // v1.1: bright theme is the default unless the user chose dark themselves
 if (!settingsStore.get().themeChosen && settingsStore.get().appTheme !== "light") settingsStore.set({ appTheme: "light" });
 
@@ -226,3 +235,6 @@ export const playStore = createStore<PlayPrefs>("play", {
   ratingGames: 0,
   ratingHistory: [],
 });
+
+/** short label for where a saved game came from */
+export const SOURCE_TAG: Record<SavedGame["source"], string> = { bot: "Sev", "chess.com": "chess.com", lichess: "lichess", pgn: "PGN" };

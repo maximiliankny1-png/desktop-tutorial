@@ -1,0 +1,54 @@
+{
+ "title": "Interference",
+ "summary": [
+  "Interference puts a piece between an enemy piece and the square or piece it's defending, cutting the connection.",
+  "It works best against long-range pieces (rooks, bishops, queens) defending along a line.",
+  "The interfering piece is often sacrificed: if it's taken, the defence is broken anyway, and if it isn't, the line stays blocked.",
+  "Typical targets: a rook defending the back rank, a bishop guarding a promotion square, two rooks protecting each other.",
+  "Look for lines connecting an enemy defender to what it defends, then ask what piece can land on that line."
+ ],
+ "keyIdea": "Block the line between a defender and what it protects.",
+ "exam": [
+  {
+   "q": "What does interference do?",
+   "options": [
+    "Blocks the line between a defender and what it protects",
+    "Pins a piece to its king",
+    "Forks two pieces",
+    "Trades queens"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Interference works best against which pieces?",
+   "options": [
+    "Long-range pieces: rooks, bishops and queens",
+    "Kings",
+    "Pawns",
+    "Knights only"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why can an interfering sacrifice still work if it's captured?",
+   "options": [
+    "Capturing it can break the defence anyway",
+    "Captured pieces come back",
+    "It can't be captured",
+    "It always gives checkmate"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What should you look for to find interference?",
+   "options": [
+    "Lines connecting an enemy defender to what it guards",
+    "Pieces on their starting squares",
+    "Doubled pawns",
+    "The clock"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

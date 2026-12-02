@@ -1,0 +1,54 @@
+{
+ "title": "The blunder check",
+ "summary": [
+  "A blunder is a move that throws away material or the game, usually because we didn't look at what our opponent can do next.",
+  "Blunder check: when you've chosen a move, imagine it on the board and ask: what are all my opponent's checks, captures and threats now?",
+  "Look especially at the square your piece is moving to and the pieces it stops defending when it leaves.",
+  "Count attackers and defenders on any piece that can be taken. If they can take it for free, find another move.",
+  "Make it a habit for every move, not just when the position looks dangerous. Most blunders happen in quiet positions."
+ ],
+ "keyIdea": "Before you touch a piece, imagine the move made and check every reply your opponent has.",
+ "exam": [
+  {
+   "q": "What is a blunder check?",
+   "options": [
+    "Imagining your move made, then looking for the opponent's checks, captures and threats",
+    "Asking the opponent if the move is good",
+    "Playing the first move you see",
+    "Only checking moves with the queen"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "When should you do a blunder check?",
+   "options": [
+    "Before every move",
+    "Only when you are losing",
+    "Only in the endgame",
+    "Only after the opponent blunders"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "A piece that moves can stop defending something. What should you check?",
+   "options": [
+    "What that piece was defending before it moved",
+    "Nothing, defenders don't matter",
+    "Only the king's safety",
+    "Only pawns"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "An enemy piece attacks your knight twice and you defend it once. What happens if they capture?",
+   "options": [
+    "You lose material",
+    "Nothing, it's even",
+    "You win material",
+    "The knight can't be captured"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

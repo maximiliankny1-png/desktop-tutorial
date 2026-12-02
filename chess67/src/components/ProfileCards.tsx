@@ -124,7 +124,7 @@ export function ChessComCard() {
       {data ? (
         <>
           <div className="row">
-            {data.avatar ? <img src={data.avatar} alt="" style={{ width: 40, height: 40, borderRadius: 6 }} /> : <span style={{ fontSize: 28 }}>♟</span>}
+            {data.avatar ? <img src={data.avatar} alt="" style={{ width: 40, height: 40, borderRadius: 6 }} /> : <img src="/avatars/you.svg" alt="" style={{ width: 40, height: 40, borderRadius: 9 }} />}
             <div className="col" style={{ gap: 0 }}>
               <b>{data.name}</b>
               <span className="faint small">@{data.user}</span>
@@ -219,8 +219,7 @@ export function InsightsCard() {
           {top.slice(0, 4).map(([k, n], i) => (
             <div key={k} className="row">
               <span className="grow" style={{ fontWeight: i === 0 ? 800 : 500 }}>
-                {i === 0 ? "⚠️ " : ""}
-                {k}
+                                {k}
               </span>
               <span className="pill">{n}</span>
             </div>

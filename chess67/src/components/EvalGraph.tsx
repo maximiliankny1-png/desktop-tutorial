@@ -35,7 +35,7 @@ export default function EvalGraph(props: { review: GameReview; currentIdx: numbe
         x2={x(currentIdx)}
         y1={0}
         y2={H}
-        stroke="#5b9bd5"
+        style={{ stroke: "var(--accent)" }}
         strokeWidth={2}
         vectorEffect="non-scaling-stroke"
       />

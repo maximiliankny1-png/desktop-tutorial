@@ -1,0 +1,54 @@
+{
+ "title": "Using your clock well",
+ "summary": [
+  "Set rough time goals for the game: for example, how much time you want left after the opening and at move 20.",
+  "Glance at the clock regularly, yours and your opponent's, so time trouble never surprises you.",
+  "Play forced moves quickly (only legal move, obvious recaptures). Spend time on critical moments where the plan changes.",
+  "Notice your time-waster moves: long thinks over two equal moves, or re-checking lines you already calculated.",
+  "Think on your opponent's time: plan and calculate while they move, then use your own time to double-check."
+ ],
+ "keyIdea": "Spend time on critical moments, play forced moves quickly, and keep an eye on both clocks.",
+ "exam": [
+  {
+   "q": "Which moves should you play quickly?",
+   "options": [
+    "Forced moves such as obvious recaptures",
+    "Every move in the middlegame",
+    "Moves in complicated positions",
+    "Moves where you're unsure"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where should you spend most of your time?",
+   "options": [
+    "Critical moments where the plan or result can change",
+    "The first three opening moves",
+    "Moves with only one legal option",
+    "Resigning"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What can you do while your opponent is thinking?",
+   "options": [
+    "Plan and calculate your next moves",
+    "Nothing useful",
+    "Move pieces in your head on their board",
+    "Stop the clock"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why check your opponent's clock too?",
+   "options": [
+    "Their time trouble changes how you should play",
+    "It's required by the rules",
+    "It makes your clock run slower",
+    "To distract them"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

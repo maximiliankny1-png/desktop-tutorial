@@ -1,15 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#95c95f"/>
-      <stop offset="1" stop-color="#5f8f34"/>
-    </linearGradient>
-  </defs>
-  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#g)"/>
-  <g transform="translate(36 30) scale(7.4)" fill="none" fill-rule="evenodd" stroke="#16260c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
-    <path fill="#fff" d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21"/>
-    <path fill="#fff" d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3"/>
-    <path fill="#16260c" d="M9.5 25.5a.5.5 0 1 1-1 0 .5.5 0 1 1 1 0m5.433-9.75a.5 1.5 30 1 1-.866-.5.5 1.5 30 1 1 .866.5"/>
-  </g>
-  <text x="462" y="466" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="168" fill="#16260c">67</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><rect x="0" y="0" width="512" height="512" rx="115.2" fill="#24503a"/><g transform="translate(74.24 43.519999999999996) scale(3.8912)"><path fill="#f4eedf" fill-rule="evenodd" d="M70 84 L70 76 C70 62 75 52 74 40 C73 28 66 20 58 17 L57 9 C54 10 50 13 48 17 C38 19 31 25 27 33 L18 50 C16 54 17 58 21 60 C24 62 28 61 30 59 L37 54 C40 53 44 53 47 51 C44 60 36 66 34 76 L34 84 Z M44.5 31.5 a3.2 3.2 0 1 0 0.01 0 Z M23.5 53.5 a1.9 1.9 0 1 0 0.01 0 Z"/><path fill="#f4eedf" d="M27 84 h50 a4 4 0 0 1 4 4 v1 a2 2 0 0 1 -2 2 h-54 a2 2 0 0 1 -2 -2 v-1 a4 4 0 0 1 4 -4 Z"/><path d="M57.5 23 C64.5 29.5 66 40.5 64 52 C62.6 59.5 62 66 62.5 74" fill="none" stroke="#24503a" stroke-width="3.6" stroke-linecap="round"/></g></svg>

@@ -1,0 +1,54 @@
+{
+ "title": "Rook against pawn",
+ "summary": [
+  "Rook against a lone pawn is usually a win if your king can reach the pawn's path in time; if the pawn is far advanced with its king supporting it, it can be a draw.",
+  "Cut the enemy king off with your rook along a rank or file so it can't support its pawn.",
+  "Count moves: who gets there first, your king to the pawn or the pawn to the promotion square?",
+  "Checking the king from behind or the side can gain the tempo you need, and sometimes you must give checks to drive the king back before approaching.",
+  "Réti's famous study shows that one precise rook move (gaining a tempo) can turn a draw into a win."
+ ],
+ "keyIdea": "Cut off the enemy king and count tempi; one well-timed rook check can win the race.",
+ "exam": [
+  {
+   "q": "What does cutting off the king mean?",
+   "options": [
+    "Using the rook to block the king from crossing a rank or file",
+    "Trading the king",
+    "Moving your king to the corner",
+    "Checkmating immediately"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "When can rook vs pawn be a draw?",
+   "options": [
+    "When the pawn is far advanced and its king supports it",
+    "Never",
+    "Always",
+    "Only if it's a centre pawn"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What should you count in these endings?",
+   "options": [
+    "Tempi: who arrives first",
+    "The number of captured pieces",
+    "How many moves have been played",
+    "The rating difference"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who composed the classic study shown in the lesson?",
+   "options": [
+    "Richard Réti",
+    "Bobby Fischer",
+    "Magnus Carlsen",
+    "José Capablanca"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}
