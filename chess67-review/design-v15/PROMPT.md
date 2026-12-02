@@ -12,26 +12,26 @@ The approved mockups are in chess67-review/design-v15/: f2_blue, g2_reading, h2_
 2. THEMES: Settings > Appearance > Theme, a picker with a small preview of each.
    - Default is Oxford Blue. Saved in c67:settings; existing users get Oxford Blue once.
    - The old light/dark switch goes. Chapel is the dark theme. "Match device" (on by default) uses Oxford Blue in light mode and Chapel in dark mode until the user picks a theme themselves.
-   - Each theme is a set of CSS tokens plus its board colours and at most one small signature touch, all on ONE shared layout:
+   - THE THEMES ARE ONLY FOR EVERYTHING AROUND THE CHESSBOARD. THE BOARD ITSELF DOES NOT CHANGE. The mockups show the board in theme colours and with frames; ignore that part.
+     - The board stays exactly as it is now in every theme:
+       - its colours, the board picker in Settings and the selected piece set;
+       - coordinates, last-move and check highlights, and legal-move dots;
+       - the classification icons on the board and the engine/"better move" arrow;
+       - user arrows chess.com yellow #ffaa00 at 80%, right-click squares red #eb6150 at 80%, and premove squares red.
+     - No theme adds a frame, border, arch, rose mark or tint on or around the board.
+   - Each theme is a set of CSS tokens for the UI around the board plus at most one small signature touch, all on ONE shared layout:
      - Desktop: left sidebar nav; board in the middle; review/side panel on the right.
      - Phone: bottom tabs, board full width, and in Game Review the move bar (‹ prev, current move, next ›) directly under the board, then the coach note, then the stats.
 
-   | Theme | bg | surface | text | muted | line | accent (text on it) | board light / dark | signature |
-   |---|---|---|---|---|---|---|---|---|
-   | Oxford Blue | #fcfcfd | #ffffff | #14171c | #6b7280 | #dfe3ea | #002147 (#fff) | #e9edf2 / #8fa3bd | active nav item underlined in the accent |
-   | Reading Room | #f4f6f3 | #ffffff | #1d211f | #6e766f | #d5ddd6 | #2f5d46 (#fff) | #eef0e6 / #7f9c86 | coach notes as margin notes with a left rule (desktop: notes column left of the board) |
-   | Chapel (dark) | #1a2130 | #222b3c | #e8e6df | #8e98aa | #2f3a4f | #e3b456 (#1a2130) | #ece2c6 / #6a7d9b | board frame with a gently arched top and a tiny rose mark; active nav item has an arched top |
-   | Exam Schools | #fdfdfb | #fdfdfb | #191b20 | #6f737c | #dfe6ef | #1f3354 (#fff) | #f3f1ea / #b6bfcc | square corners, 1.5px ink borders, a thin grey margin line beside the nav, coach note titled "Examiner's note" |
-   | Club Room | #fafaf8 | #ffffff | #1c1f1d | #6f746f | #e3e5e1 | #1f3d2e (#fff) | #ecd6b0 / #b5885a | dark green sidebar / tab bar, flat oak frame #7a5230 around the board |
+   | Theme | bg | surface | text | muted | line | accent (text on it) | signature (never on the board) |
+   |---|---|---|---|---|---|---|---|
+   | Oxford Blue | #fcfcfd | #ffffff | #14171c | #6b7280 | #dfe3ea | #002147 (#fff) | active nav item underlined in the accent |
+   | Reading Room | #f4f6f3 | #ffffff | #1d211f | #6e766f | #d5ddd6 | #2f5d46 (#fff) | coach notes as margin notes with a left rule (desktop: notes column left of the board) |
+   | Chapel (dark) | #1a2130 | #222b3c | #e8e6df | #8e98aa | #2f3a4f | #e3b456 (#1a2130) | active nav item and the next-lesson card have a gently arched top; small rose mark next to the app name |
+   | Exam Schools | #fdfdfb | #fdfdfb | #191b20 | #6f737c | #dfe6ef | #1f3354 (#fff) | square corners, 1.5px ink borders on cards and buttons, a thin grey margin line beside the nav, coach note titled "Examiner's note" |
+   | Club Room | #fafaf8 | #ffffff | #1c1f1d | #6f746f | #e3e5e1 | #1f3d2e (#fff) | dark green sidebar / tab bar |
 
-   - Keep shared functional colours across all themes:
-     - Last move: yellow tint.
-     - Classification icons: their existing palette.
-     - Engine/"better move" arrow: green.
-     - User arrows (#ffaa00) and right-click squares (#eb6150): unchanged.
-     - Premove squares: red.
    - No gradients, glows or textures on any UI surface.
-   - Board colours follow the theme by default; the board picker in Settings stays and overrides it.
 
 3. KEEP everything from v1.4.x:
    - Focus mode, the premove queue and the phone fixes (incl. v1.4.1 top spacing).
