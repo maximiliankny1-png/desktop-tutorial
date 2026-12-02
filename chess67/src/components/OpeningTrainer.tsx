@@ -209,6 +209,7 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
   }, [lines.length]);
 
   const r = run.current;
+  (window as unknown as { __c67opening?: unknown }).__c67opening = r ? { moves: r.moves, idx: r.idx, user: r.user, mode } : null; // automated UI tests
   const orient = r?.user === "b" ? "black" : "white";
   return (
     <div className="col" style={{ gap: 14 }}>

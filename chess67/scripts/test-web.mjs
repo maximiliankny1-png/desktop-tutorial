@@ -1,5 +1,5 @@
-// Website test (chess67.pages.dev): `npm run build && npm run test:web` tests the built site through `vite preview`;
-// `npm run test:web -- https://chess67.pages.dev` tests the live site.
+// Website test (chess-67.pages.dev): `npm run build && npm run test:web` tests the built site through `vite preview`;
+// `npm run test:web -- https://chess-67.pages.dev` tests the live site.
 // Needs Google Chrome and Playwright WebKit (`npx playwright-core install webkit`).
 //
 // Devices: desktop Chrome, Pixel 7 (Chrome) and iPhone 14 (WebKit, home-screen app: notch + home bar insets simulated).
@@ -157,7 +157,20 @@ async function layoutIssues(page) {
 
 /** centre of a square on the (white-oriented) board in page coordinates */
 async function squareXY(page, sq) {
-  const r = await page.locator(".board-cg cg-board").first().boundingBox();
+  const board = page.locator(".board-cg cg-board").first();
+  // phones: bring the whole board above the tab bar first, like a person would scroll to it
+  await board.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    const nav = document.querySelector(".bottom-nav");
+    const bottom = nav && getComputedStyle(nav).display !== "none" ? nav.getBoundingClientRect().top : innerHeight;
+    const top = parseFloat(getComputedStyle(document.body, "::before").height) || 0;
+    if (r.top < top || r.bottom > bottom) {
+      const main = document.querySelector(".main");
+      main.scrollTop += r.top - top - Math.max(0, (bottom - top - r.height) / 2);
+    }
+  });
+  await page.waitForTimeout(150);
+  const r = await board.boundingBox();
   const f = sq.charCodeAt(0) - 97;
   const rank = Number(sq[1]);
   return { x: r.x + ((f + 0.5) * r.width) / 8, y: r.y + ((8 - rank + 0.5) * r.height) / 8 };
@@ -288,6 +301,28 @@ async function runDevice(dev) {
     check(status === "solved", `${dev.name}: puzzle loads and is solved with its solution (${puzzle.id}, status ${status})`);
   } else check(false, `${dev.name}: puzzle loads`);
   await page.screenshot({ path: join(shots, `${dev.name}-puzzle.png`) });
+
+  // openings trainer: play a new line's book moves (the trainer shows them as arrows the first time)
+  await go(page, "learn");
+  const op = await page.waitForFunction(() => window.__c67opening?.moves?.length, null, { timeout: 20000 }).then(() => true, () => false);
+  let opMode = "none";
+  if (op) {
+    for (let guard = 0; guard < 20; guard++) {
+      await page.waitForFunction(() => { const o = window.__c67opening; return o && (o.mode === "done" || o.idx % 2 === (o.user === "w" ? 0 : 1)); }, null, { timeout: 8000 }).catch(() => {});
+      await page.waitForTimeout(500);
+      const o = await page.evaluate(() => window.__c67opening);
+      opMode = o.mode;
+      if (o.mode === "done" || o.idx >= o.moves.length) break;
+      const flip = o.user === "b";
+      const t = (q) => (flip ? String.fromCharCode(201 - q.charCodeAt(0)) + String(9 - Number(q[1])) : q);
+      const u = o.moves[o.idx];
+      await move(page, dev, t(u.slice(0, 2)) + t(u.slice(2, 4)));
+    }
+    await page.waitForTimeout(600);
+    opMode = await page.evaluate(() => window.__c67opening?.mode);
+  }
+  check(opMode === "done", `${dev.name}: openings trainer line played to the end (mode ${opMode})`);
+  await page.screenshot({ path: join(shots, `${dev.name}-openings.png`) });
 
   // data export / import
   await go(page, "settings");

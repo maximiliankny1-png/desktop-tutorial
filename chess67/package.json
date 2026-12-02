@@ -10,7 +10,7 @@
     "test": "node --experimental-strip-types --no-warnings scripts/test-maia.ts",
     "test:review": "node scripts/test-review.mjs",
     "test:web": "node scripts/test-web.mjs",
-    "deploy": "npm run build && wrangler pages deploy dist --project-name chess67 --branch main --commit-dirty=true"
+    "deploy": "npm run build && wrangler pages deploy dist --project-name chess-67 --branch main --commit-dirty=true"
   },
   "dependencies": {
     "@capacitor/core": "^7.6.11",

@@ -1,6 +1,6 @@
 # Chess 67
 
-A free chess training app for your computer and Android phone, and now a website that runs on any phone or PC, iPhone included: **https://chess67.pages.dev**. Everything chess.com charges for, in one place, at no cost.
+A free chess training app for your computer and Android phone, and now a website that runs on any phone or PC, iPhone included: **https://chess-67.pages.dev**. Everything chess.com charges for, in one place, at no cost.
 
 - **Play a human-like bot.** One opponent whose strength you set (beginner to expert). It plays like a real person at that level, not a computer making random blunders, and it chats and comments on your moves.
 - **Get your own rating.** Your Elo goes up and down as you play, with a graph of your progress.

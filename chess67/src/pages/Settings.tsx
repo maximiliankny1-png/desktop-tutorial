@@ -284,7 +284,7 @@ export default function Settings() {
             <div className="muted small" style={{ lineHeight: 1.7 }}>
               <b style={{ color: "var(--text)" }}>Chess 67</b> v{APP_VERSION}, a personal chess trainer. Website:{" "}
               <a href={WEBSITE} target="_blank" rel="noreferrer">
-                chess67.pages.dev
+                chess-67.pages.dev
               </a>
               <br />
               Engine: Stockfish 18 (lite WASM build by Nathan Rugg / Chess.com, GPLv3).
@@ -326,7 +326,7 @@ export default function Settings() {
                 onClick={async () => {
                   const t = await readClipboard();
                   if (t != null) setPasteText(t);
-                  else toast("Long-press the box and tap Paste");
+                  else toast(matchMedia("(pointer: coarse)").matches ? "Long-press the box and tap Paste" : "Press Ctrl+V in the box to paste");
                 }}
               >
                 <Icon.copy /> Paste

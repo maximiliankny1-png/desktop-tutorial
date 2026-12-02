@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { progressStore, levelInfo, levelTitle, weekSummary, dailyStreak, dailySolvedToday, ACHIEVEMENTS, checkAchievements } from "../lib/progress.ts";
 import { courseStore, coursesCached, loadCourses, nextLesson, LEVEL_COLOR, type Course } from "../lib/courses.ts";
 import { loadPuzzles } from "../lib/puzzles.ts";
+import { isWeb } from "../lib/platform.ts";
 import { Icon } from "../components/icons.tsx";
 import { resultPill } from "../components/common.tsx";
 import { navigate } from "../lib/nav.ts";
@@ -52,7 +53,8 @@ export default function Home() {
       setCourses(c);
       checkAchievements();
     });
-    void loadPuzzles();
+    // the apps read the puzzle file from disk; the website leaves it to the service worker so the first visit stays small
+    if (!isWeb) void loadPuzzles();
   }, []);
   void cs;
   const botGames = games.filter((g) => g.source === "bot");

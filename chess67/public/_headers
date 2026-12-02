@@ -1,4 +1,4 @@
-# Cloudflare Pages headers for chess67.pages.dev
+# Cloudflare Pages headers for chess-67.pages.dev
 # No COOP/COEP: cross-origin isolation would break the YouTube lesson embeds (Stockfish is single-threaded anyway).
 
 /*

@@ -159,9 +159,9 @@ export default function Editor({ initialFen }: { initialFen?: string }) {
     <div className="page" style={{ maxWidth: 1250 }}>
       <h1>Board editor</h1>
       <div className="muted" style={{ marginBottom: 16 }}>
-        Drag pieces from the trays, click a tray piece then click squares to place it, drag pieces off the board to remove them.
+        Drag pieces from the trays, or tap a tray piece then tap squares to place it. Drag pieces off the board to remove them.
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, min(620px, calc(100vh - 330px))) minmax(300px, 1fr)", gap: 20, alignItems: "start" }}>
+      <div className="editor-grid">
         <div className="col" style={{ gap: 8 }}>
           {palette(orientation === "white" ? "black" : "white")}
           <div className="board-outer" style={{ ...style, aspectRatio: "1", height: "auto" }}>

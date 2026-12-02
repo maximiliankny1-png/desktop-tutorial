@@ -2,7 +2,7 @@
 
 A personal chess learning app for **Windows**, **Android** and **any browser** (macOS/Linux build via GitHub Actions). Small (~20 MB), works offline, free forever.
 
-**Play it in your browser: https://chess67.pages.dev** (PC, Android, iPhone/iPad Safari; installable as an app, works offline after the first visit).
+**Play it in your browser: https://chess-67.pages.dev** (PC, Android, iPhone/iPad Safari; installable as an app, works offline after the first visit).
 
 ## What's inside
 
@@ -28,7 +28,7 @@ A personal chess learning app for **Windows**, **Android** and **any browser** (
 
 | Platform | File | Notes |
 | --- | --- | --- |
-| Any browser | **https://chess67.pages.dev** | Nothing to install. iPhone/iPad: in Safari tap **Share → Add to Home Screen**; Android Chrome: **Install app** (or Settings → Install). Works offline after the first visit. Progress is saved per device: move it with **Settings → Data → Export / Import my data**. |
+| Any browser | **https://chess-67.pages.dev** | Nothing to install. iPhone/iPad: in Safari tap **Share → Add to Home Screen**; Android Chrome: **Install app** (or Settings → Install). Works offline after the first visit. Progress is saved per device: move it with **Settings → Data → Export / Import my data**. |
 | Windows 10/11 | `release/Chess 67_1.3.0_x64-setup.exe` | Not code-signed: if SmartScreen appears, click **More info → Run anyway**. Installs per user, no admin. |
 | Android 6+ | `release/Chess67.apk` | Signed with a self-made key; v1.1 uses the same key, so it installs over v1.0 and keeps your progress. On the phone allow **Install unknown apps** for your browser/file manager, then open the APK. |
 | Linux | GitHub release `chess67-v1.3.0` | `.AppImage` / `.deb`, built by the `chess67-build` workflow. |
@@ -50,16 +50,16 @@ npm run build && npx cap sync android
 cd android && ./gradlew assembleRelease   # -> android/app/build/outputs/apk/release/
 ```
 
-Website (Cloudflare Pages, project `chess67`):
+Website (Cloudflare Pages, project `chess-67`):
 
 ```bash
 npx wrangler login           # once
-npm run deploy               # build + deploy dist/ to https://chess67.pages.dev
+npm run deploy               # build + deploy dist/ to https://chess-67.pages.dev
 npm run test:web             # Playwright: desktop Chrome, Pixel 7, iPhone 14 (WebKit) against the built site
-npm run test:web -- https://chess67.pages.dev   # same against the live site
+npm run test:web -- https://chess-67.pages.dev   # same against the live site
 ```
 
-Every `chess67-v*` tag also redeploys the website from GitHub Actions (secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`). The build writes `dist/sw.js` (offline cache of every file, see `vite.config.ts`); `public/_headers` sets caching and the wasm type. No COOP/COEP headers: they would break the YouTube embeds, and Stockfish is single-threaded.
+The `website` job in `chess67-build` can redeploy on every `chess67-v*` tag, but is off (`if: false`) until the repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are added (see `chess67-review/CHECKLIST.md`). Until then deploy with `npm run deploy`. The build writes `dist/sw.js` (offline cache of every file, see `vite.config.ts`); `public/_headers` sets caching and the wasm type. No COOP/COEP headers: they would break the YouTube embeds, and Stockfish is single-threaded.
 
 Android signing reads `signing/keystore.properties` (not committed; create your own keystore with `keytool`).
 

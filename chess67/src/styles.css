@@ -3504,7 +3504,7 @@ cg-board square.oc.premove-dest {
   color: var(--accent-ink) !important;
 }
 
-/* ---------------------------------------------------------------- v1.3 website (chess67.pages.dev) */
+/* ---------------------------------------------------------------- v1.3 website (chess-67.pages.dev) */
 /* iPhone notch / Dynamic Island / home bar and landscape side insets. The home-screen app uses the
    black-translucent status bar, so content would otherwise run under the clock. */
 .web .app {
@@ -3592,5 +3592,25 @@ cg-board square.oc.premove-dest {
 @media (max-width: 760px) {
   .install-hint {
     bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+}
+/* keyboard hints mean nothing on touch screens */
+@media (hover: none) and (pointer: coarse) {
+  .kbd {
+    display: none !important;
+  }
+}
+
+/* board editor: board + trays beside the controls, stacked on narrow screens (phones) */
+.editor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, min(620px, calc(100vh - 330px))) minmax(300px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .editor-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
   }
 }

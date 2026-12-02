@@ -714,7 +714,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
               Cancel
             </button>
           </div>
-          <div style={{ height: 6, background: "#2a2f37", borderRadius: 3, overflow: "hidden" }}>
+          <div style={{ height: 6, background: "var(--surface-3)", borderRadius: 3, overflow: "hidden" }}>
             <div
               style={{
                 height: "100%",

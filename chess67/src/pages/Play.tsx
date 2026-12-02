@@ -673,7 +673,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
           </div>
         </div>
         {unfinished && (
-          <div className="card col" style={{ background: "#22301a", borderColor: "#3c6a26", gap: 8, padding: 12 }}>
+          <div className="card col" style={{ background: "color-mix(in srgb, var(--accent) 10%, var(--panel))", borderColor: "color-mix(in srgb, var(--accent) 45%, var(--border))", gap: 8, padding: 12 }}>
             <div style={{ fontWeight: 700 }}>
               Unfinished game vs {botName(unfinished.elo)} ({unfinished.elo})
             </div>

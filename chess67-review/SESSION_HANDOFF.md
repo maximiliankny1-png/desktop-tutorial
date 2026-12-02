@@ -1,4 +1,32 @@
-# Chess 67: handoff from the reviewer chat (1 Dec 2026)
+# Session handoff: v1.3.0 website (2 Dec 2026, builder on the PC)
+
+**Live: https://chess-67.pages.dev** (`chess67.pages.dev` was already taken by someone else, so the Cloudflare project is `chess-67`.)
+
+## What works
+- The whole app runs in any browser: PC, Android, iPhone/iPad Safari. Sev (Maia), Stockfish reviews, puzzles, openings trainer, lessons with YouTube videos, sounds, achievements and chess.com import all work on the site.
+- Installable: iPhone Safari → Share → Add to Home Screen (a one-time hint says so); Android Chrome → Install app (also Settings → Install). Knight icon, "Chess 67", green #24503a, full screen.
+- Offline after the first visit: the service worker keeps every file (23.6 MB) and only downloads changed files on updates. Tested: offline reload, then a game vs Sev still works.
+- Fast first visit: ~0.3 MB. Engine, Maia and the puzzle file load only when used, and get cached in the background.
+- iPhone notch and home bar respected: nothing under the status bar or tab bar (checked with simulated iPhone insets).
+- Settings → Data → Export / Import my data (a .json file, or copy/paste as text) moves progress between phone, PC, website and the apps.
+- Fixed on the way (apps too): Board editor was unusable on phones; some cards/list selections were unreadable in the light theme; keyboard hints hidden on touch screens.
+- Release v1.3.0: `release/Chess67.apk` (versionCode 7, same signing key, installs over 1.2.x) and `release/Chess 67_1.3.0_x64-setup.exe`; tag `chess67-v1.3.0` pushed, GitHub Actions builds the release page.
+- Tests pass: `npm test`, `npm run test:review`, build, and the new `npm run test:web` (desktop Chrome, Pixel 7, iPhone 14 WebKit: every page light + dark with the overlap check, game vs Sev, review, lesson video, puzzle, openings, offline, export/import, install hint), on the local build and on the live URL.
+
+## What I couldn't do
+- **Auto-deploy from GitHub:** needs a Cloudflare API token as a GitHub secret. The `website` job is in the workflow but switched off. Steps: `CHECKLIST.md` → "Waiting for the user". Until then: `npm run deploy` on the PC.
+- **Sound on iPhone** couldn't be tested (the test iPhone browser on Windows has no audio at all). The code unlocks audio on the first tap; the silent switch still mutes it, like most apps.
+- Nothing was tried on a real phone; all phone tests were emulated. The APK was not re-installed on the emulator this time (same build setup and key as 1.2.2; signature and versionCode checked).
+
+## What you need to click
+1. On your iPhone: open https://chess-67.pages.dev in Safari, play a move and check you hear it (silent switch off), then Share → Add to Home Screen.
+2. When you have 5 minutes: add the two GitHub secrets and switch the `website` job back on (CHECKLIST.md, "Waiting for the user").
+3. If Cloudflare emails you to verify your account, click the link so the account stays active.
+
+---
+
+# Earlier handoff
+(reviewer chat, 1 Dec 2026)
 
 ## Roles
 - **Builder:** the user's terminal Claude Code on their Windows PC (`C:\Chess 67`). It writes the app, holds the Android signing key and the emulator, builds, signs, tags releases.

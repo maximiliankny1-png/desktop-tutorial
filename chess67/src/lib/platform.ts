@@ -1,4 +1,4 @@
-// Where the app is running: Tauri desktop app, Capacitor Android app, or a plain browser (chess67.pages.dev).
+// Where the app is running: Tauri desktop app, Capacitor Android app, or a plain browser (chess-67.pages.dev).
 // Native-only calls are guarded with these flags; the website falls back to web APIs.
 
 type W = Window & {
@@ -9,7 +9,7 @@ type W = Window & {
 const w = (typeof window !== "undefined" ? window : {}) as W;
 
 export const APP_VERSION: string = __APP_VERSION__;
-export const WEBSITE = "https://chess67.pages.dev";
+export const WEBSITE = "https://chess-67.pages.dev";
 
 export const isTauri = !!(w.__TAURI__ || w.__TAURI_INTERNALS__);
 export const isAndroidApp = w.Capacitor?.getPlatform?.() === "android";

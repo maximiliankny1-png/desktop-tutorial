@@ -178,7 +178,7 @@ export default function Learn() {
                   <div
                     key={l[0] + l[1] + i}
                     className="list-item"
-                    style={sel === l ? { background: "#2a313b" } : undefined}
+                    style={sel === l ? { background: "var(--selected)" } : undefined}
                     onClick={() => setSel(l)}
                     onDoubleClick={() => navigate("analysis", { pgn: l[2] })}
                   >
@@ -202,7 +202,7 @@ export default function Learn() {
                 <div
                   key={d.title}
                   className="list-item"
-                  style={drill === d ? { background: "#2a313b" } : undefined}
+                  style={drill === d ? { background: "var(--selected)" } : undefined}
                   onClick={() => setDrill(d)}
                   onDoubleClick={() => startDrill(d)}
                 >
