@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { isPhoneWeb } from "../engines/stockfish.ts";
 import { Icon } from "../components/icons.tsx";
 import Board from "../components/Board.tsx";
 import { Seg, Switch, Modal } from "../components/common.tsx";
@@ -261,6 +262,19 @@ export default function Settings() {
               />
               <span className="faint small">{t("Stronger is more accurate but slower. Each position gets a fixed amount of engine work, so reviewing the same game twice gives the same result.")}</span>
             </div>
+            {isPhoneWeb() && (
+              <div className="col">
+                <span className="label">{t("Engine on this phone")}</span>
+                <Seg
+                  value={s.phoneEngine === "full" ? "full" : "lite"}
+                  options={[
+                    { value: "full", label: t("Full (99 MB)") },
+                    { value: "lite", label: t("Small built-in") },
+                  ]}
+                  onChange={(v) => set({ phoneEngine: v })}
+                />
+              </div>
+            )}
             <div className="col">
               <span className="label">{t("Bot thinking speed (untimed games)")}</span>
               <Seg

@@ -6,6 +6,7 @@ import { FocusButton, MoveBar } from "../components/FocusLayout.tsx";
 import { SevFace, type SevMood } from "../components/Faces.tsx";
 import { Modal, PlayerBar, Seg, Switch, formatClock } from "../components/common.tsx";
 import { Icon } from "../components/icons.tsx";
+import { ArtClock } from "../components/art/index.tsx";
 import { botName, botStyle, chooseBotMove } from "../engines/bot.ts";
 import {
   Commentator,
@@ -688,6 +689,12 @@ export default function Play({ params }: { params?: NavState["params"] }) {
       <div className="card col" style={{ gap: 16, overflowY: "auto", height: "100%" }}>
         <div>
           <div className="row">
+            <span className="play-head-art" aria-hidden>
+              <span className="sev-avatar">
+                <SevFace mood="calm" />
+              </span>
+              <ArtClock size={40} />
+            </span>
             <h2 className="grow">{t("Play Sev")}</h2>
             <span className="pill" title={t("Your rating from rated games against Sev")}>{t("My Elo {n}", { n: prefs.rating ?? 1000 })}</span>
           </div>
@@ -843,7 +850,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
         <div className="moves" ref={moveListRef}>
           {rows.length ? rows : <div className="faint" style={{ padding: 14 }}>{st.userColor === "w" ? t("Your move.") : t("Bot is thinking...")}</div>}
           {over && (
-            <div style={{ padding: "10px 14px", fontWeight: 700, textAlign: "center" }}>
+            <div className="result-card" style={{ padding: "10px 14px", fontWeight: 700, textAlign: "center" }}>
               {st.result!.result} · {st.result!.reason}
             </div>
           )}
@@ -899,7 +906,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
             </button>
           </div>
         ) : (
-          <div className="col" style={{ flex: "none" }}>
+          <div className="col result-card" style={{ flex: "none" }}>
             <button className="btn primary big wide" onClick={() => navigate("analysis", { gameId: st.id, review: true })}>
               <Icon.analysis /> {t("Game Review")}
             </button>

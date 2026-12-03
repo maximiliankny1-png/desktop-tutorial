@@ -295,7 +295,11 @@ a {
   transition: background-color 120ms ease, color 120ms ease;
 }
 .nav-item svg {
-  display: none;
+  display: block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: inherit;
 }
 @media (hover: hover) and (pointer: fine) {
   .nav-item:hover {
@@ -469,10 +473,10 @@ a {
     position: relative;
   }
   .bottom-nav button svg {
-    display: none;
-  }
-  :root[data-ui="reading"] .bottom-nav button svg {
     display: block;
+    width: 22px;
+    height: 22px;
+    color: inherit;
   }
   .bottom-nav button.on,
   .bottom-nav button.on svg {
@@ -1592,4 +1596,281 @@ html[dir="rtl"] .main {
 }
 html[dir="rtl"] .main > * {
   direction: rtl;
+}
+
+/* ================================================================== v1.5.1 */
+/* ---------- phone tab bar: its own colour runs down through the home-indicator area to the bottom edge */
+:root,
+:root[data-ui="oxford"],
+:root[data-ui="exam"] {
+  --tabbar-bg: var(--surface);
+}
+:root[data-ui="reading"],
+:root[data-ui="chapel"],
+:root[data-ui="club"] {
+  --tabbar-bg: var(--nav-bg);
+}
+@media (max-width: 760px) {
+  /* whatever peeks out below the layout viewport (Safari's toolbar area, overscroll) is the tab bar's colour,
+     the page itself keeps the theme ground */
+  html {
+    background: var(--tabbar-bg);
+  }
+  body,
+  #root {
+    background: var(--bg);
+    min-height: 100dvh;
+  }
+  .bottom-nav,
+  :root[data-ui="oxford"] .bottom-nav,
+  :root[data-ui="exam"] .bottom-nav {
+    background: var(--tabbar-bg);
+    bottom: 0;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--sab, 0px));
+  }
+  .web .bottom-nav {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  /* a strip of the same colour hangs below the bar, so a toolbar collapse or rubber-band never shows a light gap */
+  .bottom-nav::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 120px;
+    background: var(--tabbar-bg);
+    pointer-events: none;
+  }
+  .bottom-nav button {
+    transition: transform 120ms var(--ease-out), color 120ms ease, background-color 120ms ease;
+  }
+  .bottom-nav button:active {
+    transform: scale(0.97);
+  }
+}
+.nav-item:active {
+  transform: scale(0.97);
+}
+.nav-item {
+  transition: transform 120ms var(--ease-out), background-color 120ms ease, color 120ms ease;
+}
+.seg button:active,
+.tabs button:active {
+  transform: scale(0.97);
+}
+
+/* ---------- spot art (components/art): currentColor lines + the theme accent, never on the board */
+.art-svg {
+  display: block;
+  flex: none;
+}
+.next-up {
+  position: relative;
+}
+.next-up .next-art {
+  position: absolute;
+  top: 14px;
+  inset-inline-end: 16px;
+  color: var(--text);
+  opacity: 0.9;
+  pointer-events: none;
+}
+.next-up > h2 {
+  padding-inline-end: 96px;
+}
+:root[data-ui="chapel"] .next-up .next-art {
+  position: static;
+  order: -1;
+}
+:root[data-ui="chapel"] .next-up > h2 {
+  padding-inline-end: 0;
+}
+:root[data-ui="club"] .next-up .next-art {
+  color: var(--nav-ink);
+  --art-accent: #ffffff;
+}
+@media (max-width: 760px) {
+  .next-up .next-art .art-svg {
+    width: 60px;
+    height: 60px;
+  }
+  .next-up > h2 {
+    padding-inline-end: 66px;
+  }
+}
+.empty .art {
+  color: var(--text);
+  background: none;
+  width: auto;
+  height: auto;
+}
+.empty .art .art-svg {
+  width: 56px;
+  height: 56px;
+}
+.level-head .level-art {
+  color: var(--text);
+  display: inline-flex;
+}
+.review-head {
+  position: relative;
+}
+.review-head .review-art {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  color: var(--text);
+  pointer-events: none;
+}
+.review-head .kicker,
+.review-head h1 {
+  padding-inline-end: 64px;
+}
+.puzzle-status .state-art {
+  position: relative;
+  color: var(--text);
+  display: inline-flex;
+}
+.play-head-art {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+}
+.count-up {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.count-art {
+  display: inline-flex;
+  color: var(--text);
+}
+.toast.achievement {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: start;
+}
+.toast.achievement .toast-badge {
+  color: var(--bg);
+  --art-accent: var(--accent-soft);
+  display: inline-flex;
+}
+:root[data-ui="chapel"] .toast.achievement .toast-badge {
+  --art-accent: #b8892e;
+}
+
+/* ---------- motion (emil: ease-out, UI <= 250 ms, never from scale(0), no idle loops) */
+.home.home-enter .home-head > *,
+.home.home-enter .home-rows > *,
+.home.home-enter .home-cards > * {
+  animation: c67-up 250ms var(--ease-out) both;
+}
+.home.home-enter .home-head > *:nth-child(2) { animation-delay: 40ms; }
+.home.home-enter .home-head > *:nth-child(3) { animation-delay: 80ms; }
+.home.home-enter .home-rows > *:nth-child(1) { animation-delay: 80ms; }
+.home.home-enter .home-rows > *:nth-child(2) { animation-delay: 120ms; }
+.home.home-enter .home-rows > *:nth-child(3) { animation-delay: 160ms; }
+.home.home-enter .home-rows > *:nth-child(4) { animation-delay: 200ms; }
+.home.home-enter .home-cards > *:nth-child(1) { animation-delay: 240ms; }
+.home.home-enter .home-cards > *:nth-child(2) { animation-delay: 280ms; }
+.home.home-enter .home-cards > *:nth-child(3) { animation-delay: 320ms; }
+.home.home-enter .home-cards > *:nth-child(n + 4) { animation-delay: 360ms; }
+.page.home {
+  animation: none;
+}
+@keyframes c67-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes c67-pop {
+  from {
+    transform: scale(0.9);
+  }
+}
+.pop {
+  animation: c67-pop 220ms var(--ease-out);
+}
+/* achievement toast slides up, its badge pops */
+.toast.achievement {
+  animation: c67-up 220ms var(--ease-out);
+}
+.toast.achievement .toast-badge {
+  animation: c67-pop 220ms var(--ease-out);
+}
+/* game over: the result card slides up */
+.result-card {
+  animation: c67-up 250ms var(--ease-out);
+}
+/* coach bubble: quick crossfade when the text changes (keyed in Coach.tsx) */
+.coach-text {
+  animation: c67-fade 150ms ease-out;
+}
+/* one-shot burst of tiny pieces + check mark (puzzle solved, exam passed, lesson finished) */
+.burst {
+  position: relative;
+  display: inline-flex;
+  width: 64px;
+  height: 64px;
+  color: var(--text);
+  pointer-events: none;
+  flex: none;
+}
+.burst-bit {
+  opacity: 0;
+  animation: c67-burst 700ms var(--ease-out) both;
+}
+@keyframes c67-burst {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1);
+  }
+}
+.burst-check {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: c67-draw 300ms 120ms var(--ease-out) forwards;
+}
+@keyframes c67-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home.home-enter .home-head > *,
+  .home.home-enter .home-rows > *,
+  .home.home-enter .home-cards > *,
+  .toast.achievement,
+  .result-card {
+    animation: c67-fade 200ms ease-out both;
+  }
+  .pop,
+  .toast.achievement .toast-badge,
+  .burst-bit {
+    animation: none;
+  }
+  .burst-bit {
+    opacity: 0;
+  }
+  .burst-check {
+    stroke-dashoffset: 0;
+    animation: c67-fade 200ms ease-out both;
+  }
+  .nav-item:active,
+  .bottom-nav button:active,
+  .seg button:active,
+  .tabs button:active {
+    transform: none;
+  }
 }

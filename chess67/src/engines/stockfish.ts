@@ -7,6 +7,16 @@
 //   "lite": the small-net WASM (1.8 MB), for in-game helpers (Play hints, Sev's commentary, practice).
 // Commands sent before the engine is up are queued, so callers can use it straight away.
 import { isTauri, isWeb } from "../lib/platform.ts";
+import { settingsStore } from "../lib/store.ts";
+
+/** the website on a phone (not the Android app, not desktop): the full engine is a 99 MB download there, so it's opt-in */
+export function isPhoneWeb(): boolean {
+  if (!isWeb || typeof matchMedia === "undefined") return false;
+  return matchMedia("(pointer: coarse)").matches && /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent);
+}
+/** true until the phone user has answered "Download the full engine?" once */
+export const phoneEngineChoiceNeeded = () => isPhoneWeb() && settingsStore.get().phoneEngine === "ask";
+const fullAllowed = () => !isPhoneWeb() || settingsStore.get().phoneEngine === "full";
 
 export interface EngineLine {
   multipv: number;
@@ -168,7 +178,7 @@ async function pickTransport(kind: EngineKind, onLine: (l: string) => void): Pro
       /* fall back to WASM */
     }
   }
-  if (kind === "full") {
+  if (kind === "full" && fullAllowed()) {
     try {
       const { js, wasm } = await fullEngineUrls();
       return { t: workerTransport(`${js}#${encodeURIComponent(wasm)}`, onLine), native: false, kind: "full" };

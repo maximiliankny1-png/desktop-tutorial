@@ -1,3 +1,9 @@
+# Session handoff: v1.5.1 (3 Dec 2026, builder on the PC)
+
+Small UI update, live on https://chess-67.pages.dev (build 1.5.1), tag `chess67-v1.5.1`. Icons in all five themes; the phone tab bar's colour now runs to the bottom edge; 12 original spot illustrations (`src/components/art/`) and short one-shot animations (never on the board); the website on phones asks once before downloading the 99 MB engine; Coach Ellis explains the idea of good moves. **Release binaries are no longer in git** (`release/` ignored, LFS removed): the workflow attaches the Windows/Linux builds, the signed APK (versionCode 11) is uploaded with `gh release upload`. Checks: `npm test`, `npm run test:review`, `npm run test:web` (403) all passed. Open: confirm on a real iPhone that the strip under the tab bar is gone; the Windows installer comes from the Actions run (not built locally this time).
+
+---
+
 # Session handoff: v1.5.0 (3 Dec 2026, builder on the PC)
 
 **Live: https://chess-67.pages.dev** (build 1.5.0). Tag `chess67-v1.5.0`; `release/` has `Chess67.apk` (versionCode 10, cert 8878ca3b) and `Chess 67_1.5.0_x64-setup.exe`, both in **Git LFS** now (over 100 MB / at the limit). Installed on the user's PC.

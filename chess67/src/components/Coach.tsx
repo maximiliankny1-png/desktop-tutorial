@@ -29,10 +29,12 @@ export default function Coach(props: { mv: MoveReview; moveLabel: string; action
         </div>
         {/* Coach Ellis speaks English for now (only the UI around him is translated) */}
         <div className="coach-bubble" dir="ltr" lang="en">
+          <div className="coach-text" key={lines.join("|") + (better ?? "")}>
           {lines.map((l, i) => (
             <p key={i}>{l}</p>
           ))}
           {better && <p className="better">{better}</p>}
+          </div>
         </div>
         {props.actions && <div className="coach-actions">{props.actions}</div>}
       </div>

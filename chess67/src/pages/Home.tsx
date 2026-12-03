@@ -4,6 +4,7 @@ import { courseStore, coursesCached, loadCourses, nextLesson, type Course } from
 import { loadPuzzles } from "../lib/puzzles.ts";
 import { isWeb } from "../lib/platform.ts";
 import { Icon } from "../components/icons.tsx";
+import { ArtBook, ArtFlame, ArtMedal, ArtTrophy, ArtClock, CountUp } from "../components/art/index.tsx";
 import { resultPill } from "../components/common.tsx";
 import { navigate } from "../lib/nav.ts";
 import { gamesStore, playStore, puzzleStore, SOURCE_TAG } from "../lib/store.ts";
@@ -44,7 +45,14 @@ function AccuracyTrend() {
   );
 }
 
+/** Home's cards fade up only on the first open of the session */
+let homeOpened = false;
 export default function Home() {
+  const [homeFirst] = useState(() => {
+    const f = !homeOpened;
+    homeOpened = true;
+    return f;
+  });
   const { games } = gamesStore.use();
   const ps = puzzleStore.use();
   const play = playStore.use();
@@ -97,7 +105,7 @@ export default function Home() {
   })();
 
   return (
-    <div className="page home">
+    <div className={`page home${homeFirst ? " home-enter" : ""}`}>
       <section className="home-head">
         <div className="home-hello">
           <h1>{greet}</h1>
@@ -129,6 +137,9 @@ export default function Home() {
                     {t("Lesson {k} of {length} · about {minutes} minutes", { k: k + 1, length: next.course.lessons.length, minutes: next.lesson.video.minutes })}
                   </span>
                   <button className="btn primary">{passedLessons ? t("Continue") : t("Start")}</button>
+                  <span className="next-art" aria-hidden>
+                    <ArtBook size={88} />
+                  </span>
                 </div>
               );
             })()
@@ -137,6 +148,9 @@ export default function Home() {
               <span className="kicker">{t("Courses")}</span>
               <h2>{t("Every lesson passed")}</h2>
               <span className="meta">{t("All {allLessons} lessons done. Replay any course to refresh it.", { allLessons })}</span>
+              <span className="next-art" aria-hidden>
+                <ArtTrophy size={88} />
+              </span>
             </div>
           ) : (
             <div className="next-up skeleton" />
@@ -158,7 +172,9 @@ export default function Home() {
               <b>{t("Daily puzzle")}</b>
               <span>{solvedToday ? t("Solved today") : streak ? t("Keep your {count, plural, one {#-day streak} other {#-day streak}}", { count: streak }) : t("One new puzzle every day")}</span>
             </span>
-            <span className="v">{ps.rating}</span>
+            <span className="v">
+              <CountUp id="puzzle-rating" value={ps.rating} art={streak ? <ArtFlame size={20} /> : <ArtMedal size={20} />} />
+            </span>
           </button>
           <button className="home-row" onClick={() => navigate("learn")}>
             <span className="t">
@@ -183,7 +199,9 @@ export default function Home() {
         <div className="card col" style={{ gap: 12 }}>
           <div className="row">
             <h2 className="grow">{t("This week")}</h2>
-            <span className="pill">{week.xp} XP</span>
+            <span className="pill">
+              <CountUp id="week-xp" value={week.xp} /> XP
+            </span>
           </div>
           <div className="week-bars">
             {week.perDay.map((v, i) => {
@@ -249,7 +267,7 @@ export default function Home() {
           ) : (
             <div className="empty" style={{ padding: 12 }}>
               <div className="art">
-                <Icon.trophy />
+                <ArtTrophy size={56} />
               </div>
               <div>{t("Solve a puzzle or pass a lesson to unlock your first achievement.")}</div>
             </div>
@@ -293,7 +311,7 @@ export default function Home() {
         {games.length === 0 ? (
           <div className="empty">
             <div className="art">
-              <Icon.play />
+              <ArtClock size={56} />
             </div>
             <div className="title">{t("No games yet")}</div>
             <div>{t("Play Sev or import your chess.com games. Every game gets a free Stockfish review.")}</div>

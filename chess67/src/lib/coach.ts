@@ -42,9 +42,9 @@ function core(mv: MoveReview): string {
       return `${mv.san} is a well-known opening move, played thousands of times.`;
     case "best":
     case "great":
-      return `${mv.san} is the engine's first choice here.`;
+      return `${mv.san} keeps everything under control.`;
     case "excellent":
-      return `${mv.san} is almost as strong as the engine's pick.`;
+      return `${mv.san} keeps the position on track.`;
     case "good":
       return `${mv.san} is playable, but there was something more precise.`;
     default:
