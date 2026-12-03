@@ -3,6 +3,7 @@ import { Chess } from "chess.js";
 import Board from "../components/Board.tsx";
 import PuzzleRunner from "../components/PuzzleRunner.tsx";
 import { Icon } from "../components/icons.tsx";
+import { Burst, LEVEL_ART } from "../components/art/index.tsx";
 import { navigate } from "../lib/nav.ts";
 import { puzzleStore } from "../lib/store.ts";
 import { playSound } from "../lib/sound.ts";
@@ -135,6 +136,7 @@ export default function Courses({ lessonId }: { lessonId?: string }) {
               >
                 <Icon.trophy />
               </span>
+              {LEVEL_ART[lv] && <span className="level-art" aria-hidden>{LEVEL_ART[lv]({ size: 44 })}</span>}
               <div className="grow">
                 <h2>
                   <span className="lv-dot" />
@@ -297,6 +299,7 @@ function Practice({ lesson, onDone }: { lesson: Lesson; onDone: () => void }) {
         <div className="muted">{t("Solve these puzzles. They use the ideas from the lesson.")}</div>
         {finished ? (
           <div className="puzzle-status ok">
+            <Burst />
             <span className="big">{finished}</span>
           </div>
         ) : (
@@ -442,7 +445,7 @@ function Exam({ lesson, onNext }: { lesson: Lesson; onNext?: () => void }) {
         </button>
       ) : (
         <div className={`puzzle-status ${pass ? "ok" : "fail"}`}>
-          <span className={`state-icon ${pass ? "good" : ""}`}>{pass ? <Icon.cap /> : <Icon.book />}</span>
+          {pass ? <Burst /> : <span className="state-icon"><Icon.book /></span>}
           <div className="col grow" style={{ gap: 4 }}>
             <span className="big">
               {score}/{qs.length} · {pass ? t("Passed!") : t("Not passed yet")}

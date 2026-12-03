@@ -4,6 +4,7 @@ import Board, { type Arrow } from "../components/Board.tsx";
 import BoardLayout from "../components/BoardLayout.tsx";
 import { FocusButton, MoveBar } from "../components/FocusLayout.tsx";
 import { Icon } from "../components/icons.tsx";
+import { Burst, ArtMagnifier } from "../components/art/index.tsx";
 import { navigate } from "../lib/nav.ts";
 import {
   allThemes,
@@ -393,8 +394,8 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
     if (status === "solved")
       return (
         <div className="puzzle-status ok">
-          <span className="state-icon good">
-            <Icon.check />
+          <span className="state-art">
+            <Burst />
           </span>
           <div className="col" style={{ gap: 2 }}>
             <span className="big">{r.failed ? t("Solved (with help)") : t("Correct! Puzzle solved")}</span>
@@ -591,7 +592,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
       {mode === "mine" && loaded && !r && (
         <div className="card empty">
           <div className="art">
-            <Icon.search />
+            <ArtMagnifier size={56} />
           </div>
           <div className="title">{t("No mistakes to train yet")}</div>
           <div>{t("Review your games (your bot games or imported chess.com games). Every mistake you make becomes a puzzle here.")}</div>

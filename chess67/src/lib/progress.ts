@@ -24,7 +24,7 @@ export const progressStore = createStore<ProgressState>("progress", {
 });
 
 // ---------------------------------------------------------------- toast bus
-type Listener = (msg: string) => void;
+type Listener = (msg: string, kind?: "achievement") => void;
 const listeners = new Set<Listener>();
 export function subscribeXp(l: Listener) {
   listeners.add(l);
@@ -32,7 +32,7 @@ export function subscribeXp(l: Listener) {
     listeners.delete(l);
   };
 }
-const emit = (m: string) => listeners.forEach((l) => l(m));
+const emit = (m: string, kind?: "achievement") => listeners.forEach((l) => l(m, kind));
 
 // ---------------------------------------------------------------- levels
 /** total XP needed to reach `level` (level 1 = 0 XP; each level needs 100 more than the previous step) */
@@ -346,7 +346,7 @@ export function checkAchievements() {
   if (!fresh.length) return;
   const now = Date.now();
   progressStore.set((s) => ({ unlocked: { ...s.unlocked, ...Object.fromEntries(fresh.map((a) => [a.id, now])) } }));
-  emit(t("Achievement unlocked: {names}", { names: fresh.map((a) => a.title).join(", ") }));
+  emit(t("Achievement unlocked: {names}", { names: fresh.map((a) => a.title).join(", ") }), "achievement");
 }
 
 /** reviewed-games data for "puzzles from my mistakes" */

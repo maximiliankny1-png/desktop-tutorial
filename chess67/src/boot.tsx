@@ -82,7 +82,8 @@ const applyTheme = () => {
   document.documentElement.dataset.ui = t.id;
   // the older CSS layers still key their dark-mode tweaks off data-theme
   document.documentElement.dataset.theme = t.dark ? "dark" : "light";
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t.nav === t.bg ? t.bg : t.nav);
+  // the browser/status bar sits over the page's own ground on phones, so the theme's ground colour
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t.bg);
   // Android: match the status/nav bar icon colour to the theme (native ThemeBars plugin in MainActivity).
   if (isAndroid) ThemeBars.set({ light: !t.dark }).catch(() => {});
 };

@@ -61,7 +61,7 @@ async function newContext(browser, dev, theme, { hintSeen = true, lang = "en" } 
       if (sessionStorage.getItem("c67test")) return; // only seed on the first load of this tab
       sessionStorage.setItem("c67test", "1");
       const s = JSON.parse(localStorage.getItem("c67:settings") || "{}");
-      Object.assign(s, { uiTheme: theme, themeMatchDevice: false, uiMigrated15: true, language: lang, botSpeed: "instant", reviewDepth: 8 });
+      Object.assign(s, { uiTheme: theme, themeMatchDevice: false, uiMigrated15: true, language: lang, botSpeed: "instant", reviewDepth: 8, phoneEngine: "full" });
       localStorage.setItem("c67:settings", JSON.stringify(s));
       const p = JSON.parse(localStorage.getItem("c67:play") || "{}");
       Object.assign(p, { color: "w", time: "none", elo: 1100 });
@@ -556,10 +556,36 @@ async function runDevice(dev) {
       const low = Object.entries(cr).filter(([, v]) => v < 4.5);
       check(low.length === 0, `${theme}: contrast >= 4.5 (${Object.entries(cr).map(([k, v]) => `${k} ${v.toFixed(2)}`).join(", ")})`);
     }
+    // v1.5.1: the phone tab bar reaches the very bottom edge, and its icons show in every theme
+    if (dev.name !== "desktop") {
+      await go(page, "home");
+      await page.waitForTimeout(400);
+      const tb = await page.evaluate(() => {
+        const nav = document.querySelector(".bottom-nav");
+        if (!nav) return null;
+        const r = nav.getBoundingClientRect();
+        const icons = [...nav.querySelectorAll("button svg")].filter((s) => {
+          const b = s.getBoundingClientRect();
+          return getComputedStyle(s).display !== "none" && b.width > 0 && b.height > 0;
+        }).length;
+        const navBg = getComputedStyle(nav).backgroundColor;
+        const htmlBg = getComputedStyle(document.documentElement).backgroundColor;
+        return { bottom: r.bottom, vh: window.innerHeight, icons, buttons: nav.querySelectorAll("button").length, same: navBg === htmlBg, navBg, htmlBg };
+      });
+      check(
+        !!tb && Math.abs(tb.bottom - tb.vh) < 1 && tb.same,
+        `${dev.name} ${theme}: tab bar reaches the bottom edge in its own colour${tb ? ` (bottom ${tb.bottom}/${tb.vh}, bar ${tb.navBg}, below ${tb.htmlBg})` : " (missing)"}`,
+      );
+      check(!!tb && tb.icons === tb.buttons && tb.icons > 0, `${dev.name} ${theme}: tab icons visible (${tb?.icons}/${tb?.buttons})`);
+    } else {
+      const n = await page.evaluate(() => [...document.querySelectorAll(".sidebar .nav-item svg")].filter((s) => s.getBoundingClientRect().width > 0).length);
+      check(n >= 5, `${theme}: sidebar icons visible (${n})`);
+    }
     for (const p of PAGES) {
       await go(page, p);
       await page.waitForTimeout(p === "home" || p === "courses" || p === "puzzles" ? 1500 : 800);
-      await page.screenshot({ path: join(shots, `${dev.name}-${theme}-${p}.png`) });
+      if ((theme === "oxford" || theme === "chapel") && ["home", "courses", "puzzles", "play"].includes(p))
+        await page.screenshot({ path: join(shots, `${dev.name}-${theme}-${p}.png`) });
       const issues = await layoutIssues(page);
       check(issues.length === 0, `${dev.name} ${theme} ${p}: layout${issues.length ? " -> " + issues.join("; ") : ""}`);
     }
@@ -603,7 +629,12 @@ async function runDevice(dev) {
     .catch((e) => ({ error: e.message.split("\n")[0] }));
   check(!rv.error && rv.w > 0, `${dev.name}: Game Review finished (${rv.error ?? `accuracy W ${rv.w?.toFixed(1)} / B ${rv.b?.toFixed(1)}`})`);
   await page.waitForTimeout(800);
-  await page.screenshot({ path: join(shots, `${dev.name}-review.png`) });
+  await page.screenshot({ path: join(shots, `${dev.name}-oxford-review.png`) });
+  // the same review in Chapel (the themes are pure CSS on data-ui)
+  await page.evaluate(() => Object.assign(document.documentElement.dataset, { ui: "chapel", theme: "dark" }));
+  await page.waitForTimeout(200);
+  await page.screenshot({ path: join(shots, `${dev.name}-chapel-review.png`) });
+  await page.evaluate(() => Object.assign(document.documentElement.dataset, { ui: "oxford", theme: "light" }));
   const eng = await page.evaluate(() => window.__c67.engineState());
   check(eng.use.full + eng.use.native >= 1 && (eng.use.native > 0 || eng.download.done), `${dev.name}: Game Review used Stockfish 19 with the full network (full ${eng.use.full}, native ${eng.use.native}, lite ${eng.use.lite}, ${(eng.download.total / 1e6).toFixed(0)} MB)`);
   await coachBubble(page, dev);

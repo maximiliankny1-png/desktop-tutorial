@@ -115,6 +115,8 @@ export interface Settings {
   /** v1.5 theme; with themeMatchDevice on, Oxford Blue in light mode and Chapel in dark mode */
   uiTheme: UiTheme;
   themeMatchDevice: boolean;
+  /** website on phones: "ask" before the first review, "full" = download Stockfish 19 (99 MB), "lite" = the small built-in net */
+  phoneEngine: "ask" | "full" | "lite";
   /** interface language: "auto" (match the device) or a locale code (src/locales/) */
   language: string;
   /** set once the v1.5 migration has run (everyone starts on Oxford Blue + match device) */
@@ -151,6 +153,7 @@ export const settingsStore = createStore<Settings>("settings", {
   appTheme: "light",
   uiTheme: "oxford",
   themeMatchDevice: true,
+  phoneEngine: "ask",
   language: "auto",
   music: true,
   musicVolume: 0.25,

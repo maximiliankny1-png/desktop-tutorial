@@ -16,6 +16,7 @@ import Coords from "./pages/Coords.tsx";
 import Achievements from "./pages/Achievements.tsx";
 import { loadOpenings } from "./lib/openings.ts";
 import { subscribeToast } from "./lib/toast.ts";
+import { ArtMedal } from "./components/art/index.tsx";
 import { subscribeXp } from "./lib/progress.ts";
 import { APP_VERSION } from "./lib/platform.ts";
 import InstallHint from "./components/InstallHint.tsx";
@@ -68,7 +69,7 @@ function Rose() {
 export default function App() {
   const nav = useNav();
   const mobile = useIsMobile();
-  const [toast, setToast] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ msg: string; kind?: "achievement"; n: number } | null>(null);
   const [more, setMore] = useState(false);
   const [sideMore, setSideMore] = useState(false);
   const play = playStore.use();
@@ -76,8 +77,9 @@ export default function App() {
   useEffect(() => {
     void loadOpenings();
     let tt: number | undefined;
-    const show = (msg: string) => {
-      setToast(msg);
+    let n = 0;
+    const show = (msg: string, kind?: "achievement") => {
+      setToast({ msg, kind, n: ++n });
       clearTimeout(tt);
       tt = window.setTimeout(() => setToast(null), 2400);
     };
@@ -223,7 +225,19 @@ export default function App() {
         </nav>
       )}
       <InstallHint />
-      {toast && <div className="toast">{toast}</div>}
+      {toast &&
+        (toast.kind === "achievement" ? (
+          <div key={toast.n} className="toast achievement" role="status">
+            <span className="toast-badge">
+              <ArtMedal size={30} />
+            </span>
+            <span>{toast.msg}</span>
+          </div>
+        ) : (
+          <div className="toast" role="status">
+            {toast.msg}
+          </div>
+        ))}
     </div>
   );
 }

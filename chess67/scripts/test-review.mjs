@@ -48,6 +48,10 @@ const runs = [];
 for (let k = 0; k < 3; k++) runs.push(await review(OPERA));
 const sigs = runs.map(signature);
 check(sigs[0] === sigs[1] && sigs[1] === sigs[2], "Opera Game: three reviews are identical");
+// v1.5.1: good moves get a real idea (threat, attack, set-up), never "the engine's first choice"
+const goods = runs[0].moves.filter((m) => ["best", "great", "excellent"].includes(m.cls));
+for (const m of goods.slice(-4)) console.log(`     ${m.san} (${m.cls}): ${m.problem}`);
+check(goods.length > 0 && goods.every((m) => (m.problem ?? "").length > 10 && !/engine/i.test(m.problem)), `Opera Game: every Best/Great/Excellent move has an idea note (${goods.length} moves)`);
 const r = runs[0];
 console.log(`     accuracy W ${r.accuracy.w.toFixed(1)} / B ${r.accuracy.b.toFixed(1)}, game rating ${r.estimatedElo.w} / ${r.estimatedElo.b}`);
 

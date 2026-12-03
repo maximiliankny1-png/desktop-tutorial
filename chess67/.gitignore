@@ -15,3 +15,6 @@ web-test-shots/
 public/engine/sf19/
 public/engine/stockfish-19-*
 src-tauri/binaries/
+
+# release builds (APK, installer) stay local and go to the GitHub release, never into git (LFS quota)
+release/

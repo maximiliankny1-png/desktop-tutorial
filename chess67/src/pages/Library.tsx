@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Icon } from "../components/icons.tsx";
+import { ArtMagnifier, ArtBoardCorner } from "../components/art/index.tsx";
 import { resultPill } from "../components/common.tsx";
 import { navigate } from "../lib/nav.ts";
 import { deleteGame, gamesStore, SOURCE_TAG } from "../lib/store.ts";
@@ -57,7 +58,7 @@ export default function Library() {
 
       {!shown.length ? (
         <div className="card empty">
-          <div className="art">{games.length ? <Icon.search /> : <Icon.library />}</div>
+          <div className="art">{games.length ? <ArtMagnifier size={56} /> : <ArtBoardCorner size={56} />}</div>
           <div className="title">{games.length ? t("No games match") : t("No games yet")}</div>
           <div>
             {games.length

@@ -385,6 +385,62 @@ function sacrificeNote(x: ExplainInput): string {
   return `${x.san} ${offered} for activity, and the engine confirms it holds up.`;
 }
 
+/** v1.5.1: what a good move actually does (threat, attack, set-up), never just "the engine's choice".
+ *  e.g. "Bxd7+ removes the knight that defended, so after Nxd7, Qb8+ forces mate." */
+function goodNote(x: ExplainInput): string {
+  const played = play(x.fenBefore, x.uci);
+  if (!played) return "";
+  const { c, m } = played;
+  const side = m.color;
+  const opp = side === "w" ? "b" : "w";
+  const line = lineSans(x.fenAfter, x.replyPv, 4);
+  const [reply, next] = line;
+  if (m.san.includes("#")) return `${x.san} is checkmate.`;
+  // the best of a lost position: say so plainly instead of praising what it wins
+  if (x.mateAfter !== null && x.mateAfter < 0)
+    return reply ? `${x.san} is forced, and ${reply}${reply.includes("#") ? " is mate" : " keeps the attack going"}.` : `${x.san} is the toughest defence left.`;
+  // a forced mate: say what the move takes away and what comes next
+  if (x.mateAfter !== null && x.mateAfter > 0) {
+    const first = m.captured
+      ? `${x.san} removes the ${NAME[m.captured]} that was defending`
+      : m.san.includes("+")
+        ? `${x.san} drives the king into the open`
+        : `${x.san} cuts off the king's escape squares`;
+    if (reply && next) return `${first}, so after ${reply}, ${next}${next.includes("#") ? " is mate" : ` forces mate${x.mateAfter > 2 ? ` in ${x.mateAfter - 1} more` : ""}`}.`;
+    return `${first} and forces mate in ${x.mateAfter}.`;
+  }
+  const fork = forkAfter(c, m);
+  if (fork) return `${x.san} forks the ${fork}: one of them falls.`;
+  const lt = DIRS[m.piece] ? lineTactic(c, m.to, side) : null;
+  if (lt) return lt.kind === "pin" ? `${x.san} pins the ${lt.front} to the ${lt.back}.` : `${x.san} skewers the ${lt.front}: when it moves, the ${lt.back} behind it is lost.`;
+  if (m.captured) {
+    const defended = c.attackers(m.to, opp).length > 0;
+    if (!defended) return `${x.san} wins the undefended ${NAME[m.captured]}.`;
+    if (VALUE[m.captured] > VALUE[m.piece]) return `${x.san} trades your ${NAME[m.piece]} for their ${NAME[m.captured]}, a good deal.`;
+  }
+  const swing = materialSwing(x.fenBefore, [x.uci, ...x.replyPv], side, 5);
+  if (swing.net >= 1 && reply && next)
+    return `${x.san} sets up ${next}: after ${reply} it wins ${article(describe(swing.net, swing.wonTypes, swing.lostTypes, 1))}.`;
+  if (m.captured) return `${x.san} takes back the ${NAME[m.captured]} and keeps the material level.`;
+  const threat = threatAfter(c, m);
+  if (threat) {
+    const tgt = c.get(threat.replace(/[+#]/g, "").slice(-2) as Square);
+    return `${x.san} attacks ${tgt ? `the ${NAME[tgt.type]}` : "a piece"} and threatens ${threat}.`;
+  }
+  // it rescued a piece that was attacked and loose
+  const before = new Chess(x.fenBefore);
+  if (m.piece !== "p" && m.piece !== "k" && before.attackers(m.from, opp).length && (!before.attackers(m.from, side).length || before.attackers(m.from, opp).some((a) => VALUE[before.get(a)!.type] < VALUE[m.piece])))
+    return `${x.san} gets your ${NAME[m.piece]} out of danger${c.attackers(m.to, opp).length ? "" : " to a safe square"}.`;
+  if (m.flags.includes("k") || m.flags.includes("q")) return `${x.san} tucks your king away and connects the rooks.`;
+  const pos = positionalReason(before, c, m);
+  if (pos) return `${x.san} ${pos}${reply && next ? `, and ${next} can follow` : ""}.`;
+  if (reply && next) {
+    const rp = play(x.fenAfter, x.replyPv[0]);
+    return rp?.m.captured ? `${x.san} keeps everything covered: if ${reply}, then ${next}.` : `${x.san} prepares ${next} (after ${reply}).`;
+  }
+  return `${x.san} improves your position without giving anything away.`;
+}
+
 // ----------------------------------------------------------------- main
 export function explain(x: ExplainInput): Explanation {
   const side = new Chess(x.fenBefore).turn();
@@ -447,8 +503,7 @@ export function explain(x: ExplainInput): Explanation {
   // ---------- what was wrong with the played move
   if (x.brilliant) return { problem: sacrificeNote(x), better: null };
   if (!x.bad && !x.miss) {
-    if (x.mateAfter !== null && x.mateAfter > 0) return { problem: `Keeps a forced mate in ${x.mateAfter}.`, better: null };
-    return { problem: "", better };
+    return { problem: goodNote(x), better: x.mateAfter !== null && x.mateAfter > 0 ? null : better };
   }
 
   const what = played?.m;

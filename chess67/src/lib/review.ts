@@ -361,7 +361,7 @@ export async function reviewGame(
         miss: cls === "miss",
         brilliant: cls === "brilliant",
       });
-      problem = ex.problem;
+      problem = cls === "book" ? "" : ex.problem;
       better = ["best", "book", "brilliant", "great"].includes(cls) ? null : ex.better;
       text = clsSentence(cls, sans[i - 1], problem, better);
     } catch {
@@ -425,6 +425,6 @@ export function clsSentence(cls: Cls, san: string, problem: string | undefined, 
       return problem ? `${san} is the best move. ${problem}` : `${san} is the best move in the position.`;
   }
   const head = CLS_INFO[cls].label + ".";
-  const body = problem || (cls === "excellent" ? `${san} is almost as good as the engine's choice.` : cls === "good" ? `${san} is fine, but there was something more precise.` : "");
+  const body = problem || (cls === "excellent" ? `${san} keeps the position on track.` : cls === "good" ? `${san} is fine, but there was something more precise.` : "");
   return [head, body, better ?? ""].filter(Boolean).join(" ");
 }
