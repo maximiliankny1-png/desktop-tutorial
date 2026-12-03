@@ -34,9 +34,10 @@ export function isStandalone(): boolean {
 /** Offline support for the website: cache the app shell, engine, Maia, sounds and data (see vite.config.ts). */
 export function registerServiceWorker() {
   if (!isWeb || !import.meta.env.PROD || !("serviceWorker" in navigator)) return;
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
-  });
+  const register = () => navigator.serviceWorker.register("/sw.js").catch(() => {});
+  // the app starts after its language file has loaded (main.tsx), often after "load" has already fired
+  if (document.readyState === "complete") register();
+  else window.addEventListener("load", register, { once: true });
 }
 
 // ---------------------------------------------------------------- install prompt (Android Chrome etc.)

@@ -8,6 +8,7 @@ import { boardSvg } from "../components/Board.tsx";
 import { Icon } from "../components/icons.tsx";
 import { navigate } from "../lib/nav.ts";
 import { Seg } from "../components/common.tsx";
+import { t } from "../lib/i18n.ts";
 
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR";
 const ROLES: Role[] = ["king", "queen", "rook", "bishop", "knight", "pawn"];
@@ -44,11 +45,11 @@ export default function Editor({ initialFen }: { initialFen?: string }) {
       events: {
         change: () => setPlacement(cg.current!.getFen()),
         select: (key) => {
-          const t = toolRef.current;
-          if (!t) return;
+          const tt = toolRef.current;
+          if (!tt) return;
           const api = cg.current!;
-          if (t === "trash") api.setPieces(new Map([[key, undefined]]));
-          else api.setPieces(new Map([[key, { color: t.color, role: t.role }]]));
+          if (tt === "trash") api.setPieces(new Map([[key, undefined]]));
+          else api.setPieces(new Map([[key, { color: tt.color, role: tt.role }]]));
           api.selectSquare(null);
           setPlacement(api.getFen());
         },
@@ -104,14 +105,14 @@ export default function Editor({ initialFen }: { initialFen?: string }) {
     if (flipped.inCheck()) valid = `${turn === "w" ? "Black" : "White"} is in check but it's not their move`;
     void c;
   } catch (e) {
-    valid = e instanceof Error ? e.message.replace(/^Invalid FEN: /, "") : "Invalid position";
+    valid = e instanceof Error ? e.message.replace(/^Invalid FEN: /, "") : t("Invalid position");
   }
 
   const loadFen = () => {
-    const t = fenInput.trim();
+    const tt = fenInput.trim();
     try {
-      new Chess(t);
-      const parts = t.split(/\s+/);
+      new Chess(tt);
+      const parts = tt.split(/\s+/);
       setBoard(parts[0]);
       setTurn(parts[1] === "b" ? "b" : "w");
       const c = parts[2] ?? "-";
@@ -119,7 +120,7 @@ export default function Editor({ initialFen }: { initialFen?: string }) {
       setError(null);
       setFenInput("");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Invalid FEN");
+      setError(e instanceof Error ? e.message : t("Invalid FEN"));
     }
   };
 
@@ -134,7 +135,7 @@ export default function Editor({ initialFen }: { initialFen?: string }) {
           <button
             key={role}
             className={`palette-piece ${on ? "on" : ""}`}
-            title={`${color} ${role}: click to select, or drag onto the board`}
+            title={t("{0} {1}: click to select, or drag onto the board", { 0: color, 1: role })}
             onMouseDown={(e) => {
               if (e.button !== 0) return;
               setTool({ color, role });
@@ -147,7 +148,7 @@ export default function Editor({ initialFen }: { initialFen?: string }) {
       })}
       <button
         className={`palette-piece ${tool === "trash" ? "on" : ""}`}
-        title="Eraser: click squares to remove pieces"
+        title={t("Eraser: click squares to remove pieces")}
         onClick={() => setTool(tool === "trash" ? null : "trash")}
       >
         <Icon.trash />
@@ -157,9 +158,9 @@ export default function Editor({ initialFen }: { initialFen?: string }) {
 
   return (
     <div className="page" style={{ maxWidth: 1250 }}>
-      <h1>Board editor</h1>
+      <h1>{t("Board editor")}</h1>
       <div className="muted" style={{ marginBottom: 16 }}>
-        Drag pieces from the trays, or tap a tray piece then tap squares to place it. Drag pieces off the board to remove them.
+        {t("Drag pieces from the trays, or tap a tray piece then tap squares to place it. Drag pieces off the board to remove them.")}
       </div>
       <div className="editor-grid">
         <div className="col" style={{ gap: 8 }}>
@@ -171,25 +172,25 @@ export default function Editor({ initialFen }: { initialFen?: string }) {
         </div>
         <div className="card col" style={{ gap: 14 }}>
           <div className="col" style={{ gap: 6 }}>
-            <span className="label">Side to move</span>
+            <span className="label">{t("Side to move")}</span>
             <Seg
               value={turn}
               options={[
-                { value: "w", label: "White to move" },
-                { value: "b", label: "Black to move" },
+                { value: "w", label: t("White to move") },
+                { value: "b", label: t("Black to move") },
               ]}
               onChange={setTurn}
             />
           </div>
           <div className="col" style={{ gap: 6 }}>
-            <span className="label">Castling</span>
+            <span className="label">{t("Castling")}</span>
             <div className="row wrap" style={{ gap: 14 }}>
               {(
                 [
-                  ["K", "White O-O"],
-                  ["Q", "White O-O-O"],
-                  ["k", "Black O-O"],
-                  ["q", "Black O-O-O"],
+                  ["K", t("White O-O")],
+                  ["Q", t("White O-O-O")],
+                  ["k", t("Black O-O")],
+                  ["q", t("Black O-O-O")],
                 ] as const
               ).map(([k, label]) => (
                 <label key={k} className="row" style={{ gap: 6, opacity: can[k] ? 1 : 0.4 }}>
@@ -206,13 +207,13 @@ export default function Editor({ initialFen }: { initialFen?: string }) {
           </div>
           <div className="row wrap">
             <button className="btn" onClick={() => setBoard(START)}>
-              Starting position
+              {t("Starting position")}
             </button>
             <button className="btn" onClick={() => setBoard("8/8/8/8/8/8/8/8")}>
-              Clear board
+              {t("Clear board")}
             </button>
             <button className="btn" onClick={() => setOrientation((o) => (o === "white" ? "black" : "white"))}>
-              <Icon.flip /> Flip
+              <Icon.flip /> {t("Flip")}
             </button>
           </div>
           <div className="col" style={{ gap: 6 }}>
@@ -222,13 +223,13 @@ export default function Editor({ initialFen }: { initialFen?: string }) {
               <input
                 type="text"
                 className="grow"
-                placeholder="Paste a FEN to load it"
+                placeholder={t("Paste a FEN to load it")}
                 value={fenInput}
                 onChange={(e) => setFenInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && loadFen()}
               />
               <button className="btn" onClick={loadFen} disabled={!fenInput.trim()}>
-                Load
+                {t("Load")}
               </button>
             </div>
             {error && <div className="error">{error}</div>}
@@ -236,10 +237,10 @@ export default function Editor({ initialFen }: { initialFen?: string }) {
           {valid && <div className="error">⚠ {valid}</div>}
           <div className="row">
             <button className="btn primary grow" disabled={!!valid} onClick={() => navigate("analysis", { fen })}>
-              <Icon.analysis /> Analyze
+              <Icon.analysis /> {t("Analyze")}
             </button>
             <button className="btn grow" disabled={!!valid} onClick={() => navigate("play", { fen })}>
-              <Icon.play /> Play vs bot
+              <Icon.play /> {t("Play vs bot")}
             </button>
           </div>
         </div>

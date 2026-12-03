@@ -1,13 +1,13 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Chess 67",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "identifier": "com.chess67.app",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:1420",
     "beforeDevCommand": "npm run dev",
-    "beforeBuildCommand": "npm run build"
+    "beforeBuildCommand": "node scripts/fetch-engine.mjs --native && npm run build && node scripts/strip-desktop.mjs"
   },
   "app": {
     "windows": [
@@ -30,10 +30,15 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
+    "targets": [
+      "nsis"
+    ],
+    "externalBin": [
+      "binaries/stockfish"
+    ],
     "publisher": "Chess 67",
     "shortDescription": "Chess 67 - play human-like bots, solve puzzles, review games with Stockfish",
-    "longDescription": "A personal chess trainer: human-like Maia bots with adjustable Elo, 39,000 puzzles, and free Stockfish 18 game review for your chess.com and lichess games.",
+    "longDescription": "A personal chess trainer: human-like Maia bots with adjustable Elo, 39,000 puzzles, and free Stockfish 19 game review for your chess.com and lichess games.",
     "copyright": "Chess 67",
     "category": "BoardGame",
     "icon": [
@@ -48,7 +53,10 @@
         "installMode": "currentUser",
         "displayLanguageSelector": false
       },
-      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true }
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      }
     }
   }
 }

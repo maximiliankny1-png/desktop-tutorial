@@ -1,3 +1,5 @@
+import { t } from "./i18n.ts";
+
 type Listener = (msg: string) => void;
 const listeners = new Set<Listener>();
 
@@ -13,11 +15,12 @@ export function subscribeToast(l: Listener) {
 }
 
 /** Clipboard: navigator.clipboard where allowed, else a hidden textarea + execCommand (older Safari, WebViews). */
-export async function copyText(text: string, what = "Copied") {
+/** `done` is the whole message to show, e.g. t("PGN copied to clipboard") */
+export async function copyText(text: string, done?: string) {
   try {
     if (!navigator.clipboard?.writeText) throw new Error("no clipboard API");
     await navigator.clipboard.writeText(text);
-    toast(`${what} to clipboard`);
+    toast(done ?? t("Copied to clipboard"));
   } catch {
     const ta = document.createElement("textarea");
     ta.value = text;
@@ -33,7 +36,7 @@ export async function copyText(text: string, what = "Copied") {
       ok = false;
     }
     ta.remove();
-    toast(ok ? `${what} to clipboard` : "Couldn't copy: your browser blocked the clipboard");
+    toast(ok ? (done ?? t("Copied to clipboard")) : t("Couldn't copy: your browser blocked the clipboard"));
   }
 }
 

@@ -1,3 +1,27 @@
+# Session handoff: v1.5.0 (3 Dec 2026, builder on the PC)
+
+**Live: https://chess-67.pages.dev** (build 1.5.0). Tag `chess67-v1.5.0`; `release/` has `Chess67.apk` (versionCode 10, cert 8878ca3b) and `Chess 67_1.5.0_x64-setup.exe`, both in **Git LFS** now (over 100 MB / at the limit). Installed on the user's PC.
+
+## What's new
+- Five UI themes (Oxford Blue default, Reading Room, Chapel, Exam Schools, Club Room) in Source Sans 3; the board never changes. Theme table + font rules in `chess67/CLAUDE.md` > Design.
+- Interface in 41 languages (UI only; lessons, openings, notation and the coach's speech stay English), RTL for Arabic, Hebrew, Persian, Urdu.
+- Cartoon faces: Sev (4 moods) in Play; Coach Ellis (4 moods) with a speech bubble per move in Game Review.
+- Stockfish 19 with the full NNUE net: native on desktop, 99 MB WASM on web/Android (downloaded on the first review, then offline).
+- Move classifications on chess.com's expected-points scale.
+
+## Checked
+`npm test`, `npm run test:review`, `npm run test:web` (378 checks, all five themes on desktop / Pixel 7 / iPhone 14, de/fi/ar), live-site desktop run, desktop app review with the native engine. Details: CHECKLIST.md 2026-12-03 (v1.5.0).
+
+## Not checked / open
+1. **User:** a real phone: sounds and Home music (no emulator here has Web Audio), and the 99 MB engine download on mobile data (first review only).
+2. **User:** a real iPhone (WebKit emulation only here) and the Android APK on a device: Android uses the bundled full-NNUE WASM; reviews there are slower than desktop.
+3. Native sidecar tested on Windows only; Linux/macOS builds come from CI and weren't run.
+4. Translations were written by the builder (no native-speaker review); worth a glance by speakers of the user's main languages.
+5. GitHub Actions run for the tag not checked from the PC (`gh` isn't logged in). Git LFS bandwidth: each CI release checkout downloads the LFS files (free quota 1 GB/month).
+6. Still open from before: GitHub secrets for auto-deploy, re-checking the 21 chapter-based lessons against transcripts.
+
+---
+
 # Session handoff: v1.4.1 (3 Dec 2026, builder on the PC)
 
 Fix on request: on phones every page now starts well below the status bar (36px extra, at least 64px on iPhone Safari) so nothing sits in the blurred strip at the top. Live (build 1.4.1), tag `chess67-v1.4.1`, APK versionCode 9, Windows 1.4.1 installed on the user's PC. Open: user to confirm on the real phone. Everything else as in the v1.4.0 handoff below.

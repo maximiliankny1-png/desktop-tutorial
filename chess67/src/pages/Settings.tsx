@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "../components/icons.tsx";
 import Board from "../components/Board.tsx";
 import { Seg, Switch, Modal } from "../components/common.tsx";
-import { BOARD_THEMES, PIECE_SETS, settingsStore, useSettings } from "../lib/store.ts";
+import { BOARD_THEMES, PIECE_SETS, UI_THEMES, settingsStore, useSettings } from "../lib/store.ts";
 import { DEFAULT_SOUND_SET, SOUND_SETS, playSound, previewSoundSet } from "../lib/sound.ts";
 import { MUSIC_TRACKS, musicCredit } from "../lib/music.ts";
 import { copyText, downloadText, readClipboard, toast } from "../lib/toast.ts";
 import { APP_VERSION, WEBSITE, canPromptInstall, isIOS, isNativeApp, isStandalone, onInstallAvailable, promptInstall } from "../lib/platform.ts";
 import { backupFilename, backupJson, describeBackup, parseBackup, restoreBackup, type Backup } from "../lib/backup.ts";
+import { LANGUAGES, t } from "../lib/i18n.ts";
 
 const PREVIEW_FEN = "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4";
 
@@ -35,25 +36,25 @@ export default function Settings() {
 
   return (
     <div className="page">
-      <h1>Settings</h1>
+      <h1>{t("Settings")}</h1>
       <div className="muted" style={{ marginBottom: 20 }}>
-        Everything is stored locally on this device.
+        {t("Everything is stored locally on this device.")}
       </div>
 
       <div className="settings-layout">
         <div className="col" style={{ gap: 16 }}>
           <div className="card col" style={{ gap: 14 }}>
-            <h2>Board</h2>
+            <h2>{t("Board")}</h2>
             <div className="theme-grid">
-              {BOARD_THEMES.map((t) => (
+              {BOARD_THEMES.map((tt) => (
                 <div
-                  key={t.id}
-                  className={`theme-swatch ${s.boardTheme === t.id ? "on" : ""}`}
-                  onClick={() => set({ boardTheme: t.id })}
-                  style={{ "--light": t.light, "--dark": t.dark } as React.CSSProperties}
+                  key={tt.id}
+                  className={`theme-swatch ${s.boardTheme === tt.id ? "on" : ""}`}
+                  onClick={() => set({ boardTheme: tt.id })}
+                  style={{ "--light": tt.light, "--dark": tt.dark } as React.CSSProperties}
                 >
                   <div className="mini" />
-                  {t.name}
+                  {t(tt.name)}
                 </div>
               ))}
               <div
@@ -62,24 +63,24 @@ export default function Settings() {
                 style={{ "--light": s.customLight, "--dark": s.customDark } as React.CSSProperties}
               >
                 <div className="mini" />
-                Custom
+                {t("Custom")}
               </div>
             </div>
             {s.boardTheme === "custom" && (
               <div className="row" style={{ gap: 20 }}>
                 <label className="row">
                   <input type="color" value={s.customLight} onChange={(e) => set({ customLight: e.target.value })} />
-                  Light squares
+                  {t("Light squares")}
                 </label>
                 <label className="row">
                   <input type="color" value={s.customDark} onChange={(e) => set({ customDark: e.target.value })} />
-                  Dark squares
+                  {t("Dark squares")}
                 </label>
               </div>
             )}
             <div className="col" style={{ gap: 8 }}>
-              <span className="label">Pieces</span>
-              <div className="piece-row" role="radiogroup" aria-label="Piece set">
+              <span className="label">{t("Pieces")}</span>
+              <div className="piece-row" role="radiogroup" aria-label={t("Piece set")}>
                 {PIECE_SETS.map((p) => (
                   <button
                     key={p.id}
@@ -98,51 +99,88 @@ export default function Settings() {
               </div>
             </div>
             <div className="col" style={{ gap: 0 }}>
-              <Switch label="Show coordinates" checked={s.coordinates} onChange={(v) => set({ coordinates: v })} />
-              <Switch label="Show legal moves" checked={s.showDests} onChange={(v) => set({ showDests: v })} />
-              <Switch label="Highlight last move" checked={s.highlightLastMove} onChange={(v) => set({ highlightLastMove: v })} />
-              <Switch label="Piece animation" checked={s.animation} onChange={(v) => set({ animation: v })} />
-              <Switch label="Always promote to queen" checked={s.autoQueen} onChange={(v) => set({ autoQueen: v })} />
-              <Switch label="Premoves in puzzles" checked={s.puzzlePremoves} onChange={(v) => set({ puzzlePremoves: v })} />
+              <Switch label={t("Show coordinates")} checked={s.coordinates} onChange={(v) => set({ coordinates: v })} />
+              <Switch label={t("Show legal moves")} checked={s.showDests} onChange={(v) => set({ showDests: v })} />
+              <Switch label={t("Highlight last move")} checked={s.highlightLastMove} onChange={(v) => set({ highlightLastMove: v })} />
+              <Switch label={t("Piece animation")} checked={s.animation} onChange={(v) => set({ animation: v })} />
+              <Switch label={t("Always promote to queen")} checked={s.autoQueen} onChange={(v) => set({ autoQueen: v })} />
+              <Switch label={t("Premoves in puzzles")} checked={s.puzzlePremoves} onChange={(v) => set({ puzzlePremoves: v })} />
               <span className="faint small">
-                Premoves: while the opponent thinks, play your next moves ahead; they turn red and play one per reply. Right-click, or tap an empty
-                square, to clear them.
+                {t("Premoves: while the opponent thinks, play your next moves ahead; they turn red and play one per reply. Right-click, or tap an empty square, to clear them.")}
               </span>
             </div>
           </div>
 
           <div className="card col" style={{ gap: 12 }}>
-            <h2>App theme</h2>
-            <Seg
-              value={s.appTheme ?? "dark"}
-              options={[
-                {
-                  value: "light",
-                  label: (
-                    <span className="row" style={{ gap: 6 }}>
-                      <Icon.sun /> Light
+            <h2>{t("Appearance")}</h2>
+            <span className="label">{t("Theme")}</span>
+            <div className="theme-cards" role="radiogroup" aria-label={t("Theme")}>
+              {UI_THEMES.map((tt) => {
+                const on = !s.themeMatchDevice && s.uiTheme === tt.id;
+                return (
+                  <button
+                    key={tt.id}
+                    role="radio"
+                    aria-checked={on}
+                    className={`theme-card ${on ? "on" : ""}`}
+                    onClick={() => set({ uiTheme: tt.id, themeMatchDevice: false })}
+                  >
+                    <span className="theme-preview" aria-hidden style={{ background: tt.bg }}>
+                      <span className="tp-nav" style={{ background: tt.nav, borderRight: `1px solid ${tt.dark ? "#2f3a4f" : "#00000014"}` }}>
+                        {[0, 1, 2, 3].map((i) => (
+                          <i key={i} style={{ background: tt.nav === tt.bg ? tt.text : "#ffffff" }} />
+                        ))}
+                      </span>
+                      <span className="tp-main">
+                        <i style={{ background: tt.text, width: "70%" }} />
+                        <i style={{ background: tt.text, opacity: 0.35, width: "90%" }} />
+                        <i style={{ background: tt.text, opacity: 0.35, width: "55%" }} />
+                        <span className="tp-btn" style={{ background: tt.accent }} />
+                      </span>
                     </span>
-                  ),
-                },
-                {
-                  value: "dark",
-                  label: (
-                    <span className="row" style={{ gap: 6 }}>
-                      <Icon.moon /> Dark
-                    </span>
-                  ),
-                },
-              ]}
-              onChange={(v) => set({ appTheme: v, themeChosen: true })}
+                    <b>{t(tt.name)}</b>
+                  </button>
+                );
+              })}
+            </div>
+            <Switch
+              label={t("Match device")}
+              hint={t("Oxford Blue in light mode, Chapel in dark mode, until you pick a theme.")}
+              checked={s.themeMatchDevice}
+              onChange={(v) => set({ themeMatchDevice: v })}
             />
           </div>
 
           <div className="card col" style={{ gap: 12 }}>
-            <h2>Sound</h2>
-            <Switch label="Move sounds" checked={s.sound} onChange={(v) => set({ sound: v })} />
+            <h2>{t("Language")}</h2>
+            <select
+              className="lang-select"
+              aria-label={t("Language")}
+              value={s.language || "auto"}
+              onChange={(e) => {
+                set({ language: e.target.value });
+                // the interface is built in the chosen language when the app starts
+                setTimeout(() => location.reload(), 60);
+              }}
+            >
+              <option value="auto">{t("Match device")}</option>
+              {LANGUAGES.map((l) => (
+                <option key={l.code} value={l.code} lang={l.code} dir={l.rtl ? "rtl" : "ltr"}>
+                  {l.name}
+                </option>
+              ))}
+            </select>
+            <span className="faint small">
+              {t("The interface only: courses, videos, opening names and notation stay as they are. The app reloads to switch.")}
+            </span>
+          </div>
+
+          <div className="card col" style={{ gap: 12 }}>
+            <h2>{t("Sound")}</h2>
+            <Switch label={t("Move sounds")} checked={s.sound} onChange={(v) => set({ sound: v })} />
             <div className="row">
               <span style={{ width: 70 }} className="muted">
-                Volume
+                {t("Volume")}
               </span>
               <input
                 type="range"
@@ -155,8 +193,8 @@ export default function Settings() {
               />
             </div>
             <div className="col" style={{ gap: 8 }}>
-              <span className="label">Move sound</span>
-              <div className="sound-list" role="radiogroup" aria-label="Move sound">
+              <span className="label">{t("Move sound")}</span>
+              <div className="sound-list" role="radiogroup" aria-label={t("Move sound")}>
                 {SOUND_SETS.map((o) => {
                   const on = (s.moveSound || DEFAULT_SOUND_SET) === o.id;
                   return (
@@ -174,23 +212,23 @@ export default function Settings() {
                       <span className="radio" aria-hidden />
                       <span className="col grow" style={{ gap: 0, minWidth: 0 }}>
                         <b>
-                          {o.name}
-                          {o.id === DEFAULT_SOUND_SET && <span className="faint small"> · default</span>}
+                          {t(o.name)}
+                          {o.id === DEFAULT_SOUND_SET && <span className="faint small"> {t("· default")}</span>}
                         </b>
-                        <span className="faint small">{o.desc}</span>
+                        <span className="faint small">{t(o.desc)}</span>
                       </span>
                     </button>
                   );
                 })}
               </div>
-              <span className="faint small">Tap a sound to hear it. Real recordings (CC0): wood, marble, plastic and a quiet UI tick.</span>
+              <span className="faint small">{t("Tap a sound to hear it. Real recordings (CC0): wood, marble, plastic and a quiet UI tick.")}</span>
             </div>
             <div className="col" style={{ gap: 8 }}>
-              <span className="label">Music</span>
-              <Switch label="Music on the Home page" checked={s.music} onChange={(v) => set({ music: v })} />
+              <span className="label">{t("Music")}</span>
+              <Switch label={t("Music on the Home page")} checked={s.music} onChange={(v) => set({ music: v })} />
               <div className="row">
                 <span style={{ width: 70 }} className="muted">
-                  Volume
+                  {t("Volume")}
                 </span>
                 <input
                   type="range"
@@ -199,39 +237,39 @@ export default function Settings() {
                   step={0.05}
                   value={s.musicVolume}
                   disabled={!s.music}
-                  aria-label="Music volume"
+                  aria-label={t("Music volume")}
                   onChange={(e) => set({ musicVolume: Number(e.target.value) })}
                 />
               </div>
-              <span className="faint small">Calm piano tracks by Kevin MacLeod. They play only on Home and fade out as soon as you open anything else.</span>
+              <span className="faint small">{t("Calm piano tracks by Kevin MacLeod. They play only on Home and fade out as soon as you open anything else.")}</span>
             </div>
           </div>
 
           <div className="card col" style={{ gap: 14 }}>
-            <h2>Engine & bots</h2>
+            <h2>{t("Engine & bots")}</h2>
             <div className="col">
-              <span className="label">Game review strength</span>
+              <span className="label">{t("Game review strength")}</span>
               <Seg
                 value={s.reviewDepth}
                 options={[
-                  { value: 11, label: "Fast" },
-                  { value: 14, label: "Normal" },
-                  { value: 16, label: "Strong" },
-                  { value: 22, label: "Deep" },
+                  { value: 11, label: t("Fast") },
+                  { value: 14, label: t("Normal") },
+                  { value: 16, label: t("Strong") },
+                  { value: 22, label: t("Deep") },
                 ]}
                 onChange={(v) => set({ reviewDepth: v })}
               />
-              <span className="faint small">Stronger is more accurate but slower. Each position gets a fixed amount of engine work, so reviewing the same game twice gives the same result.</span>
+              <span className="faint small">{t("Stronger is more accurate but slower. Each position gets a fixed amount of engine work, so reviewing the same game twice gives the same result.")}</span>
             </div>
             <div className="col">
-              <span className="label">Bot thinking speed (untimed games)</span>
+              <span className="label">{t("Bot thinking speed (untimed games)")}</span>
               <Seg
                 value={s.botSpeed}
                 options={[
-                  { value: "instant", label: "Instant" },
-                  { value: "fast", label: "Fast" },
-                  { value: "normal", label: "Natural" },
-                  { value: "realistic", label: "Realistic" },
+                  { value: "instant", label: t("Instant") },
+                  { value: "fast", label: t("Fast") },
+                  { value: "normal", label: t("Natural") },
+                  { value: "realistic", label: t("Realistic") },
                 ]}
                 onChange={(v) => set({ botSpeed: v })}
               />
@@ -239,17 +277,16 @@ export default function Settings() {
           </div>
 
           <div className="card col" style={{ gap: 12 }} id="data">
-            <h2>Data</h2>
+            <h2>{t("Data")}</h2>
             <div className="muted small">
-              Your games, reviews, puzzle rating, course progress, achievements and settings are saved on this device only. Export them to a file and
-              import it on your phone, PC, the website or the apps to carry your progress over.
+              {t("Your games, reviews, puzzle rating, course progress, achievements and settings are saved on this device only. Export them to a file and import it on your phone, PC, the website or the apps to carry your progress over.")}
             </div>
             <div className="row wrap" style={{ gap: 8 }}>
               <button className="btn primary" onClick={() => downloadText(backupFilename(), backupJson(), "application/json")}>
-                <Icon.download /> Export my data
+                <Icon.download /> {t("Export my data")}
               </button>
               <button className="btn" onClick={() => fileRef.current?.click()}>
-                <Icon.import /> Import my data
+                <Icon.import /> {t("Import my data")}
               </button>
               <input
                 ref={fileRef}
@@ -264,8 +301,8 @@ export default function Settings() {
               />
             </div>
             <div className="row wrap" style={{ gap: 8 }}>
-              <button className="btn small-btn" onClick={() => copyText(backupJson(), "Backup copied")}>
-                <Icon.copy /> Copy as text
+              <button className="btn small-btn" onClick={() => copyText(backupJson(), t("Backup copied to clipboard"))}>
+                <Icon.copy /> {t("Copy as text")}
               </button>
               <button
                 className="btn small-btn"
@@ -275,7 +312,7 @@ export default function Settings() {
                   setPasteOpen(true);
                 }}
               >
-                Paste backup text
+                {t("Paste backup text")}
               </button>
             </div>
             {importError && !pasteOpen && <div className="error">{importError}</div>}
@@ -283,22 +320,21 @@ export default function Settings() {
 
           {!isNativeApp && !isStandalone() && (isIOS || canPromptInstall()) && (
             <div className="card col" style={{ gap: 10 }}>
-              <h2>Install</h2>
+              <h2>{t("Install")}</h2>
               {isIOS ? (
                 <div className="muted small">
-                  In Safari, tap <b style={{ color: "var(--text)" }}>Share</b>, then <b style={{ color: "var(--text)" }}>Add to Home Screen</b>. Chess 67 then
-                  opens full screen like an app and works offline.
+                  {t("In Safari, tap")} <b style={{ color: "var(--text)" }}>{t("Share")}</b>{t(", then")} <b style={{ color: "var(--text)" }}>{t("Add to Home Screen")}</b>{t(". Chess 67 then opens full screen like an app and works offline.")}
                 </div>
               ) : (
                 <div>
                   <button
                     className="btn primary"
                     onClick={async () => {
-                      if (await promptInstall()) toast("Chess 67 installed");
+                      if (await promptInstall()) toast(t("Chess 67 installed"));
                       setInstallTick((n) => n + 1);
                     }}
                   >
-                    <Icon.download /> Install Chess 67
+                    <Icon.download /> {t("Install Chess 67")}
                   </button>
                 </div>
               )}
@@ -306,47 +342,47 @@ export default function Settings() {
           )}
 
           <div className="card col" style={{ gap: 10 }}>
-            <h2>About</h2>
+            <h2>{t("About")}</h2>
             <div className="muted small" style={{ lineHeight: 1.7 }}>
-              <b style={{ color: "var(--text)" }}>Chess 67</b> v{APP_VERSION}, a personal chess trainer. Website:{" "}
+              <b style={{ color: "var(--text)" }}>Chess 67</b> {t("v{APP_VERSION}, a personal chess trainer. Website:", { APP_VERSION })}
               <a href={WEBSITE} target="_blank" rel="noreferrer">
-                chess-67.pages.dev
+                {/* i18n-ignore */ "chess-67.pages.dev"}
               </a>
               <br />
-              Engine: Stockfish 18 (lite WASM build by Nathan Rugg / Chess.com, GPLv3).
+              {t("Engine: Stockfish 19 by the Stockfish developers, GPLv3 (source: github.com/official-stockfish/Stockfish). Desktop app: the native build with its full network; website and Android: the WebAssembly build (stockfish.js by Nathan Rugg / Chess.com).")}
               <br />
-              Human bots: Maia chess networks by the CSSLab, University of Toronto (GPLv3).
+              {t("Human bots: Maia chess networks by the CSSLab, University of Toronto (GPLv3).")}
               <br />
-              Puzzles & opening names: lichess.org open database (CC0).
+              {t("Puzzles & opening names: lichess.org open database (CC0).")}
               <br />
-              Pieces (via lichess.org): Staunty, Maestro, Cardinal, Fresca and Tatiana by sadsnake1, California by Jerry S. (CC BY-NC-SA
-              4.0); Classic by Colin M.L. Burnett and Merida by Armando Hernandez Marroquin (GPLv2+); Pirouetti by pirouetti (AGPLv3+);
-              Chess 67 original set. Board: chessground (GPLv3).
+              {t("Pieces (via lichess.org): Staunty, Maestro, Cardinal, Fresca and Tatiana by sadsnake1, California by Jerry S. (CC BY-NC-SA 4.0); Classic by Colin M.L. Burnett and Merida by Armando Hernandez Marroquin (GPLv2+); Pirouetti by pirouetti (AGPLv3+); Chess 67 original set. Board: chessground (GPLv3).")}
               <br />
-              Sounds: recordings from Freesound by Amatsuuu, JJTaynos, MattyCauldron, taure, IENBA, loganzsound and DesignDean (all CC0).
+              {t("Sounds: recordings from Freesound by Amatsuuu, JJTaynos, MattyCauldron, taure, IENBA, loganzsound and DesignDean (all CC0).")}
               <br />
-              Type: Archivo by Omnibus-Type and DSEG7 by keshikan (SIL Open Font License 1.1).
+              {t("Type: Source Sans 3 by Adobe (SIL Open Font License 1.1).")}
               <br />
-              Music:
-              {MUSIC_TRACKS.map((t) => (
-                <span key={t.file} className="credit-line">
-                  {musicCredit(t.title)},{" "}
+              {t("Sev and Coach Ellis: original cartoon portraits drawn for Chess 67 in the spirit of Open Peeps by Pablo Stanley (CC0).")}
+              <br />
+              {t("Music:")}
+              {MUSIC_TRACKS.map((tt) => (
+                <span key={tt.file} className="credit-line">
+                  {musicCredit(tt.title)},{" "}
                   <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
-                    http://creativecommons.org/licenses/by/4.0/
+                    {/* i18n-ignore */ "http://creativecommons.org/licenses/by/4.0/"}
                   </a>
                 </span>
               ))}
             </div>
             <div>
               <button className="btn danger" onClick={() => setConfirmReset(true)}>
-                Reset all data
+                {t("Reset all data")}
               </button>
             </div>
           </div>
         </div>
 
         <div className="card settings-preview">
-          <span className="label">Preview</span>
+          <span className="label">{t("Preview")}</span>
           <div style={{ width: "100%", aspectRatio: "1", marginTop: 10 }}>
             <Board fen={PREVIEW_FEN} orientation="white" movable="both" lastMove={["d1", "h5"]} />
           </div>
@@ -356,22 +392,22 @@ export default function Settings() {
       {pasteOpen && (
         <Modal onClose={() => setPasteOpen(false)} width={440}>
           <div className="col" style={{ gap: 12 }}>
-            <h2>Paste backup text</h2>
-            <textarea rows={6} value={pasteText} onChange={(e) => setPasteText(e.target.value)} placeholder='{"app":"chess67", ...}' />
+            <h2>{t("Paste backup text")}</h2>
+            <textarea rows={6} value={pasteText} onChange={(e) => setPasteText(e.target.value)} placeholder={/* i18n-ignore */ '{"app":"chess67", ...}'} />
             {importError && <div className="error">{importError}</div>}
             <div className="row">
               <button
                 className="btn grow"
                 onClick={async () => {
-                  const t = await readClipboard();
-                  if (t != null) setPasteText(t);
-                  else toast(matchMedia("(pointer: coarse)").matches ? "Long-press the box and tap Paste" : "Press Ctrl+V in the box to paste");
+                  const tt = await readClipboard();
+                  if (tt != null) setPasteText(tt);
+                  else toast(matchMedia("(pointer: coarse)").matches ? t("Long-press the box and tap Paste") : t("Press Ctrl+V in the box to paste"));
                 }}
               >
-                <Icon.copy /> Paste
+                <Icon.copy /> {t("Paste")}
               </button>
               <button className="btn grow primary" disabled={!pasteText.trim()} onClick={() => tryImport(pasteText)}>
-                Continue
+                {t("Continue")}
               </button>
             </div>
           </div>
@@ -381,24 +417,24 @@ export default function Settings() {
       {pending && (
         <Modal onClose={() => setPending(null)} width={400}>
           <div className="col" style={{ gap: 14 }}>
-            <h2>Replace data on this device?</h2>
+            <h2>{t("Replace data on this device?")}</h2>
             <div className="muted">
-              The backup has {describeBackup(pending)}. It replaces everything Chess 67 has saved on this device. Export first if you want to keep it.
+              {t("The backup has {describeBackup}. It replaces everything Chess 67 has saved on this device. Export first if you want to keep it.", { describeBackup: describeBackup(pending) })}
             </div>
             <div className="row">
               <button className="btn grow" onClick={() => setPending(null)}>
-                Cancel
+                {t("Cancel")}
               </button>
               <button
                 className="btn grow primary"
                 onClick={() => {
                   restoreBackup(pending);
                   setPending(null);
-                  toast("Data imported");
+                  toast(t("Data imported"));
                   setTimeout(() => location.reload(), 600);
                 }}
               >
-                Import
+                {t("Import")}
               </button>
             </div>
           </div>
@@ -408,11 +444,11 @@ export default function Settings() {
       {confirmReset && (
         <Modal onClose={() => setConfirmReset(false)} width={380}>
           <div className="col" style={{ gap: 14 }}>
-            <h2>Reset all data?</h2>
-            <div className="muted">This deletes your saved games, reviews, puzzle rating and settings. This can't be undone.</div>
+            <h2>{t("Reset all data?")}</h2>
+            <div className="muted">{t("This deletes your saved games, reviews, puzzle rating and settings. This can't be undone.")}</div>
             <div className="row">
               <button className="btn grow" onClick={() => setConfirmReset(false)}>
-                Cancel
+                {t("Cancel")}
               </button>
               <button
                 className="btn grow danger"
@@ -420,11 +456,11 @@ export default function Settings() {
                   Object.keys(localStorage)
                     .filter((k) => k.startsWith("c67:"))
                     .forEach((k) => localStorage.removeItem(k));
-                  toast("All data reset");
+                  toast(t("All data reset"));
                   setTimeout(() => location.reload(), 600);
                 }}
               >
-                Delete everything
+                {t("Delete everything")}
               </button>
             </div>
           </div>

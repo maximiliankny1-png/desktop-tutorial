@@ -3,7 +3,7 @@ import { Chess } from "chess.js";
 import Board, { type Arrow } from "../components/Board.tsx";
 import BoardLayout from "../components/BoardLayout.tsx";
 import { FocusButton, MoveBar } from "../components/FocusLayout.tsx";
-import { Lcd } from "../components/Lcd.tsx";
+import { SevFace, type SevMood } from "../components/Faces.tsx";
 import { Modal, PlayerBar, Seg, Switch, formatClock } from "../components/common.tsx";
 import { Icon } from "../components/icons.tsx";
 import { botName, botStyle, chooseBotMove } from "../engines/bot.ts";
@@ -29,6 +29,7 @@ import { toast } from "../lib/toast.ts";
 import { START_FEN, today } from "../lib/tree.ts";
 import { openingOf } from "../lib/openings.ts";
 import { boardIntoView } from "../lib/mobile.ts";
+import { t } from "../lib/i18n.ts";
 
 type Phase = "setup" | "playing";
 
@@ -75,14 +76,14 @@ interface GameState {
 
 const TIME_OPTIONS = [
   { value: "none", label: "∞" },
-  { value: "1+0", label: "1 min" },
-  { value: "3+0", label: "3 min" },
+  { value: "1+0", label: t("1 min") },
+  { value: "3+0", label: t("3 min") },
   { value: "3+2", label: "3 | 2" },
-  { value: "5+0", label: "5 min" },
+  { value: "5+0", label: t("5 min") },
   { value: "5+3", label: "5 | 3" },
-  { value: "10+0", label: "10 min" },
+  { value: "10+0", label: t("10 min") },
   { value: "15+10", label: "15 | 10" },
-  { value: "30+0", label: "30 min" },
+  { value: "30+0", label: t("30 min") },
 ];
 
 const ELO_PRESETS = [600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2500, 2800];
@@ -133,6 +134,13 @@ export default function Play({ params }: { params?: NavState["params"] }) {
   const gen = useRef(0);
   const sf = useRef<Stockfish | null>(null);
   const [thinking, setThinking] = useState(false);
+  // Sev looks smug for a moment after you blunder
+  const [smugUntil, setSmugUntil] = useState(0);
+  useEffect(() => {
+    if (!smugUntil) return;
+    const tt = setTimeout(() => setSmugUntil(0), Math.max(0, smugUntil - Date.now()));
+    return () => clearTimeout(tt);
+  }, [smugUntil]);
   const [viewIdx, setViewIdx] = useState<number | null>(null);
   const [hint, setHint] = useState<Arrow[]>([]);
   const [showResult, setShowResult] = useState(false);
@@ -185,13 +193,13 @@ export default function Play({ params }: { params?: NavState["params"] }) {
   };
 
   const engine = () => {
-    if (!sf.current) sf.current = new Stockfish();
+    if (!sf.current) sf.current = new Stockfish("lite");
     return sf.current;
   };
   // separate engine for the bot's own moves (it runs with UCI_LimitStrength)
   const botSf = useRef<Stockfish | null>(null);
   const botEngine = () => {
-    if (!botSf.current) botSf.current = new Stockfish();
+    if (!botSf.current) botSf.current = new Stockfish("lite");
     return botSf.current;
   };
   useEffect(
@@ -335,6 +343,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
         void Promise.all([cm.evaluate(fenBefore), cm.evaluate(fenAfter)]).then(([b, a]) => {
           if (g.current !== st) return;
           const line = commentOnUserMove(mv, b, a, userWhite, ply);
+          if ((userWhite ? a - b : b - a) <= -200) setSmugUntil(Date.now() + 6000);
           if (line && (Math.random() < 0.8 || Math.abs(a - b) > 150)) say({ from: "bot", text: line });
         });
       } else {
@@ -396,7 +405,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
         st.resignCount = botCp < threshold ? st.resignCount + 1 : 0;
         if (st.resignCount >= 2) {
           finish({ result: botColor === "w" ? "0-1" : "1-0", reason: "resignation" });
-          toast(`${botName(st.elo)} resigned`);
+          toast(t("{0} resigned", { 0: botName(st.elo) }));
           return;
         }
       }
@@ -495,7 +504,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
       takebacks: 0,
       rated: sv.startFen === START_FEN,
     };
-    setChat([{ from: "bot", text: "Welcome back! Let's continue where we left off." }]);
+    setChat([{ from: "bot", text: t("Welcome back! Let's continue where we left off.") }]);
     playStore.set({ time: sv.timePref });
     setViewIdx(null);
     setHint([]);
@@ -549,9 +558,9 @@ export default function Play({ params }: { params?: NavState["params"] }) {
     const plies = st.moves.length;
     const accept = plies >= 30 && (st.lastBotWin < 0.33 || (plies > 80 && st.lastBotWin < 0.55));
     if (accept) {
-      toast(`${botName(st.elo)} accepted the draw`);
+      toast(t("{0} accepted the draw", { 0: botName(st.elo) }));
       finish({ result: "1/2-1/2", reason: "agreement" });
-    } else toast(`${botName(st.elo)} declined the draw`);
+    } else toast(t("{0} declined the draw", { 0: botName(st.elo) }));
   };
 
   const resign = () => {
@@ -635,13 +644,15 @@ export default function Play({ params }: { params?: NavState["params"] }) {
     const ms = remaining(st.clock, side);
     const active = st.clock.running === side && !st.result;
     return (
-      <div className={`clock ${active ? "active" : ""} ${ms < 20000 ? "low" : ""}`} aria-label={`${side === "w" ? "White" : "Black"} clock ${formatClock(ms)}`}>
-        <span className="clock-led" aria-hidden />
-        <Lcd value={formatClock(ms)} />
+      <div className={`clock ${active ? "active" : ""} ${ms < 20000 ? "low" : ""}`} aria-label={t("{0} clock {1}", { 0: side === "w" ? "White" : "Black", 1: formatClock(ms) })}>
+        {formatClock(ms)}
       </div>
     );
   };
 
+  // Sev's face: thinking while he chooses, smug when clearly better (or you just blundered), worried when worse
+  const sevWin = st && phase === "playing" ? st.lastBotWin : 0.5;
+  const sevMood: SevMood = thinking ? "thinking" : smugUntil || sevWin >= 0.75 ? "smug" : sevWin <= 0.25 ? "worried" : "calm";
   const botBar = (
     <PlayerBar
       name={botName(elo)}
@@ -649,13 +660,13 @@ export default function Play({ params }: { params?: NavState["params"] }) {
       color={botColor}
       fen={fen}
       startFen={barStart}
-      avatar={<img src="/avatars/sev.svg" alt="" />}
+      avatar={<SevFace mood={sevMood} />}
       clock={clockEl(botColor)}
-      extra={thinking ? <span className="spinner" style={{ marginLeft: 10, width: 14, height: 14 }} /> : null}
+      extra={thinking ? <span className="spinner" style={{ marginInlineStart: 10, width: 14, height: 14 }} /> : null}
     />
   );
   const userBar = (
-    <PlayerBar name="You" color={userColor} fen={fen} startFen={barStart} avatar={<img src="/avatars/you.svg" alt="" />} clock={clockEl(userColor)} />
+    <PlayerBar name={t("You")} color={userColor} fen={fen} startFen={barStart} avatar={<img src="/avatars/you.svg" alt="" />} clock={clockEl(userColor)} />
   );
 
   const board = (
@@ -677,24 +688,24 @@ export default function Play({ params }: { params?: NavState["params"] }) {
       <div className="card col" style={{ gap: 16, overflowY: "auto", height: "100%" }}>
         <div>
           <div className="row">
-            <h2 className="grow">Play Sev</h2>
-            <span className="pill" title="Your rating from rated games against Sev">My Elo {prefs.rating ?? 1000}</span>
+            <h2 className="grow">{t("Play Sev")}</h2>
+            <span className="pill" title={t("Your rating from rated games against Sev")}>{t("My Elo {n}", { n: prefs.rating ?? 1000 })}</span>
           </div>
           <div className="muted small">
-            One bot, any strength: Sev plays like a real human at the Elo you choose (Maia neural networks) and chats during the game.
+            {t("One bot, any strength: Sev plays like a real human at the Elo you choose (Maia neural networks) and chats during the game.")}
           </div>
         </div>
         {unfinished && (
           <div className="card col" style={{ background: "color-mix(in srgb, var(--accent) 10%, var(--panel))", borderColor: "color-mix(in srgb, var(--accent) 45%, var(--border))", gap: 8, padding: 12 }}>
             <div style={{ fontWeight: 700 }}>
-              Unfinished game vs {botName(unfinished.elo)} ({unfinished.elo})
+              {t("Unfinished game vs {botName} ({elo})", { botName: botName(unfinished.elo), elo: unfinished.elo })}
             </div>
             <div className="small muted">
-              {Math.ceil(unfinished.moves.length / 2)} moves played · you have {unfinished.userColor === "w" ? "White" : "Black"}
+              {t("{n} moves played · you have", { n: Math.ceil(unfinished.moves.length / 2) })} {unfinished.userColor === "w" ? t("White") : t("Black")}
             </div>
             <div className="row">
               <button className="btn primary grow" onClick={() => resume(unfinished)}>
-                Resume
+                {t("Resume")}
               </button>
               <button
                 className="btn grow"
@@ -703,16 +714,16 @@ export default function Play({ params }: { params?: NavState["params"] }) {
                   setUnfinished(null);
                 }}
               >
-                Discard
+                {t("Discard")}
               </button>
             </div>
           </div>
         )}
         <div className="row" style={{ alignItems: "flex-end", gap: 14 }}>
-          <Lcd className="elo-display" value={prefs.elo} />
+          <div className="elo-display">{prefs.elo}</div>
           <div className="col" style={{ gap: 0, paddingBottom: 4 }}>
             <span style={{ fontWeight: 700, fontSize: 16 }}>{botStyle(prefs.elo)}</span>
-            <span className="faint small">Elo rating</span>
+            <span className="faint small">{t("Elo rating")}</span>
           </div>
         </div>
         <input
@@ -735,13 +746,13 @@ export default function Play({ params }: { params?: NavState["params"] }) {
         </div>
 
         <div className="col">
-          <span className="label">Play as</span>
+          <span className="label">{t("Play as")}</span>
           <div className="color-pick">
             {(
               [
-                ["w", "White", "wK"],
-                ["random", "Random", null],
-                ["b", "Black", "bK"],
+                ["w", t("White"), "wK"],
+                ["random", t("Random"), null],
+                ["b", t("Black"), "bK"],
               ] as const
             ).map(([v, label, img]) => (
               <button key={v} className={prefs.color === v ? "on" : ""} onClick={() => playStore.set({ color: v })}>
@@ -762,33 +773,33 @@ export default function Play({ params }: { params?: NavState["params"] }) {
         {customFen && (
           <div className="card row" style={{ background: "var(--bg2)", padding: 10 }}>
             <span className="grow small">
-              <b>Custom start position</b>
+              <b>{t("Custom start position")}</b>
               <br />
-              <span className="faint">{customFen.split(" ")[1] === "w" ? "White" : "Black"} to move</span>
+              <span className="faint">{customFen.split(" ")[1] === "w" ? t("White") : t("Black")} {t("to move")}</span>
             </span>
             <button className="btn ghost" onClick={() => setCustomFen(null)}>
-              Use normal start
+              {t("Use normal start")}
             </button>
           </div>
         )}
 
         <div className="col">
-          <span className="label">Time control</span>
+          <span className="label">{t("Time control")}</span>
           <Seg value={prefs.time} options={TIME_OPTIONS} onChange={(v) => playStore.set({ time: v })} />
         </div>
 
         <div className="col" style={{ gap: 0 }}>
-          <Switch label="Allow takebacks" checked={prefs.takebacks} onChange={(v) => playStore.set({ takebacks: v })} />
-          <Switch label="Allow hints" checked={prefs.hints} onChange={(v) => playStore.set({ hints: v })} />
-          <Switch label="Bot can resign" checked={prefs.botResigns} onChange={(v) => playStore.set({ botResigns: v })} />
+          <Switch label={t("Allow takebacks")} checked={prefs.takebacks} onChange={(v) => playStore.set({ takebacks: v })} />
+          <Switch label={t("Allow hints")} checked={prefs.hints} onChange={(v) => playStore.set({ hints: v })} />
+          <Switch label={t("Bot can resign")} checked={prefs.botResigns} onChange={(v) => playStore.set({ botResigns: v })} />
         </div>
 
         <button className="btn primary big wide" onClick={start}>
-          Play
+          {t("Play")}
         </button>
         {stats && (
           <div className="faint small" style={{ textAlign: "center" }}>
-            Your record vs {prefs.elo}: {stats.w}W · {stats.d}D · {stats.l}L
+            {t("Your record vs {elo}: {w}W · {d}D · {l}L", { elo: prefs.elo, w: stats.w, d: stats.d, l: stats.l })}
           </div>
         )}
       </div>
@@ -824,13 +835,13 @@ export default function Play({ params }: { params?: NavState["params"] }) {
               vs {botName(st.elo)} ({st.elo})
             </span>
             <span className="faint small">
-              {st.timeLabel === "-" ? "Unlimited" : prefs.time.replace("+", " | ")} ·{" "}
-              {openingOf([st.startFen, ...st.moves.map((m) => m.fen)]) ?? "Starting position"}
+              {st.timeLabel === "-" ? t("Unlimited") : prefs.time.replace("+", " | ")} ·{" "}
+              {openingOf([st.startFen, ...st.moves.map((m) => m.fen)]) ?? t("Starting position")}
             </span>
           </div>
         </div>
         <div className="moves" ref={moveListRef}>
-          {rows.length ? rows : <div className="faint" style={{ padding: 14 }}>{st.userColor === "w" ? "Your move." : "Bot is thinking..."}</div>}
+          {rows.length ? rows : <div className="faint" style={{ padding: 14 }}>{st.userColor === "w" ? t("Your move.") : t("Bot is thinking...")}</div>}
           {over && (
             <div style={{ padding: "10px 14px", fontWeight: 700, textAlign: "center" }}>
               {st.result!.result} · {st.result!.reason}
@@ -838,28 +849,32 @@ export default function Play({ params }: { params?: NavState["params"] }) {
           )}
         </div>
         <div className="chat" ref={chatRef}>
+          <div className="chat-head">
+            <SevFace mood={sevMood} />
+            <b>{botName(st.elo)}</b>
+          </div>
           {chat.map((c, i) => (
             <div key={i} className={`chat-line ${c.from}`}>
-              <span className="who">{c.from === "coach" ? "Coach" : c.from === "bot" ? "Sev" : ""}</span>
+              <span className="who">{c.from === "coach" ? t("Coach") : c.from === "bot" ? "Sev" : ""}</span>
               {c.text}
             </div>
           ))}
         </div>
         <div className="controls">
-          <button className="btn icon" title="First" onClick={() => setViewIdx(0)}>
+          <button className="btn icon" title={t("First")} onClick={() => setViewIdx(0)}>
             <Icon.first />
           </button>
-          <button className="btn icon" title="Back" onClick={() => setViewIdx((v) => Math.max(0, (v ?? st.moves.length) - 1))}>
+          <button className="btn icon" title={t("Back")} onClick={() => setViewIdx((v) => Math.max(0, (v ?? st.moves.length) - 1))}>
             <Icon.prev />
           </button>
           <button
             className="btn icon"
-            title="Forward"
+            title={t("Forward")}
             onClick={() => setViewIdx((v) => (v === null || v + 1 >= st.moves.length ? null : v + 1))}
           >
             <Icon.next />
           </button>
-          <button className="btn icon" title="Live" onClick={() => setViewIdx(null)}>
+          <button className="btn icon" title={t("Live")} onClick={() => setViewIdx(null)}>
             <Icon.last />
           </button>
           <FocusButton />
@@ -868,32 +883,32 @@ export default function Play({ params }: { params?: NavState["params"] }) {
           <div className="row" style={{ flex: "none" }}>
             {prefs.takebacks && (
               <button className="btn grow" onClick={takeback} disabled={!st.moves.length}>
-                <Icon.undo /> Takeback
+                <Icon.undo /> {t("Takeback")}
               </button>
             )}
             {prefs.hints && (
               <button className="btn grow" onClick={getHint} disabled={st.chess.turn() !== st.userColor}>
-                <Icon.bulb /> Hint
+                <Icon.bulb /> {t("Hint")}
               </button>
             )}
-            <button className="btn grow" onClick={offerDraw} title="Offer draw">
-              ½ Draw
+            <button className="btn grow" onClick={offerDraw} title={t("Offer draw")}>
+              {t("½ Draw")}
             </button>
             <button className="btn grow danger" onClick={() => setConfirmResign(true)}>
-              <Icon.flag /> Resign
+              <Icon.flag /> {t("Resign")}
             </button>
           </div>
         ) : (
           <div className="col" style={{ flex: "none" }}>
             <button className="btn primary big wide" onClick={() => navigate("analysis", { gameId: st.id, review: true })}>
-              <Icon.analysis /> Game Review
+              <Icon.analysis /> {t("Game Review")}
             </button>
             <div className="row">
               <button className="btn grow" onClick={start}>
-                <Icon.refresh /> Rematch
+                <Icon.refresh /> {t("Rematch")}
               </button>
               <button className="btn grow" onClick={() => setPhase("setup")}>
-                <Icon.plus /> New game
+                <Icon.plus /> {t("New game")}
               </button>
             </div>
           </div>
@@ -922,7 +937,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
                   ? `${st.result.result} · ${st.result.reason}`
                   : shownIdx > 0
                     ? `${Math.ceil(shownIdx / 2)}${shownIdx % 2 ? "." : "..."} ${st.moves[shownIdx - 1].san}${live ? "" : " (viewing)"}`
-                    : "Start"
+                    : t("Start")
               }
             />
           ) : undefined
@@ -932,15 +947,15 @@ export default function Play({ params }: { params?: NavState["params"] }) {
         <Modal onClose={() => setShowResult(false)} width={360}>
           <div className="result-banner">
             <div className={`state-icon ${userWon ? "good" : ""}`}>{r.result === "1/2-1/2" ? <Icon.handshake /> : userWon ? <Icon.trophy /> : <Icon.flag />}</div>
-            <div className="title">{r.result === "1/2-1/2" ? "Draw" : userWon ? "You won!" : `${botName(st!.elo)} won`}</div>
-            <div className="muted">by {r.reason}</div>
+            <div className="title">{r.result === "1/2-1/2" ? t("Draw") : userWon ? t("You won!") : t("{0} won", { 0: botName(st!.elo) })}</div>
+            <div className="muted">{t("by {reason}", { reason: r.reason })}</div>
             <div className="col" style={{ width: "100%", marginTop: 14 }}>
               <button className="btn primary big wide" onClick={() => navigate("analysis", { gameId: st!.id, review: true })}>
-                <Icon.analysis /> Game Review
+                <Icon.analysis /> {t("Game Review")}
               </button>
               <div className="row">
                 <button className="btn grow" onClick={start}>
-                  Rematch
+                  {t("Rematch")}
                 </button>
                 <button
                   className="btn grow"
@@ -949,7 +964,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
                     setPhase("setup");
                   }}
                 >
-                  New bot
+                  {t("New bot")}
                 </button>
               </div>
             </div>
@@ -959,10 +974,10 @@ export default function Play({ params }: { params?: NavState["params"] }) {
       {confirmResign && (
         <Modal onClose={() => setConfirmResign(false)} width={320}>
           <div className="col" style={{ gap: 14, textAlign: "center" }}>
-            <h2>Resign this game?</h2>
+            <h2>{t("Resign this game?")}</h2>
             <div className="row">
               <button className="btn grow" onClick={() => setConfirmResign(false)}>
-                Cancel
+                {t("Cancel")}
               </button>
               <button
                 className="btn grow primary"
@@ -971,7 +986,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
                   resign();
                 }}
               >
-                Resign
+                {t("Resign")}
               </button>
             </div>
           </div>

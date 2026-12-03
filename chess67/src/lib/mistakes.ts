@@ -1,3 +1,5 @@
+import { t } from "./i18n.ts";
+import { CLS_INFO } from "./review.ts";
 // Puzzles made from your own mistakes in reviewed games.
 import { gamesStore } from "./store.ts";
 import { GameTree } from "./tree.ts";
@@ -36,7 +38,7 @@ export function mistakePuzzles(): MistakePuzzle[] {
         moves: [ucis[i - 1], m.bestUci],
         rating: 0,
         themes: [],
-        label: `vs ${opp} · move ${Math.floor(i / 2) + 1} (${m.cls})`,
+        label: t("vs {opponent} · move {move} ({cls})", { opponent: opp, move: Math.floor(i / 2) + 1, cls: t(CLS_INFO[m.cls].label).toLowerCase() }),
         played: m.san,
       });
     });

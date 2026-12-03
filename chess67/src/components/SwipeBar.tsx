@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { t } from "../lib/i18n.ts";
 
 /**
  * A strip with one tick per move: drag (or swipe) across it to scrub through the game, tap to jump.
@@ -18,8 +19,8 @@ export default function SwipeBar(props: {
 
   const idxAt = (clientX: number) => {
     const r = ref.current!.getBoundingClientRect();
-    const t = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
-    return Math.round(t * count);
+    const tt = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+    return Math.round(tt * count);
   };
   const set = (i: number) => {
     if (i !== props.index) props.onIndex(i);
@@ -32,7 +33,7 @@ export default function SwipeBar(props: {
       ref={ref}
       className="swipebar"
       role="slider"
-      aria-label="Scrub through the moves"
+      aria-label={t("Scrub through the moves")}
       aria-valuemin={0}
       aria-valuemax={count}
       aria-valuenow={Math.max(0, index)}

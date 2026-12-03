@@ -5,6 +5,7 @@ import { navigate } from "../lib/nav.ts";
 import { saveGame, settingsStore, useSettings, gamesStore, type SavedGame } from "../lib/store.ts";
 import { splitPgn, normalizePgn } from "../lib/tree.ts";
 import { toast } from "../lib/toast.ts";
+import { t } from "../lib/i18n.ts";
 
 type Source = "chess.com" | "lichess" | "file";
 
@@ -237,9 +238,9 @@ export default function Import() {
 
   return (
     <div className="page">
-      <h1>Import games</h1>
+      <h1>{t("Import games")}</h1>
       <div className="muted" style={{ marginBottom: 18 }}>
-        Pull your games from chess.com or lichess (public data, no login) and review them with Stockfish for free.
+        {t("Pull your games from chess.com or lichess (public data, no login) and review them with Stockfish for free.")}
       </div>
 
       <div className="tabs" style={{ marginBottom: 16 }}>
@@ -250,7 +251,7 @@ export default function Import() {
           lichess
         </button>
         <button className={source === "file" ? "on" : ""} onClick={() => setSource("file")}>
-          PGN file
+          {t("PGN file")}
         </button>
       </div>
 
@@ -266,20 +267,20 @@ export default function Import() {
           <input
             type="text"
             className="grow"
-            placeholder={`${source} username`}
+            placeholder={t("{0} username", { 0: source })}
             value={user}
             onChange={(e) => setUser(e.target.value)}
             autoFocus
             spellCheck={false}
           />
           <button className="btn primary" type="submit" disabled={loading || !user.trim()}>
-            {loading ? <span className="spinner" /> : <Icon.download />} Fetch games
+            {loading ? <span className="spinner" /> : <Icon.download />} {t("Fetch games")}
           </button>
         </form>
       ) : (
         <div className="row" style={{ maxWidth: 560 }}>
           <label className="btn primary">
-            <Icon.import /> Choose .pgn file
+            <Icon.import /> {t("Choose .pgn file")}
             <input
               type="file"
               accept=".pgn,.txt"
@@ -290,14 +291,13 @@ export default function Import() {
               }}
             />
           </label>
-          <span className="muted small">Or paste a PGN on the Analysis page → Load.</span>
+          <span className="muted small">{t("Or paste a PGN on the Analysis page → Load.")}</span>
         </div>
       )}
 
       {source === "chess.com" && !games.length && !error && (
         <div className="card muted" style={{ marginTop: 18, maxWidth: 560, lineHeight: 1.55 }}>
-          <b style={{ color: "var(--text)" }}>Tip:</b> you can also copy a single game from chess.com (Share → PGN → Copy) and
-          paste it in <b>Analysis → Load</b>.
+          <b style={{ color: "var(--text)" }}>{t("Tip:")}</b> {t("you can also copy a single game from chess.com (Share → PGN → Copy) and paste it in")} <b>{t("Analysis → Load")}</b>.
         </div>
       )}
 
@@ -311,14 +311,14 @@ export default function Import() {
         <div className="card" style={{ marginTop: 18, padding: 8 }}>
           <div className="row" style={{ padding: "6px 10px 10px", justifyContent: "space-between" }}>
             <span className="muted">
-              {shown.length} game{shown.length === 1 ? "" : "s"}
-              {source === "chess.com" && archiveIdx >= 0 && ` · since ${archives[archiveIdx].split("/").slice(-2).join("/")}`}
+              {t("{count, plural, one {# game} other {# games}}", { count: shown.length })}
+              {source === "chess.com" && archiveIdx >= 0 && t(" · since {0}", { 0: archives[archiveIdx].split("/").slice(-2).join("/") })}
             </span>
             {classes.length > 1 && (
               <div className="seg">
                 {["all", ...classes].map((c) => (
                   <button key={c} className={filter === c ? "on" : ""} onClick={() => setFilter(c)}>
-                    {c === "all" ? "All" : c[0].toUpperCase() + c.slice(1)}
+                    {c === "all" ? t("All") : c[0].toUpperCase() + c.slice(1)}
                   </button>
                 ))}
               </div>
@@ -333,7 +333,7 @@ export default function Import() {
                   key={g.key}
                   className="list-item game-row"
                   onClick={() => navigate("analysis", { gameId: store(g), review: true })}
-                  title="Review this game"
+                  title={t("Review this game")}
                 >
                   <span className="src-tag" title={g.timeClass}>
                     {timeClassIcon(g.timeClass)}
@@ -350,7 +350,7 @@ export default function Import() {
                   </div>
                   <div className="col" style={{ alignItems: "flex-end", gap: 3 }}>
                     {res ? (
-                      <span className={`pill ${res}`}>{res === "win" ? "Won" : res === "loss" ? "Lost" : "Draw"}</span>
+                      <span className={`pill ${res}`}>{res === "win" ? t("Won") : res === "loss" ? t("Lost") : t("Draw")}</span>
                     ) : (
                       <span className="pill">{g.result}</span>
                     )}
@@ -362,11 +362,11 @@ export default function Import() {
                       onClick={(e) => {
                         e.stopPropagation();
                         store(g);
-                        toast(opp ? `Saved game vs ${opp}` : "Saved to My games");
+                        toast(opp ? t("Saved game vs {0}", { 0: opp }) : t("Saved to My games"));
                       }}
-                      title="Save to My games"
+                      title={t("Save to My games")}
                     >
-                      Save
+                      {t("Save")}
                     </button>
                     <button
                       className="btn primary"
@@ -375,7 +375,7 @@ export default function Import() {
                         navigate("analysis", { gameId: store(g), review: true });
                       }}
                     >
-                      Review
+                      {t("Review")}
                     </button>
                   </div>
                 </div>
@@ -385,7 +385,7 @@ export default function Import() {
           {source === "chess.com" && archiveIdx > 0 && (
             <div style={{ padding: 10, textAlign: "center" }}>
               <button className="btn" onClick={loadOlder} disabled={loading}>
-                {loading ? <span className="spinner" /> : null} Load older games
+                {loading ? <span className="spinner" /> : null} {t("Load older games")}
               </button>
             </div>
           )}

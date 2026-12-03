@@ -1,3 +1,4 @@
+import { t } from "./i18n.ts";
 // Settings > Data: move progress between the website, phones, PCs and the apps.
 // Everything the app stores lives in localStorage under "c67:" keys, so a backup is just those keys.
 
@@ -35,15 +36,15 @@ export function parseBackup(text: string): Backup {
   try {
     b = JSON.parse(text.trim());
   } catch {
-    throw new Error("That isn't a Chess 67 backup file.");
+    throw new Error(t("That isn't a Chess 67 backup file."));
   }
-  if (!b || b.app !== "chess67" || !b.data || typeof b.data !== "object") throw new Error("That isn't a Chess 67 backup file.");
+  if (!b || b.app !== "chess67" || !b.data || typeof b.data !== "object") throw new Error(t("That isn't a Chess 67 backup file."));
   for (const [k, v] of Object.entries(b.data)) {
-    if (typeof v !== "string") throw new Error(`The backup is damaged (${k}).`);
+    if (typeof v !== "string") throw new Error(t("The backup is damaged ({key}).", { key: k }));
     try {
       JSON.parse(v);
     } catch {
-      throw new Error(`The backup is damaged (${k}).`);
+      throw new Error(t("The backup is damaged ({key}).", { key: k }));
     }
   }
   return b as Backup;

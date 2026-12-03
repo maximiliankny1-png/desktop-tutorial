@@ -26,6 +26,9 @@
 /engine/*.wasm
   Content-Type: application/wasm
 
+/engine/sf19/manifest.json
+  Cache-Control: no-cache
+
 /engine/*
   Cache-Control: public, max-age=604800
 

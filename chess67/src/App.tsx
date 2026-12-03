@@ -19,6 +19,9 @@ import { subscribeToast } from "./lib/toast.ts";
 import { subscribeXp } from "./lib/progress.ts";
 import { APP_VERSION } from "./lib/platform.ts";
 import InstallHint from "./components/InstallHint.tsx";
+import { playStore } from "./lib/store.ts";
+import { dailyStreak } from "./lib/progress.ts";
+import { t } from "./lib/i18n.ts";
 
 export interface NavEntry {
   page: Page;
@@ -29,35 +32,54 @@ export interface NavEntry {
 }
 
 export const NAV: NavEntry[] = [
-  { page: "home", label: "Home", icon: Icon.home, sec: "var(--c-home)" },
-  { page: "courses", label: "Courses", icon: Icon.book, sec: "var(--c-courses)" },
-  { page: "puzzles", label: "Puzzles", icon: Icon.puzzle, sec: "var(--c-puzzles)" },
-  { page: "play", label: "Play", icon: Icon.play, sec: "var(--c-play)" },
-  { page: "learn", label: "Openings", icon: Icon.target, sec: "var(--c-openings)" },
-  { page: "coords", label: "Board vision", icon: Icon.grid, sec: "var(--c-import)" },
-  { page: "analysis", label: "Analysis", icon: Icon.analysis, sec: "var(--c-analysis)" },
-  { page: "import", label: "Import games", icon: Icon.import, sec: "var(--c-import)" },
-  { page: "library", label: "My games", icon: Icon.library, sec: "var(--c-library)" },
-  { page: "achievements", label: "Achievements", icon: Icon.trophy, sec: "var(--c-courses)" },
-  { page: "settings", label: "Settings", icon: Icon.settings, sec: "var(--c-settings)" },
+  { page: "home", label: t("Home"), icon: Icon.home, sec: "var(--c-home)" },
+  { page: "courses", label: t("Courses"), icon: Icon.book, sec: "var(--c-courses)" },
+  { page: "puzzles", label: t("Puzzles"), icon: Icon.puzzle, sec: "var(--c-puzzles)" },
+  { page: "play", label: t("Play Sev"), icon: Icon.play, sec: "var(--c-play)" },
+  { page: "learn", label: t("Openings"), icon: Icon.target, sec: "var(--c-openings)" },
+  { page: "coords", label: t("Board vision"), icon: Icon.grid, sec: "var(--c-import)" },
+  { page: "analysis", label: t("Game review"), icon: Icon.analysis, sec: "var(--c-analysis)" },
+  { page: "import", label: t("Import games"), icon: Icon.import, sec: "var(--c-import)" },
+  { page: "library", label: t("My games"), icon: Icon.library, sec: "var(--c-library)" },
+  { page: "achievements", label: t("Achievements"), icon: Icon.trophy, sec: "var(--c-courses)" },
+  { page: "settings", label: t("Settings"), icon: Icon.settings, sec: "var(--c-settings)" },
 ];
 
-const TABS: Page[] = ["home", "courses", "puzzles", "play", "analysis"];
+const TABS: Page[] = ["home", "play", "courses", "puzzles", "analysis"];
 const MORE: Page[] = ["learn", "coords", "import", "library", "achievements", "settings"];
+/** desktop sidebar: these first, the rest behind "More" */
+const SIDE: Page[] = ["home", "play", "courses", "puzzles", "learn", "analysis"];
+const SIDE_MORE: Page[] = ["coords", "import", "library", "achievements", "settings"];
+const TAB_LABEL: Partial<Record<Page, string>> = { home: t("Home"), play: t("Play"), courses: t("Learn"), puzzles: t("Puzzles"), analysis: t("Review") };
+
+/** Chapel's small rose window beside the app name */
+function Rose() {
+  return (
+    <svg className="rose" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+      <circle cx="12" cy="12" r="10" />
+      <circle cx="12" cy="12" r="3" />
+      {[0, 45, 90, 135].map((a) => (
+        <path key={a} d="M12 2v20" transform={`rotate(${a} 12 12)`} />
+      ))}
+    </svg>
+  );
+}
 
 export default function App() {
   const nav = useNav();
   const mobile = useIsMobile();
   const [toast, setToast] = useState<string | null>(null);
   const [more, setMore] = useState(false);
+  const [sideMore, setSideMore] = useState(false);
+  const play = playStore.use();
 
   useEffect(() => {
     void loadOpenings();
-    let t: number | undefined;
+    let tt: number | undefined;
     const show = (msg: string) => {
       setToast(msg);
-      clearTimeout(t);
-      t = window.setTimeout(() => setToast(null), 2400);
+      clearTimeout(tt);
+      tt = window.setTimeout(() => setToast(null), 2400);
     };
     const a = subscribeToast(show);
     const b = subscribeXp(show);
@@ -121,30 +143,47 @@ export default function App() {
     <div className="app" style={{ "--sec": current?.sec ?? "var(--accent)" } as React.CSSProperties}>
       <nav className="sidebar">
         <div className="logo">
+          <Rose />
           <img src="/favicon.svg" alt="" />
           <span>
             Chess <b>67</b>
           </span>
         </div>
-        {NAV.map((n) => (
-          <button
-            key={n.page}
-            className={`nav-item ${current === n ? "active" : ""}`}
-            style={{ "--sec": n.sec } as React.CSSProperties}
-            onClick={() => navigate(n.page)}
-          >
-            <n.icon />
-            {n.label}
-          </button>
-        ))}
+        {[...SIDE, "more" as const, ...(sideMore || SIDE_MORE.includes(nav.page) ? SIDE_MORE : [])].map((p) => {
+          if (p === "more")
+            return (
+              <button key="more" className="nav-item" aria-expanded={sideMore || SIDE_MORE.includes(nav.page)} onClick={() => setSideMore((m) => !m)}>
+                <Icon.more />
+                {t("More")}
+              </button>
+            );
+          const n = NAV.find((x) => x.page === p)!;
+          return (
+            <button
+              key={n.page}
+              className={`nav-item ${current === n ? "active" : ""} ${SIDE_MORE.includes(p) ? "sub" : ""}`}
+              style={{ "--sec": n.sec } as React.CSSProperties}
+              onClick={() => navigate(n.page)}
+            >
+              <n.icon />
+              {n.label}
+            </button>
+          );
+        })}
         <div className="spacer" />
-        <div className="version">v{APP_VERSION} · Stockfish 18 · Maia</div>
+        <div className="nav-me">
+          <b>{play.rating ?? 1000}</b>
+          <span>
+            {t("Your rating")}{dailyStreak() ? t(" · {count, plural, one {#-day streak} other {#-day streak}}", { count: dailyStreak() }) : ""}
+          </span>
+        </div>
+        <div className="version">{t("v{APP_VERSION} · Stockfish 19 · Maia", { APP_VERSION })}</div>
       </nav>
       <main className="main">{content}</main>
       {mobile && more && (
         <>
           <div className="sheet-back" onClick={() => setMore(false)} />
-          <div className="sheet" role="dialog" aria-label="More">
+          <div className="sheet" role="dialog" aria-label={t("More")}>
             <div className="grab" />
             {MORE.map((p) => {
               const n = NAV.find((x) => x.page === p)!;
@@ -168,7 +207,7 @@ export default function App() {
             return (
               <button key={p} className={on ? "on" : ""} style={{ "--sec": n.sec } as React.CSSProperties} onClick={() => navigate(p)}>
                 <n.icon />
-                <span>{p === "analysis" ? "Analyse" : n.label}</span>
+                <span>{TAB_LABEL[p] ?? n.label}</span>
               </button>
             );
           })}
@@ -179,7 +218,7 @@ export default function App() {
             aria-expanded={more}
           >
             <Icon.more />
-            <span>More</span>
+            <span>{t("More")}</span>
           </button>
         </nav>
       )}

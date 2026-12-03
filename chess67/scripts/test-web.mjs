@@ -9,6 +9,11 @@
 // v1.4: focus mode (board fills the screen, Esc / exit button leaves), a queue of 3 premoves vs Sev (numbered red
 // squares, played one per reply, cleared by tapping an empty square), Game Review navigation visible under the board
 // on phones without scrolling (swipe bar works), and Home music that plays only on Home.
+// v1.5: every page in all five themes (Oxford Blue, Reading Room, Chapel, Exam Schools, Club Room) with the overlap
+// check and a contrast check (body text and accent buttons >= 4.5:1), the interface in German, Finnish and Arabic
+// (right-to-left, board and moves stay left-to-right), Sev's faces (four moods, 150 ms crossfade, never on the board),
+// Coach Ellis's speech bubble in Game Review (desktop: right panel above the moves; phone: under the move bar), and the
+// full-NNUE Stockfish 19 used for reviews on the web, also offline after the first download.
 // Screenshots: scripts/../web-test-shots/ (or TEST_SHOTS=dir).
 import { preview } from "vite";
 import { chromium, webkit, devices } from "playwright-core";
@@ -36,6 +41,8 @@ const check = (ok, msg) => {
   if (!ok) failed++;
 };
 
+const THEMES = ["oxford", "reading", "chapel", "exam", "club"];
+const LANGS = (process.env.TEST_LANGS ?? "de,fi,ar").split(",").filter(Boolean);
 const PAGES = ["home", "courses", "puzzles", "play", "learn", "coords", "analysis", "editor", "import", "library", "achievements", "settings"];
 const LEGAL = '[White "Legal"]\n[Black "Saint Brie"]\n[Result "1-0"]\n\n1. e4 e5 2. Nf3 d6 3. Bc4 Bg4 4. Nc3 g6 5. Nxe5 Bxd1 6. Bxf7+ Ke7 7. Nd5# 1-0';
 const IPHONE_INSETS = { top: 47, bottom: 34, left: 0, right: 0 };
@@ -47,21 +54,21 @@ const DEVICES = [
   { name: "iphone14", engine: webkit, opts: { ...devices["iPhone 14"], viewport: { width: 390, height: 844 } }, insets: IPHONE_INSETS },
 ].filter((d) => !only || only.includes(d.name));
 
-async function newContext(browser, dev, theme, { hintSeen = true } = {}) {
+async function newContext(browser, dev, theme, { hintSeen = true, lang = "en" } = {}) {
   const ctx = await browser.newContext({ ...dev.opts, acceptDownloads: true });
   await ctx.addInitScript(
-    ({ theme, hintSeen }) => {
+    ({ theme, hintSeen, lang }) => {
       if (sessionStorage.getItem("c67test")) return; // only seed on the first load of this tab
       sessionStorage.setItem("c67test", "1");
       const s = JSON.parse(localStorage.getItem("c67:settings") || "{}");
-      Object.assign(s, { appTheme: theme, themeChosen: true, botSpeed: "instant", reviewDepth: 8 });
+      Object.assign(s, { uiTheme: theme, themeMatchDevice: false, uiMigrated15: true, language: lang, botSpeed: "instant", reviewDepth: 8 });
       localStorage.setItem("c67:settings", JSON.stringify(s));
       const p = JSON.parse(localStorage.getItem("c67:play") || "{}");
       Object.assign(p, { color: "w", time: "none", elo: 1100 });
       localStorage.setItem("c67:play", JSON.stringify(p));
       if (hintSeen) localStorage.setItem("c67:installHintSeen", "true");
     },
-    { theme, hintSeen },
+    { theme, hintSeen, lang },
   );
   return ctx;
 }
@@ -87,7 +94,11 @@ async function open(page, dev) {
   await fakeInsets(page, dev.insets);
 }
 
-const go = (page, p, params) => page.evaluate(([p, params]) => window.__c67.navigate(p, params), [p, params]);
+// the app starts after its language file loads, so wait for its test hook first
+const go = async (page, p, params) => {
+  await page.waitForFunction(() => window.__c67?.navigate, null, { timeout: 20000 });
+  return page.evaluate(([p, params]) => window.__c67.navigate(p, params), [p, params]);
+};
 
 /** Layout problems on the current page: things under the tab bar / status bar, overlapping buttons, sideways scroll. */
 async function layoutIssues(page) {
@@ -267,6 +278,8 @@ async function premoveQueue(page, dev) {
   await page.evaluate(() => (window.__c67botDelay = 6000));
   await move(page, dev, "e2e4");
   await page.waitForTimeout(250);
+  const thinking = await page.evaluate(() => [...document.querySelectorAll(".face[data-mood]")].find((e) => /^Sev/.test(e.getAttribute("aria-label") || ""))?.dataset.mood);
+  check(thinking === "thinking", `${dev.name}: Sev's face shows "thinking" while Sev thinks (${thinking})`);
   for (const u of ["d2d4", "g1f3", "f1c4"]) {
     await move(page, dev, u);
     await page.waitForTimeout(200);
@@ -336,12 +349,12 @@ async function reviewNav(page, dev) {
   });
   check(!!nav && nav.bottom <= nav.limit + 1 && nav.top >= nav.boardBottom - 1, `${dev.name}: review navigation under the board without scrolling${nav ? ` (nav ${Math.round(nav.top)}-${Math.round(nav.bottom)}, tab bar at ${Math.round(nav.limit)})` : " (missing)"}`);
   if (!nav) return;
-  // step forward with the arrow: the current move and its classification show
-  await page.locator(".review-nav button[aria-label='Start']").click();
+  // step forward with the arrow: the current move shows in the bar, Coach Ellis explains it below
+  for (let i = 0; i < 16; i++) await page.locator(".review-nav button[aria-label='Previous move']").click();
   for (let i = 0; i < 5; i++) await page.locator(".review-nav button[aria-label='Next move']").click();
   await page.waitForTimeout(300);
-  const now = await page.evaluate(() => ({ move: document.querySelector(".review-nav .nav-move")?.textContent, cls: document.querySelector(".review-nav .nav-cls")?.textContent }));
-  check(now.move === "3. Bc4" && !!now.cls, `${dev.name}: review nav shows the current move and its classification (${now.move} · ${now.cls})`);
+  const now = await page.evaluate(() => ({ move: document.querySelector(".review-nav .nav-strip .cur")?.textContent, cls: document.querySelector(".coach")?.dataset.cls }));
+  check(now.move === "3. Bc4" && !!now.cls, `${dev.name}: review move bar shows the current move, the coach its classification (${now.move} · ${now.cls})`);
   // the swipe bar scrubs through the game
   const box = await page.locator(".swipebar").boundingBox();
   await page.mouse.move(box.x + 4, box.y + box.height / 2);
@@ -350,7 +363,7 @@ async function reviewNav(page, dev) {
   await page.mouse.move(box.x + box.width - 2, box.y + box.height / 2, { steps: 6 });
   await page.mouse.up();
   await page.waitForTimeout(300);
-  const end = await page.evaluate(() => document.querySelector(".review-nav .nav-move")?.textContent);
+  const end = await page.evaluate(() => document.querySelector(".review-nav .nav-strip .cur")?.textContent);
   check(end === "7. Nd5#", `${dev.name}: swipe bar scrubs to the last move (${end})`);
   await page.screenshot({ path: join(shots, `${dev.name}-review-nav.png`) });
 }
@@ -371,7 +384,7 @@ async function musicOnlyHome(page, dev) {
   await go(page, "home");
   await page.waitForTimeout(300);
   // a tap on a plain heading (the next-lesson card itself would open Courses, which rightly stops the music)
-  await page.locator(".home .card h2").first().click();
+  await page.locator(".home-hello h1").first().click();
   const playing = await page.waitForFunction(() => window.__c67.musicState().playing && window.__c67.musicState().gain > 0.01, null, { timeout: 20000 }).then(() => true, () => false);
   const st = await page.evaluate(() => window.__c67.musicState());
   check(playing, `${dev.name}: music plays on Home after a tap (${st.track}, gain ${st.gain.toFixed(2)})`);
@@ -396,17 +409,153 @@ async function musicOnlyHome(page, dev) {
   if (await page.evaluate(() => window.__c67.musicState().enabled)) await sw.click();
 }
 
+/** WCAG contrast of the theme's text and accent-button colours, read from the live CSS */
+async function contrast(page) {
+  return page.evaluate(() => {
+    const rgb = (c) => {
+      const d = document.createElement("div");
+      d.style.color = c;
+      document.body.appendChild(d);
+      const m = getComputedStyle(d).color.match(/[\d.]+/g).map(Number);
+      d.remove();
+      return m;
+    };
+    const lum = ([r, g, b]) => {
+      const f = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+    };
+    const ratio = (a, b) => {
+      const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((p, q) => q - p);
+      return (x + 0.05) / (y + 0.05);
+    };
+    const v = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    const out = {
+      "text/bg": ratio(v("--text"), v("--bg")),
+      "text/surface": ratio(v("--text"), v("--surface")),
+      "muted/bg": ratio(v("--muted"), v("--bg")),
+      "muted/surface": ratio(v("--muted"), v("--surface")),
+      "accent-ink/accent": ratio(v("--accent-ink"), v("--accent")),
+    };
+    const btn = document.querySelector(".btn.primary");
+    if (btn) {
+      const cs = getComputedStyle(btn);
+      out["primary button"] = ratio(cs.color, cs.backgroundColor);
+    }
+    return out;
+  });
+}
+
+/** v1.5 Sev: four moods layered in one face (150 ms crossfade), on the player bar / chat, never on the board */
+async function sevFaces(page, dev) {
+  const f = await page.evaluate(() => {
+    const faces = [...document.querySelectorAll(".face[data-mood]")];
+    const sev = faces.filter((e) => /^Sev/.test(e.getAttribute("aria-label") || ""));
+    const board = document.querySelector(".board-cg")?.getBoundingClientRect();
+    const onBoard = sev.some((e) => {
+      if (e.closest(".board-outer, .board-cg")) return true;
+      const r = e.getBoundingClientRect();
+      return board && r.width > 0 && r.left < board.right - 2 && r.right > board.left + 2 && r.top < board.bottom - 2 && r.bottom > board.top + 2;
+    });
+    const svg = sev[0]?.querySelector("svg");
+    return {
+      n: sev.length,
+      moods: sev[0] ? sev[0].querySelectorAll("svg").length : 0,
+      mood: sev[0]?.dataset.mood,
+      fade: svg ? getComputedStyle(svg).transitionDuration : "",
+      onBoard,
+    };
+  });
+  check(f.n >= 1 && f.moods === 4 && /0\.15s|150ms/.test(f.fade) && !f.onBoard, `${dev.name}: Sev's face (${f.n} shown, ${f.moods} moods, fade ${f.fade}, now ${f.mood}, on the board: ${f.onBoard})`);
+  return f.mood;
+}
+
+/** v1.5 Coach Ellis: a speech bubble per move in Game Review; desktop: right panel above the move list, phone: under the move bar */
+async function coachBubble(page, dev) {
+  const c = await page.evaluate(() => {
+    const el = document.querySelector(".coach");
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    const b = document.querySelector(".board-cg").getBoundingClientRect();
+    const overBoard = r.left < b.right - 2 && r.right > b.left + 2 && r.top < b.bottom - 2 && r.bottom > b.top + 2;
+    const panel = el.closest(".side-panel, .board-aside");
+    const moves = document.querySelector(".side-panel .moves, .side-panel .move-tree, .side-panel .tree");
+    const nav = document.querySelector(".review-nav");
+    return {
+      overBoard,
+      inPanel: !!panel,
+      aboveMoves: moves ? r.bottom <= moves.getBoundingClientRect().top + 1 : null,
+      underNav: nav && getComputedStyle(nav).display !== "none" ? r.top >= nav.getBoundingClientRect().bottom - 1 : null,
+      cls: el.dataset.cls,
+      mood: el.querySelector(".face")?.dataset.mood,
+      text: el.querySelector(".coach-bubble")?.innerText?.replace(/\s+/g, " ").trim() ?? "",
+      title: el.querySelector(".coach-title")?.textContent?.trim() ?? "",
+    };
+  });
+  if (!c) return check(false, `${dev.name}: Coach Ellis bubble shown in Game Review`);
+  const want = { brilliant: "pleased", great: "pleased", best: "pleased", excellent: "neutral", good: "neutral", book: "neutral", inaccuracy: "concerned", mistake: "concerned", miss: "concerned", blunder: "facepalm" }[c.cls];
+  const placed = dev.name === "desktop" ? c.inPanel && c.aboveMoves !== false : c.underNav !== false && !c.inPanel;
+  check(
+    !c.overBoard && placed && c.text.length > 20 && (!want || c.mood === want),
+    `${dev.name}: Coach Ellis bubble (${c.cls} -> ${c.mood}, ${dev.name === "desktop" ? "right panel" : "under the move bar"}, "${c.text.slice(0, 60)}...")`,
+  );
+}
+
+/** v1.5 languages: German, Finnish and Arabic (right to left) on Home, Play, Puzzles, Review and Settings */
+async function languages(browser, dev) {
+  for (const lang of LANGS) {
+    const ctx = await newContext(browser, dev, "oxford", { lang });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on("pageerror", (e) => !/ResizeObserver loop/.test(e.message) && errors.push(e.message));
+    await open(page, dev);
+    const doc = await page.evaluate(() => ({ lang: document.documentElement.lang, dir: document.documentElement.dir }));
+    const rtl = lang === "ar";
+    check(doc.lang === lang && doc.dir === (rtl ? "rtl" : "ltr"), `${dev.name} ${lang}: <html lang="${doc.lang}" dir="${doc.dir}">`);
+    for (const p of ["home", "play", "puzzles", "settings"]) {
+      await go(page, p);
+      await page.waitForTimeout(p === "home" || p === "puzzles" ? 1500 : 800);
+      await page.screenshot({ path: join(shots, `${dev.name}-${lang}-${p}.png`) });
+      const issues = await layoutIssues(page);
+      check(issues.length === 0, `${dev.name} ${lang} ${p}: layout${issues.length ? " -> " + issues.join("; ") : ""}`);
+    }
+    // translated, not English: the Settings heading and the nav labels
+    const words = await page.evaluate(() => ({ h1: document.querySelector("h1")?.textContent?.trim(), nav: [...document.querySelectorAll(".sidebar .nav-item, .bottom-nav button, .bottom-nav a")].map((e) => e.textContent.trim()).filter(Boolean).slice(0, 5) }));
+    check(words.h1 && words.h1 !== "Settings" && !words.nav.includes("Play"), `${dev.name} ${lang}: interface translated (${words.h1}; ${words.nav.join(", ")})`);
+    // the board, moves and notation stay left to right
+    await go(page, "analysis", { pgn: LEGAL });
+    await page.waitForTimeout(1200);
+    const ltr = await page.evaluate(() => {
+      const d = (s) => { const e = document.querySelector(s); return e ? getComputedStyle(e).direction : "none"; };
+      const files = [...document.querySelectorAll(".board-cg coords.files coord")].map((c) => c.getBoundingClientRect().left);
+      return { board: d(".board-cg"), moves: d(".moves, .move-tree, .tree"), filesLtr: files.length < 2 || files[0] < files[files.length - 1] };
+    });
+    check(ltr.board === "ltr" && ltr.moves !== "rtl" && ltr.filesLtr, `${dev.name} ${lang}: board and moves stay left to right (board ${ltr.board}, moves ${ltr.moves})`);
+    await page.screenshot({ path: join(shots, `${dev.name}-${lang}-analysis.png`) });
+    check(errors.length === 0, `${dev.name} ${lang}: no page errors${errors.length ? " -> " + errors.slice(0, 3).join(" | ") : ""}`);
+    await ctx.close();
+  }
+}
+
 async function runDevice(dev) {
   const browser = await dev.engine.launch(dev.engine === chromium ? { channel: "chrome" } : {});
   console.log(`\n== ${dev.name} ==`);
 
-  // ---- every page, light + dark
-  for (const theme of ["light", "dark"]) {
+  // ---- every page, all five themes
+  for (const theme of THEMES) {
     const ctx = await newContext(browser, dev, theme);
     const page = await ctx.newPage();
     const errors = [];
     page.on("pageerror", (e) => !/ResizeObserver loop/.test(e.message) && errors.push(e.message));
     await open(page, dev);
+    const ui = await page.evaluate(() => document.documentElement.dataset.ui);
+    check(ui === theme, `${dev.name} ${theme}: theme applied (data-ui ${ui})`);
+    if (dev.name === "desktop") {
+      await go(page, "settings");
+      await page.waitForTimeout(500);
+      const cr = await contrast(page);
+      const low = Object.entries(cr).filter(([, v]) => v < 4.5);
+      check(low.length === 0, `${theme}: contrast >= 4.5 (${Object.entries(cr).map(([k, v]) => `${k} ${v.toFixed(2)}`).join(", ")})`);
+    }
     for (const p of PAGES) {
       await go(page, p);
       await page.waitForTimeout(p === "home" || p === "courses" || p === "puzzles" ? 1500 : 800);
@@ -418,8 +567,11 @@ async function runDevice(dev) {
     await ctx.close();
   }
 
-  // ---- features (light theme)
-  const ctx = await newContext(browser, dev, "light");
+  // ---- interface languages
+  await languages(browser, dev);
+
+  // ---- features (Oxford Blue)
+  const ctx = await newContext(browser, dev, "oxford");
   const page = await ctx.newPage();
   const errors = [];
   page.on("pageerror", (e) => !/ResizeObserver loop/.test(e.message) && errors.push(e.message));
@@ -437,6 +589,7 @@ async function runDevice(dev) {
 
   await playVsSev(page, dev, dev.name);
   await page.screenshot({ path: join(shots, `${dev.name}-game.png`) });
+  await sevFaces(page, dev);
   await focusMode(page, dev);
   await premoveQueue(page, dev);
   await musicOnlyHome(page, dev);
@@ -451,6 +604,9 @@ async function runDevice(dev) {
   check(!rv.error && rv.w > 0, `${dev.name}: Game Review finished (${rv.error ?? `accuracy W ${rv.w?.toFixed(1)} / B ${rv.b?.toFixed(1)}`})`);
   await page.waitForTimeout(800);
   await page.screenshot({ path: join(shots, `${dev.name}-review.png`) });
+  const eng = await page.evaluate(() => window.__c67.engineState());
+  check(eng.use.full + eng.use.native >= 1 && (eng.use.native > 0 || eng.download.done), `${dev.name}: Game Review used Stockfish 19 with the full network (full ${eng.use.full}, native ${eng.use.native}, lite ${eng.use.lite}, ${(eng.download.total / 1e6).toFixed(0)} MB)`);
+  await coachBubble(page, dev);
   if (dev.name !== "desktop") await reviewNav(page, dev);
 
   // lesson video (YouTube embed)
@@ -484,7 +640,7 @@ async function runDevice(dev) {
       await page.waitForTimeout(300);
       const u = puzzle.moves[i];
       await move(page, dev, sqT(u.slice(0, 2)) + sqT(u.slice(2, 4)));
-      if (u.length > 4) await page.locator(".promo piece, .promotion piece, [class*=promo] piece").first().click().catch(() => {});
+      if (u.length > 4) await page.locator("promotion square, .promo piece, .promotion piece").first().click().catch(() => {});
       await page.waitForTimeout(700);
       status = await page.evaluate(() => window.__c67puzzleStatus);
       if (status === "wrong" || status === "failed") break;
@@ -563,13 +719,23 @@ async function runDevice(dev) {
       await fakeInsets(page, dev.insets).catch(() => {});
       const files = up
         ? await page.evaluate(async () => {
-            const urls = ["/engine/stockfish-18-lite-single.wasm", "/maia/maia-1100.bin", "/sounds/2_crisp_tock/move1.mp3", "/puzzles/puzzles.txt", "/courses.json"];
+            const urls = ["/engine/stockfish-19-lite-single.wasm", "/maia/maia-1100.bin", "/sounds/2_crisp_tock/move1.mp3", "/puzzles/puzzles.txt", "/courses.json", "/engine/sf19/manifest.json"];
+            const m = await fetch("/engine/sf19/manifest.json").then((x) => x.json()).catch(() => null);
+            if (m) urls.push(...m.parts.map((p) => "/engine/sf19/" + p));
             const r = await Promise.all(urls.map((u) => fetch(u).then((x) => x.ok, () => false)));
             return urls.filter((_, i) => !r[i]);
           })
         : ["app"];
       check(up && files.length === 0, `${dev.name}: offline reload works${files.length ? " -> missing " + files.join(", ") : ""}`);
-      if (up) await playVsSev(page, dev, `${dev.name} offline`);
+      if (up) {
+        // a review offline: the full network comes from the service worker's engine cache
+        await page.evaluate(() => (window.__c67review = undefined));
+        await go(page, "analysis", { pgn: LEGAL, review: true });
+        const done = await page.waitForFunction(() => window.__c67review, null, { timeout: 300000 }).then(() => true, () => false);
+        const e2 = await page.evaluate(() => window.__c67.engineState());
+        check(done && e2.use.full + e2.use.native >= 1 && e2.use.lite === 0, `${dev.name}: offline Game Review with the full network (full ${e2.use.full}, lite ${e2.use.lite})`);
+        await playVsSev(page, dev, `${dev.name} offline`);
+      }
       await ctx.setOffline(false);
     }
   }
@@ -578,7 +744,7 @@ async function runDevice(dev) {
 
   // iPhone: the "Add to Home Screen" hint shows once in Safari, then never again
   if (dev.name === "iphone14") {
-    const c2 = await newContext(browser, { ...dev, opts: devices["iPhone 14"] }, "light", { hintSeen: false });
+    const c2 = await newContext(browser, { ...dev, opts: devices["iPhone 14"] }, "oxford", { hintSeen: false });
     const p2 = await c2.newPage();
     await p2.goto(base + "/", { waitUntil: "load" });
     const shown = await p2.waitForSelector(".install-hint", { timeout: 8000 }).then(() => true, () => false);

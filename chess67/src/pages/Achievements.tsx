@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Icon } from "../components/icons.tsx";
-import { ACH_CATEGORIES, ACHIEVEMENTS, checkAchievements, levelInfo, levelTitle, progressStore, type AchCategory } from "../lib/progress.ts";
+import { ACH_CATEGORIES, ACH_CATEGORY_LABEL, ACHIEVEMENTS, checkAchievements, levelInfo, levelTitle, progressStore, type AchCategory } from "../lib/progress.ts";
 import { loadCourses } from "../lib/courses.ts";
+import { t } from "../lib/i18n.ts";
 
 export const CAT_ICON: Record<AchCategory, () => JSX.Element> = {
   Learning: Icon.book,
@@ -22,7 +23,7 @@ export default function Achievements() {
     // courses load async; re-render once they're in so course-based progress bars are right
     void loadCourses().then(() => {
       checkAchievements();
-      setTick((t) => t + 1);
+      setTick((tt) => tt + 1);
     });
   }, []);
   const lv = levelInfo(p.xp);
@@ -33,9 +34,9 @@ export default function Achievements() {
     <div className="page" style={{ maxWidth: 1100 }}>
       <div className="page-head">
         <div className="grow">
-          <h1>Achievements</h1>
+          <h1>{t("Achievements")}</h1>
           <div className="muted">
-            {got} of {ACHIEVEMENTS.length} unlocked. Earn XP from puzzles, lessons, games, reviews and openings.
+            {t("{got} of {length} unlocked. Earn XP from puzzles, lessons, games, reviews and openings.", { got, length: ACHIEVEMENTS.length })}
           </div>
         </div>
       </div>
@@ -44,20 +45,20 @@ export default function Achievements() {
         <div className="col grow" style={{ gap: 6 }}>
           <div className="row">
             <b className="grow">
-              Level {lv.level} · {levelTitle(lv.level)}
+              {t("Level {level} · {levelTitle}", { level: lv.level, levelTitle: levelTitle(lv.level) })}
             </b>
-            <span className="muted small tnum">{p.xp} XP total</span>
+            <span className="muted small tnum">{t("{xp} XP total", { xp: p.xp })}</span>
           </div>
           <div className="xp-bar">
             <div style={{ width: `${lv.pct * 100}%` }} />
           </div>
           <span className="faint small tnum">
-            {lv.need - lv.into} XP to level {lv.level + 1}
+            {t("{n} XP to level {n2}", { n: lv.need - lv.into, n2: lv.level + 1 })}
           </span>
         </div>
       </div>
 
-      <div className="chip-row" role="tablist" aria-label="Category">
+      <div className="chip-row" role="tablist" aria-label={t("Category")}>
         {(["All", ...ACH_CATEGORIES] as const).map((c) => (
           <button key={c} role="tab" aria-selected={cat === c} className={`chip ${cat === c ? "on" : ""}`} onClick={() => setCat(c)}>
             {c}
@@ -72,16 +73,16 @@ export default function Achievements() {
         return (
           <section key={c} className="ach-section">
             <div className="section-title">
-              <h2>{c}</h2>
+              <h2>{t(ACH_CATEGORY_LABEL[c])}</h2>
               <span className="faint small tnum">
                 {done} / {list.length}
               </span>
             </div>
             <div className="ach-grid">
               {list.map((a) => {
-                const t = p.unlocked[a.id];
+                const tt = p.unlocked[a.id];
                 let pr: [number, number] | null = null;
-                if (!t && a.progress) {
+                if (!tt && a.progress) {
                   try {
                     pr = a.progress();
                   } catch {
@@ -89,16 +90,16 @@ export default function Achievements() {
                   }
                 }
                 return (
-                  <div key={a.id} className={`ach ${t ? "on" : ""}`}>
+                  <div key={a.id} className={`ach ${tt ? "on" : ""}`}>
                     <span className="ach-icon" aria-hidden>
                       <CatIcon />
                     </span>
                     <div className="col grow" style={{ gap: 2, minWidth: 0 }}>
                       <b>{a.title}</b>
                       <span className="muted small">{a.desc}</span>
-                      {t && <span className="faint small">Unlocked {new Date(t).toLocaleDateString()}</span>}
+                      {tt && <span className="faint small">{t("Unlocked {n}", { n: new Date(tt).toLocaleDateString() })}</span>}
                       {pr && pr[0] > 0 && (
-                        <div className="ach-progress" aria-label={`${pr[0]} of ${pr[1]}`}>
+                        <div className="ach-progress" aria-label={t("{0} of {1}", { 0: pr[0], 1: pr[1] })}>
                           <div className="bar">
                             <div style={{ width: `${(pr[0] / pr[1]) * 100}%` }} />
                           </div>

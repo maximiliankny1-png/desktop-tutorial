@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { isIOSSafari, isStandalone, isWeb } from "../lib/platform.ts";
 import { load, save } from "../lib/store.ts";
 import { Icon } from "./icons.tsx";
+import { t } from "../lib/i18n.ts";
 
 /** iOS share glyph (box with an arrow up), drawn to match Safari's button */
 const ShareGlyph = () => (
@@ -21,23 +22,23 @@ export default function InstallHint() {
   const [show, setShow] = useState(false);
   useEffect(() => {
     if (!isWeb || !isIOSSafari || isStandalone() || load(KEY, false)) return;
-    const t = setTimeout(() => {
+    const tt = setTimeout(() => {
       setShow(true);
       save(KEY, true);
     }, 3000);
-    return () => clearTimeout(t);
+    return () => clearTimeout(tt);
   }, []);
   if (!show) return null;
   return (
     <div className="install-hint" role="status">
       <img src="/icons/apple-touch-icon.png" alt="" />
       <div className="grow">
-        <b>Install Chess 67</b>
+        <b>{t("Install Chess 67")}</b>
         <div>
-          Tap <ShareGlyph /> <b>Share</b>, then <b>Add to Home Screen</b>.
+          {t("Tap")} <ShareGlyph /> <b>{t("Share")}</b>{t(", then")} <b>{t("Add to Home Screen")}</b>.
         </div>
       </div>
-      <button className="btn icon ghost" aria-label="Dismiss" onClick={() => setShow(false)}>
+      <button className="btn icon ghost" aria-label={t("Dismiss")} onClick={() => setShow(false)}>
         <Icon.x />
       </button>
     </div>

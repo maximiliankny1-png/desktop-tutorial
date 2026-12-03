@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import ClsIcon from "./ClsIcon.tsx";
 import type { GameTree, TreeNode } from "../lib/tree.ts";
 import { CLS_INFO, type MoveReview } from "../lib/review.ts";
+import { t } from "../lib/i18n.ts";
 
 function fmtClock(s?: number) {
   if (s === undefined) return null;
@@ -146,7 +147,7 @@ export default function MoveTree(props: {
 
   return (
     <div className="moves" ref={ref}>
-      {rows.length ? rows : <div className="faint" style={{ padding: 14 }}>Make a move on the board or load a game.</div>}
+      {rows.length ? rows : <div className="faint" style={{ padding: 14 }}>{t("Make a move on the board or load a game.")}</div>}
       {tree.headers.Result && tree.headers.Result !== "*" && main.length > 1 && (
         <div style={{ padding: "8px 14px", fontWeight: 700, textAlign: "center", color: "var(--muted)" }}>
           {tree.headers.Result}

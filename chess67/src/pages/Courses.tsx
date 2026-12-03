@@ -12,6 +12,7 @@ import {
   markLesson,
   LEVELS,
   LEVEL_COLOR,
+  LEVEL_LABEL,
   levelStats,
   nextLesson,
   type Course,
@@ -19,13 +20,14 @@ import {
 } from "../lib/courses.ts";
 import { addXp, checkAchievements, XP } from "../lib/progress.ts";
 import { FocusButton, FocusLayout, MoveBar, useFocusLeaveOnUnmount, useFocusMode } from "../components/FocusLayout.tsx";
+import { t } from "../lib/i18n.ts";
 
 type Step = "video" | "summary" | "practice" | "exam";
 const STEPS: { id: Step; label: string }[] = [
-  { id: "video", label: "1 · Watch" },
-  { id: "summary", label: "2 · Key points" },
-  { id: "practice", label: "3 · Practice" },
-  { id: "exam", label: "4 · Exam" },
+  { id: "video", label: t("1 · Watch") },
+  { id: "summary", label: t("2 · Key points") },
+  { id: "practice", label: t("3 · Practice") },
+  { id: "exam", label: t("4 · Exam") },
 ];
 
 export default function Courses({ lessonId }: { lessonId?: string }) {
@@ -43,7 +45,7 @@ export default function Courses({ lessonId }: { lessonId?: string }) {
   if (!courses)
     return (
       <div className="page row">
-        <span className="spinner" /> Loading courses…
+        <span className="spinner" /> {t("Loading courses…")}
       </div>
     );
 
@@ -75,16 +77,16 @@ export default function Courses({ lessonId }: { lessonId?: string }) {
           <Icon.book />
         </span>
         <div className="grow">
-          <h1>Courses</h1>
+          <h1>{t("Courses")}</h1>
           <div className="muted">
-            {courses.length} courses · {total} lessons. Watch, read the key points, practise on the board, pass the exam.
+            {t("{length} courses · {total} lessons. Watch, read the key points, practise on the board, pass the exam.", { length: courses.length, total })}
           </div>
         </div>
         <div className="stat hide-phone" style={{ alignItems: "flex-end" }}>
           <span className="v">
             {passed}/{total}
           </span>
-          <span className="k">Lessons passed</span>
+          <span className="k">{t("Lessons passed")}</span>
         </div>
       </div>
 
@@ -97,7 +99,7 @@ export default function Courses({ lessonId }: { lessonId?: string }) {
             onClick={() => courseStore.set({ filter: lv })}
           >
             {lv !== "All" && <span className="lv-dot" />}
-            {lv === "All" ? "All levels" : lv}
+            {lv === "All" ? t("All levels") : t(LEVEL_LABEL[lv])}
           </button>
         ))}
       </div>
@@ -110,12 +112,12 @@ export default function Courses({ lessonId }: { lessonId?: string }) {
         >
           <img src={`https://i.ytimg.com/vi/${next.lesson.video.id}/mqdefault.jpg`} alt="" />
           <div className="col grow" style={{ gap: 4, minWidth: 0 }}>
-            <span className="eyebrow">Continue learning · {next.course.level}</span>
+            <span className="eyebrow">{t("Continue learning · {level}", { level: t(LEVEL_LABEL[next.course.level]) })}</span>
             <span className="title">{next.lesson.title}</span>
             <span className="muted small">{next.course.title}</span>
           </div>
           <button className="btn primary">
-            Start <Icon.next />
+            {t("Start")} <Icon.next />
           </button>
         </div>
       )}
@@ -129,17 +131,17 @@ export default function Courses({ lessonId }: { lessonId?: string }) {
             <div className="level-head">
               <span
                 className={`badge ${st.complete ? "earned" : ""}`}
-                title={st.complete ? `${lv} badge earned` : `Pass every ${lv} exam to earn this badge`}
+                title={st.complete ? t("{0} badge earned", { 0: lv }) : t("Pass every {0} exam to earn this badge", { 0: lv })}
               >
                 <Icon.trophy />
               </span>
               <div className="grow">
                 <h2>
                   <span className="lv-dot" />
-                  {lv}
+                  {t(LEVEL_LABEL[lv])}
                 </h2>
                 <div className="muted small">
-                  {list.length} course{list.length === 1 ? "" : "s"} · {st.passed}/{st.total} lessons passed{st.complete ? " · Badge earned" : ""}
+                  {t("{count, plural, one {# course} other {# courses}} · {passed}/{total} lessons passed", { count: list.length, passed: st.passed, total: st.total })}{st.complete ? t(" · Badge earned") : ""}
                 </div>
               </div>
               <div className="level-bar hide-phone">
@@ -170,7 +172,7 @@ export default function Courses({ lessonId }: { lessonId?: string }) {
                           <button key={l.id} className="lesson-row" onClick={() => setOpen(l.id)}>
                             <span className={`dotnum ${pr?.passed ? "done" : pr?.watched ? "started" : ""}`}>{pr?.passed ? "✓" : k + 1}</span>
                             <span className="grow">{l.title}</span>
-                            <span className="faint small">{l.video.minutes} min</span>
+                            <span className="faint small">{t("{minutes} min", { minutes: l.video.minutes })}</span>
                           </button>
                         );
                       })}
@@ -206,7 +208,7 @@ function LessonView({ course, lesson, onBack, onNext }: { course: Course; lesson
       </div>
       <h1>{lesson.title}</h1>
       <div className="muted small" style={{ marginBottom: 14 }}>
-        {lesson.video.title} · by {lesson.video.author}
+        {t("{title} · by {author}", { title: lesson.video.title, author: lesson.video.author })}
       </div>
       <div className="seg" style={{ display: "flex", marginBottom: 16 }}>
         {STEPS.map((s) => (
@@ -230,9 +232,9 @@ function LessonView({ course, lesson, onBack, onNext }: { course: Course; lesson
             />
           </div>
           <div className="row">
-            <span className="faint small grow">Video by {lesson.video.author}, streamed from YouTube (needs internet). Everything else works offline.</span>
+            <span className="faint small grow">{t("Video by {author}, streamed from YouTube (needs internet). Everything else works offline.", { author: lesson.video.author })}</span>
             <a className="btn" href={`https://www.youtube.com/watch?v=${lesson.video.id}`} target="_blank" rel="noreferrer">
-              Open on YouTube
+              {t("Open on YouTube")}
             </a>
           </div>
         </div>
@@ -247,7 +249,7 @@ function LessonView({ course, lesson, onBack, onNext }: { course: Course; lesson
             ))}
           </ul>
           <div className="faint small">
-            {lesson.basis === "chapters" ? "Key points follow the video's chapters." : "Summary written from the video's transcript."}
+            {lesson.basis === "chapters" ? t("Key points follow the video's chapters.") : t("Summary written from the video's transcript.")}
           </div>
         </div>
       )}
@@ -267,7 +269,7 @@ function LessonView({ course, lesson, onBack, onNext }: { course: Course; lesson
       {nextStep && (
         <div className="row" style={{ justifyContent: "flex-end", marginTop: 16 }}>
           <button className="btn primary big" onClick={() => go(nextStep)}>
-            Next: {STEPS.find((s) => s.id === nextStep)!.label.split("· ")[1]} <Icon.next />
+            {t("Next:")} {STEPS.find((s) => s.id === nextStep)!.label.split("· ")[1]} <Icon.next />
           </button>
         </div>
       )}
@@ -292,7 +294,7 @@ function Practice({ lesson, onDone }: { lesson: Lesson; onDone: () => void }) {
   if (p.type === "puzzles") {
     return (
       <div className="card col" style={{ gap: 12 }}>
-        <div className="muted">Solve these puzzles. They use the ideas from the lesson.</div>
+        <div className="muted">{t("Solve these puzzles. They use the ideas from the lesson.")}</div>
         {finished ? (
           <div className="puzzle-status ok">
             <span className="big">{finished}</span>
@@ -325,7 +327,7 @@ function Practice({ lesson, onDone }: { lesson: Lesson; onDone: () => void }) {
         <div className={focus ? "" : "lesson-board"}>
           <FocusOrInline
             on={focus}
-            label={p.type === "find" ? (findState === "ok" ? "Found it" : findState === "wrong" ? "Not this time" : p.goal) : p.goal}
+            label={p.type === "find" ? (findState === "ok" ? t("Found it") : findState === "wrong" ? t("Not this time") : p.goal) : p.goal}
           >
           <Board
             fen={fen}
@@ -351,24 +353,24 @@ function Practice({ lesson, onDone }: { lesson: Lesson; onDone: () => void }) {
         </div>
         <div className="col" style={{ gap: 10, flex: 1, minWidth: 220 }}>
           <div className="row">
-            <span className="label grow">{p.type === "find" ? "Find the move" : "Guided game"}</span>
+            <span className="label grow">{p.type === "find" ? t("Find the move") : t("Guided game")}</span>
             <FocusButton />
           </div>
           <div style={{ lineHeight: 1.5 }}>{p.goal}</div>
-          {p.line && <div className="faint small">Position after {p.line}</div>}
-          {p.type === "find" && findState === "wrong" && <div className="error">Not this time. Look again!</div>}
+          {p.line && <div className="faint small">{t("Position after {line}", { line: p.line })}</div>}
+          {p.type === "find" && findState === "wrong" && <div className="error">{t("Not this time. Look again!")}</div>}
           {p.type === "find" && findState === "ok" && (
             <div className="puzzle-status ok">
-              <span className="big">Correct! That's the lesson's idea.</span>
+              <span className="big">{t("Correct! That's the lesson's idea.")}</span>
             </div>
           )}
           {(p.type === "game" || findState === "ok") && (
             <button className="btn primary big" onClick={() => startGame(fen)}>
-              <Icon.play /> {p.type === "game" ? "Start guided game" : "Play it out vs the bot"}
+              <Icon.play /> {p.type === "game" ? t("Start guided game") : t("Play it out vs the bot")}
             </button>
           )}
           <div className="faint small">
-            The bot (Elo {p.elo}) talks you through the game and comments on your moves using the ideas from this lesson.
+            {t("The bot (Elo {elo}) talks you through the game and comments on your moves using the ideas from this lesson.", { elo: p.elo })}
           </div>
         </div>
       </div>
@@ -417,7 +419,7 @@ function Exam({ lesson, onNext }: { lesson: Lesson; onNext?: () => void }) {
 
   return (
     <div className="card col" style={{ gap: 16 }}>
-      <div className="muted">Answer from what the video taught. You pass with 4 out of 5 (80%).</div>
+      <div className="muted">{t("Answer from what the video taught. You pass with 4 out of 5 (80%).")}</div>
       {qs.map((q, i) => (
         <div key={i} className="col" style={{ gap: 6 }}>
           <div style={{ fontWeight: 700 }}>
@@ -436,20 +438,20 @@ function Exam({ lesson, onNext }: { lesson: Lesson; onNext?: () => void }) {
       ))}
       {!submitted ? (
         <button className="btn primary big" disabled={Object.keys(answers).length < qs.length} onClick={submit}>
-          Submit exam
+          {t("Submit exam")}
         </button>
       ) : (
         <div className={`puzzle-status ${pass ? "ok" : "fail"}`}>
           <span className={`state-icon ${pass ? "good" : ""}`}>{pass ? <Icon.cap /> : <Icon.book />}</span>
           <div className="col grow" style={{ gap: 4 }}>
             <span className="big">
-              {score}/{qs.length} · {pass ? "Passed!" : "Not passed yet"}
+              {score}/{qs.length} · {pass ? t("Passed!") : t("Not passed yet")}
             </span>
-            <span className="small">{pass ? "Great job, this lesson is complete." : "Rewatch the video or reread the key points, then try again."}</span>
+            <span className="small">{pass ? t("Great job, this lesson is complete.") : t("Rewatch the video or reread the key points, then try again.")}</span>
           </div>
           {pass && onNext ? (
             <button className="btn primary" onClick={onNext}>
-              Next lesson
+              {t("Next lesson")}
             </button>
           ) : (
             <button
@@ -460,7 +462,7 @@ function Exam({ lesson, onNext }: { lesson: Lesson; onNext?: () => void }) {
                 setSubmitted(false);
               }}
             >
-              Retake
+              {t("Retake")}
             </button>
           )}
         </div>

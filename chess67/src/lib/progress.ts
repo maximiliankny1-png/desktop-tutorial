@@ -1,4 +1,5 @@
 // XP, levels, daily puzzle streak, weekly activity and achievements.
+import { t, tx } from "./i18n.ts";
 import { createStore, gamesStore, playStore, puzzleStore, load, type SavedGame } from "./store.ts";
 import { courseStore, coursesCached, LEVELS, levelStats } from "./courses.ts";
 
@@ -68,7 +69,7 @@ export function addXp(kind: Activity, xp: number, ok?: boolean) {
   const before = levelInfo(progressStore.get().xp).level;
   progressStore.set((s) => ({ xp: s.xp + xp, log: [...s.log.slice(-1999), { t: Date.now(), kind, xp, ok }] }));
   const after = levelInfo(progressStore.get().xp).level;
-  if (after > before) emit(`Level up: you're now level ${after} (${levelTitle(after)})`);
+  if (after > before) emit(t("Level up: you're now level {level} ({title})", { level: after, title: levelTitle(after) }));
   checkAchievements();
 }
 
@@ -97,7 +98,7 @@ export function markDailySolved() {
     return { daily: { streak, best: Math.max(s.daily.best, streak), lastSolved: today(), solvedOn: [...s.daily.solvedOn.slice(-365), today()] } };
   });
   addXp("daily", XP.daily, true);
-  emit(`Daily puzzle solved. Streak: ${progressStore.get().daily.streak} day${progressStore.get().daily.streak === 1 ? "" : "s"}`);
+  emit(t("Daily puzzle solved. Streak: {count, plural, one {# day} other {# days}}", { count: progressStore.get().daily.streak }));
 }
 
 // ---------------------------------------------------------------- weekly summary
@@ -130,6 +131,18 @@ export function weekSummary() {
 // ---------------------------------------------------------------- achievements
 export type AchCategory = "Puzzles" | "Daily" | "Learning" | "Play" | "Review" | "Openings" | "Board vision" | "Milestones";
 export const ACH_CATEGORIES: AchCategory[] = ["Learning", "Puzzles", "Daily", "Play", "Review", "Openings", "Board vision", "Milestones"];
+// category names as shown (translated where displayed)
+export const ACH_CATEGORY_LABEL: Record<AchCategory | "All", string> = {
+  All: tx("All"),
+  Learning: tx("Learning"),
+  Puzzles: tx("Puzzles"),
+  Daily: tx("Daily"),
+  Play: tx("Play"),
+  Review: tx("Review"),
+  Openings: tx("Openings"),
+  "Board vision": tx("Board vision"),
+  Milestones: tx("Milestones"),
+};
 
 export interface Achievement {
   id: string;
@@ -188,19 +201,19 @@ const daily = () => progressStore.get().daily;
 
 /** count-based achievement with a progress bar */
 function count(id: string, cat: AchCategory, title: string, desc: string, cur: () => number, goal: number): Achievement {
-  return { id, cat, title, desc, check: () => cur() >= goal, progress: () => [Math.min(cur(), goal), goal] };
+  return { id, cat, title: t(title), desc: t(desc), check: () => cur() >= goal, progress: () => [Math.min(cur(), goal), goal] };
 }
-const once = (id: string, cat: AchCategory, title: string, desc: string, check: () => boolean): Achievement => ({ id, cat, title, desc, check });
+const once = (id: string, cat: AchCategory, title: string, desc: string, check: () => boolean): Achievement => ({ id, cat, title: t(title), desc: t(desc), check });
 
 export const ACHIEVEMENTS: Achievement[] = [
   // Learning
-  count("first-lesson", "Learning", "Student", "Pass your first lesson exam", passedLessons, 1),
-  count("lessons-5", "Learning", "Getting serious", "Pass 5 lesson exams", passedLessons, 5),
-  count("lessons-10", "Learning", "Bookworm", "Pass 10 lesson exams", passedLessons, 10),
-  count("lessons-25", "Learning", "Study habit", "Pass 25 lesson exams", passedLessons, 25),
-  count("lessons-40", "Learning", "Scholar", "Pass 40 lesson exams", passedLessons, 40),
-  count("lessons-60", "Learning", "Professor", "Pass 60 lesson exams", passedLessons, 60),
-  count("lessons-80", "Learning", "Library card", "Pass 80 lesson exams", passedLessons, 80),
+  count("first-lesson", "Learning", tx("Student"), tx("Pass your first lesson exam"), passedLessons, 1),
+  count("lessons-5", "Learning", tx("Getting serious"), tx("Pass 5 lesson exams"), passedLessons, 5),
+  count("lessons-10", "Learning", tx("Bookworm"), tx("Pass 10 lesson exams"), passedLessons, 10),
+  count("lessons-25", "Learning", tx("Study habit"), tx("Pass 25 lesson exams"), passedLessons, 25),
+  count("lessons-40", "Learning", tx("Scholar"), tx("Pass 40 lesson exams"), passedLessons, 40),
+  count("lessons-60", "Learning", tx("Professor"), tx("Pass 60 lesson exams"), passedLessons, 60),
+  count("lessons-80", "Learning", tx("Library card"), tx("Pass 80 lesson exams"), passedLessons, 80),
   {
     id: "lessons-all",
     cat: "Learning",
@@ -209,107 +222,107 @@ export const ACHIEVEMENTS: Achievement[] = [
     check: () => totalLessons() > 0 && passedLessons() >= totalLessons(),
     progress: () => [Math.min(passedLessons(), totalLessons()), Math.max(1, totalLessons())],
   },
-  count("perfect-1", "Learning", "Full marks", "Score 100% on a lesson exam", perfectExams, 1),
-  count("perfect-10", "Learning", "Top of the class", "Score 100% on 10 lesson exams", perfectExams, 10),
-  count("perfect-30", "Learning", "Valedictorian", "Score 100% on 30 lesson exams", perfectExams, 30),
-  count("practice-10", "Learning", "Hands on", "Finish 10 lesson practice tasks", () => lessonProgress().filter((p) => p.practiced).length, 10),
-  count("course-1", "Learning", "Course complete", "Pass every lesson in one course", coursesDone, 1),
-  count("course-5", "Learning", "Well rounded", "Complete 5 courses", coursesDone, 5),
-  count("course-12", "Learning", "Curriculum", "Complete 12 courses", coursesDone, 12),
-  once("level-beginner", "Learning", "Beginner badge", "Pass every Beginner exam", () => levelDone("Beginner")),
-  once("level-intermediate", "Learning", "Intermediate badge", "Pass every Intermediate exam", () => levelDone("Intermediate")),
-  once("level-skilled", "Learning", "Skilled badge", "Pass every Skilled exam", () => levelDone("Skilled")),
-  once("level-master", "Learning", "Master badge", "Pass every Master exam", () => levelDone("Master")),
+  count("perfect-1", "Learning", tx("Full marks"), tx("Score 100% on a lesson exam"), perfectExams, 1),
+  count("perfect-10", "Learning", tx("Top of the class"), tx("Score 100% on 10 lesson exams"), perfectExams, 10),
+  count("perfect-30", "Learning", tx("Valedictorian"), tx("Score 100% on 30 lesson exams"), perfectExams, 30),
+  count("practice-10", "Learning", tx("Hands on"), tx("Finish 10 lesson practice tasks"), () => lessonProgress().filter((p) => p.practiced).length, 10),
+  count("course-1", "Learning", tx("Course complete"), tx("Pass every lesson in one course"), coursesDone, 1),
+  count("course-5", "Learning", tx("Well rounded"), tx("Complete 5 courses"), coursesDone, 5),
+  count("course-12", "Learning", tx("Curriculum"), tx("Complete 12 courses"), coursesDone, 12),
+  once("level-beginner", "Learning", tx("Beginner badge"), tx("Pass every Beginner exam"), () => levelDone("Beginner")),
+  once("level-intermediate", "Learning", tx("Intermediate badge"), tx("Pass every Intermediate exam"), () => levelDone("Intermediate")),
+  once("level-skilled", "Learning", tx("Skilled badge"), tx("Pass every Skilled exam"), () => levelDone("Skilled")),
+  once("level-master", "Learning", tx("Master badge"), tx("Pass every Master exam"), () => levelDone("Master")),
 
   // Puzzles
-  count("first-puzzle", "Puzzles", "First steps", "Solve your first puzzle", solvedPuzzles, 1),
-  count("puzzles-10", "Puzzles", "Warming up", "Solve 10 puzzles", solvedPuzzles, 10),
-  count("puzzles-50", "Puzzles", "Puzzle fan", "Solve 50 puzzles", solvedPuzzles, 50),
-  count("puzzles-100", "Puzzles", "Centurion", "Solve 100 puzzles", solvedPuzzles, 100),
-  count("puzzles-250", "Puzzles", "Tactician", "Solve 250 puzzles", solvedPuzzles, 250),
-  count("puzzles-500", "Puzzles", "Pattern library", "Solve 500 puzzles", solvedPuzzles, 500),
-  count("puzzles-1000", "Puzzles", "A thousand patterns", "Solve 1,000 puzzles", solvedPuzzles, 1000),
-  once("puzzle-1400", "Puzzles", "Seeing more", "Reach a 1400 puzzle rating", () => puzzleStore.get().rating >= 1400),
-  once("puzzle-1500", "Puzzles", "Sharp eye", "Reach a 1500 puzzle rating", () => puzzleStore.get().rating >= 1500),
-  once("puzzle-1800", "Puzzles", "Combination artist", "Reach an 1800 puzzle rating", () => puzzleStore.get().rating >= 1800),
-  once("puzzle-2000", "Puzzles", "Tactics master", "Reach a 2000 puzzle rating", () => puzzleStore.get().rating >= 2000),
-  once("puzzle-2300", "Puzzles", "Calculator", "Reach a 2300 puzzle rating", () => puzzleStore.get().rating >= 2300),
-  count("rush-10", "Puzzles", "Quick hands", "Score 10+ in Puzzle Rush", () => puzzleStore.get().bestRush, 10),
-  count("rush-15", "Puzzles", "Speed demon", "Score 15+ in Puzzle Rush", () => puzzleStore.get().bestRush, 15),
-  count("rush-25", "Puzzles", "Blur", "Score 25+ in Puzzle Rush", () => puzzleStore.get().bestRush, 25),
-  count("rush-35", "Puzzles", "Lightning", "Score 35+ in Puzzle Rush", () => puzzleStore.get().bestRush, 35),
-  count("streak-5", "Puzzles", "No slip-ups", "Solve 5 in a row in Puzzle Streak", () => puzzleStore.get().bestStreak, 5),
-  count("streak-12", "Puzzles", "Steady nerves", "Solve 12 in a row in Puzzle Streak", () => puzzleStore.get().bestStreak, 12),
-  count("streak-25", "Puzzles", "Untouchable", "Solve 25 in a row in Puzzle Streak", () => puzzleStore.get().bestStreak, 25),
+  count("first-puzzle", "Puzzles", tx("First steps"), tx("Solve your first puzzle"), solvedPuzzles, 1),
+  count("puzzles-10", "Puzzles", tx("Warming up"), tx("Solve 10 puzzles"), solvedPuzzles, 10),
+  count("puzzles-50", "Puzzles", tx("Puzzle fan"), tx("Solve 50 puzzles"), solvedPuzzles, 50),
+  count("puzzles-100", "Puzzles", tx("Centurion"), tx("Solve 100 puzzles"), solvedPuzzles, 100),
+  count("puzzles-250", "Puzzles", tx("Tactician"), tx("Solve 250 puzzles"), solvedPuzzles, 250),
+  count("puzzles-500", "Puzzles", tx("Pattern library"), tx("Solve 500 puzzles"), solvedPuzzles, 500),
+  count("puzzles-1000", "Puzzles", tx("A thousand patterns"), tx("Solve 1,000 puzzles"), solvedPuzzles, 1000),
+  once("puzzle-1400", "Puzzles", tx("Seeing more"), tx("Reach a 1400 puzzle rating"), () => puzzleStore.get().rating >= 1400),
+  once("puzzle-1500", "Puzzles", tx("Sharp eye"), tx("Reach a 1500 puzzle rating"), () => puzzleStore.get().rating >= 1500),
+  once("puzzle-1800", "Puzzles", tx("Combination artist"), tx("Reach an 1800 puzzle rating"), () => puzzleStore.get().rating >= 1800),
+  once("puzzle-2000", "Puzzles", tx("Tactics master"), tx("Reach a 2000 puzzle rating"), () => puzzleStore.get().rating >= 2000),
+  once("puzzle-2300", "Puzzles", tx("Calculator"), tx("Reach a 2300 puzzle rating"), () => puzzleStore.get().rating >= 2300),
+  count("rush-10", "Puzzles", tx("Quick hands"), tx("Score 10+ in Puzzle Rush"), () => puzzleStore.get().bestRush, 10),
+  count("rush-15", "Puzzles", tx("Speed demon"), tx("Score 15+ in Puzzle Rush"), () => puzzleStore.get().bestRush, 15),
+  count("rush-25", "Puzzles", tx("Blur"), tx("Score 25+ in Puzzle Rush"), () => puzzleStore.get().bestRush, 25),
+  count("rush-35", "Puzzles", tx("Lightning"), tx("Score 35+ in Puzzle Rush"), () => puzzleStore.get().bestRush, 35),
+  count("streak-5", "Puzzles", tx("No slip-ups"), tx("Solve 5 in a row in Puzzle Streak"), () => puzzleStore.get().bestStreak, 5),
+  count("streak-12", "Puzzles", tx("Steady nerves"), tx("Solve 12 in a row in Puzzle Streak"), () => puzzleStore.get().bestStreak, 12),
+  count("streak-25", "Puzzles", tx("Untouchable"), tx("Solve 25 in a row in Puzzle Streak"), () => puzzleStore.get().bestStreak, 25),
 
   // Daily habit
-  count("daily-3", "Daily", "Habit forming", "3-day daily-puzzle streak", () => daily().best, 3),
-  count("daily-7", "Daily", "On fire", "7-day daily-puzzle streak", () => daily().best, 7),
-  count("daily-14", "Daily", "Fortnight", "14-day daily-puzzle streak", () => daily().best, 14),
-  count("daily-30", "Daily", "Unstoppable", "30-day daily-puzzle streak", () => daily().best, 30),
-  count("daily-100", "Daily", "Century streak", "100-day daily-puzzle streak", () => daily().best, 100),
-  count("daily-total-25", "Daily", "Regular", "Solve 25 daily puzzles in total", () => daily().solvedOn.length, 25),
-  count("active-7", "Daily", "Week of chess", "Train on 7 different days", activeDays, 7),
-  count("active-30", "Daily", "Month of chess", "Train on 30 different days", activeDays, 30),
-  count("active-100", "Daily", "Lifer", "Train on 100 different days", activeDays, 100),
-  once("early-bird", "Daily", "Early bird", "Solve a puzzle between 4 and 7 am", () => loggedAt(["puzzle", "daily"], true, (h) => h >= 4 && h < 7)),
-  once("night-owl", "Daily", "Late night chess", "Finish a game between midnight and 4 am", () => loggedAt(["game"], undefined, (h) => h < 4)),
+  count("daily-3", "Daily", tx("Habit forming"), tx("3-day daily-puzzle streak"), () => daily().best, 3),
+  count("daily-7", "Daily", tx("On fire"), tx("7-day daily-puzzle streak"), () => daily().best, 7),
+  count("daily-14", "Daily", tx("Fortnight"), tx("14-day daily-puzzle streak"), () => daily().best, 14),
+  count("daily-30", "Daily", tx("Unstoppable"), tx("30-day daily-puzzle streak"), () => daily().best, 30),
+  count("daily-100", "Daily", tx("Century streak"), tx("100-day daily-puzzle streak"), () => daily().best, 100),
+  count("daily-total-25", "Daily", tx("Regular"), tx("Solve 25 daily puzzles in total"), () => daily().solvedOn.length, 25),
+  count("active-7", "Daily", tx("Week of chess"), tx("Train on 7 different days"), activeDays, 7),
+  count("active-30", "Daily", tx("Month of chess"), tx("Train on 30 different days"), activeDays, 30),
+  count("active-100", "Daily", tx("Lifer"), tx("Train on 100 different days"), activeDays, 100),
+  once("early-bird", "Daily", tx("Early bird"), tx("Solve a puzzle between 4 and 7 am"), () => loggedAt(["puzzle", "daily"], true, (h) => h >= 4 && h < 7)),
+  once("night-owl", "Daily", tx("Late night chess"), tx("Finish a game between midnight and 4 am"), () => loggedAt(["game"], undefined, (h) => h < 4)),
 
   // Play
-  count("first-game", "Play", "Let's play", "Finish a rated game against Sev", ratedGames, 1),
-  count("games-10", "Play", "Regular opponent", "Finish 10 rated games", ratedGames, 10),
-  count("games-50", "Play", "Sparring partner", "Finish 50 rated games", ratedGames, 50),
-  count("games-150", "Play", "Old rivals", "Finish 150 rated games", ratedGames, 150),
-  count("first-win", "Play", "First victory", "Beat Sev in a rated game", () => ratedWins().length, 1),
-  count("wins-10", "Play", "Winning habit", "Beat Sev 10 times in rated games", () => ratedWins().length, 10),
-  count("wins-50", "Play", "Dominant", "Beat Sev 50 times in rated games", () => ratedWins().length, 50),
-  once("first-draw", "Play", "Honours even", "Draw a rated game", () => ratedHist().some((h) => h.s === 0.5)),
-  count("win-streak-3", "Play", "Hat-trick", "Win 3 rated games in a row", winStreak, 3),
-  count("win-streak-5", "Play", "Rampage", "Win 5 rated games in a row", winStreak, 5),
-  once("win-black", "Play", "Second mover", "Beat Sev with the black pieces", () => botWins().some((g) => g.userColor === "b")),
-  once("win-mate", "Play", "Checkmate!", "Beat Sev by checkmate", () => botWins().some((g) => g.pgn.includes("#"))),
-  once("win-fast", "Play", "Short and sweet", "Beat Sev in 25 moves or fewer", () => botWins().some((g) => fullMoves(g.pgn) <= 25)),
-  once("long-game", "Play", "Marathon", "Finish a game of 80 moves or more", () => botGames().some((g) => fullMoves(g.pgn) >= 80)),
-  once("win-timed", "Play", "Beat the clock", "Beat Sev in a timed game", () => botWins().some((g) => !!g.timeControl && g.timeControl !== "-")),
-  once("beat-1000", "Play", "Club rookie", "Beat Sev at 1000 or higher", () => ratedWins().some((h) => h.opp >= 1000)),
-  once("beat-1500", "Play", "Giant slayer", "Beat Sev at 1500 or higher", () => ratedWins().some((h) => h.opp >= 1500)),
-  once("beat-1800", "Play", "Expert hunter", "Beat Sev at 1800 or higher", () => ratedWins().some((h) => h.opp >= 1800)),
-  once("beat-2000", "Play", "Dragon slayer", "Beat Sev at 2000 or higher", () => ratedWins().some((h) => h.opp >= 2000)),
-  once("beat-2500", "Play", "Grandmaster scalp", "Beat Sev at 2500 or higher", () => ratedWins().some((h) => h.opp >= 2500)),
-  once("elo-1200", "Play", "Climbing", "Reach 1200 My Elo", () => (playStore.get().rating ?? 0) >= 1200),
-  once("elo-1400", "Play", "Club player", "Reach 1400 My Elo", () => (playStore.get().rating ?? 0) >= 1400),
-  once("elo-1600", "Play", "Club strength", "Reach 1600 My Elo", () => (playStore.get().rating ?? 0) >= 1600),
-  once("elo-1800", "Play", "Tournament ready", "Reach 1800 My Elo", () => (playStore.get().rating ?? 0) >= 1800),
-  once("elo-2000", "Play", "Expert", "Reach 2000 My Elo", () => (playStore.get().rating ?? 0) >= 2000),
+  count("first-game", "Play", tx("Let's play"), tx("Finish a rated game against Sev"), ratedGames, 1),
+  count("games-10", "Play", tx("Regular opponent"), tx("Finish 10 rated games"), ratedGames, 10),
+  count("games-50", "Play", tx("Sparring partner"), tx("Finish 50 rated games"), ratedGames, 50),
+  count("games-150", "Play", tx("Old rivals"), tx("Finish 150 rated games"), ratedGames, 150),
+  count("first-win", "Play", tx("First victory"), tx("Beat Sev in a rated game"), () => ratedWins().length, 1),
+  count("wins-10", "Play", tx("Winning habit"), tx("Beat Sev 10 times in rated games"), () => ratedWins().length, 10),
+  count("wins-50", "Play", tx("Dominant"), tx("Beat Sev 50 times in rated games"), () => ratedWins().length, 50),
+  once("first-draw", "Play", tx("Honours even"), tx("Draw a rated game"), () => ratedHist().some((h) => h.s === 0.5)),
+  count("win-streak-3", "Play", tx("Hat-trick"), tx("Win 3 rated games in a row"), winStreak, 3),
+  count("win-streak-5", "Play", tx("Rampage"), tx("Win 5 rated games in a row"), winStreak, 5),
+  once("win-black", "Play", tx("Second mover"), tx("Beat Sev with the black pieces"), () => botWins().some((g) => g.userColor === "b")),
+  once("win-mate", "Play", tx("Checkmate!"), tx("Beat Sev by checkmate"), () => botWins().some((g) => g.pgn.includes("#"))),
+  once("win-fast", "Play", tx("Short and sweet"), tx("Beat Sev in 25 moves or fewer"), () => botWins().some((g) => fullMoves(g.pgn) <= 25)),
+  once("long-game", "Play", tx("Marathon"), tx("Finish a game of 80 moves or more"), () => botGames().some((g) => fullMoves(g.pgn) >= 80)),
+  once("win-timed", "Play", tx("Beat the clock"), tx("Beat Sev in a timed game"), () => botWins().some((g) => !!g.timeControl && g.timeControl !== "-")),
+  once("beat-1000", "Play", tx("Club rookie"), tx("Beat Sev at 1000 or higher"), () => ratedWins().some((h) => h.opp >= 1000)),
+  once("beat-1500", "Play", tx("Giant slayer"), tx("Beat Sev at 1500 or higher"), () => ratedWins().some((h) => h.opp >= 1500)),
+  once("beat-1800", "Play", tx("Expert hunter"), tx("Beat Sev at 1800 or higher"), () => ratedWins().some((h) => h.opp >= 1800)),
+  once("beat-2000", "Play", tx("Dragon slayer"), tx("Beat Sev at 2000 or higher"), () => ratedWins().some((h) => h.opp >= 2000)),
+  once("beat-2500", "Play", tx("Grandmaster scalp"), tx("Beat Sev at 2500 or higher"), () => ratedWins().some((h) => h.opp >= 2500)),
+  once("elo-1200", "Play", tx("Climbing"), tx("Reach 1200 My Elo"), () => (playStore.get().rating ?? 0) >= 1200),
+  once("elo-1400", "Play", tx("Club player"), tx("Reach 1400 My Elo"), () => (playStore.get().rating ?? 0) >= 1400),
+  once("elo-1600", "Play", tx("Club strength"), tx("Reach 1600 My Elo"), () => (playStore.get().rating ?? 0) >= 1600),
+  once("elo-1800", "Play", tx("Tournament ready"), tx("Reach 1800 My Elo"), () => (playStore.get().rating ?? 0) >= 1800),
+  once("elo-2000", "Play", tx("Expert"), tx("Reach 2000 My Elo"), () => (playStore.get().rating ?? 0) >= 2000),
 
   // Review
-  count("review-1", "Review", "Self-reflection", "Review a game with Stockfish", reviewedGames, 1),
-  count("review-10", "Review", "Analyst", "Review 10 games", reviewedGames, 10),
-  count("review-50", "Review", "Post-mortem", "Review 50 games", reviewedGames, 50),
-  once("accuracy-80", "Review", "Clean game", "Play a reviewed game with 80%+ accuracy", () => gamesStore.get().games.some((g) => userAccuracy(g) >= 80)),
-  once("accuracy-90", "Review", "Precision", "Play a reviewed game with 90%+ accuracy", () => gamesStore.get().games.some((g) => userAccuracy(g) >= 90)),
-  count("import-1", "Review", "Bring your games", "Import a game from chess.com, lichess or PGN", importedGames, 1),
-  count("import-25", "Review", "Archivist", "Import 25 games", importedGames, 25),
+  count("review-1", "Review", tx("Self-reflection"), tx("Review a game with Stockfish"), reviewedGames, 1),
+  count("review-10", "Review", tx("Analyst"), tx("Review 10 games"), reviewedGames, 10),
+  count("review-50", "Review", tx("Post-mortem"), tx("Review 50 games"), reviewedGames, 50),
+  once("accuracy-80", "Review", tx("Clean game"), tx("Play a reviewed game with 80%+ accuracy"), () => gamesStore.get().games.some((g) => userAccuracy(g) >= 80)),
+  once("accuracy-90", "Review", tx("Precision"), tx("Play a reviewed game with 90%+ accuracy"), () => gamesStore.get().games.some((g) => userAccuracy(g) >= 90)),
+  count("import-1", "Review", tx("Bring your games"), tx("Import a game from chess.com, lichess or PGN"), importedGames, 1),
+  count("import-25", "Review", tx("Archivist"), tx("Import 25 games"), importedGames, 25),
 
   // Openings
-  count("openings-10", "Openings", "First lines", "Learn 10 opening lines", () => progressStore.get().openingsLearned, 10),
-  count("openings-25", "Openings", "Theory buff", "Learn 25 opening lines", () => progressStore.get().openingsLearned, 25),
-  count("openings-50", "Openings", "Prepared", "Learn 50 opening lines", () => progressStore.get().openingsLearned, 50),
-  count("openings-100", "Openings", "Walking encyclopedia", "Learn 100 opening lines", () => progressStore.get().openingsLearned, 100),
-  count("openings-250", "Openings", "Opening book", "Learn 250 opening lines", () => progressStore.get().openingsLearned, 250),
+  count("openings-10", "Openings", tx("First lines"), tx("Learn 10 opening lines"), () => progressStore.get().openingsLearned, 10),
+  count("openings-25", "Openings", tx("Theory buff"), tx("Learn 25 opening lines"), () => progressStore.get().openingsLearned, 25),
+  count("openings-50", "Openings", tx("Prepared"), tx("Learn 50 opening lines"), () => progressStore.get().openingsLearned, 50),
+  count("openings-100", "Openings", tx("Walking encyclopedia"), tx("Learn 100 opening lines"), () => progressStore.get().openingsLearned, 100),
+  count("openings-250", "Openings", tx("Opening book"), tx("Learn 250 opening lines"), () => progressStore.get().openingsLearned, 250),
 
   // Board vision
-  count("coords-10", "Board vision", "Know your squares", "Score 10+ in Board vision", () => progressStore.get().coordsBest, 10),
-  count("coords-20", "Board vision", "Eagle eye", "Score 20+ in Board vision", () => progressStore.get().coordsBest, 20),
-  count("coords-30", "Board vision", "Mental map", "Score 30+ in Board vision", () => progressStore.get().coordsBest, 30),
-  count("coords-40", "Board vision", "Blindfold ready", "Score 40+ in Board vision", () => progressStore.get().coordsBest, 40),
+  count("coords-10", "Board vision", tx("Know your squares"), tx("Score 10+ in Board vision"), () => progressStore.get().coordsBest, 10),
+  count("coords-20", "Board vision", tx("Eagle eye"), tx("Score 20+ in Board vision"), () => progressStore.get().coordsBest, 20),
+  count("coords-30", "Board vision", tx("Mental map"), tx("Score 30+ in Board vision"), () => progressStore.get().coordsBest, 30),
+  count("coords-40", "Board vision", tx("Blindfold ready"), tx("Score 40+ in Board vision"), () => progressStore.get().coordsBest, 40),
 
   // Milestones
-  count("level-3", "Milestones", "On the board", "Reach level 3", lvl, 3),
-  count("level-5", "Milestones", "Rising star", "Reach level 5", lvl, 5),
-  count("level-10", "Milestones", "Veteran", "Reach level 10", lvl, 10),
-  count("level-15", "Milestones", "Seasoned", "Reach level 15", lvl, 15),
-  count("level-20", "Milestones", "Legend", "Reach level 20", lvl, 20),
+  count("level-3", "Milestones", tx("On the board"), tx("Reach level 3"), lvl, 3),
+  count("level-5", "Milestones", tx("Rising star"), tx("Reach level 5"), lvl, 5),
+  count("level-10", "Milestones", tx("Veteran"), tx("Reach level 10"), lvl, 10),
+  count("level-15", "Milestones", tx("Seasoned"), tx("Reach level 15"), lvl, 15),
+  count("level-20", "Milestones", tx("Legend"), tx("Reach level 20"), lvl, 20),
   once(
     "all-rounder",
     "Milestones",
@@ -333,7 +346,7 @@ export function checkAchievements() {
   if (!fresh.length) return;
   const now = Date.now();
   progressStore.set((s) => ({ unlocked: { ...s.unlocked, ...Object.fromEntries(fresh.map((a) => [a.id, now])) } }));
-  emit(`Achievement unlocked: ${fresh.map((a) => a.title).join(", ")}`);
+  emit(t("Achievement unlocked: {names}", { names: fresh.map((a) => a.title).join(", ") }));
 }
 
 /** reviewed-games data for "puzzles from my mistakes" */

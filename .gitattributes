@@ -1,0 +1,2 @@
+chess67/release/*.apk filter=lfs diff=lfs merge=lfs -text
+chess67/release/*.exe filter=lfs diff=lfs merge=lfs -text

@@ -5,6 +5,7 @@ import { createStore } from "../lib/store.ts";
 import { playSound, soundForMove } from "../lib/sound.ts";
 import { addXp, progressStore, XP } from "../lib/progress.ts";
 import { FocusButton, FocusLayout, MoveBar, useFocusLeaveOnUnmount, useFocusMode } from "./FocusLayout.tsx";
+import { t } from "../lib/i18n.ts";
 
 type Line = [eco: string, name: string, pgn: string];
 
@@ -222,25 +223,25 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
             {learned}
             <span className="faint" style={{ fontSize: 16 }}>/{filtered.length}</span>
           </span>
-          <span className="k">Lines learned</span>
+          <span className="k">{t("Lines learned")}</span>
         </div>
         <div className="stat">
           <span className="v">{due.length}</span>
-          <span className="k">Due for review</span>
+          <span className="k">{t("Due for review")}</span>
         </div>
         <div className="stat">
           <span className="v">{newLeft}</span>
-          <span className="k">New left today</span>
+          <span className="k">{t("New left today")}</span>
         </div>
         <div className="col grow" style={{ gap: 6, minWidth: 220 }}>
           <input
             type="search"
-            placeholder="Focus on an opening family (e.g. Sicilian, Italian)…"
+            placeholder={t("Focus on an opening family (e.g. Sicilian, Italian)…")}
             value={st.filter}
             onChange={(e) => trainerStore.set({ filter: e.target.value })}
           />
           <div className="row small muted">
-            New lines per day
+            {t("New lines per day")}
             <select value={st.newPerDay} onChange={(e) => trainerStore.set({ newPerDay: Number(e.target.value) })}>
               {[5, 10, 20, 50].map((n) => (
                 <option key={n} value={n}>
@@ -249,7 +250,7 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
               ))}
             </select>
             <button className="btn" onClick={() => begin(pickNext())}>
-              Apply
+              {t("Apply")}
             </button>
           </div>
         </div>
@@ -257,7 +258,7 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
 
       {!current ? (
         <div className="card muted" style={{ textAlign: "center", padding: 30 }}>
-          All caught up. No reviews due and today's new lines are done. Raise "new lines per day" or come back tomorrow.
+          {t("All caught up. No reviews due and today's new lines are done. Raise \"new lines per day\" or come back tomorrow.")}
         </div>
       ) : (
         <div className="lesson-board-wrap">
@@ -279,11 +280,11 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
                 board={boardEl}
                 moveBar={
                   <MoveBar
-                    label={mode === "done" ? (mistakes === 0 ? "Line done, no mistakes" : `Line done · ${mistakes} mistake${mistakes > 1 ? "s" : ""}`) : `${current.line[0]} · you play ${orient}`}
+                    label={mode === "done" ? (mistakes === 0 ? t("Line done, no mistakes") : t("Line done · {count, plural, one {# mistake} other {# mistakes}}", { count: mistakes })) : t("{0} · you play {1}", { 0: current.line[0], 1: orient })}
                     extra={
                       mode === "done" ? (
                         <button className="btn primary" onClick={() => begin(pickNext())}>
-                          Next line
+                          {t("Next line")}
                         </button>
                       ) : undefined
                     }
@@ -296,7 +297,7 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
           })()}
           <div className="col" style={{ gap: 10, flex: 1, minWidth: 240 }}>
             <span className="pill" style={{ alignSelf: "flex-start" }}>
-              {current.isNew ? "New line" : "Review"} · you play {orient}
+              {current.isNew ? t("New line") : t("Review")} {t("· you play {orient}", { orient })}
             </span>
             <div style={{ fontWeight: 800, fontSize: 17 }}>
               {mode === "done" || current.isNew ? `${current.line[0]} · ${current.line[1]}` : `${current.line[0]} · ???`}
@@ -304,22 +305,22 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
             {(mode !== "test") && <div className="muted small">{current.line[2]}</div>}
             <div className="muted" style={{ lineHeight: 1.5 }}>
               {mode === "learn"
-                ? "Follow the green arrows to learn this line. You'll be tested on it again in a few minutes."
+                ? t("Follow the green arrows to learn this line. You'll be tested on it again in a few minutes.")
                 : mode === "test"
-                  ? "Play the book moves for your side from memory."
+                  ? t("Play the book moves for your side from memory.")
                   : mistakes === 0
-                    ? "Perfect. See you again later."
+                    ? t("Perfect. See you again later.")
                     : mistakes === 1
-                      ? "One slip. It'll come back a bit sooner."
-                      : "Needs more practice. You'll see it again in 10 minutes."}
+                      ? t("One slip. It'll come back a bit sooner.")
+                      : t("Needs more practice. You'll see it again in 10 minutes.")}
             </div>
-            {mode !== "done" && <div className="faint small">Mistakes: {mistakes}</div>}
+            {mode !== "done" && <div className="faint small">{t("Mistakes: {mistakes}", { mistakes })}</div>}
             <div className="row">
               <FocusButton className="btn" />
             </div>
             {mode === "done" && (
               <button className="btn primary big" onClick={() => begin(pickNext())}>
-                Next line
+                {t("Next line")}
               </button>
             )}
           </div>

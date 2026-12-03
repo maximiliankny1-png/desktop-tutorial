@@ -241,6 +241,106 @@ function positionalReason(before: Chess, after: Chess, m: Move): string | null {
   return null;
 }
 
+// ----------------------------------------------------------------- quiet positional detectors (v1.5)
+/** legal moves of the piece on `sq` for `color`, whoever is to move in `fen` */
+function mobilityAt(fen: string, sq: Square, color: "w" | "b"): number {
+  const f = fen.split(" ");
+  f[1] = color;
+  f[3] = "-";
+  try {
+    return new Chess(f.join(" ")).moves({ square: sq, verbose: true }).length;
+  } catch {
+    return -1;
+  }
+}
+
+function pawnFiles(c: Chess, color: "w" | "b"): number[] {
+  const counts = new Array(8).fill(0);
+  for (const p of piecesOf(c, color)) if (p.type === "p") counts[p.sq.charCodeAt(0) - 97]++;
+  return counts;
+}
+const isolatedFiles = (counts: number[]) => counts.map((n, f) => (n > 0 && !(counts[f - 1] > 0) && !(counts[f + 1] > 0) ? f : -1)).filter((f) => f >= 0);
+const doubledFiles = (counts: number[]) => counts.map((n, f) => (n > 1 ? f : -1)).filter((f) => f >= 0);
+const fileName = (f: number) => String.fromCharCode(97 + f);
+
+/** an outpost: in the owner's attacking half, guarded by its own pawn, and no enemy pawn can ever attack it */
+function isOutpost(c: Chess, sq: Square, color: "w" | "b"): boolean {
+  const f = sq.charCodeAt(0) - 97;
+  const r = Number(sq[1]);
+  if (color === "w" ? r < 4 || r > 6 : r > 5 || r < 3) return false;
+  const back = color === "w" ? -1 : 1;
+  const guarded = [f - 1, f + 1].some((ff) => {
+    const p = ff >= 0 && ff < 8 ? c.get(sqName(ff, r - 1 + back)) : null;
+    return !!p && p.type === "p" && p.color === color;
+  });
+  if (!guarded) return false;
+  const enemy = color === "w" ? "b" : "w";
+  for (const ff of [f - 1, f + 1]) {
+    if (ff < 0 || ff > 7) continue;
+    for (let rr = 1; rr <= 8; rr++) {
+      const ahead = color === "w" ? rr > r : rr < r;
+      const p = c.get(sqName(ff, rr - 1));
+      if (ahead && p && p.type === "p" && p.color === enemy) return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * What a quiet move gave away, in plain words: which piece got worse, which pawn became weak, which square or
+ * file the opponent gets. Returns the end of a sentence that starts with the move ("Nh4 puts your knight ...").
+ */
+function quietProblem(fenBefore: string, what: Move, fenAfter: string, reply: string | undefined): string | null {
+  const before = new Chess(fenBefore);
+  const after = new Chess(fenAfter);
+  const side = what.color;
+  const opp = side === "w" ? "b" : "w";
+  // a piece put on a poor square
+  if ("nbrq".includes(what.piece) && !what.captured) {
+    const mobBefore = mobilityAt(fenBefore, what.from, side);
+    const mobAfter = mobilityAt(fenAfter, what.to, side);
+    if (mobAfter >= 0 && mobBefore >= 0 && mobAfter <= 3 && mobAfter <= mobBefore - 3)
+      return mobAfter === 0
+        ? `puts your ${NAME[what.piece]} on ${what.to}, where it has no moves at all`
+        : `puts your ${NAME[what.piece]} on ${what.to}, where it has only ${mobAfter} square${mobAfter > 1 ? "s" : ""} to go to`;
+  }
+  // undeveloping: a minor piece goes back home
+  const home = side === "w" ? "1" : "8";
+  if ((what.piece === "n" || what.piece === "b") && what.to[1] === home && what.from[1] !== home)
+    return `takes your ${NAME[what.piece]} back to ${what.to}, which costs time`;
+  // pawn structure
+  const cb = pawnFiles(before, side);
+  const ca = pawnFiles(after, side);
+  const newIso = isolatedFiles(ca).filter((f) => !isolatedFiles(cb).includes(f));
+  if (newIso.length) return `leaves your ${fileName(newIso[0])}-pawn isolated, with no pawn beside it to protect it`;
+  const newDbl = doubledFiles(ca).filter((f) => !doubledFiles(cb).includes(f));
+  if (newDbl.length) return `doubles your pawns on the ${fileName(newDbl[0])}-file`;
+  // a pawn move that walls in our own bishop
+  if (what.piece === "p") {
+    const sqColor = (sq: string) => ((sq.charCodeAt(0) - 97 + Number(sq[1])) % 2 === 0 ? "light" : "dark");
+    const bishops = piecesOf(after, side).filter((p) => p.type === "b" && sqColor(p.sq) === sqColor(what.to));
+    for (const b of bishops) {
+      const was = mobilityAt(fenBefore, b.sq, side);
+      const now = mobilityAt(fenAfter, b.sq, side);
+      if (now <= 2 && was >= now + 2) return `walls in your ${sqColor(b.sq)}-squared bishop behind its own pawns`;
+    }
+  }
+  // what the opponent's best reply gets out of it
+  const rp = reply ? play(fenAfter, reply) : null;
+  if (rp) {
+    const m = rp.m;
+    if ((m.piece === "n" || m.piece === "b") && !m.captured && isOutpost(rp.c, m.to, opp))
+      return `lets your opponent plant a ${NAME[m.piece]} on ${m.to} with ${m.san}, where no pawn can chase it away`;
+    if (m.piece === "r" && m.from[0] !== m.to[0] && fileIsOpen(rp.c, m.to[0]))
+      return `hands your opponent the open ${m.to[0]}-file: ${m.san}`;
+    if (m.piece === "p" && isPassed(rp.c, m.to, opp)) return `lets your opponent push a passed pawn with ${m.san}`;
+    const pos = positionalReason(after, rp.c, m);
+    if (pos) return `gives your opponent time for ${m.san}, which ${pos.replace(/\byour\b/g, "their")}`;
+    return `gives your opponent time for ${m.san}`;
+  }
+  return null;
+}
+
 const queensOn = (c: Chess) => piecesOf(c, "w").some((p) => p.type === "q") || piecesOf(c, "b").some((p) => p.type === "q");
 
 /** SANs of a line from `fen` (stops at the first illegal move) */
@@ -422,5 +522,8 @@ export function explain(x: ExplainInput): Explanation {
   if (what && what.piece === "q" && (Number(x.fenBefore.split(" ")[5]) || 1) <= 8 && !what.captured)
     return { problem: `${x.san} brings the queen out early, where it can be chased with tempo.`, better };
   if (what?.captured) return { problem: `Capturing with ${x.san} isn't the most accurate here.`, better };
+  // quiet moves: name the actual idea (a piece that got worse, a weak pawn, a square or file handed over)
+  const quiet = what ? quietProblem(x.fenBefore, what, x.fenAfter, reply) : null;
+  if (quiet) return { problem: `${x.san} ${quiet}.`, better };
   return { problem: `${x.san} lets your opponent improve their position.`, better };
 }

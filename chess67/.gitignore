@@ -11,3 +11,7 @@ android/.gradle
 android/build
 android/local.properties
 web-test-shots/
+# Stockfish 19 (scripts/fetch-engine.mjs fetches them at build time)
+public/engine/sf19/
+public/engine/stockfish-19-*
+src-tauri/binaries/

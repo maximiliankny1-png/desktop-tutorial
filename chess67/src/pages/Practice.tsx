@@ -5,6 +5,7 @@ import { Stockfish, whiteCp, winPercent } from "../engines/stockfish.ts";
 import { CLS_INFO, type GameReview } from "../lib/review.ts";
 import type { GameTree, TreeNode } from "../lib/tree.ts";
 import { playSound, soundForMove } from "../lib/sound.ts";
+import { t } from "../lib/i18n.ts";
 
 type State = "try" | "checking" | "correct" | "wrong" | "shown";
 
@@ -101,7 +102,7 @@ export default function Practice(props: {
       return;
     }
     setState("checking");
-    if (!sf.current) sf.current = new Stockfish();
+    if (!sf.current) sf.current = new Stockfish("full");
     const res = await sf.current.analyze({ fen: node.fen, depth: 14 });
     const wtm = node.fen.split(" ")[1] === "w";
     let cp = res.lines[0] ? whiteCp(res.lines[0], wtm) : 0;
@@ -162,10 +163,10 @@ export default function Practice(props: {
         <div className="state-icon good">
           <Icon.check />
         </div>
-        <h2>No mistakes to practice</h2>
-        <div className="muted">No mistakes or blunders{userColor ? " by you" : ""} in this game. Nice!</div>
+        <h2>{t("No mistakes to practice")}</h2>
+        <div className="muted">{t("No mistakes or blunders")}{userColor ? t(" by you") : ""} {t("in this game. Nice!")}</div>
         <button className="btn primary" onClick={props.onExit}>
-          Back to review
+          {t("Back to review")}
         </button>
       </div>
     );
@@ -178,10 +179,10 @@ export default function Practice(props: {
       <div className="card col" style={{ gap: 10, flex: "none" }}>
         <div className="row">
           <span className="label grow">
-            Practice · {k + 1} of {items.length}
+            {t("Practice · {k} of {length}", { k: k + 1, length: items.length })}
           </span>
           <button className="btn ghost" onClick={props.onExit}>
-            Exit
+            {t("Exit")}
           </button>
         </div>
         <div className="row" style={{ gap: 6 }}>
@@ -203,16 +204,16 @@ export default function Practice(props: {
         <div className="col" style={{ gap: 3 }}>
           <span className="big">
             {state === "correct"
-              ? "Well done!"
+              ? t("Well done!")
               : state === "checking"
-                ? "Checking…"
+                ? t("Checking…")
                 : state === "shown"
-                  ? "Solution"
-                  : `Find a better move for ${moverWhite ? "White" : "Black"}`}
+                  ? t("Solution")
+                  : t("Find a better move for {0}", { 0: moverWhite ? "White" : "Black" })}
           </span>
           <span className="small muted">
             {msg ||
-              `In the game, ${moveNo}${moverWhite ? "." : "..."} ${item.m.san} was a ${info.label.toLowerCase()}.`}
+              t("In the game, {move} was a {cls}.", { move: `${moveNo}${moverWhite ? "." : "..."} ${item.m.san}`, cls: t(info.label).toLowerCase() })}
           </span>
         </div>
       </div>
@@ -223,18 +224,18 @@ export default function Practice(props: {
             className="btn primary big wide"
             onClick={() => (k + 1 < items.length ? setK(k + 1) : props.onExit())}
           >
-            {k + 1 < items.length ? "Next mistake" : "Finish"}
+            {k + 1 < items.length ? t("Next mistake") : t("Finish")}
           </button>
         ) : (
           <div className="row">
             <button className="btn grow" onClick={() => setHintOn(true)} disabled={hintOn}>
-              <Icon.bulb /> Hint
+              <Icon.bulb /> {t("Hint")}
             </button>
             <button className="btn grow" onClick={showAnswer}>
-              <Icon.eye /> Show answer
+              <Icon.eye /> {t("Show answer")}
             </button>
             <button className="btn grow" onClick={() => (k + 1 < items.length ? setK(k + 1) : props.onExit())}>
-              Skip
+              {t("Skip")}
             </button>
           </div>
         )}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { progressStore, levelInfo, levelTitle, weekSummary, dailyStreak, dailySolvedToday, ACHIEVEMENTS, checkAchievements } from "../lib/progress.ts";
-import { courseStore, coursesCached, loadCourses, nextLesson, LEVEL_COLOR, type Course } from "../lib/courses.ts";
+import { progressStore, weekSummary, dailyStreak, dailySolvedToday, ACHIEVEMENTS, checkAchievements } from "../lib/progress.ts";
+import { courseStore, coursesCached, loadCourses, nextLesson, type Course } from "../lib/courses.ts";
 import { loadPuzzles } from "../lib/puzzles.ts";
 import { isWeb } from "../lib/platform.ts";
 import { Icon } from "../components/icons.tsx";
@@ -10,7 +10,8 @@ import { gamesStore, playStore, puzzleStore, SOURCE_TAG } from "../lib/store.ts"
 import { MyEloCard, ChessComCard, InsightsCard } from "../components/ProfileCards.tsx";
 import { CAT_ICON } from "./Achievements.tsx";
 import { enterHome, leaveHome } from "../lib/music.ts";
-import { Lcd } from "../components/Lcd.tsx";
+import { trainerStore } from "../components/OpeningTrainer.tsx";
+import { currentLanguage, t } from "../lib/i18n.ts";
 
 /** Your accuracy in reviewed games where we know which side you played. */
 function AccuracyTrend() {
@@ -21,7 +22,7 @@ function AccuracyTrend() {
     .reverse()
     .map((g) => g.accuracy![g.userColor!]);
   if (pts.length < 2)
-    return <div className="faint small">Review a few of your games to see your accuracy trend here.</div>;
+    return <div className="faint small">{t("Review a few of your games to see your accuracy trend here.")}</div>;
   const avg = pts.reduce((a, b) => a + b, 0) / pts.length;
   const w = 280;
   const h = 70;
@@ -31,8 +32,8 @@ function AccuracyTrend() {
   return (
     <div className="col" style={{ gap: 4 }}>
       <div className="row" style={{ justifyContent: "space-between" }}>
-        <span className="k label">Accuracy trend</span>
-        <span className="small muted">avg {avg.toFixed(1)}%</span>
+        <span className="k label">{t("Accuracy trend")}</span>
+        <span className="small muted">{t("avg {avg}%", { avg: avg.toFixed(1) })}</span>
       </div>
       <svg viewBox={`0 0 ${w} ${h}`} style={{ width: "100%", height: 70 }} preserveAspectRatio="none">
         <line x1={0} x2={w} y1={y(avg)} y2={y(avg)} style={{ stroke: "var(--border-strong)" }} strokeDasharray="4 3" vectorEffect="non-scaling-stroke" />
@@ -67,8 +68,7 @@ export default function Home() {
   const botGames = games.filter((g) => g.source === "bot");
   const wins = botGames.filter((g) => g.result !== "1/2-1/2" && (g.result === "1-0") === (g.userColor === "w")).length;
   const hour = new Date().getHours();
-  const greet = hour < 5 ? "Late night chess" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-  const lv = levelInfo(prog.xp);
+  const greet = hour < 5 ? t("Late night chess") : hour < 12 ? t("Good morning") : hour < 18 ? t("Good afternoon") : t("Good evening");
   const next = courses ? nextLesson(courses) : null;
   const week = weekSummary();
   const streak = dailyStreak();
@@ -77,133 +77,112 @@ export default function Home() {
   const allLessons = courses ? courses.reduce((n, c) => n + c.lessons.length, 0) : 0;
   const passedLessons = Object.values(cs.progress).filter((p) => p.passed).length;
   const maxDay = Math.max(10, ...week.perDay);
-
-  const tiles = [
-    {
-      title: "Daily puzzle",
-      text: solvedToday ? `Solved today · ${streak}-day streak` : streak ? `Keep your ${streak}-day streak alive` : "One new puzzle every day",
-      icon: Icon.calendar,
-      sec: "var(--c-puzzles)",
-      badge: streak ? streak : null,
-      go: () => navigate("puzzles", { tab: "daily" }),
-    },
-    {
-      title: "Play Sev",
-      text: `Human-like bot at ${play.elo} · My Elo ${play.rating ?? 1000}`,
-      icon: Icon.play,
-      sec: "var(--c-play)",
-      badge: null,
-      go: () => navigate("play"),
-    },
-    {
-      title: "Puzzles",
-      text: `Rating ${ps.rating} · themes, rush & streak`,
-      icon: Icon.puzzle,
-      sec: "var(--c-puzzles)",
-      badge: null,
-      go: () => navigate("puzzles"),
-    },
-    {
-      title: "Openings",
-      text: "Memorise every book line",
-      icon: Icon.target,
-      sec: "var(--c-openings)",
-      badge: null,
-      go: () => navigate("learn"),
-    },
-  ];
+  const trainer = trainerStore.use();
+  const openingsDue = Object.values(trainer.cards).filter((c) => c.due <= Date.now()).length;
+  const lastGame = (() => {
+    const g = games[0];
+    if (!g) return null;
+    const plies = g.pgn
+      .replace(/\[[^\]]*\]/g, " ")
+      .replace(/\{[^}]*\}/g, " ")
+      .replace(/\d+\.(\.\.)?/g, " ")
+      .split(/\s+/)
+      .filter((tt) => tt && !/^(1-0|0-1|1\/2-1\/2|\*)$/.test(tt)).length;
+    const moves = Math.ceil(plies / 2);
+    const res =
+      g.result === "1/2-1/2" ? "draw" : !g.userColor || g.result === "*" ? "played" : (g.result === "1-0") === (g.userColor === "w") ? "won" : "lost";
+    const verb = res === "won" ? t("Won") : res === "lost" ? t("Lost") : res === "draw" ? t("Drawn") : t("Played");
+    const acc = g.accuracy && g.userColor ? ` · ${g.accuracy[g.userColor].toFixed(0)}% accuracy` : "";
+    return { g, text: t("{result} in {moves}", { result: verb, moves }) + acc };
+  })();
 
   return (
     <div className="page home">
       <section className="home-head">
-        {next ? (
-          <div className="next-up" onClick={() => navigate("courses", { lesson: next.lesson.id })} style={{ "--lv": LEVEL_COLOR[next.course.level] } as React.CSSProperties}>
-            <span className="eyebrow">
-              {greet} · {passedLessons ? "next lesson" : "first lesson"} · <span className="lv-dot" /> {next.course.level}
-            </span>
-            <h1 className="poster">{next.lesson.title}</h1>
-            <span className="next-meta">
-              {next.course.title} · {next.lesson.video.minutes} min video, key points, practice, exam
-            </span>
-            <div className="next-actions">
-              <button className="btn primary big">
-                {passedLessons ? "Continue" : "Start"} <Icon.next />
-              </button>
-              <button
-                className="btn ghost"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  navigate("courses");
-                }}
-              >
-                All courses
-              </button>
-              <span className="next-progress">
-                <span className="xp-bar">
-                  <span style={{ width: `${(passedLessons / Math.max(1, allLessons)) * 100}%` }} />
-                </span>
-                <span className="faint small tnum">
-                  {passedLessons}/{allLessons} lessons
-                </span>
-              </span>
-            </div>
+        <div className="home-hello">
+          <h1>{greet}</h1>
+          <div className="sub tnum">
+            {t("Rating {n}", { n: play.rating ?? 1000 })}
+            {streak ? t(" · {count, plural, one {#-day streak} other {#-day streak}}", { count: streak }) : ""}
           </div>
-        ) : courses ? (
-          <div className="next-up" onClick={() => navigate("courses")}>
-            <span className="eyebrow">{greet}</span>
-            <h1 className="poster">Every lesson passed</h1>
-            <span className="next-meta">All {allLessons} lessons done. Replay any course to refresh it.</span>
-          </div>
-        ) : (
-          <div className="next-up skeleton" />
-        )}
-
-        <button className="clockface" onClick={() => navigate("achievements")} aria-label="Your ratings and level">
-          <span className="clockface-windows">
-            <Lcd value={play.rating ?? 1000} label="My Elo" />
-            <Lcd value={ps.rating} label="Puzzles" />
-            <Lcd className="wide" value={String(streak).padStart(3, "!")} label={solvedToday ? "Day streak · solved today" : "Day streak"} />
-          </span>
-          <span className="clockface-foot">
-            <span className="tnum">
-              Level {lv.level} · {levelTitle(lv.level)}
-            </span>
-            <span className="xp-bar thin">
-              <span style={{ width: `${lv.pct * 100}%` }} />
-            </span>
-            <span className="tnum">{prog.xp} XP</span>
-          </span>
-        </button>
-      </section>
-
-      <div className="keys">
-        {tiles.map((t) => (
-          <button key={t.title} className="key" onClick={t.go}>
-            <span className="ico">
-              <t.icon />
-            </span>
-            <span className="col grow" style={{ gap: 1, minWidth: 0 }}>
-              <span className="tile-title">
-                {t.title}
-                {t.badge && (
-                  <span className="streak-badge" aria-label={`${t.badge}-day streak`}>
-                    <Icon.fire /> {t.badge}
+          {next ? (
+            (() => {
+              const k = next.course.lessons.indexOf(next.lesson);
+              return (
+                <div
+                  className="next-up"
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => navigate("courses", { lesson: next.lesson.id })}
+                  onKeyDown={(e) => e.key === "Enter" && navigate("courses", { lesson: next.lesson.id })}
+                >
+                  <span className="kicker">
+                    {passedLessons ? t("Next lesson") : t("First lesson")} · {next.course.title}
                   </span>
-                )}
-              </span>
-              <span className="tile-text">{t.text}</span>
+                  <h2>{next.lesson.title}</h2>
+                  <span className="meta tnum">
+                    <span className="dots" aria-hidden>
+                      {next.course.lessons.slice(0, 8).map((l) => (
+                        <i key={l.id} className={cs.progress[l.id]?.passed ? "done" : ""} />
+                      ))}
+                    </span>
+                    {t("Lesson {k} of {length} · about {minutes} minutes", { k: k + 1, length: next.course.lessons.length, minutes: next.lesson.video.minutes })}
+                  </span>
+                  <button className="btn primary">{passedLessons ? t("Continue") : t("Start")}</button>
+                </div>
+              );
+            })()
+          ) : courses ? (
+            <div className="next-up" role="button" tabIndex={0} onClick={() => navigate("courses")}>
+              <span className="kicker">{t("Courses")}</span>
+              <h2>{t("Every lesson passed")}</h2>
+              <span className="meta">{t("All {allLessons} lessons done. Replay any course to refresh it.", { allLessons })}</span>
+            </div>
+          ) : (
+            <div className="next-up skeleton" />
+          )}
+        </div>
+
+        <div className="home-rows">
+          <button className="home-row" onClick={() => navigate("play")}>
+            <span className="t">
+              <b>{t("Play Sev")}</b>
+              <span>{t("Human-like bot at {elo}", { elo: play.elo })}</span>
             </span>
             <span className="chev" aria-hidden>
               <Icon.next />
             </span>
           </button>
-        ))}
-      </div>
+          <button className="home-row" onClick={() => navigate("puzzles", { tab: "daily" })}>
+            <span className="t">
+              <b>{t("Daily puzzle")}</b>
+              <span>{solvedToday ? t("Solved today") : streak ? t("Keep your {count, plural, one {#-day streak} other {#-day streak}}", { count: streak }) : t("One new puzzle every day")}</span>
+            </span>
+            <span className="v">{ps.rating}</span>
+          </button>
+          <button className="home-row" onClick={() => navigate("learn")}>
+            <span className="t">
+              <b>{t("Openings due")}</b>
+              <span>{openingsDue ? t("Lines to repeat today") : t("All caught up")}</span>
+            </span>
+            <span className="v">{openingsDue}</span>
+          </button>
+          <button className="home-row" onClick={() => (lastGame ? navigate("analysis", { gameId: lastGame.g.id }) : navigate("play"))}>
+            <span className="t">
+              <b>{t("Last game")}</b>
+              <span>{lastGame ? lastGame.text : t("No games yet")}</span>
+            </span>
+            <span className="chev" aria-hidden>
+              <Icon.next />
+            </span>
+          </button>
+        </div>
+      </section>
 
       <div className="home-cards">
         <div className="card col" style={{ gap: 12 }}>
           <div className="row">
-            <h2 className="grow">This week</h2>
+            <h2 className="grow">{t("This week")}</h2>
             <span className="pill">{week.xp} XP</span>
           </div>
           <div className="week-bars">
@@ -214,7 +193,7 @@ export default function Home() {
                   <div className="bar-track">
                     <div className="bar-fill" style={{ height: `${Math.max(v ? 8 : 0, (v / maxDay) * 100)}%` }} />
                   </div>
-                  <span className="faint small">{d.toLocaleDateString(undefined, { weekday: "narrow" })}</span>
+                  <span className="faint small">{d.toLocaleDateString(currentLanguage(), { weekday: "narrow" })}</span>
                 </div>
               );
             })}
@@ -222,22 +201,22 @@ export default function Home() {
           <div className="week-stats">
             <div>
               <b>{week.days}</b>
-              <span>active days</span>
+              <span>{t("active days")}</span>
             </div>
             <div>
               <b>{week.puzzlesSolved}</b>
-              <span>puzzles solved</span>
+              <span>{t("puzzles solved")}</span>
             </div>
             <div>
               <b>{week.lessons}</b>
-              <span>lessons passed</span>
+              <span>{t("lessons passed")}</span>
             </div>
             <div>
               <b>{week.games}</b>
-              <span>games played</span>
+              <span>{t("games played")}</span>
             </div>
           </div>
-          {week.xp === 0 && <div className="faint small">Nothing yet this week. A daily puzzle is a great 2-minute start.</div>}
+          {week.xp === 0 && <div className="faint small">{t("Nothing yet this week. A daily puzzle is a great 2-minute start.")}</div>}
         </div>
         <MyEloCard />
         <ChessComCard />
@@ -247,9 +226,9 @@ export default function Home() {
         <InsightsCard />
         <div className="card col" style={{ gap: 10 }}>
           <div className="row">
-            <h2 className="grow">Achievements</h2>
+            <h2 className="grow">{t("Achievements")}</h2>
             <button className="btn ghost" onClick={() => navigate("achievements")}>
-              See all
+              {t("See all")}
             </button>
           </div>
           {recentAch.length ? (
@@ -272,32 +251,32 @@ export default function Home() {
               <div className="art">
                 <Icon.trophy />
               </div>
-              <div>Solve a puzzle or pass a lesson to unlock your first achievement.</div>
+              <div>{t("Solve a puzzle or pass a lesson to unlock your first achievement.")}</div>
             </div>
           )}
         </div>
         <div className="card col" style={{ gap: 14 }}>
-          <h2>Your stats</h2>
+          <h2>{t("Your stats")}</h2>
           <div className="row" style={{ gap: 24 }}>
             <div className="stat">
               <span className="v">{ps.rating}</span>
-              <span className="k">Puzzle rating</span>
+              <span className="k">{t("Puzzle rating")}</span>
             </div>
             <div className="stat">
               <span className="v">
                 {wins}/{botGames.length}
               </span>
-              <span className="k">Wins vs Sev</span>
+              <span className="k">{t("Wins vs Sev")}</span>
             </div>
           </div>
           <div className="row" style={{ gap: 24 }}>
             <div className="stat">
               <span className="v">{ps.bestRush}</span>
-              <span className="k">Best rush</span>
+              <span className="k">{t("Best rush")}</span>
             </div>
             <div className="stat">
               <span className="v">{prog.daily.best}</span>
-              <span className="k">Best daily streak</span>
+              <span className="k">{t("Best daily streak")}</span>
             </div>
           </div>
           <AccuracyTrend />
@@ -306,9 +285,9 @@ export default function Home() {
 
       <div className="card" style={{ marginTop: 16 }}>
         <div className="row" style={{ marginBottom: 8 }}>
-          <h2 className="grow">Recent games</h2>
+          <h2 className="grow">{t("Recent games")}</h2>
           <button className="btn ghost" onClick={() => navigate("library")}>
-            See all
+            {t("See all")}
           </button>
         </div>
         {games.length === 0 ? (
@@ -316,14 +295,14 @@ export default function Home() {
             <div className="art">
               <Icon.play />
             </div>
-            <div className="title">No games yet</div>
-            <div>Play Sev or import your chess.com games. Every game gets a free Stockfish review.</div>
+            <div className="title">{t("No games yet")}</div>
+            <div>{t("Play Sev or import your chess.com games. Every game gets a free Stockfish review.")}</div>
             <div className="row">
               <button className="btn primary" onClick={() => navigate("play")}>
-                Play Sev
+                {t("Play Sev")}
               </button>
               <button className="btn" onClick={() => navigate("import")}>
-                Import games
+                {t("Import games")}
               </button>
             </div>
           </div>

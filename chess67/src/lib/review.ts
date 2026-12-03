@@ -1,19 +1,10 @@
 import { Chess } from "chess.js";
-import { Stockfish, whiteCp, winPercent, type EngineLine } from "../engines/stockfish.ts";
+import { Stockfish, nativeAvailable, whiteCp, winPercent, type EngineLine } from "../engines/stockfish.ts";
 import { lookupOpening } from "./openings.ts";
 import { explain } from "./explain.ts";
+import { classifyMove, type Cls } from "./classify.ts";
 
-export type Cls =
-  | "brilliant"
-  | "great"
-  | "best"
-  | "excellent"
-  | "good"
-  | "book"
-  | "inaccuracy"
-  | "mistake"
-  | "miss"
-  | "blunder";
+export type { Cls } from "./classify.ts";
 
 /** Chess 67's own classification palette (icons: components/ClsIcon.tsx). */
 export const CLS_INFO: Record<Cls, { label: string; color: string; sym: string; text: string }> = {
@@ -209,6 +200,9 @@ function emptyCounts(): Record<Cls, number> {
  * A fixed node count on a single-threaded engine with the hash cleared before every
  * position makes a review reproducible: the same game + setting always gives the same result.
  */
+/** native Stockfish 19 (desktop app) vs the WASM build: node budget factor for about the same review time */
+export const NATIVE_NODE_FACTOR = 3;
+
 export function reviewNodes(setting: number): number {
   const table: Record<number, number> = { 11: 150_000, 14: 400_000, 16: 1_000_000, 22: 3_000_000 };
   return table[setting] ?? Math.round(400_000 * Math.pow(1.6, setting - 14));
@@ -228,7 +222,9 @@ export async function reviewGame(
   signal: { cancelled: boolean },
 ): Promise<GameReview | null> {
   const total = fens.length;
-  const nodes = reviewNodes(depth);
+  // the native engine (desktop app) is several times faster than WASM: give it more nodes for the same time
+  const native = await nativeAvailable();
+  const nodes = Math.round(reviewNodes(depth) * (native ? NATIVE_NODE_FACTOR : 1));
   const evals: (PosEval | null)[] = new Array(total).fill(null);
   let done = 0;
   const queue: number[] = [];
@@ -242,8 +238,11 @@ export async function reviewGame(
   onProgress(done, total);
 
   const cores = typeof navigator !== "undefined" ? navigator.hardwareConcurrency || 4 : 4;
-  const nWorkers = Math.max(1, Math.min(4, cores - 1, queue.length));
-  const engines = Array.from({ length: nWorkers }, () => new Stockfish());
+  // each full-NNUE WASM engine holds its own copy of the network: fewer of them in a browser, fewest on phones
+  const phone = typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches;
+  const maxEngines = native ? 4 : phone ? 2 : 3;
+  const nWorkers = Math.max(1, Math.min(maxEngines, cores - 1, queue.length));
+  const engines = Array.from({ length: nWorkers }, () => new Stockfish("full"));
   try {
     await Promise.all(
       engines.map(async (eng) => {
@@ -288,7 +287,7 @@ export async function reviewGame(
       .map((m) => m.from + m.to + (m.promotion ?? ""))
       .filter((u) => u !== exclude);
     if (!others.length) return null;
-    altEngine ??= new Stockfish();
+    altEngine ??= new Stockfish("full");
     altEngine.newGame();
     const res = await altEngine.analyze({ fen, nodes, multipv: 1, searchmoves: others });
     if (!res.lines.length) return null;
@@ -304,56 +303,33 @@ export async function reviewGame(
     const uci = ucis[i - 1];
     const winAfter = winPercent(sign * after.cp);
 
-    const classify = (bef: PosEval) => {
-      const winBefore = winPercent(sign * bef.cp);
-      const loss = Math.max(0, winBefore - winAfter);
-      const isBest = bef.best === uci;
-      let cls: Cls;
-      if (i <= bookUntil) cls = "book";
-      else if (isBest || loss < 0.6) {
-        cls = "best";
-        // only-move: second best is much worse
-        if (bef.secondCp !== null && isBest) {
-          const secondWin = winPercent(sign * bef.secondCp);
-          if (winAfter - secondWin >= 18 && winBefore < 97 && winAfter > 30) cls = "great";
-        }
-      } else if (loss < 2.5) cls = "excellent";
-      else if (loss < 6) cls = "good";
-      else if (loss < 12) cls = "inaccuracy";
-      else if (loss < 22) cls = "mistake";
-      else cls = "blunder";
-
-      // brilliant (rare): a real sacrifice that is the best or near-best move and isn't losing.
-      // Not when already totally winning (unless it forces mate), and not refuted by the reply.
-      const forcesMate = after.mate !== null && sign * after.mate > 0;
-      if ((cls === "best" || cls === "great" || (cls === "excellent" && loss < 1.5)) && winAfter >= 50 && (winBefore < 95 || forcesMate)) {
-        if (isSacrifice(fens[i - 1], uci) && (after.mate === null || sign * after.mate > 0)) cls = "brilliant";
-      }
-      // missed: opponent just erred and we didn't punish it
-      if ((cls === "inaccuracy" || cls === "mistake" || cls === "blunder") && moves.length) {
-        const prev = moves[moves.length - 1];
-        if ((prev.cls === "mistake" || prev.cls === "blunder" || prev.cls === "miss") && winAfter < 75 && winBefore >= 60 && cls !== "blunder") {
-          cls = "miss";
-        }
-      }
-      // taking a piece the opponent just blundered is the obvious move, not a "great" one
-      if (cls === "great" && sans[i - 1].includes("x") && moves.length && ["blunder", "mistake", "miss"].includes(moves[moves.length - 1].cls)) cls = "best";
-      // allowing a forced mate (that wasn't already on the board) is at least a mistake
-      const allowsMate = after.mate !== null && sign * after.mate < 0 && !(bef.mate !== null && sign * bef.mate < 0);
-      if (allowsMate && loss >= 3 && (cls === "best" || cls === "excellent" || cls === "good" || cls === "inaccuracy")) cls = winBefore >= 20 ? "blunder" : "mistake";
-      // mate missed while still winning: treat as miss rather than blunder
-      if (cls === "blunder" && bef.mate !== null && sign * bef.mate > 0 && winAfter > 80) cls = "miss";
-      return { cls, loss };
-    };
+    // chess.com-style classes: thresholds and rules live in lib/classify.ts (tested by scripts/test-classify.ts)
+    const classify = (bef: PosEval) =>
+      classifyMove({
+        book: i <= bookUntil,
+        isBest: bef.best === uci,
+        winBefore: winPercent(sign * bef.cp),
+        winAfter,
+        secondWin: bef.secondCp !== null ? winPercent(sign * bef.secondCp) : null,
+        sacrifice: isSacrifice(fens[i - 1], uci),
+        mateBefore: bef.mate !== null ? sign * bef.mate : null,
+        mateAfter: after.mate !== null ? sign * after.mate : null,
+        prevCls: moves.length ? moves[moves.length - 1].cls : null,
+        capture: sans[i - 1].includes("x"),
+      });
 
     let { cls, loss } = classify(before);
     // The played move is the engine's own choice (or there is no choice), yet it rates as a mistake:
     // the "before" search didn't see far enough. Search again without the played move. If another
     // move really is better, that's the better move (same node budget); if not, the move was best.
     const isBadCls = (c: Cls) => c === "inaccuracy" || c === "mistake" || c === "miss" || c === "blunder";
-    if (isBadCls(cls) && (!before.best || before.best === uci) && !signal.cancelled) {
+    // Same when the engine's own move walks into a forced mate it hadn't seen (its search stopped mid-iteration):
+    // win % can't tell "lost" from "mated", so ask whether another move avoids the mate.
+    const newlyMated = after.mate !== null && sign * after.mate < 0 && !(before.mate !== null && sign * before.mate < 0);
+    if ((isBadCls(cls) || newlyMated) && (!before.best || before.best === uci) && !signal.cancelled) {
       const alt = await altSearch(fens[i - 1], uci);
-      if (alt && alt.best && winPercent(sign * alt.cp) > winAfter + 2) {
+      const altAvoidsMate = !!alt && newlyMated && !(alt.mate !== null && sign * alt.mate < 0);
+      if (alt && alt.best && (winPercent(sign * alt.cp) > winAfter + 2 || altAvoidsMate)) {
         before = { ...alt, secondCp: null };
         ({ cls, loss } = classify(before));
       } else {

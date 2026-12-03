@@ -13,7 +13,7 @@ const pick = <T,>(a: T[]): T => a[Math.floor(Math.random() * a.length)];
 
 /** Evaluations are queued so they never cancel each other. */
 export class Commentator {
-  private sf = new Stockfish();
+  private sf = new Stockfish("lite");
   private queue: Promise<unknown> = Promise.resolve();
   private cache = new Map<string, Promise<number>>();
 

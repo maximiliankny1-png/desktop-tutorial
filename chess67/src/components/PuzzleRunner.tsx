@@ -4,6 +4,7 @@ import Board from "./Board.tsx";
 import { loadPuzzles, pickPuzzle, themeIdByKey, type Puzzle } from "../lib/puzzles.ts";
 import { playSound, soundForMove } from "../lib/sound.ts";
 import { FocusButton, FocusLayout, MoveBar, useFocusLeaveOnUnmount, useFocusMode } from "./FocusLayout.tsx";
+import { t } from "../lib/i18n.ts";
 
 /** A small self-contained puzzle set (used for lesson practice). */
 export default function PuzzleRunner(props: { themes: string[]; count: number; maxRating: number; target: number; onDone: (solved: number) => void }) {
@@ -44,7 +45,7 @@ export default function PuzzleRunner(props: { themes: string[]; count: number; m
     setFen(p.fen);
     setLast(null);
     setStatus("wait");
-    const t = setTimeout(() => {
+    const tt = setTimeout(() => {
       const m = chess.move({ from: p.moves[0].slice(0, 2), to: p.moves[0].slice(2, 4), promotion: p.moves[0][4] });
       soundForMove(m);
       st.current!.idx = 1;
@@ -52,11 +53,11 @@ export default function PuzzleRunner(props: { themes: string[]; count: number; m
       setLast([m.from, m.to]);
       setStatus("turn");
     }, 600);
-    return () => clearTimeout(t);
+    return () => clearTimeout(tt);
   }, [p]);
 
-  if (!list) return <div className="row muted"><span className="spinner" /> Loading puzzles…</div>;
-  if (!list.length) return <div className="muted">No matching puzzles found.</div>;
+  if (!list) return <div className="row muted"><span className="spinner" /> {t("Loading puzzles…")}</div>;
+  if (!list.length) return <div className="muted">{t("No matching puzzles found.")}</div>;
 
   const userColor = p ? (p.fen.split(" ")[1] === "w" ? "black" : "white") : "white";
 
@@ -115,15 +116,15 @@ export default function PuzzleRunner(props: { themes: string[]; count: number; m
           board={<Board fen={fen} orientation={userColor} movable={status === "turn" ? userColor : null} lastMove={last} onMove={onMove} />}
           moveBar={
             <MoveBar
-              label={status === "ok" ? "Solved" : status === "fail" ? "Not the move" : `Puzzle ${i + 1} of ${list.length} · ${userColor === "white" ? "White" : "Black"} to move`}
+              label={status === "ok" ? t("Solved") : status === "fail" ? t("Not the move") : t("Puzzle {0} of {1} · {2} to move", { 0: i + 1, 1: list.length, 2: userColor === "white" ? "White" : "Black" })}
               extra={
                 status === "ok" ? (
                   <button className="btn primary" onClick={next}>
-                    {i + 1 >= list.length ? "Finish" : "Next"}
+                    {i + 1 >= list.length ? t("Finish") : t("Next")}
                   </button>
                 ) : status === "fail" ? (
                   <button className="btn" onClick={() => setStatus("turn")}>
-                    Try again
+                    {t("Try again")}
                   </button>
                 ) : undefined
               }
@@ -137,18 +138,18 @@ export default function PuzzleRunner(props: { themes: string[]; count: number; m
       )}
       <div className="col" style={{ gap: 10, minWidth: 220, flex: 1 }}>
         <span className="label">
-          Puzzle {i + 1} of {list.length} · rating {p?.rating}
+          {t("Puzzle {i} of {length} · rating {rating}", { i: i + 1, length: list.length, rating: p?.rating ?? "" })}
         </span>
         <div className={`puzzle-status ${status === "ok" ? "ok" : status === "fail" ? "fail" : "turn"}`}>
           <div className={`turn-dot ${userColor === "white" ? "w" : "b"}`} />
           <span className="big">
-            {status === "ok" ? "Solved!" : status === "fail" ? "Not the move. Try again" : status === "wait" ? "…" : `${userColor === "white" ? "White" : "Black"} to move`}
+            {status === "ok" ? t("Solved!") : status === "fail" ? t("Not the move. Try again") : status === "wait" ? "…" : t("{0} to move", { 0: userColor === "white" ? "White" : "Black" })}
           </span>
         </div>
         {status === "fail" && (
           <div className="row">
             <button className="btn grow" onClick={() => setStatus("turn")}>
-              Try again
+              {t("Try again")}
             </button>
             <button
               className="btn grow"
@@ -158,17 +159,17 @@ export default function PuzzleRunner(props: { themes: string[]; count: number; m
                 onMove(u.slice(0, 2), u.slice(2, 4), u[4], true);
               }}
             >
-              Show move
+              {t("Show move")}
             </button>
           </div>
         )}
         {status === "ok" && (
           <button className="btn primary" onClick={next}>
-            {i + 1 >= list.length ? "Finish practice" : "Next puzzle"}
+            {i + 1 >= list.length ? t("Finish practice") : t("Next puzzle")}
           </button>
         )}
         <div className="row">
-          <span className="faint small grow">Solved first try: {solved}</span>
+          <span className="faint small grow">{t("Solved first try: {solved}", { solved })}</span>
           <FocusButton />
         </div>
       </div>

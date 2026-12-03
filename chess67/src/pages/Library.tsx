@@ -4,10 +4,11 @@ import { resultPill } from "../components/common.tsx";
 import { navigate } from "../lib/nav.ts";
 import { deleteGame, gamesStore, SOURCE_TAG } from "../lib/store.ts";
 import { downloadText } from "../lib/toast.ts";
+import { t } from "../lib/i18n.ts";
 
 const SOURCES = [
-  { v: "all", l: "All" },
-  { v: "bot", l: "vs Bots" },
+  { v: "all", l: t("All") },
+  { v: "bot", l: t("vs Bots") },
   { v: "chess.com", l: "chess.com" },
   { v: "lichess", l: "lichess" },
   { v: "pgn", l: "PGN" },
@@ -29,9 +30,9 @@ export default function Library() {
     <div className="page">
       <div className="row" style={{ alignItems: "flex-end", marginBottom: 18 }}>
         <div className="grow">
-          <h1>My games</h1>
+          <h1>{t("My games")}</h1>
           <div className="muted">
-            {games.length} saved game{games.length === 1 ? "" : "s"}. Bot games are saved automatically.
+            {t("{count, plural, one {# saved game} other {# saved games}}. Bot games are saved automatically.", { count: games.length })}
           </div>
         </div>
         <button
@@ -39,12 +40,12 @@ export default function Library() {
           disabled={!shown.length}
           onClick={() => downloadText("chess67-games.pgn", shown.map((g) => g.pgn.trim()).join("\n\n\n"))}
         >
-          <Icon.download /> Export PGN
+          <Icon.download /> {t("Export PGN")}
         </button>
       </div>
 
       <div className="row wrap" style={{ marginBottom: 14 }}>
-        <input type="search" placeholder="Search players or openings" value={q} onChange={(e) => setQ(e.target.value)} style={{ width: 300 }} />
+        <input type="search" placeholder={t("Search players or openings")} value={q} onChange={(e) => setQ(e.target.value)} style={{ width: 300 }} />
         <div className="seg">
           {SOURCES.map((s) => (
             <button key={s.v} className={src === s.v ? "on" : ""} onClick={() => setSrc(s.v)}>
@@ -57,19 +58,19 @@ export default function Library() {
       {!shown.length ? (
         <div className="card empty">
           <div className="art">{games.length ? <Icon.search /> : <Icon.library />}</div>
-          <div className="title">{games.length ? "No games match" : "No games yet"}</div>
+          <div className="title">{games.length ? t("No games match") : t("No games yet")}</div>
           <div>
             {games.length
-              ? "Try a different name or opening, or clear the filter."
-              : "Games against Sev are saved here automatically. You can also import your chess.com or lichess games for a free review."}
+              ? t("Try a different name or opening, or clear the filter.")
+              : t("Games against Sev are saved here automatically. You can also import your chess.com or lichess games for a free review.")}
           </div>
           {!games.length && (
             <div className="row" style={{ justifyContent: "center", marginTop: 4 }}>
               <button className="btn primary" onClick={() => navigate("play")}>
-                Play Sev
+                {t("Play Sev")}
               </button>
               <button className="btn" onClick={() => navigate("import")}>
-                Import games
+                {t("Import games")}
               </button>
             </div>
           )}
@@ -105,7 +106,7 @@ export default function Library() {
                       navigate("analysis", { gameId: g.id, review: true });
                     }}
                   >
-                    {g.accuracy ? "Open review" : "Review"}
+                    {g.accuracy ? t("Open review") : t("Review")}
                   </button>
                   {confirm === g.id ? (
                     <button
@@ -121,12 +122,12 @@ export default function Library() {
                         setConfirm(null);
                       }}
                     >
-                      Delete?
+                      {t("Delete?")}
                     </button>
                   ) : (
                     <button
                       className="btn icon"
-                      title="Delete"
+                      title={t("Delete")}
                       onClick={(e) => {
                         e.stopPropagation();
                         setConfirm(g.id);

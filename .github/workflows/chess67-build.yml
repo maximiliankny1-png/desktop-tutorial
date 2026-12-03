@@ -99,6 +99,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          lfs: true # chess67/release/*.apk and *.exe are in Git LFS (over GitHub's 100 MB file limit)
       - uses: actions/download-artifact@v8
         with:
           path: artifacts

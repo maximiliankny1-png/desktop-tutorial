@@ -9,6 +9,8 @@ const CACHE = "chess67-" + BUILD;
 const META = "/__chess67_files.json";
 // Home music: not precached (it isn't needed for the first visit); kept across builds once it has played
 const MUSIC_CACHE = "c67-music-v1";
+// full-NNUE Stockfish (Analysis / Game Review): not precached; its parts are kept once downloaded (names carry a hash)
+const ENGINE_CACHE = "c67-engine-v19";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -78,6 +80,31 @@ self.addEventListener("fetch", (event) => {
         } catch {
           return (await caches.match("/", { cacheName: CACHE })) || (await caches.match("/")) || Response.error();
         }
+      })(),
+    );
+    return;
+  }
+
+  if (url.pathname.startsWith("/engine/sf19/")) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(ENGINE_CACHE);
+        // the manifest says which parts make up the current engine: network first, cached copy when offline
+        if (url.pathname.endsWith("manifest.json")) {
+          try {
+            const r = await fetch(req, { cache: "no-cache" });
+            if (r.ok) cache.put(url.pathname, r.clone()).catch(() => {});
+            return r;
+          } catch {
+            return (await cache.match(url.pathname)) || Response.error();
+          }
+        }
+        const hit = await cache.match(url.pathname);
+        if (hit) return hit;
+        const r = await fetch(req);
+        // never keep an HTML fallback page under an engine file's name
+        if (r.ok && r.status === 200 && !/text\/html/.test(r.headers.get("content-type") || "")) await cache.put(url.pathname, r.clone()).catch(() => {});
+        return r;
       })(),
     );
     return;

@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { enterFocus, exitFocus, useFocusMode } from "../lib/focus.ts";
 import { Icon } from "./icons.tsx";
+import { t } from "../lib/i18n.ts";
 
 /** Largest board edge (CSS px) for the space, rounded so every square is a whole number of device pixels. */
 export function crispBoardSize(px: number): number {
@@ -11,7 +12,7 @@ export function crispBoardSize(px: number): number {
 /** The button that opens focus mode; goes in each board page's controls. */
 export function FocusButton({ className = "btn icon" }: { className?: string }) {
   return (
-    <button className={`${className} focus-btn`} title="Focus mode: board only (Esc leaves)" aria-label="Focus mode" onClick={() => void enterFocus()}>
+    <button className={`${className} focus-btn`} title={t("Focus mode: board only (Esc leaves)")} aria-label={t("Focus mode")} onClick={() => void enterFocus()}>
       <Icon.focus />
     </button>
   );
@@ -47,8 +48,8 @@ export function FocusLayout(props: { board: ReactNode; top?: ReactNode; bottom?:
   }, []);
 
   return (
-    <div className="focus-layer" ref={wrap} role="dialog" aria-label="Focus mode">
-      <button className="focus-exit" onClick={() => void exitFocus()} title="Leave focus mode (Esc)" aria-label="Leave focus mode">
+    <div className="focus-layer" ref={wrap} role="dialog" aria-label={t("Focus mode")}>
+      <button className="focus-exit" onClick={() => void exitFocus()} title={t("Leave focus mode (Esc)")} aria-label={t("Leave focus mode")}>
         <Icon.unfocus />
       </button>
       <div className="focus-stack" style={{ width: size }}>
@@ -79,23 +80,23 @@ export function MoveBar(props: { label?: ReactNode; onFirst?: () => void; onPrev
   return (
     <div className="movebar">
       {props.onFirst && (
-        <button className="btn icon" onClick={props.onFirst} aria-label="First move">
+        <button className="btn icon" onClick={props.onFirst} aria-label={t("First move")}>
           <Icon.first />
         </button>
       )}
       {props.onPrev && (
-        <button className="btn icon" onClick={props.onPrev} aria-label="Previous move">
+        <button className="btn icon" onClick={props.onPrev} aria-label={t("Previous move")}>
           <Icon.prev />
         </button>
       )}
       <div className="movebar-label">{props.label}</div>
       {props.onNext && (
-        <button className="btn icon" onClick={props.onNext} aria-label="Next move">
+        <button className="btn icon" onClick={props.onNext} aria-label={t("Next move")}>
           <Icon.next />
         </button>
       )}
       {props.onLast && (
-        <button className="btn icon" onClick={props.onLast} aria-label="Last move">
+        <button className="btn icon" onClick={props.onLast} aria-label={t("Last move")}>
           <Icon.last />
         </button>
       )}

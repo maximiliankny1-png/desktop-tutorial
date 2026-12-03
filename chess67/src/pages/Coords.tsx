@@ -4,6 +4,7 @@ import { Seg } from "../components/common.tsx";
 import { boardColors, useSettings } from "../lib/store.ts";
 import { addXp, progressStore, XP } from "../lib/progress.ts";
 import { playSound } from "../lib/sound.ts";
+import { t } from "../lib/i18n.ts";
 
 const FILES = "abcdefgh";
 const DURATION = 30;
@@ -66,7 +67,7 @@ export default function Coords() {
     if (ok) {
       scoreRef.current++;
       setScore(scoreRef.current);
-      setTarget((t) => randomSquare(t));
+      setTarget((tt) => randomSquare(tt));
       playSound("move");
     } else {
       setMisses((m) => m + 1);
@@ -85,8 +86,8 @@ export default function Coords() {
           <Icon.grid />
         </span>
         <div>
-          <h1>Board vision</h1>
-          <div className="muted">Know every square without looking at the coordinates. Find as many as you can in 30 seconds.</div>
+          <h1>{t("Board vision")}</h1>
+          <div className="muted">{t("Know every square without looking at the coordinates. Find as many as you can in 30 seconds.")}</div>
         </div>
       </div>
       <div className="coords-layout">
@@ -116,46 +117,46 @@ export default function Coords() {
           <div className="row" style={{ justifyContent: "space-around" }}>
             <div className="stat" style={{ alignItems: "center" }}>
               <span className="v">{score}</span>
-              <span className="k">Score</span>
+              <span className="k">{t("Score")}</span>
             </div>
             <div className="stat" style={{ alignItems: "center" }}>
               <span className="v" style={{ color: left <= 5 && running ? "var(--red)" : undefined }}>
                 {left}s
               </span>
-              <span className="k">Time</span>
+              <span className="k">{t("Time")}</span>
             </div>
             <div className="stat" style={{ alignItems: "center" }}>
               <span className="v">{best}</span>
-              <span className="k">Best</span>
+              <span className="k">{t("Best")}</span>
             </div>
           </div>
           {!running && score > 0 && (
             <div className={`puzzle-status ${score >= best ? "ok" : "turn"}`}>
               <span className="big">
-                {score} found{misses ? `, ${misses} miss${misses === 1 ? "" : "es"}` : ""}
-                {score >= best && score > 0 ? " · New best!" : ""}
+                {t("{score} found", { score })}{misses ? t(", {count, plural, one {# miss} other {# misses}}", { count: misses }) : ""}
+                {score >= best && score > 0 ? t(" · New best!") : ""}
               </span>
             </div>
           )}
           <div className="col" style={{ gap: 6 }}>
-            <span className="label">Play as</span>
+            <span className="label">{t("Play as")}</span>
             <Seg
               value={side}
               options={[
-                { value: "white", label: "White" },
-                { value: "black", label: "Black" },
-                { value: "random", label: "Random" },
+                { value: "white", label: t("White") },
+                { value: "black", label: t("Black") },
+                { value: "random", label: t("Random") },
               ]}
               onChange={setSide}
             />
           </div>
           <label className="row small muted">
-            <input type="checkbox" checked={showCoords} onChange={(e) => setShowCoords(e.target.checked)} /> Show every square name (learning mode)
+            <input type="checkbox" checked={showCoords} onChange={(e) => setShowCoords(e.target.checked)} /> {t("Show every square name (learning mode)")}
           </label>
           <button className="btn primary big" onClick={start} disabled={running}>
-            {running ? "Go go go!" : score ? "Play again" : "Start"}
+            {running ? t("Go go go!") : score ? t("Play again") : t("Start")}
           </button>
-          <div className="faint small">Tip: say the square out loud as you click it. Each correct square earns 1 XP.</div>
+          <div className="faint small">{t("Tip: say the square out loud as you click it. Each correct square earns 1 XP.")}</div>
         </div>
       </div>
     </div>

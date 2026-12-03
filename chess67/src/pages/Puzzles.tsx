@@ -21,6 +21,7 @@ import { addXp, dailySolvedToday, dailyStreak, markDailySolved, progressStore, t
 import { mistakePuzzles, type MistakePuzzle } from "../lib/mistakes.ts";
 import { formatClock } from "../components/common.tsx";
 import { boardIntoView } from "../lib/mobile.ts";
+import { t } from "../lib/i18n.ts";
 
 type Mode = "rated" | "themes" | "daily" | "mine" | "rush" | "streak";
 type Status = "loading" | "opponent" | "turn" | "wrong" | "solved" | "failed";
@@ -72,7 +73,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
     timers.current.push(id);
   };
   const clearTimers = () => {
-    timers.current.forEach((t) => clearTimeout(t));
+    timers.current.forEach((tt) => clearTimeout(tt));
     timers.current = [];
   };
 
@@ -396,11 +397,10 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
             <Icon.check />
           </span>
           <div className="col" style={{ gap: 2 }}>
-            <span className="big">{r.failed ? "Solved (with help)" : "Correct! Puzzle solved"}</span>
+            <span className="big">{r.failed ? t("Solved (with help)") : t("Correct! Puzzle solved")}</span>
             {delta !== null && (
               <span className="small">
-                Rating {ps.rating} ({delta >= 0 ? "+" : ""}
-                {delta})
+                {t("Rating {rating} ({delta})", { rating: ps.rating, delta: `${delta >= 0 ? "+" : ""}${delta}` })}
               </span>
             )}
           </div>
@@ -413,10 +413,10 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
             <Icon.book />
           </span>
           <div className="col" style={{ gap: 2 }}>
-            <span className="big">Solution shown</span>
+            <span className="big">{t("Solution shown")}</span>
             {delta !== null && (
               <span className="small">
-                Rating {ps.rating} ({delta})
+                {t("Rating {rating} ({delta})", { rating: ps.rating, delta })}
               </span>
             )}
           </div>
@@ -429,8 +429,8 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
             <Icon.x />
           </span>
           <div className="col" style={{ gap: 2 }}>
-            <span className="big">That's not the move</span>
-            <span className="small">{isChallenge ? "" : "Try again, or view the solution."}</span>
+            <span className="big">{t("That's not the move")}</span>
+            <span className="small">{isChallenge ? "" : t("Try again, or view the solution.")}</span>
           </div>
         </div>
       );
@@ -438,9 +438,9 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
       <div className="puzzle-status turn">
         <div className={`turn-dot ${r.userColor}`} />
         <div className="col" style={{ gap: 2 }}>
-          <span className="big">{status === "opponent" ? "..." : `${toMove} to move`}</span>
+          <span className="big">{status === "opponent" ? "..." : t("{0} to move", { 0: toMove })}</span>
           <span className="small muted">
-            {r.idx <= 1 ? `Find the best move for ${toMove.toLowerCase()}.` : "Keep going, find the next move."}
+            {r.idx <= 1 ? t("Find the best move for {0}.", { 0: toMove.toLowerCase() }) : t("Keep going, find the next move.")}
           </span>
         </div>
       </div>
@@ -452,12 +452,12 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
       <div className="seg mode-grid" style={{ flex: "none" }}>
         {(
           [
-            ["rated", "Rated", Icon.target],
-            ["daily", "Daily", Icon.calendar],
-            ["mine", "My mistakes", Icon.refresh],
-            ["themes", "Themes", Icon.puzzle],
-            ["rush", "Rush", Icon.bolt],
-            ["streak", "Streak", Icon.fire],
+            ["rated", t("Rated"), Icon.target],
+            ["daily", t("Daily"), Icon.calendar],
+            ["mine", t("My mistakes"), Icon.refresh],
+            ["themes", t("Themes"), Icon.puzzle],
+            ["rush", t("Rush"), Icon.bolt],
+            ["streak", t("Streak"), Icon.fire],
           ] as const
         ).map(([m, label, Ico]) => (
           <button
@@ -476,20 +476,20 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
 
       {!loaded && (
         <div className="card row">
-          <div className="spinner" /> Loading puzzles...
+          <div className="spinner" /> {t("Loading puzzles...")}
         </div>
       )}
 
       {mode === "themes" && loaded && (
         <div className="card col" style={{ flex: "none", padding: 12 }}>
-          <span className="label">Theme</span>
+          <span className="label">{t("Theme")}</span>
           <div className="theme-chips">
             <button className={`chip ${theme === null ? "on" : ""}`} onClick={() => setTheme(null)}>
-              All
+              {t("All")}
             </button>
-            {themes.map((t) => (
-              <button key={t.id} className={`chip ${theme === t.id ? "on" : ""}`} onClick={() => setTheme(t.id)}>
-                {t.name}
+            {themes.map((tt) => (
+              <button key={tt.id} className={`chip ${theme === tt.id ? "on" : ""}`} onClick={() => setTheme(tt.id)}>
+                {tt.name}
               </button>
             ))}
           </div>
@@ -498,15 +498,15 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
 
       {mode === "rated" && loaded && (
         <div className="col" style={{ flex: "none", gap: 6 }}>
-          <span className="label">Difficulty</span>
+          <span className="label">{t("Difficulty")}</span>
           <div className="seg" style={{ display: "flex", flexWrap: "nowrap" }}>
             {(
               [
-                [-600, "Easiest"],
-                [-300, "Easier"],
-                [0, "Normal"],
-                [300, "Harder"],
-                [600, "Hardest"],
+                [-600, t("Easiest")],
+                [-300, t("Easier")],
+                [0, t("Normal")],
+                [300, t("Harder")],
+                [600, t("Hardest")],
               ] as const
             ).map(([v, l]) => (
               <button
@@ -525,21 +525,21 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
       {isChallenge && loaded && (!ch || ch.over) && (
         <div className="card col" style={{ gap: 12, alignItems: "center", textAlign: "center", padding: 24 }}>
           <div className="state-icon">{mode === "rush" ? <Icon.bolt /> : <Icon.fire />}</div>
-          <h2>{mode === "rush" ? "Puzzle Rush" : "Puzzle Streak"}</h2>
+          <h2>{mode === "rush" ? t("Puzzle Rush") : t("Puzzle Streak")}</h2>
           <div className="muted" style={{ lineHeight: 1.5 }}>
             {mode === "rush"
-              ? "Solve as many puzzles as you can in 3 minutes. They get harder as you go. Three mistakes and you're out."
-              : "Puzzles get harder with every solve. One mistake ends the streak."}
+              ? t("Solve as many puzzles as you can in 3 minutes. They get harder as you go. Three mistakes and you're out.")
+              : t("Puzzles get harder with every solve. One mistake ends the streak.")}
           </div>
           {ch?.over && (
             <div className="col" style={{ gap: 0 }}>
-              <span className="faint small">Your score</span>
+              <span className="faint small">{t("Your score")}</span>
               <span style={{ fontSize: 40, fontWeight: 800 }}>{ch.score}</span>
             </div>
           )}
-          <div className="muted small">Best: {mode === "rush" ? ps.bestRush : ps.bestStreak}</div>
+          <div className="muted small">{t("Best: {n}", { n: mode === "rush" ? ps.bestRush : ps.bestStreak })}</div>
           <button className="btn primary big" onClick={startChallenge}>
-            {ch?.over ? "Play again" : "Start"}
+            {ch?.over ? t("Play again") : t("Start")}
           </button>
         </div>
       )}
@@ -551,12 +551,12 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
               <span className="v" style={{ color: ch.endsAt - Date.now() < 20000 ? "var(--red)" : undefined }}>
                 {formatClock(ch.endsAt - Date.now()).replace(/\.\d$/, "")}
               </span>
-              <span className="k">Time</span>
+              <span className="k">{t("Time")}</span>
             </div>
           )}
           <div className="stat" style={{ alignItems: "center" }}>
             <span className="v">{ch.score}</span>
-            <span className="k">Solved</span>
+            <span className="k">{t("Solved")}</span>
           </div>
           {mode === "rush" && (
             <div className="stat" style={{ alignItems: "center" }}>
@@ -567,7 +567,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
                   </span>
                 ))}
               </span>
-              <span className="k">Strikes</span>
+              <span className="k">{t("Strikes")}</span>
             </div>
           )}
         </div>
@@ -580,10 +580,10 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
           </span>
           <div className="col grow" style={{ gap: 1 }}>
             <b>
-              {dailyStreak()} day streak{dailySolvedToday() ? " · solved today" : ""}
+              {t("{count, plural, one {# day streak} other {# day streak}}", { count: dailyStreak() })}{dailySolvedToday() ? t(" · solved today") : ""}
             </b>
             <span className="faint small">
-              Best {daily.best} · a new puzzle every day. Solve it without help to keep the streak.
+              {t("Best {best} · a new puzzle every day. Solve it without help to keep the streak.", { best: daily.best })}
             </span>
           </div>
         </div>
@@ -593,16 +593,16 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
           <div className="art">
             <Icon.search />
           </div>
-          <div className="title">No mistakes to train yet</div>
-          <div>Review your games (your bot games or imported chess.com games). Every mistake you make becomes a puzzle here.</div>
+          <div className="title">{t("No mistakes to train yet")}</div>
+          <div>{t("Review your games (your bot games or imported chess.com games). Every mistake you make becomes a puzzle here.")}</div>
           <button className="btn primary" onClick={() => navigate("library")}>
-            Go to My games
+            {t("Go to My games")}
           </button>
         </div>
       )}
       {mode === "mine" && mineInfo && r && (
         <div className="card small muted" style={{ flex: "none", padding: 10 }}>
-          Mistake {mineInfo.n} of {mineInfo.of}: {mineInfo.label}. In the game you played <b>{mineInfo.played}</b>. Find the better move.
+          {t("Mistake {n} of {of}: {label}. In the game you played", { n: mineInfo.n, of: mineInfo.of, label: mineInfo.label })} <b>{mineInfo.played}</b>{t(". Find the better move.")}
         </div>
       )}
       {(!isChallenge || ch?.active) && statusBox()}
@@ -612,25 +612,25 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
           {status === "turn" || status === "wrong" || status === "opponent" ? (
             <div className="row">
               <button className="btn grow" onClick={() => setHint((h) => Math.min(2, h + 1))} disabled={status !== "turn" || hint >= 2}>
-                <Icon.bulb /> {hint === 0 ? "Hint" : "More hint"}
+                <Icon.bulb /> {hint === 0 ? t("Hint") : t("More hint")}
               </button>
               <button className="btn grow" onClick={showSolution}>
-                <Icon.eye /> Solution
+                <Icon.eye /> {t("Solution")}
               </button>
               <FocusButton />
             </div>
           ) : (
             <>
               <button className="btn primary big wide" onClick={() => (mode === "daily" ? setMode("rated") : nextPuzzle())}>
-                {mode === "daily" ? "Continue with rated puzzles" : "Next puzzle"}
-                {mode !== "daily" && <span className="kbd" style={{ marginLeft: 6 }}>Enter</span>}
+                {mode === "daily" ? t("Continue with rated puzzles") : t("Next puzzle")}
+                {mode !== "daily" && <span className="kbd" style={{ marginLeft: 6 }}>{t("Enter")}</span>}
               </button>
               <div className="row">
                 <button className="btn grow" onClick={retry}>
-                  <Icon.refresh /> Retry
+                  <Icon.refresh /> {t("Retry")}
                 </button>
                 <button className="btn grow" onClick={analyze}>
-                  <Icon.analysis /> Analyze
+                  <Icon.analysis /> {t("Analyze")}
                 </button>
                 <FocusButton />
               </div>
@@ -643,9 +643,9 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
         <div className="card col" style={{ gap: 6, flex: "none", padding: 12 }}>
           <div className="row">
             <span className="grow" style={{ fontWeight: 700 }}>
-              Puzzle {r.p.id}
+              {t("Puzzle {id}", { id: r.p.id })}
             </span>
-            <span className="pill">Rating {r.p.rating}</span>
+            <span className="pill">{t("Rating {rating}", { rating: r.p.rating })}</span>
           </div>
           <div className="row wrap" style={{ gap: 4 }}>
             {themeKeys(r.p)
@@ -666,11 +666,11 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
           <div className="row" style={{ justifyContent: "space-between" }}>
             <div className="stat">
               <span className="v">{ps.rating}</span>
-              <span className="k">Puzzle rating</span>
+              <span className="k">{t("Puzzle rating")}</span>
             </div>
             <div className="stat" style={{ alignItems: "flex-end" }}>
               <span className="v">{ps.games}</span>
-              <span className="k">Played · {solvedPct}% solved</span>
+              <span className="k">{t("Played · {solvedPct}% solved", { solvedPct })}</span>
             </div>
           </div>
           {recent.length > 0 && (
@@ -699,11 +699,11 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
   const focusLabel = !r
     ? ""
     : status === "solved"
-      ? "Solved"
+      ? t("Solved")
       : status === "failed"
-        ? "Solution shown"
+        ? t("Solution shown")
         : status === "wrong"
-          ? "Not the move"
+          ? t("Not the move")
           : status === "opponent"
             ? "..."
             : `${toMove} to move`;
@@ -717,11 +717,11 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
           extra={
             status === "solved" || status === "failed" ? (
               <button className="btn primary" onClick={() => (mode === "daily" ? setMode("rated") : nextPuzzle())}>
-                Next
+                {t("Next")}
               </button>
             ) : status === "turn" ? (
               <button className="btn" onClick={() => setHint((h) => Math.min(2, h + 1))} disabled={hint >= 2}>
-                <Icon.bulb /> Hint
+                <Icon.bulb /> {t("Hint")}
               </button>
             ) : undefined
           }

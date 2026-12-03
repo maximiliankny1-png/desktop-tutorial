@@ -1,7 +1,10 @@
+import { tx } from "./i18n.ts";
 import { createStore } from "./store.ts";
 
 export type Level = "Beginner" | "Intermediate" | "Skilled" | "Master";
 export const LEVELS: Level[] = ["Beginner", "Intermediate", "Skilled", "Master"];
+/** level names as shown (translate with t() where displayed) */
+export const LEVEL_LABEL: Record<Level, string> = { Beginner: tx("Beginner"), Intermediate: tx("Intermediate"), Skilled: tx("Skilled"), Master: tx("Master") };
 export const LEVEL_COLOR: Record<Level, string> = {
   Beginner: "var(--lv-beginner)",
   Intermediate: "var(--lv-intermediate)",

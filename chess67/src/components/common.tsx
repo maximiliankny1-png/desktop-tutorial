@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useSettings } from "../lib/store.ts";
+import { t } from "../lib/i18n.ts";
 
 const START_COUNT: Record<string, number> = { p: 8, n: 2, b: 2, r: 2, q: 1 };
 const VAL: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9 };
@@ -19,12 +20,12 @@ export function material(fen: string, startFen?: string) {
   const capturedByWhite: string[] = []; // black pieces missing
   const capturedByBlack: string[] = [];
   let diff = 0;
-  for (const t of ["q", "r", "b", "n", "p"]) {
-    const blackMissing = Math.max(0, startOf(t) - (count[t] ?? 0));
-    const whiteMissing = Math.max(0, startOf(t.toUpperCase()) - (count[t.toUpperCase()] ?? 0));
-    for (let i = 0; i < blackMissing; i++) capturedByWhite.push(t);
-    for (let i = 0; i < whiteMissing; i++) capturedByBlack.push(t);
-    diff += ((count[t.toUpperCase()] ?? 0) - (count[t] ?? 0)) * VAL[t];
+  for (const tt of ["q", "r", "b", "n", "p"]) {
+    const blackMissing = Math.max(0, startOf(tt) - (count[tt] ?? 0));
+    const whiteMissing = Math.max(0, startOf(tt.toUpperCase()) - (count[tt.toUpperCase()] ?? 0));
+    for (let i = 0; i < blackMissing; i++) capturedByWhite.push(tt);
+    for (let i = 0; i < whiteMissing; i++) capturedByBlack.push(tt);
+    diff += ((count[tt.toUpperCase()] ?? 0) - (count[tt] ?? 0)) * VAL[tt];
   }
   return { capturedByWhite, capturedByBlack, diff };
 }
@@ -110,8 +111,8 @@ export function Modal(props: { children: ReactNode; onClose?: () => void; width?
 }
 
 export function formatClock(ms: number): string {
-  const t = Math.max(0, ms);
-  const totalSec = t / 1000;
+  const tt = Math.max(0, ms);
+  const totalSec = tt / 1000;
   if (totalSec < 10) {
     const s = Math.floor(totalSec);
     const tenths = Math.floor((totalSec - s) * 10);
@@ -129,5 +130,5 @@ export function resultPill(result: string, userColor?: "w" | "b") {
   if (result !== "1-0" && result !== "0-1") return <span className="pill">*</span>;
   if (!userColor) return <span className="pill">{result}</span>;
   const won = (result === "1-0") === (userColor === "w");
-  return <span className={`pill ${won ? "win" : "loss"}`}>{won ? "Won" : "Lost"}</span>;
+  return <span className={`pill ${won ? "win" : "loss"}`}>{won ? t("Won") : t("Lost")}</span>;
 }

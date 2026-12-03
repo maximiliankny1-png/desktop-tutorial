@@ -5,19 +5,20 @@
 // modal-synthesis knock below is only a fallback for the moment before the files have
 // loaded; puzzle feedback ("correct"/"wrong") uses a soft wooden-bar tone.
 import { settingsStore } from "./store.ts";
+import { tx } from "./i18n.ts";
 
 // --------------------------------------------------------------- recorded samples
 /** Move-sound sets (public/sounds/<id>/). Each has move1-3, capture, check and castle. */
 export const SOUND_SETS = [
-  { id: "1_deep_thud", name: "Deep thud", desc: "Heavy, low wooden thud" },
-  { id: "2_crisp_tock", name: "Crisp tock", desc: "Short, close, clear" },
-  { id: "3_roomy_tock", name: "Roomy tock", desc: "Same pieces, a little room" },
-  { id: "4_soft_felt", name: "Soft felt", desc: "Quiet, felt-bottomed pieces" },
-  { id: "5_bright_click", name: "Bright click", desc: "Light and clicky" },
-  { id: "6_small_wood", name: "Small wood", desc: "A light travel set" },
-  { id: "7_marble", name: "Marble", desc: "Hard, bright stone" },
-  { id: "8_soft_plastic", name: "Soft plastic", desc: "Dull club-set plastic" },
-  { id: "9_minimal_click", name: "Minimal click", desc: "A quiet UI tick" },
+  { id: "1_deep_thud", name: tx("Deep thud"), desc: tx("Heavy, low wooden thud") },
+  { id: "2_crisp_tock", name: tx("Crisp tock"), desc: tx("Short, close, clear") },
+  { id: "3_roomy_tock", name: tx("Roomy tock"), desc: tx("Same pieces, a little room") },
+  { id: "4_soft_felt", name: tx("Soft felt"), desc: tx("Quiet, felt-bottomed pieces") },
+  { id: "5_bright_click", name: tx("Bright click"), desc: tx("Light and clicky") },
+  { id: "6_small_wood", name: tx("Small wood"), desc: tx("A light travel set") },
+  { id: "7_marble", name: tx("Marble"), desc: tx("Hard, bright stone") },
+  { id: "8_soft_plastic", name: tx("Soft plastic"), desc: tx("Dull club-set plastic") },
+  { id: "9_minimal_click", name: tx("Minimal click"), desc: tx("A quiet UI tick") },
 ] as const;
 export const DEFAULT_SOUND_SET = "2_crisp_tock";
 

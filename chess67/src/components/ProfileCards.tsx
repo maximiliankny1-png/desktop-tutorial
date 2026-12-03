@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createStore, gamesStore, load, playStore, settingsStore } from "../lib/store.ts";
 import { navigate } from "../lib/nav.ts";
 import type { GameReview } from "../lib/review.ts";
+import { t } from "../lib/i18n.ts";
 
 /** Your rating from games against Sev, with history. */
 export function MyEloCard() {
@@ -20,7 +21,7 @@ export function MyEloCard() {
       <div className="row">
         <div className="stat grow">
           <span className="v">{p.rating ?? 1000}</span>
-          <span className="k">My Elo (vs Sev)</span>
+          <span className="k">{t("My Elo (vs Sev)")}</span>
         </div>
         {last && (
           <span className={`pill ${last.r >= prev ? "win" : "loss"}`}>
@@ -35,10 +36,10 @@ export function MyEloCard() {
           <path d={d} fill="none" stroke="var(--accent)" strokeWidth={2} vectorEffect="non-scaling-stroke" />
         </svg>
       ) : (
-        <div className="faint small">Play rated games against Sev (normal start, any Elo) and your rating appears here.</div>
+        <div className="faint small">{t("Play rated games against Sev (normal start, any Elo) and your rating appears here.")}</div>
       )}
       <div className="faint small">
-        {p.ratingGames ?? 0} rated game{(p.ratingGames ?? 0) === 1 ? "" : "s"} · {(p.ratingGames ?? 0) < 20 ? "provisional" : "established"}
+        {t("{count, plural, one {# rated game} other {# rated games}}", { count: p.ratingGames ?? 0 })} · {(p.ratingGames ?? 0) < 20 ? t("provisional") : t("established")}
       </div>
     </div>
   );
@@ -72,10 +73,10 @@ async function fetchChessCom(user: string): Promise<ChessComStats> {
     avatar: prof.avatar,
     name: prof.name || prof.username,
     ratings: [
-      { label: "Rapid", value: r("chess_rapid") },
-      { label: "Blitz", value: r("chess_blitz") },
-      { label: "Bullet", value: r("chess_bullet") },
-      { label: "Daily", value: r("chess_daily") },
+      { label: t("Rapid"), value: r("chess_rapid") },
+      { label: t("Blitz"), value: r("chess_blitz") },
+      { label: t("Bullet"), value: r("chess_bullet") },
+      { label: t("Daily"), value: r("chess_daily") },
     ],
     tactics: stats?.tactics?.highest?.rating ?? null,
     rush: stats?.puzzle_rush?.best?.score ?? null,
@@ -117,7 +118,7 @@ export function ChessComCard() {
         <h2 className="grow">chess.com</h2>
         {data && (
           <button className="btn ghost" onClick={() => void refresh(data.user)} disabled={busy}>
-            {busy ? <span className="spinner" /> : "Refresh"}
+            {busy ? <span className="spinner" /> : t("Refresh")}
           </button>
         )}
       </div>
@@ -139,14 +140,14 @@ export function ChessComCard() {
             ))}
           </div>
           <div className="faint small">
-            Puzzles best {data.tactics ?? "–"} · Puzzle Rush best {data.rush ?? "–"}
+            {t("Puzzles best")} {data.tactics ?? "–"} {t("· Puzzle Rush best")} {data.rush ?? "–"}
           </div>
           <div className="row">
             <button className="btn primary grow" onClick={() => navigate("import")}>
-              Import & review my games
+              {t("Import & review my games")}
             </button>
             <button className="btn" onClick={() => ccStore.set({ data: null })}>
-              Unlink
+              {t("Unlink")}
             </button>
           </div>
         </>
@@ -159,11 +160,11 @@ export function ChessComCard() {
             void refresh(input);
           }}
         >
-          <div className="muted small">Link your username to see your ratings and import games for free review (public API, no login).</div>
+          <div className="muted small">{t("Link your username to see your ratings and import games for free review (public API, no login).")}</div>
           <div className="row">
-            <input type="text" className="grow" placeholder="chess.com username" value={input} onChange={(e) => setInput(e.target.value)} spellCheck={false} />
+            <input type="text" className="grow" placeholder={t("chess.com username")} value={input} onChange={(e) => setInput(e.target.value)} spellCheck={false} />
             <button className="btn primary" type="submit" disabled={busy || !input.trim()}>
-              {busy ? <span className="spinner" /> : "Link"}
+              {busy ? <span className="spinner" /> : t("Link")}
             </button>
           </div>
           {err && <div className="error">{err}</div>}
@@ -210,12 +211,12 @@ export function InsightsCard() {
   const top = Object.entries(counts).sort((a, b) => b[1] - a[1]);
   return (
     <div className="card col" style={{ gap: 10 }}>
-      <h2>My weaknesses</h2>
+      <h2>{t("My weaknesses")}</h2>
       {reviewed === 0 ? (
-        <div className="faint small">Review some of your games (bot games or imported ones) and this shows which mistakes you make most.</div>
+        <div className="faint small">{t("Review some of your games (bot games or imported ones) and this shows which mistakes you make most.")}</div>
       ) : (
         <>
-          <div className="faint small">From {reviewed} reviewed game{reviewed === 1 ? "" : "s"}</div>
+          <div className="faint small">{t("From {count, plural, one {# reviewed game} other {# reviewed games}}", { count: reviewed })}</div>
           {top.slice(0, 4).map(([k, n], i) => (
             <div key={k} className="row">
               <span className="grow" style={{ fontWeight: i === 0 ? 800 : 500 }}>
@@ -232,7 +233,7 @@ export function InsightsCard() {
           </div>
           {top[0] && (
             <button className="btn" onClick={() => navigate("courses")}>
-              {top[0][0].startsWith("Missing") || top[0][0].startsWith("Hanging") ? "Train tactics in Courses" : "Open Courses"}
+              {top[0][0].startsWith("Missing") || top[0][0].startsWith("Hanging") ? t("Train tactics in Courses") : t("Open Courses")}
             </button>
           )}
         </>

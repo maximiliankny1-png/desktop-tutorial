@@ -1,4 +1,12 @@
-// Thin, robust UCI wrapper around the Stockfish 18 (lite, single-threaded) WASM build.
+// Thin, robust UCI wrapper around Stockfish 19.
+//
+// Two strengths:
+//   "full": the full NNUE network, for Analysis and Game Review. Desktop app: the native Stockfish 19 binary
+//           (Tauri sidecar, src-tauri/src/lib.rs). Website + Android: the full-NNUE single-threaded WASM, fetched
+//           in parts the first time it's needed (scripts/fetch-engine.mjs) and kept by the service worker.
+//   "lite": the small-net WASM (1.8 MB), for in-game helpers (Play hints, Sev's commentary, practice).
+// Commands sent before the engine is up are queued, so callers can use it straight away.
+import { isTauri, isWeb } from "../lib/platform.ts";
 
 export interface EngineLine {
   multipv: number;
@@ -38,10 +46,144 @@ interface Job {
   started: boolean;
 }
 
-const ENGINE_URL = "/engine/stockfish-18-lite-single.js";
+export type EngineKind = "full" | "lite";
+
+const LITE_URL = "/engine/stockfish-19-lite-single.js";
+const FULL_DIR = "/engine/sf19/";
+
+interface Transport {
+  post(cmd: string): void;
+  terminate(): void;
+}
+
+type TauriCore = {
+  invoke: <T>(cmd: string, args?: Record<string, unknown>) => Promise<T>;
+  Channel: new () => { onmessage: (m: string) => void };
+};
+const tauriCore = (): TauriCore | null => (window as unknown as { __TAURI__?: { core?: TauriCore } }).__TAURI__?.core ?? null;
+
+let nativeOk: Promise<boolean> | null = null;
+/** desktop app with the bundled native Stockfish */
+export function nativeAvailable(): Promise<boolean> {
+  if (!isTauri) return Promise.resolve(false);
+  nativeOk ??= (tauriCore()?.invoke<boolean>("sf_available") ?? Promise.resolve(false)).catch(() => false);
+  return nativeOk;
+}
+
+async function nativeTransport(onLine: (l: string) => void): Promise<Transport> {
+  const core = tauriCore()!;
+  const ch = new core.Channel();
+  ch.onmessage = (m) => onLine(String(m));
+  const id = await core.invoke<number>("sf_start", { onLine: ch });
+  // invokes run concurrently: chain them so UCI commands keep their order
+  let chain: Promise<unknown> = Promise.resolve();
+  return {
+    post: (cmd) => {
+      chain = chain.then(() => core.invoke("sf_send", { id, cmd })).catch(() => {});
+    },
+    terminate: () => {
+      chain = chain.then(() => core.invoke("sf_stop", { id })).catch(() => {});
+    },
+  };
+}
+
+/** download progress of the full engine (website/Android), for the UI */
+export const engineDownload = { loaded: 0, total: 0, done: false, listeners: new Set<() => void>() };
+const notify = () => engineDownload.listeners.forEach((f) => f());
+
+// The website keeps the engine files in the same cache the service worker reads (sw-template.js ENGINE_CACHE):
+// on the first visit the service worker isn't controlling the page yet, so the page caches them itself, and an
+// offline review then finds the manifest, the four parts and the worker script.
+const ENGINE_CACHE = "c67-engine-v19";
+async function engineCache(): Promise<Cache | null> {
+  if (!isWeb || typeof caches === "undefined") return null;
+  return caches.open(ENGINE_CACHE).catch(() => null);
+}
+/** network first for the manifest (fresh), cache first for the hashed parts and the script; offline uses the cache */
+async function engineFetch(path: string, fresh = false): Promise<Response> {
+  const c = await engineCache();
+  if (c && !fresh) {
+    const hit = await c.match(path);
+    if (hit) return hit;
+  }
+  try {
+    const r = await fetch(path, fresh ? { cache: "no-cache" } : undefined);
+    if (r.ok && r.status === 200 && c) await c.put(path, r.clone()).catch(() => {});
+    if (r.ok) return r;
+    throw new Error(`${path}: ${r.status}`);
+  } catch (e) {
+    const hit = c && (await c.match(path));
+    if (hit) return hit;
+    throw e;
+  }
+}
+
+let fullWasm: Promise<{ js: string; wasm: string }> | null = null;
+/**
+ * The full-NNUE engine as blob: URLs: the worker script and the wasm joined from its parts (fetched once per page
+ * load, cached for offline). The script reads the wasm's URL from its own location.hash, and a worker served by the
+ * service worker loses the hash (its location is the response URL), so the worker starts from a blob of the script.
+ */
+function fullEngineUrls(): Promise<{ js: string; wasm: string }> {
+  fullWasm ??= (async () => {
+    const m = (await (await engineFetch(FULL_DIR + "manifest.json", true)).json()) as { size: number; parts: string[] };
+    const js = URL.createObjectURL(new Blob([await (await engineFetch(FULL_DIR + "stockfish-19-single.js")).text()], { type: "text/javascript" }));
+    engineDownload.total = m.size;
+    notify();
+    const bufs: ArrayBuffer[] = [];
+    for (const part of m.parts) {
+      const b = await (await engineFetch(FULL_DIR + part)).arrayBuffer();
+      bufs.push(b);
+      engineDownload.loaded += b.byteLength;
+      notify();
+    }
+    engineDownload.done = true;
+    notify();
+    return { js, wasm: URL.createObjectURL(new Blob(bufs, { type: "application/wasm" })) };
+  })();
+  fullWasm.catch(() => (fullWasm = null));
+  return fullWasm;
+}
+
+function workerTransport(url: string, onLine: (l: string) => void): Transport {
+  const w = new Worker(url);
+  w.onmessage = (e: MessageEvent) => onLine(String(e.data));
+  return { post: (cmd) => w.postMessage(cmd), terminate: () => w.terminate() };
+}
+
+/** which engines were started on this page (for the browser tests and the About page) */
+export const engineUse = { native: 0, full: 0, lite: 0 };
+
+async function makeTransport(kind: EngineKind, onLine: (l: string) => void): Promise<{ t: Transport; native: boolean; kind: EngineKind }> {
+  const r = await pickTransport(kind, onLine);
+  engineUse[r.native ? "native" : r.kind]++;
+  return r;
+}
+
+async function pickTransport(kind: EngineKind, onLine: (l: string) => void): Promise<{ t: Transport; native: boolean; kind: EngineKind }> {
+  if (await nativeAvailable()) {
+    try {
+      return { t: await nativeTransport(onLine), native: true, kind: "full" };
+    } catch {
+      /* fall back to WASM */
+    }
+  }
+  if (kind === "full") {
+    try {
+      const { js, wasm } = await fullEngineUrls();
+      return { t: workerTransport(`${js}#${encodeURIComponent(wasm)}`, onLine), native: false, kind: "full" };
+    } catch {
+      /* offline before the first download: the lite net still works */
+    }
+  }
+  return { t: workerTransport(LITE_URL, onLine), native: false, kind: "lite" };
+}
 
 export class Stockfish {
-  private worker: Worker;
+  private transport: Transport | null = null;
+  private queue: string[] = [];
+  /** what actually runs: native binary or WASM, full or lite net (known once ready) */
+  info: { native: boolean; kind: EngineKind } = { native: false, kind: "lite" };
   private ready: Promise<void>;
   private current: Job | null = null;
   private pending: Job | null = null;
@@ -51,9 +193,18 @@ export class Stockfish {
   private isReady = false;
   terminated = false;
 
-  constructor() {
-    this.worker = new Worker(ENGINE_URL);
-    this.worker.onmessage = (e: MessageEvent) => this.onLine(String(e.data));
+  constructor(kind: EngineKind = "full", opts: { threads?: number } = {}) {
+    void makeTransport(kind, (l) => this.onLine(l)).then(({ t, native, kind: k }) => {
+      this.info = { native, kind: k };
+      if (this.terminated) {
+        t.terminate();
+        return;
+      }
+      this.transport = t;
+      // native live analysis may use more threads; reviews stay single-threaded (reproducible)
+      if (native && opts.threads && opts.threads > 1) this.queue.unshift(`setoption name Threads value ${opts.threads}`);
+      for (const c of this.queue.splice(0)) t.post(c);
+    });
     this.ready = new Promise<void>((resolve) => {
       const onUciOk = (line: string) => {
         if (line === "uciok") {
@@ -73,7 +224,9 @@ export class Stockfish {
   }
 
   private send(cmd: string) {
-    if (!this.terminated) this.worker.postMessage(cmd);
+    if (this.terminated) return;
+    if (this.transport) this.transport.post(cmd);
+    else this.queue.push(cmd);
   }
 
   private onLine(line: string) {
@@ -173,7 +326,7 @@ export class Stockfish {
   terminate() {
     this.stop();
     this.terminated = true;
-    this.worker.terminate();
+    this.transport?.terminate();
   }
 
   whenReady() {

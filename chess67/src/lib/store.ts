@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { tx } from "./i18n.ts";
 
 // Tiny persistent store on top of localStorage (WebView2 keeps it in the app's data folder).
 
@@ -53,15 +54,15 @@ export interface BoardTheme {
 }
 
 export const BOARD_THEMES: BoardTheme[] = [
-  { id: "vinyl", name: "Vinyl", light: "#e6e8d6", dark: "#5a8467" },
-  { id: "green", name: "Green", light: "#eeeed2", dark: "#769656" },
-  { id: "brown", name: "Brown", light: "#f0d9b5", dark: "#b58863" },
-  { id: "blue", name: "Blue", light: "#dee3e6", dark: "#8ca2ad" },
-  { id: "grey", name: "Grey", light: "#e8e8e8", dark: "#9a9a9a" },
-  { id: "mono", name: "Black & White", light: "#f0f0f0", dark: "#4a4a4a" },
-  { id: "purple", name: "Purple", light: "#efeaf6", dark: "#8877b7" },
-  { id: "ice", name: "Ice", light: "#eef5fb", dark: "#7aa6c9" },
-  { id: "coral", name: "Coral", light: "#f6e5d5", dark: "#d58c6e" },
+  { id: "vinyl", name: tx("Vinyl"), light: "#e6e8d6", dark: "#5a8467" },
+  { id: "green", name: tx("Green"), light: "#eeeed2", dark: "#769656" },
+  { id: "brown", name: tx("Brown"), light: "#f0d9b5", dark: "#b58863" },
+  { id: "blue", name: tx("Blue"), light: "#dee3e6", dark: "#8ca2ad" },
+  { id: "grey", name: tx("Grey"), light: "#e8e8e8", dark: "#9a9a9a" },
+  { id: "mono", name: tx("Black & White"), light: "#f0f0f0", dark: "#4a4a4a" },
+  { id: "purple", name: tx("Purple"), light: "#efeaf6", dark: "#8877b7" },
+  { id: "ice", name: tx("Ice"), light: "#eef5fb", dark: "#7aa6c9" },
+  { id: "coral", name: tx("Coral"), light: "#f6e5d5", dark: "#d58c6e" },
 ];
 
 /** Piece sets (credits and licences: public/pieces/LICENSE.md). The first one is the default. */
@@ -77,6 +78,16 @@ export const PIECE_SETS = [
   { id: "pirouetti", name: "Pirouetti", credit: "pirouetti, AGPLv3+" },
   { id: "chess67", name: "Chess 67", credit: "original Chess 67 design" },
 ];
+
+/** v1.5 UI themes (everything around the board; the board itself never changes). The first is the default. */
+export const UI_THEMES = [
+  { id: "oxford", name: tx("Oxford Blue"), dark: false, nav: "#fcfcfd", bg: "#fcfcfd", surface: "#ffffff", text: "#14171c", accent: "#002147" },
+  { id: "reading", name: tx("Reading Room"), dark: false, nav: "#2f5d46", bg: "#f4f6f3", surface: "#ffffff", text: "#1d211f", accent: "#2f5d46" },
+  { id: "chapel", name: tx("Chapel"), dark: true, nav: "#1a2130", bg: "#1a2130", surface: "#222b3c", text: "#e8e6df", accent: "#e3b456" },
+  { id: "exam", name: tx("Exam Schools"), dark: false, nav: "#fdfdfb", bg: "#fdfdfb", surface: "#fdfdfb", text: "#191b20", accent: "#1f3354" },
+  { id: "club", name: tx("Club Room"), dark: false, nav: "#1f3d2e", bg: "#fafaf8", surface: "#ffffff", text: "#1c1f1d", accent: "#1f3d2e" },
+] as const;
+export type UiTheme = (typeof UI_THEMES)[number]["id"];
 
 export interface Settings {
   boardTheme: string;
@@ -99,7 +110,15 @@ export interface Settings {
   chessComUser: string;
   lichessUser: string;
   botSpeed: "instant" | "fast" | "normal" | "realistic";
+  /** pre-v1.5 light/dark switch, no longer used (kept so old backups import cleanly) */
   appTheme: "dark" | "light";
+  /** v1.5 theme; with themeMatchDevice on, Oxford Blue in light mode and Chapel in dark mode */
+  uiTheme: UiTheme;
+  themeMatchDevice: boolean;
+  /** interface language: "auto" (match the device) or a locale code (src/locales/) */
+  language: string;
+  /** set once the v1.5 migration has run (everyone starts on Oxford Blue + match device) */
+  uiMigrated15?: boolean;
   /** v1.4: calm background music on the Home page only */
   music: boolean;
   musicVolume: number;
@@ -130,11 +149,16 @@ export const settingsStore = createStore<Settings>("settings", {
   lichessUser: "",
   botSpeed: "normal",
   appTheme: "light",
+  uiTheme: "oxford",
+  themeMatchDevice: true,
+  language: "auto",
   music: true,
   musicVolume: 0.25,
   puzzlePremoves: false,
 });
 
+// v1.5: everyone gets Oxford Blue (following the device's dark mode) once; their own pick sticks after that
+if (!settingsStore.get().uiMigrated15) settingsStore.set({ uiTheme: "oxford", themeMatchDevice: true, uiMigrated15: true });
 // v1.4: the vinyl board is the new default; boards left on the old default move over once
 if (!settingsStore.get().boardMigrated14)
   settingsStore.set((st) => ({ boardTheme: st.boardTheme === "green" ? "vinyl" : st.boardTheme, boardMigrated14: true }));

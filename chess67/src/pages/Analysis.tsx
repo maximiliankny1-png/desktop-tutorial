@@ -8,7 +8,7 @@ import { Icon } from "../components/icons.tsx";
 import { PlayerBar } from "../components/common.tsx";
 import { Stockfish, formatScore, whiteCp, type EngineLine } from "../engines/stockfish.ts";
 import { GameTree, splitPgn, type TreeNode } from "../lib/tree.ts";
-import { CLS_INFO, CLS_ORDER, clsSentence, reviewGame, reviewNodes, type GameReview, type MoveReview } from "../lib/review.ts";
+import { CLS_INFO, CLS_ORDER, reviewGame, reviewNodes, type GameReview, type MoveReview } from "../lib/review.ts";
 import { gamesStore, load, newId, save, saveGame, updateGame, useSettings, settingsStore } from "../lib/store.ts";
 import { soundForMove } from "../lib/sound.ts";
 import { copyText, downloadText, readClipboard, toast } from "../lib/toast.ts";
@@ -19,9 +19,11 @@ import { addXp, XP } from "../lib/progress.ts";
 import HumanMoves from "../components/HumanMoves.tsx";
 import ClsIcon from "../components/ClsIcon.tsx";
 import SwipeBar from "../components/SwipeBar.tsx";
+import Coach from "../components/Coach.tsx";
 import { FocusButton, MoveBar } from "../components/FocusLayout.tsx";
 import { useIsMobile } from "../lib/mobile.ts";
 import { summarizeGame, moverOf, moveLabel } from "../lib/reviewSummary.ts";
+import { t } from "../lib/i18n.ts";
 
 type Tab = "moves" | "review" | "human" | "load";
 
@@ -81,10 +83,10 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
   const practiceHooks = useRef<PracticeHooks>({ onMove: null, movable: null, hint: null });
 
   // ------------------------------------------------------------ loading
-  const resetTo = useCallback((t: GameTree, opts: { id?: string | null; orient?: "white" | "black"; user?: "w" | "b" } = {}) => {
+  const resetTo = useCallback((tt: GameTree, opts: { id?: string | null; orient?: "white" | "black"; user?: "w" | "b" } = {}) => {
     reviewSignal.current.cancelled = true;
-    treeRef.current = t;
-    setCur(t.root);
+    treeRef.current = tt;
+    setCur(tt.root);
     setReview(null);
     setReviewIds([]);
     setProgress(null);
@@ -96,10 +98,10 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
   }, []);
 
   const startReview = useCallback(async () => {
-    const t = treeRef.current;
-    const main = t.mainline();
+    const tt = treeRef.current;
+    const main = tt.mainline();
     if (main.length < 2) {
-      toast("Nothing to review yet");
+      toast(t("Nothing to review yet"));
       return;
     }
     reviewSignal.current.cancelled = true;
@@ -115,7 +117,9 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
     if (!r || signal.cancelled) return;
     setProgress(null);
     setReview(r);
-    setTab("review");
+    // land on the first move with Coach Ellis talking; the Review tab keeps the full summary
+    setTab("moves");
+    if (main[1]) setCur(main[1]);
     // dev builds only: let the browser tests read the review
     (window as unknown as { __c67review?: GameReview }).__c67review = r; // used by the automated tests
     addXp("review", XP.review, true);
@@ -135,40 +139,40 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
       if (params.gameId) {
         const g = gamesStore.get().games.find((x) => x.id === params.gameId);
         if (!g) {
-          toast("Game not found");
+          toast(t("Game not found"));
           return;
         }
-        const t = GameTree.fromPgn(g.pgn);
-        resetTo(t, { id: g.id, orient: g.userColor === "b" ? "black" : "white", user: g.userColor });
+        const tt = GameTree.fromPgn(g.pgn);
+        resetTo(tt, { id: g.id, orient: g.userColor === "b" ? "black" : "white", user: g.userColor });
         const cached = load<StoredReview | null>("review:" + g.id, null);
-        const ucis = t.mainline().slice(1).map((n) => n.uci!);
+        const ucis = tt.mainline().slice(1).map((n) => n.uci!);
         if (cached && cached.ucis.join(" ") === ucis.join(" ")) {
           setReview(cached.review);
-          setReviewIds(t.mainline().map((n) => n.id));
+          setReviewIds(tt.mainline().map((n) => n.id));
         } else if (params.review) {
           setTimeout(() => void startReview(), 50);
         }
       } else if (params.pgn) {
-        const t = GameTree.fromPgn(params.pgn);
-        resetTo(t);
+        const tt = GameTree.fromPgn(params.pgn);
+        resetTo(tt);
         if (params.review) setTimeout(() => void startReview(), 50);
         else {
           // opening lines etc.: show the final position
-          const main = t.mainline();
+          const main = tt.mainline();
           setCur(main[main.length - 1]);
         }
       } else if (params.fen) {
-        const t = GameTree.fromFen(params.fen);
-        let n = t.root;
+        const tt = GameTree.fromFen(params.fen);
+        let n = tt.root;
         for (const m of params.moves ?? []) {
-          const nx = t.play(n, { from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] });
+          const nx = tt.play(n, { from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] });
           if (!nx) break;
           n = nx;
         }
         // puzzles: user plays the side to move after the first move
-        const userSide = params.moves?.length ? (t.root.fen.split(" ")[1] === "w" ? "black" : "white") : "white";
-        resetTo(t, { orient: userSide });
-        const first = t.root.children[0];
+        const userSide = params.moves?.length ? (tt.root.fen.split(" ")[1] === "w" ? "black" : "white") : "white";
+        resetTo(tt, { orient: userSide });
+        const first = tt.root.children[0];
         if (first) setCur(first);
       }
     } catch (e) {
@@ -204,7 +208,8 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
       sf.current?.stop();
       return;
     }
-    if (!sf.current) sf.current = new Stockfish();
+    // live analysis: full net; the native engine may use a few threads
+    if (!sf.current) sf.current = new Stockfish("full", { threads: Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)) });
     const fen = cur.fen;
     let lastUpdate = 0;
     let timer: number | undefined;
@@ -363,7 +368,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
       orientation={orientation}
       movable={practice ? practiceHooks.current.movable : "both"}
       lastMove={cur.uci ? [cur.uci.slice(0, 2), cur.uci.slice(2, 4)] : null}
-      onMove={(f, t, p) => (practice ? practiceHooks.current.onMove?.(f, t, p) : onMove(f, t, p))}
+      onMove={(f, tt, p) => (practice ? practiceHooks.current.onMove?.(f, tt, p) : onMove(f, tt, p))}
       arrows={practice ? [] : arrows}
       badge={practice ? null : badge}
       highlights={practice && practiceHooks.current.hint ? [{ square: practiceHooks.current.hint, className: "hint" }] : undefined}
@@ -377,15 +382,15 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
     if (!text) return;
     try {
       const looksFen = /^([rnbqkpRNBQKP1-8]+\/){7}[rnbqkpRNBQKP1-8]+\s+[wb]/.test(text);
-      let t: GameTree;
-      if (looksFen) t = GameTree.fromFen(text);
+      let tt: GameTree;
+      if (looksFen) tt = GameTree.fromFen(text);
       else {
         const games = splitPgn(text);
-        t = GameTree.fromPgn(games[0]);
-        if (t.mainline().length < 2 && !t.headers.FEN) throw new Error("No moves found in PGN");
-        if (games.length > 1) toast(`Loaded the first of ${games.length} games`);
+        tt = GameTree.fromPgn(games[0]);
+        if (tt.mainline().length < 2 && !tt.headers.FEN) throw new Error("No moves found in PGN");
+        if (games.length > 1) toast(t("Loaded the first of {0} games", { 0: games.length }));
       }
-      resetTo(t);
+      resetTo(tt);
       setLoadText("");
       setTab("moves");
     } catch (e) {
@@ -395,23 +400,23 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
 
   const saveToLibrary = () => {
     const id = gameId ?? newId();
-    const t = treeRef.current;
+    const tt = treeRef.current;
     saveGame({
       id,
-      pgn: t.toPgn(),
-      white: t.headers.White || "White",
-      black: t.headers.Black || "Black",
-      result: t.headers.Result || "*",
+      pgn: tt.toPgn(),
+      white: tt.headers.White || "White",
+      black: tt.headers.Black || "Black",
+      result: tt.headers.Result || "*",
       date: new Date().toISOString(),
       source: "pgn",
-      whiteElo: t.headers.WhiteElo,
-      blackElo: t.headers.BlackElo,
+      whiteElo: tt.headers.WhiteElo,
+      blackElo: tt.headers.BlackElo,
       accuracy: review?.accuracy,
       opening: opening ?? undefined,
     });
     setGameId(id);
     if (review) save<StoredReview>("review:" + id, { review, ucis: main.slice(1).map((n) => n.uci!) });
-    toast("Saved to My games");
+    toast(t("Saved to My games"));
   };
 
   /** PGN with review annotations (when a review exists). */
@@ -445,22 +450,22 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
         <span className="grow faint">
           {engineOn ? (
             <>
-              Stockfish 18 · depth {lines.fen === cur.fen ? lines.depth : 0}
-              {reviewing ? " · paused" : ""}
+              {t("Stockfish 19 · depth {n}", { n: lines.fen === cur.fen ? lines.depth : 0 })}
+              {reviewing ? t(" · paused") : ""}
             </>
           ) : (
-            "Engine off"
+            t("Engine off")
           )}
         </span>
         <select
           value={settings.analysisLines}
           onChange={(e) => settingsStore.set({ analysisLines: Number(e.target.value) })}
           style={{ padding: "3px 6px" }}
-          title="Number of engine lines"
+          title={t("Number of engine lines")}
         >
           {[1, 2, 3, 4, 5].map((n) => (
             <option key={n} value={n}>
-              {n} line{n > 1 ? "s" : ""}
+              {t("{count, plural, one {# line} other {# lines}}", { count: n })}
             </option>
           ))}
         </select>
@@ -488,7 +493,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
                   bump();
                 }
               }}
-              title="Click to play the first move"
+              title={t("Click to play the first move")}
             >
               <span className={`sc ${wcp >= 0 ? "w" : "b"}`}>{formatScore(ln, whiteToMove)}</span>
               <span className="pv">
@@ -500,54 +505,27 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
     </div>
   );
 
-  const fmtEval = (k: number) => {
-    const e = review?.evals[k];
-    return e ? formatScore({ cp: e.cp, mate: e.mate ?? undefined }, true) : "";
-  };
 
+  const showLine =
+    curReview && curReview.bestUci && !["best", "book", "brilliant", "great"].includes(curReview.cls) && cur.parent ? (
+      <>
+        <button className="btn small-btn" onClick={() => showBetterLine(curReview, cur.parent!)}>
+          <Icon.play /> {t("Show line")}
+        </button>
+        <span className="faint small grow" dir="ltr" style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+          {numberedLine(cur.parent.fen, pvToSan(cur.parent.fen, curReview.bestPv, 6))}
+        </span>
+      </>
+    ) : null;
+  const examTheme = document.documentElement.dataset.ui === "exam";
   const feedback = curReview ? (
-    <div className={`feedback rv-feedback cls-${curReview.cls}`}>
-      <div className="rv-head">
-        <ClsIcon cls={curReview.cls} size={34} title="" />
-        <div className="col grow" style={{ gap: 0, minWidth: 0 }}>
-          <div className="rv-title">
-            {moveLabel(mainIdx - 1, startFen, curReview.san)} <span style={{ color: CLS_INFO[curReview.cls].color }}>{CLS_INFO[curReview.cls].text}</span>
-          </div>
-          {mainIdx > 0 && review && (
-            <div className="rv-swing tnum" title="Evaluation before and after this move (White's view)">
-              {fmtEval(mainIdx - 1)} <span aria-hidden>→</span> {fmtEval(mainIdx)}
-              {curReview.cpLoss !== undefined && curReview.cpLoss >= 20 && <span className="faint"> · −{(curReview.cpLoss / 100).toFixed(1)}</span>}
-            </div>
-          )}
-        </div>
-      </div>
-      <div className="rv-text">
-        {curReview.problem !== undefined ? (
-          <>
-            {/* the better move is shown once, as its own line below */}
-            <p>{curReview.problem || clsSentence(curReview.cls, curReview.san, undefined, null)}</p>
-            {curReview.better && (
-              <p className="rv-better">
-                <span className="rv-better-dot" aria-hidden />
-                {curReview.better}
-              </p>
-            )}
-          </>
-        ) : (
-          curReview.explain && <p>{curReview.explain}</p>
-        )}
-      </div>
-      {curReview.bestUci && !["best", "book", "brilliant", "great"].includes(curReview.cls) && cur.parent && (
-        <div className="row" style={{ gap: 8 }}>
-          <button className="btn small-btn" onClick={() => showBetterLine(curReview, cur.parent!)}>
-            <Icon.play /> Show line
-          </button>
-          <span className="faint small grow" style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-            {numberedLine(cur.parent.fen, pvToSan(cur.parent.fen, curReview.bestPv, 6))}
-          </span>
-        </div>
-      )}
-    </div>
+    <Coach
+      mv={curReview}
+      moveLabel={moveLabel(mainIdx - 1, startFen, curReview.san)}
+      titleLabel={examTheme ? t("Examiner's note") : t("Coach Ellis")}
+      clsLabel={t(CLS_INFO[curReview.cls].label)}
+      actions={showLine}
+    />
   ) : lineBase ? (
     <div className="feedback rv-feedback rv-line">
       <div className="rv-head">
@@ -555,11 +533,11 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
           <Icon.analysis />
         </span>
         <div className="col grow" style={{ gap: 0 }}>
-          <div className="rv-title">Better line · move {lineBase.steps}</div>
-          <div className="faint small">Step through it with the arrows below or ← →.</div>
+          <div className="rv-title">{t("Better line · move {steps}", { steps: lineBase.steps })}</div>
+          <div className="faint small">{t("Step through it with the arrows below or ← →.")}</div>
         </div>
         <button className="btn small-btn" onClick={() => go(treeRef.current.find(reviewIds[reviewIds.indexOf(lineBase.node.id) + 1]) ?? lineBase.node)}>
-          Back to game
+          {t("Back to game")}
         </button>
       </div>
     </div>
@@ -573,7 +551,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
         className="rv-count tnum"
         disabled={!n}
         style={n ? { color: CLS_INFO[cls].color } : undefined}
-        title={n ? `Jump to ${c === "w" ? "White" : "Black"}'s ${CLS_INFO[cls].label.toLowerCase()} moves` : undefined}
+        title={n ? t("Jump to {0}'s {1} moves", { 0: c === "w" ? t("White") : t("Black"), 1: t(CLS_INFO[cls].label) }) : undefined}
         onClick={() => {
           const idxs = review!.moves.map((m, k) => (m.cls === cls && moverOf(k, startFen) === c ? k : -1)).filter((k) => k >= 0);
           if (!idxs.length) return;
@@ -598,11 +576,11 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
               <span className="ellipsis">{nameOf(c)}</span>
             </div>
             <div className="rv-acc tnum">{review.accuracy[c].toFixed(1)}</div>
-            <div className="label">Accuracy</div>
-            <div className="rv-elo tnum" title="Estimated from this game's accuracy and average centipawn loss">
+            <div className="label">{t("Accuracy")}</div>
+            <div className="rv-elo tnum" title={t("Estimated from this game's accuracy and average centipawn loss")}>
               {review.estimatedElo[c]}
             </div>
-            <div className="label">Game rating</div>
+            <div className="label">{t("Game rating")}</div>
           </div>
         ))}
       </div>
@@ -632,7 +610,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
       </div>
 
       <div className="rv-summary">
-        <h3>Summary</h3>
+        <h3>{t("Summary")}</h3>
         {summary.lines.map((l, i) => (
           <p key={i}>{l}</p>
         ))}
@@ -647,7 +625,17 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
                   }}>
                     <ClsIcon cls={m.cls} size={18} title="" />
                     <span className="grow" style={{ minWidth: 0 }}>
-                      <b>{m.label}</b> <span className="faint">· {nameOf(c) === "You" ? "your" : `${nameOf(c)}'s`} {j === 0 ? "best" : "worst"} moment</span>
+                      <b>{m.label}</b>{" "}
+                      <span className="faint">
+                        ·{" "}
+                        {nameOf(c) === "You"
+                          ? j === 0
+                            ? t("your best moment")
+                            : t("your worst moment")
+                          : j === 0
+                            ? t("{name}'s best moment", { name: nameOf(c) })
+                            : t("{name}'s worst moment", { name: nameOf(c) })}
+                      </span>
                     </span>
                     <Icon.next />
                   </button>
@@ -657,15 +645,15 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
         </div>
         {summary.workOn && (
           <div className="rv-workon">
-            <div className="label">Work on · {nameOf(summary.workOn.side)}</div>
+            <div className="label">{t("Work on · {nameOf}", { nameOf: nameOf(summary.workOn.side) })}</div>
             <b>{summary.workOn.title}</b>
             <p>{summary.workOn.tip}</p>
           </div>
         )}
       </div>
       <div className="faint small" style={{ textAlign: "center" }}>
-        Stockfish 18 · {Math.round(reviewNodes(review.depth) / 1000)}k nodes per position
-        {review.acpl ? ` · avg. centipawn loss ${Math.round(review.acpl.w)} / ${Math.round(review.acpl.b)}` : ""}
+        {t("Stockfish 19 · {n}k nodes per position", { n: Math.round(reviewNodes(review.depth) / 1000) })}
+        {review.acpl ? t(" · avg. centipawn loss {0} / {1}", { 0: Math.round(review.acpl.w), 1: Math.round(review.acpl.b) }) : ""}
       </div>
     </div>
   );
@@ -682,7 +670,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
     const rv = reviewByNode.get(n.id);
     return rv && NOTABLE.includes(rv.cls) ? CLS_INFO[rv.cls].color : undefined;
   });
-  const curLabel = cur.parent ? `${Math.floor((cur.ply - 1) / 2) + 1}${cur.ply % 2 === 1 ? "." : "..."} ${cur.san}` : "Start position";
+  const curLabel = cur.parent ? `${Math.floor((cur.ply - 1) / 2) + 1}${cur.ply % 2 === 1 ? "." : "..."} ${cur.san}` : t("Start position");
   const navLabel = (
     <span className="nav-now">
       <span className="nav-move tnum">{curLabel}</span>
@@ -694,24 +682,66 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
       )}
     </span>
   );
+  // phone move bar: ‹ prev | previous, current and next move | next ›, right under the board
+  const strip = (() => {
+    const san = (n: TreeNode | null | undefined) => (n && n.parent ? n.san ?? "" : "");
+    return (
+      <span className="nav-strip" dir="ltr">
+        <span>{san(cur.parent)}</span>
+        <span className="cur tnum">{cur.parent ? curLabel : t("Start")}</span>
+        <span>{san(cur.children[0])}</span>
+      </span>
+    );
+  })();
   const reviewNav = !practice && main.length > 1 && (
     <div className="review-nav">
       <div className="review-nav-row">
-        <button className="btn icon" aria-label="Start" onClick={() => go(tree.root)}>
-          <Icon.first />
-        </button>
-        <button className="btn icon" aria-label="Previous move" onClick={() => go(cur.parent)}>
+        <button className="btn icon" aria-label={t("Previous move")} onClick={() => go(cur.parent)}>
           <Icon.prev />
         </button>
-        {navLabel}
-        <button className="btn icon" aria-label="Next move" onClick={() => go(cur.children[0])}>
+        {strip}
+        <button className="btn icon next" aria-label={t("Next move")} onClick={() => go(cur.children[0])}>
           <Icon.next />
-        </button>
-        <button className="btn icon" aria-label="Last move" onClick={goEnd}>
-          <Icon.last />
         </button>
       </div>
       <SwipeBar count={main.length - 1} index={mainPos} colors={tickColors} onIndex={(i) => go(main[i])} />
+    </div>
+  );
+
+  const tag2 = (v?: string) => (v && v !== "?" && !/live chess|vs bot|rated|casual|chess 67/i.test(v) ? v : undefined);
+  const gameTitle = tag2(h.Event) ?? `${nameOf("w")} vs ${nameOf("b")}`;
+  const fullmoves = Math.ceil((main.length - 1 + (startFen.split(" ")[1] === "b" ? 1 : 0)) / 2);
+  const curMoveNo = cur.parent ? Math.floor((cur.ply - 1) / 2) + 1 : 0;
+  const totals = review
+    ? {
+        brilliant: review.counts.w.brilliant + review.counts.b.brilliant,
+        blunder: review.counts.w.blunder + review.counts.b.blunder,
+      }
+    : null;
+  const reviewHead = review && !practice && (
+    <div className="review-head">
+      <span className="kicker tnum">
+        {t("Game review · move {curMoveNo} of {fullmoves}", { curMoveNo, fullmoves })}
+      </span>
+      <h1>{gameTitle}</h1>
+      <div className="review-stats tnum">
+        <div>
+          <b>{review.accuracy.w.toFixed(1)}</b>
+          <span>{t("White accuracy")}</span>
+        </div>
+        <div>
+          <b>{review.accuracy.b.toFixed(1)}</b>
+          <span>{t("Black accuracy")}</span>
+        </div>
+        <div>
+          <b>{totals!.brilliant}</b>
+          <span>{t("Brilliant")}</span>
+        </div>
+        <div>
+          <b>{totals!.blunder}</b>
+          <span>{t("Blunder")}</span>
+        </div>
+      </div>
     </div>
   );
 
@@ -730,19 +760,21 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
     />
   ) : (
     <>
-      {engineBox}
+      {reviewHead}
+      {review && !mobile && feedback}
+      {!review && engineBox}
       <div className="tabs" style={{ flex: "none" }}>
         <button className={tab === "moves" ? "on" : ""} onClick={() => setTab("moves")}>
-          Moves
+          {t("Moves")}
         </button>
         <button className={tab === "review" ? "on" : ""} onClick={() => setTab("review")}>
-          Review
+          {t("Review")}
         </button>
         <button className={tab === "human" ? "on" : ""} onClick={() => setTab("human")}>
-          Human moves
+          {t("Human moves")}
         </button>
         <button className={tab === "load" ? "on" : ""} onClick={() => setTab("load")}>
-          Load
+          {t("Load")}
         </button>
       </div>
 
@@ -751,7 +783,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
           <div className="row">
             <div className="spinner" />
             <span className="grow" style={{ fontWeight: 600 }}>
-              Reviewing game… {Math.round((progress.done / Math.max(1, progress.total)) * 100)}%
+              {t("Reviewing game… {n}%", { n: Math.round((progress.done / Math.max(1, progress.total)) * 100) })}
             </span>
             <button
               className="btn ghost"
@@ -760,7 +792,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
                 setProgress(null);
               }}
             >
-              Cancel
+              {t("Cancel")}
             </button>
           </div>
           <div style={{ height: 6, background: "var(--surface-3)", borderRadius: 3, overflow: "hidden" }}>
@@ -778,14 +810,13 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
 
       {tab === "moves" && (
         <>
-          {review && (
-            <EvalGraph review={review} currentIdx={Math.max(0, mainIdx)} onSelect={(i) => go(treeRef.current.find(reviewIds[i]))} />
-          )}
-          {feedback}
+          {!review && feedback}
+          {review && !curReview && feedback}
           <MoveTree tree={tree} current={cur} onSelect={go} reviewByNode={reviewByNode} version={version} />
+          {review && engineBox}
           {!review && !progress && main.length > 1 && (
             <button className="btn primary wide" style={{ flex: "none" }} onClick={() => void startReview()}>
-              <Icon.analysis /> Review game with Stockfish
+              <Icon.analysis /> {t("Review game with Stockfish")}
             </button>
           )}
         </>
@@ -797,21 +828,20 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
             <>
               {reviewSummary}
               <button className="btn primary wide" onClick={() => setPractice(true)}>
-                <Icon.target /> Practice your mistakes
+                <Icon.target /> {t("Practice your mistakes")}
               </button>
               <button className="btn wide" onClick={() => void startReview()}>
-                <Icon.refresh /> Re-run review
+                <Icon.refresh /> {t("Re-run review")}
               </button>
             </>
           ) : (
             <div className="card col" style={{ gap: 12 }}>
-              <h3>Game Review</h3>
+              <h3>{t("Game Review")}</h3>
               <div className="muted" style={{ lineHeight: 1.5 }}>
-                Stockfish checks every move, labels it (best, inaccuracy, mistake, blunder, brilliant…), works out each
-                side's accuracy and shows you what you should have played. Free, offline, unlimited.
+                {t("Stockfish checks every move, labels it (best, inaccuracy, mistake, blunder, brilliant…), works out each side's accuracy and shows you what you should have played. Free, offline, unlimited.")}
               </div>
               <button className="btn primary" disabled={main.length < 2 || !!progress} onClick={() => void startReview()}>
-                Start review
+                {t("Start review")}
               </button>
             </div>
           )}
@@ -829,38 +859,38 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
 
       {tab === "load" && (
         <div className="col" style={{ flex: 1, minHeight: 0 }}>
-          <span className="label">Paste a PGN or FEN</span>
+          <span className="label">{t("Paste a PGN or FEN")}</span>
           <textarea
             value={loadText}
             onChange={(e) => setLoadText(e.target.value)}
-            placeholder={'[Event "Live Chess"]\n...\n1. e4 e5 2. Nf3 ...\n\nor a FEN like\nrnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1'}
+            placeholder={/* i18n-ignore */ "[Event \"Live Chess\"]\n...\n1. e4 e5 2. Nf3 ...\n\nor a FEN like\nrnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"}
             style={{ flex: 1, minHeight: 160 }}
           />
           {loadError && <div className="error">{loadError}</div>}
           <div className="row">
             <button className="btn primary grow" onClick={loadFromText}>
-              Load
+              {t("Load")}
             </button>
             <button
               className="btn grow"
               onClick={async () => {
-                const t = await readClipboard();
-                if (t != null) setLoadText(t);
-                else toast(matchMedia("(pointer: coarse)").matches ? "Long-press the box and tap Paste" : "Press Ctrl+V in the box to paste");
+                const tt = await readClipboard();
+                if (tt != null) setLoadText(tt);
+                else toast(matchMedia("(pointer: coarse)").matches ? t("Long-press the box and tap Paste") : t("Press Ctrl+V in the box to paste"));
               }}
             >
-              <Icon.copy /> Paste
+              <Icon.copy /> {t("Paste")}
             </button>
           </div>
           <button className="btn wide" onClick={() => navigate("import")}>
-            <Icon.import /> Import from chess.com / lichess
+            <Icon.import /> {t("Import from chess.com / lichess")}
           </button>
           <div className="row">
             <button className="btn grow" onClick={() => resetTo(new GameTree())}>
-              <Icon.plus /> New board
+              <Icon.plus /> {t("New board")}
             </button>
             <button className="btn grow" onClick={() => navigate("editor", { fen: cur.fen })}>
-              <Icon.engine /> Set up position
+              <Icon.engine /> {t("Set up position")}
             </button>
           </div>
         </div>
@@ -869,26 +899,26 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
       <div className="controls" style={{ flex: "none" }}>
         {!(mobile && reviewNav) && (
           <>
-            <button className="btn icon" title="Start (↑)" onClick={() => go(tree.root)}>
+            <button className="btn icon" title={t("Start (↑)")} onClick={() => go(tree.root)}>
               <Icon.first />
             </button>
-            <button className="btn icon" title="Back (←)" onClick={() => go(cur.parent)}>
+            <button className="btn icon" title={t("Back (←)")} onClick={() => go(cur.parent)}>
               <Icon.prev />
             </button>
-            <button className="btn icon" title="Forward (→)" onClick={() => go(cur.children[0])}>
+            <button className="btn icon" title={t("Forward (→)")} onClick={() => go(cur.children[0])}>
               <Icon.next />
             </button>
-            <button className="btn icon" title="End (↓)" onClick={goEnd}>
+            <button className="btn icon" title={t("End (↓)")} onClick={goEnd}>
               <Icon.last />
             </button>
           </>
         )}
-        <button className="btn icon" title="Flip board (F)" onClick={() => setOrientation((o) => (o === "white" ? "black" : "white"))}>
+        <button className="btn icon" title={t("Flip board (F)")} onClick={() => setOrientation((o) => (o === "white" ? "black" : "white"))}>
           <Icon.flip />
         </button>
         <button
           className="btn icon"
-          title="Play this position against a bot"
+          title={t("Play this position against a bot")}
           disabled={!!gameOverHere}
           onClick={() => navigate("play", { fen: cur.fen })}
         >
@@ -897,15 +927,15 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
         <FocusButton />
       </div>
       <div className="row" style={{ flex: "none" }}>
-        <button className="btn grow" title="Copy PGN" onClick={() => copyText(exportPgn(), "PGN copied")}>
+        <button className="btn grow" title={t("Copy PGN")} onClick={() => copyText(exportPgn(), t("PGN copied to clipboard"))}>
           <Icon.copy /> PGN
         </button>
-        <button className="btn grow" title="Copy FEN" onClick={() => copyText(cur.fen, "FEN copied")}>
+        <button className="btn grow" title={t("Copy FEN")} onClick={() => copyText(cur.fen, t("FEN copied to clipboard"))}>
           <Icon.copy /> FEN
         </button>
         <button
           className="btn icon"
-          title="Download PGN"
+          title={t("Download PGN")}
           onClick={() => downloadText(`chess67-${(h.White || "white").replace(/\W+/g, "")}-vs-${(h.Black || "black").replace(/\W+/g, "")}.pgn`, exportPgn())}
         >
           <Icon.download />
@@ -913,7 +943,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
         {!tree.isMainline(cur) && (
           <button
             className="btn icon"
-            title="Delete this variation"
+            title={t("Delete this variation")}
             onClick={() => {
               const p = cur.parent;
               treeRef.current.deleteNode(cur);
@@ -926,7 +956,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
         )}
         {!gameId && main.length > 1 && (
           <button className="btn grow" onClick={saveToLibrary}>
-            Save
+            {t("Save")}
           </button>
         )}
       </div>
@@ -956,7 +986,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
           extra={
             <>
               {accOf(botColor)}
-              {opening && <span className="faint small" style={{ marginLeft: 12, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: 260 }}>{opening}</span>}
+              {opening && <span className="faint small" style={{ marginInlineStart: 12, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: 260 }}>{opening}</span>}
             </>
           }
           avatar={<img src={`/pieces/${settingsStore.get().pieceSet}/${botColor === "w" ? "w" : "b"}K.svg`} alt="" />}
@@ -965,7 +995,15 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
       evalBar={<EvalBar cp={evalCp} mate={evalMate} orientation={orientation} />}
       board={board}
       panel={panel}
-      underBoard={mobile ? reviewNav || undefined : undefined}
+      underBoard={
+        mobile ? (
+          <>
+            {reviewNav || null}
+            {review && curReview && feedback}
+          </>
+        ) : undefined
+      }
+      aside={!mobile && review && curReview ? feedback : undefined}
       moveBar={<MoveBar onFirst={() => go(tree.root)} onPrev={() => go(cur.parent)} onNext={() => go(cur.children[0])} onLast={goEnd} label={navLabel} />}
     />
   );
