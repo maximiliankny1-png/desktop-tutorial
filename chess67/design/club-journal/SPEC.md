@@ -4,6 +4,8 @@
 
 Chess 67 feels like a good local chess club that happens to fit in your pocket: the home screen is a personal practice journal, lessons read like coaching notes, and the strongest green marks the next useful move. Warm off-white and charcoal-green surfaces make chess study feel approachable without borrowing a competitor's colors or characters.
 
+The home lesson prompt now includes an original, expressive knight-and-pawn spot illustration. Its loose-piece arrow quietly previews the lesson's idea, so the visual is part of the teaching rather than decoration.
+
 ## Decisions that belong to Chess 67
 
 - **Instead of the usual left sidebar and stat-card dashboard:** Home is a practice journal with one clear next lesson, a single week strip and a quiet right-hand column for the things due today. It brings the requested learning loop to the front.
@@ -12,6 +14,7 @@ Chess 67 feels like a good local chess club that happens to fit in your pocket: 
 - **Instead of decorative board chrome:** each board gets a plain grey square. Existing board squares, coordinates, pieces and move marks can be inserted unchanged.
 - **Instead of a separate mobile app navigation gap:** the five most-used destinations sit in a bottom bar that extends through the home-indicator inset; secondary tools remain reachable from Games and the profile/settings menu.
 - **Instead of a themed display font:** Source Sans 3 keeps lesson notes and move notation easy to scan and can be shipped with the app for offline use.
+- **Instead of using a mascot as wallpaper:** the Home illustration shows a specific lesson idea, and Sev/Ellis react only when the learner changes state. This makes the characters useful teachers, not idle decoration.
 
 ## Colour tokens
 
@@ -85,6 +88,7 @@ Normal interface motion is 250 ms or less. Easing uses `ease-out`; no layout dim
 | Trigger | What moves | Duration / easing | Reduced-motion fallback |
 |---|---|---|---|
 | Games or profile menu opens | Menu fades in and moves down 4 px | 150 ms, ease-out | Menu appears in place |
+| Home opens | Original knight-and-pawn lesson illustration fades in and rises 6 px | 240 ms, ease-out; once per page open | Illustration appears in place |
 | Pointer enters a primary button | Button rises 1 px | 110 ms, ease-out | No movement |
 | User selects a day in the practice chart | Selected bar lifts 2 px; day total updates | 120 ms, ease-out | Highlight changes in place |
 | User switches light/dark | Page, controls and navigation colors crossfade; moon changes to sun (or back) | 180 ms, ease-out | Immediate color swap |
