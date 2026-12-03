@@ -2,7 +2,7 @@
 
 Seven responsive screen mockups for the website, Windows app and Android app. Open `home.html` or any screen directly. Use the moon/sun button to switch themes, or add `?theme=dark` / `?theme=light` to a URL. At widths up to 700 px, the screens use the phone layout and edge-to-edge bottom navigation.
 
-Open `gallery.html` to browse all 28 PNG previews with device-size and theme selectors. `SPEC.md` contains the design reasoning, full color/type/layout tokens, navigation map and animation list.
+Open `gallery.html` to browse all 28 PNG previews with device-size and theme selectors. `SPEC.md` contains the design reasoning, full color/type/layout tokens, navigation map and animation list. `RESEARCH.md` records the chess-product, learning-science and design-prompt research. `CLAUDE_IMPLEMENTATION.md` is the ready-to-paste implementation prompt for the existing app.
 
 The chessboard is a reserved, neutral grey square in Play, Game Review and Puzzles. The mockups do not draw, frame, cover or animate anything on it. Replace the placeholder with the existing board component.
 
@@ -26,5 +26,7 @@ The chessboard is a reserved, neutral grey square in Play, Game Review and Puzzl
 - `settings.html` — theme, piece set, board colours, sounds, music, language, engine and data transfer.
 
 Source Sans 3 is included as a local WOFF2, with its SIL Open Font License in `assets/SourceSans3-OFL.txt`, so the mockups work offline and can travel as a self-contained folder.
+
+The Home next-lesson scene uses original Chess 67 illustration in `assets/home-study.svg`; it stays away from every chessboard.
 
 The HTML and CSS form a clickable prototype. Chess play, video playback, PGN parsing, and cloud sync remain illustrative states; the reserved chessboard never accepts UI overlays or animation. Details and motion values live in `SPEC.md`.

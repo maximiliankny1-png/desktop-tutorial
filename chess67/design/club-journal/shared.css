@@ -41,3 +41,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 @media(prefers-reduced-motion:reduce){.flame.warm svg,.medal.earned-again,.page-title h1.game-won,.exam-medal,.puzzle-side.solved h2::after,.lesson-step.unlocked .step-dot{animation:none!important}}
 @media(max-width:700px){.toast{left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));max-width:none;text-align:center}.focus-mode .app{padding-bottom:10px}.focus-mode .main{padding-top:10px}.focus-mode .page-title{margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){.toast,.bar-col,.move-row,.course-levels .level,.course-number,.lesson-step,.theme-select .control-chip{transition:none!important}.hint-line.revealed,.coach.coach-updated,.sev-face.reacting,.topnav-menu[open] .nav-popover,.profile-menu[open] .nav-popover{animation:none!important}.bar-col:hover,.bar-col.selected,.course-levels .level:hover,.course-item:hover .course-number{transform:none}}
+
+/* Original Chess 67 study illustration: a friendly knight and its loose-piece lesson. */
+.today-feature{position:relative;overflow:hidden;isolation:isolate}
+.today-feature>*:not(.today-art){position:relative;z-index:1}
+.today-art{position:absolute;z-index:0;right:14px;bottom:-9px;width:34%;max-width:230px;max-height:92%;object-fit:contain;pointer-events:none;transform-origin:70% 80%;animation:study-art-arrive 240ms ease-out both;transition:transform 180ms ease-out}
+.today-feature:hover .today-art{transform:translateY(-3px) rotate(1deg)}
+@keyframes study-art-arrive{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:700px){.today-feature{min-height:226px;padding-right:15px}.today-feature h2,.today-feature p{max-width:62%}.today-feature p{min-height:40px}.today-art{right:4px;bottom:0;width:36%;max-width:142px;max-height:66%;opacity:.86}.today-feature .feature-foot{display:flex;flex-direction:column;align-items:flex-start;gap:7px}.today-feature .feature-foot small{display:block}.today-feature:hover .today-art{transform:none}}
+@media(prefers-reduced-motion:reduce){.today-art{animation:none;transition:none}.today-feature:hover .today-art{transform:none}}
