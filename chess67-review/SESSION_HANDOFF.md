@@ -1,4 +1,6 @@
-# Session handoff: v1.7.0 (6 Dec 2026, builder on the PC)
+# Session handoff: v1.7.0 + v1.7.1 (6 Dec 2026, builder on the PC)
+
+v1.7.1: 60 opening families in the Learn panel (94% of lines), emulator check of the APK (icon, dark Settings, edge-to-edge board) passed; YouTube transcripts still blocked from the PC.
 
 Did all of `art-v161/PROMPT.md` (new faces + logo/icons, dark sticky bars, edge-to-edge phone boards, focus-mode actions, move list hide/show, lobby music, Sev 250 / steps of 25 / Recommended / chess.com rating, 26 piece sets, courses 27 / 122 with the 21 v1.2 lessons re-checked, openings Learn panel + move notes + hint). Details: CHECKLIST.md 2026-12-06 and `chess67/CLAUDE.md` (v1.7.0 line). Open: (1) the 16 new lessons are chapter-based (YouTube IP-blocked transcripts mid-session): re-check with the transcript API like `scripts/recheck-v12-lessons.py`; (2) real-phone check of the edge-to-edge board, music switching and the new icon on Android/iOS; (3) native-speaker glance at the 18 new strings.
 
