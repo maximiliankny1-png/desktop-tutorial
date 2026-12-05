@@ -130,7 +130,7 @@ def ellis(mood):
         o += f'<path d="M60 150 Q68 165 72 200" fill="none" stroke="#5e1f2b" stroke-width="3" stroke-linecap="round"/>'
         o += ('<g transform="translate(82 80) rotate(8)">'
               f'<rect x="-15" y="24" width="30" height="10" rx="3" fill="{SHIRT}" {S} stroke-width="4"/>'
-              f'<path d="M15 2 Q28 -2 29 -13 Q29 -19 23 -17 Q19 -8 13 -6" fill="{ESKIN}" {S} stroke-width="4.5"/>'
+              f'<rect x="-5.5" y="-20" width="11" height="26" rx="5.5" transform="translate(12 14) rotate(32)" fill="{ESKIN}" {S} stroke-width="4.5"/>'
               f'<path d="M-16 26 L-16 -18 Q-16 -27 -10.7 -27 Q-5.4 -27 -5.4 -21 Q-5.4 -30 0 -30 Q5.4 -30 5.4 -21 Q5.4 -27 10.7 -27 Q16 -27 16 -18 L16 26 Z" fill="{ESKIN}" {S} stroke-width="4.5"/>'
               f'<path d="M-5.4 -21 L-5.4 -12 M5.4 -21 L5.4 -12" fill="none" {S} stroke-width="3"/>'
               '<path d="M-8 6 Q0 10 8 6" fill="none" stroke="#d09872" stroke-width="3" stroke-linecap="round"/>'
