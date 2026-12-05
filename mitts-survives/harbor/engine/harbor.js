@@ -48,8 +48,8 @@ function propHook(c, h) { c.save(); c.translate(h[0], h[1]); c.rotate(-.35); cap
 function propBottle(c, h) { c.save(); c.translate(h[0], h[1]); c.rotate(-.3); rr(c, -.045, -.016, .07, .032, .012); fl(c, 'rgba(90,150,110,.9)'); rr(c, .02, -.008, .03, .016, .004); fl(c, 'rgba(90,150,110,.9)'); c.restore(); }
 function propTorch(c, h) { }
 // a grey wool blanket over someone's shoulders (world coords)
-function blanketOn(c, q, col = '#7a7468') { const s = q.s, f = q.flip, x = q.x, y = q.y, sit = q.pose === 'sit'; const top = y - (sit ? .62 : .8) * s, bot = y - (sit ? .1 : .3) * s;
-  c.beginPath(); c.moveTo(x - .13 * s * f, top + .02 * s); c.quadraticCurveTo(x, top - .05 * s, x + .14 * s * f, top + .03 * s); c.lineTo(x + .2 * s * f, bot); c.quadraticCurveTo(x, bot + .05 * s, x - .2 * s * f, bot - .02 * s); c.closePath(); fl(c, col);
+function blanketOn(c, q, col = '#7a7468') { const s = q.s, f = q.flip, x = q.x, y = q.y, sit = q.pose === 'sit'; const top = y - (sit ? .62 : .82) * s, bot = y - (sit ? .1 : .28) * s;
+  c.beginPath(); c.moveTo(x - .13 * s * f, top + .02 * s); c.quadraticCurveTo(x, top - .05 * s, x + .14 * s * f, top + .03 * s); c.lineTo(x + .24 * s * f, bot); c.quadraticCurveTo(x, bot + .05 * s, x - .26 * s * f, bot - .02 * s); c.closePath(); fl(c, col);
   c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = .01 * s; for (let i = 1; i < 4; i++) { c.beginPath(); c.moveTo(x - .17 * s * f, top + (bot - top) * i / 4); c.lineTo(x + .17 * s * f, top + (bot - top) * i / 4 + .01 * s); c.stroke(); } }
 
 // ===================================================================== COLD OPEN (hill): they walk into the hut
@@ -95,7 +95,7 @@ function bottleAt(S, t) { const L = LN(S, /foot catches a glass bottle/), t0 = W
 function bakerWoman(S, t) { const tT = WT(S, /turns her head/, 'turns'), tG = WT(S, /seagull screams/, 'snaps'), x0 = TOWN_BAKERY; let x = x0, pose = 'stand', flip = -1, turn = null, headTilt = .1;
   if (t > tT) { const k = clamp((t - tT) / 2.6); if (k < 1) turn = k; flip = k > .5 ? 1 : -1; }
   if (t > tG) { headTilt = -.15; const d = Math.max(0, t - tG - .6); x = x0 + d * 110; if (d > 0) pose = 'walk'; flip = 1; turn = null; }
-  return { x, y: 858, s: 492, pose, ph: x / 55, flip, turn, seed: 7, t, apron: true, top: '#6a5a6e', headTilt, alpha: 1 - clamp((x - 5800) / 300) }; }
+  return { x, y: 858, s: 492, pose, ph: x / 55, flip, turn, seed: 7, t, apron: true, top: ['#6a5a6e', '#584a5c'], headTilt, alpha: 1 - clamp((x - 5800) / 300) }; }
 SETX.town = (o, S, set, t) => { o.dock = clamp((t - LN(S, /dock isn't empty/).start + .6) / 2.4); const b = bottleAt(S, t); if (!b.held) o.bottle = b; };
 CHOREO.town = (q, S, si, t) => {
   if (q.id === 'O' && t > WT(S, /pulls the silk scarf/, 'bow')) q.scarf = true;
@@ -130,10 +130,10 @@ function yellowCoat(S, t) { const L = LN(S, /yellow fisherman's coat/), tt = WT(
   if (t > tQ + .4 && t < L.start + .8) { flip = -1; if (t > tQ + 1.6) { x = Math.max(380, 520 - (t - tQ - 1.6) * 90); pose = x > 381 ? 'walk' : 'stand'; } }
   else if (t >= L.start + .8) { x = 380; flip = -1; if (t > tt - .1) { const k = clamp((t - tt) / .5); turn = k < 1 ? k : null; flip = k > .5 ? 1 : -1; } if (t > ts) headTilt = -.3 * Math.sin(clamp((t - ts) / 1.4) * Math.PI) - .1; if (t > tp) { y = HG - 60 + eio(clamp((t - tp) / .7)) * 22; pose = t < tp + .7 ? 'walk' : 'stand'; }
     if (t > tA) { const k = clamp((t - tA) / .5); turn = k < 1 ? k : null; flip = k > .5 ? -1 : 1; if (t > tA + .6) { x = 380 - (t - tA - .6) * 100; pose = 'walk'; } } }
-  return { x, y, s: 478, t, pose, ph: x / 50, flip, turn, seed: 77, top: '#d8a82a', headTilt }; }
+  return { x, y, s: 478, t, pose, ph: x / 50, flip, turn, seed: 77, top: ['#e0b030', '#b8881a'], headTilt }; }
 function qStart(S, n) { const qs = S.lines.filter(l => l.w === 'Q'); return qs[n] ? qs[n].start : 1e9; }
 function dockT(S) { return S._dockT || (S._dockT = { lift: WT(S, /lifts her onto his back/, 'lifts', .3), knee: WT(S, /knee gives out/, 'down'), run: WT(S, /yellow coat turns away/, 'runs'), gate: segStart(S, 'M', 3100), sausage: qStart(S, 1) }); }
-BEFORE.dock = (c, S, set, t, list) => { dockCrowd(c, t, { tq: qStart(S, 0) + .6 }); paleFig(c, yellowCoat(S, t)); dockFrontCrates(c); };
+BEFORE.dock = (c, S, set, t, list) => { dockCrowd(c, t, { tq: qStart(S, 0) + .6 }); dockOffice(c, HG); paleFig(c, yellowCoat(S, t)); dockFrontCrates(c); };
 SETX.dock = (o, S, set, t) => { o.hornOn = t > qStart(S, 0) - .2 && t < LN(S, /Four hundred Pale turn towards/).start + 1 || win(t, qStart(S, 1) - .2, LN(S, /Who wants a sausage/).end + .2) || LN(S, /loudspeaker crackles/).start < t && t < qStart(S, 0);
   const tg = segStart(S, 'M', 3100); o.gate = eio(clamp((t - tg - 1.0) / .5)); };
 function carryOn(q, m) { q.x = m.x - .1 * m.s * m.flip; q.y = m.y - .36 * m.s + (m.pose === 'run' ? Math.abs(Math.sin(m.ph)) * -8 : 0); q.pose = 'sit'; q.seat = 0; q.flip = m.flip; q.from = null; q.turn = null; q.blend = 1; q.cane = true; }
@@ -153,8 +153,8 @@ carryFix = function (S, list, t) { _carryFixH(S, list, t); let on = false;
 function pierT(S) { return S._pierT || (S._pierT = { lower: WT(S, /lowers Mrs\. Okafor onto a stone bollard/, 'lowers', .9), dawn: WT(S, /goes grey, then pink/, 'grey'), torch: LN(S, /takes the flashlight/), engine: LN(S, /An engine/).start, boat: LN(S, /A grey motor boat/).start,
   help: WT(S, /helps Mrs\. Okafor down the ladder/, 'helps'), swing: WT(S, /grabs Biscuit by the collar/, 'swings'), wave: LN(S, /Then the wave comes/).start, hand: WT(S, /a hand comes up/, 'hand'), pull: WT(S, /Mitts grabs it, and pulls/, 'pulls'),
   tumble: LN(S, /tumble down the ladder/).start, throttle: WT(S, /tumble down the ladder/, 'throttle'), paleRun: LN(S, /behind him, out of the fog, come the Pale/).start, reach: LN(S, /Pale reach the end/).start }); }
-function boatX(S, t) { const T = pierT(S), a = T.engine + .8, b = T.boat + .6; let x = 2960 + 2400 * (1 - eo(clamp((t - a) / (b - a)))); if (t > T.throttle) x += Math.pow(t - T.throttle, 1.7) * 160; return x; }
-const BOAT_Y = HG + 168, INBOAT = HG + 214;
+function boatX(S, t) { const T = pierT(S), a = T.engine + .8, b = T.boat + .6; let x = 2960 + 2400 * (1 - eo(clamp((t - a) / (b - a)))); if (t > T.throttle) x += eio(clamp((t - T.throttle) / 7)) * 1700; return x; }
+const BOAT_Y = HG + 168, INBOAT = HG + 150;
 function pierWaves(S, t) { const T = pierT(S), ev = [];
   const L1 = LN(S, /Every few seconds/); ev.push([700, L1.start + .8], [1250, L1.start + 3.6]);
   const L2 = LN(S, /We can't just run through/); ev.push([1100, L2.start + 1.2]);
@@ -164,14 +164,14 @@ function pierWaves(S, t) { const T = pierT(S), ev = [];
   const L4 = LN(S, /half a kilometre long/); ev.push([1500, L4.start + 2.5]);
   return ev.map(([x, t0, d]) => ({ x, k: (t - t0) / (d || 1.7) })); }
 SETX.pier = (o, S, set, t) => { const T = pierT(S); o.dawn = clamp((t - T.dawn) / 7); o.waves = pierWaves(S, t); };
-function paleLine(S, t) { const T = pierT(S), out = []; if (t < T.paleRun - .2) return out; const f = lerp(-200, 2480, clamp((t - T.paleRun) / Math.max(4, T.reach + .8 - T.paleRun)));
+function paleLine(S, t) { const T = pierT(S), out = []; if (t < T.paleRun - .2) return out; const f = lerp(-200, 3300, clamp((t - T.paleRun) / Math.max(4, T.reach + 1.6 - T.paleRun)));
   for (let i = 0; i < 16; i++) { const edge = 2490 - (i % 8) * 74, x = Math.min(edge, f - Math.floor(i / 8) * 230 - (i % 8) * 64), stop = x >= edge - 1;
-    out.push({ x, y: HG + (i % 2) * 6 - (i % 3) * 4, s: 500, t, pose: stop ? 'stand' : 'run', ph: x / 70 + i, flip: 1, seed: 90 + i, headTilt: stop ? .25 : 0 }); } return out; }
-function sailorsAt(S, t) { const bx = boatX(S, t), T = pierT(S), sw = clamp((t - T.swing) / 1.1); return [{ x: bx + 110, kind: 'sailor', seed: 2, reach: win(t, T.swing - .8, T.swing + .4) ? [2470, HG - 140] : sw > 0 && sw < 1 ? null : null }, { x: bx + 300, kind: 'sailor', seed: 5 }]; }
-function boatBack(c, S, t) { const bx = boatX(S, t), bob = Math.sin(t * 1.6) * 6; c.save(); c.translate(bx, BOAT_Y + bob); c.scale(-1, 1); poly(c, [[-420, -110], [420, -110], [430, -126], [-430, -126]], '#4a5460'); c.restore(); }
+    out.push({ x, y: HG - Math.floor(i / 8) * 26 + (i % 2) * 6, s: 500 - Math.floor(i / 8) * 24, t, pose: stop ? 'stand' : 'run', ph: x / 70 + i, flip: 1, seed: 90 + i, headTilt: stop ? .25 : 0 }); } return out; }
+function sailorsAt(S, t) { const bx = boatX(S, t), T = pierT(S), sw = clamp((t - T.swing) / 1.1); return [{ x: bx + 290, kind: 'sailor', seed: 2, reach: win(t, T.swing - .8, T.swing + .4) ? [2470, HG - 140] : sw > 0 && sw < 1 ? null : null }, { x: bx + 400, kind: 'sailor', seed: 5 }]; }
+function boatBack(c, S, t) { const bx = boatX(S, t), bob = Math.sin(t * 1.6) * 6; c.save(); c.translate(bx, BOAT_Y + bob); c.scale(-1, 1); poly(c, [[-420, -200], [420, -200], [430, -216], [-430, -216]], '#4a5460'); c.restore(); }
 function boatFront(c, S, t) { const bx = boatX(S, t), T = pierT(S); c.save(); c.translate(bx, BOAT_Y + Math.sin(t * 1.6) * 6); c.scale(-1, 1);
-  poly(c, [[-420, -110], [420, -110], [470, -150], [380, 20], [-400, 20]], '#6a7480'); c.fillStyle = '#4a5460'; c.fillRect(-400, -10, 790, 30); c.fillStyle = '#e8483f'; c.fillRect(-410, -96, 860, 12);
-  for (let i = 0; i < 4; i++) { ell(c, -250 + i * 160, -60, 40, 40); fl(c, '#e8483f'); ell(c, -250 + i * 160, -60, 22, 22); fl(c, '#6a7480'); } c.restore();
+  poly(c, [[-420, -200], [420, -200], [480, -240], [380, 20], [-400, 20]], '#6a7480'); c.fillStyle = '#4a5460'; c.fillRect(-400, -10, 790, 30); c.fillStyle = '#e8483f'; c.fillRect(-410, -186, 870, 14); cap(c, -420, -204, 440, -204, 12, '#3a424c');
+  for (let i = 0; i < 4; i++) { ell(c, -250 + i * 160, -110, 40, 40); fl(c, '#e8483f'); ell(c, -250 + i * 160, -110, 22, 22); fl(c, '#6a7480'); } c.restore();
   c.save(); c.translate(bx, BOAT_Y + Math.sin(t * 1.6) * 6); label(c, 'CORMORANT 2', 0, -40, 30, '#e9e5da', 'center'); c.restore();
   const sp = t > T.throttle ? clamp((t - T.throttle) / 1.5) : t < T.boat + .6 ? 1 - clamp((t - T.boat - .2) / .8) : 0; if (sp > 0) for (let i = 0; i < 14; i++) { const R = rng(i + 3); ell(c, bx + 440 + i * 55 + R() * 30, BOAT_Y + 18, 40 + i * 10, 9); c.fillStyle = `rgba(240,245,250,${(.55 - i * .035) * sp})`; c.fill(); } }
 BEFORE.pier = (c, S, set, t, list) => { const T = pierT(S); for (const p of paleLine(S, t)) paleFig(c, p);
@@ -188,14 +188,14 @@ CHOREO.pier = (q, S, si, t) => { const T = pierT(S), G = HG, bx = boatX(S, t), b
     if (t < ta) return false; const u = t - ta; if (u < k0) { q.x = lerp(x0, PIER_LADDER, eio(u / k0)); q.pose = 'walk'; q.moving = true; q.ph = q.x / 70; q.flip = 1; return true; }
     if (u < k0 + k1) { const k = eio((u - k0) / k1); q.x = PIER_LADDER + 10; q.y = lerp(G, INBOAT + bob, k); q.pose = 'stand'; q.flip = -1; return true; }
     const k = clamp((u - k0 - k1) / .6); q.x = lerp(PIER_LADDER + 10, bx + xb, eio(k)); q.y = INBOAT + bob; q.pose = k < 1 ? 'walk' : 'stand'; q.ph = q.x / 70; q.flip = 1; return true; };
-  if (q.id === 'O' && t > T.lower) { q.x = PIER_BOLLARD; q.pose = 'sit'; q.seat = 120 / SZ.O; q.flip = 1; q.from = null; q.blend = 1; if (into(PIER_BOLLARD, T.help + .2, -230)) { q.seat = 0; } }
-  if (q.id === 'B' && t > T.swing - .3) { const k = clamp((t - T.swing + .3) / 1.1); q.x = lerp(2440, bx + 40, eio(k)); q.y = lerp(G, INBOAT - 40 + bob, k) - Math.sin(k * Math.PI) * 230; q.pose = k < 1 ? 'run' : 'stand'; q.flip = 1; q.ph = t * 8; }
-  if (q.id === 'C') { if (t < T.engine + .5) q.pose = 'off'; else { q.x = bx - 240; q.y = INBOAT + bob; q.pose = 'stand'; q.flip = -1; q.vest = true; q.prop = propHook; q.from = null; q.turn = null; } }
+  if (q.id === 'O' && t > T.lower) { q.x = PIER_BOLLARD; q.pose = 'sit'; q.seat = 120 / SZ.O; q.flip = 1; q.from = null; q.blend = 1; if (into(PIER_BOLLARD, T.help + .2, -150)) { q.seat = 0; } }
+  if (q.id === 'B' && t > T.swing - .3) { const k = clamp((t - T.swing + .3) / 1.1); q.x = lerp(2440, bx + 60, eio(k)); q.y = lerp(G, INBOAT - 40 + bob, k) - Math.sin(k * Math.PI) * 230; q.pose = k < 1 ? 'run' : 'stand'; q.flip = 1; q.ph = t * 8; }
+  if (q.id === 'C') { if (t < T.engine + .5) q.pose = 'off'; else { q.x = bx - 320; q.y = INBOAT + bob; q.pose = 'stand'; q.flip = -1; q.vest = true; q.prop = propHook; q.from = null; q.turn = null; } }
   if (q.id === 'T') { if (t > T.wave + 1.0 && t < T.pull + .3) q.pose = 'off'; else if (t >= T.pull + .3 && t < T.tumble) { q.x = 2160; q.pose = 'crouch'; q.flip = 1; q.from = null; }
-    if (t > T.pull + .3) { if (into(2160, T.tumble + .2, -60, .5, .8)) { if (t > T.tumble + 1.6) { q.pose = 'sit'; q.y = INBOAT + bob; } } }
+    if (t > T.pull + .3) { if (into(2160, T.tumble + .2, 0, .5, .8)) { if (t > T.tumble + 1.6) { q.pose = 'sit'; q.y = INBOAT + bob; } } }
   }
   if (q.id === 'M') { if (win(t, T.pull - .5, T.pull + .5)) q.reachTo = [2150, G - 50]; if (win(t, T.help - .1, T.help + 1.4)) { const o = charStateRaw(si, 'O', t); q.reachTo = [PIER_LADDER - 20, G - 200]; }
-    if (t > T.pull + .3) into(q.x, T.tumble + .1, 120, .55, .8); }
+    if (t > T.pull + .3) into(q.x, T.tumble + .1, 170, .55, .8); }
   if (q.id === 'T' && t > T.paleRun - 1 && t < T.wave + 1) q.prop = propRadio;
 };
 FULLBOX.pier = (S, t) => true;
@@ -204,12 +204,12 @@ FULLBOX.pier = (S, t) => true;
 function deckT(S) { return S._deckT || (S._deckT = { blanket: WT(S, /wraps a blanket round Theo/, 'wraps'), mug: WT(S, /tin mug of hot tea/, 'puts'), sun: LN(S, /sun comes up over the sea/).start, pages: LN(S, /turns the pages slowly/).start }); }
 DOORS.deck = S => { const L1 = S.lines[1].start - .1; return { x: DECK_LADDER, rise: -220, ev: { M: [[L1 + .1, 'out']], T: [[L1 + .9, 'out']], O: [[L1 + 1.7, 'out']], B: [[L1 + 1.1, 'out']] } }; };
 SETX.deck = (o, S, set, t) => { o.sun = clamp((t - deckT(S).sun) / 8) * .9 + .05; };
-const CREW = [[-1100, 1], [-960, 1], [-820, 2], [-60, 3], [120, 4], [300, 1], [1040, 5], [1280, 2], [1660, 3], [1830, 4], [2050, 5], [-1250, 6]];
-BEFORE.deck = (c, S, set, t, list) => { const T = deckT(S); CREW.forEach(([x, sd], i) => { const back = i % 3 === 1; human(c, { kind: 'sailor', x, y: HG - (back ? 50 : 20), s: back ? 470 : 500, t, pose: 'stand', flip: x < 600 ? 1 : -1, seed: sd, vest: i % 4 === 0, face: { eye: 'normal', mouth: 'smile', look: [.6, 0] } });
-  if (i % 3 === 0) blanketOn(c, { x, y: HG - 20, s: 500, flip: x < 600 ? 1 : -1, pose: 'stand' }, ['#7a6a5a', '#5a6a7a', '#8a5a4a'][sd % 3]); }); };
+const CREW = [[-1250, 1], [-1100, 1], [-950, 2], [-800, 3], [-380, 4], [-230, 1], [1620, 5], [1770, 2], [1920, 3], [2070, 4], [2220, 5], [-1400, 6]];
+BEFORE.deck = (c, S, set, t, list) => { const T = deckT(S); CREW.forEach(([x, sd], i) => { const back = i % 3 === 1; const fx = x < 600 ? 1 : -1, yy = HG - (back ? 50 : 20), ss = back ? 470 : 500; if (i % 3 === 0) blanketOn(c, { x, y: yy, s: ss, flip: fx, pose: 'stand' }, ['#7a6a5a', '#5a6a7a', '#8a5a4a'][sd % 3]); human(c, { kind: 'sailor', x, y: yy, s: ss, t, pose: 'stand', flip: fx, seed: sd, vest: i % 4 === 0, face: { eye: 'normal', mouth: 'smile', look: [.6, 0] } }); });
+  const th = list.find(q => q.id === 'T'); if (th && t > T.blanket + .3) blanketOn(c, th); };
 CHOREO.deck = (q, S, si, t) => { const T = deckT(S); if (q.id === 'O' && t > T.mug) q.prop = propMug; if (q.id === 'T' && t > T.blanket && t < T.blanket + 9) q.x += Math.sin(t * 43) * 1.6;
   if (q.id === 'C' && t > T.pages - .5) q.prop = (c, h) => propBook(c, h, true); if (q.id === 'M' && win(t, LN(S, /takes out Pell's notebook/).start, T.pages)) q.prop = (c, h) => propBook(c, h, false); };
-AFTER.deck = (c, S, set, t, list) => { const T = deckT(S), th = list.find(q => q.id === 'T'); if (th && t > T.blanket + .3) blanketOn(c, th); };
+
 function nightT(S) { return S._nightT || (S._nightT = { knocks: [...WALL(S, /something knocks/, 'knocks'), ...WALL(S, /something knocks/, 'gently'), ...WALL(S, /something knocks/, 'politely')].map(w => w.s), sos: WT(S, /^Three short\. Three long/, 'three'), light: WT(S, /a light clicks on/, 'light'), lips: WT(S, /finger to her lips/, 'lips') }); }
 function knockAt(S, t) { const T = nightT(S); let k = 0; for (const s of T.knocks) if (t >= s) k = Math.max(k, 1 - clamp((t - s) / .5));
   if (t > T.sos - .1 && t < T.sos + 4) k = Math.max(k, morseOn(SOS_SEQ, SOS_LEN, t - T.sos, .2) * .8); return clamp(k); }

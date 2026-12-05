@@ -90,7 +90,7 @@ function drawInsert(c, name, lt, t, o) {
     circ(c, 470, 640, 80); fl(c, '#2a2d32'); circ(c, 470, 640, 64); fl(c, '#3e4248'); const da = t * .4; cap(c, 470, 640, 470 + Math.cos(da) * 56, 640 + Math.sin(da) * 56, 8, '#e9e9e4');
     for (let k = 0; k < 5; k++) { circ(c, 640 + k * 110, 640, 34); fl(c, '#2a2d32'); cap(c, 640 + k * 110, 640, 640 + k * 110 + Math.cos(k * 1.3) * 24, 640 + Math.sin(k * 1.3) * 24, 5, '#e9e9e4'); }
     for (let k = 0; k < 4; k++) { circ(c, 1230 + (k % 2) * 70, 600 + Math.floor(k / 2) * 80, 14); fl(c, k === 0 ? (Math.floor(t * 2) % 2 ? '#5be89a' : '#1a4a2a') : '#5a1a14'); }
-    rr(c, 300, 520, 300, 40, 8); fl(c, '#202428'); c.fillStyle = '#c8ccd0'; c.font = '700 26px Poppins'; c.fillText('HAVEN BASE', 450, 549);
+    rr(c, 300, 520, 300, 40, 8); fl(c, '#202428'); c.fillStyle = '#c8ccd0'; c.font = '700 26px Poppins'; c.fillText('HARBOR STN', 450, 549);
     cap(c, 1600, 900, 1600, 640, 14, '#2a2a30'); cap(c, 1600, 640, 1520, 520, 10, '#2a2a30'); rr(c, 1460, 440, 110, 150, 50); fl(c, '#3a3d44'); for (let k = 0; k < 6; k++) cap(c, 1474, 470 + k * 20, 1556, 470 + k * 20, 4, '#55595f'); ell(c, 1600, 905, 120, 22); fl(c, '#2a2a30');
     c.lineWidth = 22; c.strokeStyle = '#1e2026'; c.beginPath(); c.arc(1680, 820, 130, 3.4, 6.0); c.stroke(); ell(c, 1560, 860, 50, 34); fl(c, '#1e2026'); ell(c, 1800, 860, 50, 34); fl(c, '#1e2026');
     glow(c, 820, 500, 900, GL_AMBER, .14); }

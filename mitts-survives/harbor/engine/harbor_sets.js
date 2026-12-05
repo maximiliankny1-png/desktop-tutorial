@@ -156,7 +156,8 @@ function cottage(c, x, w, h, seed, o = {}) {
   if (o.vine) for (let i = 0; i < 6; i++) { ell(c, x + R() * w, top + R() * 60, 26, 14); fl(c, '#3f6a3a'); }
 }
 function lobsterPots(c, x, G) { for (let r = 0; r < 3; r++) for (let k = 0; k < 3 - r; k++) { const px = x + k * 110 + r * 55, py = G - 90 - r * 86; rr(c, px, py, 100, 84, 30); fl(c, '#4a3a2c'); c.strokeStyle = 'rgba(200,190,160,.5)'; c.lineWidth = 2; for (let i = 1; i < 5; i++) { c.beginPath(); c.moveTo(px + i * 20, py); c.lineTo(px + i * 20, py + 84); c.stroke(); } c.beginPath(); c.moveTo(px, py + 42); c.lineTo(px + 100, py + 42); c.stroke(); } }
-function rowboatUp(c, x, G) { c.beginPath(); c.moveTo(x - 260, G - 40); c.quadraticCurveTo(x, G - 230, x + 260, G - 40); c.closePath(); fl(c, '#c8412d'); c.fillStyle = '#f4f2ea'; c.beginPath(); c.moveTo(x - 260, G - 40); c.quadraticCurveTo(x, G - 210, x + 260, G - 40); c.quadraticCurveTo(x, G - 180, x - 260, G - 40); c.fill(); cap(c, x - 270, G - 38, x + 270, G - 38, 10, '#5a3a2a'); cap(c, x - 200, G - 40, x - 220, G, 10, '#5a4a3a'); cap(c, x + 200, G - 40, x + 220, G, 10, '#5a4a3a'); }
+function rowboatUp(c, x, G) { c.beginPath(); c.moveTo(x - 300, G - 20); c.lineTo(x + 300, G - 20); c.quadraticCurveTo(x + 290, G - 120, x + 200, G - 130); c.lineTo(x - 230, G - 130); c.quadraticCurveTo(x - 300, G - 110, x - 300, G - 20); c.closePath(); fl(c, '#c8412d');
+  for (let k = 1; k < 4; k++) cap(c, x - 290, G - 20 - k * 28, x + 292, G - 20 - k * 28, 3, 'rgba(0,0,0,.2)'); cap(c, x - 230, G - 132, x + 200, G - 132, 10, '#5a3a2a'); cap(c, x - 310, G - 18, x + 310, G - 18, 12, '#f4f2ea'); cap(c, x - 200, G - 18, x - 210, G + 20, 12, '#5a4a3a'); cap(c, x + 200, G - 18, x + 210, G + 20, 12, '#5a4a3a'); }
 SETS.town = {
   cx: 1000, ground: x => HG, follow: true, wideY: 560, wideZ: .7, spots: { reveal: [6900, 560, .72], shadows: [[7000, 640]] },
   draw(c, t, cam, o) {
@@ -268,11 +269,7 @@ SETS.dock = {
       if (o.hornOn) for (let i = 0; i < 4; i++) { c.strokeStyle = `rgba(255,255,255,${.5 - i * .1})`; c.lineWidth = 6; c.beginPath(); c.arc(DOCK_HORN + 90, G - 770, 40 + ((t * 120 + i * 40) % 160), -.9, .9); c.stroke(); }
       c.beginPath(); c.moveTo(DOCK_HORN, G - 700); c.quadraticCurveTo(-2100, G - 640, DOCK_OFFICE[0] + 40, G - 600); c.lineWidth = 6; c.strokeStyle = '#1c1c20'; c.stroke();
       // the harbour office: squat brick, tall radio mast, two signs over the door
-      bricks(c, DOCK_OFFICE[0], G - 620, DOCK_OFFICE[1] - DOCK_OFFICE[0], 500, '#7a4a3a', 'rgba(0,0,0,.25)', 80, 36, 9); rr(c, DOCK_OFFICE[0] - 30, G - 660, DOCK_OFFICE[1] - DOCK_OFFICE[0] + 60, 50, 6); fl(c, '#4a4e48');
-      for (let k = 0; k < 6; k++) cap(c, DOCK_OFFICE[0] + 380, G - 660 - k * 120, DOCK_OFFICE[0] + 380, G - 780 - k * 120, 10 - k, '#3a3e46'); for (let k = 0; k < 5; k++) { cap(c, DOCK_OFFICE[0] + 340, G - 720 - k * 120, DOCK_OFFICE[0] + 420, G - 780 - k * 120, 4, '#3a3e46'); }
-      rr(c, DOCK_DOOR - 90, G - 440, 180, 320, 4); fl(c, '#1a1e24'); rr(c, DOCK_DOOR - 240, G - 590, 480, 64, 6); fl(c, '#e9e5da'); label(c, 'HARBOUR MASTER', DOCK_DOOR, G - 558, 40, '#2a3a5a', 'center');
-      c.save(); c.translate(DOCK_DOOR, G - 494); c.rotate(-.015); rr(c, -200, -26, 400, 52, 6); fl(c, '#2a2e34'); label(c, 'HARBOR STATION', 0, 2, 32, '#f2c230', 'center'); c.restore();
-      rr(c, DOCK_OFFICE[1] - 220, G - 520, 160, 140, 4); fl(c, '#3a4a66'); c.strokeStyle = '#4e524c'; c.lineWidth = 10; c.strokeRect(DOCK_OFFICE[1] - 220, G - 520, 160, 140);
+      dockOffice(c, G);
       // the crane, bollards with ropes
       cap(c, DOCK_CRANE, G - 120, DOCK_CRANE, G - 900, 40, '#c8862a'); cap(c, DOCK_CRANE, G - 880, DOCK_CRANE + 700, G - 1000, 26, '#c8862a'); cap(c, DOCK_CRANE + 680, G - 990, DOCK_CRANE + 680, G - 640, 4, '#2a2a30'); rr(c, DOCK_CRANE - 100, G - 300, 200, 180, 10); fl(c, '#d89a3a');
       for (let k = 0; k < 8; k++) cap(c, DOCK_CRANE - 18, G - 160 - k * 90, DOCK_CRANE + 18, G - 220 - k * 90, 5, '#a86a1e');
@@ -286,10 +283,17 @@ SETS.dock = {
     layer(c, cam, 1.15, () => fogLayer(c, 640, 260, .18, t));
   }
 };
+function dockOffice(c, G) {
+      bricks(c, DOCK_OFFICE[0], G - 620, DOCK_OFFICE[1] - DOCK_OFFICE[0], 580, '#7a4a3a', 'rgba(0,0,0,.25)', 80, 36, 9); rr(c, DOCK_OFFICE[0] - 30, G - 660, DOCK_OFFICE[1] - DOCK_OFFICE[0] + 60, 50, 6); fl(c, '#4a4e48');
+      for (let k = 0; k < 6; k++) cap(c, DOCK_OFFICE[0] + 380, G - 660 - k * 120, DOCK_OFFICE[0] + 380, G - 780 - k * 120, 10 - k, '#3a3e46'); for (let k = 0; k < 5; k++) { cap(c, DOCK_OFFICE[0] + 340, G - 720 - k * 120, DOCK_OFFICE[0] + 420, G - 780 - k * 120, 4, '#3a3e46'); }
+      rr(c, DOCK_DOOR - 90, G - 440, 180, 400, 4); fl(c, '#1a1e24'); rr(c, DOCK_DOOR - 240, G - 590, 480, 64, 6); fl(c, '#e9e5da'); label(c, 'HARBOUR MASTER', DOCK_DOOR, G - 558, 40, '#2a3a5a', 'center');
+      c.save(); c.translate(DOCK_DOOR, G - 494); c.rotate(-.015); rr(c, -200, -26, 400, 52, 6); fl(c, '#2a2e34'); label(c, 'HARBOR STATION', 0, 2, 32, '#f2c230', 'center'); c.restore();
+      rr(c, DOCK_OFFICE[1] - 220, G - 520, 160, 140, 4); fl(c, '#3a4a66'); c.strokeStyle = '#4e524c'; c.lineWidth = 10; c.strokeRect(DOCK_OFFICE[1] - 220, G - 520, 160, 140);
+}
 function dockFrontCrates(c) { crates(c, -650, HG - 60, 3, 1); crates(c, 150, HG - 60, 4, 2); crates(c, 1000, HG - 60, 2, 3); crates(c, 1900, HG - 60, 2, 4); }
 
 // ===================================================================== BREAKWATER (stone arm, waves, beacon, ladder; the motor boat comes in)
-const PIER_END = 2560, PIER_LADDER = 2680, PIER_BOLLARD = 2330, PIER_SEA = HG + 150;
+const PIER_END = 2560, PIER_LADDER = 2680, PIER_BOLLARD = 2120, PIER_SEA = HG + 150;
 SETS.pier = {
   cx: 1000, ground: x => HG, wideX: 1000, wideY: 560, wideZ: .55, spots: { reveal: [2400, 520, .7], shadows: [[2300, 560]] },
   seat: x => Math.abs(x - PIER_BOLLARD) < 70 ? 120 : 0,

@@ -118,7 +118,7 @@ function human(c, o) {
     if (K === 'theo') { c.fillStyle = L.top2; c.fillRect(.06, -.36, .06, .12); }
     if (K === 'captain') { c.fillStyle = '#e0b84a'; for (let i = 0; i < 3; i++) { circ(c, .07, -.27 + i * .08, .012); c.fill(); } c.fillStyle = '#e0b84a'; c.fillRect(-.12, -.06, .25, .012); }
     if (o.vest) { c.fillStyle = '#e8732a'; c.fillRect(-.12, -.31, .25, .26); c.fillStyle = '#c95a1c'; c.fillRect(-.12, -.2, .25, .025); c.fillStyle = '#f4f2ea'; c.fillRect(-.12, -.13, .25, .02); }
-    if (o.apron) { c.fillStyle = '#d8d2c2'; c.fillRect(-.02, -.22, .14, .26); c.fillStyle = 'rgba(255,255,255,.55)'; for (let i = 0; i < 5; i++) { circ(c, .02 + (i * .023) % .09, -.15 + i * .035, .008); c.fill(); } }
+    if (o.apron) { c.fillStyle = '#ece6d6'; c.fillRect(-.04, -.24, .17, .3); c.fillStyle = '#ece6d6'; c.fillRect(-.06, -.3, .12, .012); c.fillStyle = 'rgba(255,255,255,.55)'; for (let i = 0; i < 5; i++) { circ(c, .02 + (i * .023) % .09, -.15 + i * .035, .008); c.fill(); } }
     c.restore();
     if (K === 'mitts') { cap(c, .05, -.28, .05, -.2, .012, '#e8e1cf'); cap(c, .085, -.28, .085, -.22, .012, '#e8e1cf'); rr(c, -.01, -.14, .1, .06, .02); fl(c, L.top2); c.beginPath(); c.moveTo(-.1, -.3); c.quadraticCurveTo(-.14, -.4, -.03, -.38); c.quadraticCurveTo(-.01, -.33, -.05, -.28); c.closePath(); fl(c, L.top2); }
     if (o.pack) { rr(c, -.19, -.32, .09, .24, .03); fl(c, '#8a5a34'); rr(c, -.18, -.26, .07, .05, .015); fl(c, '#6a4326'); }
