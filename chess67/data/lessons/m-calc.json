@@ -1,21 +1,31 @@
 {
  "title": "Disciplined calculation",
  "summary": [
-  "Calculation isn't about seeing as deep as possible: it's about calculating the right moves in the right order.",
-  "Start with candidate moves, beginning with the forcing ones (checks, captures, threats).",
+  "Calculation isn't about seeing as deep as possible: first understand the position (material, both kings), so you know what you need and which moves are even worth calculating.",
+  "Golden rule: look at forcing forward moves, moves into the opponent's half of the board that check, capture or threaten.",
+  "A move that only threatens a little gives the opponent time; prefer the most forcing option (a check) when the position calls for an attack.",
   "For each line, look for the opponent's best reply, especially their forcing replies, not the one you hope for.",
-  "Stop when the position is quiet and evaluate it (material, king safety, activity) instead of calculating forever.",
-  "Visualise clearly: keep track of where every piece is at the end of the line, and double-check the final position before playing the first move."
+  "Stop when the position is quiet and evaluate it, and keep the final position clear in your mind before playing the first move."
  ],
  "keyIdea": "Pick candidates, check the opponent's best replies, stop at quiet positions and evaluate.",
  "exam": [
   {
-   "q": "Which candidate moves should you consider first?",
+   "q": "What should you do before calculating?",
    "options": [
-    "Forcing moves: checks, captures and threats",
-    "The quietest moves",
-    "King moves only",
-    "Moves you played last game"
+    "Understand the position: material and king safety",
+    "Calculate every legal move",
+    "Play the first check you see",
+    "Look at your clock"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the golden rule for candidate moves?",
+   "options": [
+    "Forcing forward moves",
+    "Retreat first",
+    "Quiet pawn moves",
+    "Always trade queens"
    ],
    "answer": 0
   },
@@ -23,9 +33,9 @@
    "q": "Which opponent reply should you assume?",
    "options": [
     "Their best reply, especially forcing ones",
-    "The reply you hope for",
-    "Whatever the engine played yesterday",
-    "A random legal move"
+    "The one you hope for",
+    "A random move",
+    "A resignation"
    ],
    "answer": 0
   },
@@ -33,22 +43,11 @@
    "q": "When should you stop calculating a line?",
    "options": [
     "When the position is quiet and can be evaluated",
-    "Only after 20 moves",
+    "After exactly ten moves",
     "Never",
-    "As soon as you see a capture"
-   ],
-   "answer": 0
-  },
-  {
-   "q": "What should you do before playing the first move of a long line?",
-   "options": [
-    "Double-check the final position and the pieces' locations",
-    "Play it immediately",
-    "Ask for a draw",
-    "Calculate a different line"
+    "When you run out of pieces"
    ],
    "answer": 0
   }
- ],
- "basis": "chapters"
+ ]
 }

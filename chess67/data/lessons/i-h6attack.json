@@ -1,0 +1,54 @@
+{
+ "title": "Attacking the f7-g7-h6 structure",
+ "summary": [
+  "Castling into a king position where you've already played ...h6 can be a mistake when the opponent castled the other way.",
+  "The h6 pawn is a target ('hook'): White's g-pawn can attack it with g4-g5 to open the g-file.",
+  "With the queen and bishop on the c1-h6 diagonal, a sacrifice on h6 can tear the king's shelter apart.",
+  "Find your top candidate moves first, starting with the most forcing ones, then calculate the attack.",
+  "Bring rooks to the files you open; the attack needs more pieces than the defence."
+ ],
+ "keyIdea": "The pawn on h6 is a hook: push g4-g5 against it to open the g-file, or sacrifice on h6 when the defence is thin.",
+ "exam": [
+  {
+   "q": "Why is a pawn on h6 a target?",
+   "options": [
+    "It's a hook that White's pawns can attack to open lines",
+    "It can't move",
+    "It protects the king perfectly",
+    "It's always pinned"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which pawn push attacks the h6 hook?",
+   "options": [
+    "g4-g5",
+    "a4-a5",
+    "d4-d5",
+    "c4-c5"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which piece is often sacrificed on h6?",
+   "options": [
+    "A bishop",
+    "The king",
+    "A pawn on a2",
+    "A knight on b1"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What should you find before calculating the attack?",
+   "options": [
+    "Your top candidate moves, forcing ones first",
+    "A draw",
+    "The longest line",
+    "Every legal move"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

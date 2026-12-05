@@ -1,6 +1,6 @@
-// Home-page music (v1.4). Calm Kevin MacLeod tracks (CC BY 4.0, public/music/LICENSE.md) that play only while
-// the Home page is open: they fade in over ~1 s after the first tap (browsers block autoplay) and fade out when
-// you leave Home, hide the tab or background the app. Never plays in games, reviews, puzzles or lessons.
+// Lobby music (v1.4, everywhere since v1.7). Calm Kevin MacLeod tracks (CC BY 4.0, public/music/LICENSE.md) that
+// play on every page except during an active game, in Puzzles and while a lesson video is open: they fade in over
+// ~1 s after the first tap (browsers block autoplay) and fade out on switching, hiding the tab or backgrounding the app.
 //
 // Files are fetched only when music is about to play (not on the first visit) and the service worker keeps them
 // in their own cache. Playback goes <audio> -> Web Audio gain, because iOS ignores HTMLMediaElement.volume.
@@ -23,7 +23,11 @@ const FADE = 1.0; // seconds
 let audio: HTMLAudioElement | null = null;
 let gain: GainNode | null = null;
 let wired = false;
-let onHome = false;
+let page = "home";
+let gameOn = false;
+let videoOn = false;
+/** music is allowed on this page right now */
+const allowed = () => page !== "puzzles" && !gameOn && !videoOn;
 let track = Math.floor(Math.random() * MUSIC_TRACKS.length);
 const blobUrls = new Map<string, string>();
 let pauseTimer: number | undefined;
@@ -32,7 +36,7 @@ let loading: Promise<void> | null = null;
 
 const wanted = () => {
   const s = settingsStore.get();
-  return onHome && s.music && s.musicVolume > 0 && document.visibilityState === "visible";
+  return allowed() && s.music && s.musicVolume > 0 && document.visibilityState === "visible";
 };
 
 async function blobFor(file: string): Promise<string> {
@@ -178,24 +182,33 @@ settingsStore.subscribe(() => {
   else down(0.4);
 });
 
-/** Home mounts: music may play. */
-export function enterHome() {
-  onHome = true;
-  // only resumes straight away if a gesture already unlocked audio this session (never creates the context here)
-  const c = existingAudioContext();
-  if (audio && c?.state === "running") up();
+function refresh() {
+  if (allowed()) {
+    // only resumes straight away if a gesture already unlocked audio this session (never creates the context here)
+    const c = existingAudioContext();
+    if (c?.state === "running") up();
+  } else down();
 }
 
-/** Home unmounts (another page, a game starts): fade out. */
-export function leaveHome() {
-  onHome = false;
-  down();
+/** App: the page changed (Puzzles silences the music). */
+export function setMusicPage(p: string) {
+  page = p;
+  refresh();
+}
+
+/** An active game (Play) or an open lesson video silences the music while it lasts. */
+export function setMusicBlock(kind: "game" | "video", on: boolean) {
+  if (kind === "game") gameOn = on;
+  else videoOn = on;
+  refresh();
 }
 
 /** for automated tests */
 export function musicState() {
   return {
-    onHome,
+    onHome: allowed(),
+    page,
+    gameOn,
     playing: !!audio && !audio.paused && [...blobUrls.values()].includes(audio.src),
     gain: gain?.gain.value ?? 0,
     track: MUSIC_TRACKS[track].file,

@@ -1,3 +1,5 @@
+import { refreshChessComRating } from "./lib/myRating.ts";
+import { setMusicPage } from "./lib/music.ts";
 import { useEffect, useRef, useState } from "react";
 import { useIsMobile } from "./lib/mobile.ts";
 import { navigate, useNav, type NavState, type Page } from "./lib/nav.ts";
@@ -124,6 +126,11 @@ function NavPieces(props: { cls: string; active: Section }) {
 
 export default function App() {
   const nav = useNav();
+  // lobby music: every page except Puzzles (and active games / lesson videos, which say so themselves)
+  useEffect(() => setMusicPage(nav.page), [nav.page]);
+  // chess.com rating (your rating vs Sev when linked): refreshed on every open and when the account or kind changes
+  const ccUser = settingsStore.use().chessComUser;
+  useEffect(() => void refreshChessComRating(), [ccUser]);
   const mobile = useIsMobile();
   const focus = useFocusMode();
   const topChip = useTopChip();
@@ -216,7 +223,8 @@ export default function App() {
       {(!mobile || nav.page === "home") && (
         <header className="topbar">
           <button className="logo" onClick={() => navigate("home")} aria-label={t("Home")}>
-            <img src={PIECE_SRC("wN")} alt="" draggable={false} />
+            <img className="logo-l" src="/logo/logo_mark.svg" alt="" draggable={false} />
+            <img className="logo-d" src="/logo/logo_mark-dark.svg" alt="" draggable={false} />
             <span>Chess 67</span>
           </button>
           {!mobile && tabRow}

@@ -76,6 +76,23 @@ export const PIECE_SETS = [
   { id: "fresca", name: "Fresca", credit: "sadsnake1, CC BY-NC-SA 4.0" },
   { id: "tatiana", name: "Tatiana", credit: "sadsnake1, CC BY-NC-SA 4.0" },
   { id: "pirouetti", name: "Pirouetti", credit: "pirouetti, AGPLv3+" },
+  // v1.7: more free sets from lichess (licences checked against lila's COPYING.md, see public/pieces/LICENSE.md)
+  { id: "chessnut", name: "Chessnut", credit: "Alexis Luengas, Apache 2.0" },
+  { id: "gioco", name: "Gioco", credit: "sadsnake1, CC BY-NC-SA 4.0" },
+  { id: "icpieces", name: "IC Pieces", credit: "sadsnake1, CC BY-NC-SA 4.0" },
+  { id: "dubrovny", name: "Dubrovny", credit: "sadsnake1, CC BY-NC-SA 4.0" },
+  { id: "caliente", name: "Caliente", credit: "avi, CC BY-NC-SA 4.0" },
+  { id: "anarcandy", name: "Anarcandy", credit: "caderek, CC BY-NC-SA 4.0" },
+  { id: "cooke", name: "Cooke", credit: "fejfar, CC BY-NC-SA 4.0" },
+  { id: "fantasy", name: "Fantasy", credit: "Maurizio Monge, MIT" },
+  { id: "celtic", name: "Celtic", credit: "Maurizio Monge, MIT" },
+  { id: "spatial", name: "Spatial", credit: "Maurizio Monge, MIT" },
+  { id: "mpchess", name: "MPChess", credit: "Maxime Chupin, GPLv3+" },
+  { id: "papercut", name: "Papercut", credit: "Nikolay Anzarov, CC BY 4.0" },
+  { id: "totoy", name: "Totoy", credit: "Kosal Sen, CC BY 4.0" },
+  { id: "rhosgfx", name: "RhosGFX", credit: "RhosGFX, CC0 1.0" },
+  { id: "pixel", name: "Pixel", credit: "therealqtpi, AGPLv3+" },
+  { id: "shapes", name: "Shapes", credit: "flugsio, CC BY-SA 4.0" },
   { id: "chess67", name: "Chess 67", credit: "original Chess 67 design" },
 ];
 
@@ -108,6 +125,8 @@ export interface Settings {
   analysisLines: number;
   highlightLastMove: boolean;
   chessComUser: string;
+  /** v1.7: which chess.com rating counts as your rating vs Sev when the account is linked */
+  chessComRating: "rapid" | "blitz" | "bullet";
   lichessUser: string;
   botSpeed: "instant" | "fast" | "normal" | "realistic";
   /** pre-v1.5 light/dark switch, no longer used (kept so old backups import cleanly) */
@@ -152,6 +171,7 @@ export const settingsStore = createStore<Settings>("settings", {
   analysisLines: 3,
   highlightLastMove: true,
   chessComUser: "",
+  chessComRating: "rapid",
   lichessUser: "",
   botSpeed: "normal",
   appTheme: "light",
@@ -280,6 +300,8 @@ export interface PlayPrefs {
   rating: number;
   ratingGames: number;
   ratingHistory: { t: number; r: number; opp: number; s: number }[];
+  /** v1.7: the move list in games (hidden with its X, back with the small "Moves" button) */
+  showMoves: boolean;
 }
 
 export const playStore = createStore<PlayPrefs>("play", {
@@ -293,6 +315,7 @@ export const playStore = createStore<PlayPrefs>("play", {
   rating: 1000,
   ratingGames: 0,
   ratingHistory: [],
+  showMoves: true,
 });
 
 /** short label for where a saved game came from */

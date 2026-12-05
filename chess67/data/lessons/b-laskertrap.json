@@ -1,0 +1,54 @@
+{
+ "title": "The Lasker Trap",
+ "summary": [
+  "The Albin Countergambit (1.d4 d5 2.c4 e5) answers the Queen's Gambit with a counter-gambit and a pawn wedge on d4.",
+  "After 3.dxe5 d4, White's careless 4.e3? lets Black's d-pawn become a monster: 4...Bb4+ 5.Bd2 dxe3!",
+  "If White grabs 6.Bxb4?, then 6...exf2+ 7.Ke2 fxg1=N+! promotes to a knight with check and wins material.",
+  "Under-promotion is rare but real: a knight that gives check can be better than a queen.",
+  "White should play 4.Nf3 and develop rather than attacking the d4 pawn with e3."
+ ],
+ "keyIdea": "In the Albin Countergambit, 4.e3? and 6.Bxb4? lose to 6...exf2+ 7.Ke2 fxg1=N+!",
+ "exam": [
+  {
+   "q": "Which opening contains the Lasker Trap?",
+   "options": [
+    "The Albin Countergambit",
+    "The Sicilian",
+    "The Caro-Kann",
+    "The London System"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which White move starts the trouble?",
+   "options": [
+    "4.e3",
+    "4.Nf3",
+    "4.g3",
+    "4.a3"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does Black promote to with check?",
+   "options": [
+    "A knight",
+    "A queen",
+    "A rook",
+    "A bishop"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why is the knight promotion so strong here?",
+   "options": [
+    "It comes with check and wins material",
+    "It's the only legal move",
+    "It stalemates White",
+    "It saves the bishop"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

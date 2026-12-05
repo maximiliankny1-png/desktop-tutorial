@@ -1,54 +1,53 @@
 {
- "title": "When to trade pieces",
+ "title": "To take is a mistake",
  "summary": [
-  "Trade when you're ahead in material: fewer pieces left means your extra material counts more.",
-  "Trade when you're under attack: every swap removes an attacker.",
-  "Trade your bad pieces for their good ones, and trade off a defender of something you want to win.",
-  "Avoid trades when you're behind, when you're attacking, or when the trade improves your opponent's position (for example, a recapture that fixes their pawns or opens a file for them).",
-  "Before trading, compare piece activity and pawn structure after the swap, not just the material."
+  "'To take is a mistake': in exchanges, capturing first is often wrong when nothing forces you to.",
+  "Take when it's forced (otherwise you lose something) or when you simply win material: the rule is about trades, not free pieces.",
+  "A capture that lets the opponent recapture with development (a queen or knight jumping forward) helps them activate their pieces.",
+  "Instead of taking, you can let the opponent take on your terms: defend, so their capture develops one of your pieces.",
+  "Pieces are stronger than pawns: giving the opponent a slightly worse pawn structure is often not worth activating their pieces."
  ],
- "keyIdea": "Trade when ahead, when defending, or to remove a key defender; avoid trades that help your opponent.",
+ "keyIdea": "Don't start a trade that isn't forced, especially one that helps your opponent's pieces get active.",
  "exam": [
   {
-   "q": "You're a piece up. Should you trade pieces?",
+   "q": "What does 'to take is a mistake' warn against?",
    "options": [
-    "Yes, fewer pieces makes your extra piece count more",
-    "No, never trade when ahead",
-    "Only trade pawns",
-    "Only if you're short of time"
+    "Starting an exchange that isn't forced",
+    "Capturing a free piece",
+    "Castling early",
+    "Moving the queen"
    ],
    "answer": 0
   },
   {
-   "q": "You're attacking the king. What about trades?",
+   "q": "When should you take anyway?",
    "options": [
-    "Usually avoid them, they remove attackers",
-    "Trade every piece you can",
-    "Trade your queen first",
-    "It never matters"
+    "When it's forced or wins material",
+    "Never",
+    "Only with the king",
+    "Only in the endgame"
    ],
    "answer": 0
   },
   {
-   "q": "What's a good reason to trade a piece?",
+   "q": "Why can a capture help the opponent?",
    "options": [
-    "To remove a defender of something you want to win",
-    "Because the piece looks nice",
-    "To give the opponent an open file",
-    "To fix your own pawn structure badly"
+    "Their recapture activates or develops a piece",
+    "It always loses a pawn",
+    "It stalemates them",
+    "It's against the rules"
    ],
    "answer": 0
   },
   {
-   "q": "Besides material, what should you compare before trading?",
+   "q": "What's more important than a small pawn-structure gain?",
    "options": [
-    "Piece activity and pawn structure afterwards",
-    "The number of moves played",
-    "The colour of the pieces",
-    "Nothing else"
+    "Not activating the opponent's pieces",
+    "Keeping every pawn",
+    "Trading queens",
+    "Pushing the h-pawn"
    ],
    "answer": 0
   }
- ],
- "basis": "chapters"
+ ]
 }

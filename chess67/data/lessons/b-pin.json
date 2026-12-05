@@ -1,0 +1,54 @@
+{
+ "title": "The pin",
+ "summary": [
+  "A pin is an attack on a piece that can't move without exposing a more valuable piece behind it.",
+  "Absolute pin: the piece behind is the king, so the pinned piece can't legally move at all.",
+  "Relative pin: the piece behind is valuable (often the queen or a rook); moving is legal but costs material.",
+  "Only bishops, rooks and queens can pin, along diagonals, files and ranks.",
+  "Exploit a pin by attacking the pinned piece again, often with a pawn, or by using the pin in a mating idea."
+ ],
+ "keyIdea": "A pinned piece can't (or shouldn't) move because a more valuable piece stands behind it: attack it again.",
+ "exam": [
+  {
+   "q": "What is an absolute pin?",
+   "options": [
+    "A pin against the king: the piece can't legally move",
+    "A pin against a pawn",
+    "Any attack on the queen",
+    "A pin that lasts forever"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which pieces can pin?",
+   "options": [
+    "Bishops, rooks and queens",
+    "Knights only",
+    "Pawns and kings",
+    "Any piece"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How do you exploit a pinned piece?",
+   "options": [
+    "Attack it again, for example with a pawn",
+    "Leave it alone",
+    "Trade queens",
+    "Castle"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In a relative pin, what happens if the pinned piece moves?",
+   "options": [
+    "It's legal but you lose the piece behind",
+    "It's illegal",
+    "It's checkmate",
+    "Nothing"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

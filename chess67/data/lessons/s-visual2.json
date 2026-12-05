@@ -1,0 +1,54 @@
+{
+ "title": "Visualisation training",
+ "summary": [
+  "Once you can spot patterns, calculation depends on visualising several moves quickly and accurately.",
+  "The 2x2 exercise: work on small areas of the board, naming the squares and what each piece controls there.",
+  "Endgame positions with few pieces are ideal training: calculate the line in your head, then check it on the board.",
+  "Visualise the final position clearly before you judge it.",
+  "Do it regularly: like tactics, visualisation grows with practice."
+ ],
+ "keyIdea": "Train with tiny boards and simple endgames: see every square a piece controls before you calculate.",
+ "exam": [
+  {
+   "q": "Why train visualisation after tactics?",
+   "options": [
+    "To calculate candidate lines quickly and accurately",
+    "Because tactics don't matter",
+    "To play faster openings",
+    "To memorise games"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which positions are ideal for visualisation training?",
+   "options": [
+    "Simple endgames with few pieces",
+    "Full middlegames only",
+    "Openings only",
+    "Random positions"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What should you do after calculating in your head?",
+   "options": [
+    "Check the line on the board",
+    "Forget it",
+    "Resign",
+    "Play the first move"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What should you see clearly before judging a line?",
+   "options": [
+    "The final position",
+    "The first move only",
+    "Your opponent's rating",
+    "The clock"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

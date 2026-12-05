@@ -84,6 +84,9 @@ const applyTheme = () => {
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? APPEARANCE_BG.dark : APPEARANCE_BG.light);
   // Android: match the status/nav bar icon colour to the mode (native ThemeBars plugin in MainActivity).
   if (isAndroid) ThemeBars.set({ light: !dark }).catch(() => {});
+  // Desktop app: the window's title bar follows the app's mode, not the system's (v1.7).
+  const tw = (window as unknown as { __TAURI__?: { window?: { getCurrentWindow?: () => { setTheme?(t: string): Promise<void> } } } }).__TAURI__;
+  tw?.window?.getCurrentWindow?.()?.setTheme?.(dark ? "dark" : "light").catch(() => {});
 };
 applyTheme();
 settingsStore.subscribe(applyTheme);

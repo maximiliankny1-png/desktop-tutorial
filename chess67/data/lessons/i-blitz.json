@@ -1,0 +1,54 @@
+{
+ "title": "Blitz and bullet tips",
+ "summary": [
+  "Never give up in blitz: the clock and the opponent's mistakes give you chances in lost positions.",
+  "Beware of premove blunders: a premove can hang a piece if the opponent does something unexpected.",
+  "Avoid long main-line theory you only half know; choose practical setups and positions you understand.",
+  "Give your opponent problems: moves that make threats or force decisions cost them time.",
+  "Spend your thinking time only in critical positions; play the rest on instinct, and stop playing before frustration takes over."
+ ],
+ "keyIdea": "In fast games: never give up, avoid premove blunders, keep it practical and think only in critical positions.",
+ "exam": [
+  {
+   "q": "Why shouldn't you resign quickly in blitz?",
+   "options": [
+    "Time and mistakes can still turn the game",
+    "It's against the rules",
+    "It lowers your opponent's rating",
+    "Resigning is never allowed"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What's the risk with premoves?",
+   "options": [
+    "They can blunder if the opponent plays something unexpected",
+    "They're illegal in blitz",
+    "They use more time",
+    "They only work with pawns"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which openings suit blitz best?",
+   "options": [
+    "Practical setups you understand",
+    "The longest main lines",
+    "Random new openings every game",
+    "Only gambits"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where should you use your thinking time?",
+   "options": [
+    "In critical positions",
+    "On every move equally",
+    "In the opening only",
+    "Never"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

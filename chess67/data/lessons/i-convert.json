@@ -1,41 +1,41 @@
 {
  "title": "Winning a won game",
  "summary": [
-  "A winning position still has to be won. Conversion is a technique: improve slowly, take no risks, keep control.",
-  "First stop counterplay: secure your king, cover entry squares, and don't let the opponent get active pieces or checks.",
-  "Trade pieces (not pawns) when you're ahead in material. Fewer pieces means fewer chances for the opponent.",
-  "Rubinstein's games show the method: put every piece on its best square, then break through on the side where you're stronger.",
-  "Don't rush: if there's no forced win, the safe improving move is usually better than a speculative attack."
+  "The most technical player isn't the one who wins fastest but the one who gives the opponent the least counterplay.",
+  "Don't rush with a won position: no immediate pawn pushes or raids into the 7th rank before your pieces are ready.",
+  "Phase one is activating the king; phase two is coordinating the pieces (a better square for the knight, a rook that shields your king from checks).",
+  "Fix the opponent's pawns on the colour of their bishop and take away pawn breaks that could create counterplay; then push your passed pawn.",
+  "Rubinstein's games show the method: every piece active and in harmony first, then the advantage converts by itself, often after a trade the defender has to accept."
  ],
  "keyIdea": "When winning: prevent counterplay first, trade pieces, then convert slowly and safely.",
  "exam": [
   {
-   "q": "What comes first when converting an advantage?",
+   "q": "Which player gives the 'most technical' conversion?",
    "options": [
-    "Stopping the opponent's counterplay",
-    "Attacking at any cost",
+    "The one who allows the least counterplay",
+    "The one who wins in the fewest moves",
+    "The one who attacks the king",
+    "The one who keeps every piece"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the first phase in Rubinstein's example?",
+   "options": [
+    "Activating and centralising the king",
+    "Pushing the passed pawn at once",
     "Trading all the pawns",
-    "Offering a draw"
+    "Checking the enemy king"
    ],
    "answer": 0
   },
   {
-   "q": "When ahead in material, what should you trade?",
+   "q": "Why fix the opponent's pawns on the colour of their bishop?",
    "options": [
-    "Pieces rather than pawns",
-    "Pawns rather than pieces",
-    "Nothing at all",
-    "Only your king"
-   ],
-   "answer": 0
-  },
-  {
-   "q": "Why don't you need to rush in a won position?",
-   "options": [
-    "The advantage stays; a slow safe plan wins with less risk",
-    "Because the clock stops",
-    "Because the opponent can't move",
-    "Rushing is always best"
+    "It makes their bishop bad and removes counterplay",
+    "It wins a pawn at once",
+    "It forces a draw",
+    "It opens their king"
    ],
    "answer": 0
   },
@@ -43,12 +43,11 @@
    "q": "Which player's games are a classic model of technique?",
    "options": [
     "Akiba Rubinstein",
-    "Paul Morphy only in blitz",
-    "Nobody plays endgames",
-    "Only engines"
+    "Paul Morphy",
+    "Mikhail Tal",
+    "Adolf Anderssen"
    ],
    "answer": 0
   }
- ],
- "basis": "chapters"
+ ]
 }

@@ -1,0 +1,54 @@
+{
+ "title": "Ten endgame principles",
+ "summary": [
+  "In the endgame the king is a strong piece: bring it to the centre and use it.",
+  "Watch out for stalemate tricks: even Magnus Carlsen has been caught when the defender has no legal moves.",
+  "Passed pawns must be pushed; rooks belong behind passed pawns, yours or the opponent's.",
+  "Know the theoretical draws (for example the wrong bishop with a rook pawn) before you trade into them.",
+  "Know the basic wins: queen vs pawn and the key rook-endgame ideas."
+ ],
+ "keyIdea": "Activate the king, push passed pawns, put rooks behind them and watch out for stalemate.",
+ "exam": [
+  {
+   "q": "What should the king do in the endgame?",
+   "options": [
+    "Become active and head to the centre",
+    "Hide in the corner",
+    "Stay on its starting square",
+    "Avoid all pawns"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where do rooks belong in relation to passed pawns?",
+   "options": [
+    "Behind them",
+    "In front of them",
+    "On the side only",
+    "Anywhere"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why watch out for stalemate when winning?",
+   "options": [
+    "A stalemate is a draw, not a win",
+    "It loses the game",
+    "It forces a repetition",
+    "It's illegal"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What should you know before trading into an ending?",
+   "options": [
+    "Whether it's a theoretical draw or win",
+    "The opponent's age",
+    "Nothing",
+    "Only the material count"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

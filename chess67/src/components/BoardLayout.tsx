@@ -20,11 +20,14 @@ export default function BoardLayout(props: {
   aside?: ReactNode;
   /** extra class on the side panel (Game Review: "rv3") */
   panelClass?: string;
+  /** game actions kept beside the board in focus mode (Resign, Offer draw, Take back) */
+  focusSide?: ReactNode;
   /** minimal move bar shown under the board in focus mode */
   moveBar?: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState(560);
+  const [bleed, setBleed] = useState(0);
   const panelWidth = props.panelWidth ?? 400;
   const hasBars = !!(props.top || props.bottom);
   const hasEval = !!props.evalBar;
@@ -41,7 +44,12 @@ export default function BoardLayout(props: {
       const cs = getComputedStyle(el);
       const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
       if (window.matchMedia("(max-width: 760px)").matches) {
-        setSize(crispBoardSize(r.width - (hasEval ? 18 + 6 : 0) - padX));
+        // v1.7: on phones the board runs edge to edge (no page padding, no frame) unless an eval bar sits beside it
+        // pull the row to its scroll container's left edge and make it exactly as wide as that container (robust to padding/inset changes)
+        const box = (el.closest(".main") as HTMLElement | null) ?? document.documentElement;
+        const bl = box === document.documentElement ? 0 : box.getBoundingClientRect().left + box.clientLeft;
+        setBleed(hasEval ? 0 : r.left + (parseFloat(cs.paddingLeft) || 0) - bl);
+        setSize(crispBoardSize(hasEval ? r.width - (18 + 6) - padX : box.clientWidth));
         return;
       }
       const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
@@ -59,16 +67,22 @@ export default function BoardLayout(props: {
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
-    return () => ro.disconnect();
+    window.addEventListener("resize", measure);
+    const late = setTimeout(measure, 300); // styles can change after the first layout (fonts, safe-area CSS)
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+      clearTimeout(late);
+    };
   }, [hasBars, hasEval, panelWidth, mobile, focus, !!props.aside, settings.appearance]);
 
-  if (focus) return <FocusLayout board={props.board} top={props.top} bottom={props.bottom} moveBar={props.moveBar} />;
+  if (focus) return <FocusLayout board={props.board} top={props.top} bottom={props.bottom} moveBar={props.moveBar} side={props.focusSide} />;
 
   if (mobile) {
     return (
       <div className="board-page mobile" ref={ref}>
         {props.top}
-        <div className="row" style={{ alignItems: "stretch", gap: 6, height: size }}>
+        <div className={`row board-row${bleed ? " bleed" : ""}`} style={{ alignItems: "stretch", gap: 6, height: size, marginLeft: bleed ? -bleed : undefined, marginRight: bleed ? "auto" : undefined }}>
           {props.evalBar}
           <div style={{ width: size, height: size, position: "relative", flex: "none" }}>{props.board}</div>
         </div>

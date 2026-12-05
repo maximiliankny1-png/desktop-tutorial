@@ -203,7 +203,7 @@ export default function Settings(props: { section?: string }) {
             </div>
             <div className="col" style={{ gap: 8 }}>
               <span className="label">{t("Music")}</span>
-              <Switch label={t("Music on the Home page")} checked={s.music} onChange={(v) => set({ music: v })} />
+              <Switch label={t("Lobby music (off in games and puzzles)")} checked={s.music} onChange={(v) => set({ music: v })} />
               <div className="row">
                 <span style={{ width: 70 }} className="muted">
                   {t("Volume")}
@@ -264,6 +264,25 @@ export default function Settings(props: { section?: string }) {
                 ]}
                 onChange={(v) => set({ botSpeed: v })}
               />
+            </div>
+            <div className="col">
+              <span className="label">{t("My rating vs Sev")}</span>
+              {s.chessComUser ? (
+                <>
+                  <Seg
+                    value={s.chessComRating ?? "rapid"}
+                    options={[
+                      { value: "rapid", label: t("Rapid") },
+                      { value: "blitz", label: t("Blitz") },
+                      { value: "bullet", label: t("Bullet") },
+                    ]}
+                    onChange={(v) => set({ chessComRating: v })}
+                  />
+                  <span className="faint small">{t("Your chess.com rating counts as your rating against Sev (refreshed every time the app opens).")}</span>
+                </>
+              ) : (
+                <span className="faint small">{t("From your rated games against Sev. Link chess.com (Review > Import) to use your chess.com rating instead.")}</span>
+              )}
             </div>
           </div>
 
@@ -346,7 +365,7 @@ export default function Settings(props: { section?: string }) {
               <br />
               {t("Puzzles & opening names: lichess.org open database (CC0).")}
               <br />
-              {t("Pieces (via lichess.org): Staunty, Maestro, Cardinal, Fresca and Tatiana by sadsnake1, California by Jerry S. (CC BY-NC-SA 4.0); Classic by Colin M.L. Burnett and Merida by Armando Hernandez Marroquin (GPLv2+); Pirouetti by pirouetti (AGPLv3+); Chess 67 original set. Board: chessground (GPLv3).")}
+              {t("Pieces (via lichess.org, unmodified):")} {PIECE_SETS.filter((p) => p.id !== "chess67").map((p) => `${p.name} (${p.credit})`).join("; ")}. {t("Chess 67 original set. Board: chessground (GPLv3).")}
               <br />
               {t("Sounds: recordings from Freesound by Amatsuuu, JJTaynos, MattyCauldron, taure, IENBA, loganzsound and DesignDean (all CC0).")}
               <br />

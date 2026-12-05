@@ -1,11 +1,11 @@
 {
  "title": "A thinking routine for every move",
  "summary": [
-  "Before every move, list the forcing moves first: checks, then captures, then threats. Forcing moves limit your opponent's replies, so they are the easiest to calculate.",
-  "Do it for both sides: what checks, captures and threats does your opponent have? Their best forcing move is often the danger you must stop.",
-  "A move that comes with a threat (attacks a piece, threatens mate) keeps the initiative because your opponent has to answer it.",
-  "With kings castled on opposite sides, forcing moves against the king matter most: whoever attacks first with checks and threats often wins the race.",
-  "Forcing moves aren't always best, but checking them first means you rarely miss a tactic for either side."
+  "When it's your move, go through a fixed checklist: first your checks, then captures (yours and what the opponent can take next), then threats you can create.",
+  "Don't get tunnel vision when your opponent threatens something: look at the whole board and your own checks, captures and threats before you answer the threat.",
+  "A check is only worth playing if the follow-up improves your position; after each forcing move, run the checklist again in the new position.",
+  "Be willing to give a little material (a rook for a bishop) when the forcing line wins more a few moves later.",
+  "When checks and captures don't give much, look for a threat that wins something bigger: forcing moves keep your opponent busy answering you."
  ],
  "keyIdea": "Look at every check, capture and threat, for both sides, before choosing a move.",
  "exam": [
@@ -49,6 +49,5 @@
    ],
    "answer": 0
   }
- ],
- "basis": "chapters"
+ ]
 }

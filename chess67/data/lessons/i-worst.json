@@ -1,54 +1,53 @@
 {
  "title": "Improve your worst piece",
  "summary": [
-  "When you don't know what to do, find your worst-placed piece and improve it.",
-  "A checklist for a bad piece: does it have few safe squares? Is it blocked by its own pawns? Is it doing no job (not attacking or defending anything)?",
-  "Typical bad pieces: a bishop behind its own pawns, a knight on the rim, a rook on a closed file, a passive queen.",
-  "Fix it by rerouting it to a better square, opening lines for it, or trading it for a good enemy piece.",
-  "Use the same checklist on your opponent: keep their worst piece bad and avoid trading it off for them."
+  "When you don't know what to do in a quiet position, find your worst-placed piece and improve it, and look for the opponent's worst piece too.",
+  "Go through the checklist in order: pieces under attack, then undeveloped pieces, then undefended pieces, then unhelpful pieces that have no job.",
+  "An undefended (loose) enemy piece from the checklist is a tactical target: threats against it can win material quickly.",
+  "A bishop blocked by its own pawns is a typical unhelpful piece: plan to trade it for the opponent's good bishop.",
+  "Rerouting a piece, developing your rooks onto useful files and offering trades of your bad pieces are all ways to improve."
  ],
  "keyIdea": "If you have no clear plan, find your worst piece and give it a better job.",
  "exam": [
   {
-   "q": "What's a sign of a badly placed piece?",
+   "q": "What comes first in the video's checklist?",
    "options": [
-    "It has few safe squares and no job to do",
-    "It is defended by a pawn",
-    "It's in the centre",
-    "It was the last piece moved"
+    "Pieces under attack",
+    "Unhelpful pieces",
+    "Pawns",
+    "The king"
    ],
    "answer": 0
   },
   {
-   "q": "Which is typically a bad bishop?",
+   "q": "Which order does the checklist use?",
    "options": [
-    "One blocked by its own pawns on its colour",
-    "One on a long open diagonal",
-    "One pinning a knight",
-    "One that has just captured"
+    "Under attack, undeveloped, undefended, unhelpful",
+    "Unhelpful, undefended, undeveloped, under attack",
+    "Pawns, pieces, king, queen",
+    "Queen, rooks, bishops, knights"
    ],
    "answer": 0
   },
   {
-   "q": "Which is NOT a way to improve a bad piece?",
+   "q": "What can you do with a bad bishop blocked by your pawns?",
    "options": [
-    "Leaving it where it is forever",
-    "Rerouting it to a better square",
-    "Opening lines for it",
-    "Trading it for a good enemy piece"
+    "Try to trade it for the opponent's good bishop",
+    "Leave it forever",
+    "Sacrifice it at once",
+    "Push more pawns onto its colour"
    ],
    "answer": 0
   },
   {
-   "q": "What should you do about your opponent's worst piece?",
+   "q": "Why look for the opponent's undefended pieces?",
    "options": [
-    "Keep it bad and avoid trading it off",
-    "Trade your best piece for it",
-    "Ignore it completely",
-    "Help it get active"
+    "They are targets for tactics",
+    "They can never be attacked",
+    "They are always traps",
+    "They don't matter"
    ],
    "answer": 0
   }
- ],
- "basis": "chapters"
+ ]
 }

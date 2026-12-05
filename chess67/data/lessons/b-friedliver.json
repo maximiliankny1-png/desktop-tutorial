@@ -1,0 +1,54 @@
+{
+ "title": "The Fried Liver Attack",
+ "summary": [
+  "The Fried Liver comes from the Two Knights Defense: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5, with knight and bishop both hitting f7.",
+  "After 4...d5 5.exd5 the natural 5...Nxd5? is the mistake: 6.Nxf7! Kxf7 7.Qf3+ drags the king to e6 and White's pieces pour in.",
+  "Even without the sacrifice, the threat on f7 can fork the queen and rook, which is how many quick games are won.",
+  "As Black, the safe answer is 5...Na5, attacking the bishop: Black gives a pawn but gets fast development.",
+  "Learn both sides: the attacking ideas as White, and the correct defence as Black."
+ ],
+ "keyIdea": "After 4.Ng5 d5 5.exd5, taking back with 5...Nxd5? lets White sacrifice on f7; Black plays 5...Na5 instead.",
+ "exam": [
+  {
+   "q": "Which square do White's knight and bishop target in the Fried Liver?",
+   "options": [
+    "f7",
+    "e5",
+    "d5",
+    "h7"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "After 4...d5 5.exd5, which recapture allows the Fried Liver sacrifice?",
+   "options": [
+    "5...Nxd5",
+    "5...Na5",
+    "5...b5",
+    "5...Nd4"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does 6.Nxf7 Kxf7 7.Qf3+ achieve?",
+   "options": [
+    "It drags Black's king into the open",
+    "It wins Black's queen at once",
+    "It forces a draw",
+    "It trades queens"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is Black's recommended answer instead of 5...Nxd5?",
+   "options": [
+    "5...Na5, hitting the bishop",
+    "5...Qxd5",
+    "5...Ke7",
+    "5...h6"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

@@ -1,11 +1,11 @@
 {
  "title": "Using your clock well",
  "summary": [
-  "Set rough time goals for the game: for example, how much time you want left after the opening and at move 20.",
-  "Glance at the clock regularly, yours and your opponent's, so time trouble never surprises you.",
-  "Play forced moves quickly (only legal move, obvious recaptures). Spend time on critical moments where the plan changes.",
-  "Notice your time-waster moves: long thinks over two equal moves, or re-checking lines you already calculated.",
-  "Think on your opponent's time: plan and calculate while they move, then use your own time to double-check."
+  "Make a loose time budget before the game, for example about 15% for the opening, 45% for the middlegame and 40% for the endgame, and don't fall more than a few minutes behind your opponent.",
+  "Check the clock after every move (writing your time on the scoresheet helps when you analyse later).",
+  "Find out where you lose time: sharp openings you have to think through, endgames you don't know, or the first move after your preparation ends.",
+  "Play forced moves quickly (the only way out of check, an obvious recapture) and keep your thinking for critical positions.",
+  "Watch your opponent's clock too: up on time, still take the time the position needs; down on time, keep it simple with improving and forcing moves, and think on your opponent's time about your own plan."
  ],
  "keyIdea": "Spend time on critical moments, play forced moves quickly, and keep an eye on both clocks.",
  "exam": [
@@ -49,6 +49,5 @@
    ],
    "answer": 0
   }
- ],
- "basis": "chapters"
+ ]
 }

@@ -1,54 +1,53 @@
 {
  "title": "Knight endgames",
  "summary": [
-  "Knight endgames are like pawn endgames: the side with the more active king and the better pawns usually wins.",
-  "A knight is a short-range piece. It struggles against passed pawns far apart on both wings.",
-  "Knights fork. In the endgame, watch for forks of king and pawn or king and knight, especially after a pawn promotes.",
-  "A knight in front of a passed pawn is a good blockader. A knight can stop a pawn more easily when it's not a rook pawn.",
-  "Pawn grabbing with the knight can work, but count tempi: the knight takes time to come back."
+  "A lone knight (or even two knights) can't force checkmate; with a knight only, a 'mate' is usually stalemate.",
+  "Knight against a pawn: keep hopping the knight to give checks, because a king in check can't push its pawn.",
+  "When no check is available, put the knight where a pawn push lets it fork king and pawn, then give it up for the pawn: a draw.",
+  "A rook pawn one step from queening beats a knight once the enemy king attacks it: the knight runs out of squares.",
+  "Knights love outposts (squares no enemy pawn can attack), get trapped when they grab pawns on the edge, and a king standing diagonally next to a knight can be checked two ways."
  ],
- "keyIdea": "In knight endings, king activity and passed pawns decide; knights hate pawns far apart on both wings.",
+ "keyIdea": "A knight can stop a pawn by checking and forking, but not a rook pawn one step from queening; it can never mate alone.",
  "exam": [
   {
-   "q": "Knight endgames are most similar to which endgames?",
+   "q": "Can king and two knights force mate against a lone king?",
    "options": [
-    "Pawn endgames",
-    "Queen endgames",
-    "Opening theory",
-    "Rook vs rook with no pawns"
+    "No",
+    "Yes, always",
+    "Only on the edge",
+    "Only with a pawn"
    ],
    "answer": 0
   },
   {
-   "q": "What's hard for a knight?",
+   "q": "How does a knight stop a lone pawn with its king far away?",
    "options": [
-    "Stopping passed pawns far apart on both wings",
-    "Forking a king and a pawn",
-    "Blocking a single pawn",
-    "Moving to the centre"
+    "By giving checks so the king can't push",
+    "By standing behind the pawn",
+    "By trading itself at once",
+    "It can't"
    ],
    "answer": 0
   },
   {
-   "q": "What tactic should you always watch for with knights?",
+   "q": "Which pawn is the knight's worst enemy close to promotion?",
    "options": [
-    "Forks",
-    "Castling",
-    "En passant",
-    "Stalemate only"
+    "A rook pawn one step from queening",
+    "A centre pawn on the third rank",
+    "A doubled pawn",
+    "A blocked pawn"
    ],
    "answer": 0
   },
   {
-   "q": "Why is grabbing pawns with the knight risky?",
+   "q": "What is an outpost for a knight?",
    "options": [
-    "The knight needs many moves to come back",
-    "Knights can't capture pawns",
-    "It's against the rules",
-    "Pawns are worth more than knights"
+    "A square defended by a pawn that no enemy pawn can attack",
+    "Any square on the edge",
+    "The square next to the enemy king",
+    "A square on the first rank"
    ],
    "answer": 0
   }
- ],
- "basis": "chapters"
+ ]
 }

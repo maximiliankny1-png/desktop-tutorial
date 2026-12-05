@@ -6,6 +6,9 @@ import { playSound, soundForMove } from "../lib/sound.ts";
 import { addXp, progressStore, XP } from "../lib/progress.ts";
 import { FocusButton, FocusLayout, MoveBar, useFocusLeaveOnUnmount, useFocusMode } from "./FocusLayout.tsx";
 import { t } from "../lib/i18n.ts";
+import { moveIdea } from "../lib/moveIdea.ts";
+import OpeningLearn from "./OpeningLearn.tsx";
+import type { Move } from "chess.js";
 
 type Line = [eco: string, name: string, pgn: string];
 
@@ -49,6 +52,15 @@ export const trainerStore = createStore<{ cards: Record<string, Card>; newPerDay
 
 const today = () => new Date().toISOString().slice(0, 10);
 
+/** "in 10 minutes" / "tomorrow" / "in 3 days" (Intl, so it follows the interface language) */
+function dueLabel(due: number): string {
+  const rtf = new Intl.RelativeTimeFormat(document.documentElement.lang || undefined, { numeric: "auto" });
+  const mins = Math.max(1, Math.round((due - Date.now()) / 60000));
+  if (mins < 60) return rtf.format(mins, "minute");
+  if (mins < 60 * 24) return rtf.format(Math.round(mins / 60), "hour");
+  return rtf.format(Math.round(mins / 1440), "day");
+}
+
 function lineMoves(pgn: string): string[] {
   const c = new Chess();
   c.loadPgn(pgn);
@@ -91,7 +103,17 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
   const run = useRef<{ chess: Chess; moves: string[]; idx: number; user: "w" | "b" } | null>(null);
   const curRef = useRef<{ line: Line; isNew: boolean } | null>(null);
   const mistakesRef = useRef(0);
+  const stepRef = useRef(false); // "step through again": a replay with hints that doesn't change the schedule
   const [nonce, setNonce] = useState(0);
+  // v1.7: one line on what the last move does
+  const [note, setNote] = useState<{ san: string; text: string; no: string } | null>(null);
+  const prevMove = useRef<Move | null>(null);
+  const noteFor = (fenBefore: string, mv: Move) => {
+    const ply = run.current ? run.current.idx : 0;
+    const no = mv.color === "w" ? `${Math.floor(ply / 2) + 1}.` : `${Math.floor(ply / 2) + 1}...`;
+    setNote({ san: mv.san, text: moveIdea(fenBefore, mv.san, prevMove.current), no });
+    prevMove.current = mv;
+  };
 
   const filtered = useMemo(() => {
     const f = st.filter.trim().toLowerCase();
@@ -116,13 +138,15 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
     return null;
   };
 
-  const begin = (item: { line: Line; isNew: boolean } | null) => {
+  const begin = (item: { line: Line; isNew: boolean } | null, stepThrough = false) => {
     setCurrent(item);
     curRef.current = item;
     mistakesRef.current = 0;
     setMistakes(0);
     setArrow([]);
     setFlash(null);
+    setNote(null);
+    prevMove.current = null;
     if (!item) return;
     const moves = lineMoves(item.line[2]);
     const user = moves.length % 2 === 1 ? "w" : "b";
@@ -130,8 +154,10 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
     run.current = { chess, moves, idx: 0, user };
     setFen(chess.fen());
     setLast(null);
-    setMode(item.isNew ? "learn" : "test");
-    setTimeout(() => advance(item.isNew ? "learn" : "test"), 300);
+    const m0 = item.isNew || stepThrough ? "learn" : "test";
+    stepRef.current = stepThrough;
+    setMode(m0);
+    setTimeout(() => advance(m0), 300);
   };
 
   // auto-play the opponent's moves; show arrows in learn mode
@@ -146,8 +172,10 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
     const u = r.moves[r.idx];
     if (sideToMove !== r.user) {
       setTimeout(() => {
+        const before = r.chess.fen();
         const mv = r.chess.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
         soundForMove(mv);
+        noteFor(before, mv);
         r.idx++;
         setFen(r.chess.fen());
         setLast([mv.from, mv.to]);
@@ -163,6 +191,10 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
     const current = curRef.current;
     if (!r || !current) return;
     const mistakes = mistakesRef.current;
+    if (stepRef.current) {
+      setMode("done");
+      return;
+    }
     if (m === "learn") {
       // learned for the first time: test it again in a few minutes
       trainerStore.set((s) => ({
@@ -198,8 +230,10 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
       setNonce((x) => x + 1);
       return;
     }
+    const before = r.chess.fen();
     const mv = r.chess.move({ from: want.slice(0, 2), to: want.slice(2, 4), promotion: want[4] });
     soundForMove(mv);
+    noteFor(before, mv);
     r.idx++;
     setArrow([]);
     setFen(r.chess.fen());
@@ -314,15 +348,48 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
                       ? t("One slip. It'll come back a bit sooner.")
                       : t("Needs more practice. You'll see it again in 10 minutes.")}
             </div>
+            {note && (
+              <div className="move-note" data-testid="move-note">
+                <b>
+                  {note.no} {note.san}
+                </b>
+                {note.text}
+              </div>
+            )}
             {mode !== "done" && <div className="faint small">{t("Mistakes: {mistakes}", { mistakes })}</div>}
             <div className="row">
+              {mode === "test" && (
+                <button
+                  className="btn"
+                  onClick={() => {
+                    // a hint shows the book move and counts as a slip, so the line comes back sooner
+                    const r = run.current;
+                    if (!r || r.idx >= r.moves.length) return;
+                    const want = r.moves[r.idx];
+                    mistakesRef.current += 1;
+                    setMistakes(mistakesRef.current);
+                    setArrow([{ from: want.slice(0, 2), to: want.slice(2, 4), color: "green" }]);
+                  }}
+                >
+                  {t("Hint")}
+                </button>
+              )}
               <FocusButton className="btn" />
             </div>
-            {mode === "done" && (
-              <button className="btn primary big" onClick={() => begin(pickNext())}>
-                {t("Next line")}
-              </button>
+            {mode === "done" && !stepRef.current && st.cards[current.line[2]] && (
+              <div className="faint small">{t("Comes back {when}", { when: dueLabel(st.cards[current.line[2]].due) })}</div>
             )}
+            {mode === "done" && (
+              <div className="row wrap">
+                <button className="btn primary big" onClick={() => begin(pickNext())}>
+                  {t("Next line")}
+                </button>
+                <button className="btn" onClick={() => begin(current, true)}>
+                  {t("Step through again")}
+                </button>
+              </div>
+            )}
+            {(mode !== "test") && <OpeningLearn name={current.line[1]} pgn={current.line[2]} />}
           </div>
         </div>
       )}

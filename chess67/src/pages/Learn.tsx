@@ -1,3 +1,4 @@
+import OpeningLearn from "../components/OpeningLearn.tsx";
 import { useEffect, useMemo, useState } from "react";
 import { Chess } from "chess.js";
 import Board from "../components/Board.tsx";
@@ -163,7 +164,7 @@ export default function Learn() {
       {tab === "trainer" ? (
         <div className="card">{lines.length ? <OpeningTrainer lines={lines} /> : <span className="spinner" />}</div>
       ) : (
-      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 420px", gap: 20, alignItems: "start" }}>
+      <div className="explorer-grid" style={{ display: "grid", gap: 20, alignItems: "start" }}>
         <div className="card col" style={{ gap: 12, minHeight: 560 }}>
 
           {tab === "openings" ? (
@@ -221,8 +222,8 @@ export default function Learn() {
           )}
         </div>
 
-        <div className="card col" style={{ gap: 12, position: "sticky", top: 0 }}>
-          <div style={{ width: "100%", aspectRatio: "1" }}>
+        <div className="card col has-board" style={{ gap: 12, position: "sticky", top: 0 }}>
+          <div className="card-board" style={{ width: "100%", aspectRatio: "1" }}>
             <Board fen={preview.fen} orientation={preview.orient as "white" | "black"} movable={null} lastMove={preview.last} />
           </div>
           {tab === "openings" ? (
@@ -236,6 +237,7 @@ export default function Learn() {
                     {sel[2]}
                   </div>
                 </div>
+                <OpeningLearn name={sel[1]} pgn={sel[2]} compact />
                 <div className="row">
                   <button className="btn primary grow" onClick={() => navigate("analysis", { pgn: sel[2] })}>
                     <Icon.analysis /> {t("Study")}

@@ -1,0 +1,54 @@
+{
+ "title": "Six checkmate patterns",
+ "summary": [
+  "Rook combinations: two rooks (or rook and queen) on the 7th and 8th ranks mate a king on the edge.",
+  "The h7/h2 square: queen and bishop (or knight) aimed at h7 is the classic mate on a castled king.",
+  "The g7/g2 square: a queen landing on g7 with support from a bishop or pawn is mate.",
+  "The dovetail: a queen next to the king, diagonally, mates when the king's own pieces block its escape.",
+  "Knight and bishop clamps and the smothered mate (a knight mates a king boxed in by its own pieces) finish attacks too."
+ ],
+ "keyIdea": "Rook combos, the h7 and g7 squares, the dovetail, the knight-bishop clamp and the smothered mate: learn the shapes.",
+ "exam": [
+  {
+   "q": "Which square is the target in the most common mate on a castled king?",
+   "options": [
+    "h7 (h2 for White)",
+    "a7",
+    "e5",
+    "d8"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is a smothered mate?",
+   "options": [
+    "A knight mates a king surrounded by its own pieces",
+    "A queen mates on the back rank",
+    "A stalemate",
+    "A mate with two bishops"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What makes the dovetail mate work?",
+   "options": [
+    "The king's own pieces block its escape squares",
+    "The king is in the centre",
+    "There are no pawns",
+    "The rooks are traded"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Two rooks on the 7th and 8th ranks mate a king where?",
+   "options": [
+    "On the edge of the board",
+    "In the centre",
+    "Behind its pawns only",
+    "Anywhere"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

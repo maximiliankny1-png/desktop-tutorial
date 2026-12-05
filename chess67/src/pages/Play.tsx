@@ -1,3 +1,5 @@
+import { recommendedElo, useMyRating } from "../lib/myRating.ts";
+import { setMusicBlock } from "../lib/music.ts";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { Chess } from "chess.js";
 import Board, { type Arrow } from "../components/Board.tsx";
@@ -87,7 +89,7 @@ const TIME_OPTIONS = [
   { value: "30+0", label: t("30 min") },
 ];
 
-const ELO_PRESETS = [600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2500, 2800];
+const ELO_PRESETS = [250, 400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2500, 2800];
 
 function describeBot(elo: number): string {
   if (elo < 1100)
@@ -129,6 +131,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
   const prefs = playStore.use();
   const [customFen, setCustomFen] = useState<string | null>(params?.fen ?? null);
   const settings = useSettings();
+  const my = useMyRating();
   const [phase, setPhase] = useState<Phase>("setup");
   const [, rerender] = useReducer((x: number) => x + 1, 0);
   const g = useRef<GameState | null>(null);
@@ -617,6 +620,12 @@ export default function Play({ params }: { params?: NavState["params"] }) {
 
   // ------------------------------------------------------------ render
   const st = g.current;
+  // no lobby music while a game is on (it fades back in when the game ends or you leave)
+  const gameLive = phase === "playing" && !!st && !st.result;
+  useEffect(() => {
+    setMusicBlock("game", gameLive);
+  }, [gameLive]);
+  useEffect(() => () => setMusicBlock("game", false), []);
   const userColor =
     phase === "playing" && st
       ? st.userColor
@@ -698,7 +707,13 @@ export default function Play({ params }: { params?: NavState["params"] }) {
             <h2 className="grow">
               <span className="mark">{t("Play Sev")}</span>
             </h2>
-            <span className="pill" title={t("Your rating from rated games against Sev")}>{t("My Elo {n}", { n: prefs.rating ?? 1000 })}</span>
+            {my.source === "chess.com" ? (
+              <span className="pill" title={t("Your chess.com rating (Settings > Engine & bots picks rapid, blitz or bullet)")}>
+                {t("My Elo {n}", { n: my.value })} {/* i18n-ignore */ "· chess.com"}
+              </span>
+            ) : (
+              <span className="pill" title={t("Your rating from rated games against Sev")}>{t("My Elo {n}", { n: my.value })}</span>
+            )}
           </div>
           <div className="muted small">
             {t("One bot, any strength: Sev plays like a real human at the Elo you choose (Maia neural networks) and chats during the game.")}
@@ -737,13 +752,20 @@ export default function Play({ params }: { params?: NavState["params"] }) {
         </div>
         <input
           type="range"
-          min={400}
+          min={250}
           max={3000}
-          step={50}
+          step={25}
           value={prefs.elo}
           onChange={(e) => playStore.set({ elo: Number(e.target.value) })}
         />
         <div className="row wrap" style={{ gap: 6 }}>
+          <button
+            className={`chip rec ${prefs.elo === recommendedElo(my.value) ? "on" : ""}`}
+            onClick={() => playStore.set({ elo: recommendedElo(my.value) })}
+            title={t("Your rating + 50: a close, winnable game")}
+          >
+            {t("Recommended ({n})", { n: recommendedElo(my.value) })}
+          </button>
           {ELO_PRESETS.map((e) => (
             <button key={e} className={`chip ${prefs.elo === e ? "on" : ""}`} onClick={() => playStore.set({ elo: e })}>
               {e}
@@ -849,14 +871,25 @@ export default function Play({ params }: { params?: NavState["params"] }) {
             </span>
           </div>
         </div>
-        <div className="moves" ref={moveListRef}>
-          {rows.length ? rows : <div className="faint" style={{ padding: 14 }}>{st.userColor === "w" ? t("Your move.") : t("Bot is thinking...")}</div>}
-          {over && (
-            <div className="result-card" style={{ padding: "10px 14px", fontWeight: 700, textAlign: "center" }}>
-              {st.result!.result} · {st.result!.reason}
+        {prefs.showMoves !== false ? (
+          <div className="moves-box">
+            <button className="moves-hide" onClick={() => playStore.set({ showMoves: false })} title={t("Hide moves")} aria-label={t("Hide moves")}>
+              <Icon.x />
+            </button>
+            <div className="moves" ref={moveListRef}>
+              {rows.length ? rows : <div className="faint" style={{ padding: 14 }}>{st.userColor === "w" ? t("Your move.") : t("Bot is thinking...")}</div>}
+              {over && (
+                <div className="result-card" style={{ padding: "10px 14px", fontWeight: 700, textAlign: "center" }}>
+                  {st.result!.result} · {st.result!.reason}
+                </div>
+              )}
             </div>
-          )}
-        </div>
+          </div>
+        ) : (
+          <button className="btn small moves-show" onClick={() => playStore.set({ showMoves: true })}>
+            {t("Show moves")}
+          </button>
+        )}
         <div className="chat" ref={chatRef}>
           <div className="chat-head">
             <SevFace mood={sevMood} />
@@ -935,6 +968,23 @@ export default function Play({ params }: { params?: NavState["params"] }) {
         bottom={userBar}
         board={board}
         panel={panel}
+        focusSide={
+          st && !st.result ? (
+            <>
+              {prefs.takebacks && (
+                <button className="btn" onClick={takeback} disabled={!st.moves.length}>
+                  <Icon.undo /> {t("Takeback")}
+                </button>
+              )}
+              <button className="btn" onClick={offerDraw} title={t("Offer draw")}>
+                {t("½ Draw")}
+              </button>
+              <button className="btn danger" onClick={() => setConfirmResign(true)}>
+                <Icon.flag /> {t("Resign")}
+              </button>
+            </>
+          ) : undefined
+        }
         moveBar={
           st ? (
             <MoveBar

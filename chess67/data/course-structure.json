@@ -87,6 +87,20 @@
       "coach": "endgame",
       "goal": "Roll the king to the edge with your two rooks, taking turns to check."
      }
+    },
+    {
+     "id": "b-stalemate",
+     "video": "DoGVxiU2VFI",
+     "title": "Stalemate",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "endgame",
+       "queenEndgame"
+      ],
+      "count": 3,
+      "maxRating": 900
+     }
     }
    ]
   },
@@ -153,6 +167,19 @@
       "count": 5,
       "maxRating": 1400
      }
+    },
+    {
+     "id": "b-pin",
+     "video": "sjpKC9SMvKs",
+     "title": "The pin",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "pin"
+      ],
+      "count": 5,
+      "maxRating": 1000
+     }
     }
    ]
   },
@@ -199,6 +226,56 @@
    ]
   },
   {
+   "id": "b-optraps",
+   "level": "Beginner",
+   "title": "Common Opening Traps",
+   "description": "Three famous traps every player meets, how they work and how to avoid them.",
+   "lessons": [
+    {
+     "id": "b-friedliver",
+     "video": "hLFSufXxtuI",
+     "title": "The Fried Liver Attack",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "attackingF2F7",
+       "opening"
+      ],
+      "count": 4,
+      "maxRating": 1100
+     }
+    },
+    {
+     "id": "b-englund",
+     "video": "lWeIQd0_C_s",
+     "title": "The Englund Gambit trap",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "opening",
+       "mate"
+      ],
+      "count": 4,
+      "maxRating": 1100
+     }
+    },
+    {
+     "id": "b-laskertrap",
+     "video": "s_ED8vrQQlM",
+     "title": "The Lasker Trap",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "opening",
+       "underPromotion"
+      ],
+      "count": 3,
+      "maxRating": 1300
+     }
+    }
+   ]
+  },
+  {
    "id": "b-endgames",
    "level": "Beginner",
    "title": "Simple Endgames",
@@ -233,6 +310,33 @@
       ],
       "count": 4,
       "maxRating": 1500
+     }
+    },
+    {
+     "id": "b-kpbasics",
+     "video": "mCsc24k-Q8M",
+     "title": "King and pawn basics",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "pawnEndgame"
+      ],
+      "count": 4,
+      "maxRating": 1200
+     }
+    },
+    {
+     "id": "b-endprinciples",
+     "video": "uszf3ZRxYMo",
+     "title": "Ten endgame principles",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "endgame",
+       "rookEndgame"
+      ],
+      "count": 4,
+      "maxRating": 1300
      }
     }
    ]
@@ -431,6 +535,57 @@
    ]
   },
   {
+   "id": "i-attack",
+   "level": "Intermediate",
+   "title": "Attacking the King",
+   "description": "Opposite-side castling races, hooks to attack, and the mating patterns that finish the job.",
+   "lessons": [
+    {
+     "id": "i-oppcastle",
+     "video": "WG7jEy4AhHY",
+     "title": "Attacking with opposite-side castling",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "kingsideAttack",
+       "exposedKing"
+      ],
+      "count": 4,
+      "maxRating": 1700
+     }
+    },
+    {
+     "id": "i-h6attack",
+     "video": "S3pKtjFPQO4",
+     "title": "Attacking the f7-g7-h6 structure",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "kingsideAttack",
+       "sacrifice"
+      ],
+      "count": 4,
+      "maxRating": 1700
+     }
+    },
+    {
+     "id": "i-matepatterns",
+     "video": "iBZLU1FXhcI",
+     "title": "Six checkmate patterns",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "mateIn2",
+       "smotheredMate",
+       "dovetailMate"
+      ],
+      "count": 5,
+      "maxRating": 1600
+     }
+    }
+   ]
+  },
+  {
    "id": "i-white",
    "level": "Intermediate",
    "title": "Opening Repertoire for White",
@@ -572,6 +727,56 @@
       "elo": 1400,
       "coach": "opening",
       "goal": "Play the Slav as Black with the ideas from the video."
+     }
+    }
+   ]
+  },
+  {
+   "id": "i-practical",
+   "level": "Intermediate",
+   "title": "Time Management & Practical Play",
+   "description": "Use your clock well in slow and fast games: avoid time trouble and play practical chess.",
+   "lessons": [
+    {
+     "id": "i-timetrouble",
+     "video": "TymWmkNHZx8",
+     "title": "How to avoid time trouble",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "short",
+       "advantage"
+      ],
+      "count": 4,
+      "maxRating": 1600
+     }
+    },
+    {
+     "id": "i-speed",
+     "video": "d_K8Xe3obMM",
+     "title": "Playing too fast, playing too slow",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "advantage",
+       "defensiveMove"
+      ],
+      "count": 4,
+      "maxRating": 1600
+     }
+    },
+    {
+     "id": "i-blitz",
+     "video": "xyBYrbiZ9_M",
+     "title": "Blitz and bullet tips",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "short",
+       "mateIn1"
+      ],
+      "count": 5,
+      "maxRating": 1500
      }
     }
    ]
@@ -929,6 +1134,56 @@
       ],
       "count": 5,
       "maxRating": 1800
+     }
+    }
+   ]
+  },
+  {
+   "id": "s-visual",
+   "level": "Skilled",
+   "title": "Visualisation",
+   "description": "See the board in your head: squares, short lines and endgame training for better calculation.",
+   "lessons": [
+    {
+     "id": "s-squares",
+     "video": "-i9wcusTwSo",
+     "title": "Learning the squares",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "short",
+       "mateIn1"
+      ],
+      "count": 4,
+      "maxRating": 1500
+     }
+    },
+    {
+     "id": "s-visual",
+     "video": "WChrD2tXiWQ",
+     "title": "What visualisation is",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "long",
+       "advantage"
+      ],
+      "count": 4,
+      "maxRating": 1800
+     }
+    },
+    {
+     "id": "s-visual2",
+     "video": "ChZFWbZ5bF8",
+     "title": "Visualisation training",
+     "practice": {
+      "type": "puzzles",
+      "themes": [
+       "long",
+       "endgame"
+      ],
+      "count": 4,
+      "maxRating": 1900
      }
     }
    ]

@@ -2857,3 +2857,58 @@ img.hop {
 .move.cur span {
   color: var(--hi-ink) !important;
 }
+
+/* v1.7 faces: transparent art on the mode surface */
+.face-bg { fill: var(--s2); }
+/* v1.7 logo mark (light / dark versions) */
+.logo img.logo-l, .logo img.logo-d { width: 30px; height: 30px; filter: none; }
+.logo img.logo-d, [data-theme="dark"] .logo img.logo-l { display: none; }
+[data-theme="dark"] .logo img.logo-d { display: block; }
+/* v1.7: every sticky/fixed bar sits on the mode's own ground (never a light layer in dark mode) */
+html, body { background: var(--bg); }
+.topbar { background-color: var(--bg); }
+/* v1.7 phones: the board fills its row edge to edge, no frame or shadow around it */
+@media (max-width: 760px) {
+  .board-row.bleed .board-outer,
+  .board-page.mobile .board-outer {
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+@media (max-width: 760px) {
+  /* a board at the top of a card (Openings > Explorer) runs to the card's edges, no padding frame */
+  .card.has-board { overflow: hidden; padding-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
+  .card.has-board > .card-board { margin-inline: -20px; width: calc(100% + 40px) !important; }
+  .card.has-board > .card-board .board-outer { border-radius: 0; box-shadow: none; }
+}
+.explorer-grid { grid-template-columns: minmax(0, 1fr) 420px; }
+@media (max-width: 760px) {
+  .explorer-grid { grid-template-columns: minmax(0, 1fr); }
+  .explorer-grid > .card.has-board { position: static !important; order: -1; }
+}
+/* v1.7 focus mode: game actions (Take back, Draw, Resign) beside the board, or in a row under it on narrow screens */
+.focus-row { display: flex; align-items: center; gap: 16px; }
+.focus-side { display: flex; gap: 8px; }
+.focus-row.wide .focus-side { flex-direction: column; width: 150px; }
+.focus-row:not(.wide) .focus-side > .btn { flex: 1; }
+/* dialogs and toasts stay above focus mode (Resign? / draw declined) */
+.modal-back { z-index: 600; }
+.toast { z-index: 650; }
+/* v1.7 move list in games: X (top right) hides it, a small "Show moves" button brings it back (remembered) */
+.moves-box { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.moves-hide {
+  position: absolute; top: 6px; right: 6px; z-index: 2;
+  width: 28px; height: 28px; display: grid; place-items: center;
+  border: 0; border-radius: 999px; background: var(--s2); color: var(--ink-2); cursor: pointer; padding: 0;
+}
+.moves-hide svg { width: 14px; height: 14px; }
+.moves-hide:hover { color: var(--ink); }
+.moves-show { align-self: flex-start; flex: none; }
+.moves-box > .moves { padding-right: 34px; }
+/* v1.7 Openings: Learn panel + the trainer's one-line move notes */
+.opening-learn { padding-top: 12px; border-top: 1px solid var(--line); }
+.ol-moves { font-variant-numeric: tabular-nums; font-weight: 600; line-height: 1.5; direction: ltr; }
+.ol-video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--s2); }
+.ol-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.move-note { padding: 10px 12px; border-radius: 12px; background: var(--s1); line-height: 1.45; }
+.move-note b { font-variant-numeric: tabular-nums; margin-inline-end: 6px; }

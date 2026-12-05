@@ -1,54 +1,53 @@
 {
  "title": "How to make a plan",
  "summary": [
-  "A plan starts from the position: look at pawn structure, weak squares, open files and where the kings are.",
-  "Tactical plans aim at concrete targets: a weak king, an undefended piece, a pinned piece.",
-  "Attack on the side of the board where you have more space or where your pawn chain points.",
-  "Positional plans improve your position slowly: put pieces on their best squares, take open files, create weaknesses.",
-  "Pawn moves change the structure for good, so use them with purpose (open a file, gain space, fix a weakness). The best plans join strategy and tactics."
+  "A plan is a slow or fast way to improve your position and your winning chances, and it starts from what the position offers.",
+  "Tactical plans change the position fast: you attack the king or pieces with threats, often when the kings are castled on opposite sides or one king is still in the centre.",
+  "When you attack on one side of the board, it's usually better to keep the centre closed, so the opponent can't bring pieces across to defend or counter-attack.",
+  "Strategic plans are slower: a piece trade that helps you (trading off the bishop that guards their king), a rook transfer, improving your pawns.",
+  "The best plans join both: bring every piece to the side you're playing on, then turn the pressure into threats."
  ],
  "keyIdea": "Read the position (pawns, weaknesses, kings), pick a target, and move every piece toward it.",
  "exam": [
   {
-   "q": "What should a plan be based on?",
+   "q": "What's the difference between a tactical and a strategic plan?",
    "options": [
-    "Features of the position: pawn structure, weaknesses, open files, king safety",
-    "The move you played last game",
-    "Moving every piece once",
-    "Whatever the opponent did last"
+    "Tactical plans create threats right away; strategic plans improve the position slowly",
+    "Tactical plans only use pawns",
+    "Strategic plans only happen in the endgame",
+    "There is no difference"
    ],
    "answer": 0
   },
   {
-   "q": "Where should you usually attack?",
+   "q": "You're attacking on one wing. What should you usually do with the centre?",
    "options": [
-    "Where you have more space or where your pawns point",
-    "Always on the queenside",
-    "Where the opponent is strongest",
-    "Nowhere, just wait"
+    "Keep it closed",
+    "Open it at once",
+    "Trade all central pawns",
+    "Ignore it"
    ],
    "answer": 0
   },
   {
-   "q": "What's special about pawn moves?",
+   "q": "Which is an example of a strategic plan from the video?",
    "options": [
-    "They can't go back, so they change the structure permanently",
-    "They can be taken back next move",
-    "They don't matter in the middlegame",
-    "They are always attacking moves"
+    "Trading off the bishop that guards the enemy king",
+    "Giving a check every move",
+    "Pushing every pawn",
+    "Moving the king forward"
    ],
    "answer": 0
   },
   {
-   "q": "What's an example of a positional plan?",
+   "q": "Why does a closed centre help an attack on the wing?",
    "options": [
-    "Putting a rook on an open file",
-    "Giving a random check",
-    "Moving the king to the centre in the middlegame",
-    "Trading your best piece for a pawn"
+    "The defender can't easily bring pieces across",
+    "It traps your own pieces",
+    "It forces a draw",
+    "It opens files for both sides"
    ],
    "answer": 0
   }
- ],
- "basis": "chapters"
+ ]
 }

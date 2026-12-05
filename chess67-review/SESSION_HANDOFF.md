@@ -1,3 +1,9 @@
+# Session handoff: v1.7.0 (6 Dec 2026, builder on the PC)
+
+Did all of `art-v161/PROMPT.md` (new faces + logo/icons, dark sticky bars, edge-to-edge phone boards, focus-mode actions, move list hide/show, lobby music, Sev 250 / steps of 25 / Recommended / chess.com rating, 26 piece sets, courses 27 / 122 with the 21 v1.2 lessons re-checked, openings Learn panel + move notes + hint). Details: CHECKLIST.md 2026-12-06 and `chess67/CLAUDE.md` (v1.7.0 line). Open: (1) the 16 new lessons are chapter-based (YouTube IP-blocked transcripts mid-session): re-check with the transcript API like `scripts/recheck-v12-lessons.py`; (2) real-phone check of the edge-to-edge board, music switching and the new icon on Android/iOS; (3) native-speaker glance at the 18 new strings.
+
+---
+
 # Session handoff: v1.6.0 "Today's three" (5 Dec 2026, builder on the PC)
 
 Did all of `design-v16/PROMPT.md`. New interface replacing the five v1.5 themes: white/ink + one highlighter yellow (`--hi #ffd23f`), Figtree (self-hosted, Source Sans 3 kept as the Cyrillic/Greek/Vietnamese fallback), Light / Dark / Match device, the yellow marker on one heading per screen, chess-piece navigation (desktop floating dock, scaled 0.82 on board pages; phone six-piece tab bar to the bottom edge), section tabs (Learn, Review, More), Home = "Today's three" (lesson, daily puzzle with mini board, Sev with a daily line; checks + burst when done; week strip in the board colours; courses row; rating sparkline, recently earned, up next), Game Review with Coach Ellis's ink bubble, 4 stat tiles, eval graph, move chips and « ‹ Back [Next move ›] ». The board is untouched. Details: `chess67/CLAUDE.md` > Design. 60 new strings translated into all 40 languages (builder-written).

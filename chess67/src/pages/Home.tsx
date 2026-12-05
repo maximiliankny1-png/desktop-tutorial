@@ -10,7 +10,6 @@ import { navigate } from "../lib/nav.ts";
 import { boardColors, gamesStore, load, playStore, puzzleStore, save, settingsStore, SOURCE_TAG } from "../lib/store.ts";
 import { ChessComCard, InsightsCard } from "../components/ProfileCards.tsx";
 import { CAT_ICON } from "./Achievements.tsx";
-import { enterHome, leaveHome } from "../lib/music.ts";
 import { trainerStore } from "../components/OpeningTrainer.tsx";
 import { SevFace } from "../components/Faces.tsx";
 import { Marked } from "../components/Mark.tsx";
@@ -158,11 +157,6 @@ export default function Home() {
   const mobile = useIsMobile();
   const [courses, setCourses] = useState<Course[] | null>(coursesCached());
   const [puzzle, setPuzzle] = useState<Puzzle | null>(() => dailyPuzzle(today()));
-  // Home is the only page with music: it fades in here and out as soon as Home closes
-  useEffect(() => {
-    enterHome();
-    return () => leaveHome();
-  }, []);
   useEffect(() => {
     void loadCourses().then((c) => {
       setCourses(c);

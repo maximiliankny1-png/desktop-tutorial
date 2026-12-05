@@ -1,4 +1,5 @@
-"""v1.2: five new courses (21 lessons). Adds them to data/course-structure.json, data/videos.json and
+"""SUPERSEDED: the texts were re-checked against transcripts in v1.7 (scripts/recheck-v12-lessons.py); don't re-run this.
+v1.2: five new courses (21 lessons). Adds them to data/course-structure.json, data/videos.json and
 data/lessons/<id>.json. Videos were checked public + embeddable (YouTube oEmbed and playable_in_embed) on
 2 Dec 2026. YouTube blocked transcript downloads that day, so these key points and exams are written from
 each video's chapter list and description plus standard chess theory ("basis": "chapters"); questions test

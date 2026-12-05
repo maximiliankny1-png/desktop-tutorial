@@ -1,11 +1,11 @@
 {
  "title": "Zugzwang",
  "summary": [
-  "Zugzwang (German: 'compulsion to move') is a position where any move makes things worse, and passing isn't allowed.",
-  "It's most common in endgames and in blocked positions where few useful moves remain.",
-  "Opposition in king and pawn endings is a zugzwang weapon: the side to move has to give way.",
-  "Create it by taking away useful waiting moves: fix pawns, control key squares, keep a spare tempo (a pawn move) for yourself.",
-  "When nothing seems to work, ask: what if it were my opponent's move? If they'd be worse off, find a way to pass the move to them (triangulation, waiting move)."
+  "Zugzwang: a position where any move makes things worse, but you can't pass in chess.",
+  "Ask 'what if my opponent could pass?' If they'd be fine but have to move into trouble, you're using zugzwang.",
+  "It's common in endgames and blocked positions, like the video's opposite-coloured-bishop ending where every pawn was fixed.",
+  "Take away the opponent's useful waiting moves (a pawn move, a free king move), then make your own quiet move and let them run out.",
+  "In king and pawn endings, the opposition is the same idea: the side to move has to give way."
  ],
  "keyIdea": "Zugzwang: every move hurts. Take away your opponent's waiting moves and keep a spare one yourself.",
  "exam": [
@@ -13,9 +13,9 @@
    "q": "What does zugzwang mean?",
    "options": [
     "Any move worsens the position, but you must move",
-    "A draw by agreement",
-    "A special pawn capture",
-    "Castling through check"
+    "A draw by repetition",
+    "A forced checkmate",
+    "A pawn promotion"
    ],
    "answer": 0
   },
@@ -23,32 +23,31 @@
    "q": "Where is zugzwang most common?",
    "options": [
     "In endgames and blocked positions",
-    "In the first five moves",
-    "Only in queen endgames",
+    "In the opening",
+    "Only with queens on the board",
     "Never in real games"
    ],
    "answer": 0
   },
   {
-   "q": "How can you keep the zugzwang in your favour?",
+   "q": "How do you keep the zugzwang in your favour?",
    "options": [
-    "Keep a spare tempo (a waiting move) for yourself",
-    "Trade all pawns quickly",
+    "Take away the opponent's waiting moves and keep one yourself",
+    "Trade all the pieces",
     "Give lots of checks",
-    "Move the king to the corner"
+    "Push all your pawns"
    ],
    "answer": 0
   },
   {
-   "q": "Which technique passes the move to your opponent in a king ending?",
+   "q": "In the video's ending, why couldn't the stronger side win without zugzwang?",
    "options": [
-    "Triangulation",
-    "Castling",
-    "En passant",
-    "Underpromotion"
+    "Everything was blockaded and defended",
+    "There were no pawns",
+    "The kings were in check",
+    "It was a pawn race"
    ],
    "answer": 0
   }
- ],
- "basis": "chapters"
+ ]
 }

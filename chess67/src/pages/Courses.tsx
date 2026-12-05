@@ -1,3 +1,4 @@
+import { setMusicBlock } from "../lib/music.ts";
 import { useEffect, useMemo, useState } from "react";
 import { Chess } from "chess.js";
 import Board from "../components/Board.tsx";
@@ -194,6 +195,11 @@ export default function Courses({ lessonId }: { lessonId?: string }) {
 
 function LessonView({ course, lesson, onBack, onNext }: { course: Course; lesson: Lesson; onBack: () => void; onNext?: () => void }) {
   const [step, setStep] = useState<Step>("video");
+  // the lesson video has its own sound: no lobby music while it's on screen
+  useEffect(() => {
+    setMusicBlock("video", step === "video");
+    return () => setMusicBlock("video", false);
+  }, [step]);
   const pr = courseStore.use().progress[lesson.id] ?? {};
   const go = (s: Step) => {
     if (step === "video") markLesson(lesson.id, { watched: true });

@@ -1,54 +1,53 @@
 {
- "title": "The blunder check",
+ "title": "Touch, stop, put it back",
  "summary": [
-  "A blunder is a move that throws away material or the game, usually because we didn't look at what our opponent can do next.",
-  "Blunder check: when you've chosen a move, imagine it on the board and ask: what are all my opponent's checks, captures and threats now?",
-  "Look especially at the square your piece is moving to and the pieces it stops defending when it leaves.",
-  "Count attackers and defenders on any piece that can be taken. If they can take it for free, find another move.",
-  "Make it a habit for every move, not just when the position looks dangerous. Most blunders happen in quiet positions."
+  "Many blunders happen when we grab a piece and move it on autopilot: the queen lands on a square where it can simply be taken.",
+  "Over the board you must move a piece you touch, but until you let go you can still choose its square. If you see the square is bad, don't let go there.",
+  "Put the piece back on its starting square, take your hand off the board and think calmly: your hand blocks your view and makes you rush.",
+  "Don't jump to any 'second plan' just because the first one failed: in the video's game only one queen move (Qg6) kept Black in the game, every other square lost.",
+  "Online there's no touch-move, but the habit is the same: stop, go back to the position and look again before you click."
  ],
- "keyIdea": "Before you touch a piece, imagine the move made and check every reply your opponent has.",
+ "keyIdea": "If you pick up a piece and see the square is bad, put it back, take your hand away and think again.",
  "exam": [
   {
-   "q": "What is a blunder check?",
+   "q": "You touched your queen and see her square is bad. What should you do first?",
    "options": [
-    "Imagining your move made, then looking for the opponent's checks, captures and threats",
-    "Asking the opponent if the move is good",
-    "Playing the first move you see",
-    "Only checking moves with the queen"
+    "Put her back on her starting square and think again",
+    "Drop her there anyway",
+    "Move a different piece",
+    "Offer a draw"
    ],
    "answer": 0
   },
   {
-   "q": "When should you do a blunder check?",
+   "q": "Why take your hand off the board while thinking?",
    "options": [
-    "Before every move",
-    "Only when you are losing",
-    "Only in the endgame",
-    "Only after the opponent blunders"
+    "It blocks your view and makes you rush",
+    "It's against the rules to keep it there",
+    "To save time on the clock",
+    "So the opponent can't see your plan"
    ],
    "answer": 0
   },
   {
-   "q": "A piece that moves can stop defending something. What should you check?",
+   "q": "In the video's position, how many queen moves kept Black in the game?",
    "options": [
-    "What that piece was defending before it moved",
-    "Nothing, defenders don't matter",
-    "Only the king's safety",
-    "Only pawns"
+    "Only one",
+    "Two",
+    "Almost all of them",
+    "None"
    ],
    "answer": 0
   },
   {
-   "q": "An enemy piece attacks your knight twice and you defend it once. What happens if they capture?",
+   "q": "After your first idea fails, what's the mistake to avoid?",
    "options": [
-    "You lose material",
-    "Nothing, it's even",
-    "You win material",
-    "The knight can't be captured"
+    "Playing any other move quickly without checking it",
+    "Taking a long think",
+    "Looking at your opponent's threats",
+    "Going back to the starting square"
    ],
    "answer": 0
   }
- ],
- "basis": "chapters"
+ ]
 }

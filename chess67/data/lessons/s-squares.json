@@ -1,0 +1,54 @@
+{
+ "title": "Learning the squares",
+ "summary": [
+  "Visualisation starts with the squares: know the name and colour of every square from both sides of the board.",
+  "Learn landmarks: diagonals (a1-h8, h1-a8), the centre squares, and where each piece starts.",
+  "Practise by naming squares quickly, then by following a piece's path in your head.",
+  "Real games show why it matters: you have to see the position after several moves without moving the pieces.",
+  "A few minutes of daily practice builds the skill."
+ ],
+ "keyIdea": "Know every square's name and colour without looking: it's the base of all visualisation.",
+ "exam": [
+  {
+   "q": "What's the base of visualisation?",
+   "options": [
+    "Knowing every square's name and colour",
+    "Memorising openings",
+    "Playing fast",
+    "Knowing piece values"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which squares form the long dark diagonal?",
+   "options": [
+    "a1 to h8",
+    "a1 to h1",
+    "a8 to h1",
+    "d1 to d8"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What colour is the square e4?",
+   "options": [
+    "Light",
+    "Dark",
+    "It depends on the side",
+    "It changes during the game"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How should you train?",
+   "options": [
+    "A few minutes of square and path practice every day",
+    "Once a year",
+    "Only in tournaments",
+    "By watching only"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

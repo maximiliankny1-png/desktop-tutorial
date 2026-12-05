@@ -1,0 +1,54 @@
+{
+ "title": "Stalemate",
+ "summary": [
+  "Stalemate: the side to move has no legal move and is not in check. The game is a draw.",
+  "It often happens when the stronger side takes away the last squares without giving check, especially with a queen.",
+  "When winning, always check that the opponent will still have a legal move after yours.",
+  "When losing, stalemate can save the game: look for ways to leave your king with no moves.",
+  "Extra pieces don't help if the result is stalemate: material counts for nothing in a draw."
+ ],
+ "keyIdea": "No legal move and not in check means stalemate: a draw. When you're winning, always leave the king a move.",
+ "exam": [
+  {
+   "q": "What is stalemate?",
+   "options": [
+    "No legal move and not in check: a draw",
+    "Checkmate",
+    "A win on time",
+    "A repetition"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "When does stalemate often happen by accident?",
+   "options": [
+    "When the winning side takes the last squares without check",
+    "When the kings are far apart",
+    "When both sides castle",
+    "Only in the opening"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How can the losing side use stalemate?",
+   "options": [
+    "As a way to save the game with a draw",
+    "To win the game",
+    "To gain material",
+    "It can't"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Before your move in a winning position, what should you check?",
+   "options": [
+    "That the opponent still has a legal move",
+    "Your clock",
+    "The opening name",
+    "Nothing"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

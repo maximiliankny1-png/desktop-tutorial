@@ -1,0 +1,54 @@
+{
+ "title": "What visualisation is",
+ "summary": [
+  "Visualisation is picturing a position in your mind, holding it in memory and imagining how the pieces move without moving them.",
+  "It's the engine of calculation: you can only calculate as far as you can still see the board clearly.",
+  "A common mistake is losing track of where pieces end up after a few moves, so a 'win' turns out to be an illusion.",
+  "Train with exercises: read a short line of moves and find the result without a board.",
+  "Start small (2-3 moves) and add more as it gets easy."
+ ],
+ "keyIdea": "Picture the position in your head, hold it there and move pieces without touching them.",
+ "exam": [
+  {
+   "q": "What is visualisation in chess?",
+   "options": [
+    "Picturing and moving pieces in your mind",
+    "Memorising openings",
+    "Looking at the clock",
+    "Playing blindfolded only"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why does visualisation matter for calculation?",
+   "options": [
+    "You can only calculate as far as you can see the board",
+    "It doesn't",
+    "It saves time on the clock",
+    "It's only for endgames"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What's a common visualisation mistake?",
+   "options": [
+    "Losing track of where pieces end up",
+    "Moving too slowly",
+    "Castling too early",
+    "Counting material"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How should you start training?",
+   "options": [
+    "Short lines of 2-3 moves, then longer ones",
+    "Ten-move lines at once",
+    "Only with a board",
+    "Not at all"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

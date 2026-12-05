@@ -1,0 +1,54 @@
+{
+ "title": "Attacking with opposite-side castling",
+ "summary": [
+  "When the kings castle on opposite sides, both sides can push pawns at the enemy king without weakening their own.",
+  "It's a race: speed matters more than material, so attack first and make the opponent react.",
+  "Pawn storms open files for your rooks and queen; a pawn sacrifice that opens a line is often worth it.",
+  "A break in the centre can bring more pieces into the attack at the right moment.",
+  "Finish with a sacrifice that removes the king's last defenders, then checkmate."
+ ],
+ "keyIdea": "With kings on opposite sides it's a race: throw your pawns at their king, open files and bring every piece.",
+ "exam": [
+  {
+   "q": "Why are pawn storms safer with opposite-side castling?",
+   "options": [
+    "Pushing pawns doesn't weaken your own king",
+    "Pawns can't be captured",
+    "The kings are always safe",
+    "It's a rule"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In opposite-side castling races, what matters most?",
+   "options": [
+    "Speed",
+    "Keeping every pawn",
+    "Trading queens",
+    "Avoiding checks"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the main aim of a pawn storm?",
+   "options": [
+    "Opening files toward the enemy king",
+    "Promoting a pawn",
+    "Blocking the centre forever",
+    "Protecting your king"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How do such attacks often finish?",
+   "options": [
+    "A sacrifice that removes the king's last defenders",
+    "A draw offer",
+    "Trading all pieces",
+    "Castling again"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}

@@ -1,0 +1,247 @@
+"""v1.7: four new courses (Common Opening Traps, Time Management & Practical Play, Attacking the King,
+Visualisation) and four more lessons in existing courses (King & pawn basics, Endgame principles, The pin,
+Stalemate). Videos were checked public + embeddable (oEmbed 200, playable_in_embed) on 5 Dec 2026.
+YouTube blocked transcript downloads from this PC that day (HTTP 429 / IpBlocked), so like the v1.2 lessons these
+key points and exams follow each video's chapter list and description plus standard chess theory
+("basis": "chapters"); questions test the concept, not a moment in the video. Re-check them against the
+transcripts when YouTube allows (scripts/recheck-v12-lessons.py shows how). Re-running is safe."""
+import json, os
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+V = {
+    "hLFSufXxtuI": ("WIN IN 8 MOVES | The Fried Liver Attack", "GothamChess", 21),
+    "lWeIQd0_C_s": ("Englund Gambit Trap", "thechesswebsite", 7),
+    "s_ED8vrQQlM": ("Chess Traps #3: Lasker Trap - Albin Counter Gambit", "ChessNetwork", 4),
+    "TymWmkNHZx8": ("How To Avoid Time Trouble | Chess Tips & Tricks", "GM Huschenbeth", 8),
+    "xyBYrbiZ9_M": ("7 Blitz & Bullet Chess Tips from Hikaru Nakamura", "Remote Chess Academy", 13),
+    "d_K8Xe3obMM": ("Time Management In Chess", "GothamChess", 27),
+    "WG7jEy4AhHY": ("Chess Lesson # 59: Opposite Side Castling Attack VS the f7-g7-h7 Pawn Structure", "NM Robert Ramirez", 12),
+    "S3pKtjFPQO4": ("Chess Lesson # 61: How To Attack The f7-g7-h6 pawn structure | Opposite Side Castling Attack", "NM Robert Ramirez", 12),
+    "iBZLU1FXhcI": ("6 Checkmate Patterns YOU MUST KNOW", "GothamChess", 22),
+    "-i9wcusTwSo": ("Chess Visualizing: How To Remember Squares", "GothamChess", 19),
+    "WChrD2tXiWQ": ("How to Improve your Chess Visualization? | Chess Vision and Calculation Training", "Chessfactor", 12),
+    "ChZFWbZ5bF8": ("Lesson # 115: Chess Visualization Training", "NM Robert Ramirez", 17),
+    "mCsc24k-Q8M": ("EASY CHESS ENDGAMES: King & Pawns", "GothamChess", 21),
+    "uszf3ZRxYMo": ("Top 10 Chess Endgame Principles (Crash Course)", "Remote Chess Academy", 15),
+    "sjpKC9SMvKs": ("The Pin | Chess Tactics | ChessKid", "ChessKid", 7),
+    "DoGVxiU2VFI": ("Stalemate | How to Play Chess", "Chess.com", 3),
+}
+
+def q(question, right, *wrong):
+    return {"q": question, "options": [right, *wrong], "answer": 0}
+
+def puzzles(themes, count, max_rating):
+    return {"type": "puzzles", "themes": themes, "count": count, "maxRating": max_rating}
+
+# lesson id: (video, title, practice, keyIdea, summary, exam)
+L = {
+ "b-friedliver": ("hLFSufXxtuI", "The Fried Liver Attack", puzzles(["attackingF2F7", "opening"], 4, 1100),
+  "After 4.Ng5 d5 5.exd5, taking back with 5...Nxd5? lets White sacrifice on f7; Black plays 5...Na5 instead.",
+  ["The Fried Liver comes from the Two Knights Defense: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5, with knight and bishop both hitting f7.",
+   "After 4...d5 5.exd5 the natural 5...Nxd5? is the mistake: 6.Nxf7! Kxf7 7.Qf3+ drags the king to e6 and White's pieces pour in.",
+   "Even without the sacrifice, the threat on f7 can fork the queen and rook, which is how many quick games are won.",
+   "As Black, the safe answer is 5...Na5, attacking the bishop: Black gives a pawn but gets fast development.",
+   "Learn both sides: the attacking ideas as White, and the correct defence as Black."],
+  [q("Which square do White's knight and bishop target in the Fried Liver?", "f7", "e5", "d5", "h7"),
+   q("After 4...d5 5.exd5, which recapture allows the Fried Liver sacrifice?", "5...Nxd5", "5...Na5", "5...b5", "5...Nd4"),
+   q("What does 6.Nxf7 Kxf7 7.Qf3+ achieve?", "It drags Black's king into the open", "It wins Black's queen at once", "It forces a draw", "It trades queens"),
+   q("What is Black's recommended answer instead of 5...Nxd5?", "5...Na5, hitting the bishop", "5...Qxd5", "5...Ke7", "5...h6")]),
+ "b-englund": ("lWeIQd0_C_s", "The Englund Gambit trap", puzzles(["opening", "mate"], 4, 1100),
+  "Against 1.d4 e5, don't grab with Bc3?? after ...Qxb2: the trap ends with ...Qc1#.",
+  ["The Englund Gambit (1.d4 e5) gives a pawn to drag White off the usual quiet queen's pawn games and set traps.",
+   "The critical line: 2.dxe5 Nc6 3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2 Qxb2, hitting the b2 pawn and the rook on a1.",
+   "The mistake is 6.Bc3?, trying to trap the queen: 6...Bb4! pins, and after 7.Qd2 Bxc3 8.Qxc3 Qc1# it's mate.",
+   "White should simply develop (for example 4.Nc3 or 4.Qd5 ideas) and keep the extra pawn; the gambit is objectively dubious.",
+   "Traps work because they look natural: before winning a tempo on the queen, check what checks and pins the opponent has."],
+  [q("What is the Englund Gambit's first move for Black against 1.d4?", "1...e5", "1...d5", "1...Nf6", "1...f5"),
+   q("In the trap line, what does Black's queen take on move 5?", "The b2 pawn", "The e5 pawn", "The d4 pawn", "Nothing"),
+   q("Which White move walks into the trap?", "6.Bc3", "6.Nc3", "6.e3", "6.a3"),
+   q("How does the trap end?", "...Qc1# (checkmate)", "Black wins a pawn", "A draw by repetition", "White wins the queen")]),
+ "b-laskertrap": ("s_ED8vrQQlM", "The Lasker Trap", puzzles(["opening", "underPromotion"], 3, 1300),
+  "In the Albin Countergambit, 4.e3? and 6.Bxb4? lose to 6...exf2+ 7.Ke2 fxg1=N+!",
+  ["The Albin Countergambit (1.d4 d5 2.c4 e5) answers the Queen's Gambit with a counter-gambit and a pawn wedge on d4.",
+   "After 3.dxe5 d4, White's careless 4.e3? lets Black's d-pawn become a monster: 4...Bb4+ 5.Bd2 dxe3!",
+   "If White grabs 6.Bxb4?, then 6...exf2+ 7.Ke2 fxg1=N+! promotes to a knight with check and wins material.",
+   "Under-promotion is rare but real: a knight that gives check can be better than a queen.",
+   "White should play 4.Nf3 and develop rather than attacking the d4 pawn with e3."],
+  [q("Which opening contains the Lasker Trap?", "The Albin Countergambit", "The Sicilian", "The Caro-Kann", "The London System"),
+   q("Which White move starts the trouble?", "4.e3", "4.Nf3", "4.g3", "4.a3"),
+   q("What does Black promote to with check?", "A knight", "A queen", "A rook", "A bishop"),
+   q("Why is the knight promotion so strong here?", "It comes with check and wins material", "It's the only legal move", "It stalemates White", "It saves the bishop")]),
+ "i-timetrouble": ("TymWmkNHZx8", "How to avoid time trouble", puzzles(["short", "advantage"], 4, 1600),
+  "Arrive prepared, play natural and forced moves quickly, think on your opponent's time and know where your minutes go.",
+  ["Be at the board on time with your first moves ready, so you don't start the game already behind on the clock.",
+   "Play obvious, natural moves fairly quickly and forced or only moves immediately: save time for real decisions.",
+   "Think during your opponent's move: plan and check ideas while their clock runs.",
+   "Write your time on the scoresheet; afterwards you can see where you spent the most time.",
+   "Then fix that area: study the openings or endgames that cost you minutes, and notice when your thoughts go round in circles."],
+  [q("What should you do with forced, only moves?", "Play them immediately", "Think as long as possible", "Offer a draw", "Look at all other moves first"),
+   q("Why record your time on the scoresheet?", "To see later where you spend the most time", "It's required to win", "To distract your opponent", "To stop the clock"),
+   q("When should you plan your next moves?", "While your opponent is thinking", "Only on your own time", "After the game", "Never"),
+   q("What's a good habit before the game starts?", "Be on time with your first moves prepared", "Arrive late to save energy", "Decide to play fast every move", "Skip the opening")]),
+ "i-blitz": ("xyBYrbiZ9_M", "Blitz and bullet tips", puzzles(["short", "mateIn1"], 5, 1500),
+  "In fast games: never give up, avoid premove blunders, keep it practical and think only in critical positions.",
+  ["Never give up in blitz: the clock and the opponent's mistakes give you chances in lost positions.",
+   "Beware of premove blunders: a premove can hang a piece if the opponent does something unexpected.",
+   "Avoid long main-line theory you only half know; choose practical setups and positions you understand.",
+   "Give your opponent problems: moves that make threats or force decisions cost them time.",
+   "Spend your thinking time only in critical positions; play the rest on instinct, and stop playing before frustration takes over."],
+  [q("Why shouldn't you resign quickly in blitz?", "Time and mistakes can still turn the game", "It's against the rules", "It lowers your opponent's rating", "Resigning is never allowed"),
+   q("What's the risk with premoves?", "They can blunder if the opponent plays something unexpected", "They're illegal in blitz", "They use more time", "They only work with pawns"),
+   q("Which openings suit blitz best?", "Practical setups you understand", "The longest main lines", "Random new openings every game", "Only gambits"),
+   q("Where should you use your thinking time?", "In critical positions", "On every move equally", "In the opening only", "Never")]),
+ "i-speed": ("d_K8Xe3obMM", "Playing too fast, playing too slow", puzzles(["advantage", "defensiveMove"], 4, 1600),
+  "Too fast misses the opponent's threats; too slow leaves no time when it matters. Match your speed to the position.",
+  ["Playing too fast: moves made on autopilot miss the opponent's threats and simple tactics.",
+   "Playing too slowly: spending ages in quiet positions leaves no time for the critical moments later.",
+   "Fast is fine for forced moves, recaptures and known opening moves; slow down when the position changes character.",
+   "Compare your clock with your opponent's and with the position: if you're winning, don't let the clock lose it for you.",
+   "Good time management is a skill you can practise like tactics."],
+  [q("What's the danger of playing too fast?", "Missing the opponent's threats", "Running out of moves", "Being too accurate", "Nothing"),
+   q("What's the danger of playing too slowly?", "No time left for the critical moments", "Your pieces get tired", "You can't castle", "The game ends in a draw"),
+   q("When is it fine to play quickly?", "Forced moves, recaptures and known opening moves", "Critical positions", "When you're under attack", "Always"),
+   q("When should you slow down?", "When the position changes character", "Every third move", "Only in the opening", "Never")]),
+ "i-oppcastle": ("WG7jEy4AhHY", "Attacking with opposite-side castling", puzzles(["kingsideAttack", "exposedKing"], 4, 1700),
+  "With kings on opposite sides it's a race: throw your pawns at their king, open files and bring every piece.",
+  ["When the kings castle on opposite sides, both sides can push pawns at the enemy king without weakening their own.",
+   "It's a race: speed matters more than material, so attack first and make the opponent react.",
+   "Pawn storms open files for your rooks and queen; a pawn sacrifice that opens a line is often worth it.",
+   "A break in the centre can bring more pieces into the attack at the right moment.",
+   "Finish with a sacrifice that removes the king's last defenders, then checkmate."],
+  [q("Why are pawn storms safer with opposite-side castling?", "Pushing pawns doesn't weaken your own king", "Pawns can't be captured", "The kings are always safe", "It's a rule"),
+   q("In opposite-side castling races, what matters most?", "Speed", "Keeping every pawn", "Trading queens", "Avoiding checks"),
+   q("What is the main aim of a pawn storm?", "Opening files toward the enemy king", "Promoting a pawn", "Blocking the centre forever", "Protecting your king"),
+   q("How do such attacks often finish?", "A sacrifice that removes the king's last defenders", "A draw offer", "Trading all pieces", "Castling again")]),
+ "i-h6attack": ("S3pKtjFPQO4", "Attacking the f7-g7-h6 structure", puzzles(["kingsideAttack", "sacrifice"], 4, 1700),
+  "The pawn on h6 is a hook: push g4-g5 against it to open the g-file, or sacrifice on h6 when the defence is thin.",
+  ["Castling into a king position where you've already played ...h6 can be a mistake when the opponent castled the other way.",
+   "The h6 pawn is a target ('hook'): White's g-pawn can attack it with g4-g5 to open the g-file.",
+   "With the queen and bishop on the c1-h6 diagonal, a sacrifice on h6 can tear the king's shelter apart.",
+   "Find your top candidate moves first, starting with the most forcing ones, then calculate the attack.",
+   "Bring rooks to the files you open; the attack needs more pieces than the defence."],
+  [q("Why is a pawn on h6 a target?", "It's a hook that White's pawns can attack to open lines", "It can't move", "It protects the king perfectly", "It's always pinned"),
+   q("Which pawn push attacks the h6 hook?", "g4-g5", "a4-a5", "d4-d5", "c4-c5"),
+   q("Which piece is often sacrificed on h6?", "A bishop", "The king", "A pawn on a2", "A knight on b1"),
+   q("What should you find before calculating the attack?", "Your top candidate moves, forcing ones first", "A draw", "The longest line", "Every legal move")]),
+ "i-matepatterns": ("iBZLU1FXhcI", "Six checkmate patterns", puzzles(["mateIn2", "smotheredMate", "dovetailMate"], 5, 1600),
+  "Rook combos, the h7 and g7 squares, the dovetail, the knight-bishop clamp and the smothered mate: learn the shapes.",
+  ["Rook combinations: two rooks (or rook and queen) on the 7th and 8th ranks mate a king on the edge.",
+   "The h7/h2 square: queen and bishop (or knight) aimed at h7 is the classic mate on a castled king.",
+   "The g7/g2 square: a queen landing on g7 with support from a bishop or pawn is mate.",
+   "The dovetail: a queen next to the king, diagonally, mates when the king's own pieces block its escape.",
+   "Knight and bishop clamps and the smothered mate (a knight mates a king boxed in by its own pieces) finish attacks too."],
+  [q("Which square is the target in the most common mate on a castled king?", "h7 (h2 for White)", "a7", "e5", "d8"),
+   q("What is a smothered mate?", "A knight mates a king surrounded by its own pieces", "A queen mates on the back rank", "A stalemate", "A mate with two bishops"),
+   q("What makes the dovetail mate work?", "The king's own pieces block its escape squares", "The king is in the centre", "There are no pawns", "The rooks are traded"),
+   q("Two rooks on the 7th and 8th ranks mate a king where?", "On the edge of the board", "In the centre", "Behind its pawns only", "Anywhere")]),
+ "s-squares": ("-i9wcusTwSo", "Learning the squares", puzzles(["short", "mateIn1"], 4, 1500),
+  "Know every square's name and colour without looking: it's the base of all visualisation.",
+  ["Visualisation starts with the squares: know the name and colour of every square from both sides of the board.",
+   "Learn landmarks: diagonals (a1-h8, h1-a8), the centre squares, and where each piece starts.",
+   "Practise by naming squares quickly, then by following a piece's path in your head.",
+   "Real games show why it matters: you have to see the position after several moves without moving the pieces.",
+   "A few minutes of daily practice builds the skill."],
+  [q("What's the base of visualisation?", "Knowing every square's name and colour", "Memorising openings", "Playing fast", "Knowing piece values"),
+   q("Which squares form the long dark diagonal?", "a1 to h8", "a1 to h1", "a8 to h1", "d1 to d8"),
+   q("What colour is the square e4?", "Light", "Dark", "It depends on the side", "It changes during the game"),
+   q("How should you train?", "A few minutes of square and path practice every day", "Once a year", "Only in tournaments", "By watching only")]),
+ "s-visual": ("WChrD2tXiWQ", "What visualisation is", puzzles(["long", "advantage"], 4, 1800),
+  "Picture the position in your head, hold it there and move pieces without touching them.",
+  ["Visualisation is picturing a position in your mind, holding it in memory and imagining how the pieces move without moving them.",
+   "It's the engine of calculation: you can only calculate as far as you can still see the board clearly.",
+   "A common mistake is losing track of where pieces end up after a few moves, so a 'win' turns out to be an illusion.",
+   "Train with exercises: read a short line of moves and find the result without a board.",
+   "Start small (2-3 moves) and add more as it gets easy."],
+  [q("What is visualisation in chess?", "Picturing and moving pieces in your mind", "Memorising openings", "Looking at the clock", "Playing blindfolded only"),
+   q("Why does visualisation matter for calculation?", "You can only calculate as far as you can see the board", "It doesn't", "It saves time on the clock", "It's only for endgames"),
+   q("What's a common visualisation mistake?", "Losing track of where pieces end up", "Moving too slowly", "Castling too early", "Counting material"),
+   q("How should you start training?", "Short lines of 2-3 moves, then longer ones", "Ten-move lines at once", "Only with a board", "Not at all")]),
+ "s-visual2": ("ChZFWbZ5bF8", "Visualisation training", puzzles(["long", "endgame"], 4, 1900),
+  "Train with tiny boards and simple endgames: see every square a piece controls before you calculate.",
+  ["Once you can spot patterns, calculation depends on visualising several moves quickly and accurately.",
+   "The 2x2 exercise: work on small areas of the board, naming the squares and what each piece controls there.",
+   "Endgame positions with few pieces are ideal training: calculate the line in your head, then check it on the board.",
+   "Visualise the final position clearly before you judge it.",
+   "Do it regularly: like tactics, visualisation grows with practice."],
+  [q("Why train visualisation after tactics?", "To calculate candidate lines quickly and accurately", "Because tactics don't matter", "To play faster openings", "To memorise games"),
+   q("Which positions are ideal for visualisation training?", "Simple endgames with few pieces", "Full middlegames only", "Openings only", "Random positions"),
+   q("What should you do after calculating in your head?", "Check the line on the board", "Forget it", "Resign", "Play the first move"),
+   q("What should you see clearly before judging a line?", "The final position", "The first move only", "Your opponent's rating", "The clock")]),
+ "b-kpbasics": ("mCsc24k-Q8M", "King and pawn basics", puzzles(["pawnEndgame"], 4, 1200),
+  "Know the square of the pawn, the key squares, outflanking, shouldering and the distant passed pawn.",
+  ["The rule of the square: draw a square from the pawn to the promotion rank; if the defending king can step into it, it catches the pawn.",
+   "Must-know: a king in front of its pawn, on the key squares, wins; the defender draws by keeping the opposition in front.",
+   "Outflanking: when the kings face each other, the attacker goes around the side to reach a key square.",
+   "Shouldering: use your king to block the enemy king's path, like a shoulder in a crowd.",
+   "A distant (outside) passed pawn decoys the enemy king while your king eats the other pawns."],
+  [q("What does the rule of the square tell you?", "Whether the king can catch a passed pawn", "Where to castle", "How to promote faster", "When to resign"),
+   q("How does the defender usually draw king and pawn vs king?", "By keeping the opposition in front of the pawn", "By running away", "By attacking the pawn from behind", "It can't draw"),
+   q("What is 'shouldering'?", "Using your king to block the enemy king's path", "Pushing two pawns together", "Trading kings", "A type of check"),
+   q("Why is a distant passed pawn strong?", "It decoys the enemy king away", "It can't be captured", "It promotes instantly", "It protects your king")]),
+ "b-endprinciples": ("uszf3ZRxYMo", "Ten endgame principles", puzzles(["endgame", "rookEndgame"], 4, 1300),
+  "Activate the king, push passed pawns, put rooks behind them and watch out for stalemate.",
+  ["In the endgame the king is a strong piece: bring it to the centre and use it.",
+   "Watch out for stalemate tricks: even Magnus Carlsen has been caught when the defender has no legal moves.",
+   "Passed pawns must be pushed; rooks belong behind passed pawns, yours or the opponent's.",
+   "Know the theoretical draws (for example the wrong bishop with a rook pawn) before you trade into them.",
+   "Know the basic wins: queen vs pawn and the key rook-endgame ideas."],
+  [q("What should the king do in the endgame?", "Become active and head to the centre", "Hide in the corner", "Stay on its starting square", "Avoid all pawns"),
+   q("Where do rooks belong in relation to passed pawns?", "Behind them", "In front of them", "On the side only", "Anywhere"),
+   q("Why watch out for stalemate when winning?", "A stalemate is a draw, not a win", "It loses the game", "It forces a repetition", "It's illegal"),
+   q("What should you know before trading into an ending?", "Whether it's a theoretical draw or win", "The opponent's age", "Nothing", "Only the material count")]),
+ "b-pin": ("sjpKC9SMvKs", "The pin", puzzles(["pin"], 5, 1000),
+  "A pinned piece can't (or shouldn't) move because a more valuable piece stands behind it: attack it again.",
+  ["A pin is an attack on a piece that can't move without exposing a more valuable piece behind it.",
+   "Absolute pin: the piece behind is the king, so the pinned piece can't legally move at all.",
+   "Relative pin: the piece behind is valuable (often the queen or a rook); moving is legal but costs material.",
+   "Only bishops, rooks and queens can pin, along diagonals, files and ranks.",
+   "Exploit a pin by attacking the pinned piece again, often with a pawn, or by using the pin in a mating idea."],
+  [q("What is an absolute pin?", "A pin against the king: the piece can't legally move", "A pin against a pawn", "Any attack on the queen", "A pin that lasts forever"),
+   q("Which pieces can pin?", "Bishops, rooks and queens", "Knights only", "Pawns and kings", "Any piece"),
+   q("How do you exploit a pinned piece?", "Attack it again, for example with a pawn", "Leave it alone", "Trade queens", "Castle"),
+   q("In a relative pin, what happens if the pinned piece moves?", "It's legal but you lose the piece behind", "It's illegal", "It's checkmate", "Nothing")]),
+ "b-stalemate": ("DoGVxiU2VFI", "Stalemate", puzzles(["endgame", "queenEndgame"], 3, 900),
+  "No legal move and not in check means stalemate: a draw. When you're winning, always leave the king a move.",
+  ["Stalemate: the side to move has no legal move and is not in check. The game is a draw.",
+   "It often happens when the stronger side takes away the last squares without giving check, especially with a queen.",
+   "When winning, always check that the opponent will still have a legal move after yours.",
+   "When losing, stalemate can save the game: look for ways to leave your king with no moves.",
+   "Extra pieces don't help if the result is stalemate: material counts for nothing in a draw."],
+  [q("What is stalemate?", "No legal move and not in check: a draw", "Checkmate", "A win on time", "A repetition"),
+   q("When does stalemate often happen by accident?", "When the winning side takes the last squares without check", "When the kings are far apart", "When both sides castle", "Only in the opening"),
+   q("How can the losing side use stalemate?", "As a way to save the game with a draw", "To win the game", "To gain material", "It can't"),
+   q("Before your move in a winning position, what should you check?", "That the opponent still has a legal move", "Your clock", "The opening name", "Nothing")]),
+}
+
+COURSES = [  # new course id, after course id, level, title, description, lessons
+ ("b-optraps", "b-openings", "Beginner", "Common Opening Traps", "Three famous traps every player meets, how they work and how to avoid them.", ["b-friedliver", "b-englund", "b-laskertrap"]),
+ ("i-practical", "i-black", "Intermediate", "Time Management & Practical Play", "Use your clock well in slow and fast games: avoid time trouble and play practical chess.", ["i-timetrouble", "i-speed", "i-blitz"]),
+ ("i-attack", "i-mates", "Intermediate", "Attacking the King", "Opposite-side castling races, hooks to attack, and the mating patterns that finish the job.", ["i-oppcastle", "i-h6attack", "i-matepatterns"]),
+ ("s-visual", "s-attack", "Skilled", "Visualisation", "See the board in your head: squares, short lines and endgame training for better calculation.", ["s-squares", "s-visual", "s-visual2"]),
+]
+EXTRA = {"b-endgames": ["b-kpbasics", "b-endprinciples"], "b-tactics": ["b-pin"], "b-rules": ["b-stalemate"]}
+
+st_path = os.path.join(ROOT, "data", "course-structure.json")
+st = json.load(open(st_path, encoding="utf8"))
+vids = json.load(open(os.path.join(ROOT, "data", "videos.json"), encoding="utf8"))
+for v, (title, author, mins) in V.items():
+    vids[v] = {"title": title, "author": author, "minutes": mins}
+json.dump(vids, open(os.path.join(ROOT, "data", "videos.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
+
+def entry(lid):
+    v, title, practice, key, summary, exam = L[lid]
+    json.dump({"title": title, "summary": summary, "keyIdea": key, "exam": exam, "basis": "chapters"},
+              open(os.path.join(ROOT, "data", "lessons", f"{lid}.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    return {"id": lid, "video": v, "title": title, "practice": practice}
+
+courses = [c for c in st["courses"] if c["id"] not in {x[0] for x in COURSES}]
+for c in courses:
+    c["lessons"] = [l for l in c["lessons"] if l["id"] not in L]
+    for lid in EXTRA.get(c["id"], []):
+        c["lessons"].append(entry(lid))
+for cid, after, level, title, desc, lessons in COURSES:
+    i = next(k for k, c in enumerate(courses) if c["id"] == after)
+    courses.insert(i + 1, {"id": cid, "level": level, "title": title, "description": desc, "lessons": [entry(l) for l in lessons]})
+st["courses"] = courses
+json.dump(st, open(st_path, "w", encoding="utf8"), ensure_ascii=False, indent=1)
+print(len(courses), "courses,", sum(len(c["lessons"]) for c in courses), "lessons")

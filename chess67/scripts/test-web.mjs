@@ -259,6 +259,7 @@ async function focusMode(page, dev) {
       state: window.__c67.focusState(),
       hasExit: !!document.querySelector(".focus-exit"),
       hasBar: !!document.querySelector(".focus-movebar .movebar"),
+      side: [...document.querySelectorAll(".focus-side button")].map((b) => b.textContent.trim()),
     };
   });
   // largest square: limited either by the width or by the height (whichever runs out first), within a few px
@@ -267,12 +268,71 @@ async function focusMode(page, dev) {
     Math.abs(f.w - f.h) < 1 && f.inView && largest && f.covered && f.hasExit && f.hasBar,
     `${dev.name}: focus mode (board ${Math.round(f.w)}px, spare ${Math.round(f.fitsW)}x${Math.round(f.fitsH)}, ${f.state.kind}, rest hidden: ${f.covered})`,
   );
+  // v1.7: Resign, Offer draw and Take back stay beside the board; nothing else
+  check(
+    f.side.length === 3 && f.side.some((x) => /Resign/.test(x)) && f.side.some((x) => /Draw/.test(x)) && f.side.some((x) => /Takeback/.test(x)),
+    `${dev.name}: focus mode keeps the game actions (${f.side.join(", ")})`,
+  );
   await page.screenshot({ path: join(shots, `${dev.name}-focus.png`) });
   if (dev.opts.hasTouch) await page.locator(".focus-exit").tap();
   else await page.keyboard.press("Escape");
   await page.waitForTimeout(400);
   const left = await page.locator(".focus-layer").count();
   check(left === 0 && !(await page.evaluate(() => window.__c67.focusState().on)), `${dev.name}: focus mode left with ${dev.opts.hasTouch ? "the exit button" : "Esc"}`);
+}
+
+/** v1.7: the move list has an X to hide it and a small button to bring it back; the choice is remembered */
+async function moveListToggle(page, dev) {
+  const shown0 = await page.locator(".side-panel .moves").count();
+  await page.locator(".moves-hide").first().click();
+  await page.waitForTimeout(200);
+  const hidden = (await page.locator(".side-panel .moves").count()) === 0 && (await page.locator(".moves-show").count()) === 1;
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("c67:play") || "{}").showMoves);
+  await page.locator(".moves-show").click();
+  await page.waitForTimeout(200);
+  const back = (await page.locator(".side-panel .moves").count()) === 1;
+  check(shown0 === 1 && hidden && saved === false && back, `${dev.name}: move list shown by default, X hides it (saved: ${saved}), button brings it back`);
+}
+
+/** v1.7 phones: the board runs edge to edge in games and in Openings > Explorer: no frame, no padding, no gap */
+async function boardEdges(page, dev) {
+  const m = await page.evaluate(() => {
+    const o = document.querySelector(".board-page .board-outer").getBoundingClientRect();
+    const c = document.querySelector(".board-page cg-container").getBoundingClientRect();
+    const cs = getComputedStyle(document.querySelector(".board-page .board-outer"));
+    const main = document.querySelector(".main");
+    const m = main.getBoundingClientRect();
+    return { left: o.left - m.left - main.clientLeft, right: m.left + main.clientLeft + main.clientWidth - o.right, gap: o.width - c.width, shadow: cs.boxShadow, tol: 8 / devicePixelRatio };
+  });
+  check(Math.abs(m.left) < 1 && m.right >= -0.5 && m.right < m.tol && m.gap < 1 && m.shadow === "none", `${dev.name}: game board edge to edge (squares are whole device pixels, at most ${m.tol.toFixed(1)}px left over) (left ${m.left.toFixed(1)}, right ${m.right.toFixed(1)}, gap ${m.gap.toFixed(2)}px, shadow ${m.shadow})`);
+  await go(page, "learn");
+  await page.waitForTimeout(600);
+  await page.locator(".tabs button", { hasText: "Explorer" }).click();
+  await page.waitForTimeout(800);
+  const e = await page.evaluate(() => {
+    const card = document.querySelector(".card.has-board").getBoundingClientRect();
+    const o = document.querySelector(".card.has-board .board-outer").getBoundingClientRect();
+    const c = document.querySelector(".card.has-board cg-container").getBoundingClientRect();
+    return { dl: o.left - card.left, dr: card.right - o.right, dt: o.top - card.top, gap: o.width - c.width };
+  });
+  check(Math.abs(e.dl) < 1 && Math.abs(e.dr) < 1 && Math.abs(e.dt) < 1 && e.gap < 1.5, `${dev.name}: Explorer board fills its card (left ${e.dl.toFixed(1)}, right ${e.dr.toFixed(1)}, top ${e.dt.toFixed(1)}, gap ${e.gap.toFixed(2)})`);
+  await page.screenshot({ path: join(shots, `${dev.name}-explorer.png`) });
+}
+
+/** v1.7: in dark mode no sticky/fixed bar is light, also after scrolling (Settings) */
+async function darkStickyBars(page, dev) {
+  await go(page, "settings");
+  await page.waitForTimeout(500);
+  await page.evaluate(() => { document.querySelector(".main")?.scrollTo(0, 900); window.scrollTo(0, 900); });
+  await page.waitForTimeout(300);
+  const light = await page.evaluate(() => {
+    const lum = (c) => { const m = c.match(/[\d.]+/g); if (!m || (m[3] !== undefined && +m[3] < 0.5)) return 0; return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255; };
+    return [...document.querySelectorAll("body *"), document.body, document.documentElement]
+      .filter((e) => { const cs = getComputedStyle(e); return (cs.position === "sticky" || cs.position === "fixed" || e.matches(".topbar, html, body")) && e.getBoundingClientRect().height > 0; })
+      .map((e) => ({ n: (e.className?.toString?.() || e.tagName).slice(0, 30), l: lum(getComputedStyle(e).backgroundColor) }))
+      .filter((x) => x.l > 0.5);
+  });
+  check(light.length === 0, `${dev.name} dark: sticky/fixed bars use the dark tokens after scrolling${light.length ? " -> light: " + light.map((x) => x.n).join(", ") : ""}`);
 }
 
 /** v1.4 premove queue: 3 premoves while Sev thinks, shown as numbered red squares, played one per reply */
@@ -371,7 +431,7 @@ async function reviewNav(page, dev) {
 }
 
 /** v1.4 music: plays on Home after a tap, fades out on every other page, comes back on Home */
-async function musicOnlyHome(page, dev) {
+async function musicLobby(page, dev) {
   const hasAudio = await page.evaluate(() => !!(window.AudioContext || window.webkitAudioContext));
   if (!hasAudio) {
     console.log(`SKIP ${dev.name}: music (this Playwright browser build has no Web Audio; real Safari does)`);
@@ -380,7 +440,7 @@ async function musicOnlyHome(page, dev) {
   // turn music on through the Settings switch (the store keeps its own copy of localStorage)
   await go(page, "settings");
   await page.waitForTimeout(300);
-  const sw = page.locator(".switch", { hasText: "Music on the Home page" });
+  const sw = page.locator(".switch", { hasText: "Lobby music" });
   const on = await page.evaluate(() => window.__c67.musicState().enabled);
   if (!on) await sw.click();
   await go(page, "home");
@@ -390,16 +450,24 @@ async function musicOnlyHome(page, dev) {
   const playing = await page.waitForFunction(() => window.__c67.musicState().playing && window.__c67.musicState().gain > 0.01, null, { timeout: 20000 }).then(() => true, () => false);
   const st = await page.evaluate(() => window.__c67.musicState());
   check(playing, `${dev.name}: music plays on Home after a tap (${st.track}, gain ${st.gain.toFixed(2)})`);
-  for (const p of ["play", "puzzles", "analysis", "courses"]) {
+  // v1.7: lobby music everywhere except Puzzles and an active game
+  for (const p of ["analysis", "courses"]) {
     await go(page, p);
     await page.waitForTimeout(1500);
     const m = await page.evaluate(() => window.__c67.musicState());
-    check(!m.playing && m.gain < 0.01, `${dev.name}: no music on ${p} (playing ${m.playing}, gain ${m.gain.toFixed(2)})`);
+    check(m.playing && m.gain > 0.01, `${dev.name}: music keeps playing on ${p} (gain ${m.gain.toFixed(2)})`);
   }
-  await go(page, "home");
-  await page.mouse.click(5, 5);
-  const back = await page.waitForFunction(() => window.__c67.musicState().playing, null, { timeout: 10000 }).then(() => true, () => false);
-  check(back, `${dev.name}: music comes back on Home`);
+  await go(page, "puzzles");
+  await page.waitForTimeout(1500);
+  let m = await page.evaluate(() => window.__c67.musicState());
+  check(m.gain < 0.01, `${dev.name}: no music in Puzzles (gain ${m.gain.toFixed(2)})`);
+  await go(page, "play");
+  await page.waitForTimeout(400);
+  await page.locator(".main button", { hasText: /^Play/ }).first().click();
+  await page.waitForTimeout(1600);
+  m = await page.evaluate(() => window.__c67.musicState());
+  check(m.gameOn && m.gain < 0.01, `${dev.name}: no music during a game (gameOn ${m.gameOn}, gain ${m.gain.toFixed(2)})`);
+  await page.evaluate(() => window.__c67.navigate("home"));
   // not part of the first visit: the service worker doesn't precache it
   const pre = await page.evaluate(async () => {
     const sw = await fetch("/sw.js").then((x) => x.text()).catch(() => "");
@@ -608,6 +676,7 @@ async function runDevice(dev) {
       const d2 = await dock();
       check(!!d1 && d1.n === 6 && Math.abs(d1.centre) <= 1 && !d1.sidebar && !!d2 && d2.w < d1.w * 0.9, `${theme}: dock of six pieces, centred, smaller on board pages (${d1?.w} -> ${d2?.w}px)`);
     }
+    if (theme === "dark") await darkStickyBars(page, dev);
     for (const p of PAGES) {
       await go(page, p);
       await page.waitForTimeout(p === "home" || p === "courses" || p === "puzzles" ? 1500 : 800);
@@ -643,9 +712,15 @@ async function runDevice(dev) {
   await playVsSev(page, dev, dev.name);
   await page.screenshot({ path: join(shots, `${dev.name}-game.png`) });
   await sevFaces(page, dev);
+  await moveListToggle(page, dev);
   await focusMode(page, dev);
+  if (dev.name !== "desktop") {
+    await boardEdges(page, dev);
+    await go(page, "play");
+    await page.waitForTimeout(500);
+  }
   await premoveQueue(page, dev);
-  await musicOnlyHome(page, dev);
+  await musicLobby(page, dev);
 
   // game review
   await page.evaluate(() => (window.__c67review = undefined));

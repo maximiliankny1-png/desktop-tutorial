@@ -1,0 +1,54 @@
+{
+ "title": "Playing too fast, playing too slow",
+ "summary": [
+  "Playing too fast: moves made on autopilot miss the opponent's threats and simple tactics.",
+  "Playing too slowly: spending ages in quiet positions leaves no time for the critical moments later.",
+  "Fast is fine for forced moves, recaptures and known opening moves; slow down when the position changes character.",
+  "Compare your clock with your opponent's and with the position: if you're winning, don't let the clock lose it for you.",
+  "Good time management is a skill you can practise like tactics."
+ ],
+ "keyIdea": "Too fast misses the opponent's threats; too slow leaves no time when it matters. Match your speed to the position.",
+ "exam": [
+  {
+   "q": "What's the danger of playing too fast?",
+   "options": [
+    "Missing the opponent's threats",
+    "Running out of moves",
+    "Being too accurate",
+    "Nothing"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What's the danger of playing too slowly?",
+   "options": [
+    "No time left for the critical moments",
+    "Your pieces get tired",
+    "You can't castle",
+    "The game ends in a draw"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "When is it fine to play quickly?",
+   "options": [
+    "Forced moves, recaptures and known opening moves",
+    "Critical positions",
+    "When you're under attack",
+    "Always"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "When should you slow down?",
+   "options": [
+    "When the position changes character",
+    "Every third move",
+    "Only in the opening",
+    "Never"
+   ],
+   "answer": 0
+  }
+ ],
+ "basis": "chapters"
+}
