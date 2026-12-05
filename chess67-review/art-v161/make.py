@@ -1,0 +1,152 @@
+# Generates the v1.6.1 cartoon faces (Sev x4, Coach Ellis x4) and the logo as SVG.
+# python make.py  -> writes *.svg next to this file + preview.html
+import os
+D = os.path.dirname(os.path.abspath(__file__))
+INK = '#18181c'; Y = '#ffd23f'
+S = f'stroke="{INK}" stroke-linejoin="round" stroke-linecap="round"'
+
+def svg(body, vb=200):
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {vb} {vb}">{body}</svg>\n'
+
+def eyes(cx=(82, 118), cy=90, rx=9, ry=10, px=0, py=0, pr=5):
+    o = ''
+    for x in cx:
+        o += f'<ellipse cx="{x}" cy="{cy}" rx="{rx}" ry="{ry}" fill="#fff" {S} stroke-width="4"/>'
+        o += f'<circle cx="{x+px}" cy="{cy+py}" r="{pr}" fill="{INK}"/><circle cx="{x+px+1.8}" cy="{cy+py-2}" r="1.7" fill="#fff"/>'
+    return o
+
+def lids(cx=(82, 118), cy=90, top=88, skin='#f4c7a1'):
+    # half-closed upper lids, clipped to each eye
+    o = ''
+    for i, x in enumerate(cx):
+        o += (f'<clipPath id="e{i}"><ellipse cx="{x}" cy="{cy}" rx="9" ry="10"/></clipPath>'
+              f'<rect x="{x-10}" y="{cy-11}" width="20" height="{top-cy+11}" fill="{skin}" clip-path="url(#e{i})"/>'
+              f'<path d="M{x-9} {top} L{x+9} {top}" {S} stroke-width="4"/>'
+              f'<ellipse cx="{x}" cy="{cy}" rx="9" ry="10" fill="none" {S} stroke-width="4"/>')
+    return o
+
+def brow(x1, y1, x2, y2, col=INK, w=5):
+    return f'<path d="M{x1} {y1} Q{(x1+x2)/2} {min(y1,y2)-3} {x2} {y2}" fill="none" {S} stroke="{col}" stroke-width="{w}"/>'
+
+# ------------------------------------------------------------------ Sev
+SKIN = '#f4c7a1'; HOOD = '#8e939d'; HOOD2 = '#6f747e'; HAIR = '#3a2a22'
+def sev(mood):
+    o = ''
+    o += f'<path d="M22 200 C26 162 54 148 100 148 C146 148 174 162 178 200 Z" fill="{HOOD}" {S} stroke-width="5"/>'
+    o += f'<ellipse cx="100" cy="152" rx="24" ry="10" fill="{HOOD2}"/>'
+    o += f'<path d="M87 112 L87 150 Q100 158 113 150 L113 112 Z" fill="{SKIN}" {S} stroke-width="4.5"/>'
+    o += f'<path d="M60 152 C66 136 80 132 88 134 M140 152 C134 136 120 132 112 134" fill="none" {S} stroke-width="5"/>'
+    for x, dx in ((90, -2), (110, 2)):
+        o += f'<path d="M{x} 160 L{x+dx} 184" {S} stroke-width="3.5"/><rect x="{x+dx-3.5}" y="182" width="7" height="11" rx="3.5" fill="{Y}" {S} stroke-width="3"/>'
+    for x in (55, 145):
+        o += f'<circle cx="{x}" cy="92" r="11" fill="{SKIN}" {S} stroke-width="4.5"/>'
+    o += f'<ellipse cx="100" cy="84" rx="46" ry="48" fill="{SKIN}" {S} stroke-width="5"/>'
+    # hair: swept to the right, with a quiff
+    o += (f'<path d="M55 88 C48 50 72 30 104 31 C134 32 152 52 147 82 C141 70 131 62 118 59 '
+          f'C102 70 78 72 62 64 C58 72 56 80 55 88 Z" fill="{HAIR}" {S} stroke-width="5"/>')
+    o += f'<path d="M100 33 C112 18 138 20 146 34 C134 29 120 31 110 40 Z" fill="{HAIR}" {S} stroke-width="4.5"/>'
+    o += f'<path d="M100 96 C97 102 98 107 104 107" fill="none" {S} stroke-width="4"/>'
+    o += '<ellipse cx="70" cy="108" rx="8" ry="5" fill="#f08f7f" opacity=".45"/><ellipse cx="130" cy="108" rx="8" ry="5" fill="#f08f7f" opacity=".45"/>'
+    if mood == 'calm':
+        o += eyes() + brow(71, 76, 91, 74) + brow(109, 74, 129, 76)
+        o += f'<path d="M87 115 Q100 125 113 115" fill="none" {S} stroke-width="4.5"/>'
+    elif mood == 'thinking':
+        o += eyes(px=3, py=-4) + brow(71, 72, 91, 70) + brow(109, 75, 129, 76)
+        o += f'<path d="M92 118 Q101 116 109 118" fill="none" {S} stroke-width="4.5"/>'
+        # arm up, finger on chin
+        o += f'<path d="M118 200 L124 160 C126 148 146 148 148 160 L152 200 Z" fill="{HOOD}" {S} stroke-width="5"/>'
+        o += f'<rect x="104" y="124" width="12" height="26" rx="6" transform="rotate(-18 110 137)" fill="{SKIN}" {S} stroke-width="4.5"/>'
+        o += f'<ellipse cx="128" cy="148" rx="17" ry="14" fill="{SKIN}" {S} stroke-width="4.5"/>'
+        o += f'<path d="M116 146 Q124 150 132 146 M117 154 Q125 158 133 154" fill="none" {S} stroke-width="3"/>'
+    elif mood == 'smug':
+        o += eyes(py=2) + lids(top=89) + brow(71, 77, 91, 77) + brow(109, 70, 129, 68)
+        o += f'<path d="M89 117 Q103 121 115 110" fill="none" {S} stroke-width="4.5"/>'
+    elif mood == 'worried':
+        o += eyes(pr=4) + brow(71, 77, 91, 70) + brow(109, 70, 129, 77)
+        o += f'<path d="M87 119 Q93 113 100 119 Q107 125 113 119" fill="none" {S} stroke-width="4.5"/>'
+        o += f'<path d="M150 56 C144 66 144 72 150 72 C156 72 156 66 150 56 Z" fill="#8fd0ff" {S} stroke-width="3"/>'
+    return svg(o)
+
+# ------------------------------------------------------------------ Coach Ellis
+ESKIN = '#efbf98'; CARD = '#8b3442'; SHIRT = '#cfe3f5'; GREY = '#cfcfd6'; GREY2 = '#a9a9b2'
+def ellis(mood):
+    o = ''
+    o += f'<path d="M22 200 C26 162 54 148 100 148 C146 148 174 162 178 200 Z" fill="{CARD}" {S} stroke-width="5"/>'
+    o += f'<path d="M88 112 L88 150 L112 150 L112 112 Z" fill="{ESKIN}" {S} stroke-width="4.5"/>'
+    o += f'<path d="M78 147 L100 182 L122 147 Z" fill="{SHIRT}" {S} stroke-width="4.5"/>'
+    o += f'<path d="M84 146 L100 160 L92 166 Z M116 146 L100 160 L108 166 Z" fill="#fff" {S} stroke-width="3.5"/>'
+    o += f'<circle cx="100" cy="190" r="3.5" fill="{INK}"/>'
+    o += f'<path d="M137 170 L149 170 L147 161 L139 161 Z" fill="{Y}" {S} stroke-width="3"/>'
+    o += f'<path d="M132 170 L152 170" {S} stroke-width="3.5"/>'
+    for x in (57, 143):
+        o += f'<circle cx="{x}" cy="96" r="10" fill="{ESKIN}" {S} stroke-width="4.5"/>'
+    o += f'<ellipse cx="100" cy="86" rx="44" ry="47" fill="{ESKIN}" {S} stroke-width="5"/>'
+    o += f'<path d="M57 98 C48 72 56 54 72 50 C66 64 66 80 70 98 Z M143 98 C152 72 144 54 128 50 C134 64 134 80 130 98 Z" fill="{GREY}" {S} stroke-width="4.5"/>'
+    o += f'<path d="M86 43 Q100 36 114 43" fill="none" {S} stroke="{GREY2}" stroke-width="4"/>'
+    o += f'<path d="M86 60 Q100 56 114 60" fill="none" stroke="#d09872" stroke-width="3" stroke-linecap="round"/>'
+    o += '<ellipse cx="72" cy="112" rx="7" ry="4.5" fill="#e98374" opacity=".45"/><ellipse cx="128" cy="112" rx="7" ry="4.5" fill="#e98374" opacity=".45"/>'
+    o += f'<path d="M100 94 C95 104 97 111 106 110" fill="none" {S} stroke-width="4"/>'
+    if mood == 'pleased':
+        o += f'<path d="M76 92 Q82 85 88 92 M112 92 Q118 85 124 92" fill="none" {S} stroke-width="4"/>'
+        o += brow(70, 72, 92, 70, GREY2, 7) + brow(108, 70, 130, 72, GREY2, 7)
+        o += f'<path d="M88 124 Q100 136 112 124 Z" fill="#7b2a33" {S} stroke-width="4"/>'
+    elif mood == 'neutral':
+        o += f'<circle cx="82" cy="90" r="4.5" fill="{INK}"/><circle cx="118" cy="90" r="4.5" fill="{INK}"/>'
+        o += brow(70, 75, 92, 74, GREY2, 7) + brow(108, 74, 130, 75, GREY2, 7)
+        o += f'<path d="M93 127 L107 127" {S} stroke-width="4"/>'
+    elif mood == 'concerned':
+        o += f'<circle cx="82" cy="91" r="4.5" fill="{INK}"/><circle cx="118" cy="91" r="4.5" fill="{INK}"/>'
+        o += brow(70, 70, 92, 68, GREY2, 7) + f'<path d="M108 74 L130 79" {S} stroke="{GREY2}" stroke-width="7"/>'
+        o += f'<path d="M90 130 Q100 123 110 130" fill="none" {S} stroke-width="4"/>'
+    if mood != 'facepalm':
+        o += f'<path d="M85 121 C91 115 98 116 100 118 C102 116 109 115 115 121 C108 125 92 125 85 121 Z" fill="{GREY}" {S} stroke-width="3.5"/>'
+    # glasses
+    o += (f'<circle cx="82" cy="90" r="15" fill="#fff" fill-opacity=".18" {S} stroke-width="4.5"/>'
+          f'<circle cx="118" cy="90" r="15" fill="#fff" fill-opacity=".18" {S} stroke-width="4.5"/>'
+          f'<path d="M97 89 Q100 85 103 89 M67 88 L58 86 M133 88 L142 86" fill="none" {S} stroke-width="4"/>')
+    if mood == 'facepalm':
+        o += f'<path d="M85 121 C91 115 98 116 100 118 C102 116 109 115 115 121 C108 125 92 125 85 121 Z" fill="{GREY}" {S} stroke-width="3.5"/>'
+        o += f'<path d="M90 131 Q95 127 100 131 Q105 135 110 131" fill="none" {S} stroke-width="4"/>'
+        o += f'<path d="M30 200 L48 140 C52 128 70 128 72 140 L66 200 Z" fill="{CARD}" {S} stroke-width="5"/>'
+        o += (f'<path d="M52 128 C48 108 62 80 86 72 C102 66 122 70 126 80 C128 86 122 88 114 86 '
+              f'C120 90 118 96 110 95 C114 100 110 104 102 102 C92 104 78 112 72 132 Z" fill="{ESKIN}" {S} stroke-width="4.5"/>')
+        o += f'<path d="M100 84 L112 86 M96 94 L108 95" fill="none" {S} stroke-width="3"/>'
+    return svg(o)
+
+# ------------------------------------------------------------------ logo
+KN = ('M30 86 C31 70 39 63 46 57 C40 59 32 61 26 58 C19 55 18 47 23 42 '
+      'L39 26 L43 12 L53 22 C68 25 78 39 77 57 C77 68 73 77 71 86 Z')
+def knight(fill, stroke, eye):
+    return (f'<path d="{KN}" fill="{fill}" stroke="{stroke}" stroke-width="5" stroke-linejoin="round"/>'
+            f'<rect x="24" y="82" width="54" height="10" rx="5" fill="{fill}" stroke="{stroke}" stroke-width="5"/>'
+            f'<circle cx="43" cy="36" r="3.6" fill="{eye}"/>'
+            f'<path d="M55 36 C64 42 68 52 67 64" fill="none" stroke="{eye}" stroke-width="4" stroke-linecap="round"/>')
+SWIPE = f'<path d="M10 58 L86 46 Q92 45 91 52 L88 70 Q87 75 81 76 L8 84 Q2 85 3 79 L5 64 Q6 59 10 58 Z" fill="{Y}"/>'
+T67 = lambda c: f'<text x="95" y="96" text-anchor="end" font-family="Figtree" font-weight="800" font-size="30" letter-spacing="-1" fill="{c}" stroke="{"#ffffff" if c==INK else INK}" stroke-width="0" >67</text>'
+def logo(mode):
+    if mode == 'mark':  # transparent, for the top bar
+        return svg(SWIPE + knight('#ffffff', INK, INK), 100)
+    if mode == 'mark-dark':
+        return svg(SWIPE + knight(INK, '#f3f3f5', '#f3f3f5'), 100)
+    # app icon: yellow square, ink knight, white 67 chip
+    return svg(f'<rect width="100" height="100" fill="{Y}"/>'
+               f'<g transform="translate(4 12) scale(.74)">{knight("#ffffff", INK, INK)}</g>'
+               f'<text x="94" y="91" text-anchor="end" font-family="Figtree" font-weight="800" font-size="30" letter-spacing="-1.5" fill="{INK}">67</text>', 100)
+
+files = {}
+for m in ('calm', 'thinking', 'smug', 'worried'): files[f'sev_{m}.svg'] = sev(m)
+for m in ('pleased', 'neutral', 'concerned', 'facepalm'): files[f'ellis_{m}.svg'] = ellis(m)
+for m in ('mark', 'mark-dark', 'icon'): files[f'logo_{m}.svg'] = logo(m)
+for n, c in files.items():
+    open(os.path.join(D, n), 'w').write(c)
+
+FONT = '<style>@font-face{font-family:Figtree;font-weight:800;src:url(../../chess67/public/fonts/figtree-latin-800.woff2)}body{margin:0;font:600 14px Figtree,sans-serif;background:#fff}.r{display:flex;gap:18px;padding:18px 24px;align-items:center}.c{text-align:center}.c div{width:170px;height:170px;border-radius:50%;background:#f4f4f6;overflow:hidden}.d{background:#141418;color:#f3f3f5}.d .c div{background:#1d1d23}.s img{border-radius:22%}</style>'
+row = lambda pre, ms: '<div class="r">' + ''.join(f'<div class="c"><div>{files[f"{pre}_{m}.svg"]}</div>{m}</div>' for m in ms) + '</div>'
+html = ('<!doctype html><meta charset="utf-8">' + FONT + row('sev', ('calm', 'thinking', 'smug', 'worried')) + row('ellis', ('pleased', 'neutral', 'concerned', 'facepalm'))
+        + '<div class="r">' + ''.join(f'<div style="width:{w}px">{files["logo_icon.svg"].replace("<svg", "<svg style=border-radius:22%")}</div>' for w in (170, 64, 32, 16))
+        + f'<div style="width:120px">{files["logo_mark.svg"]}</div><div class="d" style="width:120px;padding:8px">{files["logo_mark-dark.svg"]}</div>'
+        + f'<div style="display:flex;align-items:center;gap:8px;font:800 22px Figtree"><div style="width:40px">{files["logo_mark.svg"]}</div>Chess 67</div></div>'
+        + '<div class="r d">' + ''.join(f'<div class="c"><div style="width:72px;height:72px">{files[f"sev_{m}.svg"]}</div></div>' for m in ('calm', 'thinking', 'smug', 'worried'))
+        + ''.join(f'<div class="c"><div style="width:72px;height:72px">{files[f"ellis_{m}.svg"]}</div></div>' for m in ('pleased', 'neutral', 'concerned', 'facepalm')) + '</div>')
+open(os.path.join(D, 'preview.html'), 'w').write(html)
+print('ok', len(files))
