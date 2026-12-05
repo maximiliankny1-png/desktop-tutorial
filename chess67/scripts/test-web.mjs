@@ -315,27 +315,23 @@ async function premoveQueue(page, dev) {
     (await page.evaluate(() => Number(document.querySelector(".board-outer").dataset.premoves))) === 0 && whites[1] === "d4",
     `${dev.name}: premove queue played one per reply (${moves.join(" ")})`,
   );
-  // clearing: queue two, then tap an empty square
+  // clearing: a fresh game, fixed position. Sev is held at 8 s, so after 1. e4 we queue two premoves and clear them
+  // before Sev can reply at all: no check or capture from Sev can change the position (e5 is empty, Black hasn't moved).
   await page.evaluate(() => (window.__c67botDelay = 8000));
-  const turnWhite = await page.evaluate(() => [...document.querySelectorAll(".moves .move")].length % 2 === 0);
-  if (turnWhite) {
-    // our move first (any legal quiet move: the a-pawn), then queue two premoves
-    await move(page, dev, "a2a3");
-    await page.waitForTimeout(250);
-  }
+  await go(page, "play", { key: "premoves-clear" });
+  await page.locator("button.btn.primary.big", { hasText: "Play" }).click();
+  await page.waitForSelector(".board-cg piece.white.pawn");
+  await page.waitForTimeout(400);
+  await move(page, dev, "e2e4");
+  await page.waitForTimeout(250);
   await move(page, dev, "h2h3");
   await page.waitForTimeout(150);
   await move(page, dev, "b1c3");
   await page.waitForTimeout(150);
   const before = await page.evaluate(() => Number(document.querySelector(".board-outer").dataset.premoves));
-  await tapSquare(page, dev, "e5"); // empty in this game? if not, use h5 / a5
+  await tapSquare(page, dev, "e5");
   await page.waitForTimeout(150);
-  let n = await page.evaluate(() => Number(document.querySelector(".board-outer").dataset.premoves));
-  if (n) {
-    await tapSquare(page, dev, "h5");
-    await page.waitForTimeout(150);
-    n = await page.evaluate(() => Number(document.querySelector(".board-outer").dataset.premoves));
-  }
+  const n = await page.evaluate(() => Number(document.querySelector(".board-outer").dataset.premoves));
   check(before === 2 && n === 0, `${dev.name}: tapping an empty square clears the premove queue (${before} -> ${n})`);
   await page.evaluate(() => (window.__c67botDelay = 0));
 }
