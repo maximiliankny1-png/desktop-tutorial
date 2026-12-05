@@ -32,7 +32,10 @@ Match them closely. Use /emil-design-eng for press states, motion and spacing. T
    - No gradients, glows or textures.
    - theme-color meta = bg of the current mode.
 
-2. FONT: Figtree (OFL), bundled locally as woff2 400/600/700/800 (no CDN). Remove Source Sans 3.
+2. FONT: Figtree (OFL), bundled locally as woff2 400/600/700/800 (no CDN).
+   - Figtree only covers Latin. Keep the Source Sans 3 cyrillic / greek / vietnamese woff2 files already in public/fonts as the fallback for those scripts: font-family "Figtree, 'Source Sans 3', system-ui", with unicode-range on each @font-face.
+   - Other scripts (ar, he, fa, hi, bn, th, zh, ja, ko) use the system font as now.
+   - Remove the Source Sans 3 latin / latin-ext files.
    - h1: 42/800, -1px letter-spacing (phone 34).
    - Card titles: 30/800 (phone 26).
    - Section titles: 20/800.
