@@ -36,6 +36,7 @@ def sev(mood):
     o += f'<path d="M22 200 C26 162 54 148 100 148 C146 148 174 162 178 200 Z" fill="{HOOD}" {S} stroke-width="5"/>'
     o += f'<clipPath id="sb"><path d="M22 200 C26 162 54 148 100 148 C146 148 174 162 178 200 Z"/></clipPath><g clip-path="url(#sb)"><path d="M128 150 C150 158 170 176 176 204 L132 204 C136 186 134 168 128 150 Z" fill="{HOOD2}" opacity=".55"/>'
     o += f'<path d="M50 200 C52 186 56 176 62 168 M150 200 C148 186 144 176 138 168" fill="none" {S} stroke-width="3" opacity=".5"/></g>'
+    o += f'<path d="M58 154 C64 134 82 129 100 129 C118 129 136 134 142 154 Z" fill="{HOOD2}"/>'
     o += f'<ellipse cx="100" cy="152" rx="24" ry="10" fill="{HOOD2}"/>'
     o += f'<path d="M87 112 L87 150 Q100 158 113 150 L113 112 Z" fill="{SKIN}" {S} stroke-width="4.5"/>'
     o += f'<path d="M89 120 Q100 130 111 120 L111 114 L89 114 Z" fill="#d9a27c"/>'
@@ -124,10 +125,12 @@ def ellis(mood):
     if mood == 'facepalm':
         o += f'<path d="M85 121 C91 115 98 116 100 118 C102 116 109 115 115 121 C108 125 92 125 85 121 Z" fill="{GREY}" {S} stroke-width="3.5"/>'
         o += f'<path d="M90 131 Q95 127 100 131 Q105 135 110 131" fill="none" {S} stroke-width="4"/>'
-        o += f'<path d="M30 200 L48 140 C52 128 70 128 72 140 L66 200 Z" fill="{CARD}" {S} stroke-width="5"/>'
-        o += (f'<path d="M52 128 C48 108 62 80 86 72 C102 66 122 70 126 80 C128 86 122 88 114 86 '
-              f'C120 90 118 96 110 95 C114 100 110 104 102 102 C92 104 78 112 72 132 Z" fill="{ESKIN}" {S} stroke-width="4.5"/>')
-        o += f'<path d="M100 84 L112 86 M96 94 L108 95" fill="none" {S} stroke-width="3"/>'
+        o += f'<path d="M34 200 L54 138 C58 128 74 130 74 142 L64 200 Z" fill="{CARD}" {S} stroke-width="5"/>'
+        o += f'<path d="M54 142 L58 130 C62 124 70 126 72 132 L70 142 Z" fill="{SHIRT}" {S} stroke-width="4"/>'
+        for bx, by, ln, rot in ((72, 92, 30, 38), (80, 86, 34, 32), (89, 84, 34, 28), (97, 86, 30, 26)):
+            o += f'<rect x="{bx-5}" y="{by-ln}" width="10" height="{ln+6}" rx="5" transform="rotate({rot} {bx} {by})" fill="{ESKIN}" {S} stroke-width="4"/>'
+        o += f'<path d="M62 132 C58 116 66 98 80 92 C92 88 104 92 106 102 C107 112 96 118 84 122 C76 125 70 130 68 136 Z" fill="{ESKIN}" {S} stroke-width="4.5"/>'
+        o += f'<path d="M82 104 Q90 100 96 104" fill="none" stroke="#d09872" stroke-width="3" stroke-linecap="round"/>'
     return svg(o)
 
 # ------------------------------------------------------------------ logo
