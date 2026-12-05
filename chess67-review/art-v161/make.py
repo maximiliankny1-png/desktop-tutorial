@@ -125,12 +125,16 @@ def ellis(mood):
     if mood == 'facepalm':
         o += f'<path d="M85 121 C91 115 98 116 100 118 C102 116 109 115 115 121 C108 125 92 125 85 121 Z" fill="{GREY}" {S} stroke-width="3.5"/>'
         o += f'<path d="M90 131 Q95 127 100 131 Q105 135 110 131" fill="none" {S} stroke-width="4"/>'
-        o += f'<path d="M34 200 L54 138 C58 128 74 130 74 142 L64 200 Z" fill="{CARD}" {S} stroke-width="5"/>'
-        o += f'<path d="M54 142 L58 130 C62 124 70 126 72 132 L70 142 Z" fill="{SHIRT}" {S} stroke-width="4"/>'
-        for bx, by, ln, rot in ((72, 92, 30, 38), (80, 86, 34, 32), (89, 84, 34, 28), (97, 86, 30, 26)):
-            o += f'<rect x="{bx-5}" y="{by-ln}" width="10" height="{ln+6}" rx="5" transform="rotate({rot} {bx} {by})" fill="{ESKIN}" {S} stroke-width="4"/>'
-        o += f'<path d="M62 132 C58 116 66 98 80 92 C92 88 104 92 106 102 C107 112 96 118 84 122 C76 125 70 130 68 136 Z" fill="{ESKIN}" {S} stroke-width="4.5"/>'
-        o += f'<path d="M82 104 Q90 100 96 104" fill="none" stroke="#d09872" stroke-width="3" stroke-linecap="round"/>'
+        # classic facepalm: forearm straight up, palm over the eyes, fingers up on the forehead
+        o += f'<path d="M68 110 L95 112 L88 200 L54 200 Z" fill="{CARD}" {S} stroke-width="5"/>'
+        o += f'<path d="M60 150 Q70 160 78 200" fill="none" stroke="#5e1f2b" stroke-width="3" stroke-linecap="round"/>'
+        o += ('<g transform="translate(82 80) rotate(8)">'
+              f'<rect x="-15" y="24" width="30" height="10" rx="3" fill="{SHIRT}" {S} stroke-width="4"/>'
+              f'<path d="M15 2 Q28 -2 29 -13 Q29 -19 23 -17 Q19 -8 13 -6" fill="{ESKIN}" {S} stroke-width="4.5"/>'
+              f'<path d="M-16 26 L-16 -18 Q-16 -27 -10.7 -27 Q-5.4 -27 -5.4 -21 Q-5.4 -30 0 -30 Q5.4 -30 5.4 -21 Q5.4 -27 10.7 -27 Q16 -27 16 -18 L16 26 Z" fill="{ESKIN}" {S} stroke-width="4.5"/>'
+              f'<path d="M-5.4 -21 L-5.4 -12 M5.4 -21 L5.4 -12" fill="none" {S} stroke-width="3"/>'
+              '<path d="M-8 6 Q0 10 8 6" fill="none" stroke="#d09872" stroke-width="3" stroke-linecap="round"/>'
+              '</g>')
     return svg(o)
 
 # ------------------------------------------------------------------ logo
