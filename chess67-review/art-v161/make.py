@@ -126,8 +126,8 @@ def ellis(mood):
         o += f'<path d="M85 121 C91 115 98 116 100 118 C102 116 109 115 115 121 C108 125 92 125 85 121 Z" fill="{GREY}" {S} stroke-width="3.5"/>'
         o += f'<path d="M90 131 Q95 127 100 131 Q105 135 110 131" fill="none" {S} stroke-width="4"/>'
         # classic facepalm: forearm straight up, palm over the eyes, fingers up on the forehead
-        o += f'<path d="M68 110 L95 112 L88 200 L54 200 Z" fill="{CARD}" {S} stroke-width="5"/>'
-        o += f'<path d="M60 150 Q70 160 78 200" fill="none" stroke="#5e1f2b" stroke-width="3" stroke-linecap="round"/>'
+        o += f'<path d="M62 107.5 L93.7 111.9 L82 200 L48 200 Z" fill="{CARD}" {S} stroke-width="5"/>'
+        o += f'<path d="M60 150 Q68 165 72 200" fill="none" stroke="#5e1f2b" stroke-width="3" stroke-linecap="round"/>'
         o += ('<g transform="translate(82 80) rotate(8)">'
               f'<rect x="-15" y="24" width="30" height="10" rx="3" fill="{SHIRT}" {S} stroke-width="4"/>'
               f'<path d="M15 2 Q28 -2 29 -13 Q29 -19 23 -17 Q19 -8 13 -6" fill="{ESKIN}" {S} stroke-width="4.5"/>'
