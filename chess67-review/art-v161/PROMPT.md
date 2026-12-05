@@ -17,7 +17,7 @@ Sync first. Chess 67 v1.7.0 (versionCode 13). Keep usage low, don't re-explore w
    - If chess.com is linked, use that rating as your in-game rating against bots. Let me pick which one (rapid default, blitz, bullet) in Settings; refresh it on open. Without chess.com, keep the current rating.
    - Add a "Recommended" button in the Elo picker: sets Sev to your rating + 50 (rounded to 25).
 
-5. MORE PIECE / ICON STYLES: add more piece sets to the picker (lichess's free sets with a clear licence, e.g. alpha, merida, california, cardinal, maestro, fresca, chessnut, tatiana...). Credit them in About.
+5. MORE CHESS PIECE STYLES: add more piece sets to the piece-set picker in Settings (lichess's free sets with a clear licence, e.g. alpha, merida, california, cardinal, maestro, fresca, chessnut, tatiana, governor, kosal, leipzig, pirouetti...). Each with a preview in the picker; the user's current choice stays. Credit them in About.
 
 6. COURSES (content pass)
    - Audit every course: weak or missing YouTube videos (swap in better ones: well-known channels, embeddable, still online, matching the lesson), lessons that are thin, gaps in the topics.
