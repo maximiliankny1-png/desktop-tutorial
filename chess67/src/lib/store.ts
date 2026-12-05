@@ -79,15 +79,15 @@ export const PIECE_SETS = [
   { id: "chess67", name: "Chess 67", credit: "original Chess 67 design" },
 ];
 
-/** v1.5 UI themes (everything around the board; the board itself never changes). The first is the default. */
-export const UI_THEMES = [
-  { id: "oxford", name: tx("Oxford Blue"), dark: false, nav: "#fcfcfd", bg: "#fcfcfd", surface: "#ffffff", text: "#14171c", accent: "#002147" },
-  { id: "reading", name: tx("Reading Room"), dark: false, nav: "#2f5d46", bg: "#f4f6f3", surface: "#ffffff", text: "#1d211f", accent: "#2f5d46" },
-  { id: "chapel", name: tx("Chapel"), dark: true, nav: "#1a2130", bg: "#1a2130", surface: "#222b3c", text: "#e8e6df", accent: "#e3b456" },
-  { id: "exam", name: tx("Exam Schools"), dark: false, nav: "#fdfdfb", bg: "#fdfdfb", surface: "#fdfdfb", text: "#191b20", accent: "#1f3354" },
-  { id: "club", name: tx("Club Room"), dark: false, nav: "#1f3d2e", bg: "#fafaf8", surface: "#ffffff", text: "#1c1f1d", accent: "#1f3d2e" },
-] as const;
-export type UiTheme = (typeof UI_THEMES)[number]["id"];
+/** v1.6: one design in light and dark; "auto" follows the device (the default) */
+export type Appearance = "light" | "dark" | "auto";
+export const APPEARANCES: { id: Appearance; name: string }[] = [
+  { id: "light", name: tx("Light") },
+  { id: "dark", name: tx("Dark") },
+  { id: "auto", name: tx("Match device") },
+];
+/** page ground per mode (theme-color meta, Android bars) */
+export const APPEARANCE_BG = { light: "#ffffff", dark: "#141418" } as const;
 
 export interface Settings {
   boardTheme: string;
@@ -112,9 +112,13 @@ export interface Settings {
   botSpeed: "instant" | "fast" | "normal" | "realistic";
   /** pre-v1.5 light/dark switch, no longer used (kept so old backups import cleanly) */
   appTheme: "dark" | "light";
-  /** v1.5 theme; with themeMatchDevice on, Oxford Blue in light mode and Chapel in dark mode */
-  uiTheme: UiTheme;
-  themeMatchDevice: boolean;
+  /** v1.6: Light / Dark / Match device */
+  appearance: Appearance;
+  /** v1.5 themes, gone in v1.6 (kept so old backups import and migrate cleanly) */
+  uiTheme?: string;
+  themeMatchDevice?: boolean;
+  /** set once the v1.6 migration has run (v1.5 theme -> appearance) */
+  uiMigrated16?: boolean;
   /** website on phones: "ask" before the first review, "full" = download Stockfish 19 (99 MB), "lite" = the small built-in net */
   phoneEngine: "ask" | "full" | "lite";
   /** interface language: "auto" (match the device) or a locale code (src/locales/) */
@@ -151,8 +155,7 @@ export const settingsStore = createStore<Settings>("settings", {
   lichessUser: "",
   botSpeed: "normal",
   appTheme: "light",
-  uiTheme: "oxford",
-  themeMatchDevice: true,
+  appearance: "auto",
   phoneEngine: "ask",
   language: "auto",
   music: true,
@@ -160,8 +163,14 @@ export const settingsStore = createStore<Settings>("settings", {
   puzzlePremoves: false,
 });
 
-// v1.5: everyone gets Oxford Blue (following the device's dark mode) once; their own pick sticks after that
-if (!settingsStore.get().uiMigrated15) settingsStore.set({ uiTheme: "oxford", themeMatchDevice: true, uiMigrated15: true });
+// v1.6: the five v1.5 themes are gone. Match device stays Match device; a picked dark theme (Chapel) becomes Dark,
+// any other picked theme Light. Runs once; the user's own pick sticks after that.
+if (!settingsStore.get().uiMigrated16)
+  settingsStore.set((st) => ({
+    appearance: st.themeMatchDevice !== false ? "auto" : st.uiTheme === "chapel" ? "dark" : "light",
+    uiMigrated16: true,
+  }));
+if (!["light", "dark", "auto"].includes(settingsStore.get().appearance)) settingsStore.set({ appearance: "auto" });
 // v1.4: the vinyl board is the new default; boards left on the old default move over once
 if (!settingsStore.get().boardMigrated14)
   settingsStore.set((st) => ({ boardTheme: st.boardTheme === "green" ? "vinyl" : st.boardTheme, boardMigrated14: true }));

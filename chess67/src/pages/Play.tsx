@@ -695,7 +695,9 @@ export default function Play({ params }: { params?: NavState["params"] }) {
               </span>
               <ArtClock size={40} />
             </span>
-            <h2 className="grow">{t("Play Sev")}</h2>
+            <h2 className="grow">
+              <span className="mark">{t("Play Sev")}</span>
+            </h2>
             <span className="pill" title={t("Your rating from rated games against Sev")}>{t("My Elo {n}", { n: prefs.rating ?? 1000 })}</span>
           </div>
           <div className="muted small">

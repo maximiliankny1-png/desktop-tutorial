@@ -14,6 +14,10 @@
 // (right-to-left, board and moves stay left-to-right), Sev's faces (four moods, 150 ms crossfade, never on the board),
 // Coach Ellis's speech bubble in Game Review (desktop: right panel above the moves; phone: under the move bar), and the
 // full-NNUE Stockfish 19 used for reviews on the web, also offline after the first download.
+// v1.6 "Today's three": one design in light + dark (Settings > Appearance), chess-piece navigation (desktop: a floating
+// dock, shrunk on board pages; phone: a six-piece tab bar reaching the bottom edge), section tabs, every page in light and
+// dark with the overlap check, contrast >= 4.5:1 for text, muted text and buttons in both modes, the marker heading
+// (one per screen, ink text on yellow), and Review's move bar visible under the board without scrolling.
 // Screenshots: scripts/../web-test-shots/ (or TEST_SHOTS=dir).
 import { preview } from "vite";
 import { chromium, webkit, devices } from "playwright-core";
@@ -41,9 +45,9 @@ const check = (ok, msg) => {
   if (!ok) failed++;
 };
 
-const THEMES = ["oxford", "reading", "chapel", "exam", "club"];
+const THEMES = ["light", "dark"];
 const LANGS = (process.env.TEST_LANGS ?? "de,fi,ar").split(",").filter(Boolean);
-const PAGES = ["home", "courses", "puzzles", "play", "learn", "coords", "analysis", "editor", "import", "library", "achievements", "settings"];
+const PAGES = ["home", "courses", "puzzles", "play", "learn", "coords", "analysis", "editor", "import", "library", "achievements", "settings", "more"];
 const LEGAL = '[White "Legal"]\n[Black "Saint Brie"]\n[Result "1-0"]\n\n1. e4 e5 2. Nf3 d6 3. Bc4 Bg4 4. Nc3 g6 5. Nxe5 Bxd1 6. Bxf7+ Ke7 7. Nd5# 1-0';
 const IPHONE_INSETS = { top: 47, bottom: 34, left: 0, right: 0 };
 
@@ -61,7 +65,7 @@ async function newContext(browser, dev, theme, { hintSeen = true, lang = "en" } 
       if (sessionStorage.getItem("c67test")) return; // only seed on the first load of this tab
       sessionStorage.setItem("c67test", "1");
       const s = JSON.parse(localStorage.getItem("c67:settings") || "{}");
-      Object.assign(s, { uiTheme: theme, themeMatchDevice: false, uiMigrated15: true, language: lang, botSpeed: "instant", reviewDepth: 8, phoneEngine: "full" });
+      Object.assign(s, { appearance: theme, uiMigrated16: true, language: lang, botSpeed: "instant", reviewDepth: 8, phoneEngine: "full" });
       localStorage.setItem("c67:settings", JSON.stringify(s));
       const p = JSON.parse(localStorage.getItem("c67:play") || "{}");
       Object.assign(p, { color: "w", time: "none", elo: 1100 });
@@ -105,8 +109,10 @@ async function layoutIssues(page) {
   return page.evaluate(async () => {
     const issues = [];
     const main = document.querySelector(".main");
-    const nav = document.querySelector(".bottom-nav");
-    const navTop = nav && getComputedStyle(nav).display !== "none" ? nav.getBoundingClientRect().top : Infinity;
+    const nav = document.querySelector(".tabbar, .dock");
+    const navR = nav && getComputedStyle(nav).display !== "none" ? nav.getBoundingClientRect() : null;
+    const navTop = navR ? navR.top : Infinity;
+    const underNav = (r) => !!navR && r.bottom > navR.top + 1 && r.right > navR.left + 1 && r.left < navR.right - 1;
     const topInset = parseFloat(getComputedStyle(document.body, "::before").height) || 0;
     const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     const visible = (el) => {
@@ -144,7 +150,7 @@ async function layoutIssues(page) {
     await frame();
     for (const el of main.querySelectorAll(sel)) {
       const r = visible(el);
-      if (r && r.bottom > navTop + 1 && r.top < innerHeight && !clipped(el, r)) issues.push(`under tab bar: ${name(el)} (bottom ${Math.round(r.bottom)} > ${Math.round(navTop)})`);
+      if (r && underNav(r) && r.top < innerHeight && !clipped(el, r)) issues.push(`under tab bar: ${name(el)} (bottom ${Math.round(r.bottom)} > ${Math.round(navTop)})`);
       if (r && r.bottom > innerHeight + 1 && main.scrollHeight - main.clientHeight - main.scrollTop < 2 && !clipped(el, r) && navTop === Infinity && getComputedStyle(main).overflowY !== "visible")
         issues.push(`cut off at the bottom: ${name(el)}`);
     }
@@ -175,7 +181,7 @@ async function squareXY(page, sq) {
   // phones: bring the whole board above the tab bar first, like a person would scroll to it
   await board.evaluate((el) => {
     const r = el.getBoundingClientRect();
-    const nav = document.querySelector(".bottom-nav");
+    const nav = document.querySelector(".tabbar");
     const bottom = nav && getComputedStyle(nav).display !== "none" ? nav.getBoundingClientRect().top : innerHeight;
     const top = parseFloat(getComputedStyle(document.body, "::before").height) || 0;
     if (r.top < top || r.bottom > bottom) {
@@ -232,7 +238,7 @@ async function focusMode(page, dev) {
     const b = document.querySelector(".focus-layer cg-board").getBoundingClientRect();
     const stack = document.querySelector(".focus-stack").getBoundingClientRect();
     // what's on top in the middle of where the side panel / tab bar would be: must be the focus layer
-    const covered = [document.querySelector(".side-panel"), document.querySelector(".bottom-nav"), document.querySelector(".sidebar")]
+    const covered = [document.querySelector(".side-panel"), document.querySelector(".tabbar")]
       .filter((e) => e && getComputedStyle(e).display !== "none")
       .every((e) => {
         const r = e.getBoundingClientRect();
@@ -342,7 +348,7 @@ async function reviewNav(page, dev) {
     const el = document.querySelector(".review-nav");
     if (!el) return null;
     const r = el.getBoundingClientRect();
-    const bar = document.querySelector(".bottom-nav");
+    const bar = document.querySelector(".tabbar");
     const limit = bar && getComputedStyle(bar).display !== "none" ? bar.getBoundingClientRect().top : innerHeight;
     const board = document.querySelector(".board-cg").getBoundingClientRect();
     return { top: r.top, bottom: r.bottom, limit, boardBottom: board.bottom };
@@ -384,7 +390,7 @@ async function musicOnlyHome(page, dev) {
   await go(page, "home");
   await page.waitForTimeout(300);
   // a tap on a plain heading (the next-lesson card itself would open Courses, which rightly stops the music)
-  await page.locator(".home-hello h1").first().click();
+  await page.locator(".home3 h1").first().click();
   const playing = await page.waitForFunction(() => window.__c67.musicState().playing && window.__c67.musicState().gain > 0.01, null, { timeout: 20000 }).then(() => true, () => false);
   const st = await page.evaluate(() => window.__c67.musicState());
   check(playing, `${dev.name}: music plays on Home after a tap (${st.track}, gain ${st.gain.toFixed(2)})`);
@@ -434,8 +440,19 @@ async function contrast(page) {
       "text/surface": ratio(v("--text"), v("--surface")),
       "muted/bg": ratio(v("--muted"), v("--bg")),
       "muted/surface": ratio(v("--muted"), v("--surface")),
+      "muted/surface-1": ratio(v("--muted"), v("--s1")),
+      "ink-2/surface-1": ratio(v("--ink-2"), v("--s1")),
+      "ink/highlight": ratio(v("--hi-ink"), v("--hi")),
       "accent-ink/accent": ratio(v("--accent-ink"), v("--accent")),
     };
+    // the marker: its text is always #18181c on the yellow, in dark mode too
+    const mark = document.querySelector(".mark");
+    if (mark) out["marker text"] = ratio(getComputedStyle(mark).color, v("--hi"));
+    const tab = document.querySelector(".dock button.on, .tabbar button.on");
+    if (tab) {
+      const cs = getComputedStyle(tab);
+      out["active nav piece"] = ratio(cs.color, cs.backgroundColor);
+    }
     const btn = document.querySelector(".btn.primary");
     if (btn) {
       const cs = getComputedStyle(btn);
@@ -477,7 +494,7 @@ async function coachBubble(page, dev) {
     const r = el.getBoundingClientRect();
     const b = document.querySelector(".board-cg").getBoundingClientRect();
     const overBoard = r.left < b.right - 2 && r.right > b.left + 2 && r.top < b.bottom - 2 && r.bottom > b.top + 2;
-    const panel = el.closest(".side-panel, .board-aside");
+    const panel = el.closest(".side-panel");
     const moves = document.querySelector(".side-panel .moves, .side-panel .move-tree, .side-panel .tree");
     const nav = document.querySelector(".review-nav");
     return {
@@ -503,7 +520,7 @@ async function coachBubble(page, dev) {
 /** v1.5 languages: German, Finnish and Arabic (right to left) on Home, Play, Puzzles, Review and Settings */
 async function languages(browser, dev) {
   for (const lang of LANGS) {
-    const ctx = await newContext(browser, dev, "oxford", { lang });
+    const ctx = await newContext(browser, dev, "light", { lang });
     const page = await ctx.newPage();
     const errors = [];
     page.on("pageerror", (e) => !/ResizeObserver loop/.test(e.message) && errors.push(e.message));
@@ -519,7 +536,7 @@ async function languages(browser, dev) {
       check(issues.length === 0, `${dev.name} ${lang} ${p}: layout${issues.length ? " -> " + issues.join("; ") : ""}`);
     }
     // translated, not English: the Settings heading and the nav labels
-    const words = await page.evaluate(() => ({ h1: document.querySelector("h1")?.textContent?.trim(), nav: [...document.querySelectorAll(".sidebar .nav-item, .bottom-nav button, .bottom-nav a")].map((e) => e.textContent.trim()).filter(Boolean).slice(0, 5) }));
+    const words = await page.evaluate(() => ({ h1: document.querySelector("h1")?.textContent?.trim(), nav: [...document.querySelectorAll(".dock button, .tabbar button")].map((e) => e.textContent.trim()).filter(Boolean).slice(0, 5) }));
     check(words.h1 && words.h1 !== "Settings" && !words.nav.includes("Play"), `${dev.name} ${lang}: interface translated (${words.h1}; ${words.nav.join(", ")})`);
     // the board, moves and notation stay left to right
     await go(page, "analysis", { pgn: LEGAL });
@@ -547,8 +564,11 @@ async function runDevice(dev) {
     const errors = [];
     page.on("pageerror", (e) => !/ResizeObserver loop/.test(e.message) && errors.push(e.message));
     await open(page, dev);
-    const ui = await page.evaluate(() => document.documentElement.dataset.ui);
-    check(ui === theme, `${dev.name} ${theme}: theme applied (data-ui ${ui})`);
+    const ui = await page.evaluate(() => ({ mode: document.documentElement.dataset.theme, meta: document.querySelector('meta[name="theme-color"]').content, bg: getComputedStyle(document.body).backgroundColor, font: getComputedStyle(document.body).fontFamily }));
+    check(ui.mode === theme && ui.meta === (theme === "dark" ? "#141418" : "#ffffff") && /Figtree/.test(ui.font), `${dev.name} ${theme}: mode applied (data-theme ${ui.mode}, theme-color ${ui.meta}, body ${ui.bg}, font ${ui.font.split(",")[0]})`);
+    // one marker heading per screen
+    const marks = await page.evaluate(() => [...document.querySelectorAll(".mark")].filter((m) => m.getBoundingClientRect().width > 0).length);
+    check(marks === 1, `${dev.name} ${theme}: one marker on Home (${marks})`);
     if (dev.name === "desktop") {
       await go(page, "settings");
       await page.waitForTimeout(500);
@@ -556,15 +576,15 @@ async function runDevice(dev) {
       const low = Object.entries(cr).filter(([, v]) => v < 4.5);
       check(low.length === 0, `${theme}: contrast >= 4.5 (${Object.entries(cr).map(([k, v]) => `${k} ${v.toFixed(2)}`).join(", ")})`);
     }
-    // v1.5.1: the phone tab bar reaches the very bottom edge, and its icons show in every theme
+    // the phone tab bar reaches the very bottom edge, and its six piece icons show in both modes
     if (dev.name !== "desktop") {
       await go(page, "home");
       await page.waitForTimeout(400);
       const tb = await page.evaluate(() => {
-        const nav = document.querySelector(".bottom-nav");
+        const nav = document.querySelector(".tabbar");
         if (!nav) return null;
         const r = nav.getBoundingClientRect();
-        const icons = [...nav.querySelectorAll("button svg")].filter((s) => {
+        const icons = [...nav.querySelectorAll("button img")].filter((s) => {
           const b = s.getBoundingClientRect();
           return getComputedStyle(s).display !== "none" && b.width > 0 && b.height > 0;
         }).length;
@@ -576,15 +596,26 @@ async function runDevice(dev) {
         !!tb && Math.abs(tb.bottom - tb.vh) < 1 && tb.same,
         `${dev.name} ${theme}: tab bar reaches the bottom edge in its own colour${tb ? ` (bottom ${tb.bottom}/${tb.vh}, bar ${tb.navBg}, below ${tb.htmlBg})` : " (missing)"}`,
       );
-      check(!!tb && tb.icons === tb.buttons && tb.icons > 0, `${dev.name} ${theme}: tab icons visible (${tb?.icons}/${tb?.buttons})`);
+      check(!!tb && tb.icons === 6 && tb.buttons === 6, `${dev.name} ${theme}: six piece tabs visible (${tb?.icons}/${tb?.buttons})`);
     } else {
-      const n = await page.evaluate(() => [...document.querySelectorAll(".sidebar .nav-item svg")].filter((s) => s.getBoundingClientRect().width > 0).length);
-      check(n >= 5, `${theme}: sidebar icons visible (${n})`);
+      // the dock: six pieces, centred at the bottom, no sidebar; shrunk (0.82) on board pages
+      const dock = async () =>
+        page.evaluate(() => {
+          const d = document.querySelector(".dock");
+          if (!d) return null;
+          const r = d.getBoundingClientRect();
+          return { n: d.querySelectorAll("button img").length, centre: Math.round(r.left + r.width / 2 - innerWidth / 2), w: Math.round(r.width), sidebar: !!document.querySelector(".sidebar") };
+        });
+      const d1 = await dock();
+      await go(page, "play");
+      await page.waitForTimeout(600);
+      const d2 = await dock();
+      check(!!d1 && d1.n === 6 && Math.abs(d1.centre) <= 1 && !d1.sidebar && !!d2 && d2.w < d1.w * 0.9, `${theme}: dock of six pieces, centred, smaller on board pages (${d1?.w} -> ${d2?.w}px)`);
     }
     for (const p of PAGES) {
       await go(page, p);
       await page.waitForTimeout(p === "home" || p === "courses" || p === "puzzles" ? 1500 : 800);
-      if ((theme === "oxford" || theme === "chapel") && ["home", "courses", "puzzles", "play"].includes(p))
+      if (["home", "courses", "puzzles", "play"].includes(p))
         await page.screenshot({ path: join(shots, `${dev.name}-${theme}-${p}.png`) });
       const issues = await layoutIssues(page);
       check(issues.length === 0, `${dev.name} ${theme} ${p}: layout${issues.length ? " -> " + issues.join("; ") : ""}`);
@@ -596,8 +627,8 @@ async function runDevice(dev) {
   // ---- interface languages
   await languages(browser, dev);
 
-  // ---- features (Oxford Blue)
-  const ctx = await newContext(browser, dev, "oxford");
+  // ---- features (light)
+  const ctx = await newContext(browser, dev, "light");
   const page = await ctx.newPage();
   const errors = [];
   page.on("pageerror", (e) => !/ResizeObserver loop/.test(e.message) && errors.push(e.message));
@@ -629,12 +660,12 @@ async function runDevice(dev) {
     .catch((e) => ({ error: e.message.split("\n")[0] }));
   check(!rv.error && rv.w > 0, `${dev.name}: Game Review finished (${rv.error ?? `accuracy W ${rv.w?.toFixed(1)} / B ${rv.b?.toFixed(1)}`})`);
   await page.waitForTimeout(800);
-  await page.screenshot({ path: join(shots, `${dev.name}-oxford-review.png`) });
-  // the same review in Chapel (the themes are pure CSS on data-ui)
-  await page.evaluate(() => Object.assign(document.documentElement.dataset, { ui: "chapel", theme: "dark" }));
+  await page.screenshot({ path: join(shots, `${dev.name}-light-review.png`) });
+  // the same review in dark mode (pure CSS on data-theme)
+  await page.evaluate(() => (document.documentElement.dataset.theme = "dark"));
   await page.waitForTimeout(200);
-  await page.screenshot({ path: join(shots, `${dev.name}-chapel-review.png`) });
-  await page.evaluate(() => Object.assign(document.documentElement.dataset, { ui: "oxford", theme: "light" }));
+  await page.screenshot({ path: join(shots, `${dev.name}-dark-review.png`) });
+  await page.evaluate(() => (document.documentElement.dataset.theme = "light"));
   const eng = await page.evaluate(() => window.__c67.engineState());
   check(eng.use.full + eng.use.native >= 1 && (eng.use.native > 0 || eng.download.done), `${dev.name}: Game Review used Stockfish 19 with the full network (full ${eng.use.full}, native ${eng.use.native}, lite ${eng.use.lite}, ${(eng.download.total / 1e6).toFixed(0)} MB)`);
   await coachBubble(page, dev);
@@ -775,7 +806,7 @@ async function runDevice(dev) {
 
   // iPhone: the "Add to Home Screen" hint shows once in Safari, then never again
   if (dev.name === "iphone14") {
-    const c2 = await newContext(browser, { ...dev, opts: devices["iPhone 14"] }, "oxford", { hintSeen: false });
+    const c2 = await newContext(browser, { ...dev, opts: devices["iPhone 14"] }, "light", { hintSeen: false });
     const p2 = await c2.newPage();
     await p2.goto(base + "/", { waitUntil: "load" });
     const shown = await p2.waitForSelector(".install-hint", { timeout: 8000 }).then(() => true, () => false);

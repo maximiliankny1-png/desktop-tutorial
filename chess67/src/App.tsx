@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useIsMobile } from "./lib/mobile.ts";
-import { Icon } from "./components/icons.tsx";
-import { navigate, useNav, type Page } from "./lib/nav.ts";
+import { navigate, useNav, type NavState, type Page } from "./lib/nav.ts";
 import Home from "./pages/Home.tsx";
 import Play from "./pages/Play.tsx";
 import Puzzles from "./pages/Puzzles.tsx";
@@ -14,65 +13,123 @@ import Editor from "./pages/Editor.tsx";
 import Courses from "./pages/Courses.tsx";
 import Coords from "./pages/Coords.tsx";
 import Achievements from "./pages/Achievements.tsx";
+import More from "./pages/More.tsx";
 import { loadOpenings } from "./lib/openings.ts";
 import { subscribeToast } from "./lib/toast.ts";
-import { ArtMedal } from "./components/art/index.tsx";
-import { subscribeXp } from "./lib/progress.ts";
-import { APP_VERSION } from "./lib/platform.ts";
+import { ArtMedal, CountUp } from "./components/art/index.tsx";
+import { activityStreak, progressStore, subscribeXp } from "./lib/progress.ts";
 import InstallHint from "./components/InstallHint.tsx";
-import { playStore } from "./lib/store.ts";
-import { dailyStreak } from "./lib/progress.ts";
-import { t } from "./lib/i18n.ts";
+import { gamesStore, settingsStore } from "./lib/store.ts";
+import { useFocusMode } from "./lib/focus.ts";
+import { useTopChip } from "./lib/topbar.ts";
+import { currentLanguage, t } from "./lib/i18n.ts";
 
-export interface NavEntry {
-  page: Page;
-  label: string;
-  icon: () => JSX.Element;
-  /** section accent colour (CSS var) */
-  sec: string;
+/* ------------------------------------------------------------------ v1.6 navigation = chess pieces
+   Home king, Learn pawn, Puzzles knight, Play queen, Review bishop, More rook. Always the cburnett set
+   (whatever piece set the board uses), inverted in dark mode by CSS. */
+export type Section = "home" | "learn" | "puzzles" | "play" | "review" | "more";
+export const SECTIONS: { id: Section; label: string; piece: string; page: Page }[] = [
+  { id: "home", label: t("Home"), piece: "wK", page: "home" },
+  { id: "learn", label: t("Learn"), piece: "wP", page: "courses" },
+  { id: "puzzles", label: t("Puzzles"), piece: "wN", page: "puzzles" },
+  { id: "play", label: t("Play"), piece: "wQ", page: "play" },
+  { id: "review", label: t("Review"), piece: "wB", page: "analysis" },
+  { id: "more", label: t("More"), piece: "wR", page: "more" },
+];
+export function sectionOf(page: Page): Section {
+  if (page === "courses" || page === "learn") return "learn";
+  if (page === "analysis" || page === "library" || page === "import") return "review";
+  if (page === "achievements" || page === "editor" || page === "coords" || page === "settings" || page === "more") return "more";
+  return page as Section;
+}
+export const isReviewOpen = (n: NavState) => n.page === "analysis" && !!(n.params?.gameId || n.params?.pgn || n.params?.review);
+/** Review opens the last game you played or imported, else My games */
+export function openReview() {
+  const g = gamesStore.get().games[0];
+  if (g) navigate("analysis", { gameId: g.id });
+  else navigate("library");
+}
+/** the tabs at the top of a section (desktop: in the top bar; phone: above the page) */
+function sectionTabs(sec: Section, nav: NavState): { label: string; on: boolean; go: () => void }[] | null {
+  if (sec === "learn")
+    return [
+      { label: t("Courses"), on: nav.page === "courses", go: () => navigate("courses") },
+      { label: t("Openings"), on: nav.page === "learn", go: () => navigate("learn") },
+    ];
+  if (sec === "review")
+    return [
+      { label: t("Game review"), on: isReviewOpen(nav), go: openReview },
+      { label: t("Analysis"), on: nav.page === "analysis" && !isReviewOpen(nav), go: () => navigate("analysis", {}) },
+      { label: t("My games"), on: nav.page === "library", go: () => navigate("library") },
+      { label: t("Import"), on: nav.page === "import", go: () => navigate("import") },
+    ];
+  if (sec === "more")
+    return [
+      { label: t("Achievements"), on: nav.page === "achievements", go: () => navigate("achievements") },
+      { label: t("Board editor"), on: nav.page === "editor", go: () => navigate("editor") },
+      { label: t("Coordinates"), on: nav.page === "coords", go: () => navigate("coords") },
+      { label: t("Settings"), on: nav.page === "settings" && nav.params?.section !== "about", go: () => navigate("settings") },
+      { label: t("About"), on: nav.page === "settings" && nav.params?.section === "about", go: () => navigate("settings", { section: "about" }) },
+    ];
+  return null;
 }
 
-export const NAV: NavEntry[] = [
-  { page: "home", label: t("Home"), icon: Icon.home, sec: "var(--c-home)" },
-  { page: "courses", label: t("Courses"), icon: Icon.book, sec: "var(--c-courses)" },
-  { page: "puzzles", label: t("Puzzles"), icon: Icon.puzzle, sec: "var(--c-puzzles)" },
-  { page: "play", label: t("Play Sev"), icon: Icon.play, sec: "var(--c-play)" },
-  { page: "learn", label: t("Openings"), icon: Icon.target, sec: "var(--c-openings)" },
-  { page: "coords", label: t("Board vision"), icon: Icon.grid, sec: "var(--c-import)" },
-  { page: "analysis", label: t("Game review"), icon: Icon.analysis, sec: "var(--c-analysis)" },
-  { page: "import", label: t("Import games"), icon: Icon.import, sec: "var(--c-import)" },
-  { page: "library", label: t("My games"), icon: Icon.library, sec: "var(--c-library)" },
-  { page: "achievements", label: t("Achievements"), icon: Icon.trophy, sec: "var(--c-courses)" },
-  { page: "settings", label: t("Settings"), icon: Icon.settings, sec: "var(--c-settings)" },
-];
+export const PIECE_SRC = (p: string) => `/pieces/cburnett/${p}.svg`;
 
-const TABS: Page[] = ["home", "play", "courses", "puzzles", "analysis"];
-const MORE: Page[] = ["learn", "coords", "import", "library", "achievements", "settings"];
-/** desktop sidebar: these first, the rest behind "More" */
-const SIDE: Page[] = ["home", "play", "courses", "puzzles", "learn", "analysis"];
-const SIDE_MORE: Page[] = ["coords", "import", "library", "achievements", "settings"];
-const TAB_LABEL: Partial<Record<Page, string>> = { home: t("Home"), play: t("Play"), courses: t("Learn"), puzzles: t("Puzzles"), analysis: t("Review") };
-
-/** Chapel's small rose window beside the app name */
-function Rose() {
+export function Flame() {
   return (
-    <svg className="rose" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
-      <circle cx="12" cy="12" r="10" />
-      <circle cx="12" cy="12" r="3" />
-      {[0, 45, 90, 135].map((a) => (
-        <path key={a} d="M12 2v20" transform={`rotate(${a} 12 12)`} />
-      ))}
+    <svg className="flame" viewBox="0 0 24 24" aria-hidden>
+      <path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="#f08a24" />
     </svg>
+  );
+}
+
+/** the user's avatar: a yellow circle with their initial */
+export function MeAvatar(props: { size?: number }) {
+  const s = settingsStore.get();
+  const name = (s.chessComUser || s.lichessUser || t("You")).trim();
+  return (
+    <span className="me-avatar" style={{ width: props.size ?? 36, height: props.size ?? 36, fontSize: Math.round((props.size ?? 36) * 0.44) }} aria-hidden>
+      {name.slice(0, 1).toUpperCase()}
+    </span>
+  );
+}
+
+function NavPieces(props: { cls: string; active: Section }) {
+  // the newly active piece hops once when you switch section (not on the first paint)
+  const prev = useRef<Section | null>(null);
+  const hop = prev.current !== null && prev.current !== props.active;
+  useEffect(() => {
+    prev.current = props.active;
+  }, [props.active]);
+  return (
+    <nav className={props.cls} aria-label="Chess 67">
+      {SECTIONS.map((s) => {
+        const on = s.id === props.active;
+        return (
+          <button
+            key={s.id}
+            className={on ? "on" : ""}
+            aria-current={on ? "page" : undefined}
+            onClick={() => (s.id === "review" ? openReview() : navigate(s.page))}
+          >
+            <img key={on && hop ? "hop" : "still"} className={on && hop ? "hop" : ""} src={PIECE_SRC(s.piece)} alt="" draggable={false} />
+            <span>{s.label}</span>
+          </button>
+        );
+      })}
+    </nav>
   );
 }
 
 export default function App() {
   const nav = useNav();
   const mobile = useIsMobile();
+  const focus = useFocusMode();
+  const topChip = useTopChip();
+  const prog = progressStore.use();
+  settingsStore.use();
   const [toast, setToast] = useState<{ msg: string; kind?: "achievement"; n: number } | null>(null);
-  const [more, setMore] = useState(false);
-  const [sideMore, setSideMore] = useState(false);
-  const play = playStore.use();
 
   useEffect(() => {
     void loadOpenings();
@@ -90,8 +147,6 @@ export default function App() {
       b();
     };
   }, []);
-
-  useEffect(() => setMore(false), [nav]);
 
   // each page opens at the top instead of inheriting the previous page's scroll position
   useEffect(() => {
@@ -132,98 +187,68 @@ export default function App() {
       content = <Library />;
       break;
     case "settings":
-      content = <Settings />;
+      content = <Settings key={nav.params?.key ?? "s"} section={nav.params?.section} />;
+      break;
+    case "more":
+      content = <More />;
       break;
     default:
       content = <Home />;
   }
 
-  const current = NAV.find((n) => n.page === nav.page || (nav.page === "editor" && n.page === "analysis"));
-  const moreActive = MORE.includes(nav.page);
+  const sec = sectionOf(nav.page);
+  const tabs = sectionTabs(sec, nav);
+  const streak = activityStreak();
+  const reviewHeader = mobile && isReviewOpen(nav);
+
+  const tabRow = tabs && (
+    <div className="sec-tabs" role="tablist">
+      {tabs.map((tb) => (
+        <button key={tb.label} role="tab" aria-selected={tb.on} className={`chip${tb.on ? " on" : ""}`} onClick={tb.go}>
+          {tb.label}
+        </button>
+      ))}
+    </div>
+  );
 
   return (
-    <div className="app" style={{ "--sec": current?.sec ?? "var(--accent)" } as React.CSSProperties}>
-      <nav className="sidebar">
-        <div className="logo">
-          <Rose />
-          <img src="/favicon.svg" alt="" />
-          <span>
-            Chess <b>67</b>
-          </span>
-        </div>
-        {[...SIDE, "more" as const, ...(sideMore || SIDE_MORE.includes(nav.page) ? SIDE_MORE : [])].map((p) => {
-          if (p === "more")
-            return (
-              <button key="more" className="nav-item" aria-expanded={sideMore || SIDE_MORE.includes(nav.page)} onClick={() => setSideMore((m) => !m)}>
-                <Icon.more />
-                {t("More")}
-              </button>
-            );
-          const n = NAV.find((x) => x.page === p)!;
-          return (
-            <button
-              key={n.page}
-              className={`nav-item ${current === n ? "active" : ""} ${SIDE_MORE.includes(p) ? "sub" : ""}`}
-              style={{ "--sec": n.sec } as React.CSSProperties}
-              onClick={() => navigate(n.page)}
-            >
-              <n.icon />
-              {n.label}
-            </button>
-          );
-        })}
-        <div className="spacer" />
-        <div className="nav-me">
-          <b>{play.rating ?? 1000}</b>
-          <span>
-            {t("Your rating")}{dailyStreak() ? t(" · {count, plural, one {#-day streak} other {#-day streak}}", { count: dailyStreak() }) : ""}
-          </span>
-        </div>
-        <div className="version">{t("v{APP_VERSION} · Stockfish 19 · Maia", { APP_VERSION })}</div>
-      </nav>
-      <main className="main">{content}</main>
-      {mobile && more && (
-        <>
-          <div className="sheet-back" onClick={() => setMore(false)} />
-          <div className="sheet" role="dialog" aria-label={t("More")}>
-            <div className="grab" />
-            {MORE.map((p) => {
-              const n = NAV.find((x) => x.page === p)!;
-              return (
-                <button key={p} className="sheet-item" style={{ "--sec": n.sec } as React.CSSProperties} onClick={() => navigate(p)}>
-                  <span className="sec-icon">
-                    <n.icon />
-                  </span>
-                  {n.label}
-                </button>
-              );
-            })}
-          </div>
-        </>
-      )}
-      {mobile && (
-        <nav className="bottom-nav">
-          {TABS.map((p) => {
-            const n = NAV.find((x) => x.page === p)!;
-            const on = !more && (nav.page === p || (p === "analysis" && nav.page === "editor"));
-            return (
-              <button key={p} className={on ? "on" : ""} style={{ "--sec": n.sec } as React.CSSProperties} onClick={() => navigate(p)}>
-                <n.icon />
-                <span>{TAB_LABEL[p] ?? n.label}</span>
-              </button>
-            );
-          })}
-          <button
-            className={more || moreActive ? "on" : ""}
-            style={{ "--sec": "var(--accent)" } as React.CSSProperties}
-            onClick={() => setMore((m) => !m)}
-            aria-expanded={more}
-          >
-            <Icon.more />
-            <span>{t("More")}</span>
+    <div className={`app sec-${sec} page-${nav.page}${focus ? " focus" : ""}`}>
+      {(!mobile || nav.page === "home") && (
+        <header className="topbar">
+          <button className="logo" onClick={() => navigate("home")} aria-label={t("Home")}>
+            <img src={PIECE_SRC("wN")} alt="" draggable={false} />
+            <span>Chess 67</span>
           </button>
-        </nav>
+          {!mobile && tabRow}
+          <div className="top-r">
+            {topChip && !mobile ? (
+              <span className="chip tnum">{topChip}</span>
+            ) : (
+              <>
+                <span className="chip tnum">
+                  <Flame />
+                  {mobile ? streak : t("{count, plural, one {# day} other {# days}}", { count: streak })}
+                </span>
+                {!mobile && (
+                  <span className="chip tnum">
+                    {t("{xp} XP", { xp: " " })
+                      .split(" ")
+                      .map((part, i) => (i ? [<CountUp key="xp" id="top-xp" value={prog.xp} format={(n) => n.toLocaleString(currentLanguage())} />, part] : part))}
+                  </span>
+                )}
+                <button className="me-btn" onClick={() => navigate("more")} aria-label={t("More")}>
+                  <MeAvatar size={mobile ? 32 : 36} />
+                </button>
+              </>
+            )}
+          </div>
+        </header>
       )}
+      <main className="main">
+        {mobile && tabs && !reviewHeader && <div className="sec-tabs-wrap">{tabRow}</div>}
+        {content}
+      </main>
+      {mobile ? <NavPieces cls="tabbar" active={sec} /> : <NavPieces cls="dock" active={sec} />}
       <InstallHint />
       {toast &&
         (toast.kind === "achievement" ? (

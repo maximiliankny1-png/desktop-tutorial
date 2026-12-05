@@ -1,0 +1,39 @@
+import { navigate, type Page } from "../lib/nav.ts";
+import { Icon } from "../components/icons.tsx";
+import { ACHIEVEMENTS, progressStore } from "../lib/progress.ts";
+import { APP_VERSION } from "../lib/platform.ts";
+import { t } from "../lib/i18n.ts";
+
+/** v1.6 More (the rook): Achievements, Board editor, Coordinates, Settings, About */
+export default function More() {
+  const prog = progressStore.use();
+  const earned = ACHIEVEMENTS.filter((a) => prog.unlocked[a.id]).length;
+  const rows: { label: string; sub: string; piece: string; go: () => void; page?: Page }[] = [
+    { label: t("Achievements"), sub: t("{earned} of {total} earned", { earned, total: ACHIEVEMENTS.length }), piece: "wK", go: () => navigate("achievements") },
+    { label: t("Board editor"), sub: t("Set up any position"), piece: "wQ", go: () => navigate("editor") },
+    { label: t("Coordinates"), sub: t("Find squares fast"), piece: "wN", go: () => navigate("coords") },
+    { label: t("Settings"), sub: t("Board, sound, language, data"), piece: "wR", go: () => navigate("settings") },
+    { label: t("About"), sub: t("v{APP_VERSION} · Stockfish 19 · Maia", { APP_VERSION }), piece: "wB", go: () => navigate("settings", { section: "about" }) },
+  ];
+  return (
+    <div className="page more-page">
+      <h1>
+        <span className="mark">{t("More")}</span>
+      </h1>
+      <div className="more-list">
+        {rows.map((r) => (
+          <button key={r.label} className="more-row" onClick={r.go}>
+            <img src={`/pieces/cburnett/${r.piece}.svg`} alt="" className="nav-piece" draggable={false} />
+            <span className="t">
+              <b>{r.label}</b>
+              <span>{r.sub}</span>
+            </span>
+            <span className="chev" aria-hidden>
+              <Icon.next />
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}

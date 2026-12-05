@@ -450,6 +450,9 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
 
   const panel = (
     <>
+      <h2 className="panel-title">
+        <span className="mark">{t("Puzzles")}</span>
+      </h2>
       <div className="seg mode-grid" style={{ flex: "none" }}>
         {(
           [

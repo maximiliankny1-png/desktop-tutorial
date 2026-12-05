@@ -238,7 +238,9 @@ export default function Import() {
 
   return (
     <div className="page">
-      <h1>{t("Import games")}</h1>
+      <h1>
+            <span className="mark">{t("Import games")}</span>
+          </h1>
       <div className="muted" style={{ marginBottom: 18 }}>
         {t("Pull your games from chess.com or lichess (public data, no login) and review them with Stockfish for free.")}
       </div>

@@ -158,7 +158,9 @@ export default function Editor({ initialFen }: { initialFen?: string }) {
 
   return (
     <div className="page" style={{ maxWidth: 1250 }}>
-      <h1>{t("Board editor")}</h1>
+      <h1>
+            <span className="mark">{t("Board editor")}</span>
+          </h1>
       <div className="muted" style={{ marginBottom: 16 }}>
         {t("Drag pieces from the trays, or tap a tray piece then tap squares to place it. Drag pieces off the board to remove them.")}
       </div>

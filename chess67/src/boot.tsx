@@ -3,8 +3,8 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App.tsx";
 import "./styles.css";
-import "./design-v15.css";
-import { PIECE_SETS, UI_THEMES, settingsStore } from "./lib/store.ts";
+import "./design-v16.css";
+import { APPEARANCE_BG, PIECE_SETS, settingsStore } from "./lib/store.ts";
 import { isAndroidApp, isIOS, isStandalone, isWeb, registerServiceWorker } from "./lib/platform.ts";
 import { audioState, unlockAudio } from "./lib/sound.ts";
 import { musicState } from "./lib/music.ts";
@@ -71,21 +71,19 @@ if (isAndroid) {
   readInsets(10);
 }
 const darkQuery = typeof matchMedia !== "undefined" ? matchMedia("(prefers-color-scheme: dark)") : null;
-/** the theme in use: the user's pick, or with "Match device" Oxford Blue (light) / Chapel (dark) */
-function effectiveTheme(): (typeof UI_THEMES)[number] {
-  const st = settingsStore.get();
-  const id = st.themeMatchDevice ? (darkQuery?.matches ? "chapel" : "oxford") : st.uiTheme;
-  return UI_THEMES.find((t) => t.id === id) ?? UI_THEMES[0];
+/** light or dark: the user's pick, or the device's with "Match device" (the default) */
+function isDark(): boolean {
+  const a = settingsStore.get().appearance;
+  return a === "dark" || (a !== "light" && !!darkQuery?.matches);
 }
 const applyTheme = () => {
-  const t = effectiveTheme();
-  document.documentElement.dataset.ui = t.id;
-  // the older CSS layers still key their dark-mode tweaks off data-theme
-  document.documentElement.dataset.theme = t.dark ? "dark" : "light";
-  // the browser/status bar sits over the page's own ground on phones, so the theme's ground colour
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t.bg);
-  // Android: match the status/nav bar icon colour to the theme (native ThemeBars plugin in MainActivity).
-  if (isAndroid) ThemeBars.set({ light: !t.dark }).catch(() => {});
+  const dark = isDark();
+  delete document.documentElement.dataset.ui;
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  // the browser/status bar sits over the page's own ground on phones
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? APPEARANCE_BG.dark : APPEARANCE_BG.light);
+  // Android: match the status/nav bar icon colour to the mode (native ThemeBars plugin in MainActivity).
+  if (isAndroid) ThemeBars.set({ light: !dark }).catch(() => {});
 };
 applyTheme();
 settingsStore.subscribe(applyTheme);

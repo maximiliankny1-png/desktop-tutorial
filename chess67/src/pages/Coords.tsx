@@ -86,7 +86,9 @@ export default function Coords() {
           <Icon.grid />
         </span>
         <div>
-          <h1>{t("Board vision")}</h1>
+          <h1>
+            <span className="mark">{t("Board vision")}</span>
+          </h1>
           <div className="muted">{t("Know every square without looking at the coordinates. Find as many as you can in 30 seconds.")}</div>
         </div>
       </div>

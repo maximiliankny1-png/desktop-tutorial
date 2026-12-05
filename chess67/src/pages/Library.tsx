@@ -31,7 +31,9 @@ export default function Library() {
     <div className="page">
       <div className="row" style={{ alignItems: "flex-end", marginBottom: 18 }}>
         <div className="grow">
-          <h1>{t("My games")}</h1>
+          <h1>
+            <span className="mark">{t("My games")}</span>
+          </h1>
           <div className="muted">
             {t("{count, plural, one {# saved game} other {# saved games}}. Bot games are saved automatically.", { count: games.length })}
           </div>

@@ -101,6 +101,50 @@ export function markDailySolved() {
   emit(t("Daily puzzle solved. Streak: {count, plural, one {# day} other {# days}}", { count: progressStore.get().daily.streak }));
 }
 
+// ---------------------------------------------------------------- v1.6: today's three + the active-day streak
+const dayKey = (t: number | Date) => {
+  const d = new Date(t);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+/** days (YYYY-MM-DD) with any activity: XP earned or the daily puzzle solved */
+export function activeDaySet(): Set<string> {
+  const s = progressStore.get();
+  const days = new Set(s.log.map((e) => dayKey(e.t)));
+  for (const d of s.daily.solvedOn) days.add(d);
+  return days;
+}
+/** days in a row with some activity, ending today (or yesterday, while today is still open) */
+export function activityStreak(): number {
+  const days = activeDaySet();
+  let n = 0;
+  let t = Date.now();
+  if (!days.has(dayKey(t))) t -= 86400000;
+  while (days.has(dayKey(t))) {
+    n++;
+    t -= 86400000;
+  }
+  return n;
+}
+/** this calendar week, Monday first: which days had activity; index of today */
+export function weekRow(): { on: boolean[]; today: number; dates: Date[] } {
+  const days = activeDaySet();
+  const now = new Date();
+  const dow = (now.getDay() + 6) % 7;
+  const dates = Array.from({ length: 7 }, (_, i) => new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow + i));
+  return { on: dates.map((d) => days.has(dayKey(d))), today: dow, dates };
+}
+/** today's three: a lesson step, the daily puzzle and a game */
+export function todayDone(): { lesson: boolean; puzzle: boolean; game: boolean } {
+  const s = progressStore.get();
+  const k = today();
+  const log = s.log.filter((e) => dayKey(e.t) === k);
+  return {
+    lesson: log.some((e) => e.kind === "exam" || e.kind === "practice" || e.kind === "lesson"),
+    puzzle: s.daily.lastSolved === k,
+    game: log.some((e) => e.kind === "game"),
+  };
+}
+
 // ---------------------------------------------------------------- weekly summary
 export function weekSummary() {
   const since = Date.now() - 7 * 86400000;

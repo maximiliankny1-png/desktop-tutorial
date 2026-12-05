@@ -3,7 +3,7 @@ import { isPhoneWeb } from "../engines/stockfish.ts";
 import { Icon } from "../components/icons.tsx";
 import Board from "../components/Board.tsx";
 import { Seg, Switch, Modal } from "../components/common.tsx";
-import { BOARD_THEMES, PIECE_SETS, UI_THEMES, settingsStore, useSettings } from "../lib/store.ts";
+import { APPEARANCES, BOARD_THEMES, PIECE_SETS, settingsStore, useSettings } from "../lib/store.ts";
 import { DEFAULT_SOUND_SET, SOUND_SETS, playSound, previewSoundSet } from "../lib/sound.ts";
 import { MUSIC_TRACKS, musicCredit } from "../lib/music.ts";
 import { copyText, downloadText, readClipboard, toast } from "../lib/toast.ts";
@@ -13,7 +13,7 @@ import { LANGUAGES, t } from "../lib/i18n.ts";
 
 const PREVIEW_FEN = "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4";
 
-export default function Settings() {
+export default function Settings(props: { section?: string }) {
   const s = useSettings();
   const set = settingsStore.set;
   const [confirmReset, setConfirmReset] = useState(false);
@@ -24,6 +24,10 @@ export default function Settings() {
   const fileRef = useRef<HTMLInputElement>(null);
   const [, setInstallTick] = useState(0);
   useEffect(() => onInstallAvailable(() => setInstallTick((n) => n + 1)), []);
+  // More > About opens Settings at its About card
+  useEffect(() => {
+    if (props.section) document.getElementById(props.section)?.scrollIntoView({ block: "start" });
+  }, [props.section]);
 
   const tryImport = (text: string) => {
     try {
@@ -37,7 +41,9 @@ export default function Settings() {
 
   return (
     <div className="page">
-      <h1>{t("Settings")}</h1>
+      <h1>
+        <span className="mark">{t("Settings")}</span>
+      </h1>
       <div className="muted" style={{ marginBottom: 20 }}>
         {t("Everything is stored locally on this device.")}
       </div>
@@ -114,42 +120,13 @@ export default function Settings() {
 
           <div className="card col" style={{ gap: 12 }}>
             <h2>{t("Appearance")}</h2>
-            <span className="label">{t("Theme")}</span>
-            <div className="theme-cards" role="radiogroup" aria-label={t("Theme")}>
-              {UI_THEMES.map((tt) => {
-                const on = !s.themeMatchDevice && s.uiTheme === tt.id;
-                return (
-                  <button
-                    key={tt.id}
-                    role="radio"
-                    aria-checked={on}
-                    className={`theme-card ${on ? "on" : ""}`}
-                    onClick={() => set({ uiTheme: tt.id, themeMatchDevice: false })}
-                  >
-                    <span className="theme-preview" aria-hidden style={{ background: tt.bg }}>
-                      <span className="tp-nav" style={{ background: tt.nav, borderRight: `1px solid ${tt.dark ? "#2f3a4f" : "#00000014"}` }}>
-                        {[0, 1, 2, 3].map((i) => (
-                          <i key={i} style={{ background: tt.nav === tt.bg ? tt.text : "#ffffff" }} />
-                        ))}
-                      </span>
-                      <span className="tp-main">
-                        <i style={{ background: tt.text, width: "70%" }} />
-                        <i style={{ background: tt.text, opacity: 0.35, width: "90%" }} />
-                        <i style={{ background: tt.text, opacity: 0.35, width: "55%" }} />
-                        <span className="tp-btn" style={{ background: tt.accent }} />
-                      </span>
-                    </span>
-                    <b>{t(tt.name)}</b>
-                  </button>
-                );
-              })}
+            <div className="seg" role="radiogroup" aria-label={t("Appearance")}>
+              {APPEARANCES.map((o) => (
+                <button key={o.id} role="radio" aria-checked={s.appearance === o.id} className={s.appearance === o.id ? "on" : ""} onClick={() => set({ appearance: o.id })}>
+                  {t(o.name)}
+                </button>
+              ))}
             </div>
-            <Switch
-              label={t("Match device")}
-              hint={t("Oxford Blue in light mode, Chapel in dark mode, until you pick a theme.")}
-              checked={s.themeMatchDevice}
-              onChange={(v) => set({ themeMatchDevice: v })}
-            />
           </div>
 
           <div className="card col" style={{ gap: 12 }}>
@@ -355,7 +332,7 @@ export default function Settings() {
             </div>
           )}
 
-          <div className="card col" style={{ gap: 10 }}>
+          <div className="card col" style={{ gap: 10 }} id="about">
             <h2>{t("About")}</h2>
             <div className="muted small" style={{ lineHeight: 1.7 }}>
               <b style={{ color: "var(--text)" }}>Chess 67</b> {t("v{APP_VERSION}, a personal chess trainer. Website:", { APP_VERSION })}
@@ -373,7 +350,7 @@ export default function Settings() {
               <br />
               {t("Sounds: recordings from Freesound by Amatsuuu, JJTaynos, MattyCauldron, taure, IENBA, loganzsound and DesignDean (all CC0).")}
               <br />
-              {t("Type: Source Sans 3 by Adobe (SIL Open Font License 1.1).")}
+              {t("Type: Figtree by Erik Kennedy and Source Sans 3 by Adobe (SIL Open Font License 1.1).")}
               <br />
               {t("Sev and Coach Ellis: original cartoon portraits drawn for Chess 67 in the spirit of Open Peeps by Pablo Stanley (CC0).")}
               <br />

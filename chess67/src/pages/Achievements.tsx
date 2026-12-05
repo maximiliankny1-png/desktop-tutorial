@@ -34,7 +34,9 @@ export default function Achievements() {
     <div className="page" style={{ maxWidth: 1100 }}>
       <div className="page-head">
         <div className="grow">
-          <h1>{t("Achievements")}</h1>
+          <h1>
+            <span className="mark">{t("Achievements")}</span>
+          </h1>
           <div className="muted">
             {t("{got} of {length} unlocked. Earn XP from puzzles, lessons, games, reviews and openings.", { got, length: ACHIEVEMENTS.length })}
           </div>

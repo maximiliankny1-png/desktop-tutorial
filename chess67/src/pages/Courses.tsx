@@ -78,7 +78,9 @@ export default function Courses({ lessonId }: { lessonId?: string }) {
           <Icon.book />
         </span>
         <div className="grow">
-          <h1>{t("Courses")}</h1>
+          <h1>
+            <span className="mark">{t("Courses")}</span>
+          </h1>
           <div className="muted">
             {t("{length} courses · {total} lessons. Watch, read the key points, practise on the board, pass the exam.", { length: courses.length, total })}
           </div>

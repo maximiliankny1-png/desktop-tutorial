@@ -148,12 +148,15 @@ export const ART = {
   board: ArtBoardCorner,
 };
 
-/** course level -> its piece */
+/** course level -> its piece (v1.6: the cburnett piece, the same set as the navigation) */
+const LevelPiece = (piece: string) => (p: P) => (
+  <img className={`nav-piece ${p.className ?? ""}`} src={`/pieces/cburnett/${piece}.svg`} width={p.size ?? 64} height={p.size ?? 64} alt={p.label ?? ""} draggable={false} />
+);
 export const LEVEL_ART: Record<string, (p: P) => JSX.Element> = {
-  Beginner: (p) => <ArtPawns {...p} />,
-  Intermediate: (p) => <ArtKnight {...p} />,
-  Skilled: (p) => <ArtRook {...p} />,
-  Master: (p) => <ArtKing {...p} />,
+  Beginner: LevelPiece("wP"),
+  Intermediate: LevelPiece("wN"),
+  Skilled: LevelPiece("wR"),
+  Master: LevelPiece("wK"),
 };
 
 /** A one-shot burst of tiny piece shapes + a check mark (~700 ms). Pure CSS, plays once on mount.
@@ -184,7 +187,7 @@ export function Burst() {
 const seen = new Map<string, number>();
 /** Counts a number up (400 ms, ease-out) from the value last shown under the same `id` this session,
  *  so coming back to a page after earning XP or rating shows the change. `art` (a flame or medal) pops 0.9 -> 1 when it moves. */
-export function CountUp(props: { id: string; value: number; art?: ReactNode }) {
+export function CountUp(props: { id: string; value: number; art?: ReactNode; format?: (n: number) => string }) {
   const from0 = seen.get(props.id) ?? props.value;
   const [shown, setShown] = useState(from0);
   const [popKey, setPopKey] = useState(0);
@@ -219,7 +222,7 @@ export function CountUp(props: { id: string; value: number; art?: ReactNode }) {
           {props.art}
         </span>
       )}
-      {shown}
+      {props.format ? props.format(shown) : shown}
     </span>
   );
 }

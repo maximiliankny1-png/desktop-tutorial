@@ -1,3 +1,11 @@
+# Session handoff: v1.6.0 "Today's three" (5 Dec 2026, builder on the PC)
+
+Did all of `design-v16/PROMPT.md`. New interface replacing the five v1.5 themes: white/ink + one highlighter yellow (`--hi #ffd23f`), Figtree (self-hosted, Source Sans 3 kept as the Cyrillic/Greek/Vietnamese fallback), Light / Dark / Match device, the yellow marker on one heading per screen, chess-piece navigation (desktop floating dock, scaled 0.82 on board pages; phone six-piece tab bar to the bottom edge), section tabs (Learn, Review, More), Home = "Today's three" (lesson, daily puzzle with mini board, Sev with a daily line; checks + burst when done; week strip in the board colours; courses row; rating sparkline, recently earned, up next), Game Review with Coach Ellis's ink bubble, 4 stat tiles, eval graph, move chips and « ‹ Back [Next move ›] ». The board is untouched. Details: `chess67/CLAUDE.md` > Design. 60 new strings translated into all 40 languages (builder-written).
+
+Checks: `npm test` and `npm run test:review` pass; `npm run test:web` 270 PASS / 1 FAIL (iPhone 14: Sev replied with a check, which correctly dropped the premove queue before the "tap to clear" step: random game content, board/premove code unchanged). Contrast >= 4.5:1 for text, muted, buttons, marker and active nav in both modes. APK versionCode 12, cert 8878ca3b. Open: real-phone check of the tab bar and safe areas (emulation only here), sounds/music on a real phone, a native-speaker glance at the new strings.
+
+---
+
 # Session handoff: v1.5.1 (3 Dec 2026, builder on the PC)
 
 Small UI update, live on https://chess-67.pages.dev (build 1.5.1), tag `chess67-v1.5.1`. Icons in all five themes; the phone tab bar's colour now runs to the bottom edge; 12 original spot illustrations (`src/components/art/`) and short one-shot animations (never on the board); the website on phones asks once before downloading the 99 MB engine; Coach Ellis explains the idea of good moves. **Release binaries are no longer in git** (`release/` ignored, LFS removed): the workflow attaches the Windows/Linux builds, the signed APK (versionCode 11) is uploaded with `gh release upload`. Checks: `npm test`, `npm run test:review`, `npm run test:web` (403) all passed. Open: confirm on a real iPhone that the strip under the tab bar is gone; the Windows installer comes from the Actions run (not built locally this time).

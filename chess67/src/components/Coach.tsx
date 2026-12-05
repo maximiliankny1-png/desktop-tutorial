@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { EllisFace } from "./Faces.tsx";
 import ClsIcon from "./ClsIcon.tsx";
 import { ellisMood, ellisSpeech } from "../lib/coach.ts";
-import { CLS_INFO, type MoveReview } from "../lib/review.ts";
+import type { MoveReview } from "../lib/review.ts";
 
 /**
  * Coach Ellis's speech bubble for the move you're on (Game Review only). Desktop: the right panel above the move
@@ -16,14 +16,13 @@ export default function Coach(props: { mv: MoveReview; moveLabel: string; action
       <EllisFace mood={ellisMood(mv.cls)} />
       <div className="coach-body">
         <div className="coach-title">
-          <span>{props.titleLabel}</span>
-          <span aria-hidden>·</span>
-          <span className="row" style={{ gap: 4, color: CLS_INFO[mv.cls].color }}>
-            <ClsIcon cls={mv.cls} size={16} title="" />
+          <span className="sr-only">{props.titleLabel}</span>
+          <span className="row" style={{ gap: 6 }}>
+            <ClsIcon cls={mv.cls} size={22} title="" />
             {props.clsLabel}
           </span>
-          <span aria-hidden>·</span>
-          <span className="tnum" dir="ltr">
+          <span aria-hidden className="coach-move">·</span>
+          <span className="tnum coach-move" dir="ltr">
             {props.moveLabel}
           </span>
         </div>

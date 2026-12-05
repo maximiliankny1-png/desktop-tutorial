@@ -5,7 +5,6 @@ import BoardLayout from "../components/BoardLayout.tsx";
 import MoveTree from "../components/MoveTree.tsx";
 import EvalGraph from "../components/EvalGraph.tsx";
 import { Icon } from "../components/icons.tsx";
-import { ArtTarget } from "../components/art/index.tsx";
 import { Modal, PlayerBar } from "../components/common.tsx";
 import { Stockfish, phoneEngineChoiceNeeded, formatScore, whiteCp, type EngineLine } from "../engines/stockfish.ts";
 import { GameTree, splitPgn, type TreeNode } from "../lib/tree.ts";
@@ -25,6 +24,10 @@ import { FocusButton, MoveBar } from "../components/FocusLayout.tsx";
 import { useIsMobile } from "../lib/mobile.ts";
 import { summarizeGame, moverOf, moveLabel } from "../lib/reviewSummary.ts";
 import { t } from "../lib/i18n.ts";
+import { setTopChip } from "../lib/topbar.ts";
+import { SevFace } from "../components/Faces.tsx";
+import { MeAvatar } from "../App.tsx";
+import { CountUp } from "../components/art/index.tsx";
 
 type Tab = "moves" | "review" | "human" | "load";
 
@@ -369,7 +372,11 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
   const nameOf = (c: "w" | "b") => (c === "w" ? tag(h.White) ?? "White" : tag(h.Black) ?? "Black");
   const eloOf = (c: "w" | "b") => tag(c === "w" ? h.WhiteElo : h.BlackElo);
   const accOf = (c: "w" | "b") =>
-    review ? <span className="pill" style={{ marginLeft: 8 }}>{review.accuracy[c].toFixed(1)}%</span> : null;
+    review ? <span className="acc tnum">{review.accuracy[c].toFixed(1)}</span> : null;
+  // faces on the player bars: Sev's portrait in games against him, your initial on your side
+  const sevGame = /^sev\b/i.test(tag(h.White) ?? "") || /^sev\b/i.test(tag(h.Black) ?? "");
+  const avatarOf = (c: "w" | "b") =>
+    userColor === c ? <MeAvatar size={30} /> : sevGame ? <SevFace mood="calm" /> : <span className="initial">{nameOf(c).slice(0, 1).toUpperCase()}</span>;
 
   const board = (
     <Board
@@ -526,12 +533,11 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
         </span>
       </>
     ) : null;
-  const examTheme = document.documentElement.dataset.ui === "exam";
   const feedback = curReview ? (
     <Coach
       mv={curReview}
       moveLabel={moveLabel(mainIdx - 1, startFen, curReview.san)}
-      titleLabel={examTheme ? t("Examiner's note") : t("Coach Ellis")}
+      titleLabel={t("Coach Ellis")}
       clsLabel={t(CLS_INFO[curReview.cls].label)}
       actions={showLine}
     />
@@ -727,33 +733,50 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
         blunder: review.counts.w.blunder + review.counts.b.blunder,
       }
     : null;
-  const reviewHead = review && !practice && (
-    <div className="review-head">
-      <span className="review-art" aria-hidden>
-        <ArtTarget size={52} />
-      </span>
-      <span className="kicker tnum">
-        {t("Game review · move {curMoveNo} of {fullmoves}", { curMoveNo, fullmoves })}
-      </span>
-      <h1>{gameTitle}</h1>
-      <div className="review-stats tnum">
-        <div>
-          <b>{review.accuracy.w.toFixed(1)}</b>
-          <span>{t("White accuracy")}</span>
-        </div>
-        <div>
-          <b>{review.accuracy.b.toFixed(1)}</b>
-          <span>{t("Black accuracy")}</span>
-        </div>
-        <div>
-          <b>{totals!.brilliant}</b>
-          <span>{t("Brilliant")}</span>
-        </div>
-        <div>
-          <b>{totals!.blunder}</b>
-          <span>{t("Blunder")}</span>
-        </div>
+  // v1.6: the game's name and move go in the top bar; the panel starts with Coach Ellis
+  const topChip = review && !practice ? `${gameTitle} · ${t("move {curMoveNo} of {fullmoves}", { curMoveNo, fullmoves })}` : null;
+  useEffect(() => {
+    setTopChip(topChip);
+  }, [topChip]);
+  useEffect(() => () => setTopChip(null), []);
+  const side: "w" | "b" = userColor ?? "w";
+  const stats4 = review && !practice && totals && (
+    <div className="stats4 tnum">
+      <div>
+        <b>
+          <CountUp id={`acc-${side}`} value={Math.round(review.accuracy[side] * 10)} format={(n) => (n / 10).toFixed(1)} />
+        </b>
+        <span>{userColor ? t("Your accuracy") : t("White accuracy")}</span>
       </div>
+      <div>
+        <b>{review.estimatedElo[side]}</b>
+        <span>{t("Game rating")}</span>
+      </div>
+      <div>
+        <b className="brill">{review.counts[side].brilliant}</b>
+        <span>{t("Brilliant")}</span>
+      </div>
+      <div>
+        <b className="blund">{review.counts[side].blunder}</b>
+        <span>{t("Blunders")}</span>
+      </div>
+    </div>
+  );
+  const graph3 = review && !practice && (
+    <div className="rv3-graph">
+      <EvalGraph review={review} currentIdx={Math.max(0, mainIdx)} onSelect={(i) => go(treeRef.current.find(reviewIds[i]))} />
+    </div>
+  );
+  // phones: a small header above the board instead of the top bar
+  const rvHead = mobile && review && !practice && (
+    <div className="rv3-head">
+      <button className="btn icon" aria-label={t("My games")} onClick={() => navigate("library")}>
+        <Icon.prev />
+      </button>
+      <b>{t("Game review")}</b>
+      <span className="chip tnum">
+        {review.accuracy.w.toFixed(1)} · {review.accuracy.b.toFixed(1)}
+      </span>
     </div>
   );
 
@@ -772,8 +795,9 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
     />
   ) : (
     <>
-      {reviewHead}
       {review && !mobile && feedback}
+      {!mobile && stats4}
+      {!mobile && graph3}
       {!review && engineBox}
       <div className="tabs" style={{ flex: "none" }}>
         <button className={tab === "moves" ? "on" : ""} onClick={() => setTab("moves")}>
@@ -908,8 +932,23 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
         </div>
       )}
 
-      <div className="controls" style={{ flex: "none" }}>
-        {!(mobile && reviewNav) && (
+      <div className={review && !mobile ? "controls ctl4" : "controls"} style={{ flex: "none" }}>
+        {review && !mobile ? (
+          <>
+            <button className="btn icon" title={t("Start (↑)")} aria-label={t("Start (↑)")} onClick={() => go(tree.root)}>
+              «
+            </button>
+            <button className="btn" title={t("Back (←)")} onClick={() => go(cur.parent)}>
+              ‹ {t("Back")}
+            </button>
+            <button className="btn y" title={t("Forward (→)")} onClick={() => go(cur.children[0])}>
+              {t("Next move")} ›
+            </button>
+            <button className="btn icon" title={t("End (↓)")} aria-label={t("End (↓)")} onClick={goEnd}>
+              »
+            </button>
+          </>
+        ) : !(mobile && reviewNav) && (
           <>
             <button className="btn icon" title={t("Start (↑)")} onClick={() => go(tree.root)}>
               <Icon.first />
@@ -1007,7 +1046,11 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
       </Modal>
     )}
     <BoardLayout
+      panelClass={review && !practice ? "rv3" : undefined}
+      panelWidth={review && !practice ? 470 : undefined}
       top={
+        <>
+        {rvHead}
         <PlayerBar
           name={nameOf(topColor)}
           rating={eloOf(topColor)}
@@ -1015,8 +1058,9 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
           fen={cur.fen}
           startFen={tree.root.fen}
           extra={accOf(topColor)}
-          avatar={<img src={`/pieces/${settingsStore.get().pieceSet}/${topColor === "w" ? "w" : "b"}K.svg`} alt="" />}
+          avatar={avatarOf(topColor)}
         />
+        </>
       }
       bottom={
         <PlayerBar
@@ -1027,11 +1071,11 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
           startFen={tree.root.fen}
           extra={
             <>
-              {accOf(botColor)}
               {opening && <span className="faint small" style={{ marginInlineStart: 12, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: 260 }}>{opening}</span>}
+              {accOf(botColor)}
             </>
           }
-          avatar={<img src={`/pieces/${settingsStore.get().pieceSet}/${botColor === "w" ? "w" : "b"}K.svg`} alt="" />}
+          avatar={avatarOf(botColor)}
         />
       }
       evalBar={<EvalBar cp={evalCp} mate={evalMate} orientation={orientation} />}
@@ -1045,7 +1089,6 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
           </>
         ) : undefined
       }
-      aside={!mobile && review && curReview ? feedback : undefined}
       moveBar={<MoveBar onFirst={() => go(tree.root)} onPrev={() => go(cur.parent)} onNext={() => go(cur.children[0])} onLast={goEnd} label={navLabel} />}
     />
     </>

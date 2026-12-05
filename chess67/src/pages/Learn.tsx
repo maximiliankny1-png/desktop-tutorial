@@ -143,7 +143,9 @@ export default function Learn() {
 
   return (
     <div className="page" style={{ maxWidth: 1300 }}>
-      <h1>{t("Openings")}</h1>
+      <h1>
+            <span className="mark">{t("Openings")}</span>
+          </h1>
       <div className="muted" style={{ marginBottom: 16 }}>
         {t("Memorise every book opening with spaced repetition, explore lines, and practise must-know endgames.")}
       </div>
