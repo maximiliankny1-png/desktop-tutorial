@@ -81,7 +81,7 @@ def ellis(mood):
     o = ''
     o += f'<path d="M22 200 C26 162 54 148 100 148 C146 148 174 162 178 200 Z" fill="{CARD}" {S} stroke-width="5"/>'
     o += f'<clipPath id="eb"><path d="M22 200 C26 162 54 148 100 148 C146 148 174 162 178 200 Z"/></clipPath><g clip-path="url(#eb)"><path d="M128 150 C150 158 170 176 176 204 L132 204 C136 186 134 168 128 150 Z" fill="#6c2532" opacity=".7"/>'
-    o += f'<path d="M64 168 q-4 6 0 12 q4 6 0 12 q-4 6 0 12 M136 168 q-4 6 0 12 q4 6 0 12 q-4 6 0 12" fill="none" stroke="#5e1f2b" stroke-width="3" stroke-linecap="round"/></g>'
+    o += f'<path d="{"" if mood == "facepalm" else "M64 168 q-4 6 0 12 q4 6 0 12 q-4 6 0 12 "}M136 168 q-4 6 0 12 q4 6 0 12 q-4 6 0 12" fill="none" stroke="#5e1f2b" stroke-width="3" stroke-linecap="round"/></g>'
     o += f'<path d="M88 112 L88 150 L112 150 L112 112 Z" fill="{ESKIN}" {S} stroke-width="4.5"/>'
     o += f'<path d="M90 118 Q100 128 110 118 L110 114 L90 114 Z" fill="#d49b78"/>'
     o += f'<path d="M78 147 L100 182 L122 147 Z" fill="{SHIRT}" {S} stroke-width="4.5"/>'
@@ -129,13 +129,13 @@ def ellis(mood):
         o += f'<path d="M85 121 C91 115 98 116 100 118 C102 116 109 115 115 121 C108 125 92 125 85 121 Z" fill="{GREY}" {S} stroke-width="3.5"/>'
         o += f'<path d="M90 131 Q95 127 100 131 Q105 135 110 131" fill="none" {S} stroke-width="4"/>'
         # classic facepalm: forearm straight up, palm over the eyes, fingers up on the forehead
-        # arm from his shoulder, bent at the elbow, forearm up to the hand
-        ARM = 'M40 166 L57 186 L81 123'
-        o += '<clipPath id="ac"><path d="M22 200 C25 170 36 157 52 151 L52 0 L200 0 L200 200 Z"/></clipPath><g clip-path="url(#ac)">'
+        # upper arm hangs along his side (its outer edge is the body outline, inner edge a seam),
+        # bends at the elbow at the bottom, forearm goes up across the chest to the hand
+        o += '<g>'
+        ARM = 'M51 173 L51 190 L81 123'
         o += f'<path d="{ARM}" fill="none" stroke="{INK}" stroke-width="33" stroke-linejoin="round" stroke-linecap="round"/>'
         o += f'<path d="{ARM}" fill="none" stroke="{CARD}" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/></g>'
-        o += f'<clipPath id="sh"><circle cx="40" cy="166" r="22"/></clipPath><path d="M22 200 C26 162 54 148 100 148 C146 148 174 162 178 200 Z" fill="none" {S} stroke-width="5" clip-path="url(#sh)"/>'
-        o += f'<path d="M51 181 Q56 176 62 180" fill="none" stroke="#5e1f2b" stroke-width="3" stroke-linecap="round"/>'
+        o += f'<path d="M44 182 Q49 177 55 180" fill="none" stroke="#5e1f2b" stroke-width="3" stroke-linecap="round"/>'
         o += ('<g transform="translate(92 93) rotate(20)">'
               f'<rect x="-15" y="24" width="30" height="10" rx="3" fill="{SHIRT}" {S} stroke-width="4"/>'
               f'<rect x="-5.5" y="-20" width="11" height="26" rx="5.5" transform="translate(-12 14) rotate(-32)" fill="{ESKIN}" {S} stroke-width="4.5"/>'
