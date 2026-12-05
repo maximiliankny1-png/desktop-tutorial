@@ -1,3 +1,4 @@
+import { MeAvatar } from "../App.tsx";
 import { useEffect, useRef, useState } from "react";
 import { isPhoneWeb } from "../engines/stockfish.ts";
 import { Icon } from "../components/icons.tsx";
@@ -12,6 +13,29 @@ import { backupFilename, backupJson, describeBackup, parseBackup, restoreBackup,
 import { LANGUAGES, t } from "../lib/i18n.ts";
 
 const PREVIEW_FEN = "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4";
+
+/** A picture file -> a centred square JPEG data URL (small enough for localStorage). */
+function squareJpeg(file: File, size: number): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const side = Math.min(img.naturalWidth, img.naturalHeight);
+      const c = document.createElement("canvas");
+      c.width = c.height = size;
+      const g = c.getContext("2d");
+      if (!g || !side) return reject(new Error("no image"));
+      g.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, size, size);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL("image/jpeg", 0.85));
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("bad image"));
+    };
+    img.src = url;
+  });
+}
 
 export default function Settings(props: { section?: string }) {
   const s = useSettings();
@@ -50,6 +74,50 @@ export default function Settings(props: { section?: string }) {
 
       <div className="settings-layout">
         <div className="col" style={{ gap: 16 }}>
+          <div className="card col" style={{ gap: 14 }} id="profile">
+            <h2>{t("Profile")}</h2>
+            <div className="profile-row">
+              <MeAvatar size={72} />
+              <div className="col grow" style={{ gap: 8, minWidth: 200 }}>
+                <label className="col" style={{ gap: 4 }}>
+                  <span className="label">{t("Your name")}</span>
+                  <input
+                    type="text"
+                    maxLength={24}
+                    placeholder={t("You")}
+                    value={s.displayName}
+                    onChange={(e) => set({ displayName: e.target.value })}
+                  />
+                </label>
+                <div className="row wrap" style={{ gap: 8 }}>
+                  <label className="btn">
+                    {s.avatarImage ? t("Change picture") : t("Upload a picture")}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      hidden
+                      onChange={async (e) => {
+                        const f = e.target.files?.[0];
+                        e.target.value = "";
+                        if (!f) return;
+                        try {
+                          set({ avatarImage: await squareJpeg(f, 256) });
+                        } catch {
+                          toast(t("That picture couldn't be read. Try a JPG or PNG."));
+                        }
+                      }}
+                    />
+                  </label>
+                  {s.avatarImage && (
+                    <button className="btn" onClick={() => set({ avatarImage: "" })}>
+                      {t("Remove picture")}
+                    </button>
+                  )}
+                </div>
+                <span className="faint small">{t("Shown on your player bar and at the top. Stays on this device (and in your data export).")}</span>
+              </div>
+            </div>
+          </div>
           <div className="card col" style={{ gap: 14 }}>
             <h2>{t("Board")}</h2>
             <div className="theme-grid">

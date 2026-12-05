@@ -125,6 +125,9 @@ export interface Settings {
   analysisLines: number;
   highlightLastMove: boolean;
   chessComUser: string;
+  /** v1.7.2 profile: your name and picture (a small JPEG data URL, made on this device) */
+  displayName: string;
+  avatarImage: string;
   /** v1.7: which chess.com rating counts as your rating vs Sev when the account is linked */
   chessComRating: "rapid" | "blitz" | "bullet";
   lichessUser: string;
@@ -171,6 +174,8 @@ export const settingsStore = createStore<Settings>("settings", {
   analysisLines: 3,
   highlightLastMove: true,
   chessComUser: "",
+  displayName: "",
+  avatarImage: "",
   chessComRating: "rapid",
   lichessUser: "",
   botSpeed: "normal",

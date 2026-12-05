@@ -107,8 +107,8 @@ export default function Coords() {
                   aria-label={sq}
                 >
                   {showCoords && sq}
-                  {!showCoords && fi === 0 && <span className="cr">{r}</span>}
-                  {!showCoords && ri === 7 && <span className="cf">{f}</span>}
+                  {!showCoords && fi === 0 && <span className="csq-r">{r}</span>}
+                  {!showCoords && ri === 7 && <span className="csq-f">{f}</span>}
                 </button>
               );
             }),

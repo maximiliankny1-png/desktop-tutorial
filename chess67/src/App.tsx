@@ -86,10 +86,17 @@ export function Flame() {
   );
 }
 
-/** the user's avatar: a yellow circle with their initial */
+/** your name: the one set in Settings > Profile, else "You" */
+export function myName(): string {
+  return settingsStore.get().displayName.trim() || t("You");
+}
+
+/** the user's avatar: their own picture (Settings > Profile), or a yellow circle with their initial */
 export function MeAvatar(props: { size?: number }) {
-  const s = settingsStore.get();
-  const name = (s.chessComUser || s.lichessUser || t("You")).trim();
+  const s = settingsStore.use();
+  const name = (s.displayName || s.chessComUser || s.lichessUser || t("You")).trim();
+  if (s.avatarImage)
+    return <img className="me-avatar me-photo" src={s.avatarImage} alt="" style={{ width: props.size ?? 36, height: props.size ?? 36 }} aria-hidden draggable={false} />;
   return (
     <span className="me-avatar" style={{ width: props.size ?? 36, height: props.size ?? 36, fontSize: Math.round((props.size ?? 36) * 0.44) }} aria-hidden>
       {name.slice(0, 1).toUpperCase()}

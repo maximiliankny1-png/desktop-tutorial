@@ -332,7 +332,42 @@ async function darkStickyBars(page, dev) {
       .map((e) => ({ n: (e.className?.toString?.() || e.tagName).slice(0, 30), l: lum(getComputedStyle(e).backgroundColor) }))
       .filter((x) => x.l > 0.5);
   });
+  // v1.7.2: marked headings are white in dark mode; Board vision shows a plain board (no label blobs)
+  const markColor = await page.evaluate(() => getComputedStyle(document.querySelector(".mark")).color);
+  check(/rgb\((2[3-5]\d), (2[3-5]\d), (2[3-5]\d)\)/.test(markColor), `${dev.name} dark: headings are white (${markColor})`);
+  await go(page, "coords");
+  await page.waitForTimeout(500);
+  const blobs = await page.evaluate(() => [...document.querySelectorAll(".coords-board span")].filter((e) => { const b = getComputedStyle(e).backgroundColor; return b !== "rgba(0, 0, 0, 0)" && b !== "transparent"; }).length);
+  check(blobs === 0, `${dev.name}: Board vision board has no label blobs (${blobs})`);
+  await go(page, "play");
+  await page.waitForTimeout(500);
+  const playH = await page.evaluate(() => [...document.querySelectorAll("button.btn.big")].find((b) => b.textContent.trim() === "Play")?.getBoundingClientRect().height ?? 0);
+  check(playH >= 52, `${dev.name}: Play button is big (${playH}px)`);
+  await go(page, "settings");
+  await page.waitForTimeout(300);
   check(light.length === 0, `${dev.name} dark: sticky/fixed bars use the dark tokens after scrolling${light.length ? " -> light: " + light.map((x) => x.n).join(", ") : ""}`);
+}
+
+/** v1.7.2: Settings > Profile: a name and an uploaded picture show in the top bar / on the player bar */
+async function profile(page, dev) {
+  await go(page, "settings");
+  await page.waitForTimeout(400);
+  await page.locator("#profile input[type=text]").fill("Magnus");
+  // a tiny red PNG (1x1)
+  const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64");
+  await page.locator("#profile input[type=file]").setInputFiles({ name: "me.png", mimeType: "image/png", buffer: png });
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem("c67:settings") || "{}").avatarImage?.startsWith("data:image/jpeg"), null, { timeout: 5000 }).catch(() => {});
+  await go(page, "play");
+  await page.waitForTimeout(600);
+  const r = await page.evaluate(() => ({
+    photos: document.querySelectorAll("img.me-photo").length,
+    name: [...document.querySelectorAll(".player-bar")].map((b) => b.textContent).join("|"),
+  }));
+  check(r.photos >= 1 && /Magnus/.test(r.name), `${dev.name}: profile name and picture shown (${r.photos} pictures, bars: ${r.name.slice(0, 60)})`);
+  await go(page, "settings");
+  await page.waitForTimeout(300);
+  await page.locator("#profile input[type=text]").fill("");
+  await page.locator("#profile button", { hasText: "Remove picture" }).click();
 }
 
 /** v1.4 premove queue: 3 premoves while Sev thinks, shown as numbered red squares, played one per reply */
@@ -355,6 +390,8 @@ async function premoveQueue(page, dev) {
     red: document.querySelectorAll(".board-cg square.pmq").length,
     nums: [...document.querySelectorAll(".board-cg square.pmq-to")].map((e) => getComputedStyle(e, "::after").content).sort().join(""),
   }));
+  const anim = await page.evaluate(() => document.querySelector(".board-outer").dataset.anim);
+  check(anim === "off", `${dev.name}: no piece animation while premoves are queued (${anim})`);
   check(q.n === 3 && q.red >= 6 && q.nums === '"1""2""3"', `${dev.name}: 3 premoves queued (${q.n} queued, ${q.red} red squares, numbers ${q.nums})`);
   await page.screenshot({ path: join(shots, `${dev.name}-premoves.png`) });
   await page.evaluate(() => (window.__c67botDelay = 2500));
@@ -509,9 +546,9 @@ async function contrast(page) {
       "ink/highlight": ratio(v("--hi-ink"), v("--hi")),
       "accent-ink/accent": ratio(v("--accent-ink"), v("--accent")),
     };
-    // the marker: its text is always #18181c on the yellow, in dark mode too
+    // the marker: dark text on the yellow in light mode; in dark mode (v1.7.2) white text with the yellow under the words
     const mark = document.querySelector(".mark");
-    if (mark) out["marker text"] = ratio(getComputedStyle(mark).color, v("--hi"));
+    if (mark) out["marker text"] = ratio(getComputedStyle(mark).color, document.documentElement.dataset.theme === "dark" ? v("--bg") : v("--hi"));
     const tab = document.querySelector(".dock button.on, .tabbar button.on");
     if (tab) {
       const cs = getComputedStyle(tab);
@@ -721,6 +758,7 @@ async function runDevice(dev) {
   }
   await premoveQueue(page, dev);
   await musicLobby(page, dev);
+  if (dev.name === "desktop") await profile(page, dev);
 
   // game review
   await page.evaluate(() => (window.__c67review = undefined));
@@ -822,7 +860,7 @@ async function runDevice(dev) {
     await page.reload({ waitUntil: "load" });
     await fakeInsets(page, dev.insets);
     await go(page, "settings");
-    await page.locator('input[type="file"]').setInputFiles(backupPath);
+    await page.locator('#data input[type="file"]').setInputFiles(backupPath);
     await page.locator(".modal button", { hasText: /^Import$/ }).click();
     await page.waitForEvent("load", { timeout: 15000 }).catch(() => {});
     await page.waitForSelector(".main");

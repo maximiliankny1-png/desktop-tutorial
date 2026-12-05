@@ -294,6 +294,8 @@ export async function reviewGame(
     return toPosEval(res.lines, fen.split(" ")[1] === "w", res.depth);
   };
 
+  // v1.7.2: TODO pass each side's rating (PGN WhiteElo/BlackElo) into reviewGame; null = default leeway (1500)
+  const moverRating = (_white: boolean): number | null => null;
   try {
   for (let i = 1; i < total; i++) {
     let before = ev[i - 1];
@@ -316,6 +318,7 @@ export async function reviewGame(
         mateAfter: after.mate !== null ? sign * after.mate : null,
         prevCls: moves.length ? moves[moves.length - 1].cls : null,
         capture: sans[i - 1].includes("x"),
+        rating: moverRating(moverWhite),
       });
 
     let { cls, loss } = classify(before);

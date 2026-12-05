@@ -2912,3 +2912,20 @@ html, body { background: var(--bg); }
 .ol-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .move-note { padding: 10px 12px; border-radius: 12px; background: var(--s1); line-height: 1.45; }
 .move-note b { font-variant-numeric: tabular-nums; margin-inline-end: 6px; }
+/* v1.7.2: big buttons never get squeezed in a flex column (Play Sev) */
+.btn.big { height: 56px; min-height: 56px; flex: none; font-size: 18px; font-weight: 800; border-radius: 14px; }
+/* v1.7.2 dark mode: headings are white; the yellow marker sits under the words like a thick highlighter stroke */
+:root[data-theme="dark"] .mark { color: var(--ink); }
+:root[data-theme="dark"] .mark::before { top: 0.72em; bottom: -0.04em; opacity: 0.85; }
+/* v1.7.2 openings trainer side panel: which opening, your task, the moves so far with what each does */
+.ot-head { display: flex; flex-direction: column; gap: 6px; }
+.ot-name { font-weight: 800; font-size: 20px; line-height: 1.25; }
+.ot-task { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--hi) 22%, var(--s1)); border: 1px solid color-mix(in srgb, var(--hi) 55%, transparent); line-height: 1.45; }
+.ot-task b { font-size: 16px; }
+.ot-moves { display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow-y: auto; padding-right: 4px; }
+.ot-move { display: grid; grid-template-columns: 74px 1fr; gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--s1); font-size: 14px; line-height: 1.4; }
+.ot-move.mine { background: var(--s2); }
+.ot-move b { font-variant-numeric: tabular-nums; direction: ltr; }
+/* v1.7.2 profile picture */
+img.me-avatar.me-photo { object-fit: cover; background: var(--s2); display: inline-block; }
+.profile-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }

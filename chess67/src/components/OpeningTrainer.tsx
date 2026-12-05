@@ -8,6 +8,8 @@ import { FocusButton, FocusLayout, MoveBar, useFocusLeaveOnUnmount, useFocusMode
 import { t } from "../lib/i18n.ts";
 import { moveIdea } from "../lib/moveIdea.ts";
 import OpeningLearn from "./OpeningLearn.tsx";
+import { guideFor } from "../lib/openingGuide.ts";
+const guideIdea = (name: string) => guideFor(name, "").idea.split(". ")[0] + (guideFor(name, "").idea ? "." : "");
 import type { Move } from "chess.js";
 
 type Line = [eco: string, name: string, pgn: string];
@@ -106,12 +108,17 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
   const stepRef = useRef(false); // "step through again": a replay with hints that doesn't change the schedule
   const [nonce, setNonce] = useState(0);
   // v1.7: one line on what the last move does
-  const [note, setNote] = useState<{ san: string; text: string; no: string } | null>(null);
+  const [, setNote] = useState<{ san: string; text: string; no: string } | null>(null);
+  const [notes, setNotes] = useState<{ san: string; text: string; no: string; mine: boolean }[]>([]);
+  const [hinted, setHinted] = useState(false);
   const prevMove = useRef<Move | null>(null);
   const noteFor = (fenBefore: string, mv: Move) => {
     const ply = run.current ? run.current.idx : 0;
     const no = mv.color === "w" ? `${Math.floor(ply / 2) + 1}.` : `${Math.floor(ply / 2) + 1}...`;
-    setNote({ san: mv.san, text: moveIdea(fenBefore, mv.san, prevMove.current), no });
+    const n = { san: mv.san, text: moveIdea(fenBefore, mv.san, prevMove.current), no };
+    setNote(n);
+    setNotes((xs) => [...xs, { ...n, mine: mv.color === run.current?.user }]);
+    setHinted(false);
     prevMove.current = mv;
   };
 
@@ -146,6 +153,8 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
     setArrow([]);
     setFlash(null);
     setNote(null);
+    setNotes([]);
+    setHinted(false);
     prevMove.current = null;
     if (!item) return;
     const moves = lineMoves(item.line[2]);
@@ -247,6 +256,20 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
   }, [lines.length]);
 
   const r = run.current;
+  // v1.7.2: the move the line wants next (shown with its idea in learn mode or after a hint)
+  const next = (() => {
+    if (!r || mode === "done" || r.idx >= r.moves.length || r.chess.turn() !== r.user) return null;
+    const u = r.moves[r.idx];
+    const c = new Chess(r.chess.fen());
+    try {
+      const mv = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
+      const no = mv.color === "w" ? `${Math.floor(r.idx / 2) + 1}.` : `${Math.floor(r.idx / 2) + 1}...`;
+      return { no, san: mv.san, text: moveIdea(r.chess.fen(), mv.san, prevMove.current), piece: mv.piece };
+    } catch {
+      return null;
+    }
+  })();
+  const PIECE_NAME: Record<string, string> = { p: t("Pawn"), n: t("Knight"), b: t("Bishop"), r: t("Rook"), q: t("Queen"), k: t("King") };
   (window as unknown as { __c67opening?: unknown }).__c67opening = r ? { moves: r.moves, idx: r.idx, user: r.user, mode } : null; // automated UI tests
   const orient = r?.user === "b" ? "black" : "white";
   return (
@@ -330,30 +353,45 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
             );
           })()}
           <div className="col" style={{ gap: 10, flex: 1, minWidth: 240 }}>
-            <span className="pill" style={{ alignSelf: "flex-start" }}>
-              {current.isNew ? t("New line") : t("Review")} {t("· you play {orient}", { orient })}
-            </span>
-            <div style={{ fontWeight: 800, fontSize: 17 }}>
-              {mode === "done" || current.isNew ? `${current.line[0]} · ${current.line[1]}` : `${current.line[0]} · ???`}
+            <div className="ot-head">
+              <span className="label">{current.isNew ? t("New line") : t("Review")}</span>
+              <div className="ot-name">{current.line[1]}</div>
+              <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
+                <span className="pill">{current.line[0]}</span>
+                <span className="pill">{orient === "white" ? t("You play White") : t("You play Black")}</span>
+              </div>
+              {guideIdea(current.line[1]) && <div className="muted small" style={{ lineHeight: 1.5 }}>{guideIdea(current.line[1])}</div>}
             </div>
-            {(mode !== "test") && <div className="muted small">{current.line[2]}</div>}
-            <div className="muted" style={{ lineHeight: 1.5 }}>
-              {mode === "learn"
-                ? t("Follow the green arrows to learn this line. You'll be tested on it again in a few minutes.")
-                : mode === "test"
-                  ? t("Play the book moves for your side from memory.")
-                  : mistakes === 0
-                    ? t("Perfect. See you again later.")
-                    : mistakes === 1
-                      ? t("One slip. It'll come back a bit sooner.")
-                      : t("Needs more practice. You'll see it again in 10 minutes.")}
+            <div className="ot-task">
+              {mode === "done"
+                ? mistakes === 0
+                  ? t("Perfect. See you again later.")
+                  : mistakes === 1
+                    ? t("One slip. It'll come back a bit sooner.")
+                    : t("Needs more practice. You'll see it again in 10 minutes.")
+                : next
+                  ? mode === "learn" || hinted
+                    ? <>
+                        <b>{t("Your move: {move}", { move: `${next.no} ${next.san}` })}</b>
+                        <span>{next.text}</span>
+                      </>
+                    : <>
+                        <b>{t("Your move ({no})", { no: next.no })}</b>
+                        <span>{t("Play the next book move from memory. Stuck? Hint shows it and says what it does (the line then comes back sooner).")}</span>
+                        <span className="faint small">{t("Clue: the piece to move is your {piece}", { piece: PIECE_NAME[next.piece] })}</span>
+                      </>
+                  : <span className="muted">{t("The opponent replies...")}</span>}
             </div>
-            {note && (
-              <div className="move-note" data-testid="move-note">
-                <b>
-                  {note.no} {note.san}
-                </b>
-                {note.text}
+            {notes.length > 0 && (
+              <div className="ot-moves" data-testid="move-note">
+                {notes.map((n, i) => (
+                  <div key={i} className={`ot-move${n.mine ? " mine" : ""}`}>
+                    <b>
+                      {n.no} {n.san}
+                    </b>
+                    <span>{n.text}</span>
+                  </div>
+                ))}
               </div>
             )}
             {mode !== "done" && <div className="faint small">{t("Mistakes: {mistakes}", { mistakes })}</div>}
@@ -369,6 +407,7 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
                     mistakesRef.current += 1;
                     setMistakes(mistakesRef.current);
                     setArrow([{ from: want.slice(0, 2), to: want.slice(2, 4), color: "green" }]);
+                    setHinted(true);
                   }}
                 >
                   {t("Hint")}
@@ -389,7 +428,7 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
                 </button>
               </div>
             )}
-            {(mode !== "test") && <OpeningLearn name={current.line[1]} pgn={current.line[2]} />}
+            <OpeningLearn name={current.line[1]} pgn={current.line[2]} compact={mode === "test"} />
           </div>
         </div>
       )}

@@ -1,3 +1,4 @@
+import { MeAvatar, myName } from "../App.tsx";
 import { recommendedElo, useMyRating } from "../lib/myRating.ts";
 import { setMusicBlock } from "../lib/music.ts";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
@@ -88,6 +89,13 @@ const TIME_OPTIONS = [
   { value: "15+10", label: "15 | 10" },
   { value: "30+0", label: t("30 min") },
 ];
+
+/** bullet = under 3 minutes for a 40-move game (base + 40 x increment), no piece animation there */
+const isBullet = (label: string) => {
+  if (!label || label === "-") return false;
+  const [base, inc] = label.split("+").map(Number);
+  return base + 40 * (inc || 0) < 180;
+};
 
 const ELO_PRESETS = [250, 400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2500, 2800];
 
@@ -676,7 +684,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
     />
   );
   const userBar = (
-    <PlayerBar name={t("You")} color={userColor} fen={fen} startFen={barStart} avatar={<img src="/avatars/you.svg" alt="" />} clock={clockEl(userColor)} />
+    <PlayerBar name={myName()} color={userColor} fen={fen} startFen={barStart} avatar={<MeAvatar size={36} />} clock={clockEl(userColor)} />
   );
 
   const board = (
@@ -688,6 +696,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
       onMove={onUserMove}
       arrows={hint}
       premove={phase === "playing" && !!st && !st.result && live}
+      noAnimation={!!st && isBullet(st.timeLabel)}
     />
   );
 

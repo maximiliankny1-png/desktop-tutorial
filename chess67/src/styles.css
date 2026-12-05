@@ -2451,13 +2451,13 @@ h1 {
 .csq.bad {
   filter: brightness(0.7) sepia(1) saturate(4) hue-rotate(-30deg);
 }
-.csq .cr {
+.csq .csq-r {
   position: absolute;
   top: 2px;
   left: 4px;
   font-size: 11px;
 }
-.csq .cf {
+.csq .csq-f {
   position: absolute;
   bottom: 1px;
   right: 4px;

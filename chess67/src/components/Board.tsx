@@ -26,6 +26,8 @@ export interface SquareBadge {
 }
 
 export interface BoardProps {
+  /** v1.7.2: no piece animation at all (bullet games) */
+  noAnimation?: boolean;
   fen: string;
   orientation: Color;
   /** which side the user may move; null = no moves */
@@ -157,7 +159,10 @@ export default function Board(props: BoardProps) {
   // premove queue (chessground keeps only one premove, so we keep our own list)
   const [queue, setQueueState] = useState<Premove[]>([]);
   const queueRef = useRef<Premove[]>([]);
+  // v1.7.2: while premoves are queued (and just after one plays) moves aren't animated, so premoving stays snappy
+  const premoveAt = useRef(0);
   const setQueue = (q: Premove[]) => {
+    if (q.length || queueRef.current.length) premoveAt.current = Date.now();
     queueRef.current = q;
     setQueueState(q);
   };
@@ -215,7 +220,7 @@ export default function Board(props: BoardProps) {
       check: inCheck ? turnColor : false,
       lastMove: p.lastMove ? (p.lastMove as Key[]) : undefined,
       coordinates: !p.noCoords && settings.coordinates,
-      animation: { enabled: settings.animation, duration: 180 },
+      animation: { enabled: settings.animation && !p.noAnimation && !queueRef.current.length && Date.now() - premoveAt.current > 1200, duration: 180 },
       highlight: { lastMove: settings.highlightLastMove, check: true, custom: allMarks() },
       movable: {
         free: false,
@@ -293,7 +298,10 @@ export default function Board(props: BoardProps) {
       api.current.cancelPremove();
       if (queueRef.current.length) setQueue([]);
     }
-    api.current.set(config());
+    const c = config();
+    // chessground decides whether to animate before applying a new config, so switch animation first
+    api.current.set({ animation: c.animation });
+    api.current.set(c);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     props.fen,
@@ -307,6 +315,7 @@ export default function Board(props: BoardProps) {
     queue,
     settings.coordinates,
     settings.animation,
+    props.noAnimation,
     settings.showDests,
     settings.highlightLastMove,
   ]);
@@ -397,7 +406,7 @@ export default function Board(props: BoardProps) {
   };
 
   return (
-    <div className="board-outer" style={style} data-premoves={queue.length}>
+    <div className="board-outer" style={style} data-premoves={queue.length} data-anim={settings.animation && !props.noAnimation && !queue.length ? "on" : "off"}>
       <div ref={el} className={`cg-wrap board-cg pieces-${settings.pieceSet}`} />
       <ArrowLayer
         orientation={props.orientation}

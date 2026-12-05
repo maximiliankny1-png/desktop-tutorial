@@ -39,6 +39,8 @@ export interface ClassifyInput {
   prevCls: Cls | null;
   /** the played move captures something (to tell an obvious recapture from a "great" move) */
   capture: boolean;
+  /** v1.7.2: the mover's rating (PGN header) if known: lower ratings get more leeway for Brilliant and Great */
+  rating?: number | null;
 }
 
 export function classifyMove(m: ClassifyInput): { cls: Cls; loss: number } {
@@ -48,7 +50,10 @@ export function classifyMove(m: ClassifyInput): { cls: Cls; loss: number } {
   if (m.isBest || loss < LIMITS.best) {
     cls = "best";
     // Great: the only good move: every alternative is much worse
-    if (m.isBest && m.secondWin !== null && m.winAfter - m.secondWin >= 18 && m.winBefore < 97 && m.winAfter > 30) cls = "great";
+    // Great: the only good move, or a swing (losing -> equal, equal -> winning) the alternatives miss; the gap shrinks for lower ratings
+    const r = m.rating ?? 1500;
+    const gap = r < 1000 ? 12 : r < 1500 ? 15 : 18;
+    if (m.isBest && m.secondWin !== null && m.winAfter - m.secondWin >= gap && m.winBefore < 97 && m.winAfter > 30) cls = "great";
   } else if (loss <= LIMITS.excellent) cls = "excellent";
   else if (loss <= LIMITS.good) cls = "good";
   else if (loss <= LIMITS.inaccuracy) cls = "inaccuracy";
@@ -59,7 +64,8 @@ export function classifyMove(m: ClassifyInput): { cls: Cls; loss: number } {
   // (a sacrifice that forces mate still counts: the mate is what the sacrifice finds).
   const forcesMate = m.mateAfter !== null && m.mateAfter > 0;
   const winningAnyway = (m.secondWin ?? m.winBefore) >= 95;
-  if ((cls === "best" || cls === "great" || (cls === "excellent" && loss < 1.5)) && m.winAfter >= 50 && (!winningAnyway || forcesMate)) {
+  const lee = (m.rating ?? 1500) < 1200 ? 3 : (m.rating ?? 1500) < 1800 ? 2 : 1.5; // near-top leeway by rating
+  if ((cls === "best" || cls === "great" || (cls === "excellent" && loss < lee)) && m.winAfter >= ((m.rating ?? 1500) < 1200 ? 45 : 50) && (!winningAnyway || forcesMate)) {
     if (m.sacrifice && (m.mateAfter === null || m.mateAfter > 0)) cls = "brilliant";
   }
   // Miss: the opponent just erred and this move doesn't punish it: the winning chance is gone ("often resulting in an
