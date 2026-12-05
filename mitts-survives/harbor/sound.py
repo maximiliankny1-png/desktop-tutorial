@@ -1,4 +1,4 @@
-"""Sound for THE ROAD TO THE SEA (built on The Haven's mixer): voices (Chatterbox clips) + synthesized ambience, score pad, transitions, footsteps, text-triggered SFX.
+"""Sound for HARBOR STATION (from THE ROAD TO THE SEA (built on The Haven's mixer): voices (Chatterbox clips) + synthesized ambience, score pad, transitions, footsteps, text-triggered SFX.
 python3 sound.py out.wav [events.json]      (needs timeline.json; events.json comes from `node render.js events`)"""
 import json, os, re, sys
 import numpy as np, soundfile as sf, librosa
@@ -27,7 +27,7 @@ def put(buf, t0, x, g=1.0):
     if i >= N or i + len(x) <= 0: return
     a = max(0, -i); x = x[a:]; i = max(0, i); x = x[: N - i]; buf[i:i + len(x)] += x * g
 # ------------------------------------------------------------------ voices
-VG = {"N": 1.0, "M": 1.0, "T": .95, "O": 1.0, "P": 1.0, "R": .9, "H": .85, "X": .9, "K": 1.0}
+VG = {"Q": .9, "N": 1.0, "M": 1.0, "T": .95, "O": 1.0, "P": 1.0, "R": .9, "H": .85, "X": .9, "K": 1.0}
 voice_env = np.zeros(N)
 for sc in TL["scenes"]:
     for l in sc["lines"]:
@@ -36,6 +36,8 @@ for sc in TL["scenes"]:
         y = librosa.resample(y, orig_sr=sr, target_sr=SR)
         if l["w"] == "R": y = np.tanh(bp(y, 380, 3300) * 2.6) * .85 + .012 * noise(len(y) / SR)       # small-speaker radio
         if l["w"] == "H": q = np.round(bp(y, 300, 3600) * 14) / 14; y = np.tanh(q * 2.2) * .8 * (1 + .25 * np.sin(2 * np.pi * 55 * tt(len(y) / SR))) + .02 * noise(len(y) / SR)  # automatic message
+        if l["w"] == "Q":   # Theo through the fish-market horn: narrow band, overdriven, long slap echo off the warehouses
+            y = np.tanh(bp(y, 500, 2600) * 3.2) * .8; e = np.zeros(len(y) + int(.75 * SR)); e[:len(y)] += y; e[int(.28 * SR):int(.28 * SR) + len(y)] += .32 * y; e[int(.62 * SR):int(.62 * SR) + len(y)] += .16 * lp(y, 1800); y = e
         if l["w"] == "X":   # the Pale through the radio: a little lower (resample trick, -1.4 st), thin speaker, a cold echo
             y = librosa.resample(y, orig_sr=SR, target_sr=int(SR * 2 ** (1.4 / 12))); y = np.tanh(bp(y, 300, 2800) * 2.2) * .8
             e = np.zeros(len(y) + int(.32 * SR)); e[:len(y)] += y; e[int(.32 * SR):] += .38 * y; y = e + .02 * hp(noise(len(e) / SR), 2000)
@@ -67,6 +69,13 @@ def amb(kind, d):
     elif kind == "bridge": o = lp(noise(d), 600) * (.2 + .12 * np.sin(t * .5)) + bp(noise(d), 900, 1600) * .03 * (1 + np.sin(t * .9))   # mountain wind, a whistle in the steel
     elif kind == "rail": o = rail_clack(d) * .5 + lp(noise(d), 900) * .12
     elif kind == "sea": o = lp(noise(d), 700) * (.15 + .12 * (np.sin(2 * np.pi * t / 6.5) * .5 + .5) ** 2) + hp(lp(noise(d), 5000), 2000) * .015
+    elif kind in ("hill", "dock", "pier", "town"):
+        sw = (np.sin(2 * np.pi * t / 7.5) * .5 + .5) ** 2; g = {"hill": .6, "town": .45, "dock": .8, "pier": 1.2}[kind]
+        o = (lp(noise(d), 600) * (.08 + .1 * sw) + hp(lp(noise(d), 5000), 1800) * .012 * sw) * g + lp(noise(d), 300) * .06 * (kind == "hill")
+        if kind in ("dock", "pier"): o += bp(noise(d), 300, 900) * .02 * (np.sin(2 * np.pi * t / 2.3) > .7)   # water slapping the piles
+    elif kind == "hut": o = lp(noise(d), 350) * .1 * (1 + .5 * np.sin(2 * np.pi * t / 7.5)) + lp(noise(d), 1200) * .015
+    elif kind == "office": o = lp(noise(d), 300) * .08 + hp(lp(noise(d), 3000), 800) * .012 + sine(50, d) * .015
+    elif kind == "deck": o = (sine(41, d) + .5 * sine(82, d)) * .05 * (1 + .05 * np.sin(t * 5)) + lp(noise(d), 700) * (.1 + .05 * np.sin(2 * np.pi * t / 6)) + hp(noise(d), 3000) * .005
     return o * (.4 + .6 * np.minimum(1, np.minimum(t, d - t) / .6))
 for sc in TL["scenes"]:
     seq = [(sc["start"], sc["set"])]
@@ -131,6 +140,16 @@ for e in EV:
         elif nm == "dawn": [put(mix_sfx, t + .8 + k * .7, np.sin(2 * np.pi * np.cumsum(np.linspace(2800, 3600, int(.14 * SR))) / SR) * env(.14, .01, .05), .12) for k in range(6)]
         elif nm == "drop": put(mix_sfx, t, thump(70, .6, .15), .7)
         elif nm == "cough": [put(mix_sfx, t + 2.8 + k * .45, thump(75, .3, .08), .6) for k in range(2)]
+        elif nm == "steps": [put(mix_sfx, t + 1.2 + k * (1.1 - min(.75, k * .03)) + rng.random() * .2, step(0, "gravel"), min(.32, .08 + k * .012)) for k in range(26)]
+        elif nm == "gull":
+            for k in range(3):
+                d = .55; f = np.linspace(2300, 1500, int(d * SR)) * (1 + .08 * np.sin(2 * np.pi * 30 * tt(d))); put(mix_sfx, t + .9 + k * .6, np.sin(2 * np.pi * np.cumsum(f) / SR) * env(d, .03, .2), .2 - k * .05)
+        elif nm == "wave":
+            for k in range(3 if any(abs(l["start"] - t) < .3 and l["t"].startswith("One.") for sc in TL["scenes"] for l in sc["lines"]) else 1):
+                d = 3.0; put(mix_sfx, t + .6 + k * 2.6, lp(noise(d), 2500) * swell(d, .18), .7); put(mix_sfx, t + .6 + k * 2.6, thump(45, 1.2, .4), .5)
+        elif nm == "engine":
+            d = 9.0; tt_ = tt(d); put(mix_sfx, t + .5, (sine(38, d) + .6 * sine(76, d) + .4 * np.sign(np.sin(2 * np.pi * 9.5 * tt_)) * .3) * swell(d, .7) * .5 + lp(noise(d), 400) * swell(d, .7) * .2, .5)
+        elif nm in ("knock", "clink"): pass   # placed on the words below
         elif nm == "blackout": put(mix_sfx, t + .8, thump(38, 2.5, .8), .9); put(mix_sfx, t + .8, whoosh(1.6, 1200, 100), .3)
     elif ty == "step":
         sf_ = "cloth" if e.get("set") == "underpass" else "gravel" if e.get("set") in ("street", "depot") else "stone"
@@ -163,11 +182,28 @@ for sc in TL["scenes"]:
         if "turns the key" in tx or "slams the bus into gear" in tx: put(mix_sfx, word_t(l, "key|gear"), (sine(48, 2.5) + .5 * sine(96, 2.5) + lp(noise(2.5), 700) * .5) * swell(2.5, .25), .45)
         if "bolt snaps" in tx: put(mix_sfx, word_t(l, "snaps"), clang(1.2), .7); put(mix_sfx, word_t(l, "scream"), squeak(.9) + hp(noise(.9), 1800) * env(.9, .01, .3) * .3, .6)
         if "pump handle" in tx or "up, down" in tx: [put(mix_sfx, l["start"] + k * .9, squeak(.3), .12) for k in range(int((l["end"] - l["start"]) / .9))]
+def words_t(l, pat): return [w["s"] for w in l["words"] if re.search(pat, w["w"], re.I)]
+def knock1(): return lp(noise(.2), 650) * env(.2, .001, .03) * 2 + thump(95, .2, .04)
+for sc in TL["scenes"]:
+    for l in sc["lines"]:
+        tx = l["t"].lower()
+        if "clink" in tx: [put(mix_sfx, w + .05, sum(np.sin(2 * np.pi * f * tt(.5)) * np.exp(-tt(.5) / dd) for f, dd in ((2900, .12), (4100, .08), (5300, .05))) * .4, .4) for w in words_t(l, "clink")]
+        if "clack" in tx: [put(mix_sfx, w, click(.1) * 4 + thump(180, .1, .02), .45) for w in words_t(l, "clack")]
+        if "slides the bolt" in tx: put(mix_sfx, word_t(l, "bolt"), hp(noise(.4), 1500) * env(.4, .02, .12) + clang(.4) * .3, .35)
+        if "pulls the lever" in tx or "shutter lever" in tx: put(mix_sfx, word_t(l, "lever"), clang(.6) * .5 + np.pad(thump(120, .2, .04), (0, int(.4 * SR))), .45)
+        if "pinches out" in tx: put(mix_sfx, word_t(l, "pinches"), hp(noise(.15), 3000) * env(.15, .005, .04), .2)
+        if "lights a candle" in tx: put(mix_sfx, word_t(l, "lights"), hp(noise(.5), 2000) * env(.5, .01, .15), .25)
+        if "something knocks" in tx: [put(mix_sfx, word_t(l, "knocks") + .3 + k * .35, knock1(), .5) for k in range(3)]
+        if tx.startswith("three short. three long"):   # S O S on the hull plate, in time with the words
+            ws = l["words"]; a0 = ws[0]["s"]; per = (l["end"] - a0) / 9.6; t_ = a0
+            for k, g in enumerate((.32, .32, .32, .7, .7, .7, .32, .32, .32)): put(mix_sfx, t_, knock1(), .55); t_ += per * (1.5 if g > .5 else .8) + (per * .9 if k in (2, 5) else 0)
+        if "seagull screams" in tx: pass
+        if "loudspeaker crackles" in tx or "loudspeaker booms" in tx or "static comes out of the horn" in tx: put(mix_sfx, word_t(l, "crackles|booms|static"), hp(lp(noise(2.2), 3000), 500) * swell(2.2, .2), .18)
 # ------------------------------------------------------------------ the crowd in the dark east stand (cold open): children crying, parents hushing, shouts for a torch
 _cp = os.path.join(HERE, "sfx", "crowd.wav")
 if os.path.exists(_cp):
-    _cold = next(sc for sc in TL["scenes"] if sc["id"] == "cold"); _l = next(l for l in _cold["lines"] if "children crying" in l["t"]); _y, _sr = sf.read(_cp)
-    _y = _y * np.minimum(1, np.minimum(np.arange(len(_y)) / SR / 1.0, (len(_y) / SR - np.arange(len(_y)) / SR) / 2.0)); put(mix_amb, _l["start"] - .8, _y, .62)
+    _cold = next(sc for sc in TL["scenes"] if sc["id"] == "cold"); _l = next((l for l in _cold["lines"] if "children crying" in l["t"]), None); _y, _sr = sf.read(_cp)
+    _y = _y * np.minimum(1, np.minimum(np.arange(len(_y)) / SR / 1.0, (len(_y) / SR - np.arange(len(_y)) / SR) / 2.0)); put(mix_amb, _l["start"] - .8, _y, .62) if _l else None
 # ------------------------------------------------------------------ cold-open sting on frame one
 put(mix_sfx, 0.0, thump(40, 2.2, .7), 1.0); put(mix_sfx, 0.0, whoosh(1.4, 4000, 150), .35)
 tl_ = next(sc for sc in TL["scenes"] if sc["id"] == "title"); put(mix_sfx, tl_["start"] - 3.0, whoosh(3.0, 250, 5800), .45); put(mix_sfx, tl_["start"] + .15, thump(46, 1.6, .5), .9)
