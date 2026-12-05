@@ -126,9 +126,9 @@ def ellis(mood):
         o += f'<path d="M85 121 C91 115 98 116 100 118 C102 116 109 115 115 121 C108 125 92 125 85 121 Z" fill="{GREY}" {S} stroke-width="3.5"/>'
         o += f'<path d="M90 131 Q95 127 100 131 Q105 135 110 131" fill="none" {S} stroke-width="4"/>'
         # classic facepalm: forearm straight up, palm over the eyes, fingers up on the forehead
-        o += f'<path d="M62 107.5 L93.7 111.9 L82 200 L48 200 Z" fill="{CARD}" {S} stroke-width="5"/>'
-        o += f'<path d="M60 150 Q68 165 72 200" fill="none" stroke="#5e1f2b" stroke-width="3" stroke-linecap="round"/>'
-        o += ('<g transform="translate(82 80) rotate(8)">'
+        o += f'<path d="M68 115.5 L99.7 119.9 L88 200 L54 200 Z" fill="{CARD}" {S} stroke-width="5"/>'
+        o += f'<path d="M66 158 Q74 172 78 200" fill="none" stroke="#5e1f2b" stroke-width="3" stroke-linecap="round"/>'
+        o += ('<g transform="translate(88 88) rotate(8)">'
               f'<rect x="-15" y="24" width="30" height="10" rx="3" fill="{SHIRT}" {S} stroke-width="4"/>'
               f'<rect x="-5.5" y="-20" width="11" height="26" rx="5.5" transform="translate(12 14) rotate(32)" fill="{ESKIN}" {S} stroke-width="4.5"/>'
               f'<path d="M-16 26 L-16 -18 Q-16 -27 -10.7 -27 Q-5.4 -27 -5.4 -21 Q-5.4 -30 0 -30 Q5.4 -30 5.4 -21 Q5.4 -27 10.7 -27 Q16 -27 16 -18 L16 26 Z" fill="{ESKIN}" {S} stroke-width="4.5"/>'
