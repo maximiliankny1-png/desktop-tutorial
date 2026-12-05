@@ -4,6 +4,7 @@ import os
 D = os.path.dirname(os.path.abspath(__file__))
 INK = '#18181c'; Y = '#ffd23f'
 S = f'stroke="{INK}" stroke-linejoin="round" stroke-linecap="round"'
+SN = 'stroke-linejoin="round" stroke-linecap="round"'
 
 def svg(body, vb=200):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {vb} {vb}">{body}</svg>\n'
@@ -26,25 +27,31 @@ def lids(cx=(82, 118), cy=90, top=88, skin='#f4c7a1'):
     return o
 
 def brow(x1, y1, x2, y2, col=INK, w=5):
-    return f'<path d="M{x1} {y1} Q{(x1+x2)/2} {min(y1,y2)-3} {x2} {y2}" fill="none" {S} stroke="{col}" stroke-width="{w}"/>'
+    return f'<path d="M{x1} {y1} Q{(x1+x2)/2} {min(y1,y2)-3} {x2} {y2}" fill="none" {SN} stroke="{col}" stroke-width="{w}"/>'
 
 # ------------------------------------------------------------------ Sev
 SKIN = '#f4c7a1'; HOOD = '#8e939d'; HOOD2 = '#6f747e'; HAIR = '#3a2a22'
 def sev(mood):
     o = ''
     o += f'<path d="M22 200 C26 162 54 148 100 148 C146 148 174 162 178 200 Z" fill="{HOOD}" {S} stroke-width="5"/>'
+    o += f'<clipPath id="sb"><path d="M22 200 C26 162 54 148 100 148 C146 148 174 162 178 200 Z"/></clipPath><g clip-path="url(#sb)"><path d="M128 150 C150 158 170 176 176 204 L132 204 C136 186 134 168 128 150 Z" fill="{HOOD2}" opacity=".55"/>'
+    o += f'<path d="M50 200 C52 186 56 176 62 168 M150 200 C148 186 144 176 138 168" fill="none" {S} stroke-width="3" opacity=".5"/></g>'
     o += f'<ellipse cx="100" cy="152" rx="24" ry="10" fill="{HOOD2}"/>'
     o += f'<path d="M87 112 L87 150 Q100 158 113 150 L113 112 Z" fill="{SKIN}" {S} stroke-width="4.5"/>'
+    o += f'<path d="M89 120 Q100 130 111 120 L111 114 L89 114 Z" fill="#d9a27c"/>'
     o += f'<path d="M60 152 C66 136 80 132 88 134 M140 152 C134 136 120 132 112 134" fill="none" {S} stroke-width="5"/>'
     for x, dx in ((90, -2), (110, 2)):
         o += f'<path d="M{x} 160 L{x+dx} 184" {S} stroke-width="3.5"/><rect x="{x+dx-3.5}" y="182" width="7" height="11" rx="3.5" fill="{Y}" {S} stroke-width="3"/>'
-    for x in (55, 145):
+    for x, d in ((55, 1), (145, -1)):
         o += f'<circle cx="{x}" cy="92" r="11" fill="{SKIN}" {S} stroke-width="4.5"/>'
+        o += f'<path d="M{x+4*d} 86 Q{x-3*d} 92 {x+4*d} 98" fill="none" {S} stroke-width="3"/>'
     o += f'<ellipse cx="100" cy="84" rx="46" ry="48" fill="{SKIN}" {S} stroke-width="5"/>'
-    # hair: swept to the right, with a quiff
-    o += (f'<path d="M55 88 C48 50 72 30 104 31 C134 32 152 52 147 82 C141 70 131 62 118 59 '
-          f'C102 70 78 72 62 64 C58 72 56 80 55 88 Z" fill="{HAIR}" {S} stroke-width="5"/>')
-    o += f'<path d="M100 33 C112 18 138 20 146 34 C134 29 120 31 110 40 Z" fill="{HAIR}" {S} stroke-width="4.5"/>'
+    # hair: messy short crop, fringe swept across to the right
+    o += (f'<path d="M55 96 C49 72 51 50 64 40 Q60 29 74 31 Q78 19 90 25 Q100 13 110 23 Q124 16 127 28 Q143 27 140 40 '
+          f'C150 50 152 70 146 94 L141 94 C140 80 137 70 131 63 Q134 73 127 74 Q122 63 117 70 Q110 59 103 68 '
+          f'Q96 57 89 64 Q84 55 79 58 C70 64 64 74 62 96 Z" fill="{HAIR}" {S} stroke-width="5"/>')
+    o += '<path d="M72 40 Q94 30 120 34 M84 50 Q104 42 126 46" fill="none" stroke="#5c4436" stroke-width="4" stroke-linecap="round"/>'
+    o += f'<path d="M96 48 Q110 54 118 62 M78 50 Q88 54 92 60" fill="none" {S} stroke-width="2.5"/>'
     o += f'<path d="M100 96 C97 102 98 107 104 107" fill="none" {S} stroke-width="4"/>'
     o += '<ellipse cx="70" cy="108" rx="8" ry="5" fill="#f08f7f" opacity=".45"/><ellipse cx="130" cy="108" rx="8" ry="5" fill="#f08f7f" opacity=".45"/>'
     if mood == 'calm':
@@ -72,18 +79,27 @@ ESKIN = '#efbf98'; CARD = '#8b3442'; SHIRT = '#cfe3f5'; GREY = '#cfcfd6'; GREY2 
 def ellis(mood):
     o = ''
     o += f'<path d="M22 200 C26 162 54 148 100 148 C146 148 174 162 178 200 Z" fill="{CARD}" {S} stroke-width="5"/>'
+    o += f'<clipPath id="eb"><path d="M22 200 C26 162 54 148 100 148 C146 148 174 162 178 200 Z"/></clipPath><g clip-path="url(#eb)"><path d="M128 150 C150 158 170 176 176 204 L132 204 C136 186 134 168 128 150 Z" fill="#6c2532" opacity=".7"/>'
+    o += f'<path d="M64 168 q-4 6 0 12 q4 6 0 12 q-4 6 0 12 M136 168 q-4 6 0 12 q4 6 0 12 q-4 6 0 12" fill="none" stroke="#5e1f2b" stroke-width="3" stroke-linecap="round"/></g>'
     o += f'<path d="M88 112 L88 150 L112 150 L112 112 Z" fill="{ESKIN}" {S} stroke-width="4.5"/>'
+    o += f'<path d="M90 118 Q100 128 110 118 L110 114 L90 114 Z" fill="#d49b78"/>'
     o += f'<path d="M78 147 L100 182 L122 147 Z" fill="{SHIRT}" {S} stroke-width="4.5"/>'
+    o += f'<path d="M100 160 L100 182" {S} stroke-width="2.5" opacity=".4"/>'
+    o += f'<path d="M78 147 L100 186 M122 147 L100 186" fill="none" {S} stroke-width="4.5"/>'
     o += f'<path d="M84 146 L100 160 L92 166 Z M116 146 L100 160 L108 166 Z" fill="#fff" {S} stroke-width="3.5"/>'
-    o += f'<circle cx="100" cy="190" r="3.5" fill="{INK}"/>'
+    o += f'<circle cx="96" cy="192" r="4" fill="#e8c27a" {S} stroke-width="2.5"/>'
+    o += f'<path d="M92 200 Q96 188 100 186" fill="none" {S} stroke-width="3"/>'
     o += f'<path d="M137 170 L149 170 L147 161 L139 161 Z" fill="{Y}" {S} stroke-width="3"/>'
     o += f'<path d="M132 170 L152 170" {S} stroke-width="3.5"/>'
-    for x in (57, 143):
+    for x, d in ((57, 1), (143, -1)):
         o += f'<circle cx="{x}" cy="96" r="10" fill="{ESKIN}" {S} stroke-width="4.5"/>'
+        o += f'<path d="M{x+4*d} 91 Q{x-2*d} 96 {x+4*d} 101" fill="none" {S} stroke-width="3"/>'
     o += f'<ellipse cx="100" cy="86" rx="44" ry="47" fill="{ESKIN}" {S} stroke-width="5"/>'
     o += f'<path d="M57 98 C48 72 56 54 72 50 C66 64 66 80 70 98 Z M143 98 C152 72 144 54 128 50 C134 64 134 80 130 98 Z" fill="{GREY}" {S} stroke-width="4.5"/>'
-    o += f'<path d="M86 43 Q100 36 114 43" fill="none" {S} stroke="{GREY2}" stroke-width="4"/>'
-    o += f'<path d="M86 60 Q100 56 114 60" fill="none" stroke="#d09872" stroke-width="3" stroke-linecap="round"/>'
+    o += f'<path d="M86 43 Q100 36 114 43" fill="none" {SN} stroke="{GREY2}" stroke-width="4"/>'
+    o += f'<path d="M84 58 Q100 53 116 58 M88 66 Q100 62 112 66" fill="none" stroke="#d09872" stroke-width="3" stroke-linecap="round"/>'
+    o += f'<path d="M74 118 Q78 124 84 126 M126 118 Q122 124 116 126" fill="none" stroke="#d09872" stroke-width="3" stroke-linecap="round"/>'
+    o += f'<path d="M64 62 q4 -4 8 -2 M136 62 q-4 -4 -8 -2" fill="none" stroke="{GREY2}" stroke-width="3" stroke-linecap="round"/>'
     o += '<ellipse cx="72" cy="112" rx="7" ry="4.5" fill="#e98374" opacity=".45"/><ellipse cx="128" cy="112" rx="7" ry="4.5" fill="#e98374" opacity=".45"/>'
     o += f'<path d="M100 94 C95 104 97 111 106 110" fill="none" {S} stroke-width="4"/>'
     if mood == 'pleased':
@@ -96,14 +112,15 @@ def ellis(mood):
         o += f'<path d="M93 127 L107 127" {S} stroke-width="4"/>'
     elif mood == 'concerned':
         o += f'<circle cx="82" cy="91" r="4.5" fill="{INK}"/><circle cx="118" cy="91" r="4.5" fill="{INK}"/>'
-        o += brow(70, 70, 92, 68, GREY2, 7) + f'<path d="M108 74 L130 79" {S} stroke="{GREY2}" stroke-width="7"/>'
+        o += brow(70, 70, 92, 68, GREY2, 7) + f'<path d="M108 74 L130 79" {SN} stroke="{GREY2}" stroke-width="7"/>'
         o += f'<path d="M90 130 Q100 123 110 130" fill="none" {S} stroke-width="4"/>'
     if mood != 'facepalm':
         o += f'<path d="M85 121 C91 115 98 116 100 118 C102 116 109 115 115 121 C108 125 92 125 85 121 Z" fill="{GREY}" {S} stroke-width="3.5"/>'
     # glasses
     o += (f'<circle cx="82" cy="90" r="15" fill="#fff" fill-opacity=".18" {S} stroke-width="4.5"/>'
           f'<circle cx="118" cy="90" r="15" fill="#fff" fill-opacity=".18" {S} stroke-width="4.5"/>'
-          f'<path d="M97 89 Q100 85 103 89 M67 88 L58 86 M133 88 L142 86" fill="none" {S} stroke-width="4"/>')
+          f'<path d="M97 89 Q100 85 103 89 M67 88 L58 86 M133 88 L142 86" fill="none" {S} stroke-width="4"/>'
+          f'<path d="M73 82 L78 78 M109 82 L114 78" stroke="#fff" stroke-width="3" stroke-linecap="round"/>')
     if mood == 'facepalm':
         o += f'<path d="M85 121 C91 115 98 116 100 118 C102 116 109 115 115 121 C108 125 92 125 85 121 Z" fill="{GREY}" {S} stroke-width="3.5"/>'
         o += f'<path d="M90 131 Q95 127 100 131 Q105 135 110 131" fill="none" {S} stroke-width="4"/>'
