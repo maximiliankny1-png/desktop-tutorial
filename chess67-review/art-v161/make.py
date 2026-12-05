@@ -115,6 +115,9 @@ def ellis(mood):
         o += f'<circle cx="82" cy="91" r="4.5" fill="{INK}"/><circle cx="118" cy="91" r="4.5" fill="{INK}"/>'
         o += brow(70, 70, 92, 68, GREY2, 7) + f'<path d="M108 74 L130 79" {SN} stroke="{GREY2}" stroke-width="7"/>'
         o += f'<path d="M90 130 Q100 123 110 130" fill="none" {S} stroke-width="4"/>'
+    elif mood == 'facepalm':
+        o += f'<path d="M76 93 Q82 89 88 93 M112 93 Q118 89 124 93" fill="none" {S} stroke-width="4"/>'
+        o += brow(70, 72, 92, 76, GREY2, 7) + brow(108, 76, 130, 72, GREY2, 7)
     if mood != 'facepalm':
         o += f'<path d="M85 121 C91 115 98 116 100 118 C102 116 109 115 115 121 C108 125 92 125 85 121 Z" fill="{GREY}" {S} stroke-width="3.5"/>'
     # glasses
@@ -126,9 +129,14 @@ def ellis(mood):
         o += f'<path d="M85 121 C91 115 98 116 100 118 C102 116 109 115 115 121 C108 125 92 125 85 121 Z" fill="{GREY}" {S} stroke-width="3.5"/>'
         o += f'<path d="M90 131 Q95 127 100 131 Q105 135 110 131" fill="none" {S} stroke-width="4"/>'
         # classic facepalm: forearm straight up, palm over the eyes, fingers up on the forehead
-        o += f'<path d="M68 115.5 L99.7 119.9 L88 200 L54 200 Z" fill="{CARD}" {S} stroke-width="5"/>'
-        o += f'<path d="M66 158 Q74 172 78 200" fill="none" stroke="#5e1f2b" stroke-width="3" stroke-linecap="round"/>'
-        o += ('<g transform="translate(88 88) rotate(8)">'
+        # arm from his shoulder, bent at the elbow, forearm up to the hand
+        ARM = 'M40 166 L57 186 L81 123'
+        o += '<clipPath id="ac"><path d="M22 200 C25 170 36 157 52 151 L52 0 L200 0 L200 200 Z"/></clipPath><g clip-path="url(#ac)">'
+        o += f'<path d="{ARM}" fill="none" stroke="{INK}" stroke-width="33" stroke-linejoin="round" stroke-linecap="round"/>'
+        o += f'<path d="{ARM}" fill="none" stroke="{CARD}" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/></g>'
+        o += f'<clipPath id="sh"><circle cx="40" cy="166" r="22"/></clipPath><path d="M22 200 C26 162 54 148 100 148 C146 148 174 162 178 200 Z" fill="none" {S} stroke-width="5" clip-path="url(#sh)"/>'
+        o += f'<path d="M51 181 Q56 176 62 180" fill="none" stroke="#5e1f2b" stroke-width="3" stroke-linecap="round"/>'
+        o += ('<g transform="translate(92 93) rotate(20)">'
               f'<rect x="-15" y="24" width="30" height="10" rx="3" fill="{SHIRT}" {S} stroke-width="4"/>'
               f'<rect x="-5.5" y="-20" width="11" height="26" rx="5.5" transform="translate(-12 14) rotate(-32)" fill="{ESKIN}" {S} stroke-width="4.5"/>'
               f'<path d="M-16 26 L-16 -18 Q-16 -27 -10.7 -27 Q-5.4 -27 -5.4 -21 Q-5.4 -30 0 -30 Q5.4 -30 5.4 -21 Q5.4 -27 10.7 -27 Q16 -27 16 -18 L16 26 Z" fill="{ESKIN}" {S} stroke-width="4.5"/>'
