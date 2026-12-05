@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(../../dead-city/source/engine/fonts/Poppins-Bold.ttf)}body{margin:0;background:#000}</style></head><body><canvas id="c"></canvas>
+<script>
+// clean frames for thumbnails: the real engine, no HUD/captions, at ?ss= (default 8/3 -> 5120x2880)
+const SSQ = +(new URLSearchParams(location.search).get('ss')) || 8 / 3;
+const get = f => { const x = new XMLHttpRequest(); x.open('GET', '../' + f, false); x.send(); return x.responseText; };
+let src = ['engine/core.js', 'engine/cast.js', 'engine/sets_a.js', 'engine/sets_b.js', 'engine/sets_c.js', 'engine/bus.js', 'engine/cards.js', 'timeline.js', 'engine/director.js', 'engine/road.js', 'engine/road2.js', 'engine/road3.js', 'engine/road4.js', 'engine/road5.js', 'engine/road6.js', 'engine/road7.js', 'engine/road8.js', 'engine/road9.js'].map(get).join('\n;\n');
+src = src.replace('SS = 1;', 'SS = ' + SSQ + ';').replace('drawHUD(X, t, S); drawCaption(X, t);', '');
+const s = document.createElement('script'); s.textContent = src; document.body.appendChild(s);
+</script></body></html>
