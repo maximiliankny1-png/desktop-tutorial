@@ -32,7 +32,7 @@ import { load, newId, playStore, save, saveGame, useSettings } from "../lib/stor
 import { toast } from "../lib/toast.ts";
 import { START_FEN, today } from "../lib/tree.ts";
 import { openingOf } from "../lib/openings.ts";
-import { boardIntoView } from "../lib/mobile.ts";
+import { boardIntoView, useIsMobile } from "../lib/mobile.ts";
 import { t } from "../lib/i18n.ts";
 
 type Phase = "setup" | "playing";
@@ -264,6 +264,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
       timeControl: st.timeLabel,
       userColor: st.userColor,
       opening: openingOf(fens) ?? undefined,
+      reason: res.reason,
     });
     // stats
     const key = String(st.elo);
@@ -277,6 +278,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
       return { stats: { ...s.stats, [key]: next } };
     });
     // personal rating (rated games: normal start position, not a lesson)
+    const userMoves = st.moves.filter((_, i) => (i % 2 === 0) === (st.userColor === "w")).length;
     if (st.rated) {
       const score = res.result === "1/2-1/2" ? 0.5 : userWon ? 1 : 0;
       playStore.set((s) => {
@@ -288,7 +290,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
         return {
           rating,
           ratingGames: games + 1,
-          ratingHistory: [...(s.ratingHistory ?? []).slice(-299), { t: Date.now(), r: rating, opp: st.elo, s: score }],
+          ratingHistory: [...(s.ratingHistory ?? []).slice(-299), { t: Date.now(), r: rating, opp: st.elo, s: score, m: userMoves }],
         };
       });
     }
@@ -701,6 +703,8 @@ export default function Play({ params }: { params?: NavState["params"] }) {
   );
 
   let panel: JSX.Element;
+  let gameButtons: JSX.Element | null = null;
+  const mobile = useIsMobile();
   if (phase === "setup" || !st) {
     const stats = prefs.stats[String(prefs.elo)];
     panel = (
@@ -867,8 +871,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
       );
     }
     const over = !!st.result;
-    panel = (
-      <>
+    const gameInfo = (
         <div className="card row" style={{ padding: 12, flex: "none" }}>
           <div className="grow col" style={{ gap: 2 }}>
             <span style={{ fontWeight: 700 }}>
@@ -880,37 +883,11 @@ export default function Play({ params }: { params?: NavState["params"] }) {
             </span>
           </div>
         </div>
-        {prefs.showMoves !== false ? (
-          <div className="moves-box">
-            <button className="moves-hide" onClick={() => playStore.set({ showMoves: false })} title={t("Hide moves")} aria-label={t("Hide moves")}>
-              <Icon.x />
-            </button>
-            <div className="moves" ref={moveListRef}>
-              {rows.length ? rows : <div className="faint" style={{ padding: 14 }}>{st.userColor === "w" ? t("Your move.") : t("Bot is thinking...")}</div>}
-              {over && (
-                <div className="result-card" style={{ padding: "10px 14px", fontWeight: 700, textAlign: "center" }}>
-                  {st.result!.result} · {st.result!.reason}
-                </div>
-              )}
-            </div>
-          </div>
-        ) : (
-          <button className="btn small moves-show" onClick={() => playStore.set({ showMoves: true })}>
-            {t("Show moves")}
-          </button>
-        )}
-        <div className="chat" ref={chatRef}>
-          <div className="chat-head">
-            <SevFace mood={sevMood} />
-            <b>{botName(st.elo)}</b>
-          </div>
-          {chat.map((c, i) => (
-            <div key={i} className={`chat-line ${c.from}`}>
-              <span className="who">{c.from === "coach" ? t("Coach") : c.from === "bot" ? "Sev" : ""}</span>
-              {c.text}
-            </div>
-          ))}
-        </div>
+    );
+    // v1.7.4: on phones the move buttons and Takeback / Draw / Resign sit right under the board (like focus mode),
+    // then the move list, then the chat
+    gameButtons = (
+      <>
         <div className="controls">
           <button className="btn icon" title={t("First")} onClick={() => setViewIdx(0)}>
             <Icon.first />
@@ -966,6 +943,44 @@ export default function Play({ params }: { params?: NavState["params"] }) {
         )}
       </>
     );
+    panel = (
+      <>
+        {!mobile && gameInfo}
+        {prefs.showMoves !== false ? (
+          <div className="moves-box">
+            <button className="moves-hide" onClick={() => playStore.set({ showMoves: false })} title={t("Hide moves")} aria-label={t("Hide moves")}>
+              <Icon.x />
+            </button>
+            <div className="moves" ref={moveListRef}>
+              {rows.length ? rows : <div className="faint" style={{ padding: 14 }}>{st.userColor === "w" ? t("Your move.") : t("Bot is thinking...")}</div>}
+              {over && (
+                <div className="result-card" style={{ padding: "10px 14px", fontWeight: 700, textAlign: "center" }}>
+                  {st.result!.result} · {st.result!.reason}
+                </div>
+              )}
+            </div>
+          </div>
+        ) : (
+          <button className="btn small moves-show" onClick={() => playStore.set({ showMoves: true })}>
+            {t("Show moves")}
+          </button>
+        )}
+        <div className="chat" ref={chatRef}>
+          <div className="chat-head">
+            <SevFace mood={sevMood} />
+            <b>{botName(st.elo)}</b>
+          </div>
+          {chat.map((c, i) => (
+            <div key={i} className={`chat-line ${c.from}`}>
+              {c.from === "coach" && <span className="who">{t("Coach")}</span>}
+              {c.text}
+            </div>
+          ))}
+        </div>
+        {!mobile && gameButtons}
+        {mobile && gameInfo}
+      </>
+    );
   }
 
   const r = st?.result;
@@ -977,6 +992,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
         bottom={userBar}
         board={board}
         panel={panel}
+        underBoard={mobile && gameButtons ? <div className="game-buttons col">{gameButtons}</div> : undefined}
         focusSide={
           st && !st.result ? (
             <>

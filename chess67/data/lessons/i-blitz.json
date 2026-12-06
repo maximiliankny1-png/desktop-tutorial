@@ -1,11 +1,12 @@
 {
  "title": "Blitz and bullet tips",
  "summary": [
-  "Never give up in blitz: the clock and the opponent's mistakes give you chances in lost positions.",
-  "Beware of premove blunders: a premove can hang a piece if the opponent does something unexpected.",
-  "Avoid long main-line theory you only half know; choose practical setups and positions you understand.",
-  "Give your opponent problems: moves that make threats or force decisions cost them time.",
-  "Spend your thinking time only in critical positions; play the rest on instinct, and stop playing before frustration takes over."
+  "Never give up in blitz: the clock and the opponent's mistakes give you chances in lost positions; make them actually find the mate.",
+  "Don't assume when premoving: hustlers play unexpected moves on purpose, so only premove when you're sure it's safe.",
+  "Avoid long main-line theory; Nakamura picks sidelines (like 1.b3 or Nc3 against the Sicilian) to get opponents out of their preparation.",
+  "Be a troublemaker: keep the position complex and make threats instead of simplifying, so the opponent has to find good moves quickly.",
+  "Spend time only in critical positions where a forced win may be near; play the rest within seconds. Up material or short of time? Trade pieces: simple positions are fast to play.",
+  "If you catch yourself talking to your mouse, stop and take a break before your rating drops."
  ],
  "keyIdea": "In fast games: never give up, avoid premove blunders, keep it practical and think only in critical positions.",
  "exam": [
@@ -50,5 +51,6 @@
    "answer": 0
   }
  ],
- "basis": "chapters"
+ "basis": "transcript",
+ "checked": "2026-12-07"
 }

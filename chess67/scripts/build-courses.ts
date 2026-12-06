@@ -22,7 +22,7 @@ for (const c of structure.courses) {
     const text = JSON.parse(readFileSync(file, "utf8"));
     let lesson: Record<string, unknown>;
     if (l.existing) {
-      lesson = text;
+      lesson = { ...text, basis: text.basis ?? "transcript" };
     } else {
       const v = videos[l.video];
       if (!v) throw new Error(`no video metadata for ${l.id} (${l.video})`);
@@ -42,7 +42,9 @@ for (const c of structure.courses) {
         keyIdea: text.keyIdea,
         practice,
         exam: text.exam,
-        ...(text.basis ? { basis: text.basis } : {}),
+        // v1.7.4: every lesson says how its text was written ("transcript" or "chapters") and, if re-checked, when
+        basis: text.basis ?? "transcript",
+        ...(text.checked ? { checked: text.checked } : {}),
       };
     }
     for (const q of (lesson.exam as { options: string[]; answer: number }[]) ?? []) {

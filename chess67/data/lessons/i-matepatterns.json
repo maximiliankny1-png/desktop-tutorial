@@ -1,21 +1,21 @@
 {
- "title": "Six checkmate patterns",
+ "title": "Mating patterns against the castled king",
  "summary": [
-  "Rook combinations: two rooks (or rook and queen) on the 7th and 8th ranks mate a king on the edge.",
-  "The h7/h2 square: queen and bishop (or knight) aimed at h7 is the classic mate on a castled king.",
-  "The g7/g2 square: a queen landing on g7 with support from a bishop or pawn is mate.",
-  "The dovetail: a queen next to the king, diagonally, mates when the king's own pieces block its escape.",
-  "Knight and bishop clamps and the smothered mate (a knight mates a king boxed in by its own pieces) finish attacks too."
+  "Rook mates: the back-rank mate (sometimes after a queen sacrifice that deflects an overloaded defender) and the rook-and-knight box, like the Arabian mate in the corner.",
+  "The h7/h2 square: a queen and bishop battery mates there; remove the f6 knight that guards it, or play the Greek gift Bxh7+ and Ng5. The 'boomerang': take with the bishop first, then bring it back to cut the king's escape.",
+  "The g7/g2 square: a queen and bishop battery, Bh6 when king and queen share the g-file, or a queen-and-bishop clamp on the dark squares when the dark-squared bishop is gone.",
+  "The dovetail: a protected queen next to the king, diagonally, takes every escape square on the diagonal.",
+  "Knight and bishop clamps: the bishop takes away the squares and the knight gives mate. The smothered mate: a knight mates a king boxed in by its own pieces, often after a queen sacrifice in the corner."
  ],
- "keyIdea": "Rook combos, the h7 and g7 squares, the dovetail, the knight-bishop clamp and the smothered mate: learn the shapes.",
+ "keyIdea": "Back rank and rook-and-knight mates, the h7 and g7 squares, the dovetail, knight-and-bishop clamps and the smothered mate.",
  "exam": [
   {
    "q": "Which square is the target in the most common mate on a castled king?",
    "options": [
     "h7 (h2 for White)",
     "a7",
-    "e5",
-    "d8"
+    "e8",
+    "d4"
    ],
    "answer": 0
   },
@@ -24,31 +24,32 @@
    "options": [
     "A knight mates a king surrounded by its own pieces",
     "A queen mates on the back rank",
-    "A stalemate",
-    "A mate with two bishops"
+    "Two rooks mate on the edge",
+    "A pawn mates the king"
    ],
    "answer": 0
   },
   {
    "q": "What makes the dovetail mate work?",
    "options": [
-    "The king's own pieces block its escape squares",
-    "The king is in the centre",
-    "There are no pawns",
-    "The rooks are traded"
+    "A protected queen beside the king takes its diagonal escapes",
+    "A knight check from the corner",
+    "A pawn on the seventh rank",
+    "Two bishops side by side"
    ],
    "answer": 0
   },
   {
-   "q": "Two rooks on the 7th and 8th ranks mate a king where?",
+   "q": "What is the Greek gift?",
    "options": [
-    "On the edge of the board",
-    "In the centre",
-    "Behind its pawns only",
-    "Anywhere"
+    "Bxh7+ followed by Ng5 and the queen",
+    "A rook sacrifice on g7",
+    "A knight fork on f7",
+    "A pawn storm on the queenside"
    ],
    "answer": 0
   }
  ],
- "basis": "chapters"
+ "basis": "transcript",
+ "checked": "2026-12-07"
 }

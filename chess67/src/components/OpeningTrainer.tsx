@@ -9,7 +9,8 @@ import { t } from "../lib/i18n.ts";
 import { moveIdea } from "../lib/moveIdea.ts";
 import OpeningLearn from "./OpeningLearn.tsx";
 import { guideFor } from "../lib/openingGuide.ts";
-const guideIdea = (name: string) => guideFor(name, "").idea.split(". ")[0] + (guideFor(name, "").idea ? "." : "");
+import { FAMILIES, REP_GROUPS, familyById, familyOf, suggestedFamilies } from "../lib/repertoire.ts";
+import { useMyRating } from "../lib/myRating.ts";
 import type { Move } from "chess.js";
 
 type Line = [eco: string, name: string, pgn: string];
@@ -47,10 +48,68 @@ const POPULAR_FAMILIES = [
   "Four Knights Game",
   "Dutch Defense",
 ];
-export const trainerStore = createStore<{ cards: Record<string, Card>; newPerDay: number; filter: string; newToday: { day: string; n: number } }>(
-  "openingTrainer",
-  { cards: {}, newPerDay: 10, filter: "", newToday: { day: "", n: 0 } },
-);
+export const trainerStore = createStore<{
+  cards: Record<string, Card>;
+  newPerDay: number;
+  filter: string;
+  newToday: { day: string; n: number };
+  /** v1.7.4: the chosen opening families (repertoire.ts); null = not picked yet */
+  families: string[] | null;
+  /** v1.7.4: drill every line instead of the chosen families */
+  allLines: boolean;
+}>("openingTrainer", { cards: {}, newPerDay: 10, filter: "", newToday: { day: "", n: 0 }, families: null, allLines: false });
+
+/** v1.7.4 first step: pick one opening for White, one against 1.e4 and one against 1.d4 (more can be added later) */
+function RepertoirePicker(props: { initial: string[]; first: boolean; onDone: (ids: string[]) => void; onAll: () => void; onCancel?: () => void }) {
+  const rating = useMyRating().value;
+  const suggested = suggestedFamilies(rating);
+  const [sel, setSel] = useState<string[]>(props.initial.length ? props.initial : suggested);
+  const toggle = (id: string) => setSel((xs) => (xs.includes(id) ? xs.filter((x) => x !== id) : [...xs, id]));
+  return (
+    <div className="card col rep-picker" style={{ gap: 14 }}>
+      <div className="col" style={{ gap: 4 }}>
+        <h2 style={{ margin: 0 }}>{props.first ? t("Pick your openings") : t("Add more openings")}</h2>
+        <span className="muted">
+          {props.first
+            ? t("Start with one opening for White, one against 1.e4 and one against 1.d4. The suggestions fit a {rating} rating; you can add more later.", { rating })
+            : t("Tap to add or remove. The trainer drills only the openings you pick.")}
+        </span>
+      </div>
+      {REP_GROUPS.map((g) => (
+        <div key={g.id} className="col" style={{ gap: 6 }}>
+          <span className="label">{t(g.label)}</span>
+          <div className="rep-grid">
+            {FAMILIES.filter((f) => f.group === g.id).map((f) => {
+              const on = sel.includes(f.id);
+              return (
+                <button key={f.id} className={`rep-opt${on ? " on" : ""}`} aria-pressed={on} onClick={() => toggle(f.id)}>
+                  <b>
+                    {f.name}
+                    {suggested.includes(f.id) && <span className="rep-tag">{t("Suggested")}</span>}
+                  </b>
+                  <span>{f.blurb}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+      <div className="row wrap" style={{ gap: 10 }}>
+        <button className="btn primary big" disabled={!sel.length} onClick={() => props.onDone(FAMILIES.filter((f) => sel.includes(f.id)).map((f) => f.id))}>
+          {props.first ? t("Start training") : t("Save")}
+        </button>
+        {props.onCancel && (
+          <button className="btn" onClick={props.onCancel}>
+            {t("Cancel")}
+          </button>
+        )}
+        <button className="btn ghost" onClick={props.onAll}>
+          {t("Train all lines instead")}
+        </button>
+      </div>
+    </div>
+  );
+}
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -122,16 +181,28 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
     prevMove.current = mv;
   };
 
+  // v1.7.4: users who trained before the picker existed keep all lines until they pick
+  const legacy = st.families === null && Object.keys(st.cards).length > 0;
+  const allMode = st.allLines || legacy;
+  const chosen = st.families ?? [];
+  const [picking, setPicking] = useState(false);
+  const needPick = !allMode && !chosen.length;
   const filtered = useMemo(() => {
     const f = st.filter.trim().toLowerCase();
-    const base = f ? lines.filter((l) => (l[0] + " " + l[1]).toLowerCase().includes(f)) : lines;
+    const mine = allMode ? lines : lines.filter((l) => familyOf(l, chosen));
+    const base = f ? mine.filter((l) => (l[0] + " " + l[1]).toLowerCase().includes(f)) : mine;
     // popular families first, then shorter (more basic) lines
     const rank = (l: Line) => {
       const i = POPULAR_FAMILIES.findIndex((f) => l[1].startsWith(f));
       return i < 0 ? POPULAR_FAMILIES.length : i;
     };
-    return base.slice().sort((a, b) => rank(a) - rank(b) || a[2].length - b[2].length);
-  }, [lines, st.filter]);
+    // chosen families in the order picked (White, then 1.e4, then 1.d4), shorter lines first
+    const famRank = (l: Line) => {
+      const fam = familyOf(l, chosen);
+      return fam ? chosen.indexOf(fam.id) : 0;
+    };
+    return base.slice().sort((a, b) => (allMode ? 0 : famRank(a) - famRank(b)) || rank(a) - rank(b) || a[2].length - b[2].length);
+  }, [lines, st.filter, allMode, chosen.join(",")]);
 
   const now = Date.now();
   const due = filtered.filter((l) => st.cards[l[2]] && st.cards[l[2]].due <= now);
@@ -158,7 +229,9 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
     prevMove.current = null;
     if (!item) return;
     const moves = lineMoves(item.line[2]);
-    const user = moves.length % 2 === 1 ? "w" : "b";
+    // a chosen family is drilled from its side (Caro-Kann as Black); all lines: the side that makes the last move
+    const fam = allMode ? null : familyOf(item.line, trainerStore.get().families ?? []);
+    const user = fam ? fam.side : moves.length % 2 === 1 ? "w" : "b";
     const chess = new Chess();
     run.current = { chess, moves, idx: 0, user };
     setFen(chess.fen());
@@ -254,6 +327,15 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
     if (!current) begin(pickNext());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lines.length]);
+  // a new repertoire (or All lines): start over with its first line
+  const repKey = `${allMode}|${chosen.join(",")}`;
+  const repRef = useRef(repKey);
+  useEffect(() => {
+    if (repRef.current === repKey) return;
+    repRef.current = repKey;
+    begin(needPick ? null : pickNext());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [repKey]);
 
   const r = run.current;
   // v1.7.2: the move the line wants next (shown with its idea in learn mode or after a hint)
@@ -272,6 +354,22 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
   const PIECE_NAME: Record<string, string> = { p: t("Pawn"), n: t("Knight"), b: t("Bishop"), r: t("Rook"), q: t("Queen"), k: t("King") };
   (window as unknown as { __c67opening?: unknown }).__c67opening = r ? { moves: r.moves, idx: r.idx, user: r.user, mode } : null; // automated UI tests
   const orient = r?.user === "b" ? "black" : "white";
+  if (needPick || picking)
+    return (
+      <RepertoirePicker
+        first={needPick}
+        initial={chosen}
+        onDone={(ids) => {
+          trainerStore.set({ families: ids, allLines: false });
+          setPicking(false);
+        }}
+        onAll={() => {
+          trainerStore.set({ allLines: true });
+          setPicking(false);
+        }}
+        onCancel={needPick ? undefined : () => setPicking(false)}
+      />
+    );
   return (
     <div className="col" style={{ gap: 14 }}>
       <div className="row wrap" style={{ gap: 18 }}>
@@ -316,6 +414,16 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
       {!current ? (
         <div className="card muted" style={{ textAlign: "center", padding: 30 }}>
           {t("All caught up. No reviews due and today's new lines are done. Raise \"new lines per day\" or come back tomorrow.")}
+          <div className="row" style={{ justifyContent: "center", marginTop: 12, gap: 8 }}>
+            <button className="btn" onClick={() => setPicking(true)}>
+              {chosen.length ? t("Add more openings") : t("Pick your openings")}
+            </button>
+            {!allMode && (
+              <button className="btn" onClick={() => trainerStore.set({ allLines: true })}>
+                {t("All lines")}
+              </button>
+            )}
+          </div>
         </div>
       ) : (
         <div className="lesson-board-wrap">
@@ -353,6 +461,25 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
             );
           })()}
           <div className="col" style={{ gap: 10, flex: 1, minWidth: 240 }}>
+            <div className="rep-bar row wrap">
+              <div className="seg" role="tablist">
+                <button className={!allMode ? "on" : ""} onClick={() => (chosen.length ? trainerStore.set({ allLines: false }) : setPicking(true))}>
+                  {t("My openings")}
+                </button>
+                <button className={allMode ? "on" : ""} onClick={() => trainerStore.set({ allLines: true })}>
+                  {t("All lines")}
+                </button>
+              </div>
+              {!allMode &&
+                chosen.map((id) => (
+                  <span key={id} className="pill">
+                    {familyById(id)?.name ?? id}
+                  </span>
+                ))}
+              <button className="btn small" onClick={() => setPicking(true)}>
+                {chosen.length ? t("Add more openings") : t("Pick your openings")}
+              </button>
+            </div>
             <div className="ot-head">
               <span className="label">{current.isNew ? t("New line") : t("Review")}</span>
               <div className="ot-name">{current.line[1]}</div>
@@ -360,7 +487,7 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
                 <span className="pill">{current.line[0]}</span>
                 <span className="pill">{orient === "white" ? t("You play White") : t("You play Black")}</span>
               </div>
-              {guideIdea(current.line[1]) && <div className="muted small" style={{ lineHeight: 1.5 }}>{guideIdea(current.line[1])}</div>}
+              {guideFor(current.line[1], current.line[2]).idea && <div className="muted small" style={{ lineHeight: 1.5 }}>{guideFor(current.line[1], current.line[2]).idea}</div>}
             </div>
             <div className="ot-task">
               {mode === "done"
@@ -428,7 +555,7 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
                 </button>
               </div>
             )}
-            <OpeningLearn name={current.line[1]} pgn={current.line[2]} compact={mode === "test"} />
+            <OpeningLearn name={current.line[1]} pgn={current.line[2]} compact={mode === "test"} noIdea />
           </div>
         </div>
       )}

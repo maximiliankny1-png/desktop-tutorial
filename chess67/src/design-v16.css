@@ -1748,23 +1748,32 @@ img.hop {
   width: 16px;
   height: 16px;
 }
+/* v1.7.4: text and art in their own grid columns, so the description never runs under the yellow circle */
 .lesson3 {
   grid-row: span 2;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas: "hd hd" "title art" "text art" "foot foot";
+  column-gap: 16px;
   min-height: 310px;
 }
+.lesson3 .hd {
+  grid-area: hd;
+}
 .lesson3 h2 {
+  grid-area: title;
   font: 800 30px/1.08 var(--font-text);
   letter-spacing: -0.6px;
   margin: 16px 0 6px;
-  max-width: 300px;
   position: relative;
   z-index: 1;
+  overflow-wrap: anywhere;
 }
 .lesson3 p {
+  grid-area: text;
+  align-self: start;
   color: var(--ink-2);
-  max-width: 250px;
   margin: 0;
   position: relative;
   z-index: 1;
@@ -1774,11 +1783,10 @@ img.hop {
   overflow: hidden;
 }
 .lesson3 .lesson-art {
-  position: absolute;
-  right: 14px;
-  bottom: 14px;
-  width: 190px;
-  height: 190px;
+  grid-area: art;
+  align-self: end;
+  width: 170px;
+  height: 170px;
   color: var(--ink);
   pointer-events: none;
 }
@@ -1786,8 +1794,9 @@ img.hop {
   fill: #e8bf3a;
 }
 .lesson3 .foot {
-  margin-top: auto;
+  grid-area: foot;
   padding-top: 18px;
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -2559,20 +2568,19 @@ img.hop {
   .lesson3 {
     min-height: 236px;
   }
+  .lesson3 {
+    column-gap: 10px;
+  }
   .lesson3 h2 {
-    font-size: 26px;
-    max-width: 210px;
+    font-size: 24px;
   }
   .lesson3 p {
-    max-width: 190px;
     font-size: 14px;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
   }
   .lesson3 .lesson-art {
-    width: 140px;
-    height: 140px;
-    right: 10px;
-    bottom: 12px;
+    width: 108px;
+    height: 108px;
   }
   .lesson3 .foot .pills {
     display: none;
@@ -2670,10 +2678,6 @@ img.hop {
   direction: ltr;
 }
 /* RTL: the spot art and Sev's bubble tail mirror to the other side */
-[dir="rtl"] .lesson3 .lesson-art {
-  right: auto;
-  left: 14px;
-}
 [dir="rtl"] .sev3-bubble {
   border-radius: 16px 16px 4px 16px;
 }
@@ -2931,3 +2935,116 @@ img.me-avatar.me-photo { object-fit: cover; background: var(--s2); display: inli
 .profile-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 /* v1.7.3: the app icon is the logo in the top bar (both modes) */
 .logo img.logo-app { width: 32px; height: 32px; border-radius: 8px; filter: none; }
+
+/* v1.7.4: Home's lesson card on very narrow phones (320 px) */
+@media (max-width: 340px) {
+  .lesson3 h2 {
+    font-size: 21px;
+  }
+  .lesson3 .lesson-art {
+    width: 84px;
+    height: 84px;
+  }
+}
+
+/* v1.7.4: Play on phones: move buttons + Takeback / Draw / Resign right under the board, before the moves and the chat */
+.board-page.mobile .game-buttons {
+  gap: 8px;
+  margin: 8px 0 4px;
+  flex: none;
+}
+.board-page.mobile .game-buttons .controls {
+  justify-content: center;
+}
+
+/* v1.7.4: Rated puzzles: rating + last change beside "Black to move"; on phones the status sits right under the board */
+.puzzle-status .puz-rating {
+  margin-left: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+  white-space: nowrap;
+  flex: none;
+}
+[dir="rtl"] .puzzle-status .puz-rating {
+  margin-left: 0;
+  margin-right: auto;
+}
+.puz-rating b {
+  font-size: 15px;
+}
+.puz-rating b.up {
+  color: var(--good-ink);
+}
+.puz-rating b.down {
+  color: var(--bad-ink);
+}
+.board-page.mobile .puz-under {
+  margin: 8px 0 4px;
+  flex: none;
+}
+
+/* v1.7.4 Openings trainer: "Pick your openings" + the repertoire bar */
+.rep-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+.rep-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  text-align: start;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 120ms var(--ease-out), border-color 120ms;
+}
+.rep-opt:active {
+  transform: scale(0.97);
+}
+.rep-opt b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-weight: 800;
+}
+.rep-opt span {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.rep-opt.on {
+  border-color: var(--ink);
+  background: var(--s1);
+}
+.rep-opt .rep-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #18181c;
+  background: var(--hi);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.rep-bar {
+  gap: 8px;
+  align-items: center;
+}
+@media (max-width: 760px) {
+  .rep-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* button icons never get squeezed by a long label (Takeback on a 375 px phone) */
+.btn svg {
+  flex-shrink: 0;
+}

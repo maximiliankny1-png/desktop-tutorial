@@ -14,8 +14,13 @@ export function isPhoneWeb(): boolean {
   if (!isWeb || typeof matchMedia === "undefined") return false;
   return matchMedia("(pointer: coarse)").matches && /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent);
 }
-/** true until the phone user has answered "Download the full engine?" once */
-export const phoneEngineChoiceNeeded = () => isPhoneWeb() && settingsStore.get().phoneEngine === "ask";
+/** v1.7.4: the website on a phone uses the small net unless the user picked the full engine in Settings (never asks) */
+/** the connection is Wi-Fi or wired: true / false where the browser says (Chrome on Android), null where it doesn't (Safari) */
+export function onWifi(): boolean | null {
+  const c = (navigator as Navigator & { connection?: { type?: string } }).connection;
+  if (!c?.type || c.type === "unknown") return null;
+  return c.type === "wifi" || c.type === "ethernet";
+}
 const fullAllowed = () => !isPhoneWeb() || settingsStore.get().phoneEngine === "full";
 
 export interface EngineLine {

@@ -1,21 +1,22 @@
 {
  "title": "Playing too fast, playing too slow",
  "summary": [
-  "Playing too fast: moves made on autopilot miss the opponent's threats and simple tactics.",
-  "Playing too slowly: spending ages in quiet positions leaves no time for the critical moments later.",
-  "Fast is fine for forced moves, recaptures and known opening moves; slow down when the position changes character.",
-  "Compare your clock with your opponent's and with the position: if you're winning, don't let the clock lose it for you.",
-  "Good time management is a skill you can practise like tactics."
+  "Playing too fast: rushing the opening in a longer game (a random queen sortie played in 8 seconds) leads to tunnel vision and blunders a few moves later.",
+  "Don't snap back every capture: a pawn taken doesn't mean you must take back at once; look for something better first.",
+  "When converting with more time, play good moves rather than just trying to flag the opponent: protect your pawns, keep threats and don't trade into a lost ending.",
+  "Playing too slowly usually means you don't know the plans of your openings yet; if no move is an obvious blunder, just play the natural one.",
+  "Set benchmarks: in a 3-minute game never be more than about a minute behind, in a 10-minute game about 90 seconds to two minutes; only think long a few times per game.",
+  "Low on time with a big advantage: give checks, cut the king off and premove simple sequences. Practise fast instincts with bullet games or 30-second puzzles."
  ],
- "keyIdea": "Too fast misses the opponent's threats; too slow leaves no time when it matters. Match your speed to the position.",
+ "keyIdea": "Don't rush the opening or snap recaptures; don't burn minutes on obvious moves. Set time benchmarks and keep close to your opponent's clock.",
  "exam": [
   {
-   "q": "What's the danger of playing too fast?",
+   "q": "What's the danger of playing too fast in the opening?",
    "options": [
-    "Missing the opponent's threats",
-    "Running out of moves",
-    "Being too accurate",
-    "Nothing"
+    "A careless move leads to tunnel vision and a later blunder",
+    "You run out of time",
+    "You can't castle",
+    "Nothing in a long game"
    ],
    "answer": 0
   },
@@ -23,32 +24,33 @@
    "q": "What's the danger of playing too slowly?",
    "options": [
     "No time left for the critical moments",
-    "Your pieces get tired",
-    "You can't castle",
-    "The game ends in a draw"
+    "Playing too many good moves",
+    "Winning on time",
+    "Fewer blunders"
    ],
    "answer": 0
   },
   {
-   "q": "When is it fine to play quickly?",
+   "q": "What does the video say about recapturing?",
    "options": [
-    "Forced moves, recaptures and known opening moves",
-    "Critical positions",
-    "When you're under attack",
-    "Always"
+    "Don't snap back automatically: check for something better",
+    "Always recapture instantly",
+    "Never recapture",
+    "Only recapture with the queen"
    ],
    "answer": 0
   },
   {
-   "q": "When should you slow down?",
+   "q": "What is a time benchmark?",
    "options": [
-    "When the position changes character",
-    "Every third move",
-    "Only in the opening",
-    "Never"
+    "A limit like 'never more than a minute behind' in a 3-minute game",
+    "A fixed opening repertoire",
+    "The time control itself",
+    "A clock that stops on draws"
    ],
    "answer": 0
   }
  ],
- "basis": "chapters"
+ "basis": "transcript",
+ "checked": "2026-12-07"
 }

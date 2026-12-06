@@ -1,11 +1,11 @@
 {
  "title": "How to avoid time trouble",
  "summary": [
-  "Be at the board on time with your first moves ready, so you don't start the game already behind on the clock.",
-  "Play obvious, natural moves fairly quickly and forced or only moves immediately: save time for real decisions.",
-  "Think during your opponent's move: plan and check ideas while their clock runs.",
-  "Write your time on the scoresheet; afterwards you can see where you spent the most time.",
-  "Then fix that area: study the openings or endgames that cost you minutes, and notice when your thoughts go round in circles."
+  "Be at the board on time with your first moves ready: time on the clock is worth more than extra opening preparation.",
+  "Play obvious, natural moves fairly quickly (taking an open file, developing the last piece); when several moves are about equally good, just pick one.",
+  "Play forced or only moves immediately and calculate afterwards, on your opponent's time.",
+  "Think during your opponent's move: guess their reply and prepare yours, so you can answer quickly.",
+  "Write your time on the scoresheet after every move to see later where you spend too long (opening, tactics) and fix that area; stay focused when it's your move."
  ],
  "keyIdea": "Arrive prepared, play natural and forced moves quickly, think on your opponent's time and know where your minutes go.",
  "exam": [
@@ -50,5 +50,6 @@
    "answer": 0
   }
  ],
- "basis": "chapters"
+ "basis": "transcript",
+ "checked": "2026-12-07"
 }

@@ -824,6 +824,9 @@ async function runDevice(dev) {
 
   // openings trainer: play a new line's book moves (the trainer shows them as arrows the first time)
   await go(page, "learn");
+  // v1.7.4: a new user first picks openings (one for White, one against 1.e4, one against 1.d4)
+  const pick = page.locator("button", { hasText: "Start training" });
+  if (await pick.waitFor({ timeout: 8000 }).then(() => true, () => false)) await pick.click();
   const op = await page.waitForFunction(() => window.__c67opening?.moves?.length, null, { timeout: 20000 }).then(() => true, () => false);
   let opMode = "none";
   if (op) {

@@ -3,15 +3,16 @@ import { useState } from "react";
 import { guideFor } from "../lib/openingGuide.ts";
 import { t } from "../lib/i18n.ts";
 
-export default function OpeningLearn({ name, pgn, compact }: { name: string; pgn: string; compact?: boolean }) {
+/** noIdea: the trainer already shows the opening's idea above the move prompt (v1.7.4: shown once) */
+export default function OpeningLearn({ name, pgn, compact, noIdea }: { name: string; pgn: string; compact?: boolean; noIdea?: boolean }) {
   const g = guideFor(name, pgn);
   const [video, setVideo] = useState(false);
   const search = `https://www.youtube.com/results?search_query=${encodeURIComponent(g.name + " chess opening explained")}`;
   return (
     <div className="opening-learn col" style={{ gap: 8 }}>
       <span className="label">{t("Learn")}</span>
-      <div style={{ fontWeight: 800 }}>{g.name}</div>
-      {g.idea ? <div className="muted" style={{ lineHeight: 1.5 }}>{g.idea}</div> : <div className="muted small">{t("No write-up for this opening yet: here's the line itself and a video search.")}</div>}
+      {!noIdea && <div style={{ fontWeight: 800 }}>{g.name}</div>}
+      {noIdea ? null : g.idea ? <div className="muted" style={{ lineHeight: 1.5 }}>{g.idea}</div> : <div className="muted small">{t("No write-up for this opening yet: here's the line itself and a video search.")}</div>}
       <div className="col" style={{ gap: 2 }}>
         <span className="faint small">{g.generic ? t("This line") : t("Main line")}</span>
         <span className="ol-moves">{g.main}</span>

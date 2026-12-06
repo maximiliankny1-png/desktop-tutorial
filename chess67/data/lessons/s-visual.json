@@ -2,10 +2,10 @@
  "title": "What visualisation is",
  "summary": [
   "Visualisation is picturing a position in your mind, holding it in memory and imagining how the pieces move without moving them.",
-  "It's the engine of calculation: you can only calculate as far as you can still see the board clearly.",
-  "A common mistake is losing track of where pieces end up after a few moves, so a 'win' turns out to be an illusion.",
-  "Train with exercises: read a short line of moves and find the result without a board.",
-  "Start small (2-3 moves) and add more as it gets easy."
+  "In a tournament you can never move the pieces, yet at home most players move them all the time while analysing and solving puzzles: that's the biggest training mistake.",
+  "Exercise: read three moves for each side of a master game, picture the position, then set it up and compare. Then four, five, six moves at a time.",
+  "If the position in your head is blurry while the real board is clear, your problem isn't chess understanding but visualisation.",
+  "The best players hold whole games in their head (blindfold simuls); with regular practice your picture gets sharper too."
  ],
  "keyIdea": "Picture the position in your head, hold it there and move pieces without touching them.",
  "exam": [
@@ -13,42 +13,43 @@
    "q": "What is visualisation in chess?",
    "options": [
     "Picturing and moving pieces in your mind",
-    "Memorising openings",
-    "Looking at the clock",
-    "Playing blindfolded only"
+    "Memorising opening names",
+    "Playing quickly",
+    "Looking at the clock"
    ],
    "answer": 0
   },
   {
-   "q": "Why does visualisation matter for calculation?",
+   "q": "What's the common training mistake from the video?",
    "options": [
-    "You can only calculate as far as you can see the board",
-    "It doesn't",
-    "It saves time on the clock",
-    "It's only for endgames"
+    "Always moving the pieces when analysing at home",
+    "Playing too many games",
+    "Studying endgames",
+    "Using a clock"
    ],
    "answer": 0
   },
   {
-   "q": "What's a common visualisation mistake?",
+   "q": "How does the video's exercise work?",
    "options": [
-    "Losing track of where pieces end up",
-    "Moving too slowly",
-    "Castling too early",
-    "Counting material"
+    "Read a few moves, picture the position, then compare with the board",
+    "Play blindfold games at once",
+    "Solve puzzles on a phone",
+    "Memorise one opening"
    ],
    "answer": 0
   },
   {
-   "q": "How should you start training?",
+   "q": "How should you increase the difficulty?",
    "options": [
-    "Short lines of 2-3 moves, then longer ones",
-    "Ten-move lines at once",
-    "Only with a board",
-    "Not at all"
+    "Add more moves at a time: three, then four, then five",
+    "Switch to bullet",
+    "Remove your own pieces",
+    "Play without a clock"
    ],
    "answer": 0
   }
  ],
- "basis": "chapters"
+ "basis": "transcript",
+ "checked": "2026-12-07"
 }

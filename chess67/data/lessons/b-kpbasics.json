@@ -1,31 +1,32 @@
 {
- "title": "King and pawn basics",
+ "title": "Outflanking, shouldering and distant opposition",
  "summary": [
-  "The rule of the square: draw a square from the pawn to the promotion rank; if the defending king can step into it, it catches the pawn.",
-  "Must-know: a king in front of its pawn, on the key squares, wins; the defender draws by keeping the opposition in front.",
-  "Outflanking: when the kings face each other, the attacker goes around the side to reach a key square.",
-  "Shouldering: use your king to block the enemy king's path, like a shoulder in a crowd.",
-  "A distant (outside) passed pawn decoys the enemy king while your king eats the other pawns."
+  "The rule of the square: if the defending king can step into the square of the pawn, it catches it.",
+  "King and pawn against king: the king leads, never beside or behind its pawn; the defender draws by staying in front of the pawn, and a rook pawn is almost always a draw.",
+  "Outflanking: when the kings face each other, the attacker steps around the side to reach the key squares.",
+  "Shouldering: use your king to body the enemy king away from where it wants to go, even before you push.",
+  "Distant opposition: kings on the same file with three squares between them; taking it from far away can decide a race to the pawns.",
+  "Breakthroughs: pawns can win on their own too, so before you trade into a pawn ending, check whether the opponent has a pawn break."
  ],
- "keyIdea": "Know the square of the pawn, the key squares, outflanking, shouldering and the distant passed pawn.",
+ "keyIdea": "Escort the pawn with your king, outflank and shoulder the enemy king, and use distant opposition when the kings are far apart.",
  "exam": [
   {
    "q": "What does the rule of the square tell you?",
    "options": [
     "Whether the king can catch a passed pawn",
+    "Which squares a bishop controls",
     "Where to castle",
-    "How to promote faster",
-    "When to resign"
+    "How many moves to checkmate"
    ],
    "answer": 0
   },
   {
    "q": "How does the defender usually draw king and pawn vs king?",
    "options": [
-    "By keeping the opposition in front of the pawn",
-    "By running away",
+    "By staying in front of the pawn",
     "By attacking the pawn from behind",
-    "It can't draw"
+    "By running to the corner of the other side",
+    "By moving next to the pawn"
    ],
    "answer": 0
   },
@@ -33,22 +34,23 @@
    "q": "What is 'shouldering'?",
    "options": [
     "Using your king to block the enemy king's path",
-    "Pushing two pawns together",
-    "Trading kings",
-    "A type of check"
+    "Pushing two pawns side by side",
+    "Trading into a rook ending",
+    "Checking with the queen"
    ],
    "answer": 0
   },
   {
-   "q": "Why is a distant passed pawn strong?",
+   "q": "What is distant opposition?",
    "options": [
-    "It decoys the enemy king away",
-    "It can't be captured",
-    "It promotes instantly",
-    "It protects your king"
+    "Kings on the same file with three squares between them",
+    "Kings on opposite corners",
+    "Two kings side by side",
+    "A king far from its pawns"
    ],
    "answer": 0
   }
  ],
- "basis": "chapters"
+ "basis": "transcript",
+ "checked": "2026-12-07"
 }

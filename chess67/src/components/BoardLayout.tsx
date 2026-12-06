@@ -44,12 +44,13 @@ export default function BoardLayout(props: {
       const cs = getComputedStyle(el);
       const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
       if (window.matchMedia("(max-width: 760px)").matches) {
-        // v1.7: on phones the board runs edge to edge (no page padding, no frame) unless an eval bar sits beside it
+        // v1.7: on phones the board runs edge to edge (no page padding, no frame)
         // pull the row to its scroll container's left edge and make it exactly as wide as that container (robust to padding/inset changes)
         const box = (el.closest(".main") as HTMLElement | null) ?? document.documentElement;
         const bl = box === document.documentElement ? 0 : box.getBoundingClientRect().left + box.clientLeft;
-        setBleed(hasEval ? 0 : r.left + (parseFloat(cs.paddingLeft) || 0) - bl);
-        setSize(crispBoardSize(hasEval ? r.width - (18 + 6) - padX : box.clientWidth));
+        // v1.7.4: Analysis / Game Review too (the eval bar is dropped on phones; the engine box and eval graph show the score)
+        setBleed(r.left + (parseFloat(cs.paddingLeft) || 0) - bl);
+        setSize(crispBoardSize(box.clientWidth));
         return;
       }
       const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
@@ -83,7 +84,6 @@ export default function BoardLayout(props: {
       <div className="board-page mobile" ref={ref}>
         {props.top}
         <div className={`row board-row${bleed ? " bleed" : ""}`} style={{ alignItems: "stretch", gap: 6, height: size, marginLeft: bleed ? -bleed : undefined, marginRight: bleed ? "auto" : undefined }}>
-          {props.evalBar}
           <div style={{ width: size, height: size, position: "relative", flex: "none" }}>{props.board}</div>
         </div>
         {props.bottom}

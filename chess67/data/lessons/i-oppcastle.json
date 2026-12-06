@@ -2,10 +2,10 @@
  "title": "Attacking with opposite-side castling",
  "summary": [
   "When the kings castle on opposite sides, both sides can push pawns at the enemy king without weakening their own.",
-  "It's a race: speed matters more than material, so attack first and make the opponent react.",
-  "Pawn storms open files for your rooks and queen; a pawn sacrifice that opens a line is often worth it.",
-  "A break in the centre can bring more pieces into the attack at the right moment.",
-  "Finish with a sacrifice that removes the king's last defenders, then checkmate."
+  "It's a race: whoever makes contact first usually wins, so every move counts and a single wasted tempo can lose the game.",
+  "Make contact as fast as possible: instead of preparing with h5 and Rg1, the strong move in the game was g6 at once, offering the pawn to open lines.",
+  "The defender can keep files closed by not taking (for example ...Kh8 hiding behind the attacking pawn): bring rooks to the g-file anyway.",
+  "Finish with sacrifices that remove the king's last defenders (Rxg7!, Nd5!) and look at checks first to find the mate."
  ],
  "keyIdea": "With kings on opposite sides it's a race: throw your pawns at their king, open files and bring every piece.",
  "exam": [
@@ -14,28 +14,28 @@
    "options": [
     "Pushing pawns doesn't weaken your own king",
     "Pawns can't be captured",
-    "The kings are always safe",
-    "It's a rule"
+    "It forces a queen trade",
+    "The kings are already safe"
    ],
    "answer": 0
   },
   {
    "q": "In opposite-side castling races, what matters most?",
    "options": [
-    "Speed",
+    "Speed: making contact first",
+    "Material",
     "Keeping every pawn",
-    "Trading queens",
-    "Avoiding checks"
+    "Trading queens"
    ],
    "answer": 0
   },
   {
-   "q": "What is the main aim of a pawn storm?",
+   "q": "What was the key idea of g6 in the game?",
    "options": [
-    "Opening files toward the enemy king",
-    "Promoting a pawn",
-    "Blocking the centre forever",
-    "Protecting your king"
+    "Making contact at once instead of preparing slowly",
+    "Defending the king",
+    "Trading rooks",
+    "Stopping Black's queen"
    ],
    "answer": 0
   },
@@ -43,12 +43,13 @@
    "q": "How do such attacks often finish?",
    "options": [
     "A sacrifice that removes the king's last defenders",
+    "A slow endgame",
     "A draw offer",
-    "Trading all pieces",
     "Castling again"
    ],
    "answer": 0
   }
  ],
- "basis": "chapters"
+ "basis": "transcript",
+ "checked": "2026-12-07"
 }

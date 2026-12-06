@@ -1,54 +1,55 @@
 {
  "title": "Learning the squares",
  "summary": [
-  "Visualisation starts with the squares: know the name and colour of every square from both sides of the board.",
-  "Learn landmarks: diagonals (a1-h8, h1-a8), the centre squares, and where each piece starts.",
-  "Practise by naming squares quickly, then by following a piece's path in your head.",
-  "Real games show why it matters: you have to see the position after several moves without moving the pieces.",
-  "A few minutes of daily practice builds the skill."
+  "Visualisation means seeing which squares and pieces your pieces (and your opponent's) see, then changing the position in your head before you move.",
+  "Learn the coordinates from both sides: the bottom-right corner is always a light square; read the file letter first, then the rank. Practise without coordinates on the board.",
+  "Knight-route drills: find a safe path for a knight to a square without being captured, or the fewest moves to reach the enemy queen.",
+  "Count the squares a piece controls and set up your own positions to drill it: it's how you stop hanging pieces.",
+  "In real games, draw mental arrows: picture the exchanges (Bc4, ...Rxc4+, Kxc4) and what the pieces see afterwards before you play the first move."
  ],
- "keyIdea": "Know every square's name and colour without looking: it's the base of all visualisation.",
+ "keyIdea": "Know every square's name from both sides of the board, and draw mental arrows for what every piece sees.",
  "exam": [
   {
    "q": "What's the base of visualisation?",
    "options": [
-    "Knowing every square's name and colour",
+    "Knowing the squares and what each piece sees",
     "Memorising openings",
     "Playing fast",
-    "Knowing piece values"
+    "Counting material"
    ],
    "answer": 0
   },
   {
-   "q": "Which squares form the long dark diagonal?",
-   "options": [
-    "a1 to h8",
-    "a1 to h1",
-    "a8 to h1",
-    "d1 to d8"
-   ],
-   "answer": 0
-  },
-  {
-   "q": "What colour is the square e4?",
+   "q": "What colour is the bottom-right corner square for both players?",
    "options": [
     "Light",
     "Dark",
     "It depends on the side",
-    "It changes during the game"
+    "Green"
    ],
    "answer": 0
   },
   {
-   "q": "How should you train?",
+   "q": "What is the knight-route exercise?",
    "options": [
-    "A few minutes of square and path practice every day",
-    "Once a year",
-    "Only in tournaments",
-    "By watching only"
+    "Find a safe path for a knight to a target square",
+    "Count the knights on the board",
+    "Trade knights for bishops",
+    "Move the knight back home"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What should you picture before playing a move that starts exchanges?",
+   "options": [
+    "The position after the exchanges and what each piece sees",
+    "The opening name",
+    "Your opponent's rating",
+    "Only your own king"
    ],
    "answer": 0
   }
  ],
- "basis": "chapters"
+ "basis": "transcript",
+ "checked": "2026-12-07"
 }

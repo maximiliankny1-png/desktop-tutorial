@@ -1,41 +1,41 @@
 {
  "title": "Visualisation training",
  "summary": [
-  "Once you can spot patterns, calculation depends on visualising several moves quickly and accurately.",
-  "The 2x2 exercise: work on small areas of the board, naming the squares and what each piece controls there.",
-  "Endgame positions with few pieces are ideal training: calculate the line in your head, then check it on the board.",
-  "Visualise the final position clearly before you judge it.",
-  "Do it regularly: like tactics, visualisation grows with practice."
+  "Once you recognise tactical patterns, the hard part is calculating and visualising the line clearly to its final position.",
+  "The 2x2 exercise: from a game score, picture the next two moves for each side without moving the pieces, then play them. Move up to 3x3 and 4x4; it takes months, but even ten moves is real progress.",
+  "Endgame studies are ideal training: few pieces, so it's easier to find candidate moves and calculate deep. Even calculating a wrong line trains your visualisation.",
+  "Prefer moves that leave the opponent only one or two replies: they're easier to calculate to the end.",
+  "Before you play a line you like, see the final position clearly and double-check it, especially for stalemate tricks."
  ],
- "keyIdea": "Train with tiny boards and simple endgames: see every square a piece controls before you calculate.",
+ "keyIdea": "Read two moves for each side, picture them, then play them out (then three, then four), and calculate simple endgames to the final position.",
  "exam": [
   {
-   "q": "Why train visualisation after tactics?",
+   "q": "What is the 2x2 exercise?",
    "options": [
-    "To calculate candidate lines quickly and accurately",
-    "Because tactics don't matter",
-    "To play faster openings",
-    "To memorise games"
+    "Picture two moves for each side, then play them out",
+    "Study a 2x2 corner of the board",
+    "Play two games at once",
+    "Solve two puzzles a day"
    ],
    "answer": 0
   },
   {
    "q": "Which positions are ideal for visualisation training?",
    "options": [
-    "Simple endgames with few pieces",
+    "Endgames with few pieces",
+    "Opening theory",
     "Full middlegames only",
-    "Openings only",
     "Random positions"
    ],
    "answer": 0
   },
   {
-   "q": "What should you do after calculating in your head?",
+   "q": "Which candidate moves are easiest to calculate?",
    "options": [
-    "Check the line on the board",
-    "Forget it",
-    "Resign",
-    "Play the first move"
+    "Moves that leave the opponent very few replies",
+    "Quiet waiting moves",
+    "Moves that open the whole board",
+    "The first move you see"
    ],
    "answer": 0
   },
@@ -43,12 +43,13 @@
    "q": "What should you see clearly before judging a line?",
    "options": [
     "The final position",
-    "The first move only",
-    "Your opponent's rating",
-    "The clock"
+    "The opening name",
+    "The clock",
+    "Your opponent's rating"
    ],
    "answer": 0
   }
  ],
- "basis": "chapters"
+ "basis": "transcript",
+ "checked": "2026-12-07"
 }

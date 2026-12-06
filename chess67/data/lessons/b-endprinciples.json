@@ -1,21 +1,22 @@
 {
  "title": "Ten endgame principles",
  "summary": [
-  "In the endgame the king is a strong piece: bring it to the centre and use it.",
-  "Watch out for stalemate tricks: even Magnus Carlsen has been caught when the defender has no legal moves.",
-  "Passed pawns must be pushed; rooks belong behind passed pawns, yours or the opponent's.",
-  "Know the theoretical draws (for example the wrong bishop with a rook pawn) before you trade into them.",
-  "Know the basic wins: queen vs pawn and the key rook-endgame ideas."
+  "The staircase mate: with two heavy pieces, cut the king off and give alternate checks; if the king attacks a rook, move it far away first.",
+  "Avoid stalemate when you're far ahead: even Magnus Carlsen once stalemated a completely winning ending.",
+  "The 3P rule: push passed pawns. No passed pawn? Pick the pawn most likely to become one and prepare its advance step by step; two connected passed pawns are almost unstoppable.",
+  "Activate your king like a knight: bring it to the centre and attack with it. The flip side: cut off the opponent's king with a rook.",
+  "In king and pawn endings, win the opposition instead of pushing the pawn too early; opposite-coloured bishops are drawish because the defender builds a fortress on his colour.",
+  "Rooks belong behind passed pawns, yours or the opponent's. Queen against a pawn on the seventh: zigzag checks force the king in front of its pawn, then bring your king closer."
  ],
- "keyIdea": "Activate the king, push passed pawns, put rooks behind them and watch out for stalemate.",
+ "keyIdea": "Ten patterns: staircase mate, no stalemates, push or create passed pawns, active king, cut the king off, opposition, rooks behind passers.",
  "exam": [
   {
    "q": "What should the king do in the endgame?",
    "options": [
-    "Become active and head to the centre",
-    "Hide in the corner",
-    "Stay on its starting square",
-    "Avoid all pawns"
+    "Become active and head to the centre, like a knight",
+    "Stay in the corner",
+    "Hide behind pawns",
+    "Only move when in check"
    ],
    "answer": 0
   },
@@ -24,8 +25,8 @@
    "options": [
     "Behind them",
     "In front of them",
-    "On the side only",
-    "Anywhere"
+    "Beside them",
+    "On the back rank"
    ],
    "answer": 0
   },
@@ -33,22 +34,23 @@
    "q": "Why watch out for stalemate when winning?",
    "options": [
     "A stalemate is a draw, not a win",
-    "It loses the game",
-    "It forces a repetition",
-    "It's illegal"
+    "Stalemate loses the game",
+    "It only matters in blitz",
+    "Stalemate gives the opponent a queen"
    ],
    "answer": 0
   },
   {
-   "q": "What should you know before trading into an ending?",
+   "q": "Why are opposite-coloured bishop endings often drawn?",
    "options": [
-    "Whether it's a theoretical draw or win",
-    "The opponent's age",
-    "Nothing",
-    "Only the material count"
+    "The defender can build a fortress on his bishop's colour",
+    "Bishops can't move in endgames",
+    "Both kings are stalemated",
+    "Pawns can't promote"
    ],
    "answer": 0
   }
  ],
- "basis": "chapters"
+ "basis": "transcript",
+ "checked": "2026-12-07"
 }

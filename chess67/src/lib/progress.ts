@@ -202,21 +202,54 @@ const solvedPuzzles = () => puzzleStore.get().history.filter((h) => h.solved).le
 const lessonProgress = () => Object.values(courseStore.get().progress);
 const passedLessons = () => lessonProgress().filter((p) => p.passed).length;
 const perfectExams = () => lessonProgress().filter((p) => p.passed && (p.best ?? 0) >= 1).length;
+// v1.7.4 minimums (a new player who resigned after 2 moves got 5 achievements at once):
+// - a game "counts" (Let's play, rated-game totals, Late night chess) once the player made 10+ moves;
+// - a review counts for a game of 10+ moves;
+// - accuracy/quality badges (Clean game, Precision) and a draw need a "full game": 20+ moves by the player, ended by
+//   checkmate, time-out, an agreed or rule draw, or a resignation after that (never an early resignation);
+// - wins always count (any win is a real result), puzzles/lessons/openings have their own pass rules.
+// Older rating entries have no move count: they keep counting as before.
+export const MIN_GAME_MOVES = 10;
+export const MIN_FULL_GAME_MOVES = 20;
 const ratedHist = () => playStore.get().ratingHistory ?? [];
 const ratedWins = () => ratedHist().filter((h) => h.s === 1);
-const ratedGames = () => playStore.get().ratingGames ?? 0;
-const reviewedGames = () => gamesStore.get().games.filter((g) => g.accuracy).length;
+const countsAsGame = (h: { m?: number }) => h.m === undefined || h.m >= MIN_GAME_MOVES;
+const ratedGames = () => {
+  const hist = ratedHist();
+  const total = playStore.get().ratingGames ?? 0;
+  // the history keeps the last 300 games; anything older than that counted before
+  return Math.max(0, total - hist.length) + hist.filter(countsAsGame).length;
+};
+/** the player's own moves in a saved game */
+const userMovesIn = (g: SavedGame) => {
+  const plies = plyCount(g.pgn);
+  if (!g.userColor) return Math.ceil(plies / 2);
+  const blackFirst = /\[FEN "[^"]* b /.test(g.pgn);
+  const whiteMoves = blackFirst ? Math.floor(plies / 2) : Math.ceil(plies / 2);
+  return g.userColor === "w" ? whiteMoves : plies - whiteMoves;
+};
+const FULL_ENDINGS = /checkmate|timeout|time|agreement|stalemate|repetition|insufficient|50-move|draw|resign|abandon/i;
+/** a finished game of 20+ moves by the player that ended properly (not an early resignation, not unfinished) */
+export const isFullGame = (g: SavedGame) => {
+  if (!g.result || g.result === "*") return false;
+  if (userMovesIn(g) < MIN_FULL_GAME_MOVES) return false;
+  const why = g.reason ?? /\[Termination "([^"]*)"\]/.exec(g.pgn)?.[1];
+  return !why || FULL_ENDINGS.test(why);
+};
+const reviewedGames = () => gamesStore.get().games.filter((g) => g.accuracy && userMovesIn(g) >= MIN_GAME_MOVES).length;
 const importedGames = () => gamesStore.get().games.filter((g) => g.source !== "bot").length;
 const botGames = () => gamesStore.get().games.filter((g) => g.source === "bot" && g.userColor);
 const userWon = (g: SavedGame) => (g.result === "1-0" && g.userColor === "w") || (g.result === "0-1" && g.userColor === "b");
 const botWins = () => botGames().filter(userWon);
-/** number of full moves in a PGN (cheap: counts SAN tokens in the move text) */
-const fullMoves = (pgn: string) => {
-  const body = pgn.replace(/\[[^\]]*\]/g, "").replace(/\{[^}]*\}/g, "");
-  const sans = body.split(/\s+/).filter((t) => /^[a-hNBRQKO]/.test(t));
-  return Math.ceil(sans.length / 2);
+/** number of plies in a PGN (cheap: counts SAN tokens in the move text) */
+const plyCount = (pgn: string) => {
+  const body = pgn.replace(/\[[^\]]*\]/g, "").replace(/\{[^}]*\}/g, "").replace(/\d+\.(\.\.)?/g, " ");
+  return body.split(/\s+/).filter((t) => /^[a-hNBRQKO]/.test(t)).length;
 };
-const userAccuracy = (g: SavedGame) => (g.accuracy && g.userColor ? g.accuracy[g.userColor] : 0);
+/** number of full moves in a PGN */
+const fullMoves = (pgn: string) => Math.ceil(plyCount(pgn) / 2);
+/** the player's accuracy, only for full games (20+ moves, a proper ending) */
+const userAccuracy = (g: SavedGame) => (g.accuracy && g.userColor && isFullGame(g) ? g.accuracy[g.userColor] : 0);
 const winStreak = () => {
   let best = 0;
   let cur = 0;
@@ -310,23 +343,25 @@ export const ACHIEVEMENTS: Achievement[] = [
   count("active-30", "Daily", tx("Month of chess"), tx("Train on 30 different days"), activeDays, 30),
   count("active-100", "Daily", tx("Lifer"), tx("Train on 100 different days"), activeDays, 100),
   once("early-bird", "Daily", tx("Early bird"), tx("Solve a puzzle between 4 and 7 am"), () => loggedAt(["puzzle", "daily"], true, (h) => h >= 4 && h < 7)),
-  once("night-owl", "Daily", tx("Late night chess"), tx("Finish a game between midnight and 4 am"), () => loggedAt(["game"], undefined, (h) => h < 4)),
+  once("night-owl", "Daily", tx("Late night chess"), tx("Finish a game of 10+ moves between midnight and 4 am"), () =>
+    botGames().some((g) => new Date(g.date).getHours() < 4 && userMovesIn(g) >= MIN_GAME_MOVES && g.result !== "*"),
+  ),
 
   // Play
-  count("first-game", "Play", tx("Let's play"), tx("Finish a rated game against Sev"), ratedGames, 1),
-  count("games-10", "Play", tx("Regular opponent"), tx("Finish 10 rated games"), ratedGames, 10),
-  count("games-50", "Play", tx("Sparring partner"), tx("Finish 50 rated games"), ratedGames, 50),
-  count("games-150", "Play", tx("Old rivals"), tx("Finish 150 rated games"), ratedGames, 150),
+  count("first-game", "Play", tx("Let's play"), tx("Finish a rated game of 10+ moves against Sev"), ratedGames, 1),
+  count("games-10", "Play", tx("Regular opponent"), tx("Finish 10 rated games of 10+ moves"), ratedGames, 10),
+  count("games-50", "Play", tx("Sparring partner"), tx("Finish 50 rated games of 10+ moves"), ratedGames, 50),
+  count("games-150", "Play", tx("Old rivals"), tx("Finish 150 rated games of 10+ moves"), ratedGames, 150),
   count("first-win", "Play", tx("First victory"), tx("Beat Sev in a rated game"), () => ratedWins().length, 1),
   count("wins-10", "Play", tx("Winning habit"), tx("Beat Sev 10 times in rated games"), () => ratedWins().length, 10),
   count("wins-50", "Play", tx("Dominant"), tx("Beat Sev 50 times in rated games"), () => ratedWins().length, 50),
-  once("first-draw", "Play", tx("Honours even"), tx("Draw a rated game"), () => ratedHist().some((h) => h.s === 0.5)),
+  once("first-draw", "Play", tx("Honours even"), tx("Draw a rated game of 20+ moves"), () => ratedHist().some((h) => h.s === 0.5 && (h.m ?? 0) >= MIN_FULL_GAME_MOVES)),
   count("win-streak-3", "Play", tx("Hat-trick"), tx("Win 3 rated games in a row"), winStreak, 3),
   count("win-streak-5", "Play", tx("Rampage"), tx("Win 5 rated games in a row"), winStreak, 5),
   once("win-black", "Play", tx("Second mover"), tx("Beat Sev with the black pieces"), () => botWins().some((g) => g.userColor === "b")),
   once("win-mate", "Play", tx("Checkmate!"), tx("Beat Sev by checkmate"), () => botWins().some((g) => g.pgn.includes("#"))),
   once("win-fast", "Play", tx("Short and sweet"), tx("Beat Sev in 25 moves or fewer"), () => botWins().some((g) => fullMoves(g.pgn) <= 25)),
-  once("long-game", "Play", tx("Marathon"), tx("Finish a game of 80 moves or more"), () => botGames().some((g) => fullMoves(g.pgn) >= 80)),
+  once("long-game", "Play", tx("Marathon"), tx("Finish a game of 80 moves or more"), () => botGames().some((g) => fullMoves(g.pgn) >= 80 && g.result !== "*")),
   once("win-timed", "Play", tx("Beat the clock"), tx("Beat Sev in a timed game"), () => botWins().some((g) => !!g.timeControl && g.timeControl !== "-")),
   once("beat-1000", "Play", tx("Club rookie"), tx("Beat Sev at 1000 or higher"), () => ratedWins().some((h) => h.opp >= 1000)),
   once("beat-1500", "Play", tx("Giant slayer"), tx("Beat Sev at 1500 or higher"), () => ratedWins().some((h) => h.opp >= 1500)),
@@ -340,11 +375,11 @@ export const ACHIEVEMENTS: Achievement[] = [
   once("elo-2000", "Play", tx("Expert"), tx("Reach 2000 My Elo"), () => (playStore.get().rating ?? 0) >= 2000),
 
   // Review
-  count("review-1", "Review", tx("Self-reflection"), tx("Review a game with Stockfish"), reviewedGames, 1),
-  count("review-10", "Review", tx("Analyst"), tx("Review 10 games"), reviewedGames, 10),
-  count("review-50", "Review", tx("Post-mortem"), tx("Review 50 games"), reviewedGames, 50),
-  once("accuracy-80", "Review", tx("Clean game"), tx("Play a reviewed game with 80%+ accuracy"), () => gamesStore.get().games.some((g) => userAccuracy(g) >= 80)),
-  once("accuracy-90", "Review", tx("Precision"), tx("Play a reviewed game with 90%+ accuracy"), () => gamesStore.get().games.some((g) => userAccuracy(g) >= 90)),
+  count("review-1", "Review", tx("Self-reflection"), tx("Review a game of 10+ moves with Stockfish"), reviewedGames, 1),
+  count("review-10", "Review", tx("Analyst"), tx("Review 10 games of 10+ moves"), reviewedGames, 10),
+  count("review-50", "Review", tx("Post-mortem"), tx("Review 50 games of 10+ moves"), reviewedGames, 50),
+  once("accuracy-80", "Review", tx("Clean game"), tx("Score 80%+ accuracy in a reviewed game of 20+ moves"), () => gamesStore.get().games.some((g) => userAccuracy(g) >= 80)),
+  once("accuracy-90", "Review", tx("Precision"), tx("Score 90%+ accuracy in a reviewed game of 20+ moves"), () => gamesStore.get().games.some((g) => userAccuracy(g) >= 90)),
   count("import-1", "Review", tx("Bring your games"), tx("Import a game from chess.com, lichess or PGN"), importedGames, 1),
   count("import-25", "Review", tx("Archivist"), tx("Import 25 games"), importedGames, 25),
 
@@ -390,7 +425,8 @@ export function checkAchievements() {
   if (!fresh.length) return;
   const now = Date.now();
   progressStore.set((s) => ({ unlocked: { ...s.unlocked, ...Object.fromEntries(fresh.map((a) => [a.id, now])) } }));
-  emit(t("Achievement unlocked: {names}", { names: fresh.map((a) => a.title).join(", ") }), "achievement");
+  // v1.7.4: one toast per achievement (App queues them)
+  for (const a of fresh) emit(t("Achievement unlocked: {names}", { names: t(a.title) }), "achievement");
 }
 
 /** reviewed-games data for "puzzles from my mistakes" */

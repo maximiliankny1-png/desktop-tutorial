@@ -21,7 +21,7 @@ import { puzzleStore, useSettings } from "../lib/store.ts";
 import { addXp, dailySolvedToday, dailyStreak, markDailySolved, progressStore, today, XP } from "../lib/progress.ts";
 import { mistakePuzzles, type MistakePuzzle } from "../lib/mistakes.ts";
 import { formatClock } from "../components/common.tsx";
-import { boardIntoView } from "../lib/mobile.ts";
+import { boardIntoView, useIsMobile } from "../lib/mobile.ts";
 import { t } from "../lib/i18n.ts";
 
 type Mode = "rated" | "themes" | "daily" | "mine" | "rush" | "streak";
@@ -51,6 +51,8 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
   const [status, setStatus] = useState<Status>("loading");
   const [hint, setHint] = useState(0);
   const [delta, setDelta] = useState<number | null>(null);
+  const [lastDelta, setLastDelta] = useState<number | null>(null);
+  const mobile = useIsMobile();
   const [, rerender] = useReducer((x: number) => x + 1, 0);
   const run = useRef<Run | null>(null);
   const timers = useRef<number[]>([]);
@@ -176,6 +178,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
     puzzleStore.set((s) => {
       const after = updatedRating(s.rating, r.p.rating, solved, s.games);
       setDelta(after - s.rating);
+      setLastDelta(after - s.rating);
       return {
         rating: after,
         games: s.games + 1,
@@ -389,6 +392,14 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
   const ch = challenge;
   const isChallenge = mode === "rush" || mode === "streak";
 
+  // v1.7.4: Rated mode shows the rating and the last change next to "Black to move" (on phones right under the board)
+  const ratingChip =
+    mode === "rated" ? (
+      <span className="puz-rating tnum">
+        {t("Rating {rating}", { rating: ps.rating })}
+        {lastDelta !== null && <b className={lastDelta >= 0 ? "up" : "down"}>{`${lastDelta >= 0 ? "+" : ""}${lastDelta}`}</b>}
+      </span>
+    ) : null;
   const statusBox = () => {
     if (!r) return null;
     if (status === "solved")
@@ -405,6 +416,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
               </span>
             )}
           </div>
+          {ratingChip}
         </div>
       );
     if (status === "failed")
@@ -421,6 +433,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
               </span>
             )}
           </div>
+          {ratingChip}
         </div>
       );
     if (status === "wrong")
@@ -433,6 +446,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
             <span className="big">{t("That's not the move")}</span>
             <span className="small">{isChallenge ? "" : t("Try again, or view the solution.")}</span>
           </div>
+          {ratingChip}
         </div>
       );
     return (
@@ -444,6 +458,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
             {r.idx <= 1 ? t("Find the best move for {0}.", { 0: toMove.toLowerCase() }) : t("Keep going, find the next move.")}
           </span>
         </div>
+        {ratingChip}
       </div>
     );
   };
@@ -609,7 +624,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
           {t("Mistake {n} of {of}: {label}. In the game you played", { n: mineInfo.n, of: mineInfo.of, label: mineInfo.label })} <b>{mineInfo.played}</b>{t(". Find the better move.")}
         </div>
       )}
-      {(!isChallenge || ch?.active) && statusBox()}
+      {(!isChallenge || ch?.active) && !mobile && statusBox()}
 
       {!isChallenge && r && (
         <div className="col" style={{ flex: "none" }}>
@@ -715,6 +730,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
     <BoardLayout
       board={board}
       panel={panel}
+      underBoard={mobile && (!isChallenge || ch?.active) ? <div className="puz-under">{statusBox()}</div> : undefined}
       moveBar={
         <MoveBar
           label={focusLabel}

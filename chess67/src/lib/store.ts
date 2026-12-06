@@ -231,6 +231,8 @@ export interface SavedGame {
   timeControl?: string;
   /** which side the user played, if known */
   userColor?: "w" | "b";
+  /** v1.7.4: how a game vs Sev ended ("checkmate", "resignation", "timeout", "agreement", ...) */
+  reason?: string;
   accuracy?: { w: number; b: number };
   opening?: string;
   /** cached review, keyed by ply */
@@ -304,7 +306,8 @@ export interface PlayPrefs {
   /** your own rating from games vs Sev */
   rating: number;
   ratingGames: number;
-  ratingHistory: { t: number; r: number; opp: number; s: number }[];
+  /** m: the player's own moves in that game (v1.7.4; older entries have none) */
+  ratingHistory: { t: number; r: number; opp: number; s: number; m?: number }[];
   /** v1.7: the move list in games (hidden with its X, back with the small "Moves" button) */
   showMoves: boolean;
 }

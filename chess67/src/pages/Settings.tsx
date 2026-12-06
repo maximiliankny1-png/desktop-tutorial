@@ -1,6 +1,6 @@
 import { MeAvatar } from "../App.tsx";
 import { useEffect, useRef, useState } from "react";
-import { isPhoneWeb } from "../engines/stockfish.ts";
+import { isPhoneWeb, onWifi } from "../engines/stockfish.ts";
 import { Icon } from "../components/icons.tsx";
 import Board from "../components/Board.tsx";
 import { Seg, Switch, Modal } from "../components/common.tsx";
@@ -307,7 +307,8 @@ export default function Settings(props: { section?: string }) {
               />
               <span className="faint small">{t("Stronger is more accurate but slower. Each position gets a fixed amount of engine work, so reviewing the same game twice gives the same result.")}</span>
             </div>
-            {isPhoneWeb() && (
+            {/* v1.7.4: phones use the small net by default; the 99 MB download is offered only on Wi-Fi (or if already chosen) */}
+            {isPhoneWeb() && (onWifi() !== false || s.phoneEngine === "full") && (
               <div className="col">
                 <span className="label">{t("Engine on this phone")}</span>
                 <Seg
@@ -318,6 +319,7 @@ export default function Settings(props: { section?: string }) {
                   ]}
                   onChange={(v) => set({ phoneEngine: v })}
                 />
+                <span className="faint small">{t("The full engine gives the best reviews. Download it on Wi-Fi only.")}</span>
               </div>
             )}
             <div className="col">

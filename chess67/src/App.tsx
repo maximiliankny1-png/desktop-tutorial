@@ -65,6 +65,8 @@ function sectionTabs(sec: Section, nav: NavState): { label: string; on: boolean;
       { label: t("My games"), on: nav.page === "library", go: () => navigate("library") },
       { label: t("Import"), on: nav.page === "import", go: () => navigate("import") },
     ];
+  // v1.7.4: the More page itself shows these as cards, so no tab bar there (the sub-pages keep it)
+  if (sec === "more" && nav.page === "more") return null;
   if (sec === "more")
     return [
       { label: t("Achievements"), on: nav.page === "achievements", go: () => navigate("achievements") },
@@ -147,12 +149,29 @@ export default function App() {
 
   useEffect(() => {
     void loadOpenings();
+    // v1.7.4: a queue, so several achievements unlocked at once show one toast each, one after another.
+    // A plain toast shows straight away; an achievement it interrupts comes back right after it.
     let tt: number | undefined;
     let n = 0;
-    const show = (msg: string, kind?: "achievement") => {
-      setToast({ msg, kind, n: ++n });
+    type Item = { msg: string; kind?: "achievement" };
+    const queue: Item[] = [];
+    let current: Item | null = null;
+    const next = () => {
       clearTimeout(tt);
-      tt = window.setTimeout(() => setToast(null), 2400);
+      current = queue.shift() ?? null;
+      if (!current) return setToast(null);
+      setToast({ ...current, n: ++n });
+      tt = window.setTimeout(next, current.kind === "achievement" ? 2800 : 2400);
+    };
+    const show = (msg: string, kind?: "achievement") => {
+      if (kind === "achievement") {
+        queue.push({ msg, kind });
+        if (!current) next();
+        return;
+      }
+      if (current?.kind === "achievement") queue.unshift(current);
+      queue.unshift({ msg });
+      next();
     };
     const a = subscribeToast(show);
     const b = subscribeXp(show);

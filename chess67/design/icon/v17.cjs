@@ -1,5 +1,5 @@
 // v1.7 icons from design/logo/logo_icon.svg (yellow tile, knight, "67" in Figtree 800).
-// node design/icon/v17.cjs  -> design/icon/icon-1024.png (for `npx tauri icon`), Android mipmaps, public/icons/*, public/favicon*.png
+// node design/icon/v17.cjs  -> design/icon/icon-1024.png (for `npx tauri icon`), Android mipmaps, public/icons/*, public/favicon*.png (v1.7.4: icon files carry a -v2 suffix so phones that cached the old ones fetch the new ones; bump it when the icon changes)
 const root = require('path').resolve(__dirname, '../..');
 const {chromium} = require(root + '/node_modules/playwright-core'); const fs = require('fs'); const path = require('path');
 const src = fs.readFileSync(path.join(root, 'design/logo/logo_icon.svg'), 'utf8');
@@ -14,9 +14,9 @@ const circle = wrap(100, `<circle cx="50" cy="50" r="50" fill="${Y}"/><g transfo
 const maskable = wrap(100, `<rect width="100" height="100" fill="${Y}"/><g transform="translate(10 10) scale(.8)">${inner}</g>`);
 const fg = wrap(108, `<g transform="translate(21 21) scale(.66)">${inner}</g>`); // inside the 66dp safe zone
 const res = path.join(root, 'android/app/src/main/res'), icons = path.join(root, 'public/icons');
-const jobs = [[path.join(__dirname, 'icon-1024.png'), rounded, 1024], [path.join(icons, 'apple-touch-icon.png'), square, 180],
-  [path.join(icons, 'icon-192.png'), rounded, 192], [path.join(icons, 'icon-512.png'), rounded, 512],
-  [path.join(icons, 'maskable-192.png'), maskable, 192], [path.join(icons, 'maskable-512.png'), maskable, 512],
+const jobs = [[path.join(__dirname, 'icon-1024.png'), rounded, 1024], [path.join(icons, 'apple-touch-icon-v2.png'), square, 180], [path.join(root, 'public/apple-touch-icon.png'), square, 180],
+  [path.join(icons, 'icon-192-v2.png'), rounded, 192], [path.join(icons, 'icon-512-v2.png'), rounded, 512],
+  [path.join(icons, 'maskable-192-v2.png'), maskable, 192], [path.join(icons, 'maskable-512-v2.png'), maskable, 512],
   [path.join(root, 'public/favicon-32.png'), rounded, 32], [path.join(root, 'public/favicon-64.png'), rounded, 64]];
 for (const [d, f] of Object.entries({mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4})) {
   jobs.push([`${res}/mipmap-${d}/ic_launcher.png`, rounded, 48 * f], [`${res}/mipmap-${d}/ic_launcher_round.png`, circle, 48 * f],

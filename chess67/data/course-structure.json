@@ -108,7 +108,7 @@
    "id": "b-tactics",
    "level": "Beginner",
    "title": "Basic Tactics",
-   "description": "Count material, stop hanging pieces, and win material with forks, double attacks and discoveries.",
+   "description": "Count material, stop hanging pieces, and win material with forks, discoveries, pins and skewers.",
    "lessons": [
     {
      "id": "b-values",
@@ -136,10 +136,6 @@
       "count": 5,
       "maxRating": 1200
      }
-    },
-    {
-     "id": "tac-fps",
-     "existing": true
     },
     {
      "id": "b-double",
@@ -180,6 +176,10 @@
       "count": 5,
       "maxRating": 1000
      }
+    },
+    {
+     "id": "tac-skewer",
+     "existing": true
     }
    ]
   },
@@ -187,7 +187,7 @@
    "id": "b-openings",
    "level": "Beginner",
    "title": "Opening Principles",
-   "description": "Centre, development and king safety, plus the traps every beginner falls into.",
+   "description": "Centre, development and king safety, and how to meet an early queen attack.",
    "lessons": [
     {
      "id": "open-principles",
@@ -209,11 +209,19 @@
       "coach": "opening",
       "goal": "White is going for Scholar's Mate (Qxf7#). Defend f7, then punish the early queen with tempo."
      }
-    },
+    }
+   ]
+  },
+  {
+   "id": "b-optraps",
+   "level": "Beginner",
+   "title": "Common Opening Traps",
+   "description": "A quick tour of the classic opening traps, then three famous ones in depth: how they work and how to avoid them.",
+   "lessons": [
     {
      "id": "b-traps",
      "video": "YCB4_Fj0WKQ",
-     "title": "Opening traps to know",
+     "title": "A tour of eight opening traps",
      "practice": {
       "type": "puzzles",
       "themes": [
@@ -222,15 +230,7 @@
       "count": 5,
       "maxRating": 1300
      }
-    }
-   ]
-  },
-  {
-   "id": "b-optraps",
-   "level": "Beginner",
-   "title": "Common Opening Traps",
-   "description": "Three famous traps every player meets, how they work and how to avoid them.",
-   "lessons": [
+    },
     {
      "id": "b-friedliver",
      "video": "hLFSufXxtuI",
@@ -284,7 +284,7 @@
     {
      "id": "b-kp",
      "video": "w3ig5za3c2M",
-     "title": "King and pawn endgames",
+     "title": "The king leads the pawn",
      "practice": {
       "type": "puzzles",
       "themes": [
@@ -315,7 +315,7 @@
     {
      "id": "b-kpbasics",
      "video": "mCsc24k-Q8M",
-     "title": "King and pawn basics",
+     "title": "Outflanking, shouldering and distant opposition",
      "practice": {
       "type": "puzzles",
       "themes": [
@@ -407,12 +407,8 @@
    "id": "i-tactics",
    "level": "Intermediate",
    "title": "Tactics Toolkit",
-   "description": "Skewers, deflection, decoys, removing the defender, in-between moves and a calculation method.",
+   "description": "Deflection, decoys, removing the defender, overloading, in-between moves and a calculation method.",
    "lessons": [
-    {
-     "id": "tac-skewer",
-     "existing": true
-    },
     {
      "id": "i-deflection",
      "video": "1p9yaWZKNKY",
@@ -538,7 +534,7 @@
    "id": "i-attack",
    "level": "Intermediate",
    "title": "Attacking the King",
-   "description": "Opposite-side castling races, hooks to attack, and the mating patterns that finish the job.",
+   "description": "Opposite-side castling races, hooks to attack, and the mating patterns against the castled king that finish the job.",
    "lessons": [
     {
      "id": "i-oppcastle",
@@ -571,7 +567,7 @@
     {
      "id": "i-matepatterns",
      "video": "iBZLU1FXhcI",
-     "title": "Six checkmate patterns",
+     "title": "Mating patterns against the castled king",
      "practice": {
       "type": "puzzles",
       "themes": [

@@ -31,7 +31,7 @@ export default function InstallHint() {
   if (!show) return null;
   return (
     <div className="install-hint" role="status">
-      <img src="/icons/apple-touch-icon.png" alt="" />
+      <img src="/icons/apple-touch-icon-v2.png" alt="" />
       <div className="grow">
         <b>{t("Install Chess 67")}</b>
         <div>

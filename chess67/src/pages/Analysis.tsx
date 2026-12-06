@@ -5,8 +5,8 @@ import BoardLayout from "../components/BoardLayout.tsx";
 import MoveTree from "../components/MoveTree.tsx";
 import EvalGraph from "../components/EvalGraph.tsx";
 import { Icon } from "../components/icons.tsx";
-import { Modal, PlayerBar } from "../components/common.tsx";
-import { Stockfish, phoneEngineChoiceNeeded, formatScore, whiteCp, type EngineLine } from "../engines/stockfish.ts";
+import { PlayerBar } from "../components/common.tsx";
+import { Stockfish, formatScore, whiteCp, type EngineLine } from "../engines/stockfish.ts";
 import { GameTree, splitPgn, type TreeNode } from "../lib/tree.ts";
 import { CLS_INFO, CLS_ORDER, reviewGame, reviewNodes, type GameReview, type MoveReview } from "../lib/review.ts";
 import { gamesStore, load, newId, save, saveGame, updateGame, useSettings, settingsStore } from "../lib/store.ts";
@@ -108,11 +108,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
       toast(t("Nothing to review yet"));
       return;
     }
-    // website on phones: ask once whether to download the full engine
-    if (phoneEngineChoiceNeeded()) {
-      setEngineAsk(true);
-      return;
-    }
+    // v1.7.4: the website on phones uses the small built-in net without asking (the 99 MB engine is in Settings)
     reviewSignal.current.cancelled = true;
     const signal = { cancelled: false };
     reviewSignal.current = signal;
@@ -140,9 +136,6 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
       updateGame(gameIdRef.current, { accuracy: r.accuracy, opening: r.opening ?? undefined });
     }
   }, []);
-  const [engineAsk, setEngineAsk] = useState(false);
-  const startReviewRef = useRef(startReview);
-  startReviewRef.current = startReview;
   const gameIdRef = useRef<string | null>(null);
   gameIdRef.current = gameId;
 
@@ -1018,35 +1011,6 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
 
   return (
     <>
-    {engineAsk && (
-      <Modal width={340}>
-        <div className="col engine-ask" style={{ gap: 12 }}>
-          <h2>{t("Download the full engine (99 MB, best analysis)?")}</h2>
-          <div className="row">
-            <button
-              className="btn grow"
-              onClick={() => {
-                settingsStore.set({ phoneEngine: "lite" });
-                setEngineAsk(false);
-                void startReviewRef.current();
-              }}
-            >
-              {t("Not now")}
-            </button>
-            <button
-              className="btn grow primary"
-              onClick={() => {
-                settingsStore.set({ phoneEngine: "full" });
-                setEngineAsk(false);
-                void startReviewRef.current();
-              }}
-            >
-              {t("Download")}
-            </button>
-          </div>
-        </div>
-      </Modal>
-    )}
     <BoardLayout
       panelClass={review && !practice ? "rv3" : undefined}
       panelWidth={review && !practice ? 470 : undefined}

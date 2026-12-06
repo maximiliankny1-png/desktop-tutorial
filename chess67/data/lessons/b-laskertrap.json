@@ -1,20 +1,20 @@
 {
  "title": "The Lasker Trap",
  "summary": [
-  "The Albin Countergambit (1.d4 d5 2.c4 e5) answers the Queen's Gambit with a counter-gambit and a pawn wedge on d4.",
-  "After 3.dxe5 d4, White's careless 4.e3? lets Black's d-pawn become a monster: 4...Bb4+ 5.Bd2 dxe3!",
-  "If White grabs 6.Bxb4?, then 6...exf2+ 7.Ke2 fxg1=N+! promotes to a knight with check and wins material.",
-  "Under-promotion is rare but real: a knight that gives check can be better than a queen.",
-  "White should play 4.Nf3 and develop rather than attacking the d4 pawn with e3."
+  "The Albin Countergambit (1.d4 d5 2.c4 e5) answers the Queen's Gambit with a counter-gambit; after 3.dxe5 d4 the pawn on d4 takes c3 away from White's knight.",
+  "Challenging the d4 pawn with 4.e3? is already a step in the wrong direction: 4...Bb4+ 5.Bd2 dxe3! ignores the attack on the bishop.",
+  "If White grabs 6.Bxb4?, then 6...exf2+ 7.Ke2 (the only way to keep the queen guarded) fxg1=N+! promotes to a knight with check, and after 8.Rxg1 Bg4+ wins the queen.",
+  "Under-promotion is rare but real: promoting to a queen would allow Qxd8+ first, while the knight comes with check.",
+  "White's best try after 5...dxe3 is to recapture at once with 6.fxe3; Black still wins the pawn back with ...Qh4+ g3 Qe4, hitting the rook and the loose pawns."
  ],
- "keyIdea": "In the Albin Countergambit, 4.e3? and 6.Bxb4? lose to 6...exf2+ 7.Ke2 fxg1=N+!",
+ "keyIdea": "In the Albin Countergambit, 4.e3? and 6.Bxb4? lose to 6...exf2+ 7.Ke2 fxg1=N+!, and after 8.Rxg1 Bg4+ the queen falls.",
  "exam": [
   {
    "q": "Which opening contains the Lasker Trap?",
    "options": [
     "The Albin Countergambit",
-    "The Sicilian",
-    "The Caro-Kann",
+    "The Queen's Gambit Declined",
+    "The Slav Defence",
     "The London System"
    ],
    "answer": 0
@@ -24,8 +24,8 @@
    "options": [
     "4.e3",
     "4.Nf3",
-    "4.g3",
-    "4.a3"
+    "4.a3",
+    "4.g3"
    ],
    "answer": 0
   },
@@ -40,15 +40,16 @@
    "answer": 0
   },
   {
-   "q": "Why is the knight promotion so strong here?",
+   "q": "After 5...dxe3, what is White's best move?",
    "options": [
-    "It comes with check and wins material",
-    "It's the only legal move",
-    "It stalemates White",
-    "It saves the bishop"
+    "6.fxe3, recapturing at once",
+    "6.Bxb4",
+    "6.Qa4+",
+    "6.Nf3"
    ],
    "answer": 0
   }
  ],
- "basis": "chapters"
+ "basis": "transcript",
+ "checked": "2026-12-07"
 }

@@ -15,9 +15,17 @@
   Cache-Control: no-cache
   Service-Worker-Allowed: /
 
+# v1.7.4: icons are cached for an hour only (they were cached for 7 days under the same name, so phones kept the
+# old icon); the manifest is always revalidated. The icon files are versioned (-v2): change the name when the icon changes.
 /manifest.webmanifest
   Content-Type: application/manifest+json
   Cache-Control: no-cache
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=3600
+
+/favicon.ico
+  Cache-Control: public, max-age=3600
 
 # Vite's content-hashed bundles never change
 /assets/*
@@ -45,7 +53,7 @@
   Cache-Control: public, max-age=604800
 
 /icons/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=3600
 
 # data files change between releases: always revalidate (the service worker keeps them offline)
 /*.json

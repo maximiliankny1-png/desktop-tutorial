@@ -1,13 +1,13 @@
 {
  "title": "The Englund Gambit trap",
  "summary": [
-  "The Englund Gambit (1.d4 e5) gives a pawn to drag White off the usual quiet queen's pawn games and set traps.",
-  "The critical line: 2.dxe5 Nc6 3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2 Qxb2, hitting the b2 pawn and the rook on a1.",
-  "The mistake is 6.Bc3?, trying to trap the queen: 6...Bb4! pins, and after 7.Qd2 Bxc3 8.Qxc3 Qc1# it's mate.",
-  "White should simply develop (for example 4.Nc3 or 4.Qd5 ideas) and keep the extra pawn; the gambit is objectively dubious.",
-  "Traps work because they look natural: before winning a tempo on the queen, check what checks and pins the opponent has."
+  "The Englund Gambit (1.d4 e5) gives a pawn to drag White into tricky, unfamiliar positions. The video calls it dubious for Black (the Budapest, 1...Nf6 2.c4 e5, is the better try).",
+  "The trap line: 2.dxe5 Nc6 3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2 Qxb2. Up to here White has played well; the queen on b2 now hits the rook on a1.",
+  "The natural 6.Bc3?, defending a1 and hitting the queen, is the mistake: 6...Bb4! pins the bishop, and after 7.Qd2 Bxc3 8.Qxc3?? Qc1# it's mate.",
+  "The right move is 6.Nc3!: it defends nothing directly, but after ...Bb4 White plays Rb1, chases the queen to a3 and gets a strong attack with Nd5.",
+  "Traps work because the losing move looks natural: before 'winning a tempo' on the queen, check every check and pin the opponent has."
  ],
- "keyIdea": "Against 1.d4 e5, don't grab with Bc3?? after ...Qxb2: the trap ends with ...Qc1#.",
+ "keyIdea": "Against the Englund Gambit, after 5...Qxb2 don't play 6.Bc3?: 6...Bb4! and 8.Qxc3?? Qc1# is mate. 6.Nc3! is the answer.",
  "exam": [
   {
    "q": "What is the Englund Gambit's first move for Black against 1.d4?",
@@ -24,8 +24,8 @@
    "options": [
     "The b2 pawn",
     "The e5 pawn",
-    "The d4 pawn",
-    "Nothing"
+    "The f2 pawn",
+    "The rook on a1"
    ],
    "answer": 0
   },
@@ -35,20 +35,21 @@
     "6.Bc3",
     "6.Nc3",
     "6.e3",
-    "6.a3"
+    "6.g3"
    ],
    "answer": 0
   },
   {
-   "q": "How does the trap end?",
+   "q": "What is White's best answer to 5...Qxb2?",
    "options": [
-    "...Qc1# (checkmate)",
-    "Black wins a pawn",
-    "A draw by repetition",
-    "White wins the queen"
+    "6.Nc3",
+    "6.Bc3",
+    "6.Qd2",
+    "6.Bxe5"
    ],
    "answer": 0
   }
  ],
- "basis": "chapters"
+ "basis": "transcript",
+ "checked": "2026-12-07"
 }

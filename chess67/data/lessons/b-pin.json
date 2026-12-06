@@ -1,11 +1,12 @@
 {
  "title": "The pin",
  "summary": [
-  "A pin is an attack on a piece that can't move without exposing a more valuable piece behind it.",
+  "A pin: two enemy pieces stand on one line and your queen, rook or bishop attacks the front one, so it can't (or shouldn't) move.",
   "Absolute pin: the piece behind is the king, so the pinned piece can't legally move at all.",
-  "Relative pin: the piece behind is valuable (often the queen or a rook); moving is legal but costs material.",
-  "Only bishops, rooks and queens can pin, along diagonals, files and ranks.",
-  "Exploit a pin by attacking the pinned piece again, often with a pawn, or by using the pin in a mating idea."
+  "Relative pin: the piece behind is valuable (often the queen); moving is legal, but you lose what's behind it.",
+  "Don't rush to take the pinned piece: put pressure on it ('PP on the PP'), for example with a pawn, and it often falls with interest.",
+  "A pinned piece doesn't really defend anything: a pawn pinned to its king can't recapture, which can set up a mate.",
+  "Getting out of a pin: move away with check (like Ng5+), or ask the bishop with h3 and block with g4, sometimes trapping it."
  ],
  "keyIdea": "A pinned piece can't (or shouldn't) move because a more valuable piece stands behind it: attack it again.",
  "exam": [
@@ -13,9 +14,9 @@
    "q": "What is an absolute pin?",
    "options": [
     "A pin against the king: the piece can't legally move",
-    "A pin against a pawn",
-    "Any attack on the queen",
-    "A pin that lasts forever"
+    "A pin against the queen",
+    "Any pin by a queen",
+    "A pin that can be broken"
    ],
    "answer": 0
   },
@@ -23,32 +24,33 @@
    "q": "Which pieces can pin?",
    "options": [
     "Bishops, rooks and queens",
-    "Knights only",
-    "Pawns and kings",
-    "Any piece"
+    "Only knights",
+    "Kings and pawns",
+    "Only the queen"
    ],
    "answer": 0
   },
   {
-   "q": "How do you exploit a pinned piece?",
+   "q": "What does 'put PP on the PP' mean?",
    "options": [
-    "Attack it again, for example with a pawn",
-    "Leave it alone",
-    "Trade queens",
-    "Castle"
+    "Put pressure on the pinned piece",
+    "Push pawns past the pin",
+    "Play passively when pinned",
+    "Promote a pawn"
    ],
    "answer": 0
   },
   {
-   "q": "In a relative pin, what happens if the pinned piece moves?",
+   "q": "Why can a pinned pawn fail to defend?",
    "options": [
-    "It's legal but you lose the piece behind",
-    "It's illegal",
-    "It's checkmate",
-    "Nothing"
+    "Capturing would expose its king, so it can't recapture",
+    "Pawns never defend",
+    "It can only move forward",
+    "It's always attacked twice"
    ],
    "answer": 0
   }
  ],
- "basis": "chapters"
+ "basis": "transcript",
+ "checked": "2026-12-07"
 }
