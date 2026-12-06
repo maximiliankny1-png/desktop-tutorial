@@ -30,8 +30,8 @@ filmFinish = function (X, sh, t) {
 Object.assign(ENTER, { cold: 'cut', title: 'dip', hut: 'dip', town: 'dip', office: 'dissolve', dock: 'dissolve', pier: 'dissolve', deck: 'dip', night: 'dip', end: 'dip' });
 SHOTS.forEach((sh, i) => { if (!i) return; const S = SC[sh.si], first = sh.special || (sh.li === 0 && sh.k === 0 && SHOTS[i - 1].si !== sh.si); if (first && ENTER[S.id]) sh.trans = ENTER[S.id]; });
 Object.assign(CLOCKS, {
-  hut: [[0, '19:55'], [11, '20:31'], [12, '20:42'], [22, '20:58'], [24, '23:28'], [26, '23:41'], [32, '0:04'], [41, '0:33'], [45, '3:58'], [46, '4:06']],
-  pier: [[0, '5:35'], [11, '5:44'], [16, '5:47'], [36, '6:02'], [40, '6:04']],
+  hut: [[0, '19:55'], [16, '20:31'], [17, '20:42'], [29, '20:58'], [33, '23:28'], [36, '23:41'], [45, '0:04'], [54, '0:33'], [60, '0:41'], [61, '3:58'], [62, '4:06']],
+  pier: [[0, '5:35'], [12, '5:44'], [17, '5:47'], [39, '6:02'], [46, '6:04']],
 });
 // crowds and props drawn around the characters need the whole frame in the light pass
 Object.assign(FULLBOX, { town: (S, t) => true, dock: (S, t) => true, pier: (S, t) => true, deck: (S, t) => true, hut: (S, t) => t > LN(S, /Pale shapes drift/).start - .5 && t < LN(S, /One by one/).start, night: (S, t) => true, office: (S, t) => false, cold: (S, t) => false });
