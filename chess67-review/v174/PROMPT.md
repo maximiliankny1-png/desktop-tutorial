@@ -34,7 +34,15 @@ Chess 67 v1.7.4: fixes from the review of v1.7.3 on the live site, at phone size
 - Merge or rename them so every lesson teaches something different, and keep the lesson count honest in the header.
 - Still open from v1.7.3: check the 16 new lessons against their transcripts. If YouTube blocks the downloads on this PC, use the video's chapter list plus the description, and mark in the lesson data which ones were checked against a transcript and which weren't.
 
-9. QA + RELEASE
+9. IPHONE HOME-SCREEN ICON STILL OLD
+- The server already sends the new icon (/icons/apple-touch-icon.png is the yellow knight with "67"). But it keeps the same file name and is cached for 7 days (max-age=604800), and iOS copies the icon once, when the site is added to the home screen.
+- Fix:
+  - rename it to a versioned file (e.g. /icons/apple-touch-icon-v2.png) and do the same for the manifest icons;
+  - add sizes="180x180" and also a plain /apple-touch-icon.png at the root;
+  - set a short cache (e.g. max-age=3600) for icons and the manifest in public/_headers.
+- In the release note, tell the user to delete the home-screen app and add it again from Safari, because iOS never refreshes an existing icon.
+
+10. QA + RELEASE
 - Run the tests. Before and after, take screenshots at 375x812 and 1280x800, light and dark, of: Home, Play setup, a game in progress, Game Review, Openings trainer, Puzzles, More.
 - Add the new strings to all 41 locales.
 - Version 1.7.4, versionCode +1. Sign the APK, tag chess67-v1.7.4, release the APK and exe on GitHub, run `npm run deploy`.
