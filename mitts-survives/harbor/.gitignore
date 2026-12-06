@@ -1,0 +1,6 @@
+seg/
+stills/
+*.mp4
+audio.wav
+events.json
+__pycache__/
