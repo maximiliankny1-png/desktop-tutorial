@@ -1,4 +1,4 @@
-# Mitts Survives: Harbor Station (1920x1080, 60 fps)
+# Mitts Survives: Harbor Station (20:30, 1920x1080, 60 fps)
 
 **Thumbnail:** `thumbs/youtube_thumbnail.jpg` (2560x1440, poster style): "DON'T OPEN THE HOLD!", the grey ship at night with its searchlight, the Pale on the dock, Mitts and crowned Biscuit, a red S·O·S pill. Rebuild: `node tools/posters.js thumbs harbor_yt`.
 
@@ -17,14 +17,14 @@ New Mitts Survives every week. Subscribe: @mitts_survives
 
 CHAPTERS
 0:00 They know his name
-0:48 The lookout
-4:59 Saltmarsh
-7:31 Harbor Station
-10:33 The dock
-12:33 The breakwater
-16:36 The Cormorant
-19:20 The hold
-20:25 To be continued
+1:01 The lookout
+6:00 Saltmarsh
+8:33 Harbor Station
+11:21 The dock
+13:21 The breakwater
+16:47 The Cormorant
+19:16 The hold
+20:19 To be continued
 
 **Hashtags (first three show above the title):** #MittsSurvives #AnimatedStory #ZombieApocalypse #SurvivalStory #Animation #PostApocalyptic #StickmanAnimation
 
