@@ -22,7 +22,7 @@ for sc in script.S:
             if not EST and os.path.exists(p) and key(l) in WORDS:
                 info = sf.info(p); dur = info.frames / info.samplerate; words = [dict(w=w, s=round(cur + s, 3), e=round(cur + e, 3)) for w, s, e in WORDS[key(l)]]; d["wav"] = os.path.relpath(p, HERE); voiced += 1
             else:
-                n = len(l["t"].split()); dur = n / 2.55 + .3; missing += 1
+                n = len(l["t"].split()); dur = n / 2.55 * .75 + .3; missing += 1
                 ws = l["t"].split(); tot = sum(len(x) for x in ws); a = cur; words = []
                 for x in ws:
                     e = a + dur * .92 * len(x) / tot; words.append(dict(w=x, s=round(a, 3), e=round(e, 3))); a = e
