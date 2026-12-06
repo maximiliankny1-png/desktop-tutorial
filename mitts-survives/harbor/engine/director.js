@@ -214,7 +214,7 @@ function drawChars(c, sh, t, cam) {
     for (const q of list) { if (q.hidden) continue;
       const talk = L && SPEAKER[L.w] === q.id ? talkAt(L, t) : 0;
       const face = faceFor(S, L, q, t);
-      if (q.id === 'B') { biscuit(c, { crown: crownAt(S, t), turn: q.turn, x: q.x, y: q.y, s: q.s, t, pose: q.pose === 'push' ? 'walk' : q.pose, flip: q.flip, wag: q.pose === 'stand' || q.pose === 'sit' ? 8 : 14, eye: L && L.mood === 'panic' ? 'wide' : '', alpha: q.alpha, ears: q.ears, crownSlip: q.crownSlip }); afterChar(c, S, set, q, t); continue; }
+      if (q.id === 'B') { biscuit(c, { crown: crownAt(S, t), turn: q.turn, x: q.x, y: q.y, s: q.s, t, pose: q.pose === 'push' ? 'walk' : q.pose, flip: q.flip, wag: q.pose === 'stand' || q.pose === 'sit' ? 8 : 14, eye: L && L.mood === 'panic' ? 'wide' : '', alpha: q.alpha, ears: q.ears, tailDown: q.tailDown, crownSlip: q.crownSlip }); afterChar(c, S, set, q, t); continue; }
       const sick = q.id === 'T' && sickAt(S);
       const pose = q.pose === 'push' ? 'push' : q.pose;
       const reach = reachFor(S, set, q, t);

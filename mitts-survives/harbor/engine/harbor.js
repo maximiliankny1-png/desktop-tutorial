@@ -30,8 +30,8 @@ filmFinish = function (X, sh, t) {
 Object.assign(ENTER, { cold: 'cut', title: 'dip', hut: 'dip', town: 'dip', office: 'dissolve', dock: 'dissolve', pier: 'dissolve', deck: 'dip', night: 'dip', end: 'dip' });
 SHOTS.forEach((sh, i) => { if (!i) return; const S = SC[sh.si], first = sh.special || (sh.li === 0 && sh.k === 0 && SHOTS[i - 1].si !== sh.si); if (first && ENTER[S.id]) sh.trans = ENTER[S.id]; });
 Object.assign(CLOCKS, {
-  hut: [[0, '19:55'], [18, '20:31'], [19, '20:42'], [33, '20:58'], [37, '23:28'], [40, '23:41'], [49, '0:04'], [58, '0:33'], [64, '0:41'], [65, '3:58'], [66, '4:06']],
-  pier: [[0, '5:35'], [13, '5:44'], [18, '5:47'], [41, '6:02'], [48, '6:04']],
+  hut: [[0, '19:55'], [18, '20:31'], [19, '20:42'], [33, '20:58'], [36, '21:03'], [37, '23:28'], [39, '23:41'], [48, '0:04'], [57, '0:33'], [63, '0:41'], [64, '3:58'], [65, '4:06']],
+  pier: [[0, '5:35'], [13, '5:44'], [19, '5:47'], [42, '6:02'], [49, '6:04']],
 });
 // crowds and props drawn around the characters need the whole frame in the light pass
 Object.assign(FULLBOX, { town: (S, t) => true, dock: (S, t) => true, pier: (S, t) => true, deck: (S, t) => true, hut: (S, t) => t > LN(S, /Pale shapes drift/).start - .5 && t < LN(S, /One by one/).start, night: (S, t) => true, office: (S, t) => false, cold: (S, t) => false });
@@ -136,11 +136,12 @@ function dockT(S) { return S._dockT || (S._dockT = { lift: WT(S, /lifts her onto
 BEFORE.dock = (c, S, set, t, list) => { dockCrowd(c, t, { tq: qStart(S, 0) + .6 }); dockOffice(c, HG); paleFig(c, yellowCoat(S, t)); dockFrontCrates(c); };
 SETX.dock = (o, S, set, t) => { o.hornOn = t > qStart(S, 0) - .2 && t < LN(S, /Four hundred Pale turn towards/).start + 1 || win(t, qStart(S, 1) - .2, LN(S, /Who wants a sausage/).end + .2) || LN(S, /loudspeaker crackles/).start < t && t < qStart(S, 0);
   const tg = segStart(S, 'M', 3100); o.gate = eio(clamp((t - tg - 1.0) / .5)); };
-function carryOn(q, m) { q.x = m.x - .1 * m.s * m.flip; q.y = m.y - .36 * m.s + (m.pose === 'run' ? Math.abs(Math.sin(m.ph)) * -8 : 0); q.pose = 'sit'; q.seat = 0; q.flip = m.flip; q.from = null; q.turn = null; q.blend = 1; q.cane = true; }
+function carryOn(q, m) { q.x = m.x - .15 * m.s * m.flip; q.y = m.y - .46 * m.s + (m.pose === 'run' ? Math.abs(Math.sin(m.ph)) * -8 : 0); q.pose = 'sit'; q.seat = 0; q.flip = m.flip; q.from = null; q.turn = null; q.blend = 1; q.cane = true; }
 CHOREO.dock = (q, S, si, t) => { const T = dockT(S), G = HG;
   if (q.id === 'T') { q.prop = propRadio; if (S.lines.some(l => l.w === 'Q' && win(t, l.start - .3, l.end + .3))) q.reachTo = [q.x + .12 * q.s * q.flip, G - .84 * q.s]; const tr = T.sausage + 4.5;
     if (t > tr) { q.x = -2520 - (t - tr) * 1000; q.pose = 'run'; q.flip = -1; q.ph = (t - tr) * 9; q.moving = true; if (q.x < -3500) q.pose = 'off'; } }
   if ((q.id === 'M' || q.id === 'O') && t > LN(S, /Go\. Now\. Stay low/).start + 1 && t < T.run) q.lean = .32;
+  if (q.id === 'B' && t > LN(S, /Go\. Now\. Stay low/).start + 1 && t < T.run) { q.tailDown = true; q.ears = -.35; }
   if (q.id === 'M' && win(t, T.lift - .6, T.lift + .4)) { const o = charStateRaw(si, 'O', t); if (o) q.reachTo = [o.x, G - 200]; }
 };
 // after the lift: Mrs. Okafor rides on Mitts's back (drawn behind him)

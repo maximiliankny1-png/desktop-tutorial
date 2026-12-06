@@ -226,7 +226,7 @@ function biscuit(c, o) {
     neck(.22, -.15, .42, -.36); head(.42, -.36 + breath * .2, idle * .6); tag();
   } else {
     const bob = walk ? -Math.abs(Math.cos(ph)) * (run ? .035 : .015) : 0;
-    c.translate(0, bob); tail(-.33, -.5, walk ? .6 : .9);
+    c.translate(0, bob); tail(-.33, -.5, o.tailDown ? -.35 : walk ? .6 : .9);
     const legs = [[-.24, B2, 0], [.22, B2, Math.PI], [-.14, B, Math.PI], [.32, B, 0]];
     for (const [lx, col, k] of legs) { const sw = walk ? Math.sin(ph + k) * (run ? .16 : .09) : 0, lift = walk ? Math.max(0, Math.cos(ph + k)) * (run ? .08 : .045) : 0; cap(c, lx, -.36, lx + sw, ANKD - lift, legW, col); paw(lx + sw, -lift); }
     ell(c, -.01, -.43, .36, .17 * (1 + breath)); fl(c, B); ell(c, -.24, -.42, .14, .15); fl(c, B2); circ(c, .22, -.46, .17); fl(c, B);
