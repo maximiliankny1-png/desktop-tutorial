@@ -1,57 +1,0 @@
-198 lines to voice
-[1/198] N The sun is gone. And on the dock below, four hundred pale fi
-[2/198] X Mitts. Come down, Mitts. We kept the light on for you.
-[3/198] N Mitts switches the radio off. His hands are shaking so badly
-[4/198] T They knew your name. Before you ever said it.
-[5/198] O Then they've been listening a lot longer than we've been tal
-[6/198] N Down in the harbour, the lights on the three ships keep blin
-[7/198] M That's not a broken light. That's a pattern.
-[8/198] N Behind them, at the very top of the hill, there's a little w
-[9/198] O Inside. Now. Before they decide to come up and say hello.
-[10/198] N It's an old coastguard lookout. The door sticks. The air sme
-[11/198] N Theo slides the bolt across. Mrs. Okafor lowers herself onto
-[12/198] O Six hours standing on a brake pedal. My knee has filed a com
-[13/198] N Mitts lights a candle stub on the desk. In the little circle
-[14/198] N A desk, with a logbook. A pair of binoculars on a hook. A li
-[15/198] N And by the window, on a tripod, a big metal lamp with shutte
-[16/198] M That's a signal lamp. Ships used them to talk to each other 
-[17/198] N Mitts takes the binoculars off the hook, and looks down at t
-[18/198] N Long, short, short. Pause. Long, long, long. Pause. Short.
-[19/198] M It's Morse code. They're sending a message. Theo, write this
-[20/198] N Theo grabs a pencil and the logbook. Mitts calls out every f
-[21/198] N It takes eleven minutes. Then the lights go dark, and the me
-[22/198] T Don't. Come. To. The. Dock.
-[23/198] O Don't come to the dock. Well. That's the first sensible thin
-[24/198] M There's more.
-[25/198] T Boat. End of breakwater. First light. No radio.
-[26/198] N Mitts finds the breakwater on the map. A long arm of stone, 
-[27/198] N Mitts tip: if you ever need help, and you have a torch, a mi
-[28/198] M We have to answer them. They need to know somebody's coming.
-[29/198] N Mitts swings the signal lamp round to face the ships, and pu
-[30/198] N Clack. Clack. Clack. The shutters snap open and shut, and a 
-[31/198] N Four people. One dog. Four hundred and one names.
-[32/198] N For a long moment, nothing. Then, from the biggest ship, one
-[33/198] M Message received. They're coming. They're actually coming.
-/opt/cbenv/lib/python3.12/site-packages/perth/perth_net/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
-  from pkg_resources import resource_filename
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-/opt/cbenv/lib/python3.12/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
-  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
-loaded PerthNet (Implicit) at step 250,000
-WARNING:root:Reference mel length is not equal to 2 * reference token length.
-
-/usr/lib/python3.12/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
-  self.gen = func(*args, **kwds)
-`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
-Sampling:   0%|          | 0/1000 [00:00<?, ?it/s]Sampling:   0%|          | 2/1000 [00:00<01:20, 12.33it/s]Sampling:   0%|          | 4/1000 [00:00<01:18, 12.71it/s]Sampling:   1%|          | 6/1000 [00:00<01:18, 12.72it/s]Sampling:   1%|          | 8/1000 [00:00<01:22, 11.97it/s]Sampling:   1%|          | 10/1000 [00:00<01:21, 12.19it/s]Sampling:   1%|          | 12/1000 [00:00<01:20, 12.29it/s]Sampling:   1%|▏         | 14/1000 [00:01<01:20, 12.32it/s]Sampling:   2%|▏         | 16/1000 [00:01<01:18, 12.53it/s]Sampling:   2%|▏         | 18/1000 [00:01<01:18, 12.53it/s]Sampling:   2%|▏         | 20/1000 [00:01<01:18, 12.49it/s]Sampling:   2%|▏         | 22/1000 [00:01<01:18, 12.40it/s]Sampling:   2%|▏         | 24/1000 [00:01<01:19, 12.26it/s]Sampling:   3%|▎         | 26/1000 [00:02<01:19, 12.18it/s]Sampling:   3%|▎         | 28/1000 [00:02<01:19, 12.24it/s]Sampling:   3%|▎         | 30/1000 [00:02<01:18, 12.32it/s]Sampling:   3%|▎         | 32/1000 [00:02<01:18, 12.29it/s]Sampling:   3%|▎         | 34/1000 [00:02<01:17, 12.41it/s]Sampling:   4%|▎         | 36/1000 [00:02<01:24, 11.44it/s]Sampling:   4%|▍         | 38/1000 [00:03<01:26, 11.08it/s]Sampling:   4%|▍         | 40/1000 [00:03<01:27, 11.03it/s]Sampling:   4%|▍         | 42/1000 [00:03<01:28, 10.86it/s]Sampling:   4%|▍         | 44/1000 [00:03<01:27, 10.94it/s]Sampling:   5%|▍         | 46/1000 [00:03<01:24, 11.24it/s]Sampling:   5%|▍         | 48/1000 [00:04<01:22, 11.56it/s]Sampling:   5%|▌         | 50/1000 [00:04<01:20, 11.81it/s]Sampling:   5%|▌         | 52/1000 [00:04<01:18, 12.04it/s]Sampling:   5%|▌         | 54/1000 [00:04<01:19, 11.97it/s]Sampling:   6%|▌         | 56/1000 [00:04<01:18, 11.96it/s]Sampling:   6%|▌         | 58/1000 [00:04<01:20, 11.67it/s]Sampling:   6%|▌         | 60/1000 [00:05<01:18, 11.95it/s]Sampling:   6%|▌         | 62/1000 [00:05<01:18, 11.90it/s]Sampling:   6%|▋         | 64/1000 [00:05<01:19, 11.82it/s]Sampling:   7%|▋         | 66/1000 [00:05<01:18, 11.92it/s]Sampling:   7%|▋         | 68/1000 [00:05<01:17, 11.97it/s]Sampling:   7%|▋         | 70/1000 [00:05<01:20, 11.50it/s]Sampling:   7%|▋         | 72/1000 [00:06<01:17, 11.94it/s]Sampling:   7%|▋         | 74/1000 [00:06<01:26, 10.67it/s]Sampling:   8%|▊         | 76/1000 [00:06<01:31, 10.07it/s]Sampling:   8%|▊         | 78/1000 [00:06<01:30, 10.20it/s]Sampling:   8%|▊         | 80/1000 [00:06<01:31, 10.03it/s]Sampling:   8%|▊         | 82/1000 [00:07<01:27, 10.54it/s]Sampling:   8%|▊         | 84/1000 [00:07<01:29, 10.24it/s]Sampling:   9%|▊         | 86/1000 [00:07<01:30, 10.10it/s]Sampling:   9%|▉         | 88/1000 [00:07<01:26, 10.56it/s]Sampling:   9%|▉         | 90/1000 [00:07<01:24, 10.73it/s]Sampling:   9%|▉         | 92/1000 [00:08<01:40,  9.03it/s]Sampling:   9%|▉         | 94/1000 [00:08<01:33,  9.68it/s]Sampling:  10%|▉         | 96/1000 [00:08<01:27, 10.38it/s]Sampling:  10%|▉         | 98/1000 [00:08<01:23, 10.77it/s]Sampling:  10%|█         | 100/1000 [00:08<01:21, 11.02it/s]Sampling:  10%|█         | 102/1000 [00:08<01:19, 11.35it/s]Sampling:  10%|█         | 104/1000 [00:09<01:17, 11.50it/s]Sampling:  11%|█         | 106/1000 [00:09<01:17, 11.50it/s]Sampling:  11%|█         | 108/1000 [00:09<01:16, 11.73it/s]Sampling:  11%|█         | 110/1000 [00:09<01:14, 11.88it/s]Sampling:  11%|█         | 112/1000 [00:09<01:13, 12.01it/s]Sampling:  11%|█▏        | 114/1000 [00:09<01:14, 11.92it/s]Sampling:  12%|█▏        | 116/1000 [00:10<01:18, 11.30it/s]Sampling:  12%|█▏        | 118/1000 [00:10<01:20, 10.89it/s]Sampling:  12%|█▏        | 120/1000 [00:10<01:23, 10.56it/s]Sampling:  12%|█▏        | 122/1000 [00:10<01:20, 10.89it/s]Sampling:  12%|█▏        | 124/1000 [00:10<01:20, 10.93it/s]Sampling:  13%|█▎        | 126/1000 [00:11<01:54,  7.61it/s]Sampling:  13%|█▎        | 127/1000 [00:11<01:51,  7.83it/s]Sampling:  13%|█▎        | 128/1000 [00:11<01:47,  8.13it/s]Sampling:  13%|█▎        | 130/1000 [00:11<01:37,  8.90it/s]Sampling:  13%|█▎        | 130/1000 [00:11<01:18, 11.04it/s]
-  O 02ff2f2d748e try 0: match 1.00  (4.8s)
-[34/198] O First light. That's six hours from now. Somebody wake me whe
-[35/198] N Mrs. Okafor is asleep before she finishes the sentence. Bisc
-[36/198] N But Theo doesn't sleep. He sits by the window, turning the p
-[37/198] T Mitts. When we get to that boat. What if they have a list to
-[38/198] M Then you'll be on it. Pell put you on hers.
-[39/198] T Pell wrote Returned next to my name. What if that means some
-[40/198] M Then it means you came back. That's all it means.
-[41/198] N Theo nods. He doesn't believe it. But he nods.
-[42/198] N Just after midnight, Biscuit's head comes up off Mitts's fee
-Sampling:   0%|          | 0/1000 [00:00<?, ?it/s]Sampling:   0%|          | 1/1000 [00:00<02:10,  7.65it/s]Sampling:   0%|          | 2/1000 [00:00<01:56,  8.57it/s]Sampling:   0%|          | 3/1000 [00:00<01:54,  8.68it/s]Sampling:   0%|          | 4/1000 [00:00<02:03,  8.06it/s]Sampling:   0%|          | 5/1000 [00:00<03:20,  4.97it/s]

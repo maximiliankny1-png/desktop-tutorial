@@ -4,3 +4,4 @@ stills/
 audio.wav
 events.json
 __pycache__/
+voice.log
