@@ -220,6 +220,8 @@ export async function reviewGame(
   depth: number,
   onProgress: (done: number, total: number) => void,
   signal: { cancelled: boolean },
+  /** v1.7.2: each side's rating (PGN WhiteElo / BlackElo), for the rating-based leeway on Brilliant and Great */
+  ratings: { w: number | null; b: number | null } = { w: null, b: null },
 ): Promise<GameReview | null> {
   const total = fens.length;
   // the native engine (desktop app) is several times faster than WASM: give it more nodes for the same time
@@ -294,8 +296,7 @@ export async function reviewGame(
     return toPosEval(res.lines, fen.split(" ")[1] === "w", res.depth);
   };
 
-  // v1.7.2: TODO pass each side's rating (PGN WhiteElo/BlackElo) into reviewGame; null = default leeway (1500)
-  const moverRating = (_white: boolean): number | null => null;
+  const moverRating = (white: boolean): number | null => (white ? ratings.w : ratings.b);
   try {
   for (let i = 1; i < total; i++) {
     let before = ev[i - 1];

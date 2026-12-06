@@ -1,3 +1,9 @@
+# Session handoff: v1.7.2 (6 Dec 2026, builder on the PC)
+
+User requests after 1.7.1: white dark-mode headings, bigger Play button, Board vision blobs removed, openings trainer side panel explains the opening and every move, no animation for premoves / bullet, profile name + picture, classification per the user's definitions with rating leeway. All tests pass. Open: still the transcripts for the 16 chapter-based v1.7 lessons (YouTube blocked the PC), a real-phone check.
+
+---
+
 # Session handoff: v1.7.0 + v1.7.1 (6 Dec 2026, builder on the PC)
 
 v1.7.1: 60 opening families in the Learn panel (94% of lines), emulator check of the APK (icon, dark Settings, edge-to-edge board) passed; YouTube transcripts still blocked from the PC.

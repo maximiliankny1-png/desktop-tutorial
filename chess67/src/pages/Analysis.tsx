@@ -122,7 +122,9 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
     const fens = main.map((n) => n.fen);
     const ucis = main.slice(1).map((n) => n.uci!);
     const sans = main.slice(1).map((n) => n.san!);
-    const r = await reviewGame(fens, ucis, sans, settingsStore.get().reviewDepth, (done, total) => setProgress({ done, total }), signal);
+    const elo = (v?: string) => (v && /^\d+$/.test(v) ? Number(v) : null);
+    const hd = (tree.headers ?? {}) as Record<string, string | undefined>;
+    const r = await reviewGame(fens, ucis, sans, settingsStore.get().reviewDepth, (done, total) => setProgress({ done, total }), signal, { w: elo(hd.WhiteElo), b: elo(hd.BlackElo) });
     if (!r || signal.cancelled) return;
     setProgress(null);
     setReview(r);
