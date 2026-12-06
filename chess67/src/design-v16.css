@@ -2929,3 +2929,5 @@ html, body { background: var(--bg); }
 /* v1.7.2 profile picture */
 img.me-avatar.me-photo { object-fit: cover; background: var(--s2); display: inline-block; }
 .profile-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+/* v1.7.3: the app icon is the logo in the top bar (both modes) */
+.logo img.logo-app { width: 32px; height: 32px; border-radius: 8px; filter: none; }

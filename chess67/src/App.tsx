@@ -230,8 +230,7 @@ export default function App() {
       {(!mobile || nav.page === "home") && (
         <header className="topbar">
           <button className="logo" onClick={() => navigate("home")} aria-label={t("Home")}>
-            <img className="logo-l" src="/logo/logo_mark.svg" alt="" draggable={false} />
-            <img className="logo-d" src="/logo/logo_mark-dark.svg" alt="" draggable={false} />
+            <img className="logo-app" src="/logo/app-icon-128.png" alt="" draggable={false} />
             <span>Chess 67</span>
           </button>
           {!mobile && tabRow}
