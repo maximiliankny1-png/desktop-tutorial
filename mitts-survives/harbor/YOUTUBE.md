@@ -1,32 +1,33 @@
-# Mitts Survives: The Road to the Sea (20:53, 2560x1440)
+# Mitts Survives: Harbor Station (1920x1080, 60 fps)
 
-**Thumbnail:** `thumbs/youtube_thumbnail.jpg` (2560x1440, poster style): "DON'T STOP THE BUS!", the yellow bus at dusk with the Pale chasing, Mitts and crowned Biscuit. Rebuild: `node ../haven/tools/posters.js <outdir> road_yt`.
+**Thumbnail:** `thumbs/youtube_thumbnail.jpg` (2560x1440, poster style): "DON'T OPEN THE HOLD!", the grey ship at night with its searchlight, the Pale on the dock, Mitts and crowned Biscuit, a red S·O·S pill. Rebuild: `node tools/posters.js thumbs harbor_yt`.
 
-**Title:** They Drove 1,100 km Through the Dead World... | Mitts Survives: The Road to the Sea
+**Title:** 400 Zombies Were Waiting at the Dock... | Mitts Survives: Harbor Station
 
 **Description**
-Somebody turned off the lights at Haven. When the floodlights die, the Pale come for the stadium, and Mitts has minutes to bring a dead generator back to life.
+The radio said "Welcome, Mitts". He never told it his name.
 
-Then Dr. Pell hands him a notebook with 401 names in it and one job: get it to Harbor Station, 1,100 km away, where the ships leave once a month and the Pale can't follow you onto the water. They have an old yellow school bus, a can of diesel, Mrs. Okafor at the wheel and Biscuit in a paper crown.
+Now four hundred Pale stand on the dock of Harbor Station, and the only way out is a boat at the end of a half-kilometre breakwater. From an old coastguard hut on the hill, Mitts reads a Morse message blinking from the ships: DON'T COME TO THE DOCK. BOAT. END OF BREAKWATER. FIRST LIGHT. NO RADIO.
 
-A petrol station that isn't empty. A night ringed by the Pale with nothing but headlights between them and the dark. A broken bridge. A railcar down the mountain. And at the end of the road, the sea, and a voice on the radio that already knows Mitts's name.
+A silent walk through the fishing town of Saltmarsh. A bottle rolling towards a drain. A loudspeaker, a stolen radio and Theo's craziest plan yet. Mrs. Okafor on Mitts's back, waves breaking over the stones, and a captain with one rule: two minutes at the ladder, then we go.
 
-Follow Mitts's story: new Mitts Survives every week. Subscribe: @mitts_survives
+They made it to the ship. So who is knocking from inside the hold?
+
+New Mitts Survives every week. Subscribe: @mitts_survives
 
 CHAPTERS
-0:00 Lights out
-0:46 The dark
-2:44 Marlow
-4:05 The deal
-5:17 Old yellow
-6:22 The road
-8:51 Marrow Creek
-10:47 The ring of light
-14:05 The bridge
-16:49 The rails
-18:51 The sea
-20:43 To be continued
+0:00 They know his name
+0:48 The lookout
+4:59 Saltmarsh
+7:31 Harbor Station
+10:33 The dock
+12:33 The breakwater
+16:36 The Cormorant
+19:20 The hold
+20:25 To be continued
 
-**Tags:** mitts survives, animated survival story, post apocalyptic animation, stickman survival, zombie animation, survival story, apocalypse animation, mitts and biscuit, the pale, road to the sea, school bus, the haven, animated story, stick figure animation, survival series
+**Hashtags (first three show above the title):** #MittsSurvives #AnimatedStory #ZombieApocalypse #SurvivalStory #Animation #PostApocalyptic #StickmanAnimation
 
-**Voices (Chatterbox):** narrator, Mitts, Theo, Mrs. Okafor, Dr. Pell (from The Haven) and Marlow (new, cloned from Kokoro `am_onyx`). The Pale whisper "X" as before.
+**Tags:** mitts survives, harbor station, animated survival story, zombie apocalypse animation, post apocalyptic animation, stickman survival, survival story, mitts and biscuit, the pale, morse code, sos signal, zombie boat escape, animated story, stick figure animation, survival series, road to the sea
+
+**Voices (Chatterbox):** narrator, Mitts, Theo, Mrs. Okafor, the Pale whisper "X" (as before), Theo through the fish-market loudspeaker "Q" (PA filter in `sound.py`) and Captain Ines Varga (new, `voices/captain_ref.wav`).

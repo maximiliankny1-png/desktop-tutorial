@@ -2,7 +2,7 @@
 @font-face{font-family:Anton;src:url(fonts/Anton.woff2)}
 @font-face{font-family:Poppins;font-weight:700;src:url(../../dead-city/source/engine/fonts/Poppins-Bold.ttf)}
 body{margin:0;background:#000}</style></head><body><canvas id="c"></canvas>
-<script src="../engine/core.js"></script><script src="../engine/cast.js"></script>
+<script src="../engine/core.js"></script><script src="../engine/cast.js"></script><script>var SETS = window.SETS || {};</script><script src="../engine/harbor_sets.js"></script>
 <script>
 // Illustrated thumbnails ("comic poster" style): painted sky + ruins, thick ink outlines on everything, big condensed yellow headline.
 // window.poster(name) -> PNG dataURL. Landscape posters are 2560x1440, vertical covers 1440x2560 (logical 1920x1080 / 1080x1920, K = 4/3).
@@ -381,10 +381,38 @@ POSTERS.pfp = { w: 768, h: 768, out: 2048, grain: .015, draw() { // close-up: Mi
   for (const vx of [450, 600, 720]) { c.beginPath(); c.moveTo(vx, 745); c.bezierCurveTo(vx + 10, 770, vx - 10, 790, vx + 4, 820); ink(c, 6); c.lineWidth = 3.5; c.strokeStyle = '#4c7a2e'; c.stroke(); }
   fig(all([D({ x: 515, y: 737, s: 290, pose: 'sit', flip: -1 }), M({ x: 230, y: 1010, s: 760, face: { eye: 'normal', raise: .25, tilt: .15, mouth: 'smile', look: [1, 0] } })]), { out: 8, sd: 16, rd: 5 });
   finish(.06); vignette(.3); } };
+
+POSTERS.harbor_yt = { w: 1920, h: 1080, draw() {   // HARBOR STATION: night harbour, the grey ship, the Pale on the dock looking up, Mitts + crowned Biscuit
+  LT = { x: 1, y: -.3, rim: 'rgba(255,200,130,.95)', shade: 'rgba(20,24,60,.45)', sx: -1.2, sl: .3, sa: .4 };
+  sky('night', 700); c.fillStyle = grad(c, 0, 380, 0, 700, [[0, 'rgba(120,60,90,0)'], [1, 'rgba(150,70,80,.55)']]); c.fillRect(0, 380, LW, 320);
+  
+  // far town on the hill + breakwater beacon
+  c.fillStyle = '#1c1c34'; c.beginPath(); c.moveTo(-20, 690); for (let x = -20; x <= 700; x += 60) c.lineTo(x, 600 - Math.sin(x * .006) * 60 - (x % 120 ? 0 : 30)); c.lineTo(700, 690); c.fill(); ink(c, 4);
+  // sea
+  c.fillStyle = grad(c, 0, 690, 0, 900, [[0, '#2a3358'], [1, '#141a34']]); c.fillRect(0, 690, LW, 260); c.beginPath(); c.moveTo(0, 690); c.lineTo(LW, 690); ink(c, 5);
+  c.strokeStyle = 'rgba(200,210,240,.25)'; c.lineWidth = 3; for (let i = 0; i < 26; i++) { const R2 = rng(i + 7), x = R2() * LW, y = 710 + R2() * 170; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 40 + R2() * 80, y); c.stroke(); }
+  // the ship: a searchlight sweeping down on the dock
+  c.save(); c.globalCompositeOperation = 'screen'; c.fillStyle = grad(c, 1180, 470, 700, 900, [[0, 'rgba(255,240,190,.55)'], [1, 'rgba(255,240,190,0)']]); c.beginPath(); c.moveTo(1180, 470); c.lineTo(520, 960); c.lineTo(980, 1000); c.closePath(); c.fill(); c.restore();
+  fig(cx => greyShip(cx, 1420, 690, 1.45, { night: .55, light: 1 }), { out: 6, sd: 0, rd: 3, shadow: false });
+  glow(c, 1180, 470, 70, 'rgba(255,240,190,A)', .9);
+  fogLayer(c, 700, 30, .08, 3); for (const [x, y] of [[1560, 640], [1660, 640], [1760, 640], [1290, 600]]) glow(c, x, y, 40, 'rgba(255,200,120,A)', .5);
+  // dock
+  c.fillStyle = '#3a3340'; c.fillRect(0, 880, LW, 220); c.beginPath(); c.moveTo(0, 881); c.lineTo(LW, 881); ink(c, 6);
+  c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 3; for (let x = 0; x < LW; x += 90) { c.beginPath(); c.moveTo(x, 884); c.lineTo(x - 40, 1080); c.stroke(); }
+  // the Pale, rows, all looking up at the ship
+  const pale = []; [[560, 875, 230], [660, 880, 240], [760, 872, 225], [860, 882, 245], [960, 876, 235], [1060, 884, 250], [1160, 878, 230], [620, 930, 300], [760, 935, 310], [900, 928, 295], [1040, 938, 320], [1180, 932, 305]].forEach(([x, y, sz], i) =>
+    pale.push(P('pale', { x, y, s: sz, flip: 1, seed: i, headTilt: -.35, face: { eye: 'half', mouth: 'flat', look: [.6, -1] } })));
+  fig(all(pale), { out: 4, sd: 8, rd: 3 });
+  for (const [x, y, sz] of [[1180, 932, 305], [1040, 938, 320]]) glow(c, x + sz * .08, y - sz * .9, 22, 'rgba(255,240,200,A)', .35);
+  // Mitts + Biscuit in front, scared, looking at the ship
+  fig(all([M({ x: 300, y: 1180, s: 760, flip: 1, face: { eye: 'wide', raise: .9, tilt: -.6, mouth: 'open', look: [1, -.4] } }), D({ x: 560, y: 1090, s: 280, pose: 'growl', flip: 1, crown: true })]), { out: 7 });
+  finish(.06); topShade(260, .6); headline(["DON'T OPEN THE HOLD!"], 165, 150);
+  c.save(); c.translate(1700, 330); c.rotate(.05); box(c, -115, -52, 230, 104, '#e8483f', 6, 18); c.fillStyle = '#fff'; c.font = '78px Anton'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('S·O·S', 0, 4); c.restore();
+  vignette(.4); } };
 // rendered at 2x the output size, then scaled down with high-quality filtering (smooth outlines, no jaggies)
 window.poster = async name => { await document.fonts.load('80px Anton'); const p = POSTERS[name]; LW = p.w; LH = p.h; const base = p.out ? p.out / p.w : 4 / 3; SX = 2; K = base * SX; GRAIN_A = p.grain != null ? p.grain : .03;
   cv.width = Math.round(LW * K); cv.height = Math.round(LH * K); c = cv.getContext('2d'); c.setTransform(K, 0, 0, K, 0, 0); p.draw();
   let src = cv; for (let f = SX; f > 1; f /= 2) { const o = document.createElement('canvas'); o.width = Math.round(LW * base * f / 2); o.height = Math.round(LH * base * f / 2); const ox = o.getContext('2d'); ox.imageSmoothingEnabled = true; ox.imageSmoothingQuality = 'high'; ox.drawImage(src, 0, 0, o.width, o.height); src = o; }
   return src.toDataURL('image/png'); };
-window.NAMES = Object.keys(POSTERS).filter(n => !['banner', 'pfp'].includes(n));
+window.NAMES = Object.keys(POSTERS).filter(n => !['banner', 'pfp', 'harbor_yt'].includes(n));
 </script></body></html>
