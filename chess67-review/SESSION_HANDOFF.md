@@ -1,3 +1,13 @@
+# Session handoff: v1.7.4 (7 Dec 2026, builder on the PC)
+
+Did all of `v174/PROMPT.md` (details: CHECKLIST.md 2026-12-07, `chess67/CLAUDE.md` v1.7.4 line). Live on https://chess-67.pages.dev (1.7.4), tag `chess67-v1.7.4`, APK versionCode 17 (cert 8878ca3b) on the release. The 16 chapter-based lessons are finally transcript-checked (15 corrected). Tests: `npm test`, `test:review`, `test:web` 295/295, `scripts/test-v174.mjs` (local + live).
+
+**Tell the user:** on the iPhone, delete Chess 67 from the home screen, open https://chess-67.pages.dev in Safari, Share > Add to Home Screen again: iOS copies the icon once and never refreshes it.
+
+Open: real-phone check (iPhone icon after re-adding, music, Wi-Fi detection is unavailable in Safari so the full-engine option always shows there), native-speaker glance at the 15 new strings. Next: the v1.8 plan (accounts, friends, challenges, live games).
+
+---
+
 # Session handoff: v1.7.2 (6 Dec 2026, builder on the PC)
 
 User requests after 1.7.1: white dark-mode headings, bigger Play button, Board vision blobs removed, openings trainer side panel explains the opening and every move, no animation for premoves / bullet, profile name + picture, classification per the user's definitions with rating leeway. All tests pass. Open: still the transcripts for the 16 chapter-based v1.7 lessons (YouTube blocked the PC), a real-phone check.
