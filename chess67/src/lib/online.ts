@@ -26,6 +26,8 @@ export interface LiveGame {
   inc_ms: number;
   tclass: "bullet" | "blitz" | "rapid";
   rated: boolean;
+  /** v1.8.1: rated game that ended before each side made 5 moves, so it wasn't rated (set by finish_game) */
+  too_short?: boolean;
   start_fen: string;
   fen: string;
   moves: string[];

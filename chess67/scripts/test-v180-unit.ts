@@ -1,7 +1,7 @@
 // v1.8.0 unit tests: live-game rules (make-move), Glicko-2, username rules, merge of guest progress.
 // Run: node --experimental-strip-types --no-warnings scripts/test-v180-unit.ts (part of npm test)
 import { readFileSync } from "node:fs";
-import { applyMove, checkTimeout, canAbort, disconnectEnding, takeback, clocksNow, type GameRow } from "../supabase/functions/_shared/rules.ts";
+import { applyMove, checkTimeout, canAbort, disconnectEnding, takeback, clocksNow, tooShortToRate, RATED_MIN_PLY, type GameRow } from "../supabase/functions/_shared/rules.ts";
 import { rateGame, update, updateMany, START } from "../supabase/functions/_shared/glicko2.ts";
 import { usernameProblem, passwordProblem } from "../src/lib/usernames.ts";
 import { mergeAll } from "../src/lib/merge.ts";
@@ -184,6 +184,20 @@ function play(g: GameRow, moves: string[], step = 1000): GameRow {
   ok(m.settings.boardTheme === "green" && !("phoneEngine" in m.settings) && !("avatarImage" in m.settings), "account settings win; device-only settings stay out");
   const again = mergeAll(m as never, m as never) as typeof m;
   ok(again.progress.xp === m.progress.xp && again.puzzles.history.length === m.puzzles.history.length, "merging the same data twice changes nothing");
+}
+
+// ------------------------------------------------------------------ v1.8.1: too short to be rated
+{
+  ok(RATED_MIN_PLY === 10, "5 moves each = 10 plies");
+  ok(tooShortToRate(0) && tooShortToRate(4) && tooShortToRate(9), "under 5 moves each: not rated");
+  ok(!tooShortToRate(10) && !tooShortToRate(57), "5 moves each or more: rated");
+  const fools = play(game(), ["f2f3", "e7e5", "g2g4", "d8h4"]);
+  ok(fools.status === "finished" && tooShortToRate(fools.ply), "fool's mate (4 plies) isn't rated");
+  const nine = play(game(), ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "f8c5", "b1c3", "g8f6", "d2d3"]);
+  ok(tooShortToRate(nine.ply), "resign after White's 5th move (Black has 4): not rated");
+  ok(!tooShortToRate(play(nine, ["d7d6"]).ply), "after Black's 5th move: rated");
+  const sql = readFileSync(new URL("../supabase/migrations/20261208120000_v181_short_games.sql", import.meta.url), "utf8");
+  ok(/ply < 10/.test(sql) && /too_short/.test(sql), "finish_game (SQL) uses the same 10-ply rule");
 }
 
 console.log(`${n - fails}/${n} v1.8 unit tests passed`);

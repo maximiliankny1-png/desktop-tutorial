@@ -3,6 +3,7 @@
 // desktop app, and on iPhone Safari (no element fullscreen) just the CSS focus layout. Esc or the exit button leaves.
 import { useSyncExternalStore } from "react";
 import { isTauri } from "./platform.ts";
+import { windowModeNow } from "./windowMode.ts";
 
 let on = false;
 /** how focus mode is shown: real fullscreen, or only the CSS layout (iPhone, Android WebView) */
@@ -39,7 +40,8 @@ export async function enterFocus() {
   try {
     if (isTauri) {
       const w = tauriWindow();
-      if (w) {
+      // v1.8.1: already fullscreen / windowed fullscreen (window mode): only the focus layout, leave the window alone
+      if (w && windowModeNow() === "windowed") {
         await w.setFullscreen(true);
         kind = "fullscreen";
       }
@@ -65,7 +67,9 @@ export async function exitFocus() {
   document.documentElement.classList.remove("focus-mode");
   emit();
   try {
-    if (isTauri) await tauriWindow()?.setFullscreen(false);
+    if (isTauri) {
+      if (kind === "fullscreen") await tauriWindow()?.setFullscreen(false);
+    }
     else if (fullscreenElement()) {
       const d = document as FsDoc;
       await (d.exitFullscreen ? d.exitFullscreen() : d.webkitExitFullscreen?.());
@@ -87,7 +91,10 @@ if (typeof document !== "undefined") {
   document.addEventListener("fullscreenchange", onFsChange);
   document.addEventListener("webkitfullscreenchange", onFsChange);
   window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && on) void exitFocus();
+    if (e.key === "Escape" && on) {
+      e.preventDefault(); // handled: the window mode's Esc (leave fullscreen) waits for the next press
+      void exitFocus();
+    }
   });
 }
 

@@ -321,7 +321,7 @@ async function boardEdges(page, dev) {
 
 /** v1.7: in dark mode no sticky/fixed bar is light, also after scrolling (Settings) */
 async function darkStickyBars(page, dev) {
-  await go(page, "settings");
+  await go(page, "settings", { section: "custom" }); // v1.8.1: Settings in categories
   await page.waitForTimeout(500);
   await page.evaluate(() => { document.querySelector(".main")?.scrollTo(0, 900); window.scrollTo(0, 900); });
   await page.waitForTimeout(300);
@@ -350,7 +350,7 @@ async function darkStickyBars(page, dev) {
 
 /** v1.7.2: Settings > Profile: a name and an uploaded picture show in the top bar / on the player bar */
 async function profile(page, dev) {
-  await go(page, "settings");
+  await go(page, "settings", { section: "profile" }); // v1.8.1: Settings in categories
   await page.waitForTimeout(400);
   await page.locator("#profile input[type=text]").fill("Magnus");
   // a tiny red PNG (1x1)
@@ -364,7 +364,7 @@ async function profile(page, dev) {
     name: [...document.querySelectorAll(".player-bar")].map((b) => b.textContent).join("|"),
   }));
   check(r.photos >= 1 && /Magnus/.test(r.name), `${dev.name}: profile name and picture shown (${r.photos} pictures, bars: ${r.name.slice(0, 60)})`);
-  await go(page, "settings");
+  await go(page, "settings", { section: "profile" }); // v1.8.1: Settings in categories
   await page.waitForTimeout(300);
   await page.locator("#profile input[type=text]").fill("");
   await page.locator("#profile button", { hasText: "Remove picture" }).click();
@@ -475,7 +475,7 @@ async function musicLobby(page, dev) {
     return;
   }
   // turn music on through the Settings switch (the store keeps its own copy of localStorage)
-  await go(page, "settings");
+  await go(page, "settings", { section: "audio" }); // v1.8.1: Settings in categories
   await page.waitForTimeout(300);
   const sw = page.locator(".switch", { hasText: "Lobby music" });
   const on = await page.evaluate(() => window.__c67.musicState().enabled);
@@ -511,7 +511,7 @@ async function musicLobby(page, dev) {
     return /\/music\//.test(sw.match(/const FILES = (\{.*?\});/s)?.[1] ?? "") ;
   });
   check(!pre, `${dev.name}: music is not precached (loaded only when Home music plays)`);
-  await go(page, "settings");
+  await go(page, "settings", { section: "audio" }); // v1.8.1: Settings in categories
   await page.waitForTimeout(200);
   if (await page.evaluate(() => window.__c67.musicState().enabled)) await sw.click();
 }
@@ -848,7 +848,7 @@ async function runDevice(dev) {
   await page.screenshot({ path: join(shots, `${dev.name}-openings.png`) });
 
   // data export / import
-  await go(page, "settings");
+  await go(page, "settings", { section: "data" }); // v1.8.1: Settings in categories
   await page.waitForTimeout(400);
   const before = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("c67:")).length);
   const dl = page.waitForEvent("download", { timeout: 15000 });
@@ -862,7 +862,7 @@ async function runDevice(dev) {
     await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("c67:")).forEach((k) => localStorage.removeItem(k)));
     await page.reload({ waitUntil: "load" });
     await fakeInsets(page, dev.insets);
-    await go(page, "settings");
+    await go(page, "settings", { section: "data" }); // v1.8.1: Settings in categories
     await page.locator('#data input[type="file"]').setInputFiles(backupPath);
     await page.locator(".modal button", { hasText: /^Import$/ }).click();
     await page.waitForEvent("load", { timeout: 15000 }).catch(() => {});

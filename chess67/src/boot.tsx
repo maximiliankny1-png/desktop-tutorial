@@ -6,6 +6,7 @@ import "./styles.css";
 import "./design-v16.css";
 import "./online.css";
 import { APPEARANCE_BG, PIECE_SETS, settingsStore } from "./lib/store.ts";
+import { initWindowMode } from "./lib/windowMode.ts";
 import { isAndroidApp, isIOS, isStandalone, isWeb, registerServiceWorker } from "./lib/platform.ts";
 import { audioState, unlockAudio } from "./lib/sound.ts";
 import { musicState } from "./lib/music.ts";
@@ -95,6 +96,12 @@ const applyTheme = () => {
 };
 applyTheme();
 settingsStore.subscribe(applyTheme);
+// v1.8.1: Reduce motion (Settings > Display) switches off interface animations
+const applyMotion = () => document.documentElement.classList.toggle("reduce-motion", !!settingsStore.get().reduceMotion);
+applyMotion();
+settingsStore.subscribe(applyMotion);
+// v1.8.1 desktop app: window mode + interface size, F11 / Esc
+initWindowMode();
 darkQuery?.addEventListener("change", applyTheme);
 
 // Disable the browser context menu (right-click is used for drawing arrows), except in text fields.

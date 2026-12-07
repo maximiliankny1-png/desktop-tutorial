@@ -87,7 +87,18 @@ fn sf_stop(state: State<Engines>, id: u32) -> Result<(), String> {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
-        .plugin(tauri_plugin_window_state::Builder::default().build())
+        // v1.8.1: the page owns decorations + fullscreen (Settings > Display > Window mode, src/lib/windowMode.ts);
+        // the plugin only restores size, position and maximized
+        .plugin(
+            tauri_plugin_window_state::Builder::default()
+                .with_state_flags(
+                    tauri_plugin_window_state::StateFlags::SIZE
+                        | tauri_plugin_window_state::StateFlags::POSITION
+                        | tauri_plugin_window_state::StateFlags::MAXIMIZED
+                        | tauri_plugin_window_state::StateFlags::VISIBLE,
+                )
+                .build(),
+        )
         .plugin(tauri_plugin_opener::init())
         .manage(Engines::default())
         .invoke_handler(tauri::generate_handler![sf_available, sf_start, sf_send, sf_stop])

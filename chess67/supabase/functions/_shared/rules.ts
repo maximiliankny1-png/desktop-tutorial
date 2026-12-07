@@ -141,6 +141,12 @@ export function disconnectEnding(g: GameRow, claimer: Color): Ending {
   return { result: winFor(claimer), reason: "opponent left" };
 }
 
+/** v1.8.1: a rated game only counts once each side has made 5 moves (10 plies), however it ends (resignation,
+ * timeout, a disconnect claim, even a quick mate), so two friends can't farm rating with instant resigns.
+ * finish_game (SQL) applies the same rule, so it holds even if a caller forgets this check. */
+export const RATED_MIN_PLY = 10;
+export const tooShortToRate = (ply: number) => ply < RATED_MIN_PLY;
+
 /** takeback (casual games only): the asker's last move goes back; if it's the asker's turn, the opponent's last move too */
 export function takeback(g: GameRow, asker: Color): { fen: string; moves: string[]; ply: number } | null {
   if (g.rated || g.status !== "active" || g.ply === 0) return null;

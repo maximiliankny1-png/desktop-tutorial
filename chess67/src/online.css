@@ -179,6 +179,32 @@
 .card > .friend-row:first-of-type {
   border-top: 0;
 }
+/* v1.8.1: incoming challenges. Name + time control keep their own line (never cut off); the buttons sit at the right
+   on wide screens and drop to a full-width row of their own on phones. */
+.friend-row.ch-in {
+  flex-wrap: wrap;
+}
+.ch-in .ch-who {
+  min-width: 0;
+  flex: 1 1 160px;
+}
+.ch-in .ch-who b {
+  overflow-wrap: anywhere;
+}
+.ch-in .ch-actions {
+  gap: 8px;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+@media (max-width: 560px) {
+  .ch-in .ch-actions {
+    flex: 1 1 100%;
+  }
+  .ch-in .ch-actions .btn {
+    flex: 1;
+    min-height: 44px;
+  }
+}
 .friend-row.game-row {
   border-left: 0;
   border-right: 0;
