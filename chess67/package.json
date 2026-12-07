@@ -11,9 +11,12 @@
     "test:review": "node scripts/test-review.mjs",
     "test:web": "node scripts/test-web.mjs",
     "deploy": "npm run build && wrangler pages deploy dist --project-name chess-67 --branch main --commit-dirty=true",
-    "test:backend": "node scripts/test-v180-backend.mjs"
+    "test:backend": "node scripts/test-v180-backend.mjs",
+    "test:e2e": "node scripts/test-v180-e2e.mjs",
+    "legal": "node scripts/legal-pages.mjs"
   },
   "dependencies": {
+    "@capacitor/app": "^7.1.2",
     "@capacitor/core": "^7.6.11",
     "chess.js": "^1.4.0",
     "chessground": "^9.2.1",

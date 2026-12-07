@@ -9,7 +9,7 @@ const pkg = JSON.parse(readFileSync(resolve(__dirname, "package.json"), "utf8"))
 // Files the website never needs offline (Cloudflare config, the service worker itself, licence notes).
 // music/, the full engine (engine/sf19/, ~95 MB) and the 40 UI languages (locales/) are left out: fetched only when
 // needed, then cached (sw-template.js); only the chosen language is ever downloaded
-const SKIP = /^(_headers|_redirects|sw\.js)$|\.map$|(^|\/)LICENSE\.md$|(^|\/)\.|^music\/|^engine\/sf19\/|^locales\//;
+const SKIP = /^(_headers|_redirects|sw\.js)$|\.map$|(^|\/)LICENSE\.md$|(^|\/)\.|^music\/|^engine\/sf19\/|^locales\/|^flags\/|^(privacy|terms|legal)\//;
 
 function walk(dir: string, root = dir, out: string[] = []): string[] {
   for (const name of readdirSync(dir)) {

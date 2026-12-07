@@ -67,12 +67,28 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  // v1.8: the legal pages are their own documents (network first, their own cache entry), never the app shell
+  if (req.mode === "navigate" && /^\/(privacy|terms|legal|impressum)(\/|$)/.test(url.pathname)) {
+    event.respondWith(
+      (async () => {
+        try {
+          const r = await fetch(req);
+          if (r.ok) (await caches.open(CACHE)).put(url.pathname, r.clone()).catch(() => {});
+          return r;
+        } catch {
+          return (await caches.match(url.pathname)) || Response.error();
+        }
+      })(),
+    );
+    return;
+  }
+
   if (req.mode === "navigate") {
     event.respondWith(
       (async () => {
         try {
           const r = await fetch(req);
-          if (r.ok) {
+          if (r.ok && !r.redirected && /text\/html/.test(r.headers.get("content-type") || "")) {
             const cache = await caches.open(CACHE);
             await cache.put("/", r.clone());
           }

@@ -1,11 +1,11 @@
 import { useSyncExternalStore } from "react";
 
-export type Page = "home" | "courses" | "play" | "puzzles" | "learn" | "analysis" | "editor" | "coords" | "achievements" | "import" | "library" | "settings" | "more";
+export type Page = "home" | "courses" | "play" | "puzzles" | "learn" | "analysis" | "editor" | "coords" | "achievements" | "import" | "library" | "settings" | "more" | "online" | "friends" | "account";
 
 export interface NavState {
   page: Page;
   /** analysis: open a saved game / pgn / fen */
-  params?: { gameId?: string; pgn?: string; fen?: string; moves?: string[]; review?: boolean; tab?: string; section?: string; coach?: string; lesson?: string; elo?: number; color?: "w" | "b"; key?: number };
+  params?: { gameId?: string; pgn?: string; fen?: string; moves?: string[]; review?: boolean; tab?: string; section?: string; coach?: string; lesson?: string; elo?: number; color?: "w" | "b"; key?: number; user?: string; mode?: string };
 }
 
 let state: NavState = { page: "home" };

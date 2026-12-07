@@ -7,6 +7,7 @@ import type { Key } from "chessground/types";
 import type { DrawShape } from "chessground/draw";
 import { Chess, SQUARES } from "chess.js";
 import { useSettings, boardColors } from "../lib/store.ts";
+import { t } from "../lib/i18n.ts";
 
 export type Color = "white" | "black";
 
@@ -550,6 +551,17 @@ export function boardSvg(light: string, dark: string): string {
   for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) if ((x + y) % 2 === 1) rects += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect width="8" height="8" fill="${light}"/><g fill="${dark}">${rects}</g></svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
+/** v1.8: phones (Game Review / Analysis): the eval as a thin bar (about 6 px) under the board, white's share from the left */
+export function ThinEvalBar({ cp, mate }: { cp: number; mate?: number | null }) {
+  const clamp = Math.max(-1000, Math.min(1000, cp));
+  const whitePct = mate != null ? (mate > 0 ? 100 : mate < 0 ? 0 : 50) : 50 + 50 * (2 / (1 + Math.exp(-0.004 * clamp)) - 1);
+  return (
+    <div className="thin-eval" role="meter" aria-label={t("Evaluation")} aria-valuenow={Math.round(whitePct)} aria-valuemin={0} aria-valuemax={100}>
+      <span style={{ width: `${whitePct}%` }} />
+    </div>
+  );
 }
 
 export function EvalBar({ cp, mate, orientation }: { cp: number; mate?: number | null; orientation: Color }) {

@@ -237,7 +237,7 @@ export const isFullGame = (g: SavedGame) => {
   return !why || FULL_ENDINGS.test(why);
 };
 const reviewedGames = () => gamesStore.get().games.filter((g) => g.accuracy && userMovesIn(g) >= MIN_GAME_MOVES).length;
-const importedGames = () => gamesStore.get().games.filter((g) => g.source !== "bot").length;
+const importedGames = () => gamesStore.get().games.filter((g) => g.source !== "bot" && g.source !== "online").length;
 const botGames = () => gamesStore.get().games.filter((g) => g.source === "bot" && g.userColor);
 const userWon = (g: SavedGame) => (g.result === "1-0" && g.userColor === "w") || (g.result === "0-1" && g.userColor === "b");
 const botWins = () => botGames().filter(userWon);

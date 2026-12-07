@@ -1,6 +1,6 @@
 import { refreshChessComRating } from "./lib/myRating.ts";
 import { setMusicPage } from "./lib/music.ts";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useIsMobile } from "./lib/mobile.ts";
 import { navigate, useNav, type NavState, type Page } from "./lib/nav.ts";
 import Home from "./pages/Home.tsx";
@@ -16,6 +16,16 @@ import Courses from "./pages/Courses.tsx";
 import Coords from "./pages/Coords.tsx";
 import Achievements from "./pages/Achievements.tsx";
 import More from "./pages/More.tsx";
+import Online from "./pages/Online.tsx";
+import Friends from "./pages/Friends.tsx";
+import Account from "./pages/Account.tsx";
+import { PlayerAvatar } from "./components/OnlineBits.tsx";
+import { Modal } from "./components/common.tsx";
+import { useAccount } from "./lib/account.ts";
+import { acceptChallenge, addFriend, declineChallenge, dismissPopup, incomingCount, requestMessage, setPendingInvite, tcLabel, usePendingInvite, useSocial } from "./lib/social.ts";
+import { activeLiveGame, subscribeLive } from "./lib/online.ts";
+import { ONLINE } from "./lib/supa.ts";
+import { toast } from "./lib/toast.ts";
 import { loadOpenings } from "./lib/openings.ts";
 import { subscribeToast } from "./lib/toast.ts";
 import { ArtMedal, CountUp } from "./components/art/index.tsx";
@@ -41,7 +51,8 @@ export const SECTIONS: { id: Section; label: string; piece: string; page: Page }
 export function sectionOf(page: Page): Section {
   if (page === "courses" || page === "learn") return "learn";
   if (page === "analysis" || page === "library" || page === "import") return "review";
-  if (page === "achievements" || page === "editor" || page === "coords" || page === "settings" || page === "more") return "more";
+  if (page === "achievements" || page === "editor" || page === "coords" || page === "settings" || page === "more" || page === "account") return "more";
+  if (page === "online" || page === "friends") return "play";
   return page as Section;
 }
 export const isReviewOpen = (n: NavState) => n.page === "analysis" && !!(n.params?.gameId || n.params?.pgn || n.params?.review);
@@ -58,6 +69,13 @@ function sectionTabs(sec: Section, nav: NavState): { label: string; on: boolean;
       { label: t("Courses"), on: nav.page === "courses", go: () => navigate("courses") },
       { label: t("Openings"), on: nav.page === "learn", go: () => navigate("learn") },
     ];
+  // v1.8: Play = Sev + online games + friends
+  if (sec === "play" && ONLINE)
+    return [
+      { label: t("Play Sev"), on: nav.page === "play", go: () => navigate("play") },
+      { label: t("Online"), on: nav.page === "online", go: () => navigate("online") },
+      { label: t("Friends"), on: nav.page === "friends", go: () => navigate("friends") },
+    ];
   if (sec === "review")
     return [
       { label: t("Game review"), on: isReviewOpen(nav), go: openReview },
@@ -72,6 +90,7 @@ function sectionTabs(sec: Section, nav: NavState): { label: string; on: boolean;
       { label: t("Achievements"), on: nav.page === "achievements", go: () => navigate("achievements") },
       { label: t("Board editor"), on: nav.page === "editor", go: () => navigate("editor") },
       { label: t("Coordinates"), on: nav.page === "coords", go: () => navigate("coords") },
+      ...(ONLINE ? [{ label: t("Account"), on: nav.page === "account", go: () => navigate("account") }] : []),
       { label: t("Settings"), on: nav.page === "settings" && nav.params?.section !== "about", go: () => navigate("settings") },
       { label: t("About"), on: nav.page === "settings" && nav.params?.section === "about", go: () => navigate("settings", { section: "about" }) },
     ];
@@ -106,7 +125,7 @@ export function MeAvatar(props: { size?: number }) {
   );
 }
 
-function NavPieces(props: { cls: string; active: Section }) {
+function NavPieces(props: { cls: string; active: Section; badge?: number }) {
   // the newly active piece hops once when you switch section (not on the first paint)
   const prev = useRef<Section | null>(null);
   const hop = prev.current !== null && prev.current !== props.active;
@@ -126,6 +145,11 @@ function NavPieces(props: { cls: string; active: Section }) {
           >
             <img key={on && hop ? "hop" : "still"} className={on && hop ? "hop" : ""} src={PIECE_SRC(s.piece)} alt="" draggable={false} />
             <span>{s.label}</span>
+            {s.id === "play" && !!props.badge && (
+              <span className="nav-badge" aria-label={t("{count, plural, one {# new challenge or request} other {# new challenges or requests}}", { count: props.badge })}>
+                {props.badge}
+              </span>
+            )}
           </button>
         );
       })}
@@ -133,8 +157,88 @@ function NavPieces(props: { cls: string; active: Section }) {
   );
 }
 
+/** v1.8: during a live game the engine pages are locked (engine, eval, explorer, Sev's chat, Coach Ellis) */
+const LOCKED_DURING_LIVE: Page[] = ["analysis", "learn", "play", "editor"];
+function LiveLock(props: { gameId: string }) {
+  return (
+    <div className="page">
+      <div className="card col" style={{ gap: 12, maxWidth: 520 }}>
+        <h2>{t("You're in a live game")}</h2>
+        <span className="muted">{t("The engine, hints, the opening explorer and Sev are off until your online game is over.")}</span>
+        <button className="btn primary" onClick={() => navigate("online", { gameId: props.gameId })}>
+          {t("Back to your game")}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** a challenge arrives: the toast with Accept / Decline (plus the badge on Play) */
+function ChallengePopup() {
+  const soc = useSocial();
+  const c = soc.popup;
+  if (!c) return null;
+  return (
+    <div className="toast challenge-toast" role="alert">
+      <PlayerAvatar id={c.other_avatar} size={36} />
+      <span className="grow col" style={{ gap: 0 }}>
+        <b>{c.rematch_of ? t("{name} wants a rematch", { name: c.other_name }) : t("{name} challenges you", { name: c.other_name })}</b>
+        <span className="small">
+          {tcLabel(c.base_s, c.inc_s).replace("+", " | ")} · {c.rated ? t("Rated") : t("Casual")}
+        </span>
+      </span>
+      <button
+        className="btn primary small"
+        onClick={async () => {
+          const e = await acceptChallenge(c.id);
+          if (e) toast(e);
+        }}
+      >
+        {t("Accept")}
+      </button>
+      <button className="btn small" onClick={() => void declineChallenge(c.id)}>
+        {t("Decline")}
+      </button>
+      <button className="btn small ghost icon" aria-label={t("Close")} onClick={dismissPopup}>
+        ×
+      </button>
+    </div>
+  );
+}
+
+/** an invite link (chess-67.pages.dev/add/NAME) was opened: ask once you're signed in */
+function InvitePrompt() {
+  const acc = useAccount();
+  const name = usePendingInvite();
+  if (!name || !acc.user || acc.profile?.username?.toLowerCase() === name.toLowerCase()) return null;
+  return (
+    <Modal onClose={() => setPendingInvite(null)} width={340}>
+      <div className="col" style={{ gap: 12, textAlign: "center" }}>
+        <h2>{t("Add {name} as a friend?", { name })}</h2>
+        <div className="row">
+          <button className="btn grow" onClick={() => setPendingInvite(null)}>
+            {t("Not now")}
+          </button>
+          <button
+            className="btn grow primary"
+            onClick={async () => {
+              setPendingInvite(null);
+              toast(requestMessage(await addFriend(name), name));
+              navigate("friends");
+            }}
+          >
+            {t("Add friend")}
+          </button>
+        </div>
+      </div>
+    </Modal>
+  );
+}
+
 export default function App() {
   const nav = useNav();
+  const soc = useSocial();
+  const liveId = useSyncExternalStore(subscribeLive, activeLiveGame);
   // lobby music: every page except Puzzles (and active games / lesson videos, which say so themselves)
   useEffect(() => setMusicPage(nav.page), [nav.page]);
   // chess.com rating (your rating vs Sev when linked): refreshed on every open and when the account or kind changes
@@ -225,10 +329,21 @@ export default function App() {
     case "more":
       content = <More />;
       break;
+    case "online":
+      content = <Online key={nav.params?.gameId ?? "lobby"} gameId={nav.params?.gameId} />;
+      break;
+    case "friends":
+      content = <Friends />;
+      break;
+    case "account":
+      content = <Account key={nav.params?.key ?? "acc"} mode={nav.params?.mode} />;
+      break;
     default:
       content = <Home />;
   }
 
+  // a live game is on: no engine, explorer or Sev until it's over (Game Review of an online game included)
+  if (liveId && LOCKED_DURING_LIVE.includes(nav.page)) content = <LiveLock gameId={liveId} />;
   const sec = sectionOf(nav.page);
   const tabs = sectionTabs(sec, nav);
   const streak = activityStreak();
@@ -281,7 +396,9 @@ export default function App() {
         {mobile && tabs && !reviewHeader && <div className="sec-tabs-wrap">{tabRow}</div>}
         {content}
       </main>
-      {mobile ? <NavPieces cls="tabbar" active={sec} /> : <NavPieces cls="dock" active={sec} />}
+      {mobile ? <NavPieces cls="tabbar" active={sec} badge={incomingCount(soc)} /> : <NavPieces cls="dock" active={sec} badge={incomingCount(soc)} />}
+      <ChallengePopup />
+      <InvitePrompt />
       <InstallHint />
       {toast &&
         (toast.kind === "achievement" ? (

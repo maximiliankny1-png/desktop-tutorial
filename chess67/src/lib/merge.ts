@@ -96,18 +96,20 @@ function openingTrainer(l: Obj, r: Obj): Obj {
   return { ...l, ...r, cards, families: fam, allLines: !!(l.allLines || r.allLines) };
 }
 
-/** Sev games only (imported games can be imported again); cached reviews stay on the device */
-function games(l: Obj, r: Obj, deleted: string[] = []): Obj {
+/** Sev games only (imported games can be imported again); cached reviews stay on the device. Deleted games are
+ *  remembered (`deleted`), so a game removed on one device doesn't come back from another. */
+function games(l: Obj, r: Obj, deletedExtra: string[] = []): Obj {
   const strip = (g: Obj) => {
     const { review: _r, ...rest } = g;
     return rest;
   };
+  const deleted = union(union(l.deleted, r.deleted), deletedExtra).slice(-1000);
   const all = unionBy<Obj>((l.games ?? []).filter((g: Obj) => g.source === "bot"), (r.games ?? []).filter((g: Obj) => g.source === "bot"), (g) => g.id)
     .filter((g) => !deleted.includes(g.id))
     .map(strip)
     .sort((a, b) => String(b.date).localeCompare(String(a.date)))
     .slice(0, 500);
-  return { games: all };
+  return { games: all, deleted };
 }
 
 function play(l: Obj, r: Obj): Obj {
