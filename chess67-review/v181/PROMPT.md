@@ -44,3 +44,7 @@ Chess 67 v1.8.1: puzzle buttons on phone, settings categories and a window mode 
   - the desktop app in all three window modes.
 - Add the new strings to all 41 locales. Run the tests.
 - Version 1.8.1, versionCode +1. Sign the APK, tag chess67-v1.8.1, release the APK and exe on GitHub, run `npm run deploy`. Add a CHECKLIST entry and a SESSION_HANDOFF note.
+
+6. SMALL FIXES FROM THE v1.8.0 REVIEW (before QA)
+- Rating farming: a rated game that ends (resign, timeout, disconnect claim) before each side has made 5 moves is not rated. Show "Too short to be rated" on the result card. Do this on the server in finish_game, and add a unit test.
+- Phone, "Challenges for you": the opponent's name is cut off next to Accept/Decline. Put the name and time control on their own line, with the buttons below or at the right, with no cut-off at 360 px.
