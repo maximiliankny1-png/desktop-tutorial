@@ -184,6 +184,12 @@ export interface Settings {
   boardMigrated14?: boolean;
   /** true once the user picked a theme themselves */
   themeChosen?: boolean;
+  /** v1.8.1 desktop app: Windowed / Windowed fullscreen (borderless) / Fullscreen (lib/windowMode.ts), device-only */
+  windowMode?: "windowed" | "borderless" | "fullscreen";
+  /** v1.8.1 desktop app: interface size (webview zoom), device-only */
+  uiScale?: number;
+  /** v1.8.1: no interface motion (page/card/burst animations); piece animation keeps its own switch */
+  reduceMotion?: boolean;
 }
 
 export const settingsStore = createStore<Settings>("settings", {

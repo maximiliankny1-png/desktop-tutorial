@@ -1,7 +1,7 @@
 // Edge function helpers (Deno only): CORS, JSON replies, the caller's user, the admin client, ending a game.
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { rateGame, START, type Rating } from "./glicko2.ts";
-import type { Ending } from "./rules.ts";
+import { tooShortToRate, type Ending } from "./rules.ts";
 
 export const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -87,7 +87,8 @@ export const colorOf = (g: DbGame, user: string): "w" | "b" | null => (g.white_i
 export async function endGame(db: SupabaseClient, g: DbGame, end: Ending): Promise<boolean> {
   let w: (Rating & { diff: number }) | null = null;
   let b: (Rating & { diff: number }) | null = null;
-  if (g.rated && end.result) {
+  // too short (fewer than 5 moves each): not rated, finish_game marks it too_short
+  if (g.rated && end.result && !tooShortToRate(g.ply)) {
     const { data } = await db.from("ratings").select("user_id, rating, rd, vol").eq("tclass", g.tclass).in("user_id", [g.white_id, g.black_id].filter(Boolean));
     const find = (id: string | null): Rating => {
       const r = (data ?? []).find((x: { user_id: string }) => x.user_id === id) as Rating | undefined;

@@ -10,7 +10,7 @@ export const SYNC_KEYS = ["courses", "puzzles", "progress", "openingTrainer", "g
 export type SyncKey = (typeof SYNC_KEYS)[number];
 
 /** settings that belong to the device, not the account */
-const DEVICE_SETTINGS = ["phoneEngine", "avatarImage", "pieceSetMigrated", "uiMigrated15", "uiMigrated16", "boardMigrated14", "themeChosen", "appTheme", "uiTheme", "themeMatchDevice"];
+const DEVICE_SETTINGS = ["phoneEngine", "avatarImage", "pieceSetMigrated", "uiMigrated15", "uiMigrated16", "boardMigrated14", "themeChosen", "appTheme", "uiTheme", "themeMatchDevice", "windowMode", "uiScale"];
 
 const isObj = (x: unknown): x is Obj => !!x && typeof x === "object" && !Array.isArray(x);
 const num = (x: unknown) => (typeof x === "number" && isFinite(x) ? x : 0);

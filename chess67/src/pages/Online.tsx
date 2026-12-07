@@ -124,21 +124,23 @@ function Lobby() {
             <div className="card col" style={{ gap: 8 }}>
               <h2>{t("Challenges for you")}</h2>
               {incoming.map((c) => (
-                <div key={c.id} className="friend-row">
+                <div key={c.id} className="friend-row ch-in">
                   <PlayerAvatar id={c.other_avatar} size={36} />
-                  <span className="grow col" style={{ gap: 0 }}>
+                  <span className="grow col ch-who" style={{ gap: 0 }}>
                     <b>{c.other_name}</b>
                     <span className="muted small">
                       {tcText(c.base_s, c.inc_s)} · {c.rated ? t("Rated") : t("Casual")}
                       {c.rematch_of ? ` · ${t("Rematch")}` : ""}
                     </span>
                   </span>
-                  <button className="btn primary small" onClick={async () => { const e = await acceptChallenge(c.id); if (e) toast(e); }}>
-                    {t("Accept")}
-                  </button>
-                  <button className="btn small" onClick={() => void declineChallenge(c.id)}>
-                    {t("Decline")}
-                  </button>
+                  <span className="row ch-actions">
+                    <button className="btn primary small" onClick={async () => { const e = await acceptChallenge(c.id); if (e) toast(e); }}>
+                      {t("Accept")}
+                    </button>
+                    <button className="btn small" onClick={() => void declineChallenge(c.id)}>
+                      {t("Decline")}
+                    </button>
+                  </span>
                 </div>
               ))}
             </div>
@@ -628,7 +630,8 @@ function LiveGameView(props: { id: string }) {
               {g.status === "aborted" ? t("Game aborted") : g.result === "1/2-1/2" ? t("Draw") : won ? t("You won!") : t("{0} won", { 0: name(opp) })}
             </div>
             {g.status === "finished" && <div className="muted">{t("by {reason}", { reason: reasonText(g.reason) })}</div>}
-            {g.rated && g.status === "finished" && (
+            {g.rated && g.status === "finished" && g.too_short && <div className="muted" style={{ marginTop: 6 }}>{t("Too short to be rated")}</div>}
+            {g.rated && g.status === "finished" && !g.too_short && (
               <div className="tnum" style={{ marginTop: 6 }}>
                 {t("Rating {r}", { r: `${(mine === "w" ? g.white_rating : g.black_rating) ?? ""} → ${((mine === "w" ? g.white_rating : g.black_rating) ?? 0) + ((mine === "w" ? g.white_diff : g.black_diff) ?? 0)}` })}
               </div>

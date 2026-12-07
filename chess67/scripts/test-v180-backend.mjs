@@ -1,4 +1,4 @@
-// v1.8.0 backend tests against a real Supabase project (default: the chess67-dev project; e-mail confirmation off there).
+// v1.8.0 (+ v1.8.1 short games) backend tests against a real Supabase project (default: the chess67-dev project; e-mail confirmation off there).
 // RLS: a player can't read someone else's email, can't write to games, can't see a blocked user's presence, can't
 // accept a challenge meant for someone else. Plus: sign-in by username (same error for wrong name and password, rate
 // limit), friends, challenges, a game through make-move to mate, resign, draw, abort, timeout, rematch, delete account.
@@ -189,10 +189,10 @@ try {
     ok(mid.white_ms < 59000 && mid.white_ms > 50000 && mid.black_ms === 60000, `server clock charged White (${mid.white_ms})`);
     const mate = await fn(B, "make-move", { game: gameId, move: "d8h4" });
     ok(mate.ok && mate.end?.result === "0-1" && mate.end.reason === "checkmate", "mate ends the game");
-    const fin = (await A.s.from("games").select("status, result, white_diff, black_diff").eq("id", gameId).single()).data;
-    ok(fin.status === "finished" && fin.result === "0-1" && fin.black_diff > 0 && fin.white_diff < 0, "result + rating change stored");
-    const rB = (await B.s.from("ratings").select("*").eq("user_id", B.id)).data;
-    ok(rB?.[0]?.tclass === "bullet" && rB[0].rating > 1200 && rB[0].games === 1, "Glicko-2 rating written on the server");
+    const fin = (await A.s.from("games").select("status, result, white_diff, black_diff, too_short").eq("id", gameId).single()).data;
+    ok(fin.status === "finished" && fin.result === "0-1" && fin.too_short === true && fin.black_diff == null && fin.white_diff == null, "v1.8.1: a 4-ply mate is too short to be rated", JSON.stringify(fin));
+    const rB0 = (await B.s.from("ratings").select("*").eq("user_id", B.id).eq("tclass", "bullet")).data;
+    ok(!rB0?.length, "v1.8.1: no rating written for a too-short game", JSON.stringify(rB0));
     const fg = await C.s.from("games").select("id").eq("id", gameId);
     ok(fg.data?.length === 1, "finished games are readable");
     const after = await fn(A, "make-move", { game: gameId, move: "e1f2" });
@@ -232,6 +232,27 @@ try {
     ok(res.ok && gr.result === "1-0" && gr.reason === "resignation", "resign");
   }
 
+  // ---------------------------------------------------------------- v1.8.1: rated only after 5 moves each
+  {
+    const cs = (await A.s.rpc("create_challenge", { p_to: B.id, p_base: 60, p_inc: 0, p_color: "white", p_rated: true })).data;
+    const gs = (await B.s.rpc("accept_challenge", { p_id: cs })).data;
+    const line = ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "f8c5", "b1c3", "g8f6", "d2d3"];
+    for (let i = 0; i < line.length; i++) await fn(i % 2 ? B : A, "make-move", { game: gs, move: line[i] });
+    const rs = await fn(B, "game-action", { game: gs, action: "resign" });
+    const short = (await A.s.from("games").select("status, result, too_short, white_diff, black_diff, ply").eq("id", gs).single()).data;
+    ok(rs.ok && short.ply === 9 && short.result === "1-0" && short.too_short === true && short.white_diff == null, "resign after 9 plies: too short to be rated", JSON.stringify(short));
+
+    const cl = (await A.s.rpc("create_challenge", { p_to: B.id, p_base: 60, p_inc: 0, p_color: "white", p_rated: true })).data;
+    const gl = (await B.s.rpc("accept_challenge", { p_id: cl })).data;
+    for (let i = 0; i < line.length; i++) await fn(i % 2 ? B : A, "make-move", { game: gl, move: line[i] });
+    await fn(B, "make-move", { game: gl, move: "d7d6" });
+    const rl = await fn(B, "game-action", { game: gl, action: "resign" });
+    const long = (await A.s.from("games").select("result, too_short, white_diff, black_diff, ply").eq("id", gl).single()).data;
+    ok(rl.ok && long.ply === 10 && long.result === "1-0" && long.too_short === false && long.white_diff > 0 && long.black_diff < 0, "resign after 5 moves each: rated", JSON.stringify(long));
+    const rA = (await A.s.from("ratings").select("*").eq("user_id", A.id).eq("tclass", "bullet")).data;
+    ok(rA?.[0]?.rating > 1200 && rA[0].games === 1, "Glicko-2 rating written on the server");
+  }
+
   // ---------------------------------------------------------------- draw by agreement, abort, timeout, disconnect
   {
     const c3 = (await A.s.rpc("create_challenge", { p_to: B.id, p_base: 60, p_inc: 0, p_color: "white", p_rated: true })).data;
@@ -263,6 +284,8 @@ try {
     await sleep(61_000);
     const late = await fn(B, "claim-timeout", { game: g5 });
     ok(late.ended && late.end?.result === "0-1" && late.end.reason === "timeout", "1+0 timeout ended by the server", JSON.stringify(late));
+    const gt5 = (await A.s.from("games").select("too_short, black_diff").eq("id", g5).single()).data;
+    ok(gt5.too_short === true && gt5.black_diff == null, "v1.8.1: timeout after 2 plies is not rated");
   }
 
   // ---------------------------------------------------------------- sync table: own rows only

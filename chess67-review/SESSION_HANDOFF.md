@@ -1,3 +1,13 @@
+# Session handoff: v1.8.1 (8 Dec 2026, builder on the PC)
+
+Did all of `v181/PROMPT.md` (details: CHECKLIST.md 2026-12-08, `chess67/CLAUDE.md` v1.8.1 line). Puzzle buttons under the board on phones and in focus mode, Settings in categories with search, desktop window mode (Windowed / Windowed fullscreen / Fullscreen, F11, Esc), short rated games not rated (server), challenge rows wrap on phones. Production: migration `20261208120000_v181_short_games.sql` + all 5 functions deployed; website, APK (versionCode 19) and exe released.
+
+**Email (still open, needs the user):** asked to turn on email confirmation with the Chess 67 templates after Brevo SMTP was set up. `supabase config push` sent `enable_confirmations: true` + the three templates and Supabase refused all of it (400 `entitlement_required`: "Email template modification is not available for free tier projects using the default email provider"). So the SMTP settings are not saved on the production project `chess67` (ref nklszmlsmtlrlhtniybf): maybe saved on `chess67-dev`, or "Enable custom SMTP" not switched on / not saved. Nothing changed; confirmations stay OFF (safe: sign-ups work). Once Dashboard > chess67 > Authentication > SMTP shows the Brevo sender as enabled: in `supabase/config.jsonc` set `enable_confirmations: true`, uncomment `template`, run `npx.cmd supabase config push --yes` (linked to prod), then test a sign-up and "Forgot password" to a real inbox. Redirects already go to https://chess-67.pages.dev/auth/callback (client `CALLBACK_URL`, templates use `{{ .ConfirmationURL }}`).
+
+**Tell the user:** desktop: Settings > Display > Window mode; F11 toggles.
+
+---
+
 # Session handoff: v1.8.0 (7 Dec 2026, builder on the PC)
 
 Did all of `v180/PROMPT.md` (details: CHECKLIST.md 2026-12-07 v1.8.0, `chess67/CLAUDE.md` v1.8.0 line). Live on https://chess-67.pages.dev (1.8.0), tag `chess67-v1.8.0`, APK versionCode 18.

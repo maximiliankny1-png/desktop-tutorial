@@ -258,8 +258,8 @@
       // addresses. If disabled, only the new email is required to confirm.
       "double_confirm_changes": true,
       // If enabled, users need to confirm their email address before signing in.
-      // v1.8: ON as soon as a custom SMTP server is set (Supabase's built-in mailer only delivers to the project's
-      // team members, so with it sign-ups by friends would fail). See chess67-review/SESSION_HANDOFF.md.
+      // ON as soon as the custom SMTP server is saved on this project (Dashboard > Authentication > SMTP). On 8 Dec 2026
+      // Supabase still reported the default mailer for chess67 and refused the templates (see SESSION_HANDOFF.md).
       "enable_confirmations": false,
       // If enabled, users will need to reauthenticate or have logged in recently to change their password.
       "secure_password_change": false,
@@ -285,7 +285,7 @@
       // },
 
       // Chess 67 email templates (supabase/templates/): the free plan only allows custom templates with a custom SMTP
-      // server. Once SMTP is set (SESSION_HANDOFF), uncomment and run `supabase config push`.
+      // server. Once SMTP is saved on the project: uncomment, set enable_confirmations above to true, `supabase config push --yes`.
       // "template": {
       //   "confirmation": { "subject": "Confirm your Chess 67 account", "content_path": "./supabase/templates/confirmation.html" },
       //   "recovery": { "subject": "Reset your Chess 67 password", "content_path": "./supabase/templates/recovery.html" },
