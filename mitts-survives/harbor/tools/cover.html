@@ -1,29 +1,40 @@
 <!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Anton;src:url(fonts/Anton.woff2)}body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
 <script>
-// Shorts covers (1080x1920): a clean engine frame cropped 9:16 + the comic-poster headline (yellow Anton, ink stroke) and a red PART pill.
+// Shorts covers v2 (1080x1920): a clean engine frame, full bleed, zoomed on the characters (spec cx, cy = focus in the frame, z = zoom), a comic ink pass on every colour edge,
+// a punchy grade, then the poster headline (yellow Anton, ink stroke) over a dark top fade and a red PART pill.
 const INK = '#15110f', cv = document.getElementById('c'), c = cv.getContext('2d'), LW = 1080, LH = 1920;
 function grad(x0, y0, x1, y1, st) { const g = c.createLinearGradient(x0, y0, x1, y1); st.forEach(([o, col]) => g.addColorStop(o, col)); return g; }
 function headline(lines, y0, size, pill) {
   c.save(); c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = `${size}px Anton`;
-  const mw = Math.max(...lines.map(t => c.measureText(t).width)); if (mw > 980) { size *= 980 / mw; c.font = `${size}px Anton`; }
-  lines.forEach((t, i) => { const y = y0 + i * size * 1.02, x = LW / 2; c.lineJoin = 'round';
-    c.lineWidth = size * .2; c.strokeStyle = 'rgba(0,0,0,.45)'; c.strokeText(t, x + size * .03, y + size * .06);
-    c.lineWidth = size * .16; c.strokeStyle = INK; c.strokeText(t, x, y);
-    c.fillStyle = grad(0, y - size * .8, 0, y, [[0, '#ffe347'], [1, '#f7b500']]); c.fillText(t, x, y); });
-  const y = y0 + lines.length * size * 1.02 - size * .35, fs = 78; c.font = `${fs}px Anton`; const w = c.measureText(pill).width + fs * 1.1;
-  c.translate(LW / 2, y + fs * .3); c.rotate(-.02); c.beginPath(); c.roundRect(-w / 2, -fs * .72, w, fs * 1.32, fs * .3); c.fillStyle = '#e8483f'; c.fill(); c.lineWidth = 6; c.strokeStyle = INK; c.stroke();
+  const mw = Math.max(...lines.map(t => c.measureText(t).width)); if (mw > 1000) { size *= 1000 / mw; c.font = `${size}px Anton`; }
+  lines.forEach((t, i) => { const y = y0 + i * size * 1.0, x = LW / 2; c.lineJoin = 'round';
+    c.lineWidth = size * .26; c.strokeStyle = 'rgba(0,0,0,.5)'; c.strokeText(t, x + size * .04, y + size * .08);
+    c.lineWidth = size * .18; c.strokeStyle = INK; c.strokeText(t, x, y);
+    c.fillStyle = grad(0, y - size * .8, 0, y, [[0, i === lines.length - 1 ? '#ffffff' : '#ffe347'], [1, i === lines.length - 1 ? '#e8e2d2' : '#f7b500']]); c.fillText(t, x, y); });
+  const y = y0 + lines.length * size - size * .3, fs = 72; c.font = `${fs}px Anton`; const w = c.measureText(pill).width + fs * 1.1;
+  c.translate(LW / 2, y + fs * .35); c.rotate(-.03); c.beginPath(); c.roundRect(-w / 2, -fs * .72, w, fs * 1.32, fs * .3); c.fillStyle = '#e8483f'; c.fill(); c.lineWidth = 7; c.strokeStyle = INK; c.stroke();
   c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(pill, 0, 2); c.restore();
+}
+function inkPass(thr, y0 = 0) {   // dark line wherever neighbouring colours differ sharply (flat engine shapes -> comic outlines), slightly thickened
+  const id = c.getImageData(0, 0, LW, LH), d = id.data, m = new ImageData(LW, LH), md = m.data;
+  for (let y = Math.max(1, y0); y < LH - 1; y++) for (let x = 1; x < LW - 1; x++) { const i = (y * LW + x) * 4;
+    for (const j of [i + 4, i + LW * 4, i + LW * 4 + 4]) { const df = Math.abs(d[i] - d[j]) + Math.abs(d[i + 1] - d[j + 1]) + Math.abs(d[i + 2] - d[j + 2]); if (df > thr) { md[i] = 21; md[i + 1] = 17; md[i + 2] = 15; md[i + 3] = 235; break; } } }
+  const e = new OffscreenCanvas(LW, LH); e.getContext('2d').putImageData(m, 0, 0);
+  for (const [dx, dy] of [[0, 0], [1.2, 0], [0, 1.2], [1.2, 1.2]]) c.drawImage(e, dx, dy);
 }
 window.cover = async (src, sp, pill) => { await document.fonts.load('100px Anton');
   const im = new Image(); im.src = src; await im.decode();
-  // the scene fills y 560..1920 (wider crop, faces stay clear of the headline); above it a blurred, darkened continuation of the same shot
-  const Y0 = 560, DH = LH - Y0, ch = im.height, cw = ch * LW / DH, sx = Math.max(0, Math.min(im.width - cw, sp.cx * im.width - cw / 2));
-  c.filter = `blur(28px) brightness(${.75 * (sp.br || 1)}) saturate(1.1)`; c.drawImage(im, sx - cw * .1, 0, cw * 1.2, ch * .55, -60, -60, LW + 120, Y0 + 260); c.filter = 'none';
-  const o = new OffscreenCanvas(LW, DH), ox = o.getContext('2d'); ox.filter = `brightness(${sp.br || 1}) saturate(1.12) contrast(1.05)`; ox.drawImage(im, sx, 0, cw, ch, 0, 0, LW, DH); ox.filter = 'none';
-  ox.globalCompositeOperation = 'destination-in'; const m = ox.createLinearGradient(0, 0, 0, 160); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(1, '#000'); ox.fillStyle = m; ox.fillRect(0, 0, LW, DH);
-  c.drawImage(o, 0, Y0);
-  c.fillStyle = grad(0, 0, 0, 820, [[0, 'rgba(8,6,12,.7)'], [1, 'rgba(8,6,12,0)']]); c.fillRect(0, 0, LW, 820);
-  const g = c.createRadialGradient(LW / 2, LH / 2, 500, LW / 2, LH / 2, 1500); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(10,5,10,.4)'); c.fillStyle = g; c.fillRect(0, 0, LW, LH);
-  headline(sp.head, sp.head.length > 2 ? 200 : 230, sp.head.length > 2 ? 140 : 175, pill);
+  const Y0 = 560, DH = LH - Y0, z = sp.z || 1, ch = im.height / z, cw = ch * LW / DH;
+  const sx = Math.max(0, Math.min(im.width - cw, sp.cx * im.width - cw / 2)), sy = Math.max(0, Math.min(im.height - ch, (sp.cy ?? .5) * im.height - ch / 2));
+  // blurred, darkened continuation of the shot for the headline area
+  const bl = new OffscreenCanvas(LW, Y0 + 220), bx = bl.getContext('2d'); bx.filter = `blur(30px) brightness(${.7 * (sp.br || 1)}) saturate(1.2)`; bx.drawImage(im, sx - cw * .1, sy, cw * 1.2, ch * .5, -60, -60, LW + 120, Y0 + 340);
+  c.drawImage(bl, 0, 0);
+  c.filter = `brightness(${sp.br || 1}) saturate(1.35) contrast(1.12)`; c.drawImage(im, sx, sy, cw, ch, 0, Y0, LW, DH); c.filter = 'none';
+  inkPass(sp.thr || 70, Y0 + 2);
+  bx.filter = 'none'; bx.globalCompositeOperation = 'destination-in'; const m = bx.createLinearGradient(0, Y0, 0, Y0 + 200); m.addColorStop(0, '#000'); m.addColorStop(1, 'rgba(0,0,0,0)'); bx.fillStyle = m; bx.fillRect(0, 0, LW, Y0 + 220);
+  c.drawImage(bl, 0, 0);
+  c.fillStyle = grad(0, 0, 0, 760, [[0, 'rgba(8,6,12,.85)'], [.6, 'rgba(8,6,12,.45)'], [1, 'rgba(8,6,12,0)']]); c.fillRect(0, 0, LW, 760);
+  const g = c.createRadialGradient(LW / 2, LH * .55, 450, LW / 2, LH * .55, 1350); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(10,5,10,.55)'); c.fillStyle = g; c.fillRect(0, 0, LW, LH);
+  headline(sp.head, 250, sp.head.length > 2 ? 150 : 190, pill);
   return cv.toDataURL('image/jpeg', .93); };
 </script></body></html>

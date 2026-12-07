@@ -1,6 +1,6 @@
 # Mitts Survives: Harbor Station (20:30, 1920x1080, 60 fps)
 
-**Thumbnail:** `thumbs/youtube_thumbnail.jpg` (2560x1440, poster style): "DON'T OPEN THE HOLD!", the grey ship at night with its searchlight, the Pale on the dock, Mitts and crowned Biscuit, a red S·O·S pill. Rebuild: `node tools/posters.js thumbs harbor_yt`.
+**Thumbnail:** `thumbs/youtube_thumbnail.jpg` (2560x1440, poster style, v2 7 Dec): "WHO'S IN THE HOLD?", the steel hatch open on the deck with red light and two pale arms reaching out, SOS Morse on the lid, a red arrow, Mitts worried + Biscuit growling, Captain Varga shushing in the bridge window. Rebuild: `node tools/posters.js thumbs harbor_yt2`.
 
 **Title:** 400 Zombies Were Waiting at the Dock... | Mitts Survives: Harbor Station
 

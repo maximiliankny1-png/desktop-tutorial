@@ -2,7 +2,7 @@
 
 An even number of parts (user, 7 Dec), every part **over 1 minute** (61 to 112 s), each ending right after a cliffhanger line. Layout: the 16:9 video in the middle band (y 656..1264); **every part has its own title design** above and below it (`tools/titles.html`, one style per part).
 
-Build: `python3 tools/shorts.py out/mitts_survives_harbor_station.mp4 out/shorts` (cuts from `tools/shorts_spec.json`, asserts 60 s < part < 180 s and an even part count; overlays via `node tools/titles.js`). Covers: `node tools/covers.js shorts/covers` -> `shorts/covers/partNN_cover.jpg`.
+Build: `python3 tools/shorts.py out/mitts_survives_harbor_station.mp4 out/shorts` (cuts from `tools/shorts_spec.json`, asserts 60 s < part < 180 s and an even part count; overlays via `node tools/titles.js`). Covers (v2, 7 Dec): `node tools/covers.js shorts/covers` -> `shorts/covers/partNN_cover.jpg` (clean frame zoomed on the characters by spec `cx`/`cy`/`z`, comic ink pass, punchy grade, yellow/white headline + PART pill).
 
 | Part | Title | Length | Title design | Ends on |
 |---|---|---|---|---|

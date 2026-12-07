@@ -409,10 +409,56 @@ POSTERS.harbor_yt = { w: 1920, h: 1080, draw() {   // HARBOR STATION: night harb
   finish(.06); topShade(260, .6); headline(["DON'T OPEN THE HOLD!"], 165, 150);
   c.save(); c.translate(1700, 330); c.rotate(.05); box(c, -115, -52, 230, 104, '#e8483f', 6, 18); c.fillStyle = '#fff'; c.font = '78px Anton'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('S·O·S', 0, 4); c.restore();
   vignette(.4); } };
+
+POSTERS.harbor_yt2 = { w: 1920, h: 1080, draw() {   // HARBOR STATION v2: the hold. Steel hatch cracked open, red glow + pale fingers, Mitts recoiling, Biscuit growling, Varga shushing in the bridge window
+  LT = { x: 1, y: -.2, rim: 'rgba(255,90,70,.95)', shade: 'rgba(14,18,52,.55)', sx: -1.1, sl: .28, sa: .45 };
+  sky('night', 560);
+  circ(c, 1500, 150, 62); c.fillStyle = '#f4efd6'; c.fill(); glow(c, 1500, 150, 260, 'rgba(220,230,255,A)', .35);
+  c.fillStyle = grad(c, 0, 470, 0, 560, [[0, '#1d2550'], [1, '#121838']]); c.fillRect(0, 470, LW, 100);
+  c.strokeStyle = 'rgba(230,235,255,.3)'; c.lineWidth = 3; for (let i = 0; i < 18; i++) { const r = rng(i + 31), x = r() * LW, y = 480 + r() * 80; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 40 + r() * 90, y); c.stroke(); }
+  c.fillStyle = 'rgba(244,239,214,.5)'; for (let i = 0; i < 9; i++) c.fillRect(1470 + Math.sin(i * 2) * 20, 488 + i * 9, 70 - i * 6, 3);
+  // the bridge (superstructure) on the right, a lit window with the captain shushing
+  box(c, 1540, 140, 420, 440, '#4a5060', 6, 6); box(c, 1520, 120, 460, 40, '#5a6070', 6, 4);
+  box(c, 1600, 210, 250, 170, '#b8783a', 6, 8); glow(c, 1725, 295, 200, 'rgba(255,210,130,A)', .25);
+  c.save(); c.beginPath(); c.rect(1600, 210, 250, 170); c.clip(); fig(P('captain', { x: 1725, y: 590, s: 330, flip: -1, pose: 'shush', face: { eye: 'normal', raise: -.2, tilt: .3, mouth: 'flat', look: [1, .3] } }), { out: 4, shadow: false }); c.restore();
+  box(c, 1600, 210, 250, 170, null, 7, 8);
+  for (let i = 0; i < 3; i++) box(c, 1590 + i * 110, 440, 70, 50, '#2a2f3c', 5, 6);
+  // railing along the horizon
+  c.strokeStyle = INK; c.lineWidth = 9; c.beginPath(); c.moveTo(0, 520); c.lineTo(1540, 520); c.stroke(); c.strokeStyle = '#c9ccd4'; c.lineWidth = 4; c.stroke();
+  c.strokeStyle = INK; c.lineWidth = 7; c.beginPath(); c.moveTo(0, 560); c.lineTo(1540, 560); c.stroke(); c.strokeStyle = '#9aa0ac'; c.lineWidth = 3; c.stroke();
+  for (let x = 40; x < 1540; x += 150) { c.beginPath(); c.moveTo(x, 515); c.lineTo(x, 600); c.strokeStyle = INK; c.lineWidth = 9; c.stroke(); c.strokeStyle = '#b5b9c4'; c.lineWidth = 4; c.stroke(); }
+  // deck in perspective
+  c.fillStyle = grad(c, 0, 598, 0, LH, [[0, '#3c4050'], [1, '#1b1d28']]); c.fillRect(0, 598, LW, LH - 598); c.beginPath(); c.moveTo(0, 600); c.lineTo(LW, 600); ink(c, 6);
+  c.strokeStyle = 'rgba(0,0,0,.4)'; c.lineWidth = 3; for (let i = -12; i < 22; i++) { c.beginPath(); c.moveTo(960 + i * 70, 600); c.lineTo(960 + i * 260, LH); c.stroke(); }
+  // the hatch: open pit glowing red, the lid swung up at the back, two pale arms reaching out, eyes in the dark
+  c.save(); c.globalCompositeOperation = 'screen'; for (let k = 0; k < 9; k++) { const an = -2.5 + k * .22; c.fillStyle = grad(c, 1240, 860, 1240 + Math.cos(an) * 900, 860 + Math.sin(an) * 900, [[0, 'rgba(255,60,40,.33)'], [1, 'rgba(255,60,40,0)']]); c.beginPath(); c.moveTo(1240, 870); c.lineTo(1240 + Math.cos(an - .06) * 1100, 870 + Math.sin(an - .06) * 1100); c.lineTo(1240 + Math.cos(an + .06) * 1100, 870 + Math.sin(an + .06) * 1100); c.fill(); } c.restore();
+  // lid (underside towards us), hinged on the back edge
+  shape(c, [[930, 800], [1550, 800], [1590, 600], [970, 600]], '#4d5361', 8); shape(c, [[960, 790], [1520, 790], [1555, 620], [995, 620]], null, 4);
+  for (const [x, y] of [[975, 615], [1570, 615], [945, 785], [1535, 785]]) { circ(c, x, y, 8); c.fillStyle = '#9aa0ac'; c.fill(); ink(c, 3); }
+  c.save(); c.fillStyle = '#ff3b2f'; c.shadowColor = '#ff2010'; c.shadowBlur = 22; let mx = 1030;
+  for (const ch of '··· ––– ···') { if (ch === '·') { circ(c, mx, 705, 13); c.fill(); mx += 40; } else if (ch === '–') { c.beginPath(); c.roundRect(mx - 13, 693, 56, 24, 12); c.fill(); mx += 72; } else mx += 26; } c.restore();
+  // frame + pit
+  shape(c, [[880, 800], [1600, 800], [1720, 990], [760, 990]], '#5b616e', 8);
+  c.fillStyle = grad(c, 0, 815, 0, 975, [[0, '#1a0303'], [.45, '#8c120a'], [1, '#ff4a2e']]); poly(c, [[915, 815], [1565, 815], [1668, 975], [812, 975]]); c.fill(); poly(c, [[915, 815], [1565, 815], [1668, 975], [812, 975]]); ink(c, 5);
+  for (const [x, y] of [[1080, 845], [1395, 850]]) eyes(x, y, 1.3);
+  glow(c, 1240, 920, 520, 'rgba(255,50,30,A)', .55);
+  // arms
+  const arm = (x0, y0, x1, y1, a) => { c.save(); c.lineCap = 'round'; c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo((x0 + x1) / 2 + 30 * a, (y0 + y1) / 2, x1, y1); c.lineWidth = 50; c.strokeStyle = INK; c.stroke(); c.lineWidth = 36; c.strokeStyle = '#c3cfb8'; c.stroke();
+    c.translate(x1, y1); c.rotate(a * .4 - Math.PI / 2 + Math.atan2(y1 - y0, x1 - x0) + Math.PI / 2); c.beginPath(); c.ellipse(0, 0, 34, 28, 0, 0, 7); c.fillStyle = '#c3cfb8'; c.fill(); ink(c, 6);
+    for (let i = 0; i < 4; i++) { const fa = -1.1 + i * .55; c.beginPath(); c.moveTo(Math.sin(fa) * 22, -Math.cos(fa) * 18); c.lineTo(Math.sin(fa) * 62, -Math.cos(fa) * 58); c.lineWidth = 20; c.strokeStyle = INK; c.stroke(); c.lineWidth = 11; c.strokeStyle = '#c3cfb8'; c.stroke(); }
+    c.beginPath(); c.moveTo(-26, 6); c.lineTo(-52, 22); c.lineWidth = 20; c.strokeStyle = INK; c.stroke(); c.lineWidth = 11; c.strokeStyle = '#c3cfb8'; c.stroke(); c.restore(); };
+  arm(1130, 960, 1040, 700, -1); arm(1360, 960, 1450, 690, 1);
+  glow(c, 1240, 900, 300, 'rgba(255,80,50,A)', .25);
+  // Mitts recoiling + Biscuit growling, red rim light from the hatch
+  fig(all([M({ x: 380, y: 1290, s: 1050, flip: 1, face: { eye: 'wide', raise: 1, tilt: .7, mouth: 'open', look: [1, .35] } }), D({ x: 600, y: 1040, s: 330, pose: 'growl', flip: 1, crown: true })]), { out: 8, sd: 16, rd: 6 });
+  finish(.04); topShade(250, .55); headline(["WHO'S IN THE HOLD?"], 175, 158);
+  // red arrow pointing at the hatch
+  c.save(); c.translate(760, 640); c.rotate(.15); c.beginPath(); c.moveTo(-150, -22); c.lineTo(40, -22); c.lineTo(40, -58); c.lineTo(130, 0); c.lineTo(40, 58); c.lineTo(40, 22); c.lineTo(-150, 22); c.closePath(); c.fillStyle = '#e8312a'; c.fill(); c.lineWidth = 9; c.strokeStyle = INK; c.lineJoin = 'round'; c.stroke(); c.restore();
+  vignette(.5); } };
 // rendered at 2x the output size, then scaled down with high-quality filtering (smooth outlines, no jaggies)
 window.poster = async name => { await document.fonts.load('80px Anton'); const p = POSTERS[name]; LW = p.w; LH = p.h; const base = p.out ? p.out / p.w : 4 / 3; SX = 2; K = base * SX; GRAIN_A = p.grain != null ? p.grain : .03;
   cv.width = Math.round(LW * K); cv.height = Math.round(LH * K); c = cv.getContext('2d'); c.setTransform(K, 0, 0, K, 0, 0); p.draw();
   let src = cv; for (let f = SX; f > 1; f /= 2) { const o = document.createElement('canvas'); o.width = Math.round(LW * base * f / 2); o.height = Math.round(LH * base * f / 2); const ox = o.getContext('2d'); ox.imageSmoothingEnabled = true; ox.imageSmoothingQuality = 'high'; ox.drawImage(src, 0, 0, o.width, o.height); src = o; }
   return src.toDataURL('image/png'); };
-window.NAMES = Object.keys(POSTERS).filter(n => !['banner', 'pfp', 'harbor_yt'].includes(n));
+window.NAMES = Object.keys(POSTERS).filter(n => !['banner', 'pfp', 'harbor_yt', 'harbor_yt2'].includes(n));
 </script></body></html>
