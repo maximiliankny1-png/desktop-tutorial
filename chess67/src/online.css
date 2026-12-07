@@ -314,3 +314,22 @@
   left: auto;
   right: 0;
 }
+@media (max-width: 560px) {
+  .toast.challenge-toast {
+    flex-wrap: wrap;
+  }
+  .toast.challenge-toast > .grow {
+    flex: 1 1 calc(100% - 100px);
+  }
+  .toast.challenge-toast > .btn:not(.icon) {
+    flex: 1 1 40%;
+  }
+  .toast.challenge-toast > .btn.icon {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+  }
+  .toast.challenge-toast > .grow {
+    padding-right: 34px;
+  }
+}

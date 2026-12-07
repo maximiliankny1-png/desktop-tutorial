@@ -6,7 +6,7 @@ import { Chess } from "chess.js";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import { callFn, measureServerTime, serverNow, supa } from "./supa.ts";
 import { saveGame, gamesStore, type SavedGame } from "./store.ts";
-import { accountState, onUserChange } from "./account.ts";
+import { accountState, onUserChange, refreshProfile } from "./account.ts";
 import { setPlaying, tcLabel } from "./social.ts";
 import { t } from "./i18n.ts";
 
@@ -116,6 +116,7 @@ const savedOnce = new Set<string>();
 export function saveFinished(g: LiveGame) {
   if (g.status !== "finished" || !g.result || savedOnce.has(g.id)) return;
   savedOnce.add(g.id);
+  void refreshProfile(); // the new rating and game count
   const id = "online-" + g.id;
   if (gamesStore.get().games.some((x) => x.id === id)) return;
   const { chess } = replayGame(g);

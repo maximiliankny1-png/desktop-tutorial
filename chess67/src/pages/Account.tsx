@@ -11,6 +11,7 @@ import {
   clearCallback,
   deleteAccount,
   initAccount,
+  refreshProfile,
   sendPasswordReset,
   signIn,
   signOut,
@@ -323,6 +324,8 @@ function AvatarGrid(props: { value: string; onChange: (v: string) => void }) {
 
 function SignedIn() {
   const acc = useAccount();
+  // ratings and games change after every online game: read the profile again each time the page opens
+  useEffect(() => void refreshProfile(), []);
   const sync = useSync();
   const p = acc.profile;
   const [edit, setEdit] = useState<null | "avatar" | "email" | "password" | "delete">(null);

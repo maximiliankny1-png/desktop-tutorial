@@ -500,7 +500,7 @@ async function musicLobby(page, dev) {
   check(m.gain < 0.01, `${dev.name}: no music in Puzzles (gain ${m.gain.toFixed(2)})`);
   await go(page, "play");
   await page.waitForTimeout(400);
-  await page.locator(".main button", { hasText: /^Play/ }).first().click();
+  await page.locator(".main button.btn.big", { hasText: /^Play$/ }).first().click();
   await page.waitForTimeout(1600);
   m = await page.evaluate(() => window.__c67.musicState());
   check(m.gameOn && m.gain < 0.01, `${dev.name}: no music during a game (gameOn ${m.gameOn}, gain ${m.gain.toFixed(2)})`);
