@@ -1,4 +1,4 @@
-// node tools/covers.js outdir [n,n]  -> Shorts covers partNN_cover.jpg (1080x1920) from tools/shorts_spec.json (clean frame at spec.f seconds, crop centre spec.cx)
+// node tools/covers.js outdir [n,n]  -> Shorts covers partNN_cover.jpg (1080x1920) from tools/shorts_spec.json (clean frame at spec.t seconds (60 fps), crop centre spec.cx)
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
 const SPEC = require('./shorts_spec.json'), out = process.argv[2], only = process.argv[3] ? process.argv[3].split(',').map(Number) : null;
 (async () => { const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }); fs.mkdirSync(out, { recursive: true });
@@ -6,7 +6,7 @@ const SPEC = require('./shorts_spec.json'), out = process.argv[2], only = proces
   await fr.goto('file://' + path.resolve(__dirname, 'clean.html') + '?ss=2'); await fr.evaluate(async () => { await window.READY; });
   const cp = await b.newPage({ viewport: { width: 1080, height: 1920 } }); await cp.goto('file://' + path.resolve(__dirname, 'cover.html'));
   for (let i = 0; i < SPEC.length; i++) { const n = i + 1; if (only && !only.includes(n)) continue; const sp = SPEC[i];
-    const src = await fr.evaluate(f => { renderFrame(f); return document.getElementById('c').toDataURL('image/png'); }, Math.round(sp.f * 30));
+    const src = await fr.evaluate(f => { renderFrame(f); return document.getElementById('c').toDataURL('image/png'); }, Math.round(sp.t * 60));
     const d = await cp.evaluate(([s, sp, p]) => cover(s, sp, p), [src, sp, `PART ${n}/${SPEC.length}`]);
     fs.writeFileSync(path.join(out, `part${String(n).padStart(2, '0')}_cover.jpg`), Buffer.from(d.split(',')[1], 'base64')); console.log(n); }
   await b.close(); })();
