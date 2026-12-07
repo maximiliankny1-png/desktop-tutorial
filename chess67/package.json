@@ -7,10 +7,11 @@
     "dev": "vite",
     "build": "node scripts/fetch-engine.mjs && tsc --noEmit && vite build",
     "tauri": "tauri",
-    "test": "node --experimental-strip-types --no-warnings scripts/test-maia.ts && node --experimental-strip-types --no-warnings scripts/test-classify.ts && node --experimental-strip-types --no-warnings scripts/test-openings.ts && node scripts/i18n-check.mjs",
+    "test": "node --experimental-strip-types --no-warnings scripts/test-maia.ts && node --experimental-strip-types --no-warnings scripts/test-classify.ts && node --experimental-strip-types --no-warnings scripts/test-openings.ts && node --experimental-strip-types --no-warnings scripts/test-v180-unit.ts && node scripts/i18n-check.mjs",
     "test:review": "node scripts/test-review.mjs",
     "test:web": "node scripts/test-web.mjs",
-    "deploy": "npm run build && wrangler pages deploy dist --project-name chess-67 --branch main --commit-dirty=true"
+    "deploy": "npm run build && wrangler pages deploy dist --project-name chess-67 --branch main --commit-dirty=true",
+    "test:backend": "node scripts/test-v180-backend.mjs"
   },
   "dependencies": {
     "@capacitor/core": "^7.6.11",
@@ -22,6 +23,7 @@
   "devDependencies": {
     "@capacitor/android": "^7.6.11",
     "@capacitor/cli": "^7.6.11",
+    "@supabase/supabase-js": "^2.120.0",
     "@tauri-apps/cli": "^2.13.0",
     "@types/node": "^26.6.11",
     "@types/react": "^18.3.32",
@@ -29,6 +31,7 @@
     "@vitejs/plugin-react": "^4.7.0",
     "playwright-core": "^1.65.2",
     "stockfish": "19.0.1",
+    "supabase": "^3.5.0",
     "typescript": "5.7",
     "vite": "^6.4.6",
     "wrangler": "^4.170.0"

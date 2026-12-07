@@ -18,3 +18,10 @@ src-tauri/binaries/
 
 # release builds (APK, installer) stay local and go to the GitHub release, never into git (LFS quota)
 release/
+
+# v1.8 Supabase: CLI link state and local env overrides (the public URL + publishable key are in .env.production)
+supabase/.temp/
+supabase/.branches/
+.env
+.env.local
+.env.*.local
