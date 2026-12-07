@@ -143,11 +143,12 @@ for (const opts of [PHONE(), DESK]) {
   await open(page);
   await go(page, "more");
   await page.waitForTimeout(600);
+  // v1.8: Account is the sixth card
   const more = await page.evaluate(() => ({ tabs: [...document.querySelectorAll(".sec-tabs")].filter((e) => e.offsetParent).length, cards: document.querySelectorAll(".more-row").length }));
   await go(page, "achievements");
   await page.waitForTimeout(600);
   const sub = await page.evaluate(() => [...document.querySelectorAll(".sec-tabs")].filter((e) => e.offsetParent).length);
-  check(more.tabs === 0 && more.cards === 5 && sub > 0, `More (${opts.isMobile ? "phone" : "desktop"}): ${more.cards} cards, tab bar ${more.tabs ? "shown" : "hidden"}; on Achievements ${sub ? "shown" : "hidden"}`);
+  check(more.tabs === 0 && more.cards === 6 && sub > 0, `More (${opts.isMobile ? "phone" : "desktop"}): ${more.cards} cards, tab bar ${more.tabs ? "shown" : "hidden"}; on Achievements ${sub ? "shown" : "hidden"}`);
   await ctx.close();
 }
 

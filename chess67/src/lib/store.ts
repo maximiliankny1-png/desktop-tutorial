@@ -13,17 +13,45 @@ export function load<T>(key: string, fallback: T): T {
   }
 }
 
+/** v1.8 sync: told about every save (lib/sync.ts pushes the synced stores to the account) */
+const saveListeners = new Set<(key: string) => void>();
+export function onSave(f: (key: string) => void) {
+  saveListeners.add(f);
+  return () => {
+    saveListeners.delete(f);
+  };
+}
+
 export function save<T>(key: string, value: T) {
   try {
     localStorage.setItem("c67:" + key, JSON.stringify(value));
   } catch {
     /* storage full or unavailable */
   }
+  saveListeners.forEach((f) => f(key));
+}
+
+/** every store by its key, so sync can replace a store's whole state (and its screens update) */
+const registry = new Map<string, { get(): unknown; replace(v: unknown): void }>();
+export function storeFor(key: string) {
+  return registry.get(key);
 }
 
 export function createStore<T>(key: string, initial: T) {
   let state: T = { ...initial, ...load<Partial<T>>(key, {}) } as T;
   const subs = new Set<() => void>();
+  registry.set(key, {
+    get: () => state,
+    replace(v: unknown) {
+      state = { ...initial, ...(v as Partial<T>) } as T;
+      try {
+        localStorage.setItem("c67:" + key, JSON.stringify(state));
+      } catch {
+        /* storage full */
+      }
+      subs.forEach((f) => f());
+    },
+  });
   return {
     get: () => state,
     set(patch: Partial<T> | ((s: T) => Partial<T>)) {
@@ -225,7 +253,7 @@ export interface SavedGame {
   black: string;
   result: string;
   date: string; // ISO
-  source: "bot" | "chess.com" | "lichess" | "pgn";
+  source: "bot" | "chess.com" | "lichess" | "pgn" | "online";
   whiteElo?: string;
   blackElo?: string;
   timeControl?: string;
@@ -241,7 +269,7 @@ export interface SavedGame {
 
 const GAMES_KEY = "games";
 
-export const gamesStore = createStore<{ games: SavedGame[] }>(GAMES_KEY, { games: [] });
+export const gamesStore = createStore<{ games: SavedGame[]; deleted?: string[] }>(GAMES_KEY, { games: [] });
 
 export function saveGame(g: SavedGame) {
   gamesStore.set((s) => {
@@ -255,7 +283,8 @@ export function updateGame(id: string, patch: Partial<SavedGame>) {
 }
 
 export function deleteGame(id: string) {
-  gamesStore.set((s) => ({ games: s.games.filter((g) => g.id !== id) }));
+  // v1.8: remembered, so the deletion reaches the account and the other devices (lib/merge.ts)
+  gamesStore.set((s) => ({ games: s.games.filter((g) => g.id !== id), deleted: [...(s.deleted ?? []), id].slice(-1000) }));
 }
 
 export function newId(): string {
@@ -327,4 +356,4 @@ export const playStore = createStore<PlayPrefs>("play", {
 });
 
 /** short label for where a saved game came from */
-export const SOURCE_TAG: Record<SavedGame["source"], string> = { bot: "Sev", "chess.com": "chess.com", lichess: "lichess", pgn: "PGN" };
+export const SOURCE_TAG: Record<SavedGame["source"], string> = { bot: "Sev", "chess.com": "chess.com", lichess: "lichess", pgn: "PGN", online: "Online" };

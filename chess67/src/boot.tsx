@@ -4,12 +4,17 @@ import ReactDOM from "react-dom/client";
 import App from "./App.tsx";
 import "./styles.css";
 import "./design-v16.css";
+import "./online.css";
 import { APPEARANCE_BG, PIECE_SETS, settingsStore } from "./lib/store.ts";
 import { isAndroidApp, isIOS, isStandalone, isWeb, registerServiceWorker } from "./lib/platform.ts";
 import { audioState, unlockAudio } from "./lib/sound.ts";
 import { musicState } from "./lib/music.ts";
 import { focusState } from "./lib/focus.ts";
 import { navigate } from "./lib/nav.ts";
+import { accountState, handleAuthLink, initAccount, readAuthLink } from "./lib/account.ts";
+import { readInvite, setPendingInvite } from "./lib/social.ts";
+import { hasStoredSession, ONLINE } from "./lib/supa.ts";
+import "./lib/online.ts";
 import { engineDownload, engineUse } from "./engines/stockfish.ts";
 
 // Piece images for every set: .pieces-<set> piece.<role>.<color>
@@ -99,6 +104,38 @@ window.addEventListener("contextmenu", (e) => {
 });
 
 registerServiceWorker();
+
+// v1.8 online: restore the account (the Supabase library loads only if there is one), invite links
+// (chess-67.pages.dev/add/NAME) and email links (/auth/callback) on the website and in the Android app (App Links).
+import("./lib/sync.ts"); // registers its account hook before the account starts
+function openLink(href: string, auth = false) {
+  const invite = readInvite(href);
+  if (invite) {
+    setPendingInvite(invite);
+    if (location.pathname !== "/") history.replaceState(null, "", "/");
+    navigate(accountState().user || hasStoredSession() ? "friends" : "account");
+    return true;
+  }
+  const link = auth ? readAuthLink(href) : null; // on a page load initAccount() handles it
+  if (link) {
+    void handleAuthLink(link).then(() => navigate("account"));
+    return true;
+  }
+  return false;
+}
+if (ONLINE) {
+  const link = readAuthLink(location.href);
+  void initAccount().then(() => {
+    if (link) navigate("account");
+  });
+  openLink(location.href);
+  if (isAndroidApp)
+    void import("@capacitor/app").then(({ App: CapApp }) => {
+      void CapApp.addListener("appUrlOpen", ({ url }) => {
+        void initAccount().then(() => openLink(url, true));
+      });
+    });
+}
 
 // small hook for the automated browser tests (scripts/test-web.mjs)
 (window as unknown as { __c67: unknown }).__c67 = {

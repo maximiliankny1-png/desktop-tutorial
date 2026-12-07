@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { Chess } from "chess.js";
-import Board, { EvalBar, type Arrow } from "../components/Board.tsx";
+import Board, { EvalBar, ThinEvalBar, type Arrow } from "../components/Board.tsx";
 import BoardLayout from "../components/BoardLayout.tsx";
 import MoveTree from "../components/MoveTree.tsx";
 import EvalGraph from "../components/EvalGraph.tsx";
@@ -1045,6 +1045,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
         />
       }
       evalBar={<EvalBar cp={evalCp} mate={evalMate} orientation={orientation} />}
+      thinEval={mobile ? <ThinEvalBar cp={evalCp} mate={evalMate} /> : undefined}
       board={board}
       panel={panel}
       underBoard={

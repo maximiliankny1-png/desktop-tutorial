@@ -61,3 +61,8 @@
 
 /puzzles/*
   Cache-Control: no-cache
+
+# v1.8: Android App Links (invite links and email links open the app)
+/.well-known/assetlinks.json
+  Content-Type: application/json
+  Access-Control-Allow-Origin: *

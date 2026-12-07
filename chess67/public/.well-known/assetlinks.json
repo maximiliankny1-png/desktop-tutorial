@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.chess67.app",
+      "sha256_cert_fingerprints": ["88:78:CA:3B:87:85:56:22:89:EB:26:55:17:0F:F4:99:80:A6:96:D2:D6:05:40:E4:7D:89:2C:1B:D1:31:D5:0D"]
+    }
+  }
+]

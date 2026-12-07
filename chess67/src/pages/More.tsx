@@ -3,15 +3,21 @@ import { Icon } from "../components/icons.tsx";
 import { ACHIEVEMENTS, progressStore } from "../lib/progress.ts";
 import { APP_VERSION } from "../lib/platform.ts";
 import { t } from "../lib/i18n.ts";
+import { useAccount } from "../lib/account.ts";
+import { ONLINE } from "../lib/supa.ts";
 
 /** v1.6 More (the rook): Achievements, Board editor, Coordinates, Settings, About */
 export default function More() {
   const prog = progressStore.use();
   const earned = ACHIEVEMENTS.filter((a) => prog.unlocked[a.id]).length;
+  const acc = useAccount();
   const rows: { label: string; sub: string; piece: string; go: () => void; page?: Page }[] = [
     { label: t("Achievements"), sub: t("{earned} of {total} earned", { earned, total: ACHIEVEMENTS.length }), piece: "wK", go: () => navigate("achievements") },
     { label: t("Board editor"), sub: t("Set up any position"), piece: "wQ", go: () => navigate("editor") },
     { label: t("Coordinates"), sub: t("Find squares fast"), piece: "wN", go: () => navigate("coords") },
+    ...(ONLINE
+      ? [{ label: t("Account"), sub: acc.profile ? acc.profile.username : t("Sign in for friends and online games"), piece: "wP", go: () => navigate("account") }]
+      : []),
     { label: t("Settings"), sub: t("Board, sound, language, data"), piece: "wR", go: () => navigate("settings") },
     { label: t("About"), sub: t("v{APP_VERSION} · Stockfish 19 · Maia", { APP_VERSION }), piece: "wB", go: () => navigate("settings", { section: "about" }) },
   ];

@@ -22,6 +22,16 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- v1.8: invite links (/add/NAME) and email links (/auth/callback) open the app (App Links, verified by
+                 https://chess-67.pages.dev/.well-known/assetlinks.json) -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="chess-67.pages.dev" android:pathPrefix="/add/" />
+                <data android:scheme="https" android:host="chess-67.pages.dev" android:pathPrefix="/auth/callback" />
+            </intent-filter>
+
         </activity>
 
         <provider

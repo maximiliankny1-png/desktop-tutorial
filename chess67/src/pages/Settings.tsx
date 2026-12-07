@@ -11,6 +11,11 @@ import { copyText, downloadText, readClipboard, toast } from "../lib/toast.ts";
 import { APP_VERSION, WEBSITE, canPromptInstall, isIOS, isNativeApp, isStandalone, onInstallAvailable, promptInstall } from "../lib/platform.ts";
 import { backupFilename, backupJson, describeBackup, parseBackup, restoreBackup, type Backup } from "../lib/backup.ts";
 import { LANGUAGES, t } from "../lib/i18n.ts";
+import { useAccount } from "../lib/account.ts";
+import { ONLINE } from "../lib/supa.ts";
+import { navigate } from "../lib/nav.ts";
+import { LegalLinks } from "./Account.tsx";
+import { PlayerAvatar } from "../components/OnlineBits.tsx";
 
 const PREVIEW_FEN = "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4";
 
@@ -39,6 +44,7 @@ function squareJpeg(file: File, size: number): Promise<string> {
 
 export default function Settings(props: { section?: string }) {
   const s = useSettings();
+  const acc = useAccount();
   const set = settingsStore.set;
   const [confirmReset, setConfirmReset] = useState(false);
   const [pending, setPending] = useState<Backup | null>(null);
@@ -74,6 +80,36 @@ export default function Settings(props: { section?: string }) {
 
       <div className="settings-layout">
         <div className="col" style={{ gap: 16 }}>
+          {ONLINE && (
+            <div className="card col" style={{ gap: 10 }} id="account">
+              <h2>{t("Account")}</h2>
+              {acc.user ? (
+                <div className="row" style={{ gap: 12 }}>
+                  <PlayerAvatar id={acc.profile?.avatar} size={44} />
+                  <span className="grow col" style={{ gap: 0, minWidth: 0 }}>
+                    <b className="ellipsis">{acc.profile?.username}</b>
+                    <span className="faint small">{t("Signed in: your progress syncs to your account.")}</span>
+                  </span>
+                  <button className="btn" onClick={() => navigate("account")}>
+                    {t("Manage")}
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <span className="muted small">{t("Optional: an account adds friends, online games and sync between your devices.")}</span>
+                  <div className="row" style={{ gap: 8 }}>
+                    <button className="btn primary grow" onClick={() => navigate("account", { mode: "signup" })}>
+                      {t("Create account")}
+                    </button>
+                    <button className="btn grow" onClick={() => navigate("account")}>
+                      {t("Sign in")}
+                    </button>
+                  </div>
+                </>
+              )}
+              <LegalLinks />
+            </div>
+          )}
           <div className="card col" style={{ gap: 14 }} id="profile">
             <h2>{t("Profile")}</h2>
             <div className="profile-row">
@@ -453,6 +489,7 @@ export default function Settings(props: { section?: string }) {
                 </span>
               ))}
             </div>
+            <LegalLinks />
             <div>
               <button className="btn danger" onClick={() => setConfirmReset(true)}>
                 {t("Reset all data")}

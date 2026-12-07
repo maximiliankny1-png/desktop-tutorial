@@ -12,6 +12,8 @@ export default function BoardLayout(props: {
   bottom?: ReactNode;
   board: ReactNode;
   evalBar?: ReactNode;
+  /** v1.8 phones: a thin eval bar right under the board (the board keeps its full width) */
+  thinEval?: ReactNode;
   panel: ReactNode;
   panelWidth?: number;
   /** phones: shown right under the board (e.g. Game Review's move navigation) */
@@ -86,6 +88,11 @@ export default function BoardLayout(props: {
         <div className={`row board-row${bleed ? " bleed" : ""}`} style={{ alignItems: "stretch", gap: 6, height: size, marginLeft: bleed ? -bleed : undefined, marginRight: bleed ? "auto" : undefined }}>
           <div style={{ width: size, height: size, position: "relative", flex: "none" }}>{props.board}</div>
         </div>
+        {props.thinEval && (
+          <div className="thin-eval-row" style={{ width: size, marginLeft: bleed ? -bleed : undefined }}>
+            {props.thinEval}
+          </div>
+        )}
         {props.bottom}
         {props.underBoard}
         <div className={`side-panel mobile ${props.panelClass ?? ""}`}>{props.panel}</div>
