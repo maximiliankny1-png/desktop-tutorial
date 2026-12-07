@@ -1,17 +1,6 @@
-Chess 67 v1.8.2: email confirmation, a Linux build for 1.8.1, a download section on the website, and a quick setup on first start in the app. Work through it without stopping to ask the user. If a step needs permission or gets blocked, skip it, note why, and carry on with the rest. Work efficiently: few turns, short output.
+Chess 67 v1.8.2: a download section on the website, and a quick setup on first start in the app. Run git pull first; the 1.8.1 fixes (email confirmation, Linux build, Upload button) should already be done. Work through it without stopping to ask the user. If a step needs permission or gets blocked, skip it, note why, and carry on with the rest. Work efficiently: few turns, short output.
 
-PART A: QUICK FIXES (do these in a subagent with model "sonnet")
-1. EMAIL
-- Brevo SMTP is enabled and saved on the production Supabase project (ref nklszmlsmtlrlhtniybf), with the sender chess67support@gmail.com.
-- Turn on email confirmation and apply the Chess 67 email templates (confirm signup, reset password, change email), with the redirect to https://chess-67.pages.dev/auth/callback.
-- Test that the sign-up and "Forgot password" emails arrive. If you can't create test accounts on production, skip the test and say so.
-2. CI
-- Delete the old GitHub Actions artifacts (the storage is full), so the builds work again.
-- Add the missing Linux build (AppImage + deb) to the chess67-v1.8.1 release.
-3. BUTTON
-- Give "Upload a picture" in Settings → Profile a proper button style, like the other secondary buttons.
-
-PART B: DOWNLOAD SECTION (website only)
+PART A: DOWNLOAD SECTION (website only)
 - On the website, More gets a "Download the app" section. Hide it completely in the desktop app (Tauri) and the Android app (Capacitor).
 - One card each:
   - Windows (.exe);
@@ -32,7 +21,7 @@ PART B: DOWNLOAD SECTION (website only)
 - Show checksums (SHA-256) under a small "Details" toggle.
 - Add a "Download the app" link in the website footer or About that leads here too.
 
-PART C: QUICK SETUP ON FIRST START (desktop app and Android app)
+PART B: QUICK SETUP ON FIRST START (desktop app and Android app)
 - On the first start of the app, if no one is signed in, show a short quick setup before the app opens. Don't show it on the website, where guest mode stays as it is.
 - Screens (one per step, with a progress dot row and big buttons):
   1. Welcome: logo, "Welcome to Chess 67", and two buttons: "Create account" and "I already have an account" (that one opens sign-in).
@@ -45,10 +34,10 @@ PART C: QUICK SETUP ON FIRST START (desktop app and Android app)
 - Allow a small "Not now" on the Welcome screen that opens the app as a guest. Show the setup again on the next start, but at most 3 times, then only through More → Account.
 - It must work on a 360x740 phone and a 1280x800 window, light and dark, with the keyboard not covering the fields on Android.
 
-PART D: QA, RELEASE, INSTALL
+PART C: QA, RELEASE, INSTALL
 - Tests: unit tests for the setup steps (username check, skip/offline logic) plus a Playwright run of the setup on a fresh profile. Screenshots of every setup screen at 360x740 and 1280x800, and of the website's download section at 375x812 and 1280x800, light and dark, in chess67-review/v182/shots/.
 - Add the new strings to all 41 locales.
 - Version 1.8.2, versionCode +1. Sign the APK, tag chess67-v1.8.2, release on GitHub with the exe, the dmg, the AppImage, the deb and the APK. Run `npm run deploy` and check that the download buttons on the live site fetch 1.8.2.
-- Install on the user's PC: when the release is done, install the new Windows build silently over the old one (the NSIS installer with /S), and start it once to check that it opens and shows 1.8.2. If 1.8.2 fails to build, install 1.8.1 instead.
+- Install on the user's PC: when the release is done, install the new Windows build silently over the old one (the NSIS installer with /S), and start it once to check that it opens and shows 1.8.2.
 - Add a CHECKLIST entry and a SESSION_HANDOFF note.
 - At the end, write a short summary: what's done, what was skipped and why, and what the user has to do.
