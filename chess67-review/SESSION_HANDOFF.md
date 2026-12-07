@@ -1,3 +1,23 @@
+# Session handoff: v1.8.0 (7 Dec 2026, builder on the PC)
+
+Did all of `v180/PROMPT.md` (details: CHECKLIST.md 2026-12-07 v1.8.0, `chess67/CLAUDE.md` v1.8.0 line). Live on https://chess-67.pages.dev (1.8.0), tag `chess67-v1.8.0`, APK versionCode 18.
+
+**Supabase**
+- Production `chess67`: ref `nklszmlsmtlrlhtniybf`, region **eu-west-1 (Ireland)**, not Frankfurt as planned (the privacy policy says Ireland). Test project `chess67-dev`: ref `mxjjwtahnrluwwtrosse`, Frankfurt, email confirmation off, used by `npm run dev`, `test:backend`, `test:e2e`, `shots-v180.mjs`.
+- **A free Supabase project pauses after 7 days without traffic.** Open the site (or the dashboard) once a week if nobody plays; a paused project is restored from the dashboard.
+- CLI: `npx.cmd supabase ...` on this PC (PowerShell blocks npx.ps1), or `node_modules/@supabase/cli-windows-x64/bin/supabase.exe`. Agent mode needs `--yes` for changes, `--remote` for the linked project; the link is in `supabase/.temp` (git-ignored, currently prod). Deploy: `supabase db push --remote --yes`, `supabase functions deploy --use-api --yes` (no Docker), `supabase config push --yes`.
+- Function secret `C67_SECRET_KEY` = the project's new `sb_secret_` key (set with `secrets set --env-file`, never printed); the functions fall back to the platform's `SUPABASE_SERVICE_ROLE_KEY`.
+
+**Settings changed (by config push, so `supabase/config.jsonc` is the record):** site URL `https://chess-67.pages.dev`; redirect URLs `/auth/callback`, `https://chess-67.pages.dev/**`, localhost 4173/1420, tauri://localhost, http://tauri.localhost, https://localhost; minimum password length 8; email OTP 6 digits; TOTP MFA off; email resend interval 60 s; all edge functions `verify_jwt = false` (they check the user themselves; publishable keys aren't JWTs). **Email confirmation is OFF in production for now** (see below). Rate limits: Supabase defaults; our own sign-in limit is 5/min per IP and per name in the `sign-in` function.
+
+**Not done (needs the user):**
+1. **Email (SMTP).** Supabase's built-in mailer only sends to the project's team members and allows no custom templates on the free plan, so confirmation and password-reset emails would not reach friends. Set up a free SMTP sender (e.g. Brevo or Resend) in Dashboard > Authentication > SMTP (sender chess67support@gmail.com or a domain), then: uncomment `template` and set `enable_confirmations: true` in `supabase/config.jsonc` and run `supabase config push --yes`. Until then sign-up works without confirmation and "Forgot password" only reaches team addresses.
+2. Real-phone check of a live game between two people.
+
+Next: push notifications for challenges (not in this version).
+
+---
+
 # Session handoff: v1.7.4 (7 Dec 2026, builder on the PC)
 
 Did all of `v174/PROMPT.md` (details: CHECKLIST.md 2026-12-07, `chess67/CLAUDE.md` v1.7.4 line). Live on https://chess-67.pages.dev (1.7.4), tag `chess67-v1.7.4`, APK versionCode 17 (cert 8878ca3b) on the release. The 16 chapter-based lessons are finally transcript-checked (15 corrected). Tests: `npm test`, `test:review`, `test:web` 295/295, `scripts/test-v174.mjs` (local + live).
