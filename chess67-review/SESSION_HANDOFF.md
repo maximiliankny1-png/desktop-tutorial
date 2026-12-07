@@ -4,6 +4,8 @@ Did all of `v181/PROMPT.md` (details: CHECKLIST.md 2026-12-08, `chess67/CLAUDE.m
 
 **Email (still open, needs the user):** asked to turn on email confirmation with the Chess 67 templates after Brevo SMTP was set up. `supabase config push` sent `enable_confirmations: true` + the three templates and Supabase refused all of it (400 `entitlement_required`: "Email template modification is not available for free tier projects using the default email provider"). So the SMTP settings are not saved on the production project `chess67` (ref nklszmlsmtlrlhtniybf): maybe saved on `chess67-dev`, or "Enable custom SMTP" not switched on / not saved. Nothing changed; confirmations stay OFF (safe: sign-ups work). Once Dashboard > chess67 > Authentication > SMTP shows the Brevo sender as enabled: in `supabase/config.jsonc` set `enable_confirmations: true`, uncomment `template`, run `npx.cmd supabase config push --yes` (linked to prod), then test a sign-up and "Forgot password" to a real inbox. Redirects already go to https://chess-67.pages.dev/auth/callback (client `CALLBACK_URL`, templates use `{{ .ConfirmationURL }}`).
 
+**Release:** the `chess67-build` run for the tag failed at upload-artifact ("Artifact storage quota has been hit"), so the release was made by hand: Windows installer built on the PC + the signed APK. No Linux AppImage/.deb for 1.8.1. Fix before the next tag: delete old workflow artifacts (Settings > Actions > or `gh api repos/maximiliankny1-png/desktop-tutorial/actions/artifacts`) and/or set `retention-days: 1` on upload-artifact in `.github/workflows/chess67-build.yml`; GitHub recounts the quota every 6-12 h.
+
 **Tell the user:** desktop: Settings > Display > Window mode; F11 toggles.
 
 ---
