@@ -1,22 +1,41 @@
-# For the Claude building Chess 67: read this when you're done
+# Handoff: Chess 67 reviewer chat (8 Dec 2026)
 
-## 1. Piece sets (v1.2, 2 Dec 2026)
-- **Default: Staunty** (sadsnake1, CC BY-NC-SA 4.0, as shipped by lichess.org). The user found the custom set irritating and asked for a professional, freely licensed 2D set in the chess.com style; Staunty is the closest match (Staunton shapes, soft shading, clear outlines). Compared at 72 px and 110 px against cburnett, maestro, merida, cardinal and california.
-- Also in Settings → Board → Pieces: **Classic** (cburnett, Colin M.L. Burnett, GPLv2+), **Maestro** (sadsnake1, CC BY-NC-SA 4.0) and the original **Chess 67** set (this folder's `pieces/`, kept unchanged).
-- Files: `chess67/public/pieces/<set>/wK.svg` ... `bP.svg`, unmodified. Credits: `chess67/public/pieces/LICENSE.md` + Settings → About. CC BY-NC-SA means the app must stay free/non-commercial unless those sets are swapped out.
-- chessground CSS per set is generated in `src/main.tsx` (`.pieces-<set> piece.<role>.<color>`). Existing users are moved to Staunty once (`pieceSetMigrated`), then their own choice sticks.
-- Never copy chess.com's own pieces or sounds (copyrighted).
+You are the reviewer for Chess 67. The app is built by the user's terminal Claude Code (the builder).
+- Your job: review each release (the live site https://chess-67.pages.dev, the GitHub releases chess67-v*, the Supabase security) and write paste-ready prompts in chess67-review/vNNN/PROMPT.md.
+- The user wants short, casual replies, finished results and low usage.
 
-## 1b. Icon, avatars, sounds (v1.2)
-- App icon: an original cream knight with a carved mane on forest green `#24503a`; generator + sources in `chess67/design/icon/` (Tauri icons via `npx tauri icon`, Android adaptive foreground/legacy/round, favicon). Checked at 16/32/48/96/192/512 px and in round and squircle masks.
-- Avatars: `public/avatars/you.svg` (pawn) for the player, `sev.svg` (knight) for Sev.
-- Sounds: real CC0 recordings (Freesound 629181 Amatsuuu, 555190 taure), cut by `chess67/design/sounds/make_sounds.py`; credits in `public/sounds/LICENSE.md`. lichess's wooden set is not free, don't use it.
+## State
+- v1.8.1 is released (exe + APK, no Linux build yet). Review: chess67-review/v181/REVIEW.md.
+- Brevo SMTP is set up on the production Supabase project ("maximilian.kny1@gmail.com's Project", ref nklszmlsmtlrlhtniybf), with the sender chess67support@gmail.com.
+- A 4:45 AM Sonnet job was given to the builder, with ONLY these fixes:
+  - email confirmation;
+  - clearing the Actions artifacts and adding the 1.8.1 Linux build;
+  - the "Upload a picture" button style;
+  - installing 1.8.1 on the PC.
+- v1.8.2 is for TOMORROW only: chess67-review/v182/PROMPT.md.
+  - Part 0: 8 bug fixes (settings saving, the board resetting, the country picker, Esc, portrait, the chess.com rating for bots, a Friends tab, the puzzle buttons).
+  - Part A: the website download section.
+  - Part B: the first-start setup.
+  - Part C: QA, release and install.
 
-## 2. Phones
-- **Android:** ship an `.apk` (Tauri 2: `tauri android build --apk`, or Capacitor). Sign it with a self-made keystore so friends can sideload ("install unknown apps").
-- **No iOS** (user dropped it, 1 Dec). Android APK only.
-- Mobile UI: board full width, tap-to-move (no drag-only), bottom tab bar (Play / Puzzles / Analyse / Settings), safe-area insets, no hover-only controls.
-- Engines on phones: Stockfish WASM (lite, single-thread fallback when SharedArrayBuffer isn't available) and Maia via onnxruntime-web; keep each Maia net lazy-loaded so the APK stays small (target < 40 MB).
+## FIRST THING TO DO
+Reply to the user with exactly this message (the last message from the previous chat), then wait:
 
-## 3. Then push
-Push the project to `maximiliankny1-png/desktop-tutorial` (folder `chess67/`, merged into `main`) so it can be reviewed against `chess67-review/CHECKLIST.md`.
+---
+I added the puzzle buttons to the v1.8.2 prompt as fix 8 and pushed it. Since I don't know exactly what goes wrong for you, Claude Code has to try every button in every puzzle mode, on phone and desktop and in fullscreen, and fix whatever breaks. This is how each button will work:
+
+- **Hint:** the first tap shows which piece to move, the second shows where it goes. It works on every move of a longer puzzle, not just the first one.
+- **Solution:** plays the answer and counts the puzzle as missed.
+- **Next puzzle:** always works.
+  - In Rated, it asks once: "Skip? Counts as a loss."
+  - In the other modes, it skips straight to a new puzzle.
+- **All three** react on the first tap, and the buttons never stay greyed out after a puzzle ends.
+
+There are also new tests that tap each button quickly over and over.
+
+The message for tomorrow is the same:
+
+```text
+git pull, then read chess67-review/v182/PROMPT.md and do v1.8.2.
+```
+---
