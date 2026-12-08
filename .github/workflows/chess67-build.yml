@@ -1,5 +1,4 @@
 name: chess67-build
-retention-days: 1
 
 # Windows + Linux build on every chess67-v* tag; the website (https://chess-67.pages.dev) job is off until its secrets exist. macOS only when started by hand
 # (Actions > chess67-build > Run workflow > macos: true): macOS runners are scarce
