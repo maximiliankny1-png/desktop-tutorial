@@ -1,4 +1,19 @@
-Chess 67 v1.8.2: a download section on the website, and a quick setup on first start in the app. Run git pull first; the 1.8.1 fixes (email confirmation, Linux build, Upload button) should already be done. Work through it without stopping to ask the user. If a step needs permission or gets blocked, skip it, note why, and carry on with the rest. Work efficiently: few turns, short output.
+Chess 67 v1.8.2: bug fixes, a Friends tab, a download section on the website, and a quick setup on first start in the app. Run git pull first; the 1.8.1 fixes (email confirmation, Linux build, Upload button) should already be done. Work through it without stopping to ask the user. If a step needs permission or gets blocked, skip it, note why, and carry on with the rest. Work efficiently: few turns, short output.
+
+PART 0: BUGS AND FIXES FROM THE USER'S TESTING (do these first; each needs a test that fails before the fix)
+1. Settings don't save. The name and some other settings get lost. Every setting must save the moment it changes (the name field on input with a short debounce, and on blur). Nothing is lost when you leave Settings, switch tabs, close the app or sign in. Find the root cause; a likely suspect is the 1.8.0 sync overwriting newer local settings with an older server copy or defaults. Per-setting "last changed" timestamps and the newest one wins. Test: change every setting, switch tabs, reload, sign out and in: everything stays.
+2. The board customisation resets to the default after switching tabs a few times (e.g. Play → Puzzles → Board editor). Probably the same root cause as 1, or the board editor/another screen writing default board settings. Fix it and add a test that switches tabs 20 times and checks that the board theme and pieces stay.
+3. Country picker in account creation / profile: the list opens, but choosing a country does nothing. Fix it (check the select's value/onChange and that the save to profiles.country works under RLS, column grant `country`). Test on desktop and phone.
+4. Esc: remove "Esc leaves fullscreen" completely. Only F11 (and the fullscreen button) switches. Esc still closes dialogs.
+5. Portrait screens: the whole app must be usable when the window or screen is portrait (a rotated monitor, a narrow window, a tablet upright). When the window is taller than it is wide, or narrower than the desktop breakpoint, use the phone layout: board edge to edge, bottom nav, nothing cut off or overlapping. Check at 1080x1920, 800x1280 and a 600x1000 window.
+6. Bots ignore the chess.com rating. More shows the imported chess.com rating, but Sev games use the Chess 67 rating since 1.8.0. Bring back the old rule: if a chess.com rating is imported, Sev's strength and the default bot level use it (the 1.8.0 online Glicko ratings must not replace it). Show which rating Sev uses on the Play setup ("Sev matches your chess.com rating 1450"). Add a test.
+7. A 7th main tab, "Friends", in the bottom nav (Home, Learn, Puzzles, Play, Review, Friends, More), with its own icon. It holds:
+   - add friend;
+   - the friends list with online status;
+   - challenges received and sent;
+   - Challenge buttons and the invite link.
+   Move Friends out of the Play sub-tabs; Play keeps Sev and Online/random opponent. Show the challenge badge on Friends.
+   7 tabs must fit at 360 px: smaller labels, or icons only with labels under 380 px. No overflow, at least 44 px touch targets.
 
 PART A: DOWNLOAD SECTION (website only)
 - On the website, More gets a "Download the app" section. Hide it completely in the desktop app (Tauri) and the Android app (Capacitor).
