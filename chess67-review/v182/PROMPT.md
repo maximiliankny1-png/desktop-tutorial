@@ -15,6 +15,16 @@ PART 0: BUGS AND FIXES FROM THE USER'S TESTING (do these first; each needs a tes
    Move Friends out of the Play sub-tabs; Play keeps Sev and Online/random opponent. Show the challenge badge on Friends.
    7 tabs must fit at 360 px: smaller labels, or icons only with labels under 380 px. No overflow, at least 44 px touch targets.
 
+8. Puzzle buttons are buggy: Hint, Solution and Next puzzle (the user reports them as broken). Reproduce every state in every mode (Rated, Daily, My mistakes, Themes, Rush, Streak), on phone, desktop and fullscreen, with the 1.8.1 layout, and fix whatever doesn't work. They must work like this:
+   - Hint: the 1st press highlights the piece to move, the 2nd press shows the target square too. The puzzle then counts as "solved with hint" (no rating gain in Rated). It works at every step of multi-move puzzles, not just the first.
+   - Solution: plays the remaining correct moves with animation, marks the puzzle as failed (rating loss in Rated, once), then enables Next.
+   - Next puzzle: always loads a new puzzle right away; no double load, no stale board or old highlights, the move list and timer reset. Before the puzzle is finished:
+     - in Themes / My mistakes / Daily it simply skips;
+     - in Rated it asks once "Skip? Counts as a loss" and then loads the next one.
+     Never greyed out with no explanation.
+   - Each press works on the first tap (no double-tap needed, no tap going through to the board), and the buttons never stay disabled after a puzzle ends.
+   - Add Playwright tests for each button in Rated and Themes, including fast repeated taps.
+
 PART A: DOWNLOAD SECTION (website only)
 - On the website, More gets a "Download the app" section. Hide it completely in the desktop app (Tauri) and the Android app (Capacitor).
 - One card each:
