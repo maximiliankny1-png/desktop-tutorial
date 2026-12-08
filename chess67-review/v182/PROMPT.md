@@ -15,7 +15,12 @@ PART 0: BUGS AND FIXES FROM THE USER'S TESTING (do these first; each needs a tes
    Move Friends out of the Play sub-tabs; Play keeps Sev and Online/random opponent. Show the challenge badge on Friends.
    7 tabs must fit at 360 px: smaller labels, or icons only with labels under 380 px. No overflow, at least 44 px touch targets.
 
-8. Puzzle buttons are buggy: Hint, Solution and Next puzzle (the user reports them as broken). Reproduce every state in every mode (Rated, Daily, My mistakes, Themes, Rush, Streak), on phone, desktop and fullscreen, with the 1.8.1 layout, and fix whatever doesn't work. They must work like this:
+8. Puzzle buttons look broken (Hint, Solution, Next puzzle). The user's actual report: the buttons are glitched VISUALLY: they show scroll bars and aren't centered. Fix the layout first:
+   - No scroll bars anywhere in or around the button row (find the element with overflow auto/scroll or a fixed height that's too small; buttons must size to their content, labels never clipped or wrapped awkwardly).
+   - The row is centered under the board, buttons equal height, even gaps, same style as the other buttons in the app.
+   - Check every mode (Rated, Daily, My mistakes, Themes, Rush, Streak) at 360, 390, 768, 1280 and 1920 px wide, in fullscreen and in the desktop app (Windows scroll bars show up there even when Chrome hides them), in light and dark. Screenshot each and confirm no scroll bars and centered.
+   - Add a Playwright check: for the button row and each button, scrollWidth <= clientWidth and scrollHeight <= clientHeight, and the row's centre is within 2 px of the board's centre.
+   While there, make sure they also behave like this:
    - Hint: the 1st press highlights the piece to move, the 2nd press shows the target square too. The puzzle then counts as "solved with hint" (no rating gain in Rated). It works at every step of multi-move puzzles, not just the first.
    - Solution: plays the remaining correct moves with animation, marks the puzzle as failed (rating loss in Rated, once), then enables Next.
    - Next puzzle: always loads a new puzzle right away; no double load, no stale board or old highlights, the move list and timer reset. Before the puzzle is finished:
