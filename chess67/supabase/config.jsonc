@@ -260,7 +260,7 @@
       // If enabled, users need to confirm their email address before signing in.
       // ON as soon as the custom SMTP server is saved on this project (Dashboard > Authentication > SMTP). On 8 Dec 2026
       // Supabase still reported the default mailer for chess67 and refused the templates (see SESSION_HANDOFF.md).
-      "enable_confirmations": false,
+      "enable_confirmations": true,
       // If enabled, users will need to reauthenticate or have logged in recently to change their password.
       "secure_password_change": false,
       // If enabled, users will need to provide their current password to change their password, unless
@@ -286,11 +286,11 @@
 
       // Chess 67 email templates (supabase/templates/): the free plan only allows custom templates with a custom SMTP
       // server. Once SMTP is saved on the project: uncomment, set enable_confirmations above to true, `supabase config push --yes`.
-      // "template": {
-      //   "confirmation": { "subject": "Confirm your Chess 67 account", "content_path": "./supabase/templates/confirmation.html" },
-      //   "recovery": { "subject": "Reset your Chess 67 password", "content_path": "./supabase/templates/recovery.html" },
-      //   "email_change": { "subject": "Confirm your new email for Chess 67", "content_path": "./supabase/templates/email_change.html" }
-      // },
+      "template": {
+        "confirmation": { "subject": "Confirm your Chess 67 account", "content_path": "./supabase/templates/confirmation.html" },
+        "recovery": { "subject": "Reset your Chess 67 password", "content_path": "./supabase/templates/recovery.html" },
+        "email_change": { "subject": "Confirm your new email for Chess 67", "content_path": "./supabase/templates/email_change.html" }
+      },
 
       // Uncomment to customize notification email template
       // "notification": {

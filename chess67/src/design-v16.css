@@ -3301,3 +3301,22 @@ img.me-avatar.me-photo { object-fit: cover; background: var(--s2); display: inli
     align-self: center;
   }
 }
+
+/* v1.8.1 fix: <label class="btn"> (picture upload) looks like the other secondary buttons */
+label.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  border-radius: 12px;
+  background: var(--bg);
+  cursor: pointer;
+  user-select: none;
+  box-sizing: border-box;
+}
+label.btn:focus-within {
+  outline: 2px solid var(--accent, currentColor);
+  outline-offset: 2px;
+}
