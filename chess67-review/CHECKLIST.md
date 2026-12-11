@@ -70,7 +70,7 @@ What I check every time the project is pushed. Order = priority.
   - `CLOUDFLARE_API_TOKEN`: make it at dash.cloudflare.com → My Profile (top right) → API Tokens → **Create Token** → **Create Custom Token** → name "chess67 deploy", Permissions: **Account → Cloudflare Pages → Edit**, Account Resources: Include → your account → Continue to summary → Create Token. Copy it straight into the secret (it is shown once).
   - Then in the workflow change `if: false` on the `website` job back to `if: startsWith(github.ref, 'refs/tags/chess67-v')`. Until then deploy by hand from the PC: `npm run deploy` in `C:\Chess 67` (wrangler is logged in there).
 
-- [ ] **Download buttons (v1.8.2) need a public source.** The repo is private, so github.com/.../releases/download/... is 404 for visitors. Make the repo public, or host the release files publicly and point `scripts/downloads-json.mjs` there.
+- [x] (done 11 Dec: repo made public, all five links checked without login) **Download buttons (v1.8.2) need a public source.** The repo is private, so github.com/.../releases/download/... is 404 for visitors. Make the repo public, or host the release files publicly and point `scripts/downloads-json.mjs` there.
 - [ ] **macOS signing** (optional): needs an Apple Developer account ($99/year); until then "right-click > Open" the first time.
 
 ## Review log
