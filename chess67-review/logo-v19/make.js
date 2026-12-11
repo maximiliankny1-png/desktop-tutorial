@@ -21,7 +21,6 @@ function boardSvg() {
   sq.forEach(([, , c], i) => (s += `<g clip-path="url(#q${i})">${kn(c === L ? D : L)}</g>`));
   // the eye, in the colour of the square under it (top-left = light square -> knight dark -> eye light)
   s += `<circle cx="${KX + EYE.x * KS}" cy="${KY + EYE.y * KS}" r="${EYE.r * KS}" fill="${L}"/>`;
-  s += `<text x="${S + 40}" y="${128}" text-anchor="start" font-family="Figtree, sans-serif" font-weight="700" font-size="84" fill="${L}">67</text>`;
   return s + `</svg>`;
 }
 
