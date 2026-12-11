@@ -40,7 +40,8 @@ git pull, then read chess67-review/v182/PROMPT.md and do v1.8.2.
 ```
 ---
 
-## Plan (not in any prompt yet): promo-code admin app (user, 12 Dec 2026)
+## Plan (not in any prompt yet): Chess67 Arbiter, the promo-code admin app (user, 12 Dec 2026)
+- Name: **Chess67 Arbiter** (the user picked it). Ships with v1.10 (closed beta), so testers can get Plus.
 - A small side app that lives **only on the user's PC** (never shipped, never in the public app or website) and talks to the Chess 67 Supabase project.
 - It is the only place that **creates** promo codes (Plus for N days or forever, max uses, expiry, note), **validates/activates** them, lists who redeemed what, and **turns Plus off again** when a code's time runs out (plus a manual "revoke" button).
 - Holds the service key locally (from the local `.env`), so it must stay off GitHub builds and out of the repo's shipped files.
