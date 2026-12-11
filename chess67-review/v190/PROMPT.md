@@ -68,6 +68,11 @@ Keep our own online play (friends, challenges, random opponent) as it is. Add a 
 PART D/E: NO LOGO OR AVATAR CHANGE
 - Keep the current app icon and the current profile pictures exactly as they are. Ignore everything in `chess67-review/logo-v19/`.
 
+PART G: GAME REVIEW ON ONE PAGE, PUZZLES FROM YOUR MISTAKES, PROMO CODES
+1. Game Review on one page: remove the tabs/headers you have to click (moves, review, summary, and so on). Everything sits on one page you scroll: board with the move list, then the accuracy summary, then the key moments with Coach Ellis's notes. Phone and desktop. Keep it simple, with nothing hidden behind clicks.
+2. Puzzles from your mistakes (Plus): at the end of every review, a "Fix your mistakes" section turns each of your inaccuracies, mistakes, misses and blunders into a puzzle (one per move, worst first). The player gets the position before their move and tries to find a better one. A correct move is confirmed. A wrong move, or the "Show me" button, plays the engine's best line out on the board. Save them in a "My mistakes" list in Puzzles so they can be replayed. Free players see the section locked with one short line about Plus (while PLUS_LIVE is off, everyone gets it).
+3. Promo codes for Plus: a `promo_codes` table (code stored hashed, Plus length in days or forever, max uses, expiry date, note) and `promo_redemptions` (who used which code, when). Only the server can read or write them (RLS on, no grants for anon/authenticated). A `redeem_promo(code)` function (security definer, rate-limited, one use per account per code) adds a Plus entry to `subscriptions` with source `promo` and the end date, or none for forever. Add "Redeem code" under More > Account. Codes are created only by the developer: write `scripts/promo.mjs` (uses the service key from the local .env, never shipped) to create, list and disable codes, e.g. `node scripts/promo.mjs create --days 30 --uses 10 --note testers`. Give the developer's own account Plus forever. Test: a valid code works once, a used/expired/wrong code gives a clear message, and a signed-in user can't read the codes table.
+
 PART F: QA, RELEASE, INSTALL
 - Run `npm test`, `npm run test:web`, the new Plus, Lichess and Realtime tests and the v1.8.4 tests. Everything must pass.
 - New strings in all 41 locales.
