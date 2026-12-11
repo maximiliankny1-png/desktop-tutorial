@@ -9,8 +9,11 @@ type Obj = Record<string, any>;
 export const SYNC_KEYS = ["courses", "puzzles", "progress", "openingTrainer", "games", "play", "settings"] as const;
 export type SyncKey = (typeof SYNC_KEYS)[number];
 
-/** settings that belong to the device, not the account */
-const DEVICE_SETTINGS = ["phoneEngine", "avatarImage", "pieceSetMigrated", "uiMigrated15", "uiMigrated16", "boardMigrated14", "themeChosen", "appTheme", "uiTheme", "themeMatchDevice", "windowMode", "uiScale"];
+/** settings that belong to the device, not the account (v1.8.4: also language, appearance and the 1.8.4 defaults flag;
+ *  everything else is the player's and is reset on sign-out) */
+/** v1.8.4: the device settings that stay when the player changes (everything else, the picture included, is reset) */
+export const KEEP_ON_RESET = ["language", "appearance", "defaults184", "phoneEngine", "pieceSetMigrated", "uiMigrated15", "uiMigrated16", "boardMigrated14", "themeChosen", "appTheme", "uiTheme", "themeMatchDevice", "windowMode", "uiScale"];
+export const DEVICE_SETTINGS = ["language", "appearance", "defaults184", "phoneEngine", "avatarImage", "pieceSetMigrated", "uiMigrated15", "uiMigrated16", "boardMigrated14", "themeChosen", "appTheme", "uiTheme", "themeMatchDevice", "windowMode", "uiScale"];
 
 const isObj = (x: unknown): x is Obj => !!x && typeof x === "object" && !Array.isArray(x);
 const num = (x: unknown) => (typeof x === "number" && isFinite(x) ? x : 0);

@@ -10,6 +10,8 @@ import { navigate } from "../lib/nav.ts";
 import { boardColors, gamesStore, load, playStore, puzzleStore, save, settingsStore, SOURCE_TAG } from "../lib/store.ts";
 import { ChessComCard, InsightsCard } from "../components/ProfileCards.tsx";
 import { CAT_ICON } from "./Achievements.tsx";
+import { SkillButtons } from "../components/SkillPick.tsx";
+import { setSkill, skillAsked } from "../lib/skill.ts";
 import { trainerStore } from "../components/OpeningTrainer.tsx";
 import { SevFace } from "../components/Faces.tsx";
 import { Marked } from "../components/Mark.tsx";
@@ -615,6 +617,18 @@ export default function Home() {
             <Marked text={greet} />
           </h1>
           <div className="sub">{t("A lesson, a puzzle and a game. About 25 minutes.")}</div>
+          {!skillAsked(play) && (
+            <div className="card col skill-card" data-testid="skill-card">
+              <div className="row">
+                <h2 className="grow">{t("How well do you play chess?")}</h2>
+                <button className="btn ghost small" onClick={() => playStore.set({ skillDismissed: true })} aria-label={t("Not now")}>
+                  {t("Not now")}
+                </button>
+              </div>
+              <p className="muted small">{t("Sev starts at your level. You can change it later in Settings.")}</p>
+              <SkillButtons onPick={setSkill} />
+            </div>
+          )}
           <div className="three">
             {lessonCard}
             {mobile ? (

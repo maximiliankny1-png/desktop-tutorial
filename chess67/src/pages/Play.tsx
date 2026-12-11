@@ -97,7 +97,7 @@ const isBullet = (label: string) => {
   return base + 40 * (inc || 0) < 180;
 };
 
-const ELO_PRESETS = [250, 400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2500, 2800];
+const ELO_PRESETS = [100, 250, 400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2500, 2800];
 
 function describeBot(elo: number): string {
   if (elo < 1100)
@@ -773,7 +773,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
         </div>
         <input
           type="range"
-          min={250}
+          min={100}
           max={3000}
           step={25}
           value={prefs.elo}

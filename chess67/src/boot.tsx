@@ -5,7 +5,7 @@ import App from "./App.tsx";
 import "./styles.css";
 import "./design-v16.css";
 import "./online.css";
-import { APPEARANCE_BG, PIECE_SETS, settingsStore } from "./lib/store.ts";
+import { APPEARANCE_BG, PIECE_SETS, playStore, settingsStore } from "./lib/store.ts";
 import { initWindowMode } from "./lib/windowMode.ts";
 import { isAndroidApp, isIOS, isStandalone, isWeb, registerServiceWorker } from "./lib/platform.ts";
 import { audioState, unlockAudio } from "./lib/sound.ts";
@@ -152,7 +152,11 @@ if (ONLINE) {
   focusState,
   // v1.8.2 tests (scripts/test-v182.mjs)
   settings: () => settingsStore.get(),
+  // v1.8.4 tests (scripts/test-v184.mjs)
+  play: () => playStore.get(),
+  setSettings: (p: Parameters<typeof settingsStore.set>[0]) => settingsStore.set(p),
   syncNow: () => import("./lib/sync.ts").then((m) => m.syncNow(true)),
+  syncState: () => import("./lib/sync.ts").then((m) => m.syncDebug()),
   engineState: () => ({ use: { ...engineUse }, download: { loaded: engineDownload.loaded, total: engineDownload.total, done: engineDownload.done } }),
 };
 

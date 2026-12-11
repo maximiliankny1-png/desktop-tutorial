@@ -3,9 +3,9 @@
 // happen, when the connection comes back, and every few minutes. Every sync merges (lib/merge.ts), so nothing is lost.
 import { useSyncExternalStore } from "react";
 import { onUserChange } from "./account.ts";
-import { forAccount, hasGuestProgress, mergeKey, SYNC_KEYS, type SyncKey } from "./merge.ts";
+import { KEEP_ON_RESET, forAccount, hasGuestProgress, mergeKey, SYNC_KEYS, type SyncKey } from "./merge.ts";
 import { load, onSave, storeFor } from "./store.ts";
-import { supa } from "./supa.ts";
+import { hasStoredSession, supa } from "./supa.ts";
 import { toast } from "./toast.ts";
 import { t } from "./i18n.ts";
 
@@ -43,6 +43,13 @@ let running: Promise<void> | null = null;
 let again = false;
 const dirty = new Set<SyncKey>();
 let applying = false;
+/** v1.8.4: bumped on every account change. A sync still running for the previous player (one started during a
+ *  sign-out could hang forever and block every later sync) is dropped and can't write anything. */
+let gen = 0;
+class Stale extends Error {}
+const live = (g: number) => {
+  if (g !== gen) throw new Stale();
+};
 
 const localValue = (k: SyncKey): Obj => (storeFor(k)?.get() as Obj) ?? load<Obj>(k, {});
 
@@ -73,14 +80,16 @@ function applyLocal(k: SyncKey, merged: Obj) {
   }
 }
 
-async function syncOnce(keys: SyncKey[]) {
+async function syncOnce(keys: SyncKey[], g = gen) {
   const s = await supa();
   const uid = user!;
   const { data, error } = await s.from("user_data").select("key, value, version").eq("user_id", uid).in("key", keys);
+  live(g);
   if (error) throw error;
   const remote = new Map<string, { value: Obj; version: number }>((data ?? []).map((r: Obj) => [r.key, { value: r.value, version: r.version }]));
   let conflict = false;
   for (const k of keys) {
+    live(g);
     const r = remote.get(k);
     const merged = mergeKey(k, localValue(k), r?.value);
     applyLocal(k, merged);
@@ -107,7 +116,11 @@ export function syncNow(all = false): Promise<void> {
     if (all) SYNC_KEYS.forEach((k) => dirty.add(k));
     return running;
   }
-  running = (async () => {
+  const g = gen;
+  // eslint-disable-next-line prefer-const
+  let run: Promise<void> | undefined;
+  run = (async () => {
+    await Promise.resolve(); // `running` is set before this body can finish
     if (!navigator.onLine) {
       setSt({ status: "offline" });
       return;
@@ -120,51 +133,103 @@ export function syncNow(all = false): Promise<void> {
         // first sign-in on this device: guest progress is added to the account; another account's data is replaced
         const guest = o === null && hasGuestProgress(Object.fromEntries(SYNC_KEYS.map((k) => [k, localValue(k)])));
         if (o !== null) {
-          await replaceWithAccount();
+          await replaceWithAccount(g);
         } else {
-          await syncOnce([...SYNC_KEYS]);
+          await syncOnce([...SYNC_KEYS], g);
           if (guest) toast(t("Your progress from this device was added to your account"));
         }
+        live(g);
         localStorage.setItem(OWNER, user!);
         first = true;
       }
       if (!first) {
         const keys = all ? [...SYNC_KEYS] : [...dirty];
         dirty.clear();
-        if (keys.length) await syncOnce(keys);
+        if (keys.length) await syncOnce(keys, g);
       }
       for (let i = 0; again && i < 3; i++) {
         again = false;
-        await syncOnce([...SYNC_KEYS]);
+        await syncOnce([...SYNC_KEYS], g);
       }
+      live(g);
       setSt({ status: "synced", last: Date.now() });
-    } catch {
-      setSt({ status: navigator.onLine ? "error" : "offline" });
+    } catch (e) {
+      if (!(e instanceof Stale) && g === gen) setSt({ status: navigator.onLine ? "error" : "offline" });
     } finally {
-      running = null;
+      if (running === run) running = null;
     }
   })();
-  return running;
+  running = run;
+  return run!;
 }
 
-async function replaceWithAccount() {
+async function replaceWithAccount(g: number) {
   const s = await supa();
   const { data, error } = await s.from("user_data").select("key, value").eq("user_id", user!);
+  live(g);
   if (error) throw error;
   const remote = new Map<string, Obj>((data ?? []).map((r: Obj) => [r.key, r.value]));
+  // v1.8.4: everything comes from the new account; where it has nothing, the defaults (never the last player's data).
+  // 1.8.0-1.8.3 kept the previous player's settings when the account had none, and the next sync uploaded them.
+  resetToDefaults();
   for (const k of SYNC_KEYS) {
     const r = remote.get(k);
-    if (k === "settings") {
-      if (r) applyLocal(k, mergeKey(k, {}, r));
-    } else {
-      applying = true;
-      try {
-        storeFor(k)?.replace(r ? mergeKey(k, {}, r) : {});
-      } finally {
-        applying = false;
-      }
+    if (!r) continue;
+    applying = true;
+    try {
+      const v = mergeKey(k, {}, r);
+      storeFor(k)?.replace(k === "settings" ? { ...deviceSettings(), ...v } : v);
+    } finally {
+      applying = false;
     }
   }
+}
+
+/** v1.8.4: the settings that belong to this device, not to a player (window mode, size, language, appearance, ...) */
+function deviceSettings(): Obj {
+  const cur = localValue("settings");
+  const out: Obj = {};
+  const ts: Obj = {};
+  for (const k of KEEP_ON_RESET) {
+    if (k in cur) out[k] = cur[k];
+    if (cur._ts?.[k]) ts[k] = cur._ts[k];
+  }
+  if (Object.keys(ts).length) out._ts = ts;
+  return out;
+}
+
+/** per-player data outside the synced stores: chess.com card + rating, the unfinished Sev game, reviews, Home's daily
+ *  marks, the human-moves level, and what waits for the first sign-in (country, invite, unconfirmed email) */
+export const PLAYER_LOCAL = [/^c67:(chesscom|ccrating|current|homeSteps|homeCoin|homeEnterDay|humanMoves)$/, /^c67:review:/, /^c67-(pending-country|pending-invite|unconfirmed-email|account)$/];
+
+/** v1.8.4: this device back to a new player's state: every synced store and every personal setting to the defaults,
+ *  per-player keys removed. Device-only settings stay. Used on sign-out and before another account's data comes in. */
+export function resetToDefaults() {
+  applying = true;
+  try {
+    const keep = deviceSettings();
+    for (const k of SYNC_KEYS) {
+      if (storeFor(k)) storeFor(k)!.replace(k === "settings" ? keep : {});
+      else if (k === "settings") localStorage.setItem("c67:settings", JSON.stringify(keep));
+      else localStorage.removeItem("c67:" + k);
+    }
+    for (const k of ["chesscom", "ccrating"]) storeFor(k)?.replace({});
+    const drop: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && PLAYER_LOCAL.some((re) => re.test(key))) drop.push(key);
+    }
+    drop.forEach((key) => localStorage.removeItem(key));
+  } finally {
+    applying = false;
+  }
+}
+
+/** signing out: the account keeps the player's data (synced first); this device goes back to a new player's state */
+export async function signedOut() {
+  if (owner() === null) return;
+  resetToDefaults();
+  localStorage.removeItem(OWNER);
 }
 
 function schedule(ms = 4000) {
@@ -181,11 +246,20 @@ const onVisible = () => {
 // start / stop with the account
 onUserChange((id) => {
   user = id;
+  gen++;
+  running = null;
+  again = false;
+  dirty.clear();
+  clearTimeout(timer);
   clearInterval(interval);
   window.removeEventListener("online", onOnline);
   document.removeEventListener("visibilitychange", onVisible);
   if (!id) {
     setSt({ status: "off" });
+    // signed out (button, another tab, an ended session): nothing of the last player stays on the device
+    window.setTimeout(() => {
+      if (!hasStoredSession() && owner() !== null) void signedOut();
+    }, 0);
     return;
   }
   window.addEventListener("online", onOnline);
@@ -200,7 +274,10 @@ onSave((key) => {
   schedule();
 });
 
-/** signing out: this device keeps the data (it stays this account's until another account signs in) */
+/** tests: where sync stands */
+export const syncDebug = () => ({ ...st, user, running: !!running, owner: owner(), dirty: [...dirty] });
+
+/** the account is gone (deleted): same as signing out */
 export function forgetOwner() {
-  localStorage.removeItem(OWNER);
+  void signedOut();
 }

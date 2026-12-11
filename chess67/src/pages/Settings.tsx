@@ -4,10 +4,13 @@ import { isPhoneWeb, onWifi } from "../engines/stockfish.ts";
 import { Icon } from "../components/icons.tsx";
 import Board from "../components/Board.tsx";
 import { Seg, Switch, Modal } from "../components/common.tsx";
+import { SkillButtons } from "../components/SkillPick.tsx";
+import { setSkill } from "../lib/skill.ts";
 import {
   APPEARANCES,
   BOARD_THEMES,
   PIECE_SETS,
+  playStore,
   settingsStore,
   useSettings,
 } from "../lib/store.ts";
@@ -148,6 +151,7 @@ type Card = {
 
 export default function Settings(props: { section?: string }) {
   const s = useSettings();
+  const play = playStore.use();
   const acc = useAccount();
   const set = settingsStore.set;
   const [confirmReset, setConfirmReset] = useState(false);
@@ -775,9 +779,14 @@ export default function Settings(props: { section?: string }) {
           t("Bot thinking speed (untimed games)"),
           t("My rating vs Sev"),
           "chess.com",
+          t("How well do you play chess?"),
         ],
         el: (
           <>
+            <div className="col">
+              <span className="label">{t("How well do you play chess?")}</span>
+              <SkillButtons value={play.skill} onPick={setSkill} />
+            </div>
             <div className="col">
               <span className="label">
                 {t("Bot thinking speed (untimed games)")}

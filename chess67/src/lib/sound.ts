@@ -20,7 +20,7 @@ export const SOUND_SETS = [
   { id: "8_soft_plastic", name: tx("Soft plastic"), desc: tx("Dull club-set plastic") },
   { id: "9_minimal_click", name: tx("Minimal click"), desc: tx("A quiet UI tick") },
 ] as const;
-export const DEFAULT_SOUND_SET = "2_crisp_tock";
+export const DEFAULT_SOUND_SET = "4_soft_felt"; // v1.8.4 default
 
 const SET_FILES = ["move1", "move2", "move3", "capture", "check", "castle"] as const;
 type SetSample = (typeof SET_FILES)[number];

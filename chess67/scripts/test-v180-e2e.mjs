@@ -184,7 +184,8 @@ try {
   console.log("     (waiting about 60 s for White's clock)");
   await B.page.waitForSelector(".result-banner", { timeout: 90000 });
   ok((await B.page.textContent(".result-banner")).includes("timeout"), "1+0: White lost on time (server decided)");
-  ok(/Rating 1200 → 1[2-9]\d\d/.test(await B.page.textContent(".result-banner")), "rated: B's rating went up");
+  // v1.8.1: a rated game under 5 moves each isn't rated (RATED_MIN_PLY); this one has 2 plies
+  ok(/Too short to be rated/.test(await B.page.textContent(".result-banner")), "rated: a 2-move game is too short to be rated");
   await B.page.click(".result-banner >> text=Close");
 
   // ------------------------------------------------------------------ Game Review works for an online game

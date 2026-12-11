@@ -80,4 +80,4 @@ export function autoSevLevel(r: MyRating, prefs: { elo: number; eloAuto?: boolea
 }
 
 /** Sev's recommended level: your rating + 50, rounded to 25, inside Sev's range. */
-export const recommendedElo = (r: number) => Math.max(250, Math.min(3000, Math.round((r + 50) / 25) * 25));
+export const recommendedElo = (r: number) => Math.max(100, Math.min(3000, Math.round((r + 50) / 25) * 25));

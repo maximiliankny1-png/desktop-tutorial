@@ -3507,3 +3507,50 @@ input:-webkit-autofill {
   display: grid;
   place-items: center;
 }
+
+/* v1.8.4: a checked name field shows one outline only: its own colour, no yellow focus ring around it */
+.setup-name input.good:focus {
+  box-shadow: 0 0 0 1px var(--good);
+}
+.setup-name input.bad:focus {
+  box-shadow: 0 0 0 1px var(--bad);
+}
+
+/* v1.8.4: "How well do you play chess?" (setup step, Home card, Settings): six big buttons, names only */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.skill-grid .skill-btn {
+  justify-content: center;
+  min-height: 52px;
+  white-space: normal;
+  line-height: 1.2;
+}
+.skill-grid .skill-btn.on {
+  background: var(--hi);
+  border-color: var(--hi);
+  color: #18181c;
+}
+.skill-card {
+  gap: 10px;
+  margin: 0 0 16px;
+}
+.skill-card h2 {
+  font-size: 20px;
+  font-weight: 800;
+}
+@media (min-width: 761px) and (orientation: landscape) {
+  .home3 .skill-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* inside a card (Home, Settings) the buttons sit on the page ground, so they read as buttons */
+.card .skill-grid .skill-btn:not(.on) {
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.skill-card p {
+  margin: 0;
+}

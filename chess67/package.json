@@ -1,13 +1,13 @@
 {
   "name": "chess67",
   "private": true,
-  "version": "1.8.3",
+  "version": "1.8.4",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "node scripts/fetch-engine.mjs && tsc --noEmit && vite build",
     "tauri": "tauri",
-    "test": "node --experimental-strip-types --no-warnings scripts/test-maia.ts && node --experimental-strip-types --no-warnings scripts/test-classify.ts && node --experimental-strip-types --no-warnings scripts/test-openings.ts && node --experimental-strip-types --no-warnings scripts/test-v180-unit.ts && node --experimental-strip-types --no-warnings scripts/test-v182-unit.ts && node scripts/i18n-check.mjs",
+    "test": "node --experimental-strip-types --no-warnings scripts/test-maia.ts && node --experimental-strip-types --no-warnings scripts/test-classify.ts && node --experimental-strip-types --no-warnings scripts/test-openings.ts && node --experimental-strip-types --no-warnings scripts/test-v180-unit.ts && node --experimental-strip-types --no-warnings scripts/test-v182-unit.ts && node --experimental-strip-types --no-warnings scripts/test-v184-unit.ts && node scripts/i18n-check.mjs",
     "test:review": "node scripts/test-review.mjs",
     "test:web": "node scripts/test-web.mjs",
     "deploy": "npm run build && node scripts/downloads-json.mjs dist && wrangler pages deploy dist --project-name chess-67 --branch main --commit-dirty=true",

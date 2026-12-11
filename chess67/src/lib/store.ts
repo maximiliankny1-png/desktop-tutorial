@@ -99,8 +99,9 @@ export interface BoardTheme {
 }
 
 export const BOARD_THEMES: BoardTheme[] = [
-  { id: "vinyl", name: tx("Vinyl"), light: "#e6e8d6", dark: "#5a8467" },
+  // v1.8.4: Green (classic green and cream) is the default again; the first one is the fallback
   { id: "green", name: tx("Green"), light: "#eeeed2", dark: "#769656" },
+  { id: "vinyl", name: tx("Vinyl"), light: "#e6e8d6", dark: "#5a8467" },
   { id: "brown", name: tx("Brown"), light: "#f0d9b5", dark: "#b58863" },
   { id: "blue", name: tx("Blue"), light: "#dee3e6", dark: "#8ca2ad" },
   { id: "grey", name: tx("Grey"), light: "#e8e8e8", dark: "#9a9a9a" },
@@ -110,10 +111,10 @@ export const BOARD_THEMES: BoardTheme[] = [
   { id: "coral", name: tx("Coral"), light: "#f6e5d5", dark: "#d58c6e" },
 ];
 
-/** Piece sets (credits and licences: public/pieces/LICENSE.md). The first one is the default. */
+/** Piece sets (credits and licences: public/pieces/LICENSE.md). The first one is the default (v1.8.4: Classic). */
 export const PIECE_SETS = [
-  { id: "staunty", name: "Staunty", credit: "sadsnake1, CC BY-NC-SA 4.0" },
   { id: "cburnett", name: "Classic", credit: "Colin M.L. Burnett, GPLv2+" },
+  { id: "staunty", name: "Staunty", credit: "sadsnake1, CC BY-NC-SA 4.0" },
   { id: "maestro", name: "Maestro", credit: "sadsnake1, CC BY-NC-SA 4.0" },
   { id: "merida", name: "Merida", credit: "Armando Hernandez Marroquin, GPLv2+" },
   { id: "california", name: "California", credit: "Jerry S., CC BY-NC-SA 4.0" },
@@ -207,21 +208,26 @@ export interface Settings {
   uiScale?: number;
   /** v1.8.1: no interface motion (page/card/burst animations); piece animation keeps its own switch */
   reduceMotion?: boolean;
+  /** v1.8.4: set once the 1.8.4 defaults were applied to the settings this player never changed (device-only) */
+  defaults184?: boolean;
   /** v1.8.2: when each setting last changed (newest wins in a sync) */
   _ts?: Stamps;
 }
 
+/** v1.8.4 defaults (the user's choices): new players, and settings an existing player never changed */
+export const NEW_DEFAULTS = { boardTheme: "green", pieceSet: "cburnett", moveSound: "4_soft_felt", volume: 0.4 } as const;
+
 export const settingsStore = createStore<Settings>("settings", {
-  boardTheme: "vinyl",
+  boardTheme: NEW_DEFAULTS.boardTheme,
   customLight: "#eeeed2",
   customDark: "#769656",
-  pieceSet: "staunty",
+  pieceSet: NEW_DEFAULTS.pieceSet,
   coordinates: true,
   showDests: true,
   animation: true,
   sound: true,
-  moveSound: "2_crisp_tock",
-  volume: 0.6,
+  moveSound: NEW_DEFAULTS.moveSound,
+  volume: NEW_DEFAULTS.volume,
   autoQueen: false,
   reviewDepth: 14,
   analysisLines: 3,
@@ -249,13 +255,19 @@ if (!settingsStore.get().uiMigrated16)
     uiMigrated16: true,
   }));
 if (!["light", "dark", "auto"].includes(settingsStore.get().appearance)) settingsStore.set({ appearance: "auto" });
-// v1.4: the vinyl board is the new default; boards left on the old default move over once
-if (!settingsStore.get().boardMigrated14)
-  settingsStore.set((st) => ({ boardTheme: st.boardTheme === "green" ? "vinyl" : st.boardTheme, boardMigrated14: true }));
-// v1.2: Staunty replaces the old Chess 67 set as the default (the old set stays selectable).
-// Existing users move to the new default once; after that their own choice sticks.
-if (!settingsStore.get().pieceSetMigrated) settingsStore.set({ pieceSet: "staunty", pieceSetMigrated: true });
-if (!PIECE_SETS.some((p) => p.id === settingsStore.get().pieceSet)) settingsStore.set({ pieceSet: "staunty" });
+// v1.8.4: the new defaults replace the old one-time migrations (v1.2 Staunty, v1.4 vinyl), which forced their own
+// defaults once and would fight these. Only settings the player never changed (no `_ts` stamp) move, once, without a
+// stamp, so an account copy the player chose on another device still wins in a sync.
+{
+  const st = settingsStore.get();
+  if (!st.defaults184) {
+    const ts = st._ts ?? {};
+    const next: Partial<Settings> = { defaults184: true };
+    for (const [k, v] of Object.entries(NEW_DEFAULTS)) if (!ts[k]) (next as Record<string, unknown>)[k] = v;
+    storeFor("settings")!.replace({ ...st, ...next });
+  }
+}
+if (!PIECE_SETS.some((p) => p.id === settingsStore.get().pieceSet)) settingsStore.set({ pieceSet: NEW_DEFAULTS.pieceSet });
 // v1.1: bright theme is the default unless the user chose dark themselves
 if (!settingsStore.get().themeChosen && settingsStore.get().appTheme !== "light") settingsStore.set({ appTheme: "light" });
 
@@ -365,6 +377,10 @@ export interface PlayPrefs {
   ratingHistory: { t: number; r: number; opp: number; s: number; m?: number }[];
   /** v1.7: the move list in games (hidden with its X, back with the small "Moves" button) */
   showMoves: boolean;
+  /** v1.8.4: the answer to "How well do you play chess?" (100..2100; shown by name only) */
+  skill?: number;
+  /** v1.8.4: the Home card was closed without an answer */
+  skillDismissed?: boolean;
   /** v1.8.2: Sev's level follows your chess.com rating until you pick one (false once you do) */
   eloAuto?: boolean;
   _ts?: Stamps;

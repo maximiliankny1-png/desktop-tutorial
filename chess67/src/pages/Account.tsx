@@ -20,7 +20,7 @@ import {
   updateProfile,
   useAccount,
 } from "../lib/account.ts";
-import { forgetOwner, syncNow, useSync } from "../lib/sync.ts";
+import { forgetOwner, signedOut, syncNow, useSync } from "../lib/sync.ts";
 import { passwordProblem, usernameProblem } from "../lib/usernames.ts";
 import { navigate } from "../lib/nav.ts";
 import { ONLINE } from "../lib/supa.ts";
@@ -463,9 +463,12 @@ function SignedIn() {
             <button
               className="btn"
               onClick={async () => {
+                // v1.8.4: the account gets the last changes, then this device goes back to a new player's state
+                await Promise.race([syncNow(), new Promise((r) => setTimeout(r, 4000))]);
                 await signOut();
+                await signedOut();
                 navigate("account");
-                toast(t("Signed out. Your progress stays on this device."));
+                toast(t("Signed out. Your progress is saved in your account."));
               }}
             >
               {t("Sign out")}

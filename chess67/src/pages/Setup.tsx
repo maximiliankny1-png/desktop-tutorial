@@ -8,12 +8,14 @@ import { checkUsername, signUp } from "../lib/account.ts";
 import { squareJpeg } from "../lib/image.ts";
 import { passwordProblem, usernameProblem } from "../lib/usernames.ts";
 import { nameIdeas, UNCONFIRMED_KEY } from "../lib/setup.ts";
-import { settingsStore } from "../lib/store.ts";
+import { playStore, settingsStore } from "../lib/store.ts";
+import { setSkill } from "../lib/skill.ts";
+import { SkillButtons } from "../components/SkillPick.tsx";
 import { t } from "../lib/i18n.ts";
 import { LEGAL } from "./Account.tsx";
 
-type Step = "welcome" | "picture" | "name" | "email" | "done";
-const STEPS: Step[] = ["welcome", "picture", "name", "email", "done"];
+type Step = "welcome" | "picture" | "name" | "skill" | "email" | "done";
+const STEPS: Step[] = ["welcome", "picture", "name", "skill", "email", "done"];
 
 export default function Setup(props: { offline?: boolean; onClose: (how: "done" | "notnow" | "signin" | "offline") => void }) {
   const [step, setStep] = useState<Step>("welcome");
@@ -186,7 +188,7 @@ export default function Setup(props: { offline?: boolean; onClose: (how: "done" 
             className="col"
             onSubmit={(e) => {
               e.preventDefault();
-              if (nameOk) setStep("email");
+              if (nameOk) setStep("skill");
             }}
           >
             <h1>{t("Choose your name")}</h1>
@@ -238,6 +240,14 @@ export default function Setup(props: { offline?: boolean; onClose: (how: "done" 
             </button>
             <div className="row setup-nav">{back("picture")}</div>
           </form>
+        )}
+        {step === "skill" && (
+          <>
+            <h1>{t("How well do you play chess?")}</h1>
+            <p className="muted">{t("Sev starts at your level. You can change it later in Settings.")}</p>
+            <SkillButtons value={playStore.get().skill} onPick={(elo) => (setSkill(elo), setStep("email"))} />
+            <div className="row setup-nav">{back("name")}</div>
+          </>
         )}
         {step === "email" && (
           <form
@@ -295,7 +305,7 @@ export default function Setup(props: { offline?: boolean; onClose: (how: "done" 
             <button className="btn primary big wide" disabled={!ready || busy}>
               {busy ? <span className="spinner" /> : t("Create account")}
             </button>
-            <div className="row setup-nav">{back("name")}</div>
+            <div className="row setup-nav">{back("skill")}</div>
           </form>
         )}
         {step === "done" && (

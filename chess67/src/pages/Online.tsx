@@ -263,6 +263,9 @@ function LiveGameView(props: { id: string }) {
   if (!g) return <div className="spinner" style={{ margin: 40 }} />;
 
   const { san, fens } = replayGame(g);
+  // v1.8.4 tests: what the live board shows (scripts/test-v184.mjs watches it for moves shown twice or rolled back)
+  document.body.dataset.livePly = String(g.ply);
+  document.body.dataset.liveFen = g.fen;
   const mine = color ?? "w";
   const opp = mine === "w" ? "b" : "w";
   const orientation = mine === "w" ? "white" : "black";

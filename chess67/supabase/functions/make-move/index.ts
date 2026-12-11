@@ -5,14 +5,27 @@ import { applyMove } from "../_shared/rules.ts";
 import { admin, caller, colorOf, endGame, json, loadGame, serve } from "../_shared/server.ts";
 
 serve(async (req, body) => {
+  if (body.warm) return json({ ok: true }); // v1.8.4: the game page keeps this function warm (no cold start mid-game)
   const me = await caller(req);
   if (!me) return json({ error: "not_signed_in" }, 401);
   const db = admin();
-  for (let attempt = 0; attempt < 3; attempt++) {
+  // v1.8.4: the client sends the ply its move was made at. Moves now reach the opponent straight away (Realtime
+  // broadcast), so a fast reply can arrive here before the move it answers is stored: wait for it (up to ~4 s)
+  // instead of refusing it, which rolled the reply back on the board.
+  const at = typeof body.ply === "number" ? body.ply : null;
+  let lost = 0;
+  for (let waited = 0; ; ) {
     const g = await loadGame(db, body.game);
     if (!g) return json({ error: "not_found" }, 404);
     const color = colorOf(g, me.id);
     if (!color) return json({ error: "not_a_player" }, 403);
+    if (at !== null && g.status === "active" && g.ply < at) {
+      if (waited >= 4000) return json({ error: "behind" }, 409);
+      await new Promise((r) => setTimeout(r, 100));
+      waited += 100;
+      continue;
+    }
+    if (at !== null && g.ply > at) return json({ error: "stale" }, 409);
     const now = Date.now();
     const out = applyMove(g, body.move as string, color, now);
     if (!out.ok) {
@@ -40,12 +53,14 @@ serve(async (req, body) => {
       .eq("status", "active")
       .select("id");
     if (error) throw error;
-    if (!data?.length) continue; // lost the race: read again
+    if (!data?.length) {
+      if (++lost >= 3) return json({ error: "busy" }, 409);
+      continue; // lost the race: read again
+    }
     if (out.end) {
       const fresh = await loadGame(db, g.id);
       if (fresh) await endGame(db, fresh, out.end);
     }
     return json({ ok: true, san: out.san, end: out.end });
   }
-  return json({ error: "busy" }, 409);
 });

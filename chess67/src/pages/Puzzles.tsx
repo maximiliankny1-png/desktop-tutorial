@@ -917,8 +917,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
         </div>
       )}
 
-      <div style={{ flex: 1 }} />
-
+      {/* v1.8.4: no spacer here: the rating card follows the status card (the spacer left a big empty gap on desktop) */}
       {!isChallenge && (
         <div className="card col" style={{ gap: 12, flex: "none" }}>
           <div className="row" style={{ justifyContent: "space-between" }}>

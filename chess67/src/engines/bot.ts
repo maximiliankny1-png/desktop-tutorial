@@ -10,6 +10,7 @@
 //   search whose depth and influence grow with the requested rating.
 
 import { maiaEvaluate, nearestMaiaLevel } from "./maia/client.ts";
+import { randomShare } from "./botLevel.ts";
 import type { MoveProb } from "./maia/maia.ts";
 import { Stockfish, whiteCp, winPercent } from "./stockfish.ts";
 
@@ -134,9 +135,10 @@ export async function chooseBotMove(opts: {
     const cutoff = elo < 1100 ? 0.004 : elo < 1500 ? 0.015 : 0.025;
     const pool = cands.filter((m, i) => i === 0 || m.prob >= cutoff);
     const weights = pool.map((m) => Math.pow(m.prob, 1 / T));
-    // v1.7: below 600 (down to 250) a real beginner often just moves something: any legal move, more often lower down
-    const randomShare = elo < 600 ? Math.min(0.55, (600 - elo) / 640) : 0;
-    const pick = Math.random() < randomShare ? cands[Math.floor(Math.random() * cands.length)] : sample(pool, weights);
+    // v1.7: below 600 a real beginner often just moves something: any legal move, more often lower down
+    // v1.8.4: below 250 (down to 100) most moves are just any legal move (a capture comes now and then by chance),
+    // so 100 plays like someone who just learned how the pieces move
+    const pick = Math.random() < randomShare(elo) ? cands[Math.floor(Math.random() * cands.length)] : sample(pool, weights);
     return { uci: pick.uci, thinkMs: time, winChance: w, lossChance: l };
   }
 

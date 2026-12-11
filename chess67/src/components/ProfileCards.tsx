@@ -86,7 +86,8 @@ async function fetchChessCom(user: string): Promise<ChessComStats> {
 /** Link your chess.com account: ratings + game import. */
 export function ChessComCard() {
   const s = settingsStore.use();
-  const { data } = ccStore.use();
+  const stored = ccStore.use().data;
+  const data = stored && stored.user.toLowerCase() === s.chessComUser.trim().toLowerCase() ? stored : null;
   const [input, setInput] = useState(s.chessComUser);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -108,7 +109,8 @@ export function ChessComCard() {
 
   useEffect(() => {
     // refresh stale data (older than 6 hours) when online
-    if (data && Date.now() - data.fetchedAt > 6 * 3600000) void refresh(data.user);
+    // v1.8.4: only the card of the name this player typed (a card left by someone else never refills the field)
+    if (data && data.user.toLowerCase() === s.chessComUser.trim().toLowerCase() && Date.now() - data.fetchedAt > 6 * 3600000) void refresh(data.user);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

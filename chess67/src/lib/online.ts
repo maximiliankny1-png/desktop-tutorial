@@ -9,6 +9,7 @@ import { saveGame, gamesStore, type SavedGame } from "./store.ts";
 import { accountState, onUserChange, refreshProfile } from "./account.ts";
 import { setPlaying, tcLabel } from "./social.ts";
 import { t } from "./i18n.ts";
+import { acceptServer, applyLocalMove, type Pending } from "./liveMerge.ts";
 
 export interface LiveGame {
   id: string;
@@ -157,6 +158,9 @@ export function useLiveGame(id: string) {
   const [, force] = useReducer((x: number) => x + 1, 0);
   const s = useRef<LiveState>({ game: null, error: null, chat: [], seen: {}, busy: false }).current;
   const claimAt = useRef(0);
+  /** v1.8.4: a move shown before the server stored it (ours, or the opponent's from the broadcast) */
+  const pending = useRef<Pending | null>(null);
+  const chRef = useRef<RealtimeChannel | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -164,6 +168,13 @@ export function useLiveGame(id: string) {
     const update = (p: Partial<LiveState>) => {
       Object.assign(s, p);
       if (alive) force();
+    };
+    /** a game state from the server: taken unless it's older than a move already on the board */
+    const fromServer = (g: LiveGame): boolean => {
+      if (!acceptServer(s.game, g, pending.current, Date.now())) return false;
+      if (pending.current && g.ply >= pending.current.ply) pending.current = null;
+      update({ game: g });
+      return true;
     };
     const load = async () => {
       const db = await supa();
@@ -175,7 +186,8 @@ export function useLiveGame(id: string) {
       if (!g.data) return update({ error: g.error ? t("You're offline.") : t("Game not found.") });
       const seen: Record<string, number> = {};
       for (const r of pr.data ?? []) seen[r.user_id] = Date.parse(r.seen_at);
-      update({ game: g.data as LiveGame, chat: c.data ?? [], seen, error: null });
+      update({ chat: c.data ?? [], seen, error: null });
+      fromServer(g.data as LiveGame);
       if ((g.data as LiveGame).status !== "active") saveFinished(g.data as LiveGame);
       else if (myColor(g.data as LiveGame)) setActiveLive(id);
     };
@@ -187,9 +199,8 @@ export function useLiveGame(id: string) {
         .channel(`game:${id}`)
         .on("postgres_changes", { event: "UPDATE", schema: "public", table: "games", filter: `id=eq.${id}` }, (p) => {
           const g = p.new as LiveGame;
-          // ignore an older update arriving after a newer one
-          if (s.game && g.ply < s.game.ply && g.status === s.game.status) return;
-          update({ game: g });
+          // ignore an older update arriving after a newer one (or before our own move is stored)
+          if (!fromServer(g)) return;
           if (g.status !== "active") {
             saveFinished(g);
             setPlaying(null);
@@ -204,9 +215,23 @@ export function useLiveGame(id: string) {
           const r = p.new as { user_id: string; seen_at: string };
           if (r?.user_id) update({ seen: { ...s.seen, [r.user_id]: Date.parse(r.seen_at) } });
         })
+        // v1.8.4: the opponent's move straight from their client (~100 ms), long before the edge function, the
+        // database and postgres_changes deliver it. Checked for legality here; the server's copy confirms it.
+        .on("broadcast", { event: "mv" }, ({ payload }) => {
+          const m = payload as { ply: number; uci: string; at: number };
+          const g = s.game;
+          if (!g || g.status !== "active" || m.ply !== g.ply || typeof m.uci !== "string") return;
+          const mine = myColor(g);
+          if (!mine || g.fen.split(" ")[1] === mine) return; // only the opponent's move, on their turn
+          const next = applyLocalMove(g, m.uci, m.at, clocks(g, m.at));
+          if (!next) return;
+          pending.current = { ply: next.ply, at: Date.now() };
+          update({ game: next });
+        })
         .subscribe((status) => {
           if (status === "SUBSCRIBED") void load(); // (re)connected: catch up on anything missed
         });
+      chRef.current = ch;
     })();
     // the ping that proves you're connected (the server checks it before a disconnect win)
     const ping = async () => {
@@ -217,6 +242,10 @@ export function useLiveGame(id: string) {
     setPlaying(id);
     setOnGamePage(id);
     const pingT = window.setInterval(() => void ping(), 5000);
+    // v1.8.4: keep the move function warm (a cold start added a second or more to the first moves)
+    const warm = () => void callFn("make-move", { warm: true }).catch(() => {});
+    warm();
+    const warmT = window.setInterval(warm, 120_000);
     const pollT = window.setInterval(() => void load(), 15_000); // a safety net if Realtime drops an event
     const tick = window.setInterval(() => {
       const g = s.game;
@@ -235,6 +264,8 @@ export function useLiveGame(id: string) {
     return () => {
       alive = false;
       clearInterval(pingT);
+      clearInterval(warmT);
+      chRef.current = null;
       clearInterval(pollT);
       clearInterval(tick);
       setPlaying(null);
@@ -248,30 +279,17 @@ export function useLiveGame(id: string) {
     async move(uci: string) {
       const g = s.game;
       if (!g || g.status !== "active") return;
-      const c = replayGame(g).chess;
-      try {
-        c.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
-      } catch {
-        return;
-      }
-      const mover = g.fen.split(" ")[1] as "w" | "b";
       const now = serverNow();
-      const cl = clocks(g, now);
-      const inc = g.ply >= 2 ? g.inc_ms : 0;
-      s.game = {
-        ...g,
-        fen: c.fen(),
-        moves: [...g.moves, uci],
-        ply: g.ply + 1,
-        white_ms: mover === "w" && g.ply >= 2 ? cl.w + inc : g.white_ms,
-        black_ms: mover === "b" && g.ply >= 2 ? cl.b + inc : g.black_ms,
-        last_move_at: new Date(now).toISOString(),
-        draw_offer: null,
-        takeback_offer: null,
-      };
+      const next = applyLocalMove(g, uci, now, clocks(g, now));
+      if (!next) return;
+      s.game = next;
+      pending.current = { ply: next.ply, at: Date.now() };
       force();
-      const r = await callFn("make-move", { game: id, move: uci });
+      void chRef.current?.send({ type: "broadcast", event: "mv", payload: { ply: g.ply, uci, at: now } });
+      const r = await callFn("make-move", { game: id, move: uci, ply: g.ply });
       if (r.error) {
+        // rejected (or no answer): the server's copy wins
+        pending.current = null;
         const db = await supa();
         const { data } = await db.from("games").select("*").eq("id", id).maybeSingle();
         if (data) s.game = data as LiveGame;
