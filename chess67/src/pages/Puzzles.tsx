@@ -609,7 +609,8 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
     rr.hinted = true;
     setHint((h) => Math.min(2, h + 1));
   };
-  const actions = (compact: boolean) =>
+  // v1.8.3: on desktop the focus button is the last button of this row (it sat alone under the status card)
+  const actions = (compact: boolean, focus = false) =>
     !isChallenge && r ? (
       <div
         className={`puz-actions${compact ? " compact" : ""}${done ? " done" : ""}`}
@@ -647,6 +648,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
             <span className="kbd">{t("Enter")}</span>
           )}
         </button>
+        {focus && <FocusButton className="btn icon puz-focus" />}
       </div>
     ) : null;
 
@@ -876,7 +878,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
       )}
       {(!isChallenge || ch?.active) && !mobile && statusBox()}
 
-      {!isChallenge && r && (
+      {!isChallenge && r && done && (
         <div className="row puz-more" style={{ flex: "none" }}>
           {done && (
             <>
@@ -888,7 +890,6 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
               </button>
             </>
           )}
-          {!mobile && <FocusButton />}
         </div>
       )}
 
@@ -981,7 +982,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
           </div>
         ) : undefined
       }
-      desktopUnder={!mobile ? actions(false) : undefined}
+      desktopUnder={!mobile ? actions(false, true) : undefined}
       moveBar={
         <div className="puz-focus-bar">
           <MoveBar label={focusLabel} />

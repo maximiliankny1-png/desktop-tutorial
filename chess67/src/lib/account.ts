@@ -24,6 +24,8 @@ export interface AccountState {
   loading: boolean;
   user: { id: string; email: string; newEmail?: string } | null;
   profile: Profile | null;
+  /** v1.8.3: the last profile load failed (shows "Couldn't load your profile" + Retry; profile edits stay off) */
+  profileError?: boolean;
   /** set after an email link: what it was for */
   callback?: "confirmed" | "recovery" | "email" | "error";
 }
@@ -149,28 +151,40 @@ export function setPendingCountry(code: string | null) {
   }
 }
 
+/** v1.8.3: loads the signed-in profile. Errors are logged and set `profileError` (they used to be ignored, so a failing
+ *  get_profile left the profile null for good: on production the RPC had no EXECUTE grant). */
 export async function refreshProfile(): Promise<Profile | null> {
   if (!state.user) return null;
   const s = await client();
-  const { data } = await s.rpc("get_profile", { p_id: state.user.id });
+  let r = await s.rpc("get_profile", { p_id: state.user.id });
+  if (r.error || !r.data) {
+    if (r.error) console.error("[c67] get_profile failed:", r.error.code, r.error.message);
+    await s.auth.refreshSession().catch(() => {});
+    r = await s.rpc("get_profile", { p_id: state.user.id });
+  }
+  const { data, error } = r;
+  if (error || !data) {
+    if (error) console.error("[c67] get_profile failed:", error.code, error.message);
+    else console.error("[c67] get_profile returned no profile for the signed-in user");
+    if (!state.profile) set({ profileError: true });
+    return null;
+  }
   const pending = localStorage.getItem(PENDING_COUNTRY);
-  if (data && pending) {
+  if (pending) {
     localStorage.removeItem(PENDING_COUNTRY);
     if (!(data as Profile).country) {
-      set({ profile: data as Profile });
+      set({ profile: data as Profile, profileError: false });
       await updateProfile({ country: pending });
       return state.profile;
     }
   }
-  if (data) {
-    set({ profile: data as Profile });
-    try {
-      localStorage.setItem(CACHE, JSON.stringify(data));
-    } catch {
-      /* ignore */
-    }
+  set({ profile: data as Profile, profileError: false });
+  try {
+    localStorage.setItem(CACHE, JSON.stringify(data));
+  } catch {
+    /* ignore */
   }
-  return (data as Profile) ?? null;
+  return data as Profile;
 }
 
 export async function getProfile(by: { id?: string; username?: string }): Promise<Profile | null> {
@@ -274,7 +288,7 @@ export async function changeEmail(email: string): Promise<string | null> {
 /** v1.8.2: shows the change at once, checks the row really changed (an expired session or a failed request used to
  *  fail silently, then the old value came back), retries once with a fresh session; -> null or an error message */
 export async function updateProfile(patch: { avatar?: string; country?: string | null }): Promise<string | null> {
-  if (!state.user) return t("Something went wrong. Try again.");
+  if (!state.user || !state.profile) return t("Something went wrong. Try again.");
   if (patch.country) patch = { ...patch, country: patch.country.toUpperCase() };
   const before = state.profile;
   if (before) set({ profile: { ...before, ...patch } });
@@ -282,10 +296,13 @@ export async function updateProfile(patch: { avatar?: string; country?: string |
   const write = () => s.from("profiles").update(patch).eq("id", state.user!.id).select("id");
   let r = await write();
   if (r.error || !r.data?.length) {
+    if (r.error) console.error("[c67] profile update failed:", r.error.code, r.error.message);
     await s.auth.refreshSession().catch(() => {});
     r = await write();
   }
   if (r.error || !r.data?.length) {
+    if (r.error) console.error("[c67] profile update failed:", r.error.code, r.error.message);
+    else console.error("[c67] profile update changed no row");
     if (before) set({ profile: before });
     return navigator.onLine ? t("Something went wrong. Try again.") : t("You're offline.");
   }

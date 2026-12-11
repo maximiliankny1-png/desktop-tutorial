@@ -48,10 +48,10 @@ export function LegalLinks() {
 }
 
 /** v1.8.2: the country list (sign-up, quick setup, profile) */
-export function CountrySelect(props: { value: string; onChange: (code: string) => void }) {
+export function CountrySelect(props: { value: string; onChange: (code: string) => void; disabled?: boolean }) {
   const countries = [...COUNTRY_CODES].sort((a, b) => countryName(a).localeCompare(countryName(b), currentLanguage()));
   return (
-    <select name="country" value={props.value} onChange={(e) => props.onChange(e.target.value)}>
+    <select name="country" value={props.value} disabled={props.disabled} onChange={(e) => props.onChange(e.target.value)}>
       <option value="">{t("None")}</option>
       {countries.map((c) => (
         <option key={c} value={c}>
@@ -378,26 +378,44 @@ function SignedIn() {
       {acc.callback === "email" && <div className="card notice good">{t("Your new email address is confirmed.")}</div>}
       <div className="account-grid">
         <div className="card col" style={{ gap: 14 }}>
-          <div className="row" style={{ gap: 14 }}>
-            <button className="avatar-edit" onClick={() => setEdit("avatar")} aria-label={t("Change picture")}>
-              <PlayerAvatar id={p?.avatar} size={72} />
-            </button>
-            <div className="col grow" style={{ gap: 2, minWidth: 0 }}>
-              <h2 className="row" style={{ gap: 8, margin: 0 }}>
-                <span className="ellipsis">{p?.username ?? "…"}</span>
-                <Flag code={p?.country} size={16} />
-              </h2>
-              <span className="muted small">
-                {t("Member since {date}", { date: since })} · {t("{count, plural, one {# game} other {# games}}", { count: p?.games ?? 0 })}
-              </span>
+          {p ? (
+            <div className="row" style={{ gap: 14 }}>
+              <button className="avatar-edit" onClick={() => setEdit("avatar")} aria-label={t("Change picture")}>
+                <PlayerAvatar id={p.avatar} size={72} />
+              </button>
+              <div className="col grow" style={{ gap: 2, minWidth: 0 }}>
+                <h2 className="row" style={{ gap: 8, margin: 0 }}>
+                  <span className="ellipsis">{p.username}</span>
+                  <Flag code={p.country} size={16} />
+                </h2>
+                <span className="muted small">
+                  {t("Member since {date}", { date: since })} · {t("{count, plural, one {# game} other {# games}}", { count: p.games ?? 0 })}
+                </span>
+              </div>
             </div>
-          </div>
+          ) : acc.profileError ? (
+            <div className="row profile-error" role="alert" style={{ gap: 12 }}>
+              <span className="grow">{t("Couldn't load your profile")}</span>
+              <button className="btn" onClick={() => void refreshProfile()}>
+                {t("Retry")}
+              </button>
+            </div>
+          ) : (
+            <div className="row profile-skel" aria-busy="true" style={{ gap: 14 }}>
+              <span className="skel skel-avatar" />
+              <div className="col grow" style={{ gap: 8 }}>
+                <span className="skel skel-line" style={{ width: "55%" }} />
+                <span className="skel skel-line" style={{ width: "80%", height: 12 }} />
+              </div>
+            </div>
+          )}
           <span className="label">{t("Online ratings")}</span>
           <RatingTiles ratings={p?.ratings ?? {}} />
           <span className="faint small">{t("Separate from your rating against Sev and your puzzle rating. \"?\" until 10 rated games.")}</span>
           <label className="col field">
             <span className="label">{t("Country (optional)")}</span>
             <CountrySelect
+              disabled={!p}
               value={p?.country ?? ""}
               onChange={async (c) => {
                 const err = await updateProfile({ country: c || null });

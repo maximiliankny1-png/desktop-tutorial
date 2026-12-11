@@ -33,7 +33,7 @@ export default function Friends() {
   useEffect(() => {
     if (acc.user) void loadFriends();
   }, [acc.user]);
-  if (!acc.user) return <NeedAccount what={t("friends")} />;
+  if (!acc.user) return acc.loading ? <div className="spinner" style={{ margin: 40 }} /> : <NeedAccount what={t("friends")} friends />;
   const me = acc.profile?.username ?? "";
   const friends = soc.friends.filter((f) => f.status === "friend").sort((a, b) => Number(b.online) - Number(a.online) || a.username.localeCompare(b.username));
   const incoming = soc.friends.filter((f) => f.status === "incoming");

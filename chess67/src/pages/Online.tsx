@@ -34,14 +34,16 @@ import { useIsMobile } from "../lib/mobile.ts";
 import { t } from "../lib/i18n.ts";
 
 /** shown instead of an online page when you're not signed in */
-export function NeedAccount(props: { what: string }) {
+export function NeedAccount(props: { what: string; friends?: boolean }) {
   return (
     <div className="page">
-      <h1>
-        <Marked text={t("Play [online]")} />
-      </h1>
+      <h1>{props.friends ? <Marked text={t("[Friends]")} /> : <Marked text={t("Play [online]")} />}</h1>
       <div className="card col" style={{ gap: 12, maxWidth: 520 }}>
-        <span>{t("You need a free account for {what}. Everything else works without one.", { what: props.what })}</span>
+        <span>
+          {props.friends
+            ? t("Add friends, see who's online and send challenges. You need a free account for this.")
+            : t("You need a free account for {what}. Everything else works without one.", { what: props.what })}
+        </span>
         <div className="row" style={{ gap: 8 }}>
           <button className="btn primary grow" onClick={() => navigate("account", { mode: "signup" })}>
             {t("Create account")}

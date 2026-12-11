@@ -3379,3 +3379,131 @@ label.btn:focus-within {
     height: 28px;
   }
 }
+
+/* ---------- v1.8.3: one text field style for every text-like input (username had no type, email/password weren't
+   covered, so they fell back to the browser's grey box) */
+textarea,
+select,
+input:not([type]),
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="number"],
+input[type="tel"],
+input[type="url"] {
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 8px 10px;
+  outline: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.field input:not([type]),
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="password"],
+.field input[type="search"],
+.setup-card input:not([type]),
+.setup-card input[type="email"],
+.setup-card input[type="password"] {
+  min-height: 44px;
+  padding: 10px 12px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.card input:not([type]),
+.card input[type="text"],
+.card input[type="email"],
+.card input[type="password"],
+.card input[type="search"],
+.setup-card input:not([type]),
+.setup-card input[type="email"],
+.setup-card input[type="password"] {
+  background: var(--bg);
+}
+textarea:focus-visible,
+select:focus-visible,
+input:not([type]):focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="search"]:focus,
+input[type="number"]:focus,
+input[type="tel"]:focus,
+input[type="url"]:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--hi) 70%, transparent);
+}
+input:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  box-shadow: 0 0 0 40px var(--bg) inset;
+}
+.setup-name input.bad {
+  border-color: var(--bad);
+}
+.setup-name input.good {
+  border-color: var(--good);
+}
+.setup-state {
+  position: absolute;
+  inset-inline-end: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1;
+  pointer-events: none;
+}
+.setup-state.ok {
+  color: var(--good-ink);
+}
+.setup-state.no {
+  color: var(--bad-ink);
+}
+.setup-state.wait::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  border-top-color: var(--ink-2);
+  animation: spin 0.7s linear infinite;
+}
+.reduce-motion .setup-state.wait::before {
+  animation-duration: 2s;
+}
+
+/* v1.8.3: profile card while loading / when loading failed */
+.skel {
+  display: block;
+  height: 18px;
+  border-radius: 8px;
+  background: var(--s2);
+}
+.skel-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  flex: none;
+}
+.profile-error {
+  align-items: center;
+  min-height: 72px;
+  color: var(--bad-ink);
+  font-weight: 600;
+}
+
+/* v1.8.3: desktop focus button, square, last in the puzzle row */
+.puz-actions .btn.puz-focus {
+  flex: 0 0 48px;
+  width: 48px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}

@@ -1,3 +1,7 @@
+# Session handoff: v1.8.3 (11 Dec 2026, builder on the PC)
+
+Did `v183/PROMPT.md` (details: CHECKLIST.md 2026-12-11 v1.8.3, `chess67/CLAUDE.md` v1.8.3 line). **The country picker bug was a missing grant on production**, not the client: prod (newer Supabase defaults) never granted `public` functions to `authenticated`, so `get_profile` failed and the profile stayed null; the same broke friends, challenges, presence, the queue and the edge functions' table access on prod. Fixed by `20261211120000_v183_grants.sql` (pushed to dev + prod). Every future migration must grant what it creates; check prod ACLs, not only dev. Online play on prod has never actually worked before this; worth a real two-account game test.
+
 # Session handoff: v1.8.2 (11 Dec 2026, builder on the PC)
 
 Did `v182/PROMPT.md` (details: CHECKLIST.md 2026-12-11, `chess67/CLAUDE.md` v1.8.2 line). Main root causes: settings/board/Sev level were overwritten by the 1.8.0 sync (account copy always won; now newest change per field wins); the 1.8.1 puzzle buttons had class `main`, which picked up the page container's `.main` styles (scroll bars, 76 px padding). Friends is the 7th tab; website More has "Download the app" (`downloads.json` written by `npm run deploy`); the apps show a quick setup on first start when nobody is signed in. Tag `chess67-v1.8.2`, APK versionCode 20 (cert 8878ca3b).

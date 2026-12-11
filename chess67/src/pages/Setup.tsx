@@ -73,6 +73,18 @@ export default function Setup(props: { offline?: boolean; onClose: (how: "done" 
           : remote?.r === "offline"
             ? t("You're offline.")
             : null;
+  // v1.8.3: the state shown inside the field: free, taken/invalid, or still checking
+  const nameState: "ok" | "no" | "wait" | null = !name
+    ? null
+    : nameOk
+      ? "ok"
+      : nameMsg && remote?.r !== "offline"
+        ? "no"
+        : remote?.r === "taken"
+          ? "no"
+          : !local && !remote
+            ? "wait"
+            : null;
   const pwProblem = pw ? passwordProblem(pw, name) : null;
   const emailOk = /^\S+@\S+\.\S+$/.test(email.trim());
   const ready = nameOk && emailOk && !!pw && !pwProblem && agree;
@@ -182,10 +194,22 @@ export default function Setup(props: { offline?: boolean; onClose: (how: "done" 
             <label className="col field">
               <span className="label">{t("Username")}</span>
               <span className="setup-name">
-                <input name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} maxLength={20} value={name} onFocus={keepVisible} onChange={(e) => setName(e.target.value.trim())} />
-                {nameOk && (
-                  <span className="setup-ok" aria-label={t("Available")}>
-                    ✓
+                <input
+                  name="username"
+                  type="text"
+                  className={nameState === "ok" ? "good" : nameState === "no" ? "bad" : undefined}
+                  aria-invalid={nameState === "no"}
+                  autoComplete="username"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  maxLength={20}
+                  value={name}
+                  onFocus={keepVisible}
+                  onChange={(e) => setName(e.target.value.trim())}
+                />
+                {nameState && (
+                  <span className={`setup-state ${nameState}`} data-state={nameState} aria-hidden="true">
+                    {nameState === "ok" ? "✓" : nameState === "no" ? "✗" : null}
                   </span>
                 )}
               </span>

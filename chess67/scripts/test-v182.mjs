@@ -69,8 +69,8 @@ async function setupFlow(w, h, scheme, signUp) {
   await page.waitForSelector(".setup[data-step=name]");
   const name = `s${run}${w}${scheme[0]}${accounts.length}`;
   await page.fill('input[name="username"]', name);
-  await page.waitForSelector(".setup-ok", { timeout: 10000 }).catch(() => {});
-  ok(await page.locator(".setup-ok").count(), `setup: free name gets a tick (${tag})`);
+  await page.waitForSelector(".setup-state.ok", { timeout: 10000 }).catch(() => {});
+  ok(await page.locator(".setup-state.ok").count(), `setup: free name gets a tick (${tag})`);
   await shot("3-name");
   if (signUp && w >= 1000 && accounts.length) {
     // a taken name: "Taken, try ..." with free ideas
@@ -81,7 +81,7 @@ async function setupFlow(w, h, scheme, signUp) {
     ok(ideas >= 2 && ideas <= 3, `setup: taken name shows 2-3 free ideas (${ideas})`);
     await shot("3b-taken");
     await page.fill('input[name="username"]', name);
-    await page.waitForSelector(".setup-ok", { timeout: 10000 });
+    await page.waitForSelector(".setup-state.ok", { timeout: 10000 });
   }
   await page.click(".setup button.btn.primary.big");
   await page.waitForSelector(".setup[data-step=email]");
