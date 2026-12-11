@@ -2,6 +2,12 @@
 
 Did `v182/PROMPT.md` (details: CHECKLIST.md 2026-12-11, `chess67/CLAUDE.md` v1.8.2 line). Main root causes: settings/board/Sev level were overwritten by the 1.8.0 sync (account copy always won; now newest change per field wins); the 1.8.1 puzzle buttons had class `main`, which picked up the page container's `.main` styles (scroll bars, 76 px padding). Friends is the 7th tab; website More has "Download the app" (`downloads.json` written by `npm run deploy`); the apps show a quick setup on first start when nobody is signed in. Tag `chess67-v1.8.2`, APK versionCode 20 (cert 8878ca3b).
 
+**DOWNLOADS NEED THE USER (important):** the repo `desktop-tutorial` is **private**, so GitHub serves the release files only to signed-in members: the website's download buttons (correct 1.8.2 links, sizes, SHA-256, checked live) give visitors a 404. Fix: make the repo public (GitHub > Settings > General > Danger Zone > Change visibility; check first that nothing secret is in it: `signing\` and `.env` secrets were never committed), or host the files somewhere public (e.g. Cloudflare R2) and change `scripts/downloads-json.mjs`. Cloudflare Pages itself can't hold them (25 MiB per file).
+
+**Release:** CI first failed again on the Actions artifact quota (0 artifacts, quota not yet recounted) and on macOS (the universal build needs the Stockfish sidecar under both arch names). Fixed: build jobs upload straight to the release (no artifacts, release job removed), `fetch-engine.mjs --native` copies the universal macOS binary to both names; the tag was moved to the fix commit. Release has exe, dmg, AppImage, deb + APK. Website deployed (1.8.2); 1.8.2 installed silently on the PC (NSIS /S) and started once: v1.8.2, 7 tabs, no download section in the app.
+
+**Regression suite:** `npm run test:web` 288 PASS, 7 FAIL, all 7 the old "six tabs" / "Esc leaves focus mode" checks, updated in the script after that run (not re-run: ~25 min).
+
 **macOS:** the workflow now builds an unsigned universal .dmg on every tag. Signing + notarising needs an Apple Developer account ($99/year); until then Mac users right-click the app > Open the first time (the download card says so).
 
 **Country picker:** works on the dev project and the prod schema/grants are right; the original failure couldn't be reproduced. The save is now checked, retried once with a fresh session and shows "Something went wrong" if it still fails. If the user still sees it, ask for the toast text.
