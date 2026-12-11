@@ -12,6 +12,10 @@ on:
         description: "Also build the macOS .dmg"
         type: boolean
         default: false
+      tag:
+        description: "Upload the .dmg to this existing release (e.g. chess67-v1.8.4); empty = no upload"
+        type: string
+        default: ""
 
 jobs:
   build:
@@ -46,9 +50,10 @@ jobs:
       - run: npx tauri build ${{ matrix.args }} --bundles ${{ matrix.bundles }}
       # v1.8.2: straight onto the release (Actions artifacts kept hitting the storage quota)
       - uses: softprops/action-gh-release@v3
-        if: startsWith(github.ref, 'refs/tags/chess67-v')
+        if: startsWith(github.ref, 'refs/tags/chess67-v') || inputs.tag != ''
         with:
-          name: Chess 67 ${{ github.ref_name }}
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          name: Chess 67 ${{ inputs.tag || github.ref_name }}
           body: |
             Chess 67 for Windows (.exe), macOS (.dmg), Linux (.AppImage / .deb) and Android (.apk).
             Website (any browser, iPhone too, installable and works offline): https://chess-67.pages.dev
@@ -63,7 +68,7 @@ jobs:
     permissions:
       contents: write
     if: startsWith(github.ref, 'refs/tags/chess67-v') || (github.event_name == 'workflow_dispatch' && inputs.macos)
-    runs-on: macos-latest
+    runs-on: macos-15
     defaults:
       run:
         working-directory: chess67
