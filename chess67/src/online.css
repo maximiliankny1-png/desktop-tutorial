@@ -542,6 +542,12 @@
 }
 .dl-btn {
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  height: auto;
+  min-height: 56px;
+  white-space: normal;
+  text-align: start;
   text-decoration: none;
 }
 .dl-size {
