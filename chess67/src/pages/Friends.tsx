@@ -1,5 +1,6 @@
 // v1.8 Friends: add by exact username (no browsing of all players), your invite link, requests, the list with
-// online / Playing status, challenge, and the players you blocked.
+// online / Playing status, challenge, and the players you blocked. v1.8.2: its own tab, with the challenges received
+// and sent.
 import { useEffect, useState } from "react";
 import { Marked } from "../components/Mark.tsx";
 import { ChallengeDialog, Flag, PlayerAvatar, PlayerCard } from "../components/OnlineBits.tsx";
@@ -20,7 +21,7 @@ import {
 import { navigate } from "../lib/nav.ts";
 import { copyText, toast } from "../lib/toast.ts";
 import { t } from "../lib/i18n.ts";
-import { NeedAccount } from "./Online.tsx";
+import { ChallengeLists, NeedAccount } from "./Online.tsx";
 
 export default function Friends() {
   const acc = useAccount();
@@ -66,6 +67,7 @@ export default function Friends() {
       </h1>
       <div className="friends-grid">
         <div className="col" style={{ gap: 16 }}>
+          <ChallengeLists />
           <form
             className="card col"
             style={{ gap: 10 }}

@@ -94,7 +94,7 @@ try {
   ok(s.full, "Fullscreen: setFullscreen(true)", JSON.stringify(s));
   screen(join(out, "3-fullscreen.png"));
 
-  // Esc with a dialog open keeps fullscreen; without one it leaves
+  // Esc never leaves fullscreen (v1.8.2); it still closes the dialog
   await page.evaluate(() => window.__c67.navigate("settings", { section: "data" }));
   await sleep(400);
   await page.locator("button", { hasText: /^Paste backup text$/ }).click(); // a harmless dialog (this is the real app's data)
@@ -108,7 +108,11 @@ try {
   await page.keyboard.press("Escape");
   await sleep(1500);
   s = await win(page);
-  ok(!s.full && s.deco, "Esc without a dialog: leaves fullscreen", JSON.stringify(s));
+  ok(s.full, "v1.8.2: Esc without a dialog: still fullscreen (only F11 / the buttons switch)", JSON.stringify(s));
+  await page.keyboard.press("F11");
+  await sleep(1500);
+  s = await win(page);
+  ok(!s.full && s.deco, "F11 leaves fullscreen", JSON.stringify(s));
 
   // the choice is applied on the next start
   await pick(page, "Windowed fullscreen");

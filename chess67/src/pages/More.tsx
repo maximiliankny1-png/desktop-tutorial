@@ -5,9 +5,15 @@ import { APP_VERSION } from "../lib/platform.ts";
 import { t } from "../lib/i18n.ts";
 import { useAccount } from "../lib/account.ts";
 import { ONLINE } from "../lib/supa.ts";
+import { useEffect } from "react";
+import Downloads from "../components/Downloads.tsx";
 
 /** v1.6 More (the rook): Achievements, Board editor, Coordinates, Settings, About */
-export default function More() {
+export default function More(props: { section?: string }) {
+  // v1.8.2: the About / footer link "Download the app" lands on the download section
+  useEffect(() => {
+    if (props.section === "download") setTimeout(() => document.getElementById("download")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+  }, [props.section]);
   const prog = progressStore.use();
   const earned = ACHIEVEMENTS.filter((a) => prog.unlocked[a.id]).length;
   const acc = useAccount();
@@ -40,6 +46,7 @@ export default function More() {
           </button>
         ))}
       </div>
+      <Downloads />
     </div>
   );
 }

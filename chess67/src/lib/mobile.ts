@@ -1,6 +1,8 @@
 import { useSyncExternalStore } from "react";
 
-const query = "(max-width: 760px)";
+/** v1.8.2: the phone layout also for portrait windows and screens (a rotated monitor, an upright tablet) */
+export const PHONE_QUERY = "(max-width: 760px), (orientation: portrait)";
+const query = PHONE_QUERY;
 
 export function isMobile(): boolean {
   return typeof window !== "undefined" && window.matchMedia(query).matches;

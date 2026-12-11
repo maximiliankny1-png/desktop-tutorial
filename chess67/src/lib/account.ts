@@ -138,10 +138,30 @@ export async function handleAuthLink(p: URLSearchParams) {
 }
 export const clearCallback = () => set({ callback: undefined });
 
+/** v1.8.2: a country picked while creating the account (no session yet with email confirmation): saved after sign-in */
+const PENDING_COUNTRY = "c67-pending-country";
+export function setPendingCountry(code: string | null) {
+  try {
+    if (code) localStorage.setItem(PENDING_COUNTRY, code.toUpperCase());
+    else localStorage.removeItem(PENDING_COUNTRY);
+  } catch {
+    /* ignore */
+  }
+}
+
 export async function refreshProfile(): Promise<Profile | null> {
   if (!state.user) return null;
   const s = await client();
   const { data } = await s.rpc("get_profile", { p_id: state.user.id });
+  const pending = localStorage.getItem(PENDING_COUNTRY);
+  if (data && pending) {
+    localStorage.removeItem(PENDING_COUNTRY);
+    if (!(data as Profile).country) {
+      set({ profile: data as Profile });
+      await updateProfile({ country: pending });
+      return state.profile;
+    }
+  }
   if (data) {
     set({ profile: data as Profile });
     try {
@@ -207,6 +227,18 @@ export async function signIn(login: string, password: string): Promise<string | 
   return t("Something went wrong. Try again.");
 }
 
+/** v1.8.2: send the confirmation email again -> null or an error message */
+export async function resendConfirmation(email: string): Promise<string | null> {
+  try {
+    const s = await client();
+    const { error } = await s.auth.resend({ type: "signup", email: email.trim(), options: { emailRedirectTo: CALLBACK_URL } });
+    if (!error) return null;
+    return /rate|seconds/i.test(error.message) ? t("Too many tries. Wait a minute and try again.") : t("Something went wrong. Try again.");
+  } catch {
+    return t("You're offline.");
+  }
+}
+
 export async function signOut() {
   const s = await client();
   await s.auth.signOut({ scope: "local" });
@@ -239,12 +271,32 @@ export async function changeEmail(email: string): Promise<string | null> {
   return error ? (/rate/i.test(error.message) ? t("Too many tries. Wait a minute and try again.") : t("Check the email address.")) : null;
 }
 
-export async function updateProfile(patch: { avatar?: string; country?: string | null }) {
-  if (!state.user) return;
+/** v1.8.2: shows the change at once, checks the row really changed (an expired session or a failed request used to
+ *  fail silently, then the old value came back), retries once with a fresh session; -> null or an error message */
+export async function updateProfile(patch: { avatar?: string; country?: string | null }): Promise<string | null> {
+  if (!state.user) return t("Something went wrong. Try again.");
+  if (patch.country) patch = { ...patch, country: patch.country.toUpperCase() };
+  const before = state.profile;
+  if (before) set({ profile: { ...before, ...patch } });
   const s = await client();
-  await s.from("profiles").update(patch).eq("id", state.user.id);
-  if (state.profile) set({ profile: { ...state.profile, ...patch } });
-  void refreshProfile();
+  const write = () => s.from("profiles").update(patch).eq("id", state.user!.id).select("id");
+  let r = await write();
+  if (r.error || !r.data?.length) {
+    await s.auth.refreshSession().catch(() => {});
+    r = await write();
+  }
+  if (r.error || !r.data?.length) {
+    if (before) set({ profile: before });
+    return navigator.onLine ? t("Something went wrong. Try again.") : t("You're offline.");
+  }
+  if (state.profile) {
+    try {
+      localStorage.setItem(CACHE, JSON.stringify(state.profile));
+    } catch {
+      /* ignore */
+    }
+  }
+  return null;
 }
 
 export async function deleteAccount(): Promise<string | null> {

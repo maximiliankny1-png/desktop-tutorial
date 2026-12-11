@@ -1,5 +1,5 @@
 import { MeAvatar } from "../App.tsx";
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { isPhoneWeb, onWifi } from "../engines/stockfish.ts";
 import { Icon } from "../components/icons.tsx";
 import Board from "../components/Board.tsx";
@@ -42,8 +42,9 @@ import { useAccount } from "../lib/account.ts";
 import { ONLINE } from "../lib/supa.ts";
 import { navigate } from "../lib/nav.ts";
 import { LegalLinks } from "./Account.tsx";
+import { squareJpeg } from "../lib/image.ts";
 import { PlayerAvatar } from "../components/OnlineBits.tsx";
-import { useIsMobile } from "../lib/mobile.ts";
+import { PHONE_QUERY, useIsMobile } from "../lib/mobile.ts";
 import {
   UI_SCALES,
   chooseUiScale,
@@ -55,38 +56,6 @@ import {
 const PREVIEW_FEN =
   "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4";
 
-/** A picture file -> a centred square JPEG data URL (small enough for localStorage). */
-function squareJpeg(file: File, size: number): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-    img.onload = () => {
-      const side = Math.min(img.naturalWidth, img.naturalHeight);
-      const c = document.createElement("canvas");
-      c.width = c.height = size;
-      const g = c.getContext("2d");
-      if (!g || !side) return reject(new Error("no image"));
-      g.drawImage(
-        img,
-        (img.naturalWidth - side) / 2,
-        (img.naturalHeight - side) / 2,
-        side,
-        side,
-        0,
-        0,
-        size,
-        size,
-      );
-      URL.revokeObjectURL(url);
-      resolve(c.toDataURL("image/jpeg", 0.85));
-    };
-    img.onerror = () => {
-      URL.revokeObjectURL(url);
-      reject(new Error("bad image"));
-    };
-    img.src = url;
-  });
-}
 
 // v1.8.1: Settings in categories. Desktop / wide: the category list on the left, the chosen category on the right
 // (remembered). Phone: the list, then a category page with a back button. The search box filters cards by name
@@ -205,7 +174,7 @@ export default function Settings(props: { section?: string }) {
   const [cat, setCat] = useState<CatId | null>(() => {
     if (props.section && SECTION_CAT[props.section])
       return SECTION_CAT[props.section];
-    if (matchMedia("(max-width: 760px)").matches) return null; // phones start on the list
+    if (matchMedia(PHONE_QUERY).matches) return null; // phones start on the list
     return (
       (localStorage.getItem(CAT_KEY) as CatId | null) ??
       (ONLINE ? "account" : "custom")
@@ -334,12 +303,12 @@ export default function Settings(props: { section?: string }) {
               <div className="col grow" style={{ gap: 8, minWidth: 200 }}>
                 <label className="col" style={{ gap: 4 }}>
                   <span className="label">{t("Your name")}</span>
-                  <input
+                  <NameInput
                     type="text"
                     maxLength={24}
                     placeholder={t("You")}
                     value={s.displayName}
-                    onChange={(e) => set({ displayName: e.target.value })}
+                    onSave={(v) => set({ displayName: v })}
                   />
                 </label>
                 <div className="row wrap" style={{ gap: 8 }}>
@@ -618,7 +587,7 @@ export default function Settings(props: { section?: string }) {
                       "A normal window you can resize; its size and position are remembered.",
                     )}{" "}
               {t(
-                "F11 switches between fullscreen and a window; Esc leaves fullscreen.",
+                "F11 switches between fullscreen and a window.",
               )}
             </span>
           </>
@@ -1056,6 +1025,14 @@ export default function Settings(props: { section?: string }) {
               <a href={WEBSITE} target="_blank" rel="noreferrer">
                 {/* i18n-ignore */ "chess-67.pages.dev"}
               </a>
+              {!isNativeApp && (
+                <>
+                  {" · "}
+                  <button className="link-btn" onClick={() => navigate("more", { section: "download" })}>
+                    {t("Download the app")}
+                  </button>
+                </>
+              )}
               <br />
               {t(
                 "Engine: Stockfish 19 by the Stockfish developers, GPLv3 (source: github.com/official-stockfish/Stockfish). Desktop app: the native build with its full network; website and Android: the WebAssembly build (stockfish.js by Nathan Rugg / Chess.com).",
@@ -1394,5 +1371,42 @@ export default function Settings(props: { section?: string }) {
         </Modal>
       )}
     </div>
+  );
+}
+
+/** v1.8.2: the name saves 300 ms after typing stops, on blur and when the page closes (nothing is lost) */
+function NameInput(props: { value: string; onSave: (v: string) => void } & Omit<React.InputHTMLAttributes<HTMLInputElement>, "value" | "onChange">) {
+  const { value, onSave, ...rest } = props;
+  const [v, setV] = useState(value);
+  const latest = useRef(v);
+  const timer = useRef<number | undefined>(undefined);
+  const flush = () => {
+    clearTimeout(timer.current);
+    if (latest.current !== settingsStore.get().displayName) onSave(latest.current);
+  };
+  useEffect(() => {
+    if (document.activeElement?.getAttribute("name") !== "displayName") setV(value);
+  }, [value]);
+  useEffect(() => {
+    window.addEventListener("pagehide", flush);
+    return () => {
+      window.removeEventListener("pagehide", flush);
+      flush();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return (
+    <input
+      {...rest}
+      name="displayName"
+      value={v}
+      onChange={(e) => {
+        setV(e.target.value);
+        latest.current = e.target.value;
+        clearTimeout(timer.current);
+        timer.current = window.setTimeout(flush, 300);
+      }}
+      onBlur={flush}
+    />
   );
 }

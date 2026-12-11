@@ -102,7 +102,6 @@ function Lobby() {
   }, [searching, tc, rated]);
 
   const active = recent.find((g) => g.status === "active");
-  const incoming = soc.challenges.filter((c) => c.incoming);
   const outgoing = soc.challenges.filter((c) => !c.incoming);
   const friends = soc.friends.filter((f) => f.status === "friend").sort((a, b) => Number(b.online) - Number(a.online));
   return (
@@ -120,50 +119,7 @@ function Lobby() {
       )}
       <div className="online-grid">
         <div className="col" style={{ gap: 16 }}>
-          {incoming.length > 0 && (
-            <div className="card col" style={{ gap: 8 }}>
-              <h2>{t("Challenges for you")}</h2>
-              {incoming.map((c) => (
-                <div key={c.id} className="friend-row ch-in">
-                  <PlayerAvatar id={c.other_avatar} size={36} />
-                  <span className="grow col ch-who" style={{ gap: 0 }}>
-                    <b>{c.other_name}</b>
-                    <span className="muted small">
-                      {tcText(c.base_s, c.inc_s)} · {c.rated ? t("Rated") : t("Casual")}
-                      {c.rematch_of ? ` · ${t("Rematch")}` : ""}
-                    </span>
-                  </span>
-                  <span className="row ch-actions">
-                    <button className="btn primary small" onClick={async () => { const e = await acceptChallenge(c.id); if (e) toast(e); }}>
-                      {t("Accept")}
-                    </button>
-                    <button className="btn small" onClick={() => void declineChallenge(c.id)}>
-                      {t("Decline")}
-                    </button>
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-          {outgoing.length > 0 && (
-            <div className="card col" style={{ gap: 8 }}>
-              <h2>{t("Waiting for an answer")}</h2>
-              {outgoing.map((c) => (
-                <div key={c.id} className="friend-row">
-                  <PlayerAvatar id={c.other_avatar} size={36} />
-                  <span className="grow col" style={{ gap: 0 }}>
-                    <b>{c.other_name}</b>
-                    <span className="muted small">
-                      {tcText(c.base_s, c.inc_s)} · {c.rated ? t("Rated") : t("Casual")} · {t("expires {time}", { time: new Date(c.expires_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) })}
-                    </span>
-                  </span>
-                  <button className="btn small" onClick={() => void cancelChallenge(c.id)}>
-                    {t("Cancel")}
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
+          <ChallengeLists />
           <div className="card col" style={{ gap: 6 }}>
             <h2>{t("Challenge a friend")}</h2>
             {!friends.length && (
@@ -676,6 +632,61 @@ function LiveGameView(props: { id: string }) {
       )}
       {card && <PlayerCard id={card} gameId={g.id} onClose={() => setCard(null)} />}
       {report && oppId && <ReportDialog id={oppId} username={name(opp)} gameId={g.id} onClose={() => setReport(false)} />}
+    </>
+  );
+}
+
+/** v1.8.2: challenges you received (Accept / Decline) and sent (Cancel); on Online and on the Friends tab */
+export function ChallengeLists() {
+  const soc = useSocial();
+  const incoming = soc.challenges.filter((c) => c.incoming);
+  const outgoing = soc.challenges.filter((c) => !c.incoming);
+  return (
+    <>
+    {incoming.length > 0 && (
+      <div className="card col" style={{ gap: 8 }}>
+        <h2>{t("Challenges for you")}</h2>
+        {incoming.map((c) => (
+          <div key={c.id} className="friend-row ch-in">
+            <PlayerAvatar id={c.other_avatar} size={36} />
+            <span className="grow col ch-who" style={{ gap: 0 }}>
+              <b>{c.other_name}</b>
+              <span className="muted small">
+                {tcText(c.base_s, c.inc_s)} · {c.rated ? t("Rated") : t("Casual")}
+                {c.rematch_of ? ` · ${t("Rematch")}` : ""}
+              </span>
+            </span>
+            <span className="row ch-actions">
+              <button className="btn primary small" onClick={async () => { const e = await acceptChallenge(c.id); if (e) toast(e); }}>
+                {t("Accept")}
+              </button>
+              <button className="btn small" onClick={() => void declineChallenge(c.id)}>
+                {t("Decline")}
+              </button>
+            </span>
+          </div>
+        ))}
+      </div>
+    )}
+    {outgoing.length > 0 && (
+      <div className="card col" style={{ gap: 8 }}>
+        <h2>{t("Waiting for an answer")}</h2>
+        {outgoing.map((c) => (
+          <div key={c.id} className="friend-row">
+            <PlayerAvatar id={c.other_avatar} size={36} />
+            <span className="grow col" style={{ gap: 0 }}>
+              <b>{c.other_name}</b>
+              <span className="muted small">
+                {tcText(c.base_s, c.inc_s)} · {c.rated ? t("Rated") : t("Casual")} · {t("expires {time}", { time: new Date(c.expires_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) })}
+              </span>
+            </span>
+            <button className="btn small" onClick={() => void cancelChallenge(c.id)}>
+              {t("Cancel")}
+            </button>
+          </div>
+        ))}
+      </div>
+    )}
     </>
   );
 }

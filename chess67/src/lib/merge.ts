@@ -21,6 +21,27 @@ function unionBy<T>(a: T[] = [], b: T[] = [], key: (x: T) => string): T[] {
 }
 const union = (a: string[] = [], b: string[] = []) => [...new Set([...a, ...b])];
 
+/** v1.8.2: field by field, the side that changed it last wins (`_ts`, stamped by store.ts). A field neither side has
+ *  a time for keeps the old rule: `fallback` ("remote" = the account wins, "local" = this device wins). The 1.8.0
+ *  "account always wins" rule put older account values back over every new local change (settings lost, board reset). */
+export function newest(l: Obj, r: Obj, fallback: "local" | "remote", only?: string[]): Obj {
+  const lt: Obj = isObj(l._ts) ? l._ts : {};
+  const rt: Obj = isObj(r._ts) ? r._ts : {};
+  const out: Obj = fallback === "remote" ? { ...l, ...r } : { ...r, ...l };
+  const ts: Obj = { ...rt };
+  for (const k of union(Object.keys(l), Object.keys(r))) {
+    if (k === "_ts" || (only && !only.includes(k))) continue;
+    const a = num(lt[k]);
+    const b = num(rt[k]);
+    if (a > b && k in l) out[k] = l[k];
+    else if (b > a && k in r) out[k] = r[k];
+    if (a || b) ts[k] = Math.max(a, b);
+  }
+  if (Object.keys(ts).length) out._ts = ts;
+  else delete out._ts;
+  return out;
+}
+
 function courses(l: Obj, r: Obj): Obj {
   const progress: Obj = {};
   for (const id of union(Object.keys(l.progress ?? {}), Object.keys(r.progress ?? {}))) {
@@ -48,7 +69,8 @@ function puzzles(l: Obj, r: Obj): Obj {
     bestRush: Math.max(num(l.bestRush), num(r.bestRush)),
     bestStreak: Math.max(num(l.bestStreak), num(r.bestStreak)),
     seen: union(l.seen, r.seen),
-    difficulty: r.difficulty ?? l.difficulty ?? 0,
+    difficulty: newest(l, r, "remote", ["difficulty"]).difficulty ?? 0,
+    ...stampsOf(l, r),
   };
 }
 
@@ -92,8 +114,12 @@ function openingTrainer(l: Obj, r: Obj): Obj {
     // the card that has been reviewed more (then the later-due one) is the one further along
     cards[k] = !o || num(c.reps) > num(o.reps) || (num(c.reps) === num(o.reps) && num(c.due) > num(o.due)) ? c : o;
   }
-  const fam = l.families || r.families ? union(r.families ?? [], l.families ?? []) : null;
-  return { ...l, ...r, cards, families: fam, allLines: !!(l.allLines || r.allLines) };
+  const base = newest(l, r, "remote");
+  // the chosen openings: the newer pick wins (so removing one sticks); without times, both picks are joined (1.8.0)
+  const timed = num(l._ts?.families) || num(r._ts?.families);
+  const fam = timed ? (base.families ?? null) : l.families || r.families ? union(r.families ?? [], l.families ?? []) : null;
+  const allLines = num(l._ts?.allLines) || num(r._ts?.allLines) ? !!base.allLines : !!(l.allLines || r.allLines);
+  return { ...base, cards, families: fam, allLines };
 }
 
 /** Sev games only (imported games can be imported again); cached reviews stay on the device. Deleted games are
@@ -122,14 +148,25 @@ function play(l: Obj, r: Obj): Obj {
     const b = r.stats?.[elo] ?? {};
     stats[elo] = { w: Math.max(num(a.w), num(b.w)), d: Math.max(num(a.d), num(b.d)), l: Math.max(num(a.l), num(b.l)) };
   }
-  return { ...l, ...r, rating: latest.rating ?? 1000, ratingGames: Math.max(num(l.ratingGames), num(r.ratingGames)), ratingHistory: hist, stats };
+  // preferences (Sev's level, colour, time, switches): newest wins
+  return { ...newest(l, r, "remote"), rating: latest.rating ?? 1000, ratingGames: Math.max(num(l.ratingGames), num(r.ratingGames)), ratingHistory: hist, stats };
 }
 
-/** account settings win; this device's fill the gaps; device-only settings never travel */
+/** v1.8.2: each setting from the side that changed it last (account wins only when neither has a time);
+ *  device-only settings never travel */
 function settings(l: Obj, r: Obj): Obj {
-  const out: Obj = { ...l, ...r };
-  for (const k of DEVICE_SETTINGS) delete out[k];
+  const out: Obj = newest(l, r, "remote");
+  for (const k of DEVICE_SETTINGS) {
+    delete out[k];
+    if (out._ts) delete out._ts[k];
+  }
   return out;
+}
+
+/** the puzzle store's times (only `difficulty` is chosen by the user) */
+function stampsOf(l: Obj, r: Obj): Obj {
+  const ts = newest(l, r, "remote", ["difficulty"])._ts;
+  return ts ? { _ts: ts } : {};
 }
 
 const MERGERS: Record<SyncKey, (l: Obj, r: Obj) => Obj> = { courses, puzzles, progress, openingTrainer, games, play, settings };

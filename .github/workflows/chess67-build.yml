@@ -1,8 +1,8 @@
 name: chess67-build
 
-# Windows + Linux build on every chess67-v* tag; the website (https://chess-67.pages.dev) job is off until its secrets exist. macOS only when started by hand
-# (Actions > chess67-build > Run workflow > macos: true): macOS runners are scarce
-# and cost 10x the minutes on a private repo.
+# Windows + Linux + macOS (v1.8.2: universal .dmg, unsigned) on every chess67-v* tag; the website
+# (https://chess-67.pages.dev) job is off until its secrets exist. By hand: Actions > chess67-build > Run workflow
+# (tick "macos" for the .dmg).
 on:
   push:
     tags: ["chess67-v*"]
@@ -52,7 +52,7 @@ jobs:
             chess67/src-tauri/target/**/release/bundle/deb/Chess 67_*.deb
 
   macos:
-    if: github.event_name == 'workflow_dispatch' && inputs.macos
+    if: startsWith(github.ref, 'refs/tags/chess67-v') || (github.event_name == 'workflow_dispatch' && inputs.macos)
     runs-on: macos-latest
     defaults:
       run:
@@ -94,8 +94,9 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
   release:
-    needs: build
-    if: startsWith(github.ref, 'refs/tags/chess67-v')
+    needs: [build, macos]
+    # the release still goes out if only the macOS job failed (that .dmg is then missing)
+    if: always() && needs.build.result == 'success' && startsWith(github.ref, 'refs/tags/chess67-v')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -108,11 +109,12 @@ jobs:
         with:
           name: Chess 67 ${{ github.ref_name }}
           body: |
-            Chess 67 for Windows (.exe), Linux (.AppImage / .deb) and Android (.apk).
+            Chess 67 for Windows (.exe), macOS (.dmg), Linux (.AppImage / .deb) and Android (.apk).
             Website (any browser, iPhone too, installable and works offline): https://chess-67.pages.dev
-            macOS: run the chess67-build workflow by hand with "macos" ticked.
-            Unsigned apps: Windows "More info > Run anyway", Android "Install unknown apps".
+            Unsigned apps: Windows "More info > Run anyway", macOS: the first time right-click the app > Open,
+            Android "Install unknown apps".
           files: |
             artifacts/**/Chess 67_*.exe
             artifacts/**/Chess 67_*.AppImage
             artifacts/**/Chess 67_*.deb
+            artifacts/**/Chess 67_*.dmg

@@ -1,6 +1,6 @@
 // v1.8.1 window mode (desktop app only, Tauri): Windowed / Windowed fullscreen (borderless, monitor-sized, instant
 // Alt+Tab) / Fullscreen (setFullscreen). The choice is saved in Settings (device-only) and applied on start.
-// F11 switches between the chosen fullscreen mode and Windowed; Esc leaves fullscreen when no dialog is open.
+// F11 switches between the chosen fullscreen mode and Windowed (v1.8.2: Esc no longer leaves fullscreen).
 // Windowed size + position are remembered here (the window-state plugin only keeps size/position/maximized, and
 // a borderless window would otherwise be saved at the monitor's size).
 import { isTauri } from "./platform.ts";
@@ -153,13 +153,7 @@ export function chooseWindowMode(mode: WindowMode) {
   return applyWindowMode(mode);
 }
 
-/** a modal or the focus layer is open: Esc belongs to it */
-const dialogOpen = () =>
-  !!document.querySelector(
-    ".modal-backdrop, .modal, [role='dialog'], [aria-modal='true']",
-  );
-
-/** desktop app start: apply the saved mode and UI scale, track the windowed bounds, F11 / Esc */
+/** desktop app start: apply the saved mode and UI scale, track the windowed bounds, F11 */
 export function initWindowMode() {
   if (!hasWindowMode()) return;
   const s = settingsStore.get();
@@ -185,19 +179,8 @@ export function initWindowMode() {
       void applyWindowMode(
         applied === "windowed" ? fullscreenKind() : "windowed",
       );
-    } else if (
-      e.key === "Escape" &&
-      applied !== "windowed" &&
-      !e.defaultPrevented
-    ) {
-      // focus mode handles its own Esc first; dialogs keep theirs
-      if (
-        dialogOpen() ||
-        document.documentElement.classList.contains("focus-mode")
-      )
-        return;
-      void applyWindowMode("windowed");
     }
+    // v1.8.2: Esc never leaves fullscreen (only F11 and the buttons do); dialogs keep their own Esc
   });
 }
 

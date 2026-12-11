@@ -21,7 +21,11 @@ import Friends from "./pages/Friends.tsx";
 import Account from "./pages/Account.tsx";
 import { PlayerAvatar } from "./components/OnlineBits.tsx";
 import { Modal } from "./components/common.tsx";
-import { useAccount } from "./lib/account.ts";
+import { resendConfirmation, useAccount } from "./lib/account.ts";
+import Setup from "./pages/Setup.tsx";
+import { afterDone, afterNotNow, readSetup, setupOnStart, SETUP_KEY, UNCONFIRMED_KEY } from "./lib/setup.ts";
+import { hasStoredSession } from "./lib/supa.ts";
+import { isNativeApp } from "./lib/platform.ts";
 import { acceptChallenge, addFriend, declineChallenge, dismissPopup, incomingCount, requestMessage, setPendingInvite, tcLabel, usePendingInvite, useSocial } from "./lib/social.ts";
 import { activeLiveGame, subscribeLive } from "./lib/online.ts";
 import { ONLINE } from "./lib/supa.ts";
@@ -39,20 +43,23 @@ import { currentLanguage, t } from "./lib/i18n.ts";
 /* ------------------------------------------------------------------ v1.6 navigation = chess pieces
    Home king, Learn pawn, Puzzles knight, Play queen, Review bishop, More rook. Always the cburnett set
    (whatever piece set the board uses), inverted in dark mode by CSS. */
-export type Section = "home" | "learn" | "puzzles" | "play" | "review" | "more";
+export type Section = "home" | "learn" | "puzzles" | "play" | "review" | "friends" | "more";
+/** v1.8.2: a 7th tab, Friends (two pawns, public/icons/nav-friends.svg), in builds with online play */
 export const SECTIONS: { id: Section; label: string; piece: string; page: Page }[] = [
   { id: "home", label: t("Home"), piece: "wK", page: "home" },
   { id: "learn", label: t("Learn"), piece: "wP", page: "courses" },
   { id: "puzzles", label: t("Puzzles"), piece: "wN", page: "puzzles" },
   { id: "play", label: t("Play"), piece: "wQ", page: "play" },
   { id: "review", label: t("Review"), piece: "wB", page: "analysis" },
+  ...(ONLINE ? [{ id: "friends" as const, label: t("Friends"), piece: "friends", page: "friends" as Page }] : []),
   { id: "more", label: t("More"), piece: "wR", page: "more" },
 ];
 export function sectionOf(page: Page): Section {
   if (page === "courses" || page === "learn") return "learn";
   if (page === "analysis" || page === "library" || page === "import") return "review";
   if (page === "achievements" || page === "editor" || page === "coords" || page === "settings" || page === "more" || page === "account") return "more";
-  if (page === "online" || page === "friends") return "play";
+  if (page === "friends") return ONLINE ? "friends" : "play";
+  if (page === "online") return "play";
   return page as Section;
 }
 export const isReviewOpen = (n: NavState) => n.page === "analysis" && !!(n.params?.gameId || n.params?.pgn || n.params?.review);
@@ -69,12 +76,11 @@ function sectionTabs(sec: Section, nav: NavState): { label: string; on: boolean;
       { label: t("Courses"), on: nav.page === "courses", go: () => navigate("courses") },
       { label: t("Openings"), on: nav.page === "learn", go: () => navigate("learn") },
     ];
-  // v1.8: Play = Sev + online games + friends
+  // v1.8: Play = Sev + online games (v1.8.2: Friends has its own tab)
   if (sec === "play" && ONLINE)
     return [
       { label: t("Play Sev"), on: nav.page === "play", go: () => navigate("play") },
       { label: t("Online"), on: nav.page === "online", go: () => navigate("online") },
-      { label: t("Friends"), on: nav.page === "friends", go: () => navigate("friends") },
     ];
   if (sec === "review")
     return [
@@ -97,7 +103,7 @@ function sectionTabs(sec: Section, nav: NavState): { label: string; on: boolean;
   return null;
 }
 
-export const PIECE_SRC = (p: string) => `/pieces/cburnett/${p}.svg`;
+export const PIECE_SRC = (p: string) => (p === "friends" ? "/icons/nav-friends.svg" : `/pieces/cburnett/${p}.svg`);
 
 export function Flame() {
   return (
@@ -133,7 +139,7 @@ function NavPieces(props: { cls: string; active: Section; badge?: number }) {
     prev.current = props.active;
   }, [props.active]);
   return (
-    <nav className={props.cls} aria-label="Chess 67">
+    <nav className={props.cls} aria-label="Chess 67" style={{ ["--nav-n" as string]: SECTIONS.length }}>
       {SECTIONS.map((s) => {
         const on = s.id === props.active;
         return (
@@ -141,11 +147,13 @@ function NavPieces(props: { cls: string; active: Section; badge?: number }) {
             key={s.id}
             className={on ? "on" : ""}
             aria-current={on ? "page" : undefined}
+            aria-label={s.label}
+            data-sec={s.id}
             onClick={() => (s.id === "review" ? openReview() : navigate(s.page))}
           >
             <img key={on && hop ? "hop" : "still"} className={on && hop ? "hop" : ""} src={PIECE_SRC(s.piece)} alt="" draggable={false} />
             <span>{s.label}</span>
-            {s.id === "play" && !!props.badge && (
+            {s.id === (ONLINE ? "friends" : "play") && !!props.badge && (
               <span className="nav-badge" aria-label={t("{count, plural, one {# new challenge or request} other {# new challenges or requests}}", { count: props.badge })}>
                 {props.badge}
               </span>
@@ -206,6 +214,55 @@ function ChallengePopup() {
   );
 }
 
+/** v1.8.2: after the quick setup, until the email is confirmed (signing in needs a confirmed email) */
+function ConfirmBanner() {
+  const acc = useAccount();
+  const [email, setEmail] = useState(() => localStorage.getItem(UNCONFIRMED_KEY));
+  const [sent, setSent] = useState(false); // one resend per start (the server limits it anyway)
+  useEffect(() => {
+    if (acc.user && email) {
+      localStorage.removeItem(UNCONFIRMED_KEY);
+      setEmail(null);
+    }
+  }, [acc.user, email]);
+  if (!email || acc.user) return null;
+  return (
+    <div className="confirm-banner" role="status">
+      <span className="grow">{t("Confirm your email: open the link we sent to {email}.", { email })}</span>
+      <button
+        className="btn small"
+        disabled={sent}
+        onClick={async () => {
+          const e = await resendConfirmation(email);
+          if (e) return toast(e);
+          setSent(true);
+          toast(t("Email sent again"));
+        }}
+      >
+        {t("Resend email")}
+      </button>
+      <button className="btn small ghost" onClick={() => navigate("account")}>
+        {t("Sign in")}
+      </button>
+    </div>
+  );
+}
+
+/** v1.8.2: the quick setup on the first start of the desktop / Android app (lib/setup.ts decides) */
+function useFirstStart() {
+  const [show, setShow] = useState(() =>
+    ONLINE ? setupOnStart({ app: isNativeApp || localStorage.getItem("c67-test-app") === "1", online: navigator.onLine, signedIn: hasStoredSession(), state: readSetup(localStorage.getItem(SETUP_KEY)) }) : null,
+  );
+  const close = (how: "done" | "notnow" | "signin" | "offline") => {
+    const st = readSetup(localStorage.getItem(SETUP_KEY));
+    if (how === "notnow") localStorage.setItem(SETUP_KEY, JSON.stringify(afterNotNow(st)));
+    if (how === "done") localStorage.setItem(SETUP_KEY, JSON.stringify(afterDone(st)));
+    setShow(null);
+    navigate(how === "signin" ? "account" : "home");
+  };
+  return { show, close };
+}
+
 /** an invite link (chess-67.pages.dev/add/NAME) was opened: ask once you're signed in */
 function InvitePrompt() {
   const acc = useAccount();
@@ -250,6 +307,7 @@ export default function App() {
   const prog = progressStore.use();
   settingsStore.use();
   const [toast, setToast] = useState<{ msg: string; kind?: "achievement"; n: number } | null>(null);
+  const first = useFirstStart();
 
   useEffect(() => {
     void loadOpenings();
@@ -327,7 +385,7 @@ export default function App() {
       content = <Settings key={nav.params?.key ?? "s"} section={nav.params?.section} />;
       break;
     case "more":
-      content = <More />;
+      content = <More section={nav.params?.section} />;
       break;
     case "online":
       content = <Online key={nav.params?.gameId ?? "lobby"} gameId={nav.params?.gameId} />;
@@ -341,6 +399,8 @@ export default function App() {
     default:
       content = <Home />;
   }
+
+  if (first.show) return <Setup offline={first.show === "offline"} onClose={first.close} />;
 
   // a live game is on: no engine, explorer or Sev until it's over (Game Review of an online game included)
   if (liveId && LOCKED_DURING_LIVE.includes(nav.page)) content = <LiveLock gameId={liveId} />;
@@ -394,6 +454,7 @@ export default function App() {
       )}
       <main className="main">
         {mobile && tabs && !reviewHeader && <div className="sec-tabs-wrap">{tabRow}</div>}
+        {ONLINE && <ConfirmBanner />}
         {content}
       </main>
       {mobile ? <NavPieces cls="tabbar" active={sec} badge={incomingCount(soc)} /> : <NavPieces cls="dock" active={sec} badge={incomingCount(soc)} />}

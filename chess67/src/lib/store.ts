@@ -37,7 +37,12 @@ export function storeFor(key: string) {
   return registry.get(key);
 }
 
-export function createStore<T>(key: string, initial: T) {
+/** v1.8.2: when each field of a stamped store last changed on this device (ms), so a sync keeps the newest value
+ *  of every setting instead of letting an older account copy win (lib/merge.ts `newest`) */
+export type Stamps = Record<string, number>;
+const same = (a: unknown, b: unknown) => a === b || JSON.stringify(a) === JSON.stringify(b);
+
+export function createStore<T>(key: string, initial: T, opts: { stamp?: boolean } = {}) {
   let state: T = { ...initial, ...load<Partial<T>>(key, {}) } as T;
   const subs = new Set<() => void>();
   registry.set(key, {
@@ -56,7 +61,19 @@ export function createStore<T>(key: string, initial: T) {
     get: () => state,
     set(patch: Partial<T> | ((s: T) => Partial<T>)) {
       const p = typeof patch === "function" ? (patch as (s: T) => Partial<T>)(state) : patch;
-      state = { ...state, ...p };
+      if (opts.stamp) {
+        // only real changes get a time: migrations that write the value already there must not beat the account's
+        const now = Date.now();
+        const old = state as Record<string, unknown>;
+        const ts: Stamps = { ...((old._ts as Stamps) ?? {}) };
+        let changed = false;
+        for (const [k, v] of Object.entries(p as object)) {
+          if (k === "_ts" || same(old[k], v)) continue;
+          ts[k] = Math.max(now, (ts[k] ?? 0) + 1);
+          changed = true;
+        }
+        state = { ...state, ...p, ...(changed ? { _ts: ts } : {}) };
+      } else state = { ...state, ...p };
       save(key, state);
       subs.forEach((f) => f());
     },
@@ -190,6 +207,8 @@ export interface Settings {
   uiScale?: number;
   /** v1.8.1: no interface motion (page/card/burst animations); piece animation keeps its own switch */
   reduceMotion?: boolean;
+  /** v1.8.2: when each setting last changed (newest wins in a sync) */
+  _ts?: Stamps;
 }
 
 export const settingsStore = createStore<Settings>("settings", {
@@ -220,7 +239,7 @@ export const settingsStore = createStore<Settings>("settings", {
   music: true,
   musicVolume: 0.25,
   puzzlePremoves: false,
-});
+}, { stamp: true });
 
 // v1.6: the five v1.5 themes are gone. Match device stays Match device; a picked dark theme (Chapel) becomes Dark,
 // any other picked theme Light. Runs once; the user's own pick sticks after that.
@@ -316,6 +335,7 @@ export interface PuzzleState {
   seen: string[];
   /** rating offset for rated puzzles: -600 (easiest) .. +600 (hardest) */
   difficulty: number;
+  _ts?: Stamps;
 }
 
 export const puzzleStore = createStore<PuzzleState>("puzzles", {
@@ -326,7 +346,7 @@ export const puzzleStore = createStore<PuzzleState>("puzzles", {
   bestStreak: 0,
   seen: [],
   difficulty: 0,
-});
+}, { stamp: true });
 
 // ------------------------------------------------------------------ play preferences
 
@@ -345,6 +365,9 @@ export interface PlayPrefs {
   ratingHistory: { t: number; r: number; opp: number; s: number; m?: number }[];
   /** v1.7: the move list in games (hidden with its X, back with the small "Moves" button) */
   showMoves: boolean;
+  /** v1.8.2: Sev's level follows your chess.com rating until you pick one (false once you do) */
+  eloAuto?: boolean;
+  _ts?: Stamps;
 }
 
 export const playStore = createStore<PlayPrefs>("play", {
@@ -359,7 +382,7 @@ export const playStore = createStore<PlayPrefs>("play", {
   ratingGames: 0,
   ratingHistory: [],
   showMoves: true,
-});
+}, { stamp: true });
 
 /** short label for where a saved game came from */
 export const SOURCE_TAG: Record<SavedGame["source"], string> = { bot: "Sev", "chess.com": "chess.com", lichess: "lichess", pgn: "PGN", online: "Online" };

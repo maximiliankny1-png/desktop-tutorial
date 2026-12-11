@@ -150,6 +150,9 @@ if (ONLINE) {
   audioState,
   musicState,
   focusState,
+  // v1.8.2 tests (scripts/test-v182.mjs)
+  settings: () => settingsStore.get(),
+  syncNow: () => import("./lib/sync.ts").then((m) => m.syncNow(true)),
   engineState: () => ({ use: { ...engineUse }, download: { loaded: engineDownload.loaded, total: engineDownload.total, done: engineDownload.done } }),
 };
 

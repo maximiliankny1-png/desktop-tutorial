@@ -52,6 +52,8 @@ function applyLocal(k: SyncKey, merged: Obj) {
   let next: Obj = merged;
   if (k === "settings") {
     next = { ...cur, ...merged };
+    // device-only settings keep their own change times (the account copy never has them)
+    if (cur._ts || merged._ts) next._ts = { ...(cur._ts ?? {}), ...(merged._ts ?? {}) };
     // the interface language switches on the next start (changing it reloads the app)
     next.language = cur.language ?? merged.language;
   } else if (k === "games") {

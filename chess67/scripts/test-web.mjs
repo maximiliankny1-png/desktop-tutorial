@@ -274,11 +274,17 @@ async function focusMode(page, dev) {
     `${dev.name}: focus mode keeps the game actions (${f.side.join(", ")})`,
   );
   await page.screenshot({ path: join(shots, `${dev.name}-focus.png`) });
+  if (!dev.opts.hasTouch) {
+    // v1.8.2: Esc no longer leaves focus mode / fullscreen
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(300);
+    check(await page.evaluate(() => window.__c67.focusState().on), `${dev.name}: Esc keeps focus mode (v1.8.2)`);
+  }
   if (dev.opts.hasTouch) await page.locator(".focus-exit").tap();
-  else await page.keyboard.press("Escape");
+  else await page.locator(".focus-exit").click();
   await page.waitForTimeout(400);
   const left = await page.locator(".focus-layer").count();
-  check(left === 0 && !(await page.evaluate(() => window.__c67.focusState().on)), `${dev.name}: focus mode left with ${dev.opts.hasTouch ? "the exit button" : "Esc"}`);
+  check(left === 0 && !(await page.evaluate(() => window.__c67.focusState().on)), `${dev.name}: focus mode left with the exit button`);
 }
 
 /** v1.7: the move list has an X to hide it and a small button to bring it back; the choice is remembered */
@@ -697,9 +703,9 @@ async function runDevice(dev) {
         !!tb && Math.abs(tb.bottom - tb.vh) < 1 && tb.same,
         `${dev.name} ${theme}: tab bar reaches the bottom edge in its own colour${tb ? ` (bottom ${tb.bottom}/${tb.vh}, bar ${tb.navBg}, below ${tb.htmlBg})` : " (missing)"}`,
       );
-      check(!!tb && tb.icons === 6 && tb.buttons === 6, `${dev.name} ${theme}: six piece tabs visible (${tb?.icons}/${tb?.buttons})`);
+      check(!!tb && tb.icons === 7 && tb.buttons === 7, `${dev.name} ${theme}: seven tabs (v1.8.2 Friends) visible (${tb?.icons}/${tb?.buttons})`);
     } else {
-      // the dock: six pieces, centred at the bottom, no sidebar; shrunk (0.82) on board pages
+      // the dock: seven tabs (v1.8.2: Friends), centred at the bottom, no sidebar; shrunk (0.82) on board pages
       const dock = async () =>
         page.evaluate(() => {
           const d = document.querySelector(".dock");
@@ -711,7 +717,7 @@ async function runDevice(dev) {
       await go(page, "play");
       await page.waitForTimeout(600);
       const d2 = await dock();
-      check(!!d1 && d1.n === 6 && Math.abs(d1.centre) <= 1 && !d1.sidebar && !!d2 && d2.w < d1.w * 0.9, `${theme}: dock of six pieces, centred, smaller on board pages (${d1?.w} -> ${d2?.w}px)`);
+      check(!!d1 && d1.n === 7 && Math.abs(d1.centre) <= 1 && !d1.sidebar && !!d2 && d2.w < d1.w * 0.9, `${theme}: dock of seven tabs, centred, smaller on board pages (${d1?.w} -> ${d2?.w}px)`);
     }
     if (theme === "dark") await darkStickyBars(page, dev);
     for (const p of PAGES) {

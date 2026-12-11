@@ -794,7 +794,7 @@ cg-board square.pmq-n9::after { content: "9"; }
 }
 
 /* ------------------------------------------------------------------ phones: room under the status bar (v1.4.1) */
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   :root {
     --top-gap: 36px;
   }
@@ -906,7 +906,7 @@ html[dir="rtl"] .main > * {
 .next-up > h2 {
   padding-inline-end: 96px;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   .next-up .next-art .art-svg {
     width: 60px;
     height: 60px;
@@ -2469,7 +2469,7 @@ img.hop {
 }
 
 /* ---------- phones */
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   h1,
   .page > h1,
   .page h1 {
@@ -2519,7 +2519,7 @@ img.hop {
     bottom: 0;
     z-index: 60;
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--nav-n, 6), minmax(0, 1fr));
     gap: 2px;
     padding: 8px 8px max(8px, env(safe-area-inset-bottom, 0px));
     background: var(--bg);
@@ -2742,7 +2742,7 @@ img.hop {
   font-size: 26px;
   margin: 0 0 2px;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   .panel-title {
     display: none;
   }
@@ -2769,7 +2769,7 @@ img.hop {
 .rv3 .moves {
   min-height: 64px;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   .coach-move {
     display: none;
   }
@@ -2782,7 +2782,7 @@ img.hop {
 .nav-strip .cur {
   color: var(--hi-ink) !important;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   .board-page,
   .board-page.mobile {
     height: auto;
@@ -2800,7 +2800,7 @@ img.hop {
   font-size: 15px;
   line-height: 1.35;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   .toast {
     bottom: calc(86px + env(safe-area-inset-bottom, 0px));
   }
@@ -2848,7 +2848,7 @@ img.hop {
 .app:has(.board-page) > .main {
   padding-bottom: 76px;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   .app > .main,
   .app:has(.board-page) > .main {
     padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
@@ -2872,21 +2872,21 @@ img.hop {
 html, body { background: var(--bg); }
 .topbar { background-color: var(--bg); }
 /* v1.7 phones: the board fills its row edge to edge, no frame or shadow around it */
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   .board-row.bleed .board-outer,
   .board-page.mobile .board-outer {
     border-radius: 0;
     box-shadow: none;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   /* a board at the top of a card (Openings > Explorer) runs to the card's edges, no padding frame */
   .card.has-board { overflow: hidden; padding-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
   .card.has-board > .card-board { margin-inline: -20px; width: calc(100% + 40px) !important; }
   .card.has-board > .card-board .board-outer { border-radius: 0; box-shadow: none; }
 }
 .explorer-grid { grid-template-columns: minmax(0, 1fr) 420px; }
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   .explorer-grid { grid-template-columns: minmax(0, 1fr); }
   .explorer-grid > .card.has-board { position: static !important; order: -1; }
 }
@@ -3039,7 +3039,7 @@ img.me-avatar.me-photo { object-fit: cover; background: var(--s2); display: inli
   gap: 8px;
   align-items: center;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   .rep-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -3049,26 +3049,41 @@ img.me-avatar.me-photo { object-fit: cover; background: var(--s2); display: inli
   flex-shrink: 0;
 }
 
-/* ------------------------------------------------------------------ v1.8.1 puzzles: Hint / Solution / Next puzzle */
+/* ------------------------------------------------------------------ puzzles: Hint / Solution / Next puzzle
+   v1.8.2: one row centred under the board (desktop, phone, focus mode). Buttons size to their content: no fixed
+   heights, no overflow clipping, so no scroll bars anywhere (Windows WebView2 draws them even where Chrome hides them). */
 .puz-actions {
   display: flex;
+  justify-content: center;
+  align-items: stretch;
   gap: 8px;
   flex: none;
   width: 100%;
+  overflow: visible;
 }
 .puz-actions .btn {
   flex: 1 1 0;
   min-width: 0;
   min-height: 48px;
+  height: auto;
+  max-height: none;
   gap: 6px;
+  padding: 8px 10px;
+  overflow: visible;
+  white-space: nowrap;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .puz-actions .btn > span:not(.kbd) {
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow: visible;
   white-space: nowrap;
+  line-height: 1.3;
 }
 /* before the end, Hint + Solution are the main buttons; Next puzzle (skip) stays quiet */
-.puz-actions .btn.main {
+/* v1.8.2: was .btn.main, which also matched the page's `.main` rules (76 px bottom padding, scrolling): the 1.8.1
+   buttons were too tall, uncentred and showed scroll bars */
+.puz-actions .btn.act-main {
   font-weight: 700;
 }
 .puz-actions .btn.later {
@@ -3078,24 +3093,20 @@ img.me-avatar.me-photo { object-fit: cover; background: var(--s2); display: inli
 .puz-actions .btn .kbd {
   margin-left: 2px;
 }
-.puz-actions-wrap {
-  display: flex;
-  gap: 8px;
-  align-items: stretch;
-  margin-bottom: 8px;
-}
-.puz-actions-wrap > .puz-actions {
-  width: auto;
-  flex: 1 1 0;
-  min-width: 0;
-}
-.puz-actions-wrap > .focus-btn {
+/* desktop: the row right under the board, as wide as the board */
+.board-under {
   flex: none;
-  width: 48px;
-  min-height: 48px;
-  height: auto;
+  display: flex;
+  justify-content: center;
+  overflow: visible;
 }
 /* phones: icon over a short label, so three buttons fit at 360 px in every language */
+.board-page.mobile .puz-under {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 0 0;
+}
 .board-page.mobile .puz-actions .btn {
   flex-direction: column;
   gap: 2px;
@@ -3103,12 +3114,28 @@ img.me-avatar.me-photo { object-fit: cover; background: var(--s2); display: inli
   padding: 6px 4px;
   font-size: 13px;
   line-height: 1.15;
+  white-space: normal;
 }
 .board-page.mobile .puz-actions .btn > span:not(.kbd) {
   max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
-.board-page.mobile .puz-under {
-  padding: 0 2px;
+.puz-status-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.puz-status-row > .puzzle-status {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.puz-status-row > .focus-btn {
+  flex: none;
+  width: 48px;
+  min-height: 48px;
+  height: auto;
 }
 /* focus mode: a compact row under the board, still 44 px tall with icon + label */
 .puz-focus-bar {
@@ -3128,7 +3155,12 @@ img.me-avatar.me-photo { object-fit: cover; background: var(--s2); display: inli
     gap: 1px;
     font-size: 12px;
     padding: 4px 2px;
+    white-space: normal;
   }
+}
+/* the hint's target square (2nd press) */
+.sq-hl.hint.hint-to {
+  background: rgba(91, 155, 213, 0.45);
 }
 
 /* v1.8.1: Settings > Display > Reduce motion (same as the device's reduced-motion setting, for everyone) */
@@ -3277,7 +3309,7 @@ img.me-avatar.me-photo { object-fit: cover; background: var(--s2); display: inli
   height: 18px;
 }
 /* phones: the categories as one card of rows */
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   .settings-page .set-cats {
     background: var(--s1);
     border-radius: 20px;
@@ -3293,7 +3325,7 @@ img.me-avatar.me-photo { object-fit: cover; background: var(--s2); display: inli
     border-radius: 0;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   .settings-page .settings-preview {
     position: static;
     max-width: 260px;
@@ -3319,4 +3351,31 @@ label.btn {
 label.btn:focus-within {
   outline: 2px solid var(--accent, currentColor);
   outline-offset: 2px;
+}
+
+/* v1.8.2: seven tabs (Friends) fit a 360 px phone: tighter bar, smaller labels; icons only under 380 px
+   (each button keeps its aria-label), touch targets stay at least 44 px */
+@media (max-width: 760px), (orientation: portrait) {
+  .tabbar {
+    padding-left: 4px;
+    padding-right: 4px;
+    gap: 1px;
+  }
+  .tabbar button {
+    min-height: 48px;
+    font-size: 10.5px;
+    padding: 0;
+  }
+  .tabbar button span:not(.nav-badge) {
+    padding: 0 1px;
+  }
+}
+@media (max-width: 379px) {
+  .tabbar button > span:not(.nav-badge) {
+    display: none;
+  }
+  .tabbar button img {
+    width: 28px;
+    height: 28px;
+  }
 }

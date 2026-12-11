@@ -13,7 +13,7 @@ export function crispBoardSize(px: number): number {
 /** The button that opens focus mode; goes in each board page's controls. */
 export function FocusButton({ className = "btn icon" }: { className?: string }) {
   return (
-    <button className={`${className} focus-btn`} title={t("Focus mode: board only (Esc leaves)")} aria-label={t("Focus mode")} onClick={() => void enterFocus()}>
+    <button className={`${className} focus-btn`} title={t("Focus mode")} aria-label={t("Focus mode")} onClick={() => void enterFocus()}>
       <Icon.focus />
     </button>
   );
@@ -61,7 +61,7 @@ export function FocusLayout(props: { board: ReactNode; top?: ReactNode; bottom?:
 
   return (
     <div className="focus-layer" ref={wrap} role="dialog" aria-label={t("Focus mode")}>
-      <button className="focus-exit" onClick={() => void exitFocus()} title={t("Leave focus mode (Esc)")} aria-label={t("Leave focus mode")}>
+      <button className="focus-exit" onClick={() => void exitFocus()} title={t("Leave focus mode")} aria-label={t("Leave focus mode")}>
         <Icon.unfocus />
       </button>
       <div className={`focus-row${wide ? " wide" : ""}`}>

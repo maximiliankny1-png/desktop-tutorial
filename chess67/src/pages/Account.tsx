@@ -15,6 +15,7 @@ import {
   sendPasswordReset,
   signIn,
   signOut,
+  setPendingCountry,
   signUp,
   updateProfile,
   useAccount,
@@ -43,6 +44,21 @@ export function LegalLinks() {
         {t("Legal notice")}
       </a>
     </div>
+  );
+}
+
+/** v1.8.2: the country list (sign-up, quick setup, profile) */
+export function CountrySelect(props: { value: string; onChange: (code: string) => void }) {
+  const countries = [...COUNTRY_CODES].sort((a, b) => countryName(a).localeCompare(countryName(b), currentLanguage()));
+  return (
+    <select name="country" value={props.value} onChange={(e) => props.onChange(e.target.value)}>
+      <option value="">{t("None")}</option>
+      {countries.map((c) => (
+        <option key={c} value={c}>
+          {countryName(c)}
+        </option>
+      ))}
+    </select>
   );
 }
 
@@ -159,6 +175,7 @@ function SignUpForm() {
   const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
   const [avatar, setAvatar] = useState(() => AVATARS[Math.floor(Math.random() * AVATARS.length)]);
+  const [country, setCountry] = useState("");
   const [agree, setAgree] = useState(false);
   const [remote, setRemote] = useState<{ name: string; r: string } | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -189,6 +206,7 @@ function SignUpForm() {
         e.preventDefault();
         if (!ready) return;
         setBusy(true);
+        setPendingCountry(country || null);
         const r = await signUp(name, email, pw, avatar);
         setBusy(false);
         if (r === "confirm") setSent(email);
@@ -214,6 +232,10 @@ function SignUpForm() {
         <span className="label">{t("Picture")}</span>
         <AvatarGrid value={avatar} onChange={setAvatar} />
       </div>
+      <label className="col field">
+        <span className="label">{t("Country (optional)")}</span>
+        <CountrySelect value={country} onChange={setCountry} />
+      </label>
       <label className="check-row">
         <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
         <span>
@@ -332,7 +354,6 @@ function SignedIn() {
   const [value, setValue] = useState("");
   const [err, setErr] = useState<string | null>(null);
   const since = p ? new Date(p.created_at).toLocaleDateString(currentLanguage(), { year: "numeric", month: "long", day: "numeric" }) : "";
-  const countries = [...COUNTRY_CODES].sort((a, b) => countryName(a).localeCompare(countryName(b), currentLanguage()));
   const close = () => {
     setEdit(null);
     setValue("");
@@ -376,14 +397,13 @@ function SignedIn() {
           <span className="faint small">{t("Separate from your rating against Sev and your puzzle rating. \"?\" until 10 rated games.")}</span>
           <label className="col field">
             <span className="label">{t("Country (optional)")}</span>
-            <select value={p?.country ?? ""} onChange={(e) => void updateProfile({ country: e.target.value || null })}>
-              <option value="">{t("None")}</option>
-              {countries.map((c) => (
-                <option key={c} value={c}>
-                  {countryName(c)}
-                </option>
-              ))}
-            </select>
+            <CountrySelect
+              value={p?.country ?? ""}
+              onChange={async (c) => {
+                const err = await updateProfile({ country: c || null });
+                if (err) toast(err);
+              }}
+            />
           </label>
           <div className="row wrap" style={{ gap: 8 }}>
             <button className="btn primary grow" onClick={() => navigate("friends")}>
@@ -447,7 +467,7 @@ function SignedIn() {
             <AvatarGrid
               value={p?.avatar ?? "N-y"}
               onChange={(a) => {
-                void updateProfile({ avatar: a });
+                void updateProfile({ avatar: a }).then((err) => err && toast(err));
                 close();
               }}
             />

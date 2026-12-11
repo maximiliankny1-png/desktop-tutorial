@@ -1665,7 +1665,7 @@ cg-board square.check {
 .mobile-back {
   display: none;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   html,
   body,
   #root {
@@ -1787,7 +1787,7 @@ cg-board square.check {
 }
 
 /* Android edge-to-edge: status bar ~28px, gesture bar ~24px */
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   .native-android .main {
     padding-top: 30px;
     padding-bottom: 116px;
@@ -2054,7 +2054,7 @@ h1 {
   width: 20px;
   height: 20px;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   .bottom-nav button {
     font-size: 10.5px;
   }
@@ -2575,7 +2575,7 @@ h1 {
 }
 
 /* ---------------------------------------------------------------- phone */
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   .hide-phone {
     display: none !important;
   }
@@ -2630,7 +2630,7 @@ h1 {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   .hero-thumb {
     aspect-ratio: 2.4 / 1;
   }
@@ -3106,13 +3106,13 @@ h3 {
     grid-template-columns: 1fr 1fr;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   .home .home-grid {
     grid-template-columns: 1fr;
     gap: 8px;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   /* phone: the quick actions read as one grouped list */
   .home .home-grid {
     gap: 0;
@@ -3153,7 +3153,7 @@ a.btn:visited {
 }
 
 /* Android: real system bar heights from the ThemeBars plugin (fallbacks = the old fixed values) */
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   .native-android .main {
     padding-top: var(--sat, 30px);
     padding-bottom: calc(92px + var(--sab, 24px));
@@ -3521,7 +3521,7 @@ cg-board square.oc.premove-dest {
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   /* solid strip behind the status bar so scrolled content never shows under it */
   .web body::before {
     content: "";
@@ -3551,7 +3551,7 @@ cg-board square.oc.premove-dest {
   }
 }
 /* iOS zooms into inputs with a font under 16px */
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   .web.ios input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
   .web.ios select,
   .web.ios textarea {
@@ -3589,7 +3589,7 @@ cg-board square.oc.premove-dest {
 .install-hint svg {
   vertical-align: -3px;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   .install-hint {
     bottom: calc(74px + env(safe-area-inset-bottom, 0px));
   }

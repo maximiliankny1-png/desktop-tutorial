@@ -1,5 +1,5 @@
 import { MeAvatar, myName } from "../App.tsx";
-import { recommendedElo, useMyRating } from "../lib/myRating.ts";
+import { autoSevLevel, recommendedElo, useMyRating } from "../lib/myRating.ts";
 import { setMusicBlock } from "../lib/music.ts";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { Chess } from "chess.js";
@@ -166,6 +166,14 @@ export default function Play({ params }: { params?: NavState["params"] }) {
   const say = (line: ChatLine) => setChat((c) => [...c.slice(-40), line]);
   const coach = params?.coach;
   const lessonId = params?.lesson;
+
+  // v1.8.2: with chess.com linked, Sev's level follows that rating until you pick a level yourself
+  useEffect(() => {
+    if (params?.elo) return;
+    const want = autoSevLevel(my, prefs);
+    if (want != null) playStore.set({ elo: want, eloAuto: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [my.value, my.source]);
 
   // lesson / drill parameters override the bot settings for this game
   useEffect(() => {
@@ -769,24 +777,29 @@ export default function Play({ params }: { params?: NavState["params"] }) {
           max={3000}
           step={25}
           value={prefs.elo}
-          onChange={(e) => playStore.set({ elo: Number(e.target.value) })}
+          onChange={(e) => playStore.set({ elo: Number(e.target.value), eloAuto: false })}
         />
         <div className="row wrap" style={{ gap: 6 }}>
           <button
             className={`chip rec ${prefs.elo === recommendedElo(my.value) ? "on" : ""}`}
-            onClick={() => playStore.set({ elo: recommendedElo(my.value) })}
+            onClick={() => playStore.set({ elo: recommendedElo(my.value), eloAuto: my.source === "chess.com" ? true : false })}
             title={t("Your rating + 50: a close, winnable game")}
           >
             {t("Recommended ({n})", { n: recommendedElo(my.value) })}
           </button>
           {ELO_PRESETS.map((e) => (
-            <button key={e} className={`chip ${prefs.elo === e ? "on" : ""}`} onClick={() => playStore.set({ elo: e })}>
+            <button key={e} className={`chip ${prefs.elo === e ? "on" : ""}`} onClick={() => playStore.set({ elo: e, eloAuto: false })}>
               {e}
             </button>
           ))}
         </div>
         <div className="muted small" style={{ lineHeight: 1.5 }}>
           {describeBot(prefs.elo)}
+        </div>
+        <div className="small sev-rating-src" data-source={my.source}>
+          {my.source === "chess.com"
+            ? t("Sev matches your chess.com rating {rating}", { rating: my.value })
+            : t("Recommended level from your rating vs Sev: {rating}", { rating: my.value })}
         </div>
 
         <div className="col">

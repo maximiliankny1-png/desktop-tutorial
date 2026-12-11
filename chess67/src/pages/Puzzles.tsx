@@ -28,7 +28,7 @@ import {
   XP,
 } from "../lib/progress.ts";
 import { mistakePuzzles, type MistakePuzzle } from "../lib/mistakes.ts";
-import { formatClock } from "../components/common.tsx";
+import { formatClock, Modal } from "../components/common.tsx";
 import { boardIntoView, useIsMobile } from "../lib/mobile.ts";
 import { t } from "../lib/i18n.ts";
 
@@ -43,6 +43,8 @@ interface Run {
   recorded: boolean;
   last: [string, string] | null;
   userColor: "w" | "b";
+  /** v1.8.2: a hint was used: "solved with hint", no rating gain in Rated */
+  hinted?: boolean;
 }
 
 const RUSH_MS = 3 * 60 * 1000;
@@ -70,6 +72,10 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
   const run = useRef<Run | null>(null);
   const timers = useRef<number[]>([]);
   const [wrongFlash, setWrongFlash] = useState<string | null>(null);
+  /** v1.8.2: Rated skip asks once ("Skip? Counts as a loss") */
+  const [askSkip, setAskSkip] = useState(false);
+  /** v1.8.2: one tap = one new puzzle (fast repeated taps don't load twice) */
+  const lastNext = useRef(0);
 
   // rush / streak
   const [challenge, setChallenge] = useState<{
@@ -209,6 +215,16 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
     }
     addXp("puzzle", solved ? XP.puzzle : XP.puzzleFail, solved);
     if (mode !== "rated" && mode !== "themes") return;
+    if (solved && r.hinted) {
+      // v1.8.2: solved with a hint: counted, but no rating gain
+      setDelta(0);
+      setLastDelta(0);
+      puzzleStore.set((s) => ({
+        games: s.games + 1,
+        history: [...s.history.slice(-499), { id: r.p.id, rating: r.p.rating, solved: true, date: Date.now(), ratingAfter: s.rating }],
+      }));
+      return;
+    }
     puzzleStore.set((s) => {
       const after = updatedRating(s.rating, r.p.rating, solved, s.games);
       setDelta(after - s.rating);
@@ -419,6 +435,8 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
         (mode === "rated" || mode === "themes")
       ) {
         e.preventDefault();
+        if (Date.now() - lastNext.current < 350) return;
+        lastNext.current = Date.now();
         nextPuzzle();
       }
     };
@@ -434,13 +452,16 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
   const highlights: { square: string; className: string }[] = [];
   (window as unknown as { __c67puzzleStatus?: Status }).__c67puzzleStatus =
     status; // used by automated UI tests
-  if (r && status === "turn" && hint > 0) {
+  // v1.8.2: 1st press = the piece to move, 2nd = its target square too (every step of a longer puzzle)
+  if (r && status === "turn" && hint > 0 && r.idx < r.p.moves.length) {
     const mv = r.p.moves[r.idx];
-    if (hint === 1)
-      highlights.push({ square: mv.slice(0, 2), className: "hint" });
-    else
+    highlights.push({ square: mv.slice(0, 2), className: "hint" });
+    if (hint >= 2) {
+      highlights.push({ square: mv.slice(2, 4), className: "hint hint-to" });
       arrows.push({ from: mv.slice(0, 2), to: mv.slice(2, 4), color: "blue" });
+    }
   }
+  (window as unknown as { __c67hint?: number }).__c67hint = hint; // used by automated UI tests
   if (wrongFlash) highlights.push({ square: wrongFlash, className: "bad" });
   if (r && status === "solved" && r.last)
     highlights.push({ square: r.last[1], className: "good" });
@@ -494,7 +515,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
           </span>
           <div className="col" style={{ gap: 2 }}>
             <span className="big">
-              {r.failed ? t("Solved (with help)") : t("Correct! Puzzle solved")}
+              {r.failed || r.hinted ? t("Solved (with help)") : t("Correct! Puzzle solved")}
             </span>
             {delta !== null && (
               <span className="small">
@@ -559,34 +580,64 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
   };
 
   // v1.8.1: Hint / Solution / Next puzzle, right under the board on phones (no scrolling during a puzzle) and in focus
-  // mode. Before the end Hint + Solution are the main buttons; once solved or failed, Next puzzle is (highlighted).
+  // mode. v1.8.2: under the board on desktop too, centred on it; every button works on the first tap and Next is never
+  // greyed out: before the end it skips (Themes / My mistakes / Daily) or asks once in Rated (counts as a loss).
   const done = status === "solved" || status === "failed";
-  const goNext = () => (mode === "daily" ? setMode("rated") : nextPuzzle());
-  // skipping is fine in themes / my mistakes; in rated and daily mode Next waits for the end (no rating dodge)
-  const canSkip = mode === "themes" || mode === "mine";
+  const loadNext = () => {
+    const now = Date.now();
+    if (now - lastNext.current < 350) return; // a fast second tap: the first one already loads the next puzzle
+    lastNext.current = now;
+    setAskSkip(false);
+    if (mode === "daily") setMode("rated");
+    else nextPuzzle();
+  };
+  const goNext = () => {
+    if (!done && mode === "rated" && r) return setAskSkip(true);
+    loadNext();
+  };
+  const skipRated = () => {
+    const rr = run.current;
+    if (rr && !rr.recorded) {
+      rr.failed = true;
+      record(false);
+    }
+    loadNext();
+  };
+  const useHint = () => {
+    const rr = run.current;
+    if (!rr || done) return;
+    rr.hinted = true;
+    setHint((h) => Math.min(2, h + 1));
+  };
   const actions = (compact: boolean) =>
     !isChallenge && r ? (
       <div
         className={`puz-actions${compact ? " compact" : ""}${done ? " done" : ""}`}
+        data-testid="puz-actions"
       >
         <button
-          className={`btn${done ? "" : " main"}`}
-          onClick={() => setHint((h) => Math.min(2, h + 1))}
-          disabled={status !== "turn" || hint >= 2}
+          type="button"
+          className={`btn${done ? "" : " act-main"}`}
+          data-act="hint"
+          onClick={useHint}
+          disabled={done || hint >= 2}
         >
           <Icon.bulb /> <span>{hint === 0 ? t("Hint") : t("More hint")}</span>
         </button>
         <button
-          className={`btn${done ? "" : " main"}`}
+          type="button"
+          className={`btn${done ? "" : " act-main"}`}
+          data-act="solution"
           onClick={showSolution}
-          disabled={done || status === "opponent"}
+          disabled={done}
         >
           <Icon.eye /> <span>{t("Solution")}</span>
         </button>
         <button
+          type="button"
           className={`btn${done ? " next" : " later"}`}
+          data-act="next"
           onClick={goNext}
-          disabled={!done && !canSkip}
         >
           <Icon.next />{" "}
           <span>
@@ -825,7 +876,6 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
       )}
       {(!isChallenge || ch?.active) && !mobile && statusBox()}
 
-      {!mobile && actions(false)}
       {!isChallenge && r && (
         <div className="row puz-more" style={{ flex: "none" }}>
           {done && (
@@ -923,21 +973,38 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
       underBoard={
         mobile && (!isChallenge || ch?.active) ? (
           <div className="puz-under">
-            {actions(false) && (
-              <div className="puz-actions-wrap">
-                {actions(false)}
-                <FocusButton />
-              </div>
-            )}
-            {statusBox()}
+            {actions(false)}
+            <div className="puz-status-row">
+              {statusBox()}
+              {r && !isChallenge && <FocusButton />}
+            </div>
           </div>
         ) : undefined
       }
+      desktopUnder={!mobile ? actions(false) : undefined}
       moveBar={
         <div className="puz-focus-bar">
           <MoveBar label={focusLabel} />
           {actions(true)}
         </div>
+      }
+      overlay={
+        askSkip ? (
+          <Modal onClose={() => setAskSkip(false)} width={340}>
+            <div className="col skip-ask" style={{ gap: 12, textAlign: "center" }}>
+              <h2>{t("Skip? Counts as a loss")}</h2>
+              <span className="muted">{t("Your puzzle rating goes down as if you missed it.")}</span>
+              <div className="row" style={{ gap: 8 }}>
+                <button type="button" className="btn grow" onClick={() => setAskSkip(false)}>
+                  {t("Keep solving")}
+                </button>
+                <button type="button" className="btn primary grow" data-act="skip-confirm" onClick={skipRated}>
+                  {t("Skip")}
+                </button>
+              </div>
+            </div>
+          </Modal>
+        ) : undefined
       }
     />
   );

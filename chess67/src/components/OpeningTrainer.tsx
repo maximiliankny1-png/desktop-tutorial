@@ -57,7 +57,8 @@ export const trainerStore = createStore<{
   families: string[] | null;
   /** v1.7.4: drill every line instead of the chosen families */
   allLines: boolean;
-}>("openingTrainer", { cards: {}, newPerDay: 10, filter: "", newToday: { day: "", n: 0 }, families: null, allLines: false });
+  _ts?: Record<string, number>;
+}>("openingTrainer", { cards: {}, newPerDay: 10, filter: "", newToday: { day: "", n: 0 }, families: null, allLines: false }, { stamp: true });
 
 /** v1.7.4 first step: pick one opening for White, one against 1.e4 and one against 1.d4 (more can be added later) */
 function RepertoirePicker(props: { initial: string[]; first: boolean; onDone: (ids: string[]) => void; onAll: () => void; onCancel?: () => void }) {

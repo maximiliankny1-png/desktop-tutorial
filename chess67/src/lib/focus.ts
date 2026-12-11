@@ -90,12 +90,7 @@ if (typeof document !== "undefined") {
   };
   document.addEventListener("fullscreenchange", onFsChange);
   document.addEventListener("webkitfullscreenchange", onFsChange);
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && on) {
-      e.preventDefault(); // handled: the window mode's Esc (leave fullscreen) waits for the next press
-      void exitFocus();
-    }
-  });
+  // v1.8.2: no Esc shortcut (it left fullscreen by accident); the exit button leaves focus mode
 }
 
 export function useFocusMode(): boolean {

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { useIsMobile } from "../lib/mobile.ts";
+import { PHONE_QUERY, useIsMobile } from "../lib/mobile.ts";
 import { useSettings } from "../lib/store.ts";
 import { FocusLayout, crispBoardSize, useFocusLeaveOnUnmount, useFocusMode } from "./FocusLayout.tsx";
 
@@ -26,6 +26,10 @@ export default function BoardLayout(props: {
   focusSide?: ReactNode;
   /** minimal move bar shown under the board in focus mode */
   moveBar?: ReactNode;
+  /** v1.8.2 desktop: a row right under the board, as wide as the board and centred on it (Puzzles' buttons) */
+  desktopUnder?: ReactNode;
+  /** a dialog shown over the page (in every layout) */
+  overlay?: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState(560);
@@ -33,6 +37,7 @@ export default function BoardLayout(props: {
   const panelWidth = props.panelWidth ?? 400;
   const hasBars = !!(props.top || props.bottom);
   const hasEval = !!props.evalBar;
+  const hasUnder = !!props.desktopUnder;
   const mobile = useIsMobile();
   const focus = useFocusMode();
   const settings = useSettings(); // measure again when the appearance changes
@@ -45,7 +50,7 @@ export default function BoardLayout(props: {
       const r = el.getBoundingClientRect();
       const cs = getComputedStyle(el);
       const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
-      if (window.matchMedia("(max-width: 760px)").matches) {
+      if (window.matchMedia(PHONE_QUERY).matches) {
         // v1.7: on phones the board runs edge to edge (no page padding, no frame)
         // pull the row to its scroll container's left edge and make it exactly as wide as that container (robust to padding/inset changes)
         const box = (el.closest(".main") as HTMLElement | null) ?? document.documentElement;
@@ -62,7 +67,7 @@ export default function BoardLayout(props: {
       const pw = r.width < 1000 ? Math.min(panelWidth, 330) : panelWidth;
       const asideEl = el.querySelector(".board-aside") as HTMLElement | null;
       const asideW = asideEl && getComputedStyle(asideEl).display !== "none" ? asideEl.offsetWidth + gap : 0;
-      const availH = r.height - padY - barH;
+      const availH = r.height - padY - barH - (hasUnder ? 64 : 0);
       const availW = r.width - padX - gap - pw - evalW - asideW;
       const s = crispBoardSize(Math.max(280, Math.min(availH, availW)));
       setSize(s);
@@ -77,9 +82,15 @@ export default function BoardLayout(props: {
       window.removeEventListener("resize", measure);
       clearTimeout(late);
     };
-  }, [hasBars, hasEval, panelWidth, mobile, focus, !!props.aside, settings.appearance]);
+  }, [hasBars, hasEval, hasUnder, panelWidth, mobile, focus, !!props.aside, settings.appearance]);
 
-  if (focus) return <FocusLayout board={props.board} top={props.top} bottom={props.bottom} moveBar={props.moveBar} side={props.focusSide} />;
+  if (focus)
+    return (
+      <>
+        <FocusLayout board={props.board} top={props.top} bottom={props.bottom} moveBar={props.moveBar} side={props.focusSide} />
+        {props.overlay}
+      </>
+    );
 
   if (mobile) {
     return (
@@ -96,6 +107,7 @@ export default function BoardLayout(props: {
         {props.bottom}
         {props.underBoard}
         <div className={`side-panel mobile ${props.panelClass ?? ""}`}>{props.panel}</div>
+        {props.overlay}
       </div>
     );
   }
@@ -113,10 +125,16 @@ export default function BoardLayout(props: {
           <div style={{ width: size, height: size, position: "relative", flex: "none" }}>{props.board}</div>
         </div>
         {props.bottom && <div style={{ marginLeft: hasEval ? 34 : 0 }}>{props.bottom}</div>}
+        {hasUnder && (
+          <div className="board-under" style={{ width: size, marginLeft: hasEval ? 34 : 0 }}>
+            {props.desktopUnder}
+          </div>
+        )}
       </div>
-      <div className={`side-panel ${props.panelClass ?? ""}`} style={{ width: pw, height: size + (hasBars ? 96 : 0) }}>
+      <div className={`side-panel ${props.panelClass ?? ""}`} style={{ width: pw, height: size + (hasBars ? 96 : 0) + (hasUnder ? 64 : 0) }}>
         {props.panel}
       </div>
+      {props.overlay}
     </div>
   );
 }
