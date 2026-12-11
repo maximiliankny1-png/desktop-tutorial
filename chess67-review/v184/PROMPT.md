@@ -47,6 +47,8 @@ PART A: NEW DEFAULTS (the user's choices, for new players and after a reset; exi
 - Music: on, volume 25% (unchanged).
 - Auto-queen: off, so the player picks the piece every time (unchanged).
 - Legal move dots: on (unchanged).
+- Engine strength: Normal (`reviewDepth` 14, unchanged).
+- Engine lines: 3 (`analysisLines` 3, unchanged).
 - Personal fields: empty (see bug 2).
 - Apply these only to settings the player never changed (no `_ts` stamp). Don't overwrite a player's own choice. Remove or update the old one-time migrations in `store.ts` (the v1.2 Staunty and v1.4 vinyl ones) so they don't fight the new defaults.
 
