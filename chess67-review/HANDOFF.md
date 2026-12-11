@@ -39,3 +39,9 @@ The message for tomorrow is the same:
 git pull, then read chess67-review/v182/PROMPT.md and do v1.8.2.
 ```
 ---
+
+## Plan (not in any prompt yet): promo-code admin app (user, 12 Dec 2026)
+- A small side app that lives **only on the user's PC** (never shipped, never in the public app or website) and talks to the Chess 67 Supabase project.
+- It is the only place that **creates** promo codes (Plus for N days or forever, max uses, expiry, note), **validates/activates** them, lists who redeemed what, and **turns Plus off again** when a code's time runs out (plus a manual "revoke" button).
+- Holds the service key locally (from the local `.env`), so it must stay off GitHub builds and out of the repo's shipped files.
+- When we get to it: it replaces the `scripts/promo.mjs` command-line tool from v1.9 Part G. The in-app "Redeem code" button and the `redeem_promo` server function stay. Expiry should still also be enforced on the server (the `subscriptions` end date), so Plus ends on time even when the side app isn't running.
