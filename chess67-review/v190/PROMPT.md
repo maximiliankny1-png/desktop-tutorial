@@ -1,4 +1,4 @@
-Chess 67 v1.9.0: Plus (built, switched off until the business side is ready), the licence clean-up, play on Lichess, a new logo and classical avatars. Run git pull first. Work through it without stopping to ask the user. If a step needs permission, an account or money, skip it, note why, and carry on with the rest. Use few turns and keep the output short. Use Opus.
+Chess 67 v1.9.0: Plus (built, switched off until the business side is ready), the licence clean-up, play on Lichess. Run git pull first. Work through it without stopping to ask the user. If a step needs permission, an account or money, skip it, note why, and carry on with the rest. Use few turns and keep the output short. Use Opus.
 
 PART 0: LEFTOVERS FROM THE v1.8.4 REVIEW
 1. Live games: the instant-move broadcast runs on a public Realtime channel `game:<id>`.
@@ -65,21 +65,8 @@ Keep our own online play (friends, challenges, random opponent) as it is. Add a 
 - Tests: a mocked Board API stream, unit tests for the move and clock mapping, and one real game on a Lichess test account if the user has one. If not, skip that game and note it.
 - Credit Lichess in About, with a link. Don't use the Lichess logo.
 
-PART D: NEW LOGO
-- Use `chess67-review/logo-v19/d_ivory.svg` (made by `knight.js`): a detailed, lit ivory Staunton knight (mane, eye, nostril, collar and base) standing in the foreground on a deep green ground (`#2c4a3a` to `#0d1a14`). There's no number or name on it: the app may be renamed, so the logo must not depend on the name. Ignore `a_board.svg` and the other options.
-- At 48 px and below (favicons, tray, notification icon) use a simplified version: the knight silhouette only, no grooves or base details, so it stays sharp. Check every size in a screenshot.
-- Replace the yellow icon everywhere: Tauri icons, Android adaptive icon (foreground in the 66dp safe zone, background `#1a3026`) and legacy/round, PWA icons and maskable, apple-touch-icon, favicons, and the top-bar logo.
-- Bump the icon file suffix (`-v3`, see `design/icon/v17.cjs`) so iOS and browsers pick it up.
-- Generator in `design/icon/v19.cjs`.
-- Check it at 16, 32, 48, 192 and 1024 px. The knight's eye and the square split must read at 32 px.
-
-PART E: CLASSICAL AVATARS
-- Replace the avatar drawing, as in `chess67-review/logo-v19/avatars_sheet.png` (made by `avatars.js`): a round cameo with the ivory (`#ece6d6`) piece silhouette on a deep ground and a fine inner ring.
-- Grounds: y = brass `#8a6a2f`, g = bottle green `#2e4a38`, b = navy `#22324f`, r = oxblood `#5b1f27`, p = aubergine `#46304f`, k = graphite `#2a2a2e`.
-- Keep the ids (`N-g` etc.), so there's no database change. Only the colours and the drawing change.
-- Use the same style for the default "Y" letter avatar: an ivory initial on graphite.
-- No jokes and no "67" anywhere in avatars.
-- Screenshot the avatar picker (setup and Account) at 360 and 1280, light and dark.
+PART D/E: NO LOGO OR AVATAR CHANGE
+- Keep the current app icon and the current profile pictures exactly as they are. Ignore everything in `chess67-review/logo-v19/`.
 
 PART F: QA, RELEASE, INSTALL
 - Run `npm test`, `npm run test:web`, the new Plus, Lichess and Realtime tests and the v1.8.4 tests. Everything must pass.
