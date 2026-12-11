@@ -1,3 +1,15 @@
+# Session handoff: v1.8.2 (11 Dec 2026, builder on the PC)
+
+Did `v182/PROMPT.md` (details: CHECKLIST.md 2026-12-11, `chess67/CLAUDE.md` v1.8.2 line). Main root causes: settings/board/Sev level were overwritten by the 1.8.0 sync (account copy always won; now newest change per field wins); the 1.8.1 puzzle buttons had class `main`, which picked up the page container's `.main` styles (scroll bars, 76 px padding). Friends is the 7th tab; website More has "Download the app" (`downloads.json` written by `npm run deploy`); the apps show a quick setup on first start when nobody is signed in. Tag `chess67-v1.8.2`, APK versionCode 20 (cert 8878ca3b).
+
+**macOS:** the workflow now builds an unsigned universal .dmg on every tag. Signing + notarising needs an Apple Developer account ($99/year); until then Mac users right-click the app > Open the first time (the download card says so).
+
+**Country picker:** works on the dev project and the prod schema/grants are right; the original failure couldn't be reproduced. The save is now checked, retried once with a fresh session and shows "Something went wrong" if it still fails. If the user still sees it, ask for the toast text.
+
+**Existing app users:** the quick setup also shows once for guests updating to 1.8.2 (no stored setup state); "Not now" up to 3 times.
+
+---
+
 # Session handoff: v1.8.1 (8 Dec 2026, builder on the PC)
 
 Did all of `v181/PROMPT.md` (details: CHECKLIST.md 2026-12-08, `chess67/CLAUDE.md` v1.8.1 line). Puzzle buttons under the board on phones and in focus mode, Settings in categories with search, desktop window mode (Windowed / Windowed fullscreen / Fullscreen, F11, Esc), short rated games not rated (server), challenge rows wrap on phones. Production: migration `20261208120000_v181_short_games.sql` + all 5 functions deployed; website, APK (versionCode 19) and exe released.

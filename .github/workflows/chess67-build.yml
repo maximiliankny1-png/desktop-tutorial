@@ -15,6 +15,8 @@ on:
 
 jobs:
   build:
+    permissions:
+      contents: write
     strategy:
       fail-fast: false
       matrix:
@@ -42,16 +44,24 @@ jobs:
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
       - run: npm ci
       - run: npx tauri build ${{ matrix.args }} --bundles ${{ matrix.bundles }}
-      - uses: actions/upload-artifact@v7
+      # v1.8.2: straight onto the release (Actions artifacts kept hitting the storage quota)
+      - uses: softprops/action-gh-release@v3
+        if: startsWith(github.ref, 'refs/tags/chess67-v')
         with:
-          name: chess67-${{ matrix.platform }}
-          retention-days: 1
-          path: |
+          name: Chess 67 ${{ github.ref_name }}
+          body: |
+            Chess 67 for Windows (.exe), macOS (.dmg), Linux (.AppImage / .deb) and Android (.apk).
+            Website (any browser, iPhone too, installable and works offline): https://chess-67.pages.dev
+            Unsigned apps: Windows "More info > Run anyway", macOS: the first time right-click the app > Open,
+            Android "Install unknown apps".
+          files: |
             chess67/src-tauri/target/**/release/bundle/nsis/Chess 67_*.exe
             chess67/src-tauri/target/**/release/bundle/appimage/Chess 67_*.AppImage
             chess67/src-tauri/target/**/release/bundle/deb/Chess 67_*.deb
 
   macos:
+    permissions:
+      contents: write
     if: startsWith(github.ref, 'refs/tags/chess67-v') || (github.event_name == 'workflow_dispatch' && inputs.macos)
     runs-on: macos-latest
     defaults:
@@ -67,11 +77,16 @@ jobs:
           targets: aarch64-apple-darwin,x86_64-apple-darwin
       - run: npm ci
       - run: npx tauri build --target universal-apple-darwin --bundles dmg
-      - uses: actions/upload-artifact@v7
+      - uses: softprops/action-gh-release@v3
+        if: startsWith(github.ref, 'refs/tags/chess67-v')
         with:
-          name: chess67-macos
-          retention-days: 1
-          path: chess67/src-tauri/target/**/release/bundle/dmg/Chess 67_*.dmg
+          name: Chess 67 ${{ github.ref_name }}
+          body: |
+            Chess 67 for Windows (.exe), macOS (.dmg), Linux (.AppImage / .deb) and Android (.apk).
+            Website (any browser, iPhone too, installable and works offline): https://chess-67.pages.dev
+            Unsigned apps: Windows "More info > Run anyway", macOS: the first time right-click the app > Open,
+            Android "Install unknown apps".
+          files: chess67/src-tauri/target/**/release/bundle/dmg/Chess 67_*.dmg
 
   # Website on Cloudflare Pages. Needs repo secrets CLOUDFLARE_API_TOKEN (Pages: Edit) and CLOUDFLARE_ACCOUNT_ID.
   # OFF until those secrets exist (see chess67-review/CHECKLIST.md "Waiting for the user"); then use:
@@ -92,29 +107,3 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-
-  release:
-    needs: [build, macos]
-    # the release still goes out if only the macOS job failed (that .dmg is then missing)
-    if: always() && needs.build.result == 'success' && startsWith(github.ref, 'refs/tags/chess67-v')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      # the signed APK is not in git: it's attached with `gh release upload` from the PC (signing key stays local)
-      - uses: actions/download-artifact@v8
-        with:
-          path: artifacts
-      - uses: softprops/action-gh-release@v3
-        with:
-          name: Chess 67 ${{ github.ref_name }}
-          body: |
-            Chess 67 for Windows (.exe), macOS (.dmg), Linux (.AppImage / .deb) and Android (.apk).
-            Website (any browser, iPhone too, installable and works offline): https://chess-67.pages.dev
-            Unsigned apps: Windows "More info > Run anyway", macOS: the first time right-click the app > Open,
-            Android "Install unknown apps".
-          files: |
-            artifacts/**/Chess 67_*.exe
-            artifacts/**/Chess 67_*.AppImage
-            artifacts/**/Chess 67_*.deb
-            artifacts/**/Chess 67_*.dmg

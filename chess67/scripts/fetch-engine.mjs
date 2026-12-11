@@ -97,4 +97,12 @@ if (process.argv.includes("--native")) {
     rmSync(tmp, { recursive: true, force: true });
     console.log(`fetch-engine: native Stockfish ${VERSION} -> ${out}`);
   }
+  // v1.8.2: a universal macOS build (`--target universal-apple-darwin`) looks for the sidecar under each arch's
+  // triple; Stockfish's macOS download is itself a universal binary, so the same file serves both
+  if (triple.includes("apple")) {
+    for (const t of ["x86_64-apple-darwin", "aarch64-apple-darwin", "universal-apple-darwin"]) {
+      const p = join(root, "src-tauri", "binaries", `stockfish-${t}`);
+      if (p !== out && !existsSync(p)) copyFileSync(out, p);
+    }
+  }
 }
