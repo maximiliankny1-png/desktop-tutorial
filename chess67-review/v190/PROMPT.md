@@ -66,8 +66,9 @@ Keep our own online play (friends, challenges, random opponent) as it is. Add a 
 - Credit Lichess in About, with a link. Don't use the Lichess logo.
 
 PART D: NEW LOGO
-- Use option A from `chess67-review/logo-v19/` (`a_board.svg`, made by `make.js`): a knight cut across four board squares (deep green `#2e4a38` and pale sage `#dfe6d3`), each part in the opposite colour of its square. There's no number on it: the app may be renamed, so the logo must not depend on the name.
-- Replace the yellow icon everywhere: Tauri icons, Android adaptive icon (foreground in the 66dp safe zone, background `#2e4a38`) and legacy/round, PWA icons and maskable, apple-touch-icon, favicons, and the top-bar logo.
+- Use `chess67-review/logo-v19/d_ivory.svg` (made by `knight.js`): a detailed, lit ivory Staunton knight (mane, eye, nostril, collar and base) standing in the foreground on a deep green ground (`#2c4a3a` to `#0d1a14`). There's no number or name on it: the app may be renamed, so the logo must not depend on the name. Ignore `a_board.svg` and the other options.
+- At 48 px and below (favicons, tray, notification icon) use a simplified version: the knight silhouette only, no grooves or base details, so it stays sharp. Check every size in a screenshot.
+- Replace the yellow icon everywhere: Tauri icons, Android adaptive icon (foreground in the 66dp safe zone, background `#1a3026`) and legacy/round, PWA icons and maskable, apple-touch-icon, favicons, and the top-bar logo.
 - Bump the icon file suffix (`-v3`, see `design/icon/v17.cjs`) so iOS and browsers pick it up.
 - Generator in `design/icon/v19.cjs`.
 - Check it at 16, 32, 48, 192 and 1024 px. The knight's eye and the square split must read at 32 px.
