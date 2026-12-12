@@ -89,6 +89,12 @@ PART I: ADS FOR FREE PLAYERS (built, switched off)
 - For now the spaces show our own posters (Plus, the daily puzzle, a course, invite a friend). Build them so a real ad network can be plugged in later (AdSense on the website, AdMob on Android; no third-party ads in the desktop apps), behind an `ADS_LIVE` flag that is off. A real network needs the business registration and an EU consent banner first: write the steps in the to-do list for the user.
 - Check on phone and desktop that no ad space covers or squeezes the board.
 
+PART J: THE GOLDEN KING (Plus look)
+- Plus badge: players with Plus get a small golden king icon (no background, just the king) right after their country flag wherever their name shows (profile, friends, online games, challenges, leaderboard-like lists). Keep a server-side `is_plus` on the public profile, set only by the server from `subscriptions` (players can't set it), so others can see the badge.
+- Way into Plus: not in the bottom nav with Play/Puzzles/etc. Put a golden king with the word "Plus" under it at the top of the screen (top bar, phone and desktop). The king itself is the thing you tap, not a button shape: no box or pill around it, just a subtle hover/press effect. It opens the Plus section. Plus players see it too (it opens their Plus status).
+- Developer profile picture: a custom golden king avatar with a small "DEV" label on top, only for developer accounts (just the user's account for now). Add a server-side `is_dev` flag (set only in the database, never from the app) and allow a special avatar id (e.g. `dev-king`) only when `is_dev` is true; update the avatar check in the database to allow it.
+- Design all three to match the app's look, check them in light and dark mode at phone and desktop sizes, and send screenshots in the summary.
+
 PART F: QA, RELEASE, INSTALL
 - Run `npm test`, `npm run test:web`, the new Plus, Lichess and Realtime tests and the v1.8.4 tests. Everything must pass.
 - New strings in all 41 locales.
