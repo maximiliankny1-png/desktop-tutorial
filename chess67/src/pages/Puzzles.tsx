@@ -28,6 +28,8 @@ import {
   XP,
 } from "../lib/progress.ts";
 import { mistakePuzzles, type MistakePuzzle } from "../lib/mistakes.ts";
+import { canStartPuzzle, countPuzzle, unlocked, usePlus } from "../lib/plus.ts";
+import { PlusCard, PlusLock } from "../components/Plus.tsx";
 import { formatClock, Modal } from "../components/common.tsx";
 import { boardIntoView, useIsMobile } from "../lib/mobile.ts";
 import { t } from "../lib/i18n.ts";
@@ -76,6 +78,9 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
   const [askSkip, setAskSkip] = useState(false);
   /** v1.8.2: one tap = one new puzzle (fast repeated taps don't load twice) */
   const lastNext = useRef(0);
+  /** v1.9.0: the free daily puzzles are used up (PLUS_LIVE on, no Plus): the calm Plus card instead of a new puzzle */
+  const [limited, setLimited] = useState(false);
+  usePlus();
 
   // rush / streak
   const [challenge, setChallenge] = useState<{
@@ -148,6 +153,17 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
       if (p) startPuzzle(p);
       return;
     }
+    // v1.9.0: checked only before a new puzzle (a Rush / Streak run that has started always finishes)
+    const inRun = (mode === "rush" || mode === "streak") && !!challengeRef.current?.active && overrideLevel !== undefined && challengeRef.current.score + challengeRef.current.strikes > 0;
+    if (!inRun && !canStartPuzzle()) {
+      clearTimers();
+      run.current = null;
+      setLimited(true);
+      setStatus("loading");
+      rerender();
+      return;
+    }
+    setLimited(false);
     if (mode === "mine") {
       if (!mineRef.current) mineRef.current = { list: mistakePuzzles(), i: -1 };
       const m = mineRef.current;
@@ -160,6 +176,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
       }
       m.i = (m.i + 1) % m.list.length;
       const p = m.list[m.i];
+      countPuzzle();
       setMineInfo({
         label: p.label,
         played: p.played,
@@ -183,6 +200,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
     });
     if (p) {
       puzzleStore.set((s) => ({ seen: [...s.seen.slice(-3000), p.id] }));
+      countPuzzle();
       startPuzzle(p);
     }
   };
@@ -406,6 +424,10 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
   }, [challenge?.active, mode]);
 
   const startChallenge = () => {
+    if (!canStartPuzzle()) {
+      setLimited(true);
+      return;
+    }
     const level = mode === "rush" ? 600 : 800;
     setChallenge({
       active: true,
@@ -652,11 +674,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
       </div>
     ) : null;
 
-  const panel = (
-    <>
-      <h2 className="panel-title">
-        <span className="mark">{t("Puzzles")}</span>
-      </h2>
+  const modeGrid = (
       <div className="seg mode-grid" style={{ flex: "none" }}>
         {(
           [
@@ -687,6 +705,13 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
           </button>
         ))}
       </div>
+  );
+  const panel = (
+    <>
+      <h2 className="panel-title">
+        <span className="mark">{t("Puzzles")}</span>
+      </h2>
+      {modeGrid}
 
       {!loaded && (
         <div className="card row">
@@ -949,7 +974,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
               ))}
             </div>
           )}
-          <RatingChart history={ps.history} />
+          {unlocked() ? <RatingChart history={ps.history} /> : <PlusLock line={t("Stats and progress charts are part of Plus.")} />}
         </div>
       )}
     </>
@@ -966,6 +991,16 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
           : status === "opponent"
             ? "..."
             : `${toMove} to move`;
+  // v1.9.0: free puzzles used up: one calm card (Daily stays free)
+  if (limited && mode !== "daily")
+    return (
+      <div className="page puz-limit">
+        <div className="col" style={{ gap: 16, maxWidth: 620 }}>
+          {modeGrid}
+          <PlusCard reason="puzzles" />
+        </div>
+      </div>
+    );
   return (
     <BoardLayout
       board={board}

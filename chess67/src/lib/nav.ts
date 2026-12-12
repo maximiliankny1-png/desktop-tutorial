@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-export type Page = "home" | "courses" | "play" | "puzzles" | "learn" | "analysis" | "editor" | "coords" | "achievements" | "import" | "library" | "settings" | "more" | "online" | "friends" | "account";
+export type Page = "home" | "courses" | "play" | "puzzles" | "learn" | "analysis" | "editor" | "coords" | "achievements" | "import" | "library" | "settings" | "more" | "online" | "friends" | "account" | "plus" | "lichess";
 
 export interface NavState {
   page: Page;

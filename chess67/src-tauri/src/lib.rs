@@ -101,7 +101,7 @@ pub fn run() {
         )
         .plugin(tauri_plugin_opener::init())
         .manage(Engines::default())
-        .invoke_handler(tauri::generate_handler![sf_available, sf_start, sf_send, sf_stop])
+        .invoke_handler(tauri::generate_handler![sf_available, sf_start, sf_send, sf_stop, secret_get, secret_set, secret_delete])
         .build(tauri::generate_context!())
         .expect("error while building Chess 67")
         .run(|app, event| {
@@ -116,4 +116,33 @@ pub fn run() {
                 }
             }
         });
+}
+
+// v1.9.0: small secrets (the Lichess token) in the OS keychain (Windows Credential Manager, macOS Keychain,
+// Linux Secret Service). Never on our server. Keys are limited to a fixed list.
+const SECRET_SERVICE: &str = "com.chess67.app";
+fn secret_entry(key: &str) -> Result<keyring::Entry, String> {
+    if key != "lichess" {
+        return Err("unknown key".into());
+    }
+    keyring::Entry::new(SECRET_SERVICE, key).map_err(|e| e.to_string())
+}
+#[tauri::command]
+fn secret_get(key: String) -> Result<Option<String>, String> {
+    match secret_entry(&key)?.get_password() {
+        Ok(v) => Ok(Some(v)),
+        Err(keyring::Error::NoEntry) => Ok(None),
+        Err(e) => Err(e.to_string()),
+    }
+}
+#[tauri::command]
+fn secret_set(key: String, value: String) -> Result<(), String> {
+    secret_entry(&key)?.set_password(&value).map_err(|e| e.to_string())
+}
+#[tauri::command]
+fn secret_delete(key: String) -> Result<(), String> {
+    match secret_entry(&key)?.delete_credential() {
+        Ok(()) | Err(keyring::Error::NoEntry) => Ok(()),
+        Err(e) => Err(e.to_string()),
+    }
 }

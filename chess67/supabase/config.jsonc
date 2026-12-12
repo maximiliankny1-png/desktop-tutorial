@@ -456,7 +456,10 @@
     "make-move": { "verify_jwt": false },
     "claim-timeout": { "verify_jwt": false },
     "game-action": { "verify_jwt": false },
-    "delete-account": { "verify_jwt": false }
+    "delete-account": { "verify_jwt": false },
+    "paddle-webhook": { "verify_jwt": false },
+    "play-verify": { "verify_jwt": false },
+    "plus-portal": { "verify_jwt": false }
   },
 
   "edge_runtime": {

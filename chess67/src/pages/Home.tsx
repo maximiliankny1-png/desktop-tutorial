@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Chess } from "chess.js";
 import { progressStore, weekSummary, ACHIEVEMENTS, checkAchievements, todayDone, weekRow, activityStreak, today } from "../lib/progress.ts";
-import { courseStore, coursesCached, loadCourses, nextLesson, LEVEL_LABEL, type Course, type Level } from "../lib/courses.ts";
+import { courseSkipped, courseStore, coursesCached, loadCourses, nextLesson, LEVEL_LABEL, type Course, type Level } from "../lib/courses.ts";
 import { dailyPuzzle, loadPuzzles, themeKeys, type Puzzle } from "../lib/puzzles.ts";
 import { isWeb } from "../lib/platform.ts";
 import { ArtClock, ArtTrophy, CountUp } from "../components/art/index.tsx";
@@ -11,6 +11,9 @@ import { boardColors, gamesStore, load, playStore, puzzleStore, save, settingsSt
 import { ChessComCard, InsightsCard } from "../components/ProfileCards.tsx";
 import { CAT_ICON } from "./Achievements.tsx";
 import { SkillButtons } from "../components/SkillPick.tsx";
+import { PlusLock } from "../components/Plus.tsx";
+import { AdSlot } from "../components/Ads.tsx";
+import { useUnlocked } from "../lib/plus.ts";
 import { setSkill, skillAsked } from "../lib/skill.ts";
 import { trainerStore } from "../components/OpeningTrainer.tsx";
 import { SevFace } from "../components/Faces.tsx";
@@ -154,6 +157,7 @@ export default function Home() {
   const { games } = gamesStore.use();
   const ps = puzzleStore.use();
   const play = playStore.use();
+  const open = useUnlocked(); // v1.9.0: stats + progress charts are Plus (everyone while PLUS_LIVE is off)
   const prog = progressStore.use();
   const cs = courseStore.use();
   const mobile = useIsMobile();
@@ -179,7 +183,7 @@ export default function Home() {
           ? t("Afternoon! Here's [today's three.]")
           : t("Evening! Here's [today's three.]");
   const done = todayDone();
-  const next = courses ? nextLesson(courses) : null;
+  const next = courses ? nextLesson(courses, play.skill) : null;
   const week = weekSummary();
   const row = weekRow();
   const streak = activityStreak();
@@ -371,7 +375,7 @@ export default function Home() {
     const all = courses.map(stat);
     const started = all.filter((x) => x.passed > 0 && x.passed < x.total);
     const doneC = all.filter((x) => x.passed === x.total && x.total > 0);
-    const fresh = all.filter((x) => x.passed === 0);
+    const fresh = all.filter((x) => x.passed === 0 && !courseSkipped(x.c.id, play.skill));
     const cur = next ? all.find((x) => x.c.id === next.course.id) : undefined;
     const pick = [...(doneC.length ? [doneC[doneC.length - 1]] : []), ...(cur ? [cur] : []), ...started, ...fresh];
     return [...new Map(pick.map((x) => [x.c.id, x])).values()].slice(0, 3);
@@ -531,8 +535,10 @@ export default function Home() {
           </div>
           {week.xp === 0 && <div className="faint small">{t("Nothing yet this week. A daily puzzle is a great 2-minute start.")}</div>}
         </div>
-        <div className="card col" style={{ gap: 14 }}>
+        <div className="card col" style={{ gap: 14 }} data-testid="home-stats">
           <h2>{t("Your stats")}</h2>
+          {!open && <PlusLock line={t("Stats and progress charts are part of Plus.")} />}
+          {open && (<>
           <div className="row" style={{ gap: 24 }}>
             <div className="stat">
               <span className="v">{ps.rating}</span>
@@ -556,6 +562,7 @@ export default function Home() {
             </div>
           </div>
           <AccuracyTrend />
+          </>)}
         </div>
         <ChessComCard />
       </div>
@@ -651,9 +658,11 @@ export default function Home() {
           {ratingCard}
           {earnedCard}
           {!mobile && upNext}
+          {!mobile && <AdSlot kind="side" />}
         </aside>
       </div>
       {below}
+      {mobile && <AdSlot kind="banner" />}
     </div>
   );
 }

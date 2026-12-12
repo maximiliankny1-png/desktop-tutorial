@@ -1,0 +1,76 @@
+{
+"open-1000": [
+ ["Why is a knight on e2 often a poor first square?", "It blocks your own bishop", "It can be captured at once", "It can't move from there", "It stops castling forever"],
+ ["Your opponent plays 1...b6 and leaves the centre. A good plan is to…", "Take more of the centre with a second centre pawn", "Copy the move with b3", "Bring the queen out at once", "Push the h-pawn"],
+ ["Which pawn moves are best in the opening?", "Centre pawns and pawns that let a piece develop", "Rook pawns", "Any pawn, as many as possible", "Pawns in front of your castled king"],
+ ["After castling, what is the next step for the rooks?", "Connect them and bring them to central files", "Keep them in the corners", "Trade them at once", "Lift them to the 3rd rank immediately"],
+ ["What happens if you attack before your pieces are developed?", "You attack with too few pieces and fall behind", "You always win material", "The opponent can't castle", "Nothing, it's the best plan"]
+],
+"b-scholar": [
+ ["After 1.e4 e5 2.Bc4 Nc6 3.Qh5, why is 3...g6 good?", "It stops the mate on f7 and attacks the queen", "It wins White's bishop", "It castles queenside", "It pins the queen"],
+ ["Which piece defends f7 at the start of the game?", "Only the king", "The queen and the king", "The f8 bishop", "Both knights"],
+ ["In the Scholar's Mate, which two White pieces combine on f7?", "Queen and bishop", "Two knights", "Rook and knight", "King and queen"],
+ ["What does Black gain each time the early queen is chased?", "A tempo: development while White moves the queen again", "A pawn", "The right to castle twice", "Nothing"],
+ ["Why is ...Nf6 a good answer to Qf3?", "It develops and blocks the f-file to f7", "It attacks the queen directly", "It castles", "It wins the bishop on c4"]
+],
+"b-traps": [
+ ["In Legal's mate, which Black move is the mistake?", "5...Bh5?, keeping the pin instead of taking", "3...d6", "2...Nc6", "1...e5"],
+ ["In Legal's mate, what is White's key move after 5...Bh5?", "6.Nxe5!", "6.g4", "6.Qe2", "6.Bxf7+ at once"],
+ ["In the Fried Liver line, after ...Nxd5 Nxf7!, which pieces does the knight fork?", "Queen and rook", "King and bishop", "Two pawns", "Queen and king"],
+ ["What do Legal's mate and the ICBM trap have in common?", "A surprise sacrifice that exploits a loose or pinned piece", "Both are draws", "Both use under-promotion", "Both are endgame traps"],
+ ["After 1.e4 e5 2.Nf3 Nc6 3.Bc4 d6 4.Nc3 Bg4 5.h3 Bh5, which move is White's best?", "Nxe5", "g4", "d3", "O-O", {"line": "e4 e5 Nf3 Nc6 Bc4 d6 Nc3 Bg4 h3 Bh5", "move": "Nxe5"}]
+],
+"b-friedliver": [
+ ["In the Fried Liver, where does Black's king end up after 6.Nxf7 Kxf7 7.Qf3+?", "On e6, in the middle of the board", "Safely castled", "On g8", "On e8"],
+ ["Why does 4.Ng5 not work against 3...Bc5 the same way?", "The knight on g5 can simply be taken by the queen", "Black castles first", "The bishop on c5 blocks g5", "It's illegal"],
+ ["In the main line 5...Na5, which White piece does the knight attack?", "The bishop on c4", "The queen", "The knight on g5", "The king"],
+ ["After 5...Na5 6.Bb5+ c6, what has Black given for fast development?", "A pawn", "A rook", "The queen", "Nothing"],
+ ["In the Traxler (4...Bc5), how should White take on f7?", "With the bishop, Bxf7+", "With the knight, Nxf7", "With the queen", "White shouldn't take at all"],
+ ["After 7...Ke6, which White move adds pressure on the pinned d5 knight?", "8.Nc3", "8.Qxd5+", "8.h4", "8.Bb3"]
+],
+"b-englund": [
+ ["What is the Englund Gambit's idea?", "Give a pawn to drag White into tricky positions", "Win a pawn at once", "Reach a quiet endgame", "Castle on move three"],
+ ["Which Black reply to 1.d4 does the video prefer to the Englund?", "The Budapest (1...Nf6 2.c4 e5)", "1...f6", "1...h5", "1...Na6"],
+ ["After 6.Bc3? Bb4!, what does Black's bishop do?", "Pins White's bishop", "Attacks the king directly", "Traps White's queen", "Gives check"],
+ ["After 6.Bc3? Bb4 7.Qd2 Bxc3 8.Qxc3??, what is Black's move?", "Qc1#, checkmate", "Qxa1, winning a rook", "Nb4", "Qxc3"],
+ ["Before 'winning a tempo' on the queen, what should you check?", "Every check and pin the opponent has", "Only your own threats", "Nothing", "How many pawns you have"],
+ ["After 1.d4 e5 2.dxe5 Nc6 3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2 Qxb2, which is White's best move?", "Nc3", "Bc3", "Qc1", "e3", {"line": "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2", "move": "Nc3"}]
+],
+"b-laskertrap": [
+ ["Which move order starts the Albin Countergambit?", "1.d4 d5 2.c4 e5", "1.e4 e5 2.f4", "1.d4 Nf6 2.c4 e5", "1.c4 e5"],
+ ["What does the d4 pawn take away from White after 3.dxe5 d4?", "The c3 square for White's knight", "White's right to castle", "The e-file", "Nothing"],
+ ["Why does Black promote to a knight, not a queen, on g1?", "The knight comes with check; a queen would allow Qxd8+ first", "Queens can't promote on g1", "A knight is worth more", "To avoid stalemate"],
+ ["After 8.Rxg1, which Black move wins White's queen?", "8...Bg4+", "8...Qh4", "8...Nc6", "8...Bxb4"],
+ ["What is the Lasker Trap a famous example of?", "Under-promotion", "Castling queenside", "En passant", "A stalemate trick"],
+ ["Even after White's best 6.fxe3, how does Black win the pawn back?", "...Qh4+ and ...Qe4, hitting rook and loose pawns", "...Bxd2+", "...f5", "Black can't"]
+],
+"b-kp": [
+ ["In king and pawn endings, the king should usually stand…", "In front of its pawn", "Behind its pawn", "Next to its pawn", "Far away from the pawn"],
+ ["If the defending king stays in front of the pawn and keeps the opposition, the result is usually…", "A draw", "A win for the pawn side", "A loss for the defender", "Stalemate on move one"],
+ ["What is zugzwang?", "Having to move when every move makes things worse", "A kind of check", "A pawn promotion", "Castling queenside"],
+ ["Why does pushing the pawn too early often throw away the win?", "The king is no longer in front to clear the way", "Pawns can't move twice", "It is illegal", "It gives check"],
+ ["What helps decide endings with more pawns too?", "The opposition", "Under-promotion", "Castling", "En passant"]
+],
+"end-opposition": [
+ ["Kings face each other with one square between them. The side to move…", "Must give way", "Wins at once", "Can capture the other king", "Must push a pawn"],
+ ["With K+P vs K, how does the defender usually draw?", "By keeping the king in front of the pawn", "By attacking the pawn from behind", "By running to the corner far away", "By stalemate on move one"],
+ ["For a pawn on e4, which squares are the key squares?", "d6, e6 and f6", "d3, e3 and f3", "e5 only", "a8 and h8"],
+ ["Why is it good if your king is far in front of the pawn?", "The pawn gives you a spare waiting move to regain the opposition", "The pawn can't be captured", "It avoids the 50-move rule", "It's always stalemate"],
+ ["With which pawn are stalemate tricks a special danger, besides the rook pawn?", "The knight pawn", "The king pawn", "The queen pawn", "The bishop pawn"]
+],
+"b-square": [
+ ["The pawn moves one step forward. What happens to its square?", "It gets smaller", "It gets bigger", "It stays the same", "It moves sideways"],
+ ["What is a passed pawn?", "A pawn with no enemy pawns in front or on the neighbouring files", "A pawn that has moved twice", "A pawn that has been captured", "Any pawn on the 7th rank"],
+ ["The defending king is one step outside the square and it's the pawn side's move. The result?", "The pawn promotes", "The king catches it", "Stalemate", "The pawn is lost"],
+ ["Why is the rule of the square useful?", "It answers a pawn race in seconds without counting every move", "It tells you when to castle", "It shows where the queen goes", "It only works for knights"],
+ ["Which line forms one side of the square?", "The diagonal from the pawn to the promotion rank", "The pawn's own rank", "The long diagonal a1-h8", "The edge of the board"]
+],
+"b-kpbasics": [
+ ["What is shouldering?", "Using your king to block the enemy king's path", "Pushing two pawns side by side", "Castling with the king in front", "Taking a pawn en passant"],
+ ["When kings face each other, how can the attacker get past?", "By outflanking: stepping round the side", "By moving backwards twice", "By pushing the pawn", "By offering a draw"],
+ ["Distant opposition means the kings are on the same file with…", "Three (or five) squares between them", "No squares between them", "One square between them", "Two squares between them"],
+ ["King + rook pawn vs king is usually…", "A draw", "An easy win", "A win only for White", "A loss for the pawn side"],
+ ["Before trading into a pawn ending, what should you check?", "Whether the opponent has a pawn break", "Whether you can castle", "How many pieces you have", "The 50-move counter only"],
+ ["Where should the attacking king stand, compared with its pawn?", "In front of it, never beside or behind", "Behind it", "On the same rank", "In the corner"]
+]
+}

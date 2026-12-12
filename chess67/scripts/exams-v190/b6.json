@@ -1,0 +1,84 @@
+{
+"s-kingside-def": [
+ ["Why do good wing attacks usually start with a closed or dominated centre?", "So the opponent has no strong central counterplay", "Because rooks can't use the centre", "To avoid castling", "It's the rules"],
+ ["What does opening central files give the defender?", "Targets near the enemy king, faster than their storm arrives", "A draw", "Nothing", "An extra pawn"],
+ ["Which Black pawn move started the incorrect attack in the example?", "...g5", "...a5", "...c5", "...e5"],
+ ["What should you count to judge a kingside attack?", "Attackers against defenders", "Pawns on the queenside", "Moves made", "Minutes left"],
+ ["After Black takes on d5 in the example, which White ideas follow?", "Nb5 and opening the c-file", "Castling queenside", "A queen trade", "Retreating every piece"]
+],
+"s-fortress": [
+ ["In the example, how many pawns up is Black?", "Two", "None", "Five", "One piece"],
+ ["After White's c5 sacrifice forces ...e5, where are all Black's pawns?", "On dark squares, the colour of Black's own bishop", "On light squares", "On the queenside", "On the 7th rank"],
+ ["Where does White's king stand in the blockade?", "e4", "a1", "h8", "c5"],
+ ["What does the defender do once the fortress stands?", "Shuffles the bishop along its diagonal", "Pushes pawns", "Trades bishops", "Attacks with the king"],
+ ["Which squares are controlled twice so Black's pawns can't advance?", "f5 and g4", "a1 and h8", "d4 and e5", "c3 and b2"]
+],
+"end-lucena": [
+ ["In the Lucena, where is the defending king?", "Cut off from the queening square", "In front of the pawn", "Next to the attacking rook", "In the opposite corner always"],
+ ["What does 'building a bridge' mean?", "Your rook blocks the checks so your king can leave", "Trading rooks", "Promoting to a rook", "Castling"],
+ ["If the defender stops checking, what do you do?", "Bring the rook back to build the bridge anyway", "Push the pawn at once", "Offer a draw", "Move the king back"],
+ ["Why does the defender want his rook on the long side?", "To check from a distance", "To protect his king", "To block the pawn", "It's the rule"],
+ ["Why learn the Lucena 'cold'?", "It's a gateway to all rook endgames", "It's an opening trap", "It wins every endgame", "It's a puzzle rush trick"]
+],
+"end-philidor": [
+ ["Before the pawn reaches it, which rank should the defending rook guard?", "Its own third rank", "Its own first rank", "The seventh rank", "The a-file"],
+ ["While the rook holds the third rank, what does the defender play?", "Waiting moves along that rank", "Pawn moves", "King walks", "Checks from the front"],
+ ["Why does the attacking king find no shelter after the pawn advances?", "The rook checks from behind, from the far side", "It's in stalemate", "The pawn blocks it", "It can't move"],
+ ["Why is the Philidor setup so important?", "It turns rook vs rook and pawn into a known draw", "It wins for the attacker", "It's an opening", "It's a stalemate trick"],
+ ["If the enemy king reaches your third rank first, what's the idea?", "Bring the rook back to the third rank and use the same method", "Resign", "Trade rooks", "Run the king to the corner"]
+],
+"s-rookactive": [
+ ["After the premature b7 and ...Rb8, why is it only a draw?", "The pawn falls and White's king is too far away", "White is mated", "Black promotes", "It's stalemate"],
+ ["Why are advanced passed pawns strong in rook endings?", "They tie down the enemy rook", "They can't be captured", "They move faster", "They give check"],
+ ["In the winning plan, what does White do with the b-pawn at the right moment?", "Sacrifices it to promote a kingside pawn", "Keeps it forever", "Pushes it to b8 at once", "Trades it for a rook"],
+ ["Which White pawn moves start activating the king in the example?", "g4 and h4", "a4 and b4", "c4 and d4", "e4 and f4"],
+ ["What matters more than material in rook endgames, as a rule?", "Activity of king and rook", "Who moves first", "The number of pawns on the a-file", "The colour of the squares"]
+],
+"s-tarrasch": [
+ ["Behind your own passed pawn, what does the rook do?", "Supports it more and more as it advances", "Blocks it", "Defends your king", "Nothing"],
+ ["Behind the enemy passed pawn, what does the rook do?", "Keeps attacking it and stops it promoting", "Supports it", "Gives checks", "Trades itself"],
+ ["Why was Rd4 better than Rd1 in Alekhine-Capablanca?", "It's active: it cuts off the enemy king and lets yours advance", "It defends the back rank", "It gives check", "It traps the queen"],
+ ["What is a rook 'stuck on the 6th floor'?", "A passive rook in front of a pawn", "A rook on the 7th rank", "A rook behind a pawn", "A rook trapped by a knight"],
+ ["How do many won rook endgames get thrown away?", "By forgetting the Tarrasch rule", "By trading pawns when ahead in pieces", "By castling", "By promoting"]
+],
+"s-clearance": [
+ ["What does a clearance sacrifice empty?", "A square, file or diagonal for another piece", "The opponent's back rank", "Your king's shelter", "The centre"],
+ ["Which piece is sacrificed in a clearance?", "The one blocking a stronger piece's line or square", "The queen always", "The king", "A random pawn"],
+ ["In which positions did clearing a diagonal make the attack unstoppable?", "Opposite-coloured bishop middlegames", "Pawn endings", "Openings with no captures", "Knight endgames"],
+ ["Is the cleared line usually used by a weaker or a stronger piece?", "A stronger piece", "A weaker piece", "A pawn", "The king"],
+ ["What does the tempo (check or capture) prevent?", "The opponent reacting to the cleared line", "Your own king being mated", "Stalemate", "Nothing"],
+ ["Clearance is about which resource?", "Space on squares and lines your pieces need", "Material only", "The clock", "Castling rights"]
+],
+"s-interference": [
+ ["Which kinds of defence can interference cut?", "Defence along a line by a rook, bishop or queen", "A knight's defence", "A pawn's defence only", "The king's defence only"],
+ ["What is a typical interference target?", "A rook defending the back rank", "A knight on the rim", "A pawn on a2", "The king in the corner"],
+ ["The interfering piece isn't taken. What happens?", "The line stays blocked", "It's lost anyway", "The game is drawn", "Nothing"],
+ ["Two rooks protect each other on a rank. How can interference help?", "A piece lands between them and cuts the connection", "By trading queens", "By castling", "It can't"],
+ ["Interference mostly targets…", "Connections between a defender and what it protects", "Pawn chains", "The clock", "Castled kings only"],
+ ["A bishop guards a promotion square along a diagonal. What can interference do?", "Block the diagonal so the pawn queens", "Nothing", "Trap the king", "Win the bishop by force"]
+],
+"s-xray": [
+ ["A queen stands behind its own rook on an open file. In an exchange on that file, what does the queen add?", "An extra attacker", "Nothing", "A defender for the opponent", "A check"],
+ ["What happens in an X-ray attack when the middle piece moves?", "Your long-range piece hits what's behind it", "Nothing changes", "Your piece is pinned", "The game ends"],
+ ["Can a knight X-ray?", "No, it doesn't act along lines", "Yes", "Only on the rim", "Only diagonally"],
+ ["Where do X-rays add pressure without a direct attack?", "On open files and long diagonals", "Only in the corners", "Only on the 1st rank", "Nowhere"],
+ ["An X-ray defence means…", "A rook still defends a square through an enemy piece after exchanges", "The king defends a pawn", "A pawn defends a knight", "Nothing"],
+ ["Why can missing an X-ray lose material?", "You count one attacker or defender too few", "X-rays are illegal", "It gives stalemate", "It doesn't"]
+],
+"s-desperado": [
+ ["Both sides have pieces hanging at the same time. What should you ask?", "Which of my pieces is lost anyway, and what is the most it can grab?", "Should I resign?", "Can I castle?", "Which pawn to push?"],
+ ["A desperado capture with check is strong because…", "The opponent must answer the check before taking it", "Checks can't be answered", "It's checkmate", "It forces a draw"],
+ ["What's a desperado's goal?", "Sell itself as dearly as possible", "Escape to safety", "Defend the king", "Promote"],
+ ["Your piece is attacked and can't be saved. What should you look for first?", "Something it can capture on its way out", "A safe retreat", "A draw offer", "A pawn push"],
+ ["Why can a planned trade go wrong?", "The opponent's attacked piece takes something first", "Trades are illegal", "The clock runs out", "Pieces can't be traded"],
+ ["Which tactic often goes with a desperado?", "An in-between move", "Castling", "En passant", "The fortress"]
+],
+"s-windmill": [
+ ["Which piece usually captures every other move in a windmill?", "The rook on the 7th rank", "The king", "A pawn", "The knight on the rim"],
+ ["Between how many squares can the king shuffle in the classic windmill?", "Two", "None", "Four", "Eight"],
+ ["What must you check before starting a windmill?", "That the opponent can't block the check or escape the cycle", "Your opening name", "The clock only", "Whether you can castle"],
+ ["Which player suffered the famous windmill in 1925?", "Emanuel Lasker", "Bobby Fischer", "Magnus Carlsen", "Anatoly Karpov"],
+ ["Which kind of check powers a windmill?", "A discovered check", "A double check only", "A pawn check", "A king check"],
+ ["Besides Torre, which world champion is mentioned using windmill ideas?", "Fischer", "Botvinnik", "Tal", "Anand"]
+]
+}

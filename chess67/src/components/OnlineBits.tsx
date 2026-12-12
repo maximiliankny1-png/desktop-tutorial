@@ -5,6 +5,7 @@ import { getProfile, ratingLabel, useAccount, type Profile } from "../lib/accoun
 import { addFriend, blockUser, challenge, removeFriend, reportPlayer, requestMessage, respondFriend, TIME_CONTROLS, unblockUser } from "../lib/social.ts";
 import { toast } from "../lib/toast.ts";
 import { currentLanguage, t } from "../lib/i18n.ts";
+import { DevKingAvatar, PlusBadge } from "./Plus.tsx";
 
 /** built-in avatars (no photo uploads, so nothing to moderate): a chess piece on a coloured circle, "N-y" */
 export const AVATAR_PIECES = ["K", "Q", "R", "B", "N", "P"] as const;
@@ -13,6 +14,7 @@ export const AVATARS = AVATAR_PIECES.flatMap((p) => Object.keys(AVATAR_COLORS).m
 
 export function PlayerAvatar(props: { id?: string | null; size?: number; deleted?: boolean }) {
   const size = props.size ?? 36;
+  if (props.id === "dev-king" && !props.deleted) return <DevKingAvatar size={size} />; // v1.9.0: developer accounts only (checked in the database)
   const [p, c] = (props.id && /^[KQRBNP]-[ygbrpk]$/.test(props.id) ? props.id : "N-y").split("-");
   if (props.deleted) return <span className="pl-avatar deleted" style={{ width: size, height: size }} aria-hidden />;
   // white pieces, except on yellow (black piece for contrast)
@@ -106,6 +108,7 @@ export function PlayerCard(props: { id?: string; username?: string; onClose: () 
               <h2 className="row" style={{ gap: 8, margin: 0 }}>
                 <span className="ellipsis">{p.username}</span>
                 <Flag code={p.country} size={16} />
+                <PlusBadge id={p.id} plus={(p as { is_plus?: boolean }).is_plus} size={18} />
               </h2>
               <span className="muted small">
                 {t("Member since {date}", { date: since })} · {t("{count, plural, one {# game} other {# games}}", { count: p.games })}

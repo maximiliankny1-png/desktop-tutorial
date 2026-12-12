@@ -17,12 +17,18 @@ import {
   LEVEL_LABEL,
   levelStats,
   nextLesson,
+  courseSkipped,
   type Course,
   type Lesson,
 } from "../lib/courses.ts";
 import { addXp, checkAchievements, XP } from "../lib/progress.ts";
 import { FocusButton, FocusLayout, MoveBar, useFocusLeaveOnUnmount, useFocusMode } from "../components/FocusLayout.tsx";
 import { t } from "../lib/i18n.ts";
+import { playStore } from "../lib/store.ts";
+import { useUnlocked } from "../lib/plus.ts";
+import { PlusCard } from "../components/Plus.tsx";
+import { AdSlot } from "../components/Ads.tsx";
+import { useIsMobile } from "../lib/mobile.ts";
 
 type Step = "video" | "summary" | "practice" | "exam";
 const STEPS: { id: Step; label: string }[] = [
@@ -36,6 +42,8 @@ export default function Courses({ lessonId }: { lessonId?: string }) {
   const [courses, setCourses] = useState<Course[] | null>(null);
   const [open, setOpen] = useState<string | null>(lessonId ?? null);
   const { progress, filter } = courseStore.use();
+  const skill = playStore.use().skill;
+  const mobile = useIsMobile();
 
   useEffect(() => {
     void loadCourses().then((c) => {
@@ -69,7 +77,7 @@ export default function Courses({ lessonId }: { lessonId?: string }) {
 
   const total = all.length;
   const passed = all.filter((x) => progress[x.l.id]?.passed).length;
-  const next = nextLesson(courses);
+  const next = nextLesson(courses, skill);
   const levels = filter === "All" ? LEVELS : [filter];
 
   return (
@@ -156,13 +164,18 @@ export default function Courses({ lessonId }: { lessonId?: string }) {
             <div className="course-grid">
               {list.map((c) => {
                 const done = c.lessons.filter((l) => progress[l.id]?.passed).length;
+                const skipped = courseSkipped(c.id, skill) && done < c.lessons.length;
                 return (
-                  <div key={c.id} className="course-card">
+                  <div key={c.id} className={`course-card${skipped ? " skipped" : ""}`} data-course={c.id} data-skipped={skipped ? "1" : undefined}>
                     <div className="row">
                       <h3 className="grow">{c.title}</h3>
-                      <span className={`pill ${done === c.lessons.length ? "win" : ""}`}>
-                        {done}/{c.lessons.length}
-                      </span>
+                      {skipped ? (
+                        <span className="pill skip-pill">{t("Skipped: at your level")}</span>
+                      ) : (
+                        <span className={`pill ${done === c.lessons.length ? "win" : ""}`}>
+                          {done}/{c.lessons.length}
+                        </span>
+                      )}
                     </div>
                     <div className="muted small" style={{ lineHeight: 1.45 }}>
                       {c.description}
@@ -175,7 +188,7 @@ export default function Courses({ lessonId }: { lessonId?: string }) {
                         const pr = progress[l.id];
                         return (
                           <button key={l.id} className="lesson-row" onClick={() => setOpen(l.id)}>
-                            <span className={`dotnum ${pr?.passed ? "done" : pr?.watched ? "started" : ""}`}>{pr?.passed ? "✓" : k + 1}</span>
+                            <span className={`dotnum ${pr?.passed ? "done" : skipped ? "skip" : pr?.watched ? "started" : ""}`}>{pr?.passed ? "✓" : skipped ? "–" : k + 1}</span>
                             <span className="grow">{l.title}</span>
                             <span className="faint small">{t("{minutes} min", { minutes: l.video.minutes })}</span>
                           </button>
@@ -189,6 +202,7 @@ export default function Courses({ lessonId }: { lessonId?: string }) {
           </section>
         );
       })}
+      {mobile && <AdSlot kind="banner" />}
     </div>
   );
 }
@@ -201,6 +215,8 @@ function LessonView({ course, lesson, onBack, onNext }: { course: Course; lesson
     return () => setMusicBlock("video", false);
   }, [step]);
   const pr = courseStore.use().progress[lesson.id] ?? {};
+  // v1.9.0 Plus: the video and its practice stay free; key points (our own summary) and the exam are Plus
+  const open = useUnlocked();
   const go = (s: Step) => {
     if (step === "video") markLesson(lesson.id, { watched: true });
     if (step === "summary") markLesson(lesson.id, { read: true });
@@ -250,7 +266,9 @@ function LessonView({ course, lesson, onBack, onNext }: { course: Course; lesson
         </div>
       )}
 
-      {step === "summary" && (
+      {step === "summary" && !open && <PlusCard reason="feature" title={t("Key points and exams are part of Plus")} />}
+      {step === "exam" && !open && <PlusCard reason="feature" title={t("Key points and exams are part of Plus")} />}
+      {step === "summary" && open && (
         <div className="card col" style={{ gap: 12 }}>
           <div className="key-idea">{lesson.keyIdea}</div>
           <ul className="summary-list">
@@ -274,7 +292,7 @@ function LessonView({ course, lesson, onBack, onNext }: { course: Course; lesson
         />
       )}
 
-      {step === "exam" && <Exam lesson={lesson} onNext={onNext} />}
+      {step === "exam" && open && <Exam lesson={lesson} onNext={onNext} />}
 
       {nextStep && (
         <div className="row" style={{ justifyContent: "flex-end", marginTop: 16 }}>
@@ -430,7 +448,7 @@ function Exam({ lesson, onNext }: { lesson: Lesson; onNext?: () => void }) {
 
   return (
     <div className="card col" style={{ gap: 16 }}>
-      <div className="muted">{t("Answer from what the video taught. You pass with 4 out of 5 (80%).")}</div>
+      <div className="muted">{t("Answer from what the video taught. You pass with {need} out of {count} (80%).", { need: Math.ceil(qs.length * 0.8), count: qs.length })}</div>
       {qs.map((q, i) => (
         <div key={i} className="col" style={{ gap: 6 }}>
           <div style={{ fontWeight: 700 }}>

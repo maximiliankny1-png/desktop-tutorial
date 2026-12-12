@@ -165,6 +165,7 @@ export function useLiveGame(id: string) {
   useEffect(() => {
     let alive = true;
     let ch: RealtimeChannel | null = null;
+    let bc: RealtimeChannel | null = null;
     const update = (p: Partial<LiveState>) => {
       Object.assign(s, p);
       if (alive) force();
@@ -196,7 +197,7 @@ export function useLiveGame(id: string) {
       const db = await supa();
       await load();
       ch = db
-        .channel(`game:${id}`)
+        .channel(`gamedb:${id}`)
         .on("postgres_changes", { event: "UPDATE", schema: "public", table: "games", filter: `id=eq.${id}` }, (p) => {
           const g = p.new as LiveGame;
           // ignore an older update arriving after a newer one (or before our own move is stored)
@@ -215,23 +216,31 @@ export function useLiveGame(id: string) {
           const r = p.new as { user_id: string; seen_at: string };
           if (r?.user_id) update({ seen: { ...s.seen, [r.user_id]: Date.parse(r.seen_at) } });
         })
-        // v1.8.4: the opponent's move straight from their client (~100 ms), long before the edge function, the
-        // database and postgres_changes deliver it. Checked for legality here; the server's copy confirms it.
+        .subscribe((status) => {
+          if (status === "SUBSCRIBED") void load(); // (re)connected: catch up on anything missed
+        });
+      // v1.9.0: the instant moves go over a PRIVATE channel `game:<id>` (Realtime Authorization: RLS on
+      // realtime.messages lets only this game's two players join and send). The opponent's move straight from their
+      // client (~60 ms), long before the edge function, the database and postgres_changes deliver it. Checked for
+      // legality here; the server's copy confirms it. The clock uses OUR receive time, never the sender's claim.
+      const { data: sess } = await db.auth.getSession();
+      if (sess.session) await db.realtime.setAuth(sess.session.access_token);
+      bc = db
+        .channel(`game:${id}`, { config: { private: true, broadcast: { self: false } } })
         .on("broadcast", { event: "mv" }, ({ payload }) => {
-          const m = payload as { ply: number; uci: string; at: number };
+          const m = payload as { ply: number; uci: string };
           const g = s.game;
           if (!g || g.status !== "active" || m.ply !== g.ply || typeof m.uci !== "string") return;
           const mine = myColor(g);
           if (!mine || g.fen.split(" ")[1] === mine) return; // only the opponent's move, on their turn
-          const next = applyLocalMove(g, m.uci, m.at, clocks(g, m.at));
+          const at = serverNow();
+          const next = applyLocalMove(g, m.uci, at, clocks(g, at));
           if (!next) return;
           pending.current = { ply: next.ply, at: Date.now() };
           update({ game: next });
         })
-        .subscribe((status) => {
-          if (status === "SUBSCRIBED") void load(); // (re)connected: catch up on anything missed
-        });
-      chRef.current = ch;
+        .subscribe();
+      chRef.current = bc;
     })();
     // the ping that proves you're connected (the server checks it before a disconnect win)
     const ping = async () => {
@@ -270,7 +279,10 @@ export function useLiveGame(id: string) {
       clearInterval(tick);
       setPlaying(null);
       setOnGamePage(null);
-      void supa().then((db) => ch && db.removeChannel(ch));
+      void supa().then((db) => {
+        if (ch) void db.removeChannel(ch);
+        if (bc) void db.removeChannel(bc);
+      });
     };
   }, [id]);
 
@@ -285,7 +297,7 @@ export function useLiveGame(id: string) {
       s.game = next;
       pending.current = { ply: next.ply, at: Date.now() };
       force();
-      void chRef.current?.send({ type: "broadcast", event: "mv", payload: { ply: g.ply, uci, at: now } });
+      void chRef.current?.send({ type: "broadcast", event: "mv", payload: { ply: g.ply, uci } });
       const r = await callFn("make-move", { game: id, move: uci, ply: g.ply });
       if (r.error) {
         // rejected (or no answer): the server's copy wins

@@ -1,0 +1,110 @@
+{
+"i-italian": [
+ ["What is the main idea of c3 in the Italian?", "Prepare d4 and build a big centre", "Stop ...Nb4 forever", "Free the rook", "Prepare castling queenside"],
+ ["Against 2...Nf6 (Petrov), what does the video suggest for White?", "3.d4, striking the centre", "3.Nxe5 and Qe2", "3.Bb5", "3.h3"],
+ ["After 6.cxd4 Bb4+ 7.Bd2, what does White keep?", "Two strong centre pawns", "An extra piece", "The right to castle queenside only", "Nothing"],
+ ["Which name is the Italian with 3...Bc5 also known by?", "Giuoco Piano", "Two Knights Defence", "Ruy Lopez", "Scotch Game"],
+ ["Which three plans sum up the Italian for White?", "Castle, c3 + d4 for the centre, pressure on f7", "Queen raid, h4, g4", "Fianchetto both bishops", "Push a- and b-pawns"]
+],
+"i-ruy": [
+ ["After 3...a6 in the Ruy Lopez, where does the bishop usually go?", "a4, keeping it", "Takes on c6 at once, always", "Back to f1", "To e2"],
+ ["Why is the Ruy Lopez's Bb5 a strong move?", "It pressures the knight that defends e5", "It wins a pawn at once", "It gives check", "It prepares queenside castling"],
+ ["After h3 and ...Bxf3 Qxf3, how is White doing?", "Well: the queen is active", "Lost", "Down a piece", "Forced to trade queens"],
+ ["Which famous players have played the Ruy Lopez?", "Every world champion", "Only beginners", "Nobody since 1900", "Only engines"],
+ ["In the trap line ...Bxd1 Bxf7+ Ke7 Nxc6+!, what does Nxc6+ do?", "Forks the king and the queen", "Gives mate", "Loses a piece", "Castles"]
+],
+"i-scotch": [
+ ["After 4...Nxd4 5.Qxd4, why is Black's position uncomfortable?", "White's queen dominates the centre and Black's development lags", "Black is a piece down", "Black can't castle ever", "White is in check"],
+ ["After 5.Qxd4, does chasing the queen with ...c5 help Black?", "Not really, it leads nowhere", "Yes, it wins the queen", "Yes, it forces mate", "It's illegal"],
+ ["What is White's idea with 3.d4 in the Scotch?", "Open the centre at once", "Close the centre", "Prepare a fianchetto", "Prepare queenside castling"],
+ ["How strong were the players who chose 4...Nxd4 on average?", "About 1500", "About 2700", "About 2200", "Under 500"],
+ ["After 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nxd4 5.Qxd4 Nf6, which is White's best move?", "e5", "Bg5", "Nc3", "Qa4", {"line": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 Nf6", "move": "e5"}]
+],
+"i-london": [
+ ["Which first moves define the London System?", "1.d4 and Bf4", "1.e4 and Bc4", "1.c4 and g3", "1.Nf3 and b3"],
+ ["Why is the London easy to learn?", "You use the same solid setup against almost anything", "It wins by force", "Black can't play against it", "It needs no development"],
+ ["After ...Bxg3 hxg3, what does White get?", "An open h-file for the rook", "A lost position", "Doubled f-pawns", "An extra piece"],
+ ["What would Black's ...e5 do in the London if allowed freely?", "Equalise the game", "Lose a piece", "Give checkmate", "Nothing"],
+ ["Which White pieces aim at Black's kingside in the attack plan?", "Knight on e5, bishop on d3, queen towards h5", "Rooks on the a-file", "Knights on a3 and h3", "The king"]
+],
+"i-qg": [
+ ["After 2...dxc4 in the Queen's Gambit Accepted, how does White usually take the full centre?", "With e4", "With b3", "With h4", "With Qd3 at once"],
+ ["How does a4 help if Black holds the pawn with ...b5?", "It undermines the b5 pawn", "It wins the queen", "It castles", "It defends d4"],
+ ["What does Black risk by defending the extra pawn for too long?", "Falling behind in development", "Getting mated in one", "Losing on time", "Nothing at all"],
+ ["Which Black setup is called the Semi-Slav?", "...c6 together with ...e6", "...c5", "...Bb4", "...g6 and ...Bg7"],
+ ["What does the lesson advise about theory?", "Build a solid foundation, then add theory as your rating grows", "Memorise everything now", "Never learn any lines", "Only play gambits"]
+],
+"i-sicilian": [
+ ["The Smith-Morra Gambit starts with which White move after 1.e4 c5 2.d4 cxd4?", "3.c3", "3.Nf3", "3.f4", "3.b4"],
+ ["What is the Alapin?", "A sideline with 2.c3", "The main Open Sicilian", "A Black gambit", "A queen sacrifice"],
+ ["Why choose a Sicilian system that overlaps with your setup against the closed lines?", "You develop the same way against everything and learn less theory", "It forces White to resign", "It avoids castling", "It wins a pawn"],
+ ["Which Black moves define the Dragon setup?", "...g6 and ...Bg7 (with ...Nc6)", "...e5 and ...Be7", "...b6 and ...Bb7", "...f5 and ...Nf6"],
+ ["What does ...a6 mark in the Najdorf?", "The Najdorf's key move", "A blunder", "A gambit", "The Dragon"]
+],
+"i-carokann": [
+ ["What is a big strength of the Caro-Kann?", "The light-squared bishop gets out before ...e6", "It wins material by force", "It castles queenside fast", "It avoids all theory"],
+ ["Against an early c4 (Panov), which fianchetto does the video recommend?", "...b6 and ...Bb7", "...g6 and ...Bg7", "No fianchetto at all", "...h6 and ...g5"],
+ ["When should Black capture on c4 in the Panov?", "When it makes White's bishop move twice", "Never", "On move one", "Only after castling"],
+ ["Against a Blackmar-Diemer style f3 gambit, what does the lesson suggest?", "Give the pawn back by pushing and keep developing", "Grab every pawn", "Resign the centre", "Play ...Qa5 at once"],
+ ["In the Exchange variation, where can the light bishop go?", "f5 or g4", "Only c8", "a6 only", "It must stay home"]
+],
+"i-french": [
+ ["After 3.e5 c5, which Black pieces join the pressure on d4?", "...Nc6 and ...Qb6", "...Bb4 and ...Ba5", "...Rh8-h6", "...Kd7"],
+ ["Why not grab d4 too early in the Advance French?", "Tricks like Bd3 or Bb5+ can win Black's queen", "It's illegal", "It loses on time", "It gives stalemate"],
+ ["If White captures on c5 (dxc5), how does Black recapture?", "With the bishop", "With the king", "With a pawn on b6", "Black can't"],
+ ["What price does Black pay for the French's solid structure?", "A blocked light-squared bishop", "A weak king forever", "A missing knight", "No castling"],
+ ["Which useful developing move helps before taking on d4?", "...Bd7", "...Ke7", "...h5", "...Ra7"]
+],
+"i-kid": [
+ ["What does d3 (...d6) do in the King's Indian setup?", "Holds back the opponent's e-pawn", "Wins a pawn", "Starts a queenside attack", "Prepares queenside castling"],
+ ["Which pawn advances in the kingside-attack plan after the knight retreats?", "The f-pawn", "The a-pawn", "The h-pawn only", "The b-pawn"],
+ ["As Black against 1.e4, why play ...d6 before ...Nf6?", "...Nf6 first allows the Alekhine instead", "...Nf6 is illegal", "...d6 wins a pawn", "It avoids castling"],
+ ["Where can White's other bishop go in this setup?", "To g5, or b2 via b3", "To h7", "Nowhere, it stays home", "To a8"],
+ ["Besides the kingside attack, which other plan is reasonable?", "Expanding on the queenside", "Trading queens on move 5", "Walking the king to the centre", "Pushing the h-pawn to h6 alone"]
+],
+"i-slav": [
+ ["Which structure is the Slav the 1.d4 version of?", "The Caro-Kann", "The Sicilian", "The French", "The King's Indian"],
+ ["What is the Chebanenko Slav?", "...a6 and ...b5", "...g6", "...e6 triangle", "...dxc4 on move 2"],
+ ["What does the Schlechter Slav add?", "...g6", "...b6", "...h5", "...f5"],
+ ["In the Semi-Slav plan, where does Black's queen bishop go?", "b7, after ...b6", "f5 at once", "g4", "It stays on c8 all game"],
+ ["When should you recapture on d5 with the e-pawn?", "When it opens your light-squared bishop", "Never", "Only in the endgame", "Only after ...h6"]
+],
+"i-timetrouble": [
+ ["Why be at the board on time with your first moves ready?", "Clock time is worth more than extra preparation", "It's the only rule", "To scare the opponent", "Late players win more"],
+ ["Several moves look about equally good. What should you do?", "Just pick one", "Calculate all of them to the end", "Offer a draw", "Wait for inspiration"],
+ ["Which kind of move should you play fairly quickly?", "Obvious, natural moves like developing the last piece", "Sharp sacrifices", "The first move after preparation", "Endgame breakthroughs"],
+ ["What should you do during your opponent's move?", "Guess their reply and prepare yours", "Walk around without thinking", "Look at other games only", "Write down random moves"],
+ ["When it's your move, what helps most?", "Staying focused on the position", "Checking your phone", "Talking to your opponent", "Counting pieces only"],
+ ["What does tracking your time per move show you?", "Which area costs you too much time, so you can fix it", "Your opponent's rating", "The opening name", "Nothing useful"]
+],
+"i-speed": [
+ ["You're winning on time and material. What should you avoid?", "Trading into a lost ending just to flag", "Protecting your pawns", "Keeping threats", "Playing good moves"],
+ ["Playing too slowly often means…", "You don't know your openings' plans yet", "You play too many checks", "Your clock is broken", "You're too strong"],
+ ["In a 3-minute game, about how far behind on the clock is too far?", "About a minute", "Ten seconds", "Two and a half minutes", "Never a problem"],
+ ["Low on time with a big advantage, what should you do?", "Give checks, cut the king off and premove simple sequences", "Start long calculations", "Offer a draw", "Sacrifice pieces"],
+ ["How can you train fast instincts?", "Bullet games or 30-second puzzles", "Only long classical games", "Reading opening books", "Not at all"],
+ ["How many times per game should you think for a long time?", "Only a few times", "Every move", "Never", "Exactly once per piece"]
+],
+"i-blitz": [
+ ["Why make your opponent 'find the mate'?", "They might not find it with little time", "It's the rules", "It wastes your time", "It forces a draw"],
+ ["Why does Nakamura choose sidelines like 1.b3?", "To get opponents out of their preparation", "Because main lines lose", "To lose faster", "They're the only legal moves"],
+ ["What does 'be a troublemaker' mean in blitz?", "Keep the position complex and make threats", "Trade everything", "Resign early", "Play only defensive moves"],
+ ["Up material or short of time, what helps?", "Trading pieces into a simple position", "Keeping every piece", "Sacrificing the queen", "Pushing rook pawns"],
+ ["You notice you're talking to your mouse. What should you do?", "Stop and take a break", "Play ten more games", "Increase the time control to bullet", "Resign every game"],
+ ["When is a premove safe?", "Only when you're sure the opponent's reply can't punish it", "Always", "Never in blitz", "Only in the opening"]
+],
+"i-outside": [
+ ["Does an outside passed pawn need to be far advanced to be strong?", "No, it's strong even if it isn't advanced", "Yes, it must be on the 7th", "Only if it's protected", "Only on the a-file"],
+ ["While the enemy king chases the outside pawn, what does your king do?", "Walks into the centre and eats the other pawns", "Stays home", "Runs to the same side", "Hides in the corner"],
+ ["Why can the outside pawn win even if the opponent is a tempo ahead?", "Their king ends up too far away", "Pawns move twice", "It always queens with check", "It can't be captured"],
+ ["How can you create an outside passer?", "With a pawn sacrifice, calculated concretely", "By castling", "By trading queens", "By waiting"],
+ ["Where is an outside passed pawn usually found?", "Far from the other pawns, often on the edge", "In the centre next to other pawns", "Behind its king", "On its starting square"]
+],
+"i-triangulation": [
+ ["What does triangulation 'lose' on purpose?", "A tempo", "A pawn", "The opposition forever", "A piece"],
+ ["What must the opponent do once they're to move in the critical position?", "Give way, so your king reaches the key square", "Promote a pawn", "Castle", "Nothing, it's a draw"],
+ ["What usually restricts the defending king so it can't copy the triangle?", "Pawns", "The 50-move rule", "Its own queen", "The board edge only"],
+ ["In which endings is triangulation useful?", "Pawn endings where you need to pass the move", "Only queen endings", "Only in the opening", "Only with knights"],
+ ["Which key square did the king reach in the lesson's example?", "g6", "a1", "d4", "h8"]
+]
+}

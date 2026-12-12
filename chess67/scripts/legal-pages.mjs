@@ -2,7 +2,7 @@
 // English only, as the v1.8 prompt allows). Run after editing: node scripts/legal-pages.mjs
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const UPDATED = "7 December 2026";
+const UPDATED = "12 December 2026";
 const PROVIDER = {
   name: "Maximilian Kny",
   address: ["ul. San Stefano 22A", "1504 Sofia", "Bulgaria"],
@@ -63,7 +63,8 @@ const privacy = page(
 <li>Without an account, Chess 67 keeps everything on your device. Nothing about you is sent to us.</li>
 <li>With an account we store your email, username, games and progress, so you can play friends and use your progress on every device.</li>
 <li>The data is stored with Supabase, in the EU.</li>
-<li>No ads. We never sell or share your data, and there is no tracking or analytics.</li>
+<li>No third-party ads, no tracking, no analytics. We never sell your data.</li>
+<li>Chess 67 Plus (optional, paid) is sold by Paddle (website, desktop) or Google Play (Android). They handle the payment; we never see your card.</li>
 <li>You can delete your account at any time, in the app.</li>
 </ul>
 
@@ -83,18 +84,22 @@ ${providerBlock}
 <li><b>When you were last online.</b> So your friends can see you're online. People you blocked, and people who blocked you, never see it.</li>
 <li><b>Your progress.</b> Lessons, puzzle rating and history, openings trainer, achievements, games against Sev and settings, so they follow you to your other devices.</li>
 <li><b>Reports.</b> If you report a player, we keep your report (who, why, what you wrote) to look into it.</li>
+<li><b>Chess 67 Plus.</b> If you buy Plus or redeem a code: which plan you have, where it came from (Paddle, Google Play or a code), its status and end date, and the Paddle customer or Google Play order reference we need to match payments, renewals, cancellations and refunds to your account. Not your card details.</li>
 <li><b>Sign-in attempts.</b> Your IP address and the name you tried to sign in with, for 10 minutes, to stop people guessing passwords.</li>
 </ul>
 <p>Legal bases: providing the account and the features you asked for (Art. 6(1)(b) GDPR); keeping the service safe and fair, i.e. sign-in limits and reports (our legitimate interest, Art. 6(1)(f) GDPR).</p>
 
 <h2>Where it is stored</h2>
 <p>Account data is stored by <b>Supabase</b> (Supabase Inc.), our hosting provider, on servers in the <b>European Union</b> (Ireland). Supabase processes the data only on our behalf, under a data processing agreement. Emails (account confirmation, password reset) are sent through Supabase. The website itself is delivered by <b>Cloudflare Pages</b>, which handles your IP address to show you the page. Lesson videos are embedded from YouTube and load only when you open a lesson; if you link a chess.com account, the app reads that account's public data from chess.com.</p>
+<p><b>Payments for Chess 67 Plus.</b> On the website and in the desktop apps, Plus is sold by <b>Paddle</b> (Paddle.com Market Ltd, London, UK), our reseller and merchant of record: you buy from Paddle, which takes the payment, charges VAT and sends receipts, under its own privacy policy (<a href="https://www.paddle.com/legal/privacy" rel="noreferrer">paddle.com/legal/privacy</a>). In the Android app, Plus is sold through <b>Google Play</b> (Google Ireland Ltd), under Google's privacy policy. Each tells us only what we need to give you Plus: that a subscription exists, its plan, status and renewal date, and a reference number. Legal basis: providing what you bought (Art. 6(1)(b) GDPR) and keeping tax and accounting records (Art. 6(1)(c) GDPR).</p>
+<p><b>Play on Lichess.</b> If you connect a Lichess account, the app talks to lichess.org directly with a key Lichess gives you. That key stays on your device (in the system keychain or encrypted storage in the apps, in the browser's storage on the website) and is never sent to us. Disconnect removes it and cancels it at Lichess. Lichess's own privacy policy applies to your Lichess account.</p>
 
 <h2>How long we keep it</h2>
 <ul>
 <li>Your account data: until you delete your account.</li>
 <li>Sign-in attempts: 10 minutes.</li>
 <li>Reports: until they're dealt with, at most 12 months.</li>
+<li>Plus subscription records: while your account exists, and invoices and payment references for as long as tax law requires (in Bulgaria up to 10 years); Paddle and Google keep their own records.</li>
 <li>After you delete your account, finished online games stay for your opponents, but without your name or picture: you're shown as "deleted player". Backups at Supabase are overwritten within 7 days.</li>
 </ul>
 
@@ -123,17 +128,30 @@ const terms = page(
 <h2>Who can have an account</h2>
 <p>You must be at least 14. If you're under 14, you need a parent's or guardian's permission. One account per person.</p>
 
+<h2 id="plus">Chess 67 Plus (paid subscription)</h2>
+<p>Chess 67 stays free to use. <b>Chess 67 Plus</b> is an optional subscription that adds unlimited puzzles and Game Reviews, Coach Ellis's full explanations, puzzles from your own mistakes, lesson key points and exams, openings training on every line, stats and progress charts, and no ads. Lesson videos, their practice puzzles, Sev, friends and online play, the openings explorer and the daily puzzle stay free.</p>
+<ul>
+<li><b>Price:</b> USD 2.99 a month or USD 19.99 a year (or the equivalent shown in your currency), including VAT where it applies. The price is shown before you pay.</li>
+<li><b>Who sells it:</b> on the website and in the desktop apps, our reseller <b>Paddle</b> (Paddle.com Market Ltd) is the merchant of record and Paddle's <a href="https://www.paddle.com/legal/checkout-buyer-terms" rel="noreferrer">buyer terms</a> also apply; in the Android app, Plus is bought through <b>Google Play</b> under Google Play's terms.</li>
+<li><b>Renewal:</b> Plus renews automatically at the end of each month or year at the then-current price until you cancel. We'll tell you in advance before any price change applies to you.</li>
+<li><b>Cancelling:</b> at any time, in the app (Plus &gt; Manage subscription) or in Google Play. You keep Plus until the end of the period you've paid for; there's no refund for the rest of a started period, except where the law gives you one.</li>
+<li><b>Your 14-day right of withdrawal (EU/UK):</b> as a consumer you may withdraw from the purchase within 14 days without giving a reason. Because Plus is digital content that starts straight away, at checkout we ask you to agree that it starts immediately and to confirm that you then lose this right; if you don't, Plus can't start before the 14 days are over. To withdraw, contact Paddle (via the receipt email) or Google Play, or write to us.</li>
+<li><b>Refunds and chargebacks:</b> if a payment is refunded or charged back, Plus ends at once.</li>
+<li><b>Codes:</b> promo codes give Plus for the stated time (or for good). They can't be exchanged for money and can be used once per account.</li>
+<li><b>Plus belongs to your Chess 67 account</b> and works on every device where you sign in. You need a free account to buy it.</li>
+</ul>
+
 <h2>Be respectful</h2>
 <p>Many players are kids. No insults, harassment or hateful behaviour, and no offensive usernames. Use Block and Report if someone bothers you.</p>
 
 <h2>No cheating</h2>
-<p>In live games, play on your own: no chess engines, bots, other apps or help from other people. The app turns its own engine, hints and explorer off during live games; using another one is cheating too.</p>
+<p>In live games, play on your own: no chess engines, bots, other apps or help from other people. The app turns its own engine, hints and explorer off during live games; using another one is cheating too. The same applies to games on Lichess played from Chess 67, where Lichess's own terms and fair-play rules also apply.</p>
 
 <h2>Accounts can be closed</h2>
 <p>We may close or limit accounts that break these rules, for example for cheating, abuse or an offensive name.</p>
 
 <h2>The service</h2>
-<p>Chess 67 is free and offered as it is. We do our best to keep it running and your data safe, but we can't promise it will always be available or free of errors, and we may change or stop features. Nothing in these terms limits rights you have by law as a consumer.</p>
+<p>Chess 67 is offered as it is. We do our best to keep it running and your data safe, but we can't promise it will always be available or free of errors, and we may change or stop features. Nothing in these terms limits rights you have by law as a consumer.</p>
 
 <h2>Your data</h2>
 <p>How we handle your data is explained in the <a href="/privacy/">privacy policy</a>.</p>
@@ -147,7 +165,7 @@ const legal = page(
   `<h1><span>Legal notice</span></h1>
 <p class="muted">Provider information under Art. 5 of the EU e-Commerce Directive (2000/31/EC) and the Bulgarian Electronic Commerce Act.</p>
 ${providerBlock}
-<p>Chess 67 (the website chess-67.pages.dev and the Chess 67 apps) is a free, non-commercial project with no ads.</p>
+<p>Chess 67 (the website chess-67.pages.dev and the Chess 67 apps) is free to use, with an optional paid subscription (Chess 67 Plus, sold through Paddle and Google Play).</p>
 <p>Responsible for the content: ${PROVIDER.name}, address as above.</p>
 <p>Questions, data requests and reports: <a href="mailto:${PROVIDER.email}">${PROVIDER.email}</a>.</p>
 <p class="muted">These pages are in English only.</p>`,

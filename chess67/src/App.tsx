@@ -19,6 +19,11 @@ import More from "./pages/More.tsx";
 import Online from "./pages/Online.tsx";
 import Friends from "./pages/Friends.tsx";
 import Account from "./pages/Account.tsx";
+import PlusPage from "./pages/Plus.tsx";
+import LichessPage from "./pages/Lichess.tsx";
+import { lichessPlaying, subscribeLichess } from "./lib/lichess.ts";
+import { PlusEntry } from "./components/Plus.tsx";
+import { AdPopup } from "./components/Ads.tsx";
 import { PlayerAvatar } from "./components/OnlineBits.tsx";
 import { Modal } from "./components/common.tsx";
 import { resendConfirmation, useAccount } from "./lib/account.ts";
@@ -59,7 +64,8 @@ export function sectionOf(page: Page): Section {
   if (page === "analysis" || page === "library" || page === "import") return "review";
   if (page === "achievements" || page === "editor" || page === "coords" || page === "settings" || page === "more" || page === "account") return "more";
   if (page === "friends") return ONLINE ? "friends" : "play";
-  if (page === "online") return "play";
+  if (page === "online" || page === "lichess") return "play";
+  if (page === "plus") return "more";
   return page as Section;
 }
 export const isReviewOpen = (n: NavState) => n.page === "analysis" && !!(n.params?.gameId || n.params?.pgn || n.params?.review);
@@ -81,6 +87,7 @@ function sectionTabs(sec: Section, nav: NavState): { label: string; on: boolean;
     return [
       { label: t("Play Sev"), on: nav.page === "play", go: () => navigate("play") },
       { label: t("Online"), on: nav.page === "online", go: () => navigate("online") },
+      { label: t("Lichess"), on: nav.page === "lichess", go: () => navigate("lichess") },
     ];
   if (sec === "review")
     return [
@@ -90,7 +97,7 @@ function sectionTabs(sec: Section, nav: NavState): { label: string; on: boolean;
       { label: t("Import"), on: nav.page === "import", go: () => navigate("import") },
     ];
   // v1.7.4: the More page itself shows these as cards, so no tab bar there (the sub-pages keep it)
-  if (sec === "more" && nav.page === "more") return null;
+  if (sec === "more" && (nav.page === "more" || nav.page === "plus")) return null;
   if (sec === "more")
     return [
       { label: t("Achievements"), on: nav.page === "achievements", go: () => navigate("achievements") },
@@ -167,13 +174,13 @@ function NavPieces(props: { cls: string; active: Section; badge?: number }) {
 
 /** v1.8: during a live game the engine pages are locked (engine, eval, explorer, Sev's chat, Coach Ellis) */
 const LOCKED_DURING_LIVE: Page[] = ["analysis", "learn", "play", "editor"];
-function LiveLock(props: { gameId: string }) {
+function LiveLock(props: { gameId: string; lichess?: boolean }) {
   return (
     <div className="page">
       <div className="card col" style={{ gap: 12, maxWidth: 520 }}>
         <h2>{t("You're in a live game")}</h2>
         <span className="muted">{t("The engine, hints, the opening explorer and Sev are off until your online game is over.")}</span>
-        <button className="btn primary" onClick={() => navigate("online", { gameId: props.gameId })}>
+        <button className="btn primary" onClick={() => (props.lichess ? navigate("lichess") : navigate("online", { gameId: props.gameId }))}>
           {t("Back to your game")}
         </button>
       </div>
@@ -296,6 +303,8 @@ export default function App() {
   const nav = useNav();
   const soc = useSocial();
   const liveId = useSyncExternalStore(subscribeLive, activeLiveGame);
+  // v1.9.0: a Lichess game locks the same pages (fair play)
+  const lichessId = useSyncExternalStore(subscribeLichess, lichessPlaying);
   // lobby music: every page except Puzzles (and active games / lesson videos, which say so themselves)
   useEffect(() => setMusicPage(nav.page), [nav.page]);
   // chess.com rating (your rating vs Sev when linked): refreshed on every open and when the account or kind changes
@@ -396,6 +405,12 @@ export default function App() {
     case "account":
       content = <Account key={nav.params?.key ?? "acc"} mode={nav.params?.mode} />;
       break;
+    case "plus":
+      content = <PlusPage />;
+      break;
+    case "lichess":
+      content = <LichessPage key={nav.params?.gameId ?? "lobby"} gameId={nav.params?.gameId} />;
+      break;
     default:
       content = <Home />;
   }
@@ -404,6 +419,7 @@ export default function App() {
 
   // a live game is on: no engine, explorer or Sev until it's over (Game Review of an online game included)
   if (liveId && LOCKED_DURING_LIVE.includes(nav.page)) content = <LiveLock gameId={liveId} />;
+  else if (lichessId && (LOCKED_DURING_LIVE.includes(nav.page) || nav.page === "puzzles")) content = <LiveLock gameId={lichessId} lichess />;
   const sec = sectionOf(nav.page);
   const tabs = sectionTabs(sec, nav);
   const streak = activityStreak();
@@ -429,6 +445,7 @@ export default function App() {
           </button>
           {!mobile && tabRow}
           <div className="top-r">
+            <PlusEntry />
             {topChip && !mobile ? (
               <span className="chip tnum">{topChip}</span>
             ) : (
@@ -461,6 +478,7 @@ export default function App() {
       <ChallengePopup />
       <InvitePrompt />
       <InstallHint />
+      <AdPopup page={nav.page} />
       {toast &&
         (toast.kind === "achievement" ? (
           <div key={toast.n} className="toast achievement" role="status">

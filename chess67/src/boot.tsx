@@ -136,9 +136,22 @@ if (ONLINE) {
     if (link) navigate("account");
   });
   openLink(location.href);
+  // v1.9.0 Plus: server flags + the player's Plus state; a desktop app's checkout link opens Paddle here
+  void import("./lib/plus.ts").then((m) => m.initPlus());
+  // v1.9.0 Play on Lichess: the stored connection, or Lichess's answer after "Connect Lichess"
+  void import("./lib/lichess.ts").then((m) => m.initLichess().then(() => { if (m.lichessState().token && location.search === "" && sessionStorage.getItem("c67-lichess-open")) { sessionStorage.removeItem("c67-lichess-open"); navigate("lichess"); } }));
+  if (location.search.includes("plus-checkout=1")) void import("./lib/payments.ts").then((m) => m.handleCheckoutLink(location.href));
+  if (location.search.includes("plus-done=1")) {
+    history.replaceState(null, "", "/");
+    navigate("plus");
+  }
   if (isAndroidApp)
     void import("@capacitor/app").then(({ App: CapApp }) => {
       void CapApp.addListener("appUrlOpen", ({ url }) => {
+        if (url.includes("/auth/callback/lichess")) {
+          void import("./lib/lichess.ts").then((m) => m.handleLichessRedirect(url)).then(() => navigate("lichess"));
+          return;
+        }
         void initAccount().then(() => openLink(url, true));
       });
     });
@@ -154,6 +167,9 @@ if (ONLINE) {
   settings: () => settingsStore.get(),
   // v1.8.4 tests (scripts/test-v184.mjs)
   play: () => playStore.get(),
+  // v1.9.0 tests (scripts/test-v190.mjs)
+  plus: () => import("./lib/plus.ts").then((m) => ({ state: m.plusState(), usage: m.readUsage(), live: m.plusLive(), unlocked: m.unlocked() })),
+  courses: () => import("./lib/courses.ts").then((m) => m.courseStore.get()),
   setSettings: (p: Parameters<typeof settingsStore.set>[0]) => settingsStore.set(p),
   syncNow: () => import("./lib/sync.ts").then((m) => m.syncNow(true)),
   syncState: () => import("./lib/sync.ts").then((m) => m.syncDebug()),

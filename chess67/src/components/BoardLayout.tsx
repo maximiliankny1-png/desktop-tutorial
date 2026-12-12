@@ -30,6 +30,8 @@ export default function BoardLayout(props: {
   desktopUnder?: ReactNode;
   /** a dialog shown over the page (in every layout) */
   overlay?: ReactNode;
+  /** v1.9.0: full-width content below the board page, scrolled with the page (Game Review on one page) */
+  after?: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState(560);
@@ -107,6 +109,7 @@ export default function BoardLayout(props: {
         {props.bottom}
         {props.underBoard}
         <div className={`side-panel mobile ${props.panelClass ?? ""}`}>{props.panel}</div>
+        {props.after && <div className="board-after">{props.after}</div>}
         {props.overlay}
       </div>
     );
@@ -115,7 +118,7 @@ export default function BoardLayout(props: {
   const narrow = (ref.current?.getBoundingClientRect().width ?? 1200) < 1000;
   const pw = narrow ? Math.min(panelWidth, 330) : panelWidth;
 
-  return (
+  const page = (
     <div className="board-page" ref={ref}>
       {props.aside && <aside className="board-aside">{props.aside}</aside>}
       <div className="col" style={{ gap: 8, width: size + (hasEval ? 34 : 0), flex: "none" }}>
@@ -136,5 +139,12 @@ export default function BoardLayout(props: {
       </div>
       {props.overlay}
     </div>
+  );
+  if (!props.after) return page;
+  return (
+    <>
+      {page}
+      <div className="board-after">{props.after}</div>
+    </>
   );
 }

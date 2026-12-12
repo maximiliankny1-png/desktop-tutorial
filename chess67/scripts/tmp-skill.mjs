@@ -1,0 +1,13 @@
+import { preview } from "vite";
+import { chromium } from "playwright-core";
+const server = await preview({ root: process.cwd(), build: { outDir: "dist" }, preview: { port: 4197, strictPort: true }, logLevel: "error" });
+const b = await chromium.launch({ channel: "chrome" });
+const p = await b.newPage({ viewport: { width: 360, height: 740 } });
+await p.goto("http://localhost:4197/");
+await p.waitForSelector('[data-testid="skill-card"]', { timeout: 20000 });
+const r = async () => p.evaluate(() => [...document.querySelectorAll(".rate b, [class*=rating] b")].map(e => e.textContent).join("|"));
+console.log("before", await r());
+await p.locator('.skill-btn[data-skill="100"]').click();
+await new Promise(r => setTimeout(r, 1500));
+console.log("after", await r(), await p.evaluate(() => JSON.stringify(window.__c67?.play?.())));
+await b.close(); server.httpServer.close();
