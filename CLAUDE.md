@@ -237,3 +237,7 @@ Seventeen skills from `emilkowalski/skill` (MIT, Markdown only: no scripts and n
 - **Motion:** `/animate`, `/choreograph`, `/animation-performance`, `/animation-vocabulary`, `/find-animation-opportunities`, `/improve-animations`, `/remove-animations`, `/review-animations` (manual only), `/animate-expo` (React Native).
 - **Other:** `/ask-sonner` (toasts), `/write-swift`.
 Use them for any website or web UI work. More website skills are coming from the user.
+
+## Zelex GMD (user's Geometry Dash YouTube channel, 12 Dec 2026)
+
+The user streams GD on Twitch with a friend (English + German) and wants Claude as content planner/editor/supervisor for the YouTube channel **Zelex GMD**. Full plan: `zelex-gmd/PLAN.md` (read it before any Zelex work). Key decisions: no raw VODs on the main channel; 12-25 min edited concept videos (Saturday 17:00 CET), 2-5 min achievement videos, 1 Short/day 18:00; each VOD gets split (challenge → main video, funny bits → Shorts/clip bank). Captions burned-in + .srt, word-timed, **speaker colours: Zelex yellow #FFD43B, friend cyan #4CD3FF**, German always translated to English. Ask for OBS separate audio tracks (mic / Discord / game) for reliable speaker colours. References: Zoink, Doggie, TCD (studied from upload lists; YouTube downloads are bot-blocked in the cloud). Shorts layout from the "Stream VOD → Shorts" section above. No auto-posting.
