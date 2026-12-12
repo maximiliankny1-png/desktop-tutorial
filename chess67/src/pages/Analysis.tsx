@@ -28,6 +28,11 @@ import { setTopChip } from "../lib/topbar.ts";
 import { SevFace } from "../components/Faces.tsx";
 import { MeAvatar } from "../App.tsx";
 import { CountUp } from "../components/art/index.tsx";
+import { PlusCard, PlusLock } from "../components/Plus.tsx";
+import { AdSlot } from "../components/Ads.tsx";
+import { canReview, countReview, useUnlocked } from "../lib/plus.ts";
+import { fixOrder } from "../lib/fixOrder.ts";
+import { ellisSpeech } from "../lib/coach.ts";
 
 type Tab = "moves" | "review" | "human" | "load";
 
@@ -85,6 +90,11 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
   const reviewSignal = useRef({ cancelled: false });
   const [userColor, setUserColor] = useState<"w" | "b" | undefined>(undefined);
   const practiceHooks = useRef<PracticeHooks>({ onMove: null, movable: null, hint: null });
+  /** v1.9.0 Plus: open = everything (PLUS_LIVE off, or Plus); else 2 full reviews a day + one-line notes */
+  const open = useUnlocked();
+  const [reviewLimit, setReviewLimit] = useState(false);
+  /** v1.9.0 "Fix your mistakes": the move being retried (k = review move index) */
+  const [fix, setFix] = useState<{ k: number; state: "try" | "right" | "shown" } | null>(null);
 
   // ------------------------------------------------------------ loading
   const resetTo = useCallback((tt: GameTree, opts: { id?: string | null; orient?: "white" | "black"; user?: "w" | "b" } = {}) => {
@@ -98,6 +108,8 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
     setUserColor(opts.user);
     setOrientation(opts.orient ?? "white");
     setPractice(false);
+    setFix(null);
+    setReviewLimit(false);
     bump();
   }, []);
 
@@ -108,6 +120,14 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
       toast(t("Nothing to review yet"));
       return;
     }
+    // v1.9.0: free players get 2 full reviews a day (a saved review opens again for free); asked before it starts
+    const limitKey = gameIdRef.current ?? "pgn:" + main.slice(1).map((n) => n.uci).join("").slice(0, 120);
+    if (!canReview(limitKey)) {
+      setReviewLimit(true);
+      return;
+    }
+    countReview(limitKey);
+    setReviewLimit(false);
     // v1.7.4: the website on phones uses the small built-in net without asking (the 99 MB engine is in Settings)
     reviewSignal.current.cancelled = true;
     const signal = { cancelled: false };
@@ -373,13 +393,100 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
   const avatarOf = (c: "w" | "b") =>
     userColor === c ? <MeAvatar size={30} /> : sevGame ? <SevFace mood="calm" /> : <span className="initial">{nameOf(c).slice(0, 1).toUpperCase()}</span>;
 
+  // ------------------------------------------------------------ v1.9.0 Fix your mistakes (one puzzle per move, worst first)
+  const fixList = useMemo(
+    () => (review ? fixOrder(review.moves, (k) => moverOf(k, startFen), userColor) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [review, startFen, userColor],
+  );
+  const fixMover = fix ? moverOf(fix.k, startFen) : "w";
+  const startFix = (k: number) => {
+    const before = treeRef.current.find(reviewIds[k]);
+    if (!before) return;
+    setFix({ k, state: "try" });
+    setOrientation(moverOf(k, startFen) === "w" ? "white" : "black");
+    setCur(before);
+  };
+  const fixShow = () => {
+    if (!fix || !review) return;
+    const before = treeRef.current.find(reviewIds[fix.k]);
+    if (before) showBetterLine(review.moves[fix.k], before);
+    setFix({ ...fix, state: "shown" });
+  };
+  const fixMove = (uci: string) => {
+    if (!fix || !review) return;
+    const rv = review.moves[fix.k];
+    const before = treeRef.current.find(reviewIds[fix.k]);
+    if (!before) return;
+    if (rv.bestUci && (uci === rv.bestUci || (uci.length === 4 && rv.bestUci.startsWith(uci) && rv.bestUci[4] === "q"))) {
+      const nx = treeRef.current.play(before, { from: rv.bestUci.slice(0, 2), to: rv.bestUci.slice(2, 4), promotion: rv.bestUci[4] });
+      if (nx) {
+        try {
+          soundForMove(new Chess(before.fen).move({ from: rv.bestUci.slice(0, 2), to: rv.bestUci.slice(2, 4), promotion: rv.bestUci[4] }));
+        } catch {
+          /* ignore */
+        }
+        setCur(nx);
+        bump();
+      }
+      setFix({ ...fix, state: "right" });
+      addXp("puzzle", XP.puzzle, true);
+      return;
+    }
+    // a wrong move: the engine's best line plays out on the board
+    fixShow();
+  };
+  const fixNext = () => {
+    if (!fix) return;
+    const i = fixList.indexOf(fix.k);
+    const nk = fixList[i + 1];
+    if (nk === undefined) {
+      setFix(null);
+      return;
+    }
+    startFix(nk);
+  };
+  const fixCard = fix && review && (() => {
+    const rv = review.moves[fix.k];
+    const i = fixList.indexOf(fix.k);
+    const sideName = fixMover === "w" ? t("White") : t("Black");
+    return (
+      <div className="card col fix-card" data-testid="fix-card" data-state={fix.state}>
+        <div className="row" style={{ gap: 8 }}>
+          <ClsIcon cls={rv.cls} size={22} title="" />
+          <b className="grow">{t("Fix your mistakes · {n} of {count}", { n: i + 1, count: fixList.length })}</b>
+          <button className="btn ghost small" onClick={() => setFix(null)}>
+            {t("Done")}
+          </button>
+        </div>
+        <span>
+          {fix.state === "try"
+            ? t("{side} to move. You played {move}. Find a better move.", { side: sideName, move: moveLabel(fix.k, startFen, rv.san) })
+            : fix.state === "right"
+              ? t("Right! {move} was the move.", { move: rv.bestSan ?? "" })
+              : t("The better move was {move}. Step through the line with the arrows.", { move: rv.bestSan ?? "" })}
+        </span>
+        <div className="row" style={{ gap: 8 }}>
+          {fix.state === "try" && (
+            <button className="btn" onClick={fixShow}>
+              {t("Show me")}
+            </button>
+          )}
+          <button className={`btn ${fix.state === "try" ? "ghost" : "y"}`} onClick={fixNext}>
+            {fixList.indexOf(fix.k) + 1 < fixList.length ? t("Next mistake") : t("Finish")}
+          </button>
+        </div>
+      </div>
+    );
+  })();
+
   const board = (
     <Board
       fen={cur.fen}
       orientation={orientation}
-      movable={practice ? practiceHooks.current.movable : "both"}
+      movable={practice ? practiceHooks.current.movable : fix?.state === "try" ? (fixMover === "w" ? "white" : "black") : "both"}
       lastMove={cur.uci ? [cur.uci.slice(0, 2), cur.uci.slice(2, 4)] : null}
-      onMove={(f, tt, p) => (practice ? practiceHooks.current.onMove?.(f, tt, p) : onMove(f, tt, p))}
+      onMove={(f, tt, p) => (practice ? practiceHooks.current.onMove?.(f, tt, p) : fix?.state === "try" ? fixMove(f + tt + (p ?? "")) : onMove(f, tt, p))}
       arrows={practice ? [] : arrows}
       badge={practice ? null : badge}
       highlights={practice && practiceHooks.current.hint ? [{ square: practiceHooks.current.hint, className: "hint" }] : undefined}
@@ -534,7 +641,9 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
       moveLabel={moveLabel(mainIdx - 1, startFen, curReview.san)}
       titleLabel={t("Coach Ellis")}
       clsLabel={t(CLS_INFO[curReview.cls].label)}
-      actions={showLine}
+      actions={open ? showLine : null}
+      brief={!open}
+      locked={<PlusLock line={t("Coach Ellis's full explanations are part of Plus.")} />}
     />
   ) : lineBase ? (
     <div className="feedback rv-feedback rv-line">
@@ -757,11 +866,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
       </div>
     </div>
   );
-  const graph3 = review && !practice && (
-    <div className="rv3-graph">
-      <EvalGraph review={review} currentIdx={Math.max(0, mainIdx)} onSelect={(i) => go(treeRef.current.find(reviewIds[i]))} />
-    </div>
-  );
+
   // phones: a small header above the board instead of the top bar
   const rvHead = mobile && review && !practice && (
     <div className="rv3-head">
@@ -774,6 +879,93 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
       </span>
     </div>
   );
+
+  // v1.9.0: Game Review is one page: no tabs; the summary, key moments and "Fix your mistakes" sit below the board
+  const tabNow: Tab = review ? "moves" : tab;
+  const scrollTop = () => document.querySelectorAll(".main").forEach((e) => e.scrollTo({ top: 0, behavior: "smooth" }));
+  const KEY_MOMENTS = ["brilliant", "great", "miss", "mistake", "blunder"];
+  const moments = review ? review.moves.map((m, k) => ({ m, k })).filter(({ m }) => KEY_MOMENTS.includes(m.cls)) : [];
+  const after =
+    review && !practice ? (
+      <div className="rv-page" data-testid="review-page">
+        <section className="rv-sec card col">
+          <h2>{t("Accuracy")}</h2>
+          {stats4}
+          {reviewSummary}
+        </section>
+        <section className="rv-sec card col" data-testid="key-moments">
+          <h2>{t("Key moments")}</h2>
+          {moments.length === 0 && <span className="muted">{t("A clean game: no big swings.")}</span>}
+          {moments.map(({ m, k }) => {
+            const sp = ellisSpeech(m);
+            return (
+              <button
+                key={k}
+                className="rv-km"
+                onClick={() => {
+                  setFix(null);
+                  jumpToMove(k);
+                  scrollTop();
+                }}
+              >
+                <ClsIcon cls={m.cls} size={24} title="" />
+                <span className="col grow" style={{ gap: 2, minWidth: 0 }}>
+                  <b className="tnum" dir="ltr">
+                    {moveLabel(k, startFen, m.san)} <span className="faint">· {t(CLS_INFO[m.cls].label)} · {nameOf(moverOf(k, startFen))}</span>
+                  </b>
+                  <span className="rv-km-note" dir="ltr" lang="en">
+                    {(open ? sp.lines : sp.lines.slice(0, 1)).join(" ")}
+                    {open && sp.better ? " " + sp.better : ""}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+          {!open && moments.length > 0 && <PlusLock line={t("Coach Ellis's full explanations are part of Plus.")} />}
+        </section>
+        <section className="rv-sec card col" data-testid="fix-section">
+          <h2>{t("Fix your mistakes")}</h2>
+          {!open ? (
+            <PlusLock line={t("Turn your mistakes into puzzles with Plus.")} />
+          ) : fixList.length === 0 ? (
+            <span className="muted">{t("Nothing to fix in this game. Well played!")}</span>
+          ) : (
+            <>
+              <span className="muted">{t("Each mistake becomes a puzzle: the position before the move, find a better one. They're saved in Puzzles > My mistakes.")}</span>
+              {fixList.map((k) => {
+                const m = review.moves[k];
+                return (
+                  <button
+                    key={k}
+                    className="rv-km"
+                    data-fix={k}
+                    onClick={() => {
+                      startFix(k);
+                      scrollTop();
+                    }}
+                  >
+                    <ClsIcon cls={m.cls} size={22} title="" />
+                    <span className="grow tnum" dir="ltr">
+                      {moveLabel(k, startFen, m.san)} <span className="faint">· {t(CLS_INFO[m.cls].label)}</span>
+                    </span>
+                    <span className="btn small">{t("Try it")}</span>
+                  </button>
+                );
+              })}
+            </>
+          )}
+        </section>
+        <div className="row rv-actions" style={{ gap: 8, flexWrap: "wrap" }}>
+          <button className="btn" onClick={() => { setPractice(true); scrollTop(); }}>
+            <Icon.target /> {t("Practice your mistakes")}
+          </button>
+          <button className="btn" onClick={() => void startReview()}>
+            <Icon.refresh /> {t("Re-run review")}
+          </button>
+        </div>
+        {mobile && <AdSlot kind="banner" />}
+      </div>
+    ) : null;
 
   const panel = practice && review ? (
     <Practice
@@ -790,10 +982,11 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
     />
   ) : (
     <>
+      {!mobile && fixCard}
       {review && !mobile && feedback}
-      {!mobile && stats4}
-      {!mobile && graph3}
       {!review && engineBox}
+      {reviewLimit && !review && <PlusCard reason="reviews" />}
+      {!review && (
       <div className="tabs" style={{ flex: "none" }}>
         <button className={tab === "moves" ? "on" : ""} onClick={() => setTab("moves")}>
           {t("Moves")}
@@ -808,6 +1001,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
           {t("Load")}
         </button>
       </div>
+      )}
 
       {progress && (
         <div className="card col" style={{ gap: 8, flex: "none", padding: 12 }}>
@@ -839,7 +1033,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
         </div>
       )}
 
-      {tab === "moves" && (
+      {tabNow === "moves" && (
         <>
           {!review && feedback}
           {review && !curReview && feedback}
@@ -853,7 +1047,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
         </>
       )}
 
-      {tab === "review" && (
+      {tabNow === "review" && (
         <div className="col" style={{ flex: 1, overflowY: "auto", minHeight: 0 }}>
           {review ? (
             <>
@@ -879,7 +1073,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
         </div>
       )}
 
-      {tab === "human" && (
+      {tabNow === "human" && (
         <HumanMoves
           startFen={tree.root.fen}
           moves={tree.movesTo(cur)}
@@ -888,7 +1082,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
         />
       )}
 
-      {tab === "load" && (
+      {tabNow === "load" && (
         <div className="col" style={{ flex: 1, minHeight: 0 }}>
           <span className="label">{t("Paste a PGN or FEN")}</span>
           <textarea
@@ -1048,10 +1242,12 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
       thinEval={mobile ? <ThinEvalBar cp={evalCp} mate={evalMate} /> : undefined}
       board={board}
       panel={panel}
+      after={after}
       underBoard={
         mobile ? (
           <>
             {reviewNav || null}
+            {mobile && fixCard}
             {review && curReview && feedback}
           </>
         ) : undefined

@@ -160,10 +160,10 @@ if (want("settings")) {
   await go(page, "settings", { section: "custom" });
   await page.waitForSelector(".theme-swatch");
   await page.locator(".theme-swatch").nth(6).click(); // purple
-  await page.locator(".piece-opt").nth(2).click(); // maestro
+  await page.locator(".piece-opt").nth(2).click(); // merida (v1.9.0: maestro was removed)
   const want1 = await settings(page);
-  ok(want1.displayName === "Max Tester" && want1.boardTheme === "purple" && want1.pieceSet === "maestro", "changed: name, board, pieces", JSON.stringify([want1.displayName, want1.boardTheme, want1.pieceSet]));
-  const same = (s) => s.displayName === "Max Tester" && s.boardTheme === "purple" && s.pieceSet === "maestro";
+  ok(want1.displayName === "Max Tester" && want1.boardTheme === "purple" && want1.pieceSet === "merida", "changed: name, board, pieces", JSON.stringify([want1.displayName, want1.boardTheme, want1.pieceSet]));
+  const same = (s) => s.displayName === "Max Tester" && s.boardTheme === "purple" && s.pieceSet === "merida";
   // 2: switch tabs 20 times (Play -> Puzzles -> More/Board editor ...), with syncs in between
   const tabs = ["play", "puzzles", "more", "friends", "learn", "review", "home"];
   for (let i = 0; i < 20; i++) {

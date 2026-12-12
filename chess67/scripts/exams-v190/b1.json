@@ -1,0 +1,102 @@
+{
+"b-moves": [
+ ["How far can a king move in one turn?", "One square in any direction", "Two squares in a straight line", "Any distance diagonally", "Like a knight"],
+ ["A pawn on its starting square may move…", "One or two squares forward", "Only one square forward", "Two squares diagonally", "One square sideways"],
+ ["Can a pawn ever move backwards?", "No, never", "Yes, when capturing", "Yes, after it promotes to a pawn", "Only on the first move"],
+ ["A bishop that starts on a dark square…", "Stays on dark squares all game", "Switches colour after a capture", "Can reach light squares by moving straight", "Must move to a light square first"],
+ ["How many different kinds of piece does each side have?", "Six", "Five", "Eight", "Sixteen"]
+],
+"b-special": [
+ ["Which pieces move when you castle?", "The king and one rook", "The king and the queen", "Only the king", "A rook and a knight"],
+ ["A pawn reaches the last rank. Which piece can it NOT become?", "A king", "A knight", "A rook", "A bishop"],
+ ["After 50 moves by each side with no capture and no pawn move, a player…", "May claim a draw", "Loses on time", "Must resign", "Must move a pawn"],
+ ["Your opponent's pawn has just moved two squares and lands next to your pawn. When must you capture en passant?", "Right away, on your very next move, or never", "Any time later in the game", "Only if it gives check", "Only with a knight"],
+ ["In over-the-board play, with which hand should you press the clock?", "The same hand you moved with", "Always the left hand", "Always the right hand", "Either hand, before moving"]
+],
+"b-check": [
+ ["Your king is in check. Can you castle out of it?", "No, castling out of check is not allowed", "Yes, always", "Only on the queenside", "Only if the rook hasn't moved"],
+ ["A knight gives check. Which defence is impossible?", "Blocking the check", "Moving the king", "Capturing the knight", "Capturing the knight with the king if it's undefended"],
+ ["The side to move has no legal moves and IS in check. What is it?", "Checkmate", "Stalemate", "A draw by repetition", "Nothing special"],
+ ["Which pair can force checkmate against a lone king on their own (with their king)?", "Two bishops", "Two knights", "One bishop", "One knight"],
+ ["When you are winning easily, why must you watch out for stalemate?", "A stalemate turns your win into a draw", "Stalemate means you lose", "Stalemate gives the opponent a free move", "It doesn't matter when you are winning"]
+],
+"b-qmate": [
+ ["Why do you pick a corner away from your own king?", "So your king doesn't get in the way of the box", "Because kings can't enter corners", "To avoid the 50-move rule", "So the queen is safer"],
+ ["While you shadow the king, what stays the same each move?", "The queen keeps a knight's-jump distance from the king", "The queen stays next to the king", "The queen gives check every move", "The queen stays on the back rank"],
+ ["Where does your king ideally go before the mate?", "Diagonally opposite the corner, outside the box", "Into the corner itself", "Next to its own queen on the edge", "Anywhere, the queen mates alone"],
+ ["Where does the queen usually deliver the final mate in the corner?", "One square diagonally from the corner, protected by the king", "In the opposite corner", "Two squares away, unprotected", "On the same rank as your king"],
+ ["How many squares should you leave the cornered king to shuffle between while your king comes?", "Two", "None", "One", "Four"]
+],
+"b-rmate": [
+ ["Why must your king help in the rook mate?", "The rook alone can't cover the escape squares", "The king gives the final check", "The rook can't move without the king", "Kings must always be next to rooks"],
+ ["What should you do first in the technique?", "Bring your king up to defend the rook", "Give as many checks as possible", "Put the rook in a corner", "Push the enemy king to the centre"],
+ ["What happens to the box over the moves?", "It keeps getting smaller", "It stays the same size", "It gets bigger", "It moves to the other side"],
+ ["The enemy king attacks your undefended rook. A good reply is…", "Move the rook far away along the same line", "Give up the rook", "Move the king away from the rook", "Offer a draw"],
+ ["King and rook against king is…", "A forced win", "Always a draw", "A win only with the queen", "A win only in the centre"]
+],
+"b-ladder": [
+ ["Can the ladder also run along files instead of ranks?", "Yes, it works the same way", "No, only ranks", "Only with a queen", "Only on the a-file"],
+ ["Which other pair can do the same ladder mate?", "Queen and rook", "Two knights", "Bishop and knight", "Two bishops"],
+ ["Why is the last rook check on the edge checkmate?", "The other rook covers the escape rank", "The king blocks itself", "The king is pinned", "The rook is protected by a pawn"],
+ ["In the ladder, the rooks…", "Take turns giving check, one rank further each time", "Both give check at once", "Stay next to each other on one rank", "Wait for the king to move first"],
+ ["What does the rook that is NOT giving check do?", "Cuts off the rank the king just left", "Protects your king", "Goes to the corner", "Nothing"]
+],
+"b-stalemate": [
+ ["Which piece most often causes accidental stalemate?", "The queen", "A pawn", "The king", "A knight"],
+ ["You are a queen up. Your opponent's only legal moves are king moves. Before taking away a square, you should check…", "That the king still has a legal move after your move", "That you give check", "That your king is in the centre", "Nothing; you can't stalemate when ahead"],
+ ["Is stalemate a win for the side with more material?", "No, it's a draw", "Yes, on points", "Yes, if the advantage is a queen or more", "Only in blitz"],
+ ["You're losing badly. What can you look for?", "A way to leave your king with no legal moves while not in check", "Giving up your king", "Moving twice in a row", "Repeating moves only with pawns"],
+ ["A king has no legal moves, but its side can still move a pawn. Is it stalemate?", "No, there is still a legal move", "Yes, the king is stuck", "Yes, if it's not in check", "Only if the pawn is blocked later"],
+ ["The side to move is not in check and has no legal moves. The result is…", "A draw", "A win for the side to move", "A loss for the side to move", "The game goes on"]
+],
+"b-values": [
+ ["What is a knight worth in standard points?", "3", "1", "5", "9"],
+ ["You give a rook (5) for a bishop (3). In points you…", "Lose 2", "Win 2", "Break even", "Lose 5"],
+ ["Which trade wins material for you?", "Your knight for their rook", "Your rook for their knight", "Your queen for their rook", "Your bishop for their pawn"],
+ ["Why is the king called priceless?", "Losing it loses the game", "It can't be attacked", "It is worth exactly 10", "It never moves"],
+ ["Knights are especially good in…", "Crowded, closed positions", "Wide open endgames", "Pawn races", "The corners"]
+],
+"b-hanging": [
+ ["A piece is defended once and attacked twice. Is it safe?", "No, it can fall", "Yes, any defence is enough", "Yes, if it's a knight", "Only if the attackers are pawns"],
+ ["Your opponent's last move left a piece undefended. What should you look for first?", "A check or a fork that also attacks it", "A quiet pawn move", "Castling", "Trading queens"],
+ ["Tactics like forks and skewers usually need…", "Loose (undefended) pieces", "Locked pawn chains", "Both kings castled", "An open h-file"],
+ ["Before you move, which question helps you not hang pieces?", "Which of my pieces are undefended after this move?", "How fast can I move?", "Which pawn is furthest forward?", "How many moves until castling?"],
+ ["A check that also attacks a loose piece is strong because…", "The check must be answered first, then you take the piece", "Checks win the game", "It forces a draw", "The piece can't move during check"]
+],
+"b-double": [
+ ["Which piece is most famous for forks?", "The knight", "The king", "The rook", "The bishop"],
+ ["A pawn attacks a knight and a bishop at once. This is…", "A pawn fork", "A pin", "A skewer", "Stalemate"],
+ ["How can you set up a fork that isn't there yet?", "Deflect or remove a defender first", "Castle first", "Trade queens", "Move a pawn backwards"],
+ ["Your opponent forks your rook and knight. Usually you…", "Save the more valuable piece, the rook", "Save the knight", "Give up both and attack", "Resign"],
+ ["Why can a king fork pieces?", "It attacks every square next to it", "It can jump", "It moves two squares", "It can't; kings never fork"]
+],
+"b-discovered": [
+ ["In a discovered attack, which piece moves?", "The piece in front, uncovering the one behind", "The long-range piece behind", "The king", "Only a pawn"],
+ ["Why can't a knight be the piece that is 'unleashed' behind?", "A knight doesn't attack along lines", "A knight can't move", "A knight is worth too little", "Knights always stay in front"],
+ ["A discovered check with a second threat usually wins material because…", "The opponent must answer the check and can't save the other piece", "Checks remove pieces automatically", "The king can't move", "It forces stalemate"],
+ ["You see your queen and the opponent's bishop on one line with your own knight between them. This is…", "A chance for a discovered attack", "A pin on your knight", "A skewer against you", "Nothing"],
+ ["How do you defend against a discovered attack?", "Notice the line and move valuable pieces off it", "Castle every time", "Push all your pawns", "Trade your king"]
+],
+"b-pin": [
+ ["What is a relative pin?", "The piece behind is valuable but not the king, so moving is legal but costly", "The piece behind is the king", "A pin by a pawn", "A pin that lasts one move"],
+ ["Can a piece in an absolute pin move along the line of the pin?", "Yes, if it stays on the line between the attacker and the king", "Never", "Only knights can", "Only if it captures the king"],
+ ["In an absolute pin, which piece stands behind the pinned piece?", "The king", "The queen", "A pawn", "Any rook"],
+ ["The bishop pinning your knight to your queen can be asked with h3. What's the idea?", "Make it decide: take the knight or retreat", "Win the bishop for free every time", "Castle faster", "Stalemate the opponent"],
+ ["Why should you attack a pinned piece again?", "It can't run away, so it often falls", "Pinned pieces are worth less", "It forces a draw", "It unpins it"],
+ ["A pinned pawn in front of a king…", "Can't recapture or defend along the pin", "Defends normally", "Can move backwards", "Protects the king better"]
+],
+"tac-skewer": [
+ ["A queen stands in front of a rook on one file and you attack the queen. What do you win if it moves?", "The rook behind it", "The queen", "Nothing", "A pawn"],
+ ["Which pieces can skewer?", "Bishops, rooks and queens", "Only knights", "Only pawns", "Only the king"],
+ ["Which line type can a bishop skewer along?", "Diagonals", "Files", "Ranks", "L-shapes"],
+ ["A skewer that hangs the skewering piece is…", "Often bad: the opponent just takes it", "Always winning", "A discovered check", "Stalemate"],
+ ["A check that wins the piece behind the king is called…", "An absolute skewer", "A relative pin", "En passant", "A fork"]
+],
+"open-principles": [
+ ["What happens to a king left in the centre when the position opens?", "It gets attacked and often trapped", "It becomes safer", "Nothing changes", "It can castle twice"],
+ ["Besides moving a pawn to the centre, how else can you fight for the centre?", "Put pressure on central squares with pieces", "Push the a- and h-pawns", "Keep all pieces at home", "Move the king forward"],
+ ["Against an opening you don't know, which move is usually good?", "A central pawn move or a developing move", "An early queen raid", "Moving the same knight three times", "Pushing the rook pawns"],
+ ["Which pieces should you usually develop first?", "Knights and bishops", "Queen and rooks", "King and queen", "The rook pawns"],
+ ["What does castling do besides protecting the king?", "Brings a rook towards the centre", "Wins a pawn", "Develops the queen", "Gives check"]
+]
+}

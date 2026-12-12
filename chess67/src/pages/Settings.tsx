@@ -1048,8 +1048,14 @@ export default function Settings(props: { section?: string }) {
               )}
               <br />
               {t(
-                "Human bots: Maia chess networks by the CSSLab, University of Toronto (GPLv3).",
+                "Human bots: Maia chess networks by the CSSLab, University of Toronto (GPLv3, source: github.com/CSSLab/maia-chess).",
               )}
+              <br />
+              {t("Play on Lichess uses the free Lichess API. Thanks to")}{" "}
+              <a href="https://lichess.org" target="_blank" rel="noreferrer">
+                {/* i18n-ignore */ "lichess.org"}
+              </a>
+              {t(", a free and open-source chess server. Chess 67 is not affiliated with Lichess.")}
               <br />
               {t("Puzzles & opening names: lichess.org open database (CC0).")}
               <br />
@@ -1086,6 +1092,8 @@ export default function Settings(props: { section?: string }) {
                   </a>
                 </span>
               ))}
+              <br />
+              {t("All licences: LICENSES.md in the source code.")}
             </div>
           </>
         ),

@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { Marked } from "../components/Mark.tsx";
 import { ChallengeDialog, Flag, PlayerAvatar, PlayerCard } from "../components/OnlineBits.tsx";
+import { PlusBadge } from "../components/Plus.tsx";
 import { useAccount } from "../lib/account.ts";
 import {
   addFriend,
@@ -143,6 +144,7 @@ export default function Friends() {
                     <span className="row" style={{ gap: 6 }}>
                       <b>{f.username}</b>
                       <Flag code={f.country} />
+                      <PlusBadge id={f.id} />
                       {f.playing && <span className="pill playing">{t("Playing")}</span>}
                     </span>
                     <span className="faint small">{f.online ? t("Online") : t("Offline")}</span>

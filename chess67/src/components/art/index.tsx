@@ -213,7 +213,20 @@ export function CountUp(props: { id: string; value: number; art?: ReactNode; for
       if (k < 1) raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
+    // v1.9.0: rAF doesn't run in a hidden tab or a throttled WebView; the new value must still show at once
+    const done = window.setTimeout(() => {
+      cancelAnimationFrame(raf);
+      cur.current = to;
+      setShown(to);
+    }, 450);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(done);
+      if (cur.current !== to) {
+        cur.current = to;
+        setShown(to);
+      }
+    };
   }, [props.id, props.value]);
   return (
     <span className="count-up tnum">

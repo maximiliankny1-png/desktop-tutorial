@@ -196,6 +196,12 @@ async function squareXY(page, sq) {
   return { x: r.x + ((f + 0.5) * r.width) / 8, y: r.y + ((8 - rank + 0.5) * r.height) / 8 };
 }
 async function tapSquare(page, dev, sq) {
+  // v1.9.0: on scrolling pages (openings trainer) the floating dock can cover the bottom rank: scroll the board clear first
+  await page.evaluate(() => {
+    const b = document.querySelector(".board-cg")?.getBoundingClientRect();
+    const dock = document.querySelector(".dock, .tabbar")?.getBoundingClientRect();
+    if (b && dock && b.bottom > dock.top - 4) document.querySelector(".board-cg").scrollIntoView({ block: "center" });
+  });
   const { x, y } = await squareXY(page, sq);
   if (dev.opts.hasTouch) await page.touchscreen.tap(x, y);
   else await page.mouse.click(x, y);

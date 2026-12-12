@@ -1,5 +1,6 @@
 // v1.8 Account: sign in / create an account / forgot password, then your profile (avatar, flag, ratings) and
 // account settings (email, password, sign out, delete). Accounts are optional: guests keep everything on the device.
+import { PlusBadge } from "../components/Plus.tsx";
 import { useEffect, useState } from "react";
 import { Modal, Seg } from "../components/common.tsx";
 import { Marked } from "../components/Mark.tsx";
@@ -333,9 +334,11 @@ function NewPassword() {
 }
 
 function AvatarGrid(props: { value: string; onChange: (v: string) => void }) {
+  // v1.9.0: developer accounts (is_dev, set only in the database) also get the golden "DEV" king
+  const dev = !!useAccount().profile?.is_dev;
   return (
     <div className="avatar-grid" role="radiogroup" aria-label={t("Picture")}>
-      {AVATARS.map((a) => (
+      {(dev ? ["dev-king", ...AVATARS] : AVATARS).map((a) => (
         <button type="button" key={a} role="radio" aria-checked={a === props.value} className={a === props.value ? "on" : ""} onClick={() => props.onChange(a)}>
           <PlayerAvatar id={a} size={40} />
         </button>
@@ -387,6 +390,7 @@ function SignedIn() {
                 <h2 className="row" style={{ gap: 8, margin: 0 }}>
                   <span className="ellipsis">{p.username}</span>
                   <Flag code={p.country} size={16} />
+                  <PlusBadge plus={!!p.is_plus} size={18} />
                 </h2>
                 <span className="muted small">
                   {t("Member since {date}", { date: since })} · {t("{count, plural, one {# game} other {# games}}", { count: p.games ?? 0 })}

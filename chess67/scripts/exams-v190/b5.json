@@ -1,0 +1,216 @@
+{
+"i-breakthrough": [
+ ["Why don't breakthrough moves look natural?", "They often put a pawn where it can be taken", "They are always checks", "They retreat pieces", "They are illegal"],
+ ["What must you count before a breakthrough?", "The race: does your new passed pawn queen first?", "Your rating", "The number of pieces", "Nothing"],
+ ["Why train 'impossible' pawn pushes?", "They widen the moves you look at", "They're always winning", "They're required in endgames", "They save time"],
+ ["After b6! axb6, what is White's next move in the a/b/c example?", "c6!", "axb6", "Kg2", "b7"],
+ ["White to move: pawns a5, b5, c5 against a7, b7, c7, kings far away. Which move wins?", "b6", "a6", "Kh2", "Kg2", {"fen": "7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1", "move": "b6"}]
+],
+"i-plan": [
+ ["What does every plan start from?", "What the position offers", "Your favourite opening", "A memorised move list", "The clock"],
+ ["When do tactical plans usually fit?", "With opposite-side castling or a king still in the centre", "In quiet symmetrical endgames", "Only with no queens", "Never"],
+ ["What's a rook transfer an example of?", "A strategic plan", "A tactic", "A blunder", "Stalemate"],
+ ["What do the best plans do with your pieces?", "Bring every piece to the side you're playing on", "Keep them home", "Trade them all", "Spread them evenly"],
+ ["Which trade can be a good strategic plan?", "Trading off the bishop that guards their king", "Trading your active knight for a bad bishop", "Trading queens when attacking", "Trading your good bishop for nothing"],
+ ["What are the three things to read in a position?", "Pawns, weaknesses and the kings", "Clock, rating and opening", "Only material", "Only the last move"]
+],
+"i-worst": [
+ ["Which piece do you improve when you have no clear plan?", "Your worst-placed piece", "Your best piece", "The king first always", "A random pawn"],
+ ["Which item comes after 'undeveloped pieces' in the checklist?", "Undefended pieces", "Pieces under attack", "Pawns on the 7th", "Castling"],
+ ["What is an 'unhelpful' piece?", "A piece with no job", "A piece under attack", "A queen", "A passed pawn"],
+ ["What is one way to improve a badly placed piece?", "Reroute it to a better square", "Leave it alone forever", "Give it away", "Move it back and forth"],
+ ["Why look at the opponent's worst piece too?", "To keep it bad or attack it", "To copy it", "It doesn't matter", "To offer it a trade at once"],
+ ["Where should rooks be developed to improve them?", "Onto useful files", "Into the corners", "Behind their own pawns on closed files", "In front of the king"]
+],
+"i-trades": [
+ ["Does 'to take is a mistake' apply to a free piece?", "No, take free material", "Yes, never take anything", "Only in the opening", "Only for pawns"],
+ ["When is taking first in a trade fine?", "When it's forced or wins material", "Always", "Never", "Only with the king"],
+ ["How can you let the opponent take on your terms?", "Defend, so their capture develops one of your pieces", "Resign", "Move the attacked piece back home", "Ignore everything"],
+ ["What's more important than slightly worse pawns for the opponent?", "Keeping their pieces passive", "Winning the race to castle", "Having more pawns on the a-file", "Nothing"],
+ ["A capture that lets the opponent recapture with a developing move…", "Helps them activate their pieces", "Always wins", "Is forced", "Is stalemate"],
+ ["Which pieces are usually stronger than pawns in this lesson's sense?", "Active pieces", "Doubled pawns", "Passive bishops", "Blocked knights"]
+],
+"i-convert": [
+ ["What is the main goal when converting a won position?", "Give the opponent as little counterplay as possible", "Win as fast as possible at any risk", "Trade all pawns", "Push every pawn"],
+ ["Which phase comes second in Rubinstein's method?", "Coordinating the pieces", "Activating the king", "Pushing the passed pawn", "Offering a draw"],
+ ["Why take away the opponent's pawn breaks?", "Breaks create counterplay", "They cost you a piece", "They're illegal", "They help you"],
+ ["What helps when you're ahead?", "Trading pieces", "Keeping every piece", "Opening your own king", "Rushing to the 7th rank"],
+ ["Why can a rook 'shield' your king?", "It blocks checks so the king is safe", "It castles", "It promotes", "It traps the queen"],
+ ["When does Rubinstein push the passed pawn?", "After every piece is active and the counterplay is gone", "On the first move", "Never", "When the opponent offers a draw"]
+],
+"i-knightend": [
+ ["Why does a knight check stop a pawn advancing for a moment?", "A king in check must answer the check instead of pushing", "Checks freeze all pawns", "The pawn becomes pinned", "It doesn't"],
+ ["No check available: how can a knight still draw against a pawn?", "Stand where a pawn push allows a fork of king and pawn", "Run to the corner", "Stay next to its king", "Give itself up at once"],
+ ["Where do knights get trapped easily?", "On the edge, grabbing pawns", "In the centre", "On outposts", "Next to their own king"],
+ ["What does a knight's 'mate' against a lone king usually turn into?", "Stalemate", "A real mate", "A promotion", "Nothing"],
+ ["A king stands diagonally next to a knight. Why can that be dangerous?", "The knight can be checked in two ways", "The king is in check", "The knight can't move", "It's illegal"],
+ ["What makes a square an outpost for a knight?", "No enemy pawn can attack it", "It's on the edge", "It's next to the enemy king", "It's on the 1st rank"]
+],
+"i-wrongbishop": [
+ ["Which bishop is 'right' for an h-pawn promoting on h8?", "The dark-squared bishop", "The light-squared bishop", "Either", "Neither ever wins"],
+ ["Does the wrong-bishop draw apply to a b-pawn?", "No, it's about rook pawns", "Yes, always", "Only with knights", "Only on the 7th rank"],
+ ["Between which squares does the defender shuffle in the h-pawn example?", "h8 and g8 (or h7)", "a1 and b1", "e4 and e5", "d8 and c8"],
+ ["Why learn this before trading pieces?", "A whole extra bishop can be worth nothing here", "It wins the queen", "It forces mate", "It's an opening trap"],
+ ["With an a-pawn promoting on a8 (light square), which bishop is the wrong one?", "The dark-squared bishop", "The light-squared bishop", "Both", "Neither"],
+ ["Can the defender hold if its king can't reach the corner?", "No, then the bishop and pawn usually win", "Yes, always", "Only with a knight", "Only if it's in check"]
+],
+"i-qvp": [
+ ["Why do the checks force the king in front of its pawn?", "Every other square allows more checks or loses the pawn", "It's the rules", "The pawn pushes it", "To avoid stalemate"],
+ ["Which pawn on the 7th is usually the easiest win for the queen?", "A centre or knight pawn", "A rook pawn", "A bishop pawn", "All are draws"],
+ ["Why is the rook pawn a draw?", "The king hides in the corner and stalemate saves it", "The queen can't check", "The pawn promotes with check", "It isn't"],
+ ["What changes everything in the rook and bishop pawn cases?", "Your king already being close", "Your king being far", "A second pawn for the defender", "The clock"],
+ ["What does the queen use besides checks?", "Pins", "Forks only", "Castling", "Nothing"],
+ ["After the king blocks its pawn, what do you do with your free move?", "Bring your own king closer", "Give another check", "Take the pawn at once", "Offer a draw"]
+],
+"i-rvp": [
+ ["Rook against pawn is usually…", "A win", "A draw", "A loss", "Stalemate"],
+ ["What is mutual zugzwang?", "Whoever has to move is worse off", "Both sides can't move", "Both kings are in check", "A draw by agreement"],
+ ["In Réti's study, what kind of rook move wins?", "A waiting move that hands the move to the defender", "A check every move", "The natural move to the first rank", "A rook sacrifice"],
+ ["What should you count in rook vs pawn endings?", "Tempi", "Pieces", "Squares on the board", "Your rating"],
+ ["What is the rook's main job against a far-advanced pawn with its king?", "Cut off the enemy king", "Defend its own king", "Go to the corner", "Give up for the pawn at once"],
+ ["When does rook vs pawn turn into a draw?", "Pawn far advanced, its king supporting it, attacker too slow", "Always", "Never", "Only with a rook pawn on the 2nd rank"]
+],
+"s-badbishop": [
+ ["Your bishop is light-squared. Where should most of your pawns stand?", "On dark squares", "On light squares", "On the edge", "It doesn't matter"],
+ ["Why can the enemy king sit safely against a bad bishop?", "It stands on the other colour", "Bishops can't check", "The bishop is pinned", "It's always stalemate"],
+ ["What gives a good bishop targets?", "Enemy pawns on its colour", "Its own pawns on its colour", "An open h-file", "A queen trade"],
+ ["Which trade is the practical rule?", "Your bad bishop for the opponent's good bishop", "Your good bishop for their bad one", "Your bishop for a pawn", "Never trade bishops"],
+ ["Which two things decide whether a bishop is good?", "Its own pawns blocking it, and targets on its colour", "Its starting square and the clock", "Your rating and the opening", "Only the number of pawns"]
+],
+"s-outpost": [
+ ["Which piece usually goes to an outpost?", "A knight", "The king", "A rook", "A pawn"],
+ ["What does a piece on a deep outpost do to the opponent?", "Restricts their coordination", "Gives them a free move", "Forces a draw", "Nothing"],
+ ["How should you look for outposts?", "Scan the pawn structure for holes no enemy pawn can cover", "Look for open files only", "Look for checks only", "Count material"],
+ ["What makes the outpost square 'yours'?", "Your pawn protects it", "It's on your side", "Your king is next to it", "It's a light square"],
+ ["Which outpost did the knight reach in the game example?", "d6", "a1", "h8", "e2"]
+],
+"s-openfile": [
+ ["Which file is 'open'?", "One with no pawns on it", "One with only your pawn", "One with both pawns", "The a-file only"],
+ ["Which rank is a rook's favourite invasion target?", "The 7th (and 8th)", "The 1st", "The 4th", "The 3rd"],
+ ["Why did the side that lost the 1000-rated example lose?", "It never activated its rooks", "It castled", "It had a bad bishop", "It ran out of time"],
+ ["What should you do first when a good position seems stuck?", "Bring the passive rook into the game", "Offer a draw", "Push all pawns", "Trade queens at once"],
+ ["Which kind of file is also good for rooks?", "A file that is about to open", "A file blocked by your own pawn", "A file behind your king only", "None"]
+],
+"s-weak": [
+ ["Which squares count as weak?", "Squares guarded only by the king or queen, or not at all", "Squares in the centre", "Squares with pawns on them", "Dark squares always"],
+ ["What happens after you trade off a fianchettoed bishop?", "Its colour complex stays weak for good", "Nothing", "The king becomes safer", "The opponent gets a passed pawn"],
+ ["Where can a knight aim at weak dark squares, as in the example?", "e5", "a1", "h8", "b1"],
+ ["When the defence of one colour is overloaded, what can you do?", "Switch to attacking the other colour", "Resign", "Trade queens", "Stop attacking"],
+ ["Why is pushing all your pawns to one colour risky?", "The other colour's squares become weak", "Pawns can't move", "It's illegal", "It loses on time"]
+],
+"s-space": [
+ ["The side with more space should usually…", "Avoid trades and stop the opponent's freeing breaks", "Trade every piece", "Open the position at once", "Retreat its pawns"],
+ ["Which kind of trade helps the side with less space most?", "Minor pieces, ideally without damaging the structure", "Pawns only", "Queens only", "None"],
+ ["Which Black breaks can win space back?", "...b5, ...e6, ...f5", "...Kh8", "...Ra8", "...h6 only"],
+ ["Can rooks use a space advantage?", "Yes, they can be lifted for an attack", "No, never", "Only in the opening", "Only behind passed pawns"],
+ ["A squeezed bishop on c8 is an example of…", "The opponent having a space advantage", "A good bishop", "An outpost", "A passed pawn"]
+],
+"mid-minority": [
+ ["Which of White's pawns usually take part in a minority attack?", "The a- and b-pawns", "The f- and g-pawns", "The d- and e-pawns", "All eight"],
+ ["What should the attacker do with the rooks?", "Double them on the semi-open file against the weak pawn", "Keep them in the corners", "Trade them off at once", "Put them on the kingside"],
+ ["Why do attacking rooks usually win the weak pawn?", "Attackers are active while defenders are stuck", "Rooks can't defend", "The weak pawn can't move", "It's forced by the rules"],
+ ["Why keep the queens on?", "In a pure pawn ending the defender's outside passer can win", "Queens can't be traded", "To avoid stalemate", "It's the rule"],
+ ["What are Black's options when White plays b5?", "Capture, ignore it or push past: each leaves a weakness", "Only resign", "Castle", "Nothing changes"]
+],
+"mid-backward": [
+ ["What is the square in front of a backward pawn on an open file called?", "A hole", "An outpost for the owner", "A passed square", "A key square"],
+ ["Why keep queens on against a backward pawn?", "It keeps the defender busy and the pressure on", "Queens defend it", "It forces a draw", "It's the rule"],
+ ["How can the defender break free?", "Trade off the pawn that holds it back (like ...f5)", "Never move it", "Castle", "Trade queens"],
+ ["Which Sicilian pawn often becomes backward?", "d6", "a7", "h7", "f7"],
+ ["What should you pile on a backward pawn?", "Attackers", "Your own pawns", "Nothing", "The king"]
+],
+"mid-hanging": [
+ ["Which pieces can defend hanging pawns?", "Only pieces, since no pawns stand beside them", "Other pawns", "Nobody", "Only the king"],
+ ["How can the opponent make the pawns advance too early?", "Provoke them with ideas like ...b5 or ...e5", "Castle", "Trade queens", "Ignore them"],
+ ["What does an early advance of hanging pawns create?", "Holes in front of them", "Passed pawns that always win", "Stalemate", "Nothing"],
+ ["Where do hanging pawns usually stand?", "Side by side on the 4th rank, e.g. c4 and d4", "On the 2nd rank", "On the 7th rank", "On the a- and h-files"],
+ ["After Kasparov's d5 break, which pieces became strong?", "His two bishops", "His rooks only", "His king", "His knights on the rim"]
+],
+"s-iqp": [
+ ["Which square in front of White's IQP on d4 does the defender blockade?", "d5", "d3", "e4", "c4"],
+ ["What does the IQP give its owner?", "Space and active pieces for an attack", "A sure win", "A better endgame", "Nothing"],
+ ["Why does the defender trade pieces against an IQP?", "The pawn gets weaker as the attacking chances vanish", "To castle", "To promote", "It's forced"],
+ ["Which Black setup was better against the IQP in the example?", "...b6 and ...Bb7", "...a6 and ...b5", "...h6 and ...g5", "...Kh8"],
+ ["Which openings can lead to IQP positions?", "The Caro-Kann and the Queen's Gambit, among others", "Only the King's Gambit", "None", "Only the Sicilian Dragon"]
+],
+"s-pawns": [
+ ["Many pawns on the board usually mean…", "A closed game", "An open game", "A draw", "A lost game"],
+ ["What should you ask before every pawn move?", "Which files and diagonals does it open, and for whom?", "How fast can I push it?", "Is it a passed pawn?", "Can it give check?"],
+ ["What can ...a5 do in the lesson's example?", "Free the a6 square as an escape square", "Win a piece", "Castle", "Mate"],
+ ["Is pushing many pawns early a good idea?", "Usually not", "Yes, always", "Only rook pawns", "Only in the endgame"],
+ ["How can pawns work as barriers?", "By restricting the opponent's pieces", "By protecting the queen", "By blocking your own bishop", "They can't"]
+],
+"s-candidate": [
+ ["Which dynamic candidate comes first?", "Checks", "Pawn breaks", "Threats", "Captures"],
+ ["What is prophylaxis?", "Preventing the opponent's plan", "A sacrifice", "A kind of check", "Castling"],
+ ["In the first example, what was the drawback of c4?", "It left the bishop on d4 undefended", "It hung the queen", "It allowed mate", "Nothing"],
+ ["How did Karpov follow up his prophylactic central move?", "He improved a badly placed knight", "He resigned", "He sacrificed his queen", "He castled twice"],
+ ["When are static candidates usually considered?", "After checking the dynamic ones", "Before anything else", "Never", "Only in the opening"]
+],
+"s-kingattack": [
+ ["You have 4 attackers near the king, the defender has 1. By the rule of +2…", "You have enough to break through", "You need more", "It's a draw", "You must retreat"],
+ ["Which pawn levers can add attackers?", "f4-f5 or h4-h5", "a2-a3", "b2-b3", "c2-c3"],
+ ["In the example, which moves broke the king's cover after the sacrifice?", "Bxf6 and Qg5+", "Ra1 and Rb1", "h3 and g3", "O-O and Re1"],
+ ["What should you count before you sacrifice?", "Attackers against defenders near the king", "The clock", "Pawns on the queenside", "Opening moves"],
+ ["Why should the defender avoid slow moves when outnumbered?", "The attack arrives first; trading attackers is needed", "Slow moves are illegal", "They lose on time", "They force stalemate"]
+],
+"mid-greek": [
+ ["Which piece is sacrificed in the Greek Gift?", "The bishop, on h7", "The queen, on h7", "A rook, on f7", "A knight, on g7"],
+ ["What must the defender do after Bxh7+ for the classic line?", "Take with the king", "Ignore it", "Block with the queen", "Castle"],
+ ["Why can a pawn on h4 be needed?", "If ...Bxg5, hxg5 opens the h-file for the rook", "To protect the king", "To stop ...g6", "It's never needed"],
+ ["Which Black move can make the Greek Gift fail?", "...Nf6 covering h7", "...a6", "...Rb8", "...Kh8 before the sacrifice"],
+ ["If the king goes to g6, how does White keep the attack?", "Keep checking with Qg4 or h4-h5 and knight discoveries", "Retreat the knight", "Trade queens", "Castle"]
+],
+"s-storm": [
+ ["Why does the attacker need several pawns in a storm?", "One pawn alone rarely forces files open", "Pawns can't move alone", "It's the rules", "To avoid stalemate"],
+ ["A lone pawn reaches h6. What can the defender often play?", "...g6, keeping files closed", "...gxh6, opening the g-file", "...Kh8 and resign", "Nothing"],
+ ["Why can capturing a storming pawn be bad?", "It opens the file for the attacking rook", "It loses a tempo only", "It's illegal", "It gives stalemate"],
+ ["Which pieces stand behind the storming pawns ready to use the files?", "The rooks", "The knights", "The king", "Nothing"],
+ ["Whose storm usually wins in opposite-side castling?", "The side whose storm arrives first", "The side with more pawns", "Black", "The side that castled first"]
+],
+"s-f7": [
+ ["Which piece alone defends f7 at the start?", "The king", "The queen", "The bishop on f8", "The knight on g8"],
+ ["When you see ...Bg4 (or Bg5), which tactics should you check?", "Nxe5 / Bxf7+ ideas", "Castling", "En passant", "Under-promotion"],
+ ["After sacrificing on f7, what keeps the attack going?", "Follow-up checks", "Quiet moves", "Trading queens", "Retreating"],
+ ["Why is f7 called the doorway to the king?", "It sits next to the king and is weakly defended", "It's in the centre", "It's a light square", "It has a pawn"],
+ ["For White, which square is the f7 equivalent?", "f2", "f7", "c2", "h2"]
+],
+"s-squares": [
+ ["Which colour is the bottom-left square (a1 for White)?", "Dark", "Light", "It changes each game", "Neither"],
+ ["When naming a square, what comes first?", "The file letter", "The rank number", "The piece", "The colour"],
+ ["Why count the squares a piece controls?", "It stops you hanging pieces", "It's required", "To find the opening name", "It doesn't help"],
+ ["How should you practise coordinates?", "From both sides, also without coordinates on the board", "Only as White", "Only with the board labelled", "Never"],
+ ["What are 'mental arrows'?", "Picturing what each piece sees after a sequence", "Arrows drawn on the screen", "Engine lines", "Pawn chains"],
+ ["Which square is h1 for White?", "The bottom-right corner, a light square", "The top-left corner", "A dark corner", "The centre"]
+],
+"s-visual": [
+ ["Why is moving pieces during home analysis a training mistake?", "In tournaments you can never move them", "It's illegal", "It wastes pieces", "It's too slow"],
+ ["The board is clear but the position in your head is blurry. What's the problem?", "Visualisation, not chess understanding", "Your opening", "Your clock", "Your rating"],
+ ["Which feat shows the best players' visualisation?", "Blindfold simuls", "Bullet games", "Opening books", "Puzzle rush"],
+ ["How many moves per side does the exercise start with?", "Three", "Ten", "One", "Twenty"],
+ ["After picturing the moves, what do you do?", "Set up the position and compare", "Ask an engine", "Start a new game", "Nothing"],
+ ["Does regular practice help visualisation?", "Yes, the picture gets sharper", "No, it's talent only", "Only for children", "Only with engines"]
+],
+"s-visual2": [
+ ["How long can it take to go from 2x2 to 4x4?", "Months", "A day", "Ten minutes", "Never possible"],
+ ["Why does even a wrong calculated line help in training?", "It still trains your visualisation", "It doesn't", "It wins rating points", "It finds the opening"],
+ ["Which moves are easiest to calculate to the end?", "Moves that leave the opponent one or two replies", "Quiet moves", "Moves with many replies", "Random moves"],
+ ["What should you double-check in the final position of a line?", "Stalemate tricks", "The opening name", "Your clock", "The colour of the squares"],
+ ["Why are endgame studies good visualisation training?", "Few pieces make deep calculation easier", "They are short", "They have many pieces", "They are always mate in one"],
+ ["What is hard once you recognise tactical patterns?", "Calculating and seeing the line to its end", "Seeing the board", "Remembering piece values", "Moving pieces"]
+],
+"s-defend": [
+ ["What is the danger of pushing pawns in front of your king while defending?", "Each push can create a new weakness", "It's illegal", "It loses on time", "Nothing"],
+ ["What should you look for in level 2 of defence?", "A threat of your own that's at least as dangerous", "A draw offer", "A quiet waiting move", "Resignation"],
+ ["When the opponent counter-attacks, what do you do first?", "Find the only move that holds", "Continue your plan blindly", "Offer a draw", "Resign"],
+ ["Against a pawn attack, which example moves consolidated?", "b3 and c4", "h4 and g4", "Ke2 and Kf3", "Qh5 and Qh7"],
+ ["What does good defence require?", "Concrete calculation of threats", "Moving fast", "Trading every piece", "Luck"]
+],
+"s-survive": [
+ ["When a storming pawn arrives, the defender usually…", "Keeps the structure closed and pushes past it", "Captures it at once", "Moves the king to the centre", "Trades queens"],
+ ["Where should the defender counter-attack?", "On the other wing", "On the same wing", "Nowhere", "In the centre only with the king"],
+ ["Which Black knight move is a known resource in the Sämisch?", "...Nh5, with ...Qh4+ ideas", "...Na6", "...Nb8", "...Ne8 only"],
+ ["In the storm, what must the defender check first?", "Tactics for both sides", "The opening name", "Only quiet moves", "The clock"],
+ ["What turned the example game around?", "Calm, concrete defence and a timely counter-attack", "A draw offer", "Time trouble", "An illegal move"]
+]
+}
