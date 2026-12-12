@@ -1,6 +1,6 @@
 # Z1LLxGMD: channel plan
 
-Twitch streams (Z1LL + a friend, Geometry Dash, English and German) turned into YouTube videos and Shorts. This file is the source of truth for how the channel works.
+Twitch streams (Z1LL + Swayy, Geometry Dash, English and German) turned into YouTube videos and Shorts. This file is the source of truth for how the channel works.
 
 ---
 
@@ -63,81 +63,120 @@ Achievement videos: short context card ("attempt 4,312"), the run with a % count
 
 ---
 
-## 4. Captions
+## 0. Who's who (from the survey, 12 Dec 2026; full answers in `PROFILE.md`)
 
-- **Burned-in captions** on every video and Short, plus an `.srt` uploaded as YouTube CC.
-- **Two colours, one per speaker:** you = **yellow** (#FFD43B), friend = **cyan** (#4CD3FF). A third person, if any, = pink (#FF7AC8). Bold, black outline, 2-4 words at a time, word-timed.
-- **German is always translated to English** in the captions (casual, keeps the gamer slang). English stays as you said it.
-- Long videos: captions sit low and small so they don't cover the gameplay. Shorts: big, on the gameplay section (layout from the stream-Shorts rules: handcam top, gameplay middle, chat bottom).
-
-**For the colours to be reliable, record your voices on separate tracks.** In OBS: Settings → Output → Recording → tick audio tracks 1-4, then in Advanced Audio Properties put:
-- Track 1: everything (the normal mix, what Twitch gets)
-- Track 2: your mic only
-- Track 3: Discord (your friend) only
-- Track 4: game audio only
-
-Then send me the OBS recording (not just the Twitch VOD). With separate tracks I know exactly who's talking. Without them I have to guess the speaker from the voice, which works most of the time but will get some lines wrong.
+- **Z1LL** (Max, 16-17, Bulgaria, EET). Says it "Zill / Zill-ex / Zillks". GD: `Z1LLx`. Hardest: Acropolis. Grinding Cataclysm (66%), moving to **Quantum Processing** (level in 4 runs). Best at timings. Building his level **Aberration** (needs decorators).
+- **Swayy** (Louis, "Sway"). GD: `Swayyy97`. Hardest: Paracosm Circles. **Speaks German only** on stream, joins by Discord, facecam sometimes. OK with being in everything. Credit as "(ft. Swayy)" in titles/descriptions.
+- Viewers are called **Goons**.
+- Channel: [YouTube @z1llxgmd](https://www.youtube.com/@z1llxgmd) (0 subs, empty), [Twitch z1llxgmd](https://www.twitch.tv/z1llxgmd) (1-2 viewers, not affiliate), Discord `discord.gg/uPUX2ggBrS`. TikTok to be made.
+- Likes: Doggie and Zoink (skill), **Waboo** (content).
+- **Keep chat replies clean, simple, easy to understand.**
 
 ---
 
-## 5. Posting schedule
+## 4. Captions
 
-The GD audience is mostly US + Europe teens. Times are CET.
+- Burned in + `.srt` uploaded as CC. Word-timed, 2-4 words at a time, bold with a black outline.
+- **Z1LL = cyan (#3FE0FF), Swayy = purple (#B57BFF), not sure who = white.**
+- Font: **Montserrat ExtraBold** for captions (most readable on phones), **Lilita One** for titles/scoreboard/thumbnail text (chunky like GD's own font, free for commercial use).
+- **German is always translated to English.** Swayy only speaks German, so almost all his lines get translated.
+- **Swearing:** bleep only the worst ones.
+- **Edgy jokes:** I never cut or censor them on my own. I list them (timestamp + what was said) in the plan I send you, and you decide.
+
+**OBS separate tracks (please set up once, 2 minutes):**
+1. OBS → Settings → Output → Output Mode: Advanced → Recording tab → tick Audio Tracks **1, 2, 3, 4**.
+2. OBS → Edit → Advanced Audio Properties:
+   - Mic: tracks **1 + 2** only
+   - Discord (Swayy): tracks **1 + 3** only (capture Discord with an "Application Audio Capture" source)
+   - Game: tracks **1 + 4** only
+3. Recording format: **MKV** (safe if OBS crashes; I convert it).
+Without this I guess who's talking from the voice. Swayy speaking only German helps, but tracks make it exact.
+
+Also: Twitch → Settings → Stream → turn on **Store past broadcasts** (keeps VODs 7 days as a backup).
+
+---
+
+## 5. Posting schedule (Bulgaria time, EET)
+
+US + Europe audience. 18:00 Bulgaria = 17:00 Germany = 11:00 New York.
 
 | What | When |
 |---|---|
-| Main video | **Saturday 17:00** (morning in the US, evening in Europe; TCD also posts on Saturdays) |
-| Achievement videos | As soon as they're ready, any day 17:00-19:00 (news is worth more fresh) |
-| Shorts | **1 per day, 18:00**, 5-7 per week from the clip bank |
-| Best-of compilation | Last Wednesday of the month, 17:00 |
+| Main video #1 (from the Saturday content stream) | **Tuesday 18:00** |
+| Main video #2 (from Friday/Sunday: progress, building, achievement) | **Friday 18:00** |
+| Shorts (YouTube + TikTok, same file) | **Mon, Wed, Thu, Sun 19:00** (3-4 a week) |
+| Big achievement (e.g. Quantum Processing 100%) | Same or next day, 18:00. News is worth more fresh. |
 
-Start at **1 main video a week**. Only go to 2 a week once Shorts are coming in steadily and the videos still feel good. Quality over count.
+Workflow per video: you send the Drive link → **I send the plan** (what each video/Short will be, cuts, edgy-joke list) → you say ok → I send the finished video + title, description, thumbnail, post time. Ready 2-3 days after the stream.
+
+End screen: next video + subscribe. No intro, no watermark, no background music.
 
 ---
 
-## 6. Stream schedule
+## 6. Stream schedule (Fri, Sat, Sun, 15:00-18:00)
 
-Same days and times every week so viewers can find you:
-
-| Day | Stream | Purpose |
+| Day | Stream | Becomes |
 |---|---|---|
-| **Tuesday 18:00-21:00** | Grind / practice stream | Shorts material, progress on your hard level |
-| **Thursday 18:00-21:00** | Viewer stream (level requests, chat challenges) | Shorts, community, best-of material |
-| **Saturday 15:00-19:00** | **Content stream with your friend** (the planned challenge) | Next week's main video |
-| Sunday (optional) | Chill / anything | Clip bank |
+| **Friday** | Grind: Quantum Processing / Cataclysm | Progress series + Shorts |
+| **Saturday** | **Content stream with Swayy** (planned challenge) | Tuesday's main video |
+| **Sunday** | Building Aberration, or a second challenge, or viewer stuff | Friday's main video + Shorts |
 
 Rules that make the VODs editable:
-- **Plan the Saturday challenge before you go live** (rules, lives, what counts as a win). A clear challenge is a clear video. Use the ideas list below.
-- Say the stakes out loud at the start and at milestones ("3 lives left") so I can cut to them.
-- When something clip-worthy happens, say **"clip that"** out loud. I search the transcript for it.
-- Keep the facecam and chat in the same place every stream, so the Shorts crop stays the same.
+- Plan Saturday's challenge before going live (rules, lives, win condition). I send a challenge idea + rules every week.
+- Say the stakes out loud ("3 lives left").
+- Say **"clip that"** when something funny happens.
+- Keep your camera, gameplay and chat in the same spots when you can (the layout changes sometimes, so I'll check each VOD).
 
-Sending VODs: paste the **Twitch VOD link** (I download it directly; Twitch deletes VODs after 7 days for affiliates, so send it fast) or upload the OBS recording to Google Drive and send the link.
-
----
-
-## 7. Content ideas (first 12)
-
-Two friends, two languages, GD. Lean into the duo.
-
-1. **"Every Death, My Friend Adds An Obstacle"**: you play a level, your friend edits it live after each death.
-2. **"Geometry Dash, But We Share One Controller"**: you jump, they handle orbs/portals (or alternate every 10%).
-3. **"We Build A Level In 1 Hour, The Other Has To Beat It"**: build battle, then swap.
-4. **"Recent Tab Roulette: First To 3 Demons"**: race on random recent-tab levels.
-5. **"I Have To Speak German Every Time I Die"** (or the friend translates your rage). Bilingual is your unique angle.
-6. **"[Friend] Controls My Settings"**: they pick FPS, colors, invisible mode, mirrored, etc.
-7. **"Beating A Demon With Only Callouts"**: one plays blindfolded, the other calls the jumps.
-8. **"We Rated Our Viewers' Levels"**: send-in stream, rank them in a tier list.
-9. **"Z1LL vs [current Top hardest level] for 1 hour"**: how far can I get.
-10. **"Cheapest Lives Challenge"**: 50 lives across 10 levels, each level harder.
-11. **"We Played The Worst Rated Levels In GD"**.
-12. **Monthly "Z1LLxGMD Best Moments"** compilation from the clip bank.
-
-Titles: short, the idea in 3-6 words, one caps word for the stakes ("Every Death, My Friend Adds An OBSTACLE"). Thumbnails: both faces reacting, the level art, one number (%, lives, deaths), max 3 words.
+**Two main videos a week is a lot for 3 streams.** If a weekend doesn't give two good videos, I'll make one main video + more Shorts. Quality first.
 
 ---
 
-## 8. What I do with each VOD (the pipeline)
+## 7. Content
+
+**Recurring series (these build the channel):**
+1. **"Can I Beat Quantum Processing?"**: progress series. Ep 1 = the challenge, then one episode every 1-2 weeks with the new best %. Ends with the 100% video (big achievement video + Short).
+2. **"Building Aberration"**: level-building series. Ep 1 = the idea and the start, ending with getting decorators and publishing it. Ask viewers to help/decorate (Discord).
+3. **Challenges with Swayy** (Saturday), titled as questions with "(ft. Swayy)":
+   - **"Can We Survive A Challenge Swap?"** (your idea): each of you picks a challenge for the other.
+   - "Can We Beat A Demon If We Swap Every Death?"
+   - "Can Swayy Beat A Level I Built To Troll Him?" (and back)
+   - "Can We Beat The Recent Tab With 10 Lives?"
+   - "Can I Beat A Demon With Swayy Calling Every Jump?" (blindfold/no-sound)
+   - "Can We Beat The Hardest Level The Other Picks?"
+   - "Can I Beat Swayy's Hardest Demon (Paracosm Circles)?" and the reverse with Acropolis.
+4. **Other games now and then** (fine for streams; on YouTube keep 80%+ GD until the channel is known as a GD channel).
+
+**Thumbnails (no faces):** GD gameplay screenshot of the level, one huge number or word (%, lives, "SWAP?"), a cyan/purple arrow or circle, max 3 words in Lilita One. Bright and clean.
+
+**Edits:** lots of meme edits (zooms, SFX, freeze frames, captions popping) on the big moments, but the gameplay stays readable.
+
+---
+
+## 8. Goals and honest milestones
+
+Your targets: **10k YouTube subs and 100 Twitch subs by summer.** Starting at 0, that's very ambitious, but the steps:
+
+| Milestone | What it unlocks | Rough timing if we post steadily |
+|---|---|---|
+| Twitch: 50 followers, 3 avg viewers, 7 stream days / 500 min in 30 days | **Twitch Affiliate** (needed for Twitch subs at all) | 1-3 months |
+| YouTube 100 subs | First momentum, the algorithm starts testing you | Jan-Feb |
+| YouTube 500 subs + 3k watch hours or 3M Shorts views | YouTube fan funding (memberships, Supers) | spring |
+| YouTube 1k subs + 4k watch hours or 10M Shorts views | **Ad money (Partner Program)** | spring-summer |
+| 10k subs | Sponsors start to notice | summer = best case |
+
+Shorts + TikTok are the fastest way to get the first followers; long videos turn them into real subscribers.
+
+---
+
+## 9. Calendar for now
+
+- **Today to 17 Dec:** send this weekend's VOD(s) as the first real test. I set up the pipeline, crops and captions on it.
+- **18-30 Dec:** you're away. Nothing to do. If this weekend gives 1-2 good videos, I'll have them ready so you can **schedule them in YouTube Studio before you leave** (Studio's own scheduler; I don't post).
+- **From 2 Jan:** normal schedule starts. Make the TikTok account before then (same name, z1llxgmd).
+
+---
+
+## 10. What I do with each VOD (the pipeline)
 
 1. **Download** the VOD (Twitch link or Drive) + Twitch chat replay.
 2. **Transcribe** with faster-whisper, per speaker track, language detected per line. Translate German lines to English.
@@ -149,7 +188,7 @@ Titles: short, the idea in 3-6 words, one caps word for the stakes ("Every Death
 
 ---
 
-## 9. What I can and can't do
+## 11. What I can and can't do
 
 **Can:** download Twitch VODs and chat, transcribe and translate, find funny/clip moments, cut and edit long videos and Shorts, coloured speaker captions, overlays/scoreboards/zooms/SFX, thumbnail designs, titles/descriptions/chapters, content and stream planning, reading your YouTube Studio retention exports and saying what to fix (`/yt-retention`).
 
@@ -159,12 +198,4 @@ Titles: short, the idea in 3-6 words, one caps word for the stakes ("Every Death
 - I can't judge GD skill moments perfectly from audio alone. Your "clip that" and the % on screen help a lot.
 - A 4-hour VOD takes a while to process (transcription on CPU). Expect results the same session, not instantly.
 
----
-
-## 10. Before the first VOD, tell me
-
-1. Your friend's name (and any other regulars).
-2. Your timezone, if it isn't CET.
-3. Your channel's current size and a link (so I can run `/yt-audit` on it).
-4. Whether you can set up the OBS separate tracks (section 4).
-Setup survey: z1llxgmd/survey/index.html, published as artifact b19df1c2-3a5f-4d10-b278-22836d272748 (answers saved in its db doc survey/answers; read with db_get).
+Setup survey: `z1llxgmd/survey/index.html` = artifact b19df1c2-3a5f-4d10-b278-22836d272748 (answers in its db doc `survey/answers`).
