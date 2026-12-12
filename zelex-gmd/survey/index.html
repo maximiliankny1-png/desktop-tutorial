@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zelex GMD survey</title>
+<meta name="claude:search" content="A setup questionnaire for a Geometry Dash YouTube and Twitch channel. The creator fills in their channel, stream setup, friends, skill level, content wishes, schedule and branding so their editor can plan videos and Shorts. Bright blue game-style page with a yellow cube, grouped question cards, a progress bar and autosave.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#1a7cf0,#0b2a5c);--bg2:light-dark(#0f5fd0,#071c40);--card:light-dark(#ffffff,#102b55);--ink:light-dark(#10213d,#eaf2ff);--mut:light-dark(#53637d,#a9bbd9);--line:light-dark(#d6e1f2,#24467d);--acc:#ffd43b;--go:#33d17a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2) 60%);background-attachment:fixed;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{color:#fff;padding:28px 16px 18px;max-width:900px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+h1{font:400 clamp(34px,7vw,52px)/1.05 'Lilita One',sans-serif;margin:0 0 8px}
+header p{margin:0;max-width:60ch;opacity:.92}
+.cube{width:clamp(84px,18vw,140px);aspect-ratio:1;position:relative}
+.cube svg{width:100%;height:100%;animation:hop 1.6s cubic-bezier(.3,0,.3,1) infinite}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-26%) rotate(90deg)}90%{transform:translateY(0) rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){.cube svg{animation:none}}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg2);padding:10px 16px;color:#fff}
+.bar div{max-width:900px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.track{flex:1 1 200px;height:14px;border-radius:9px;background:#ffffff33;overflow:hidden}
+.fill{height:100%;width:0;background:var(--acc);transition:width .3s}
+#st{font-size:14px;opacity:.9;min-width:13ch}
+nav{max-width:900px;margin:auto;padding:6px 16px 0;display:flex;gap:8px;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:6px 12px;border-radius:20px;background:#ffffff22}
+main{max-width:900px;margin:auto;padding:12px 16px 60px}
+section{background:var(--card);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 6px 0 #00000026}
+h2{font:400 26px/1.1 'Lilita One',sans-serif;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 12px;font-size:15px}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+label.t{display:block;font-weight:800;margin-bottom:6px}
+.h{display:block;color:var(--mut);font-size:14px;margin:-4px 0 8px}
+input[type=text],textarea{width:100%;font:16px Nunito,sans-serif;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,textarea:focus-visible,.chips label:focus-within,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border:2px solid var(--line);border-radius:22px;cursor:pointer;font-weight:700;font-size:15px}
+.chips input{accent-color:#1a7cf0;width:18px;height:18px;margin:0}
+.chips label:has(input:checked){border-color:#1a7cf0;background:light-dark(#e6f0ff,#1a3f7a)}
+.foot{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+button{font:800 16px Nunito,sans-serif;min-height:48px;padding:10px 22px;border:0;border-radius:14px;cursor:pointer;background:var(--acc);color:#10213d;box-shadow:0 4px 0 #b8901a}
+button.alt{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.note{color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Zelex GMD: setup survey</h1>
+    <p>Everything I need to plan and edit your videos. Skip anything you don't know. Answers save automatically, so you can stop and come back.</p>
+  </div>
+  <div class="cube" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="6" y="6" width="88" height="88" rx="6" fill="#ffd43b" stroke="#10213d" stroke-width="6"/><rect x="26" y="26" width="48" height="48" fill="#33d1ff" stroke="#10213d" stroke-width="5"/><rect x="40" y="40" width="20" height="20" fill="#ffd43b" stroke="#10213d" stroke-width="4"/></svg></div>
+</header>
+<div class="bar"><div><div class="track"><div class="fill" id="fill"></div></div><span id="cnt">0 answered</span><span id="st">Loading…</span></div></div>
+<nav class="scroll" id="nav"></nav>
+<main id="m"></main>
+<main style="padding-top:0"><section><h2>Done?</h2><p class="sub">Your answers are already saved for me. Tap "Send" in the chat with any message (like "survey done") and I'll read them. If saving shows an error, use Copy and paste the text into the chat.</p>
+<div class="foot"><button id="copy">Copy all answers</button><span class="note" id="cmsg"></span></div></section></main>
+<script>
+{
+const S=[
+ ["you","You & the channel","The basics.",[
+  ["name","t","What name should captions and titles use for you?","e.g. Zelex"],
+  ["yt","t","YouTube channel link"],
+  ["twitch","t","Twitch channel link"],
+  ["size","t","Current numbers: YouTube subs / average views per video / Twitch average viewers"],
+  ["twstatus","c","Twitch status","",["Not affiliate yet","Affiliate","Partner"]],
+  ["tz","t","Your timezone / country","e.g. Germany (CET)"],
+  ["uploaded","a","What's on the YouTube channel right now?","Videos, Shorts, nothing yet? Anything that did well?"]]],
+ ["friends","Your friend(s)","Who's on stream with you.",[
+  ["friend","t","Your main friend's name (as it should appear in captions)"],
+  ["fhow","c","How often are they on stream?","",["Every stream","Most streams","Sometimes","Only content streams"]],
+  ["fcam","c","Do they have a facecam?","",["Yes","No","Sometimes"]],
+  ["fvoice","c","How do they join?","",["Discord call","Same room as me","In-game only / other"]],
+  ["flang","c","Which languages do they speak on stream?","",["English","German","Both"]],
+  ["others","a","Anyone else who shows up regularly? Names + how often"],
+  ["fyt","t","Does your friend have their own channel? Link (for collab shoutouts)"]]],
+ ["setup","Stream setup","So I can crop Shorts and split voices right.",[
+  ["soft","c","What do you stream with?","",["OBS","Streamlabs","Twitch Studio","Other"]],
+  ["cam","c","What cameras do you show?","Pick all",["Facecam","Handcam","Both","No camera"],1],
+  ["chat","c","Is chat shown on your stream layout?","",["Yes","No"]],
+  ["layout","c","Is your stream layout the same every stream?","",["Always the same","Changes sometimes","Different every time"]],
+  ["tracks","c","Can you record your mic, Discord and game on separate audio tracks in OBS?","This makes the two caption colours exact.",["Yes, already do","Yes, show me how","No / not sure"]],
+  ["local","c","Do you record locally too, or only the Twitch VOD?","",["Local recording + Twitch","Twitch VOD only"]],
+  ["send","c","How will you send me VODs?","",["Twitch VOD link","Google Drive link","Both"]],
+  ["res","t","Stream resolution / FPS","e.g. 1080p60"]]],
+ ["game","Geometry Dash","Your level, so I can tell what's impressive.",[
+  ["hardest","t","Your hardest demon beaten"],
+  ["grind","t","What level are you grinding right now? Your best %"],
+  ["fhardest","t","Your friend's hardest demon"],
+  ["build","c","Do you build levels?","",["Yes, a lot","A little","No"]],
+  ["mods","t","Mods/clients you use on stream (e.g. Geode, Mega Hack, click sounds, % display)"],
+  ["goals","a","Big GD goals for the next few months","e.g. first extreme, top 100 level, get a level rated"]]],
+ ["content","Content","What you want to make.",[
+  ["types","c","What content do you want on the channel?","Pick all",["Challenges with my friend","Achievements / completions","Level building","Viewer levels / ratings","Collabs with bigger GD creators","Funny moments / compilations","Progress series on a hard level","Other games too"],1],
+  ["ideas","a","Any video ideas you already have?"],
+  ["no","a","Anything you DON'T want? (topics, jokes, people, things not to show)"],
+  ["swear","c","Swearing in videos","",["Keep it","Bleep it","Bleep only the worst ones"]],
+  ["kids","c","Is your audience mostly young (under 16)?","Affects swearing/thumbnails.",["Yes","No","Don't know"]],
+  ["music","c","Background music in edits?","",["Yes, copyright-free","Only GD level music","No music"]],
+  ["fav","a","Other GD/gaming YouTubers you love, and what you love about them"]]],
+ ["sched","Schedule","What's realistic for you.",[
+  ["days","c","Which days can you stream?","Pick all",["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],1],
+  ["times","t","Usual stream times + length","e.g. 18:00-21:00"],
+  ["fdays","t","When is your friend free for planned content streams?"],
+  ["perweek","c","How many main videos per week do you want?","",["1","2","As many as possible"]],
+  ["shorts","c","Shorts per week","",["3-4","5-7 (daily)","More"]],
+  ["platforms","c","Post Shorts where?","Pick all",["YouTube Shorts","TikTok","Instagram Reels"],1],
+  ["busy","a","School/work/holidays I should plan around?"]]],
+ ["brand","Look & brand","How the channel should look.",[
+  ["logo","c","Do you have a logo / profile picture you like?","",["Yes, keep it","Have one, want a new one","Nothing yet"]],
+  ["colors","t","Favourite colours / brand colours","Captions are you = yellow, friend = cyan unless you want others"],
+  ["thumbs","c","Will you send face photos (reactions) for thumbnails?","",["Yes","Only screenshots from stream","No face on thumbnails"]],
+  ["banner","c","Want me to make a YouTube banner and stream overlays?","",["Banner","Overlays / alerts","Both","Neither"]],
+  ["intro","c","Intro in videos?","",["No intro (recommended)","Short 2-3 s logo sting"]]]],
+ ["goal","Goals","Last one.",[
+  ["main","c","Main goal for the channel","Pick all",["More subscribers","Monetization","Grow my Twitch","Get known in the GD community","Just fun"],1],
+  ["target","t","A target you'd love to hit (and by when)","e.g. 10k subs by summer"],
+  ["extra","a","Anything else I should know?"]]]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const Q=S.flatMap(s=>s[3]);
+document.getElementById('nav').innerHTML=S.map(s=>`<a href="#${s[0]}">${esc(s[1])}</a>`).join('');
+document.getElementById('m').innerHTML=S.map(([id,t,sub,qs])=>`<section id="${id}"><h2>${esc(t)}</h2><p class="sub">${esc(sub)}</p>${qs.map(([k,ty,lab,hint,opts,multi])=>`<div class="q"><label class="t" for="f_${k}">${esc(lab)}</label>${hint&&ty!=='t'?`<span class="h">${esc(hint)}</span>`:''}${ty==='t'?`<input type="text" id="f_${k}" data-k="${k}" placeholder="${esc(hint||'')}">`:ty==='a'?`<textarea id="f_${k}" data-k="${k}" placeholder="${esc(hint||'')}"></textarea>`:`<div class="chips" role="group" aria-label="${esc(lab)}">${opts.map((o,i)=>`<label><input type="${multi?'checkbox':'radio'}" name="f_${k}" data-k="${k}" value="${esc(o)}"${i?'':` id="f_${k}"`}>${esc(o)}</label>`).join('')}</div>`}</div>`).join('')}</section>`).join('');
+const st=document.getElementById('st');
+let A={},db=null,timer=null,loaded=false;
+try{A=JSON.parse(localStorage.getItem('zelexSurvey')||'{}')}catch(e){}
+function fill(){for(const q of Q){const [k,ty]=q,v=A[k];if(v==null)continue;if(ty==='t'||ty==='a'){const el=document.getElementById('f_'+k);if(el!==document.activeElement)el.value=v}else{const arr=Array.isArray(v)?v:[v];document.querySelectorAll(`input[name="f_${k}"]`).forEach(i=>i.checked=arr.includes(i.value))}}count()}
+function read(k,q){if(q[1]==='t'||q[1]==='a')return document.getElementById('f_'+k).value.trim();const c=[...document.querySelectorAll(`input[name="f_${k}"]:checked`)].map(i=>i.value);return q[5]?c:(c[0]||'')}
+function count(){const n=Q.filter(q=>{const v=A[q[0]];return Array.isArray(v)?v.length:v}).length;document.getElementById('cnt').textContent=`${n}/${Q.length} answered`;document.getElementById('fill').style.width=(n/Q.length*100)+'%'}
+function change(e){const k=e.target.dataset.k;if(!k)return;const q=Q.find(x=>x[0]===k);A[k]=read(k,q);count();try{localStorage.setItem('zelexSurvey',JSON.stringify(A))}catch(x){}clearTimeout(timer);timer=setTimeout(save,700)}
+async function save(){if(!db){st.textContent=db===null&&loaded?'Saved on this device':'Saved on this device';return}if(!loaded)return;st.textContent='Saving…';try{await db.doc('survey/answers').set({...A,updated:new Date().toString()});st.textContent='Saved ✓'}catch(e){st.textContent='Save error: use Copy'}}
+document.getElementById('m').addEventListener('input',change);
+document.getElementById('m').addEventListener('change',change);
+fill();
+document.getElementById('copy').addEventListener('click',async()=>{const txt=S.map(s=>`## ${s[1]}\n`+s[3].map(q=>{const v=A[q[0]];return `- ${q[2]}: ${Array.isArray(v)?v.join(', '):(v||'—')}`}).join('\n')).join('\n\n');const m=document.getElementById('cmsg');try{await navigator.clipboard.writeText(txt);m.textContent='Copied. Paste it in the chat.'}catch(e){m.textContent='Copy blocked: select and copy from the box below.';const t=document.createElement('textarea');t.value=txt;t.style.marginTop='10px';m.after(t);t.select()}});
+(async()=>{try{if(!window.claude){st.textContent='Saved on this device';loaded=true;return}const to=setTimeout(()=>{if(!loaded){st.textContent='Offline: saved on this device';loaded=true}},10000);db=await claude.use('db');if(!db){clearTimeout(to);loaded=true;st.textContent='Saved on this device';return}const snap=await db.doc('survey/answers').get();clearTimeout(to);if(snap.exists){const d={...snap.data()};delete d.updated;A={...d,...A};fill()}loaded=true;st.textContent=snap.exists?'Saved ✓':'Ready';if(Object.keys(A).length)save()}catch(e){loaded=true;st.textContent='Saved on this device'}})();
+}
+</script>
+</body>
+</html>

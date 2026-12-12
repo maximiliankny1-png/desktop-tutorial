@@ -167,3 +167,4 @@ Titles: short, the idea in 3-6 words, one caps word for the stakes ("Every Death
 2. Your timezone, if it isn't CET.
 3. Your channel's current size and a link (so I can run `/yt-audit` on it).
 4. Whether you can set up the OBS separate tracks (section 4).
+Setup survey: zelex-gmd/survey/index.html, published as artifact b19df1c2-3a5f-4d10-b278-22836d272748 (answers saved in its db doc survey/answers; read with db_get).
