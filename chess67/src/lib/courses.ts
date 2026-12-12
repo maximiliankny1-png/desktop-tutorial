@@ -1,4 +1,4 @@
-import { tx } from "./i18n.ts";
+import { currentLanguage, tx } from "./i18n.ts";
 import { createStore, playStore } from "./store.ts";
 
 export type Level = "Beginner" | "Intermediate" | "Skilled" | "Master";
@@ -38,8 +38,21 @@ export interface Course {
 }
 
 let cache: Course[] | null = null;
+/** v1.9.0: exam questions and answers in the app's language (public/exams/<lang>.json: English text -> translation) */
+export function translateExams(courses: Course[], map: Record<string, string>): Course[] {
+  const tr = (s: string) => map[s] || s;
+  for (const c of courses)
+    for (const l of c.lessons) l.exam = (l.exam || []).map((e) => ({ ...e, q: tr(e.q), options: e.options.map(tr) }));
+  return courses;
+}
 export async function loadCourses(): Promise<Course[]> {
-  if (!cache) cache = (await fetch("/courses.json").then((r) => r.json())).courses as Course[];
+  if (!cache) {
+    const courses = (await fetch("/courses.json").then((r) => r.json())).courses as Course[];
+    const lang = currentLanguage();
+    let map: Record<string, string> = {};
+    if (lang !== "en") map = await fetch(`/exams/${lang}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+    cache = translateExams(courses, map);
+  }
   return cache;
 }
 export function coursesCached(): Course[] | null {
