@@ -10,6 +10,7 @@ import { Modal, PlayerBar, Seg, Switch, formatClock } from "../components/common
 import { Icon } from "../components/icons.tsx";
 import { Marked } from "../components/Mark.tsx";
 import { ChallengeDialog, Flag, PlayerAvatar, PlayerCard, ReportDialog } from "../components/OnlineBits.tsx";
+import { PlusBadge } from "../components/Plus.tsx";
 import { useAccount } from "../lib/account.ts";
 import { CHAT_PRESETS, clocks, myColor, opponentGone, reasonText, recentOnlineGames, replayGame, useLiveGame, type LiveGame } from "../lib/online.ts";
 import {
@@ -139,7 +140,7 @@ function Lobby() {
                   <span className={`dot ${f.online ? "on" : ""}`} aria-hidden />
                 </span>
                 <button className="grow name-btn" onClick={() => setCard(f.id)}>
-                  <b>{f.username}</b> <Flag code={f.country} /> {f.playing && <span className="pill playing">{t("Playing")}</span>}
+                  <b>{f.username}</b> <Flag code={f.country} /> <PlusBadge id={f.id} /> {f.playing && <span className="pill playing">{t("Playing")}</span>}
                 </button>
                 <button className="btn primary small" disabled={outgoing.some((c) => c.to_id === f.id)} onClick={() => setCh(f)}>
                   {t("Challenge")}
@@ -309,7 +310,12 @@ function LiveGameView(props: { id: string }) {
         </button>
       }
       clock={clockEl(c)}
-      extra={c === opp && gone !== null && active ? <span className="pill bad">{t("Disconnected")}</span> : null}
+      extra={
+        <>
+          <PlusBadge id={c === "w" ? g.white_id : g.black_id} />
+          {c === opp && gone !== null && active ? <span className="pill bad">{t("Disconnected")}</span> : null}
+        </>
+      }
     />
   );
 
@@ -655,7 +661,9 @@ export function ChallengeLists() {
           <div key={c.id} className="friend-row ch-in">
             <PlayerAvatar id={c.other_avatar} size={36} />
             <span className="grow col ch-who" style={{ gap: 0 }}>
-              <b>{c.other_name}</b>
+              <b>
+                {c.other_name} <PlusBadge id={c.from_id} />
+              </b>
               <span className="muted small">
                 {tcText(c.base_s, c.inc_s)} · {c.rated ? t("Rated") : t("Casual")}
                 {c.rematch_of ? ` · ${t("Rematch")}` : ""}
@@ -680,7 +688,9 @@ export function ChallengeLists() {
           <div key={c.id} className="friend-row">
             <PlayerAvatar id={c.other_avatar} size={36} />
             <span className="grow col" style={{ gap: 0 }}>
-              <b>{c.other_name}</b>
+              <b>
+                {c.other_name} <PlusBadge id={c.to_id} />
+              </b>
               <span className="muted small">
                 {tcText(c.base_s, c.inc_s)} · {c.rated ? t("Rated") : t("Casual")} · {t("expires {time}", { time: new Date(c.expires_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) })}
               </span>

@@ -1,0 +1,167 @@
+{
+"m-prophylaxis": [
+ ["Which question starts prophylactic thinking?", "What does my opponent want to do?", "How do I win material now?", "Which pawn is furthest?", "How fast can I castle?"],
+ ["What is the 'mysterious rook'?", "A rook placed on a file that may open later", "A rook on the 7th rank", "A rook in the corner", "A rook sacrifice"],
+ ["Why can an early king move be prophylactic?", "It steps away before checks arrive", "It castles the king", "It attacks the queen", "It never is"],
+ ["What's the difference between restriction and prophylaxis in the Alapin example?", "Restriction stops Qd3; prophylaxis lets it come but removes its sting", "There is no difference", "Restriction is a sacrifice", "Prophylaxis wins the queen"],
+ ["Why did the prophylactic plan avoid ...g6?", "It would weaken Black's king", "It's illegal", "It loses a pawn", "It blocks the bishop"]
+],
+"m-imbalances": [
+ ["Which of these is an imbalance?", "One side has a bad bishop and the other doesn't", "Both sides have castled", "It's White to move", "Both sides have eight pawns"],
+ ["Which White piece was 'hitting a wall' in Topalov-Kiran?", "The bishop on b2", "The queen", "The knight on f3", "The king"],
+ ["What did trading dark-squared bishops remove for Black?", "A key attacker", "A pawn", "The right to castle", "Nothing"],
+ ["After Ba3, which Black piece did White chase?", "The active knight", "The king", "The queen's rook", "The a-pawn"],
+ ["Why did an attacking player choose a slow plan here?", "The position demanded it", "He was short of time", "He wanted a draw", "It was the only legal plan"]
+],
+"m-exchsac": [
+ ["An exchange sacrifice gives up roughly how many points?", "About two (rook 5 for a minor piece 3)", "None", "Six", "Nine"],
+ ["After ...Rxc3! bxc3 in the attacking example, what does Black threaten?", "...Qxa2+ and ...Qa1#", "A queen trade", "Nothing", "A pawn promotion"],
+ ["What made the earlier ...Rxc3 fail?", "The king had an escape square on d2", "Black had no queen", "It was illegal", "White could castle"],
+ ["Which two bishops did White keep in Andersson's sacrifice?", "Two strong bishops", "No bishops", "One bad bishop", "Opposite-coloured bishops only"],
+ ["Which reasons justify an exchange sacrifice?", "Attack, passed pawns, strong minor pieces, killing the opponent's activity", "Saving time on the clock", "Avoiding castling", "Nothing; it's always bad"]
+],
+"m-bishopknight": [
+ ["In the opening, which is better, bishop or knight?", "They're equal; both just need developing", "Always the bishop", "Always the knight", "Neither should move"],
+ ["Why are knights easy to kick in the middlegame?", "Pawns can attack them", "They move slowly", "They're pinned", "They can't move backwards"],
+ ["A knight stands on a light square. Which squares does it attack?", "Dark squares only", "Light squares only", "Both colours", "Only squares on its rank"],
+ ["How do you stay safe from a knight fork using colours?", "Keep valuable pieces on the knight's own colour", "Keep them on the opposite colour", "Keep them on the edge", "It's impossible"],
+ ["Why do bishops often get better in the endgame?", "The position opens up", "Knights lose value by rule", "The king helps them", "They can change colour"]
+],
+"m-bishoppair": [
+ ["Why do two bishops cover so much?", "Together they cover both colours", "They can jump", "They move like rooks", "They can't be traded"],
+ ["What do strong players do with the bishop pair?", "Keep it and squeeze, taking squares away", "Trade one bishop at once", "Close the position", "Put both on the same colour"],
+ ["Which kind of position favours the bishop pair?", "An open position", "A completely locked position", "A position with no pawns at all", "Only the opening"],
+ ["What happened to Black's moves after Bb6!?", "Black had almost no useful moves left", "Black got a free move", "Black was checkmated", "Black won a pawn"],
+ ["How do the bishops win pawns at the end of the example?", "Ideas like Bb7 or a rook swing that the opponent can't challenge", "By trading queens", "By stalemate", "By en passant"]
+],
+"m-vancura": [
+ ["Which pawn is involved in the Vancura position?", "An a-pawn (rook pawn) on the 6th", "A d-pawn on the 2nd", "A b-pawn on the 7th", "No pawn"],
+ ["What does ...Ke7 run into?", "a6-a7 tricks with a rook skewer", "A smothered mate", "Stalemate", "Nothing"],
+ ["From where does the defending rook attack the a6 pawn?", "From the side, on the 6th rank", "From behind on the a-file", "From the front", "It doesn't attack it"],
+ ["Does an extra g- or h-pawn for White change the result, per the lesson?", "No, it's still a draw", "Yes, it's an easy win", "It loses for White", "It becomes stalemate"],
+ ["What does the side-on rook do to White's rook?", "Ties it to the defence of the pawn", "Traps it", "Forces a trade", "Nothing"]
+],
+"m-bnmate": [
+ ["You have a light-squared bishop. In which corners can you mate?", "a8 and h1", "a1 and h8", "Any corner", "None"],
+ ["What does the knight do when the king hides in the wrong corner?", "Controls the corner square and helps drive the king out", "Gives endless checks", "Goes to the centre", "Gets traded"],
+ ["How many moves do you have under the 50-move rule?", "50", "25", "100", "Unlimited"],
+ ["Which basic mate is the hardest?", "Bishop and knight", "King and queen", "King and rook", "Two rooks"],
+ ["How should you practise this mate?", "Against an engine until it's automatic", "Only by reading", "Never; it's too rare", "Only blindfold"]
+],
+"m-ocb": [
+ ["Why can even two extra pawns fail to win with opposite bishops?", "The defending bishop can sacrifice itself for both pawns", "Bishops can't move", "Pawns can't promote", "The king blocks itself"],
+ ["What can the defending bishop always do in the end?", "Sacrifice itself for the last pawn", "Promote", "Give perpetual check", "Change colour"],
+ ["How does the correct defence stop the pawns?", "Blockade them on the bishop's colour with king and bishop", "Attack with the king", "Trade bishops", "Push its own pawns"],
+ ["Which route does White's king take in the winning line against ...Bb3?", "d4-c5-d6, to the opposite side", "Straight to h8", "Back to e1", "It stays put"],
+ ["Which White setup wins the example?", "Pawn on e6, king on e5, then f6 with the king's support", "Pawn on a7", "Queen promotion at once", "Bishop trade"]
+],
+"m-reti": [
+ ["In Réti's study, which pawn does White have?", "A c-pawn", "An h-pawn", "An a-pawn", "None"],
+ ["After 1.Kg7 h4 2.Kf6, what does the king threaten?", "To catch the h-pawn", "Mate", "To promote at once", "Nothing"],
+ ["If Black takes on c6, how does White draw?", "The king steps into the square of the h-pawn and catches it", "White promotes", "Stalemate at once", "White resigns"],
+ ["Why does the diagonal walk cost the king nothing?", "A diagonal step brings it closer in two directions at once", "Kings move two squares", "The board is smaller diagonally", "It's a special rule"],
+ ["White Kh8, Pc6; Black Ka6, Ph5; White to move. Which move draws?", "Kg7", "c7", "Kh7", "Kg8", {"fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1", "move": "Kg7"}]
+],
+"m-najdorf": [
+ ["After 1.e4 c5, how can Black recapture a d4 pawn?", "With a flank pawn, keeping a central majority", "Only with the queen", "With the king", "It can't"],
+ ["Why does Black play ...Nf6 before White gets c4?", "To invite Nc3, which blocks the c-pawn", "To win a pawn", "To castle at once", "To trap the queen"],
+ ["What does 5...a6 keep White's pieces off?", "b5", "e5", "d5", "h5"],
+ ["Which pawn break does ...a6 prepare on the queenside?", "...b5", "...h5", "...f5", "...d5 at once"],
+ ["After 4.Nxd4, how is White's knight placed?", "Beautifully centralised", "Trapped", "On the rim", "Pinned"]
+],
+"m-berlin": [
+ ["After 8.Qxd8+ Kxd8, what has Black lost?", "The right to castle", "A rook", "The bishop pair", "The d-pawn"],
+ ["Why is the lost castling right not a big problem?", "The queens are gone", "Black can castle later anyway", "The king is in the corner", "White can't castle either"],
+ ["Where can Black's king stand and help in the Berlin endgame?", "In the centre", "In the corner only", "On a1", "Nowhere"],
+ ["Which files do White's rooks want?", "The d- and e-files", "The a- and h-files", "The b- and g-files", "None"],
+ ["How would you describe the Berlin's character?", "Highly theoretical and very drawish", "Wild and unsound", "A quick mating attack", "A pawn sacrifice opening"]
+],
+"m-grunfeld": [
+ ["What does Black give up in the Grünfeld?", "Central pawn occupation, for rapid development and pressure", "A piece", "The queen", "Castling"],
+ ["Which Black pieces hit d4 in the Exchange variation?", "The g7 bishop, ...c5, the knights and sometimes the queen", "Only the king", "Only pawns on the kingside", "The rooks on the h-file"],
+ ["How is the Grünfeld described?", "Double-edged: glorious success or disaster", "Always a draw", "Risk-free", "A beginners' trap"],
+ ["After 6.bxc3 Bg7, which White pawns form the big centre?", "c3, d4 and e4", "a2, b2 and c2", "f2, g2 and h2", "d3 and e3"],
+ ["Why do advanced pawns leave weaknesses?", "Pawns can't move backwards to cover the squares behind them", "They are easy to promote", "They block the king", "They can't be defended"]
+],
+"m-catalan": [
+ ["Which central pawns does White set up in the Catalan?", "d4 and c4", "e4 and f4", "a4 and b4", "g4 and h4"],
+ ["Which knight jump can win the c4 pawn back?", "Ne5", "Na3", "Nh3", "Nd2 only"],
+ ["In the ideal case, what does White have after regaining the pawn?", "Two central pawns and more space", "A piece more", "A mating attack", "A worse structure"],
+ ["Which central push takes the centre in typical Catalan plans?", "e4", "h4", "a4", "g4"],
+ ["Which kind of game does the Catalan give?", "Slow, positional pressure", "A fast knockout", "A forced draw", "Immediate tactics"]
+],
+"m-opera": [
+ ["How old was Morphy when he played the Opera Game?", "21", "13", "40", "65"],
+ ["What did Morphy call grabbing b7 instead of developing?", "A butcher's move", "A brilliant move", "A fork", "Castling"],
+ ["Which side did Morphy castle?", "Queenside (O-O-O)", "Kingside", "He didn't castle", "Both"],
+ ["What did 3...Bg4?! lead to?", "Black giving up the bishop pair and falling behind", "A Black win", "A draw", "A queen trade"],
+ ["After 1.e4 e5 2.Nf3 d6 3.d4 Bg4 4.dxe5 Bxf3 5.Qxf3 dxe5 6.Bc4 Nf6 7.Qb3 Qe7 8.Nc3 c6 9.Bg5 b5 10.Nxb5 cxb5 11.Bxb5+ Nbd7 12.O-O-O Rd8 13.Rxd7 Rxd7 14.Rd1 Qe6 15.Bxd7+ Nxd7, what is White's winning move?", "Qb8+", "Rxd7", "Qxe6", "Qb5", {"line": "e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7", "move": "Qb8+"}]
+],
+"m-immortal": [
+ ["Where and when was the Immortal Game played?", "London, 1851", "Paris, 1858", "New York, 1956", "Moscow, 1985"],
+ ["After 3...Qh4+ 4.Kf1, what has White lost?", "The right to castle", "A rook", "The queen", "Nothing"],
+ ["Which era of chess does the Immortal Game show off?", "The romantic era", "The computer era", "The hypermodern era", "The Soviet school"],
+ ["Which pieces formed the final mating net?", "A knight, a bishop and a pawn", "Two queens", "Two rooks", "Only the king"],
+ ["How did Anderssen keep gaining time early on?", "By harassing the black queen while developing", "By castling", "By trading pieces", "By pushing rook pawns"]
+],
+"m-century": [
+ ["In which city was the Game of the Century played?", "New York", "London", "Paris", "Reykjavik"],
+ ["After ...dxc4, what did White's queen have to do?", "Recapture and lose time", "Retreat home", "Nothing", "Give check"],
+ ["What would follow if White took the knight on a4?", "...Nxe4, hitting queen and bishop", "Black resigns", "A queen trade", "Stalemate"],
+ ["What did Fischer get for his queen after 17...Be6!!?", "A rook, two bishops and a pawn plus a crushing attack", "Nothing", "Only a pawn", "A draw"],
+ ["Which tactic collected material after the queen sacrifice?", "A windmill of discovered checks", "En passant", "A pin on the queen", "A fortress"]
+],
+"m-capablanca": [
+ ["Against weaker players, what did Capablanca usually do?", "Simplified into a better endgame", "Played wild gambits", "Offered draws", "Attacked at all costs"],
+ ["What was the known worry in the London line he chose?", "...c5 and ...Qb6 against b2", "A smothered mate", "Losing on time", "The Fried Liver"],
+ ["What did Qa4 do for a while?", "Stopped Black from castling", "Won a rook", "Forced mate", "Traded queens"],
+ ["Which modern move did Capablanca not play, choosing Bd3 instead?", "Nbd2", "e4", "Qb3", "h4"],
+ ["What is Capablanca's style best known for?", "Simple, clean play and great endgame technique", "Wild sacrifices", "Opening traps", "Time scrambles"]
+],
+"m-tal": [
+ ["What was Tal's nickname?", "The Magician from Riga", "The Iron Man", "The Butcher", "The Professor"],
+ ["Which side did Tal castle?", "Long (queenside)", "Short (kingside)", "He didn't castle", "Both"],
+ ["Instead of the main move g4, which move did Tal choose?", "Be2", "h4", "a4", "Nb3"],
+ ["Which pawn push hit Black's rook and knight after ...b5?", "e5", "a4", "g4", "c4"],
+ ["Why are Tal's sacrifices so hard to face in practice?", "The defender must find many only-moves", "They're always sound", "They win material at once", "They force a draw"]
+],
+"m-kasparov": [
+ ["Where and when was Kasparov's Immortal played?", "Wijk aan Zee, 1999", "London, 1851", "Moscow, 1985", "Linares, 2005"],
+ ["Why did Topalov choose the Pirc?", "To avoid Kasparov's preparation", "To force a draw", "Because it wins by force", "By accident"],
+ ["Where did both kings end up?", "On the queenside", "On the kingside", "In the centre", "In opposite corners"],
+ ["What did Nd5! do before the rook sacrifice?", "Traded off a defender", "Gave mate", "Won a queen", "Blocked the d-file forever"],
+ ["After 24.Rxd4!!, what happened to Black's king?", "It was chased across the board", "It castled", "It hid on h8", "It stayed safe"]
+],
+"m-zugzwang": [
+ ["Can you pass a move in chess?", "No, and that's why zugzwang exists", "Yes, once per game", "Only in endgames", "Only the king can"],
+ ["Which question reveals a zugzwang?", "What if my opponent could pass?", "Which piece is worth most?", "How many checks do I have?", "Can I castle?"],
+ ["How do you keep zugzwang in your favour?", "Take away the opponent's waiting moves and keep a spare one yourself", "Push all your pawns", "Trade every piece", "Give checks"],
+ ["Which king-and-pawn idea is a kind of zugzwang?", "The opposition", "Castling", "En passant", "Under-promotion"],
+ ["In which positions is zugzwang most common?", "Endgames and blocked positions", "The first five moves", "Open middlegames with queens", "Never in real games"],
+ ["What is a 'spare' move?", "A harmless waiting move you can make when needed", "An illegal move", "A check", "A capture"]
+],
+"m-twoweak": [
+ ["Why is one weakness usually not enough to win?", "It can usually be defended", "It's always a draw", "Weaknesses don't matter", "The rules forbid it"],
+ ["Why should the second weakness be far from the first?", "The defender's pieces are too slow to switch between them", "It's easier to see", "It makes a fortress", "So your king is safe"],
+ ["Besides pawns, which of these can be a weakness?", "A weak square or a passive piece", "A centralised queen", "A protected passed pawn", "A connected rook"],
+ ["What does attacking the first weakness do?", "Ties the defender's pieces down", "Wins at once", "Forces a draw", "Nothing"],
+ ["Which modern game illustrated the method?", "So vs Mamedyarov (2022)", "Morphy's Opera Game", "The Immortal Game", "Kasparov vs Topalov"],
+ ["What kind of play does the method need?", "Patient pressure, then a second front", "A quick mating attack", "Trading everything", "Time pressure"]
+],
+"m-initiative": [
+ ["What should you do before the initiative fades?", "Cash it in for something lasting", "Keep it forever", "Offer a draw", "Retreat"],
+ ["Which kind of move builds the initiative?", "A developing or improving move that comes with a threat", "A quiet retreat", "A random pawn move", "Resigning"],
+ ["What can keep the initiative when direct attacks run out?", "X-ray pressure and quiet threats", "Trading queens", "Castling", "Nothing"],
+ ["Who decides what happens next when you have the initiative?", "You", "Your opponent", "The clock", "Nobody"],
+ ["Which lasting gains can the initiative bring?", "Material, a better structure or a weak king", "A faster clock", "A new opening", "Nothing"],
+ ["Is having the initiative the same as giving checks?", "No, positional threats and key squares count too", "Yes, only checks", "Only captures", "Only pawn moves"]
+],
+"m-calc": [
+ ["What should you understand before you calculate?", "The position: material and both kings", "Your rating", "The opening's name", "The time control"],
+ ["Why prefer the most forcing option in an attack?", "A weak threat gives the opponent time", "Forcing moves are always sound", "They save clock time only", "The rules say so"],
+ ["What do 'forward' moves go into?", "The opponent's half of the board", "Your own back rank", "The corners", "Nowhere"],
+ ["What should you keep clear before playing the first move of a line?", "The final position", "The opening name", "Your opponent's face", "The number of pawns"],
+ ["Is calculating as deep as possible the main goal?", "No, calculating the right moves well is", "Yes, always", "Only in blitz", "Only for engines"],
+ ["Which opponent replies deserve the most attention?", "Their forcing replies", "The ones you hope for", "Random moves", "King moves only"]
+]
+}

@@ -1,5 +1,5 @@
 import { tx } from "./i18n.ts";
-import { createStore } from "./store.ts";
+import { createStore, playStore } from "./store.ts";
 
 export type Level = "Beginner" | "Intermediate" | "Skilled" | "Master";
 export const LEVELS: Level[] = ["Beginner", "Intermediate", "Skilled", "Master"];
@@ -62,14 +62,61 @@ export function markLesson(id: string, patch: Partial<LessonProgress>) {
   courseStore.set((s) => ({ progress: { ...s.progress, [id]: { ...s.progress[id], ...patch } }, lastLesson: id }));
 }
 
-/** The lesson to continue with: the first unpassed lesson after the last one touched, else the first unpassed overall. */
-export function nextLesson(courses: Course[]): { course: Course; lesson: Lesson; index: number } | null {
+/**
+ * v1.9.0: where each course sits on the skill question's scale (lib/skill.ts: 100 Complete beginner, 400 Decent
+ * chesser, 800 Knows the game, 1200 Intermediate, 1800 Advanced, 2100 Expert). Every course BELOW the player's answer
+ * shows as "Skipped: at your level" (not a passed exam, no XP or badge) and the first course at their level is next.
+ * Skips are worked out from the current answer every time, so changing the level in Settings moves them, and a lesson
+ * that was really passed always stays passed. Skipped courses stay open; passing one counts normally.
+ */
+export const COURSE_SKILL: Record<string, number> = {
+  "b-rules": 100,
+  "b-tactics": 400,
+  "b-openings": 400,
+  "b-optraps": 400,
+  "b-endgames": 400,
+  "b-thinking": 400,
+  "i-tactics": 800,
+  "i-mates": 800,
+  "i-attack": 800,
+  "i-white": 800,
+  "i-black": 800,
+  "i-practical": 800,
+  "i-pawns": 1200,
+  "i-middlegame": 1200,
+  "i-endings": 1200,
+  "s-positional": 1800,
+  "s-structures": 1800,
+  "s-attack": 1800,
+  "s-visual": 1800,
+  "s-defence": 1800,
+  "s-rooks": 1800,
+  "s-tactics": 1800,
+  "m-strategy": 2100,
+  "m-endgames": 2100,
+  "m-theory": 2100,
+  "m-classics": 2100,
+  "m-thinking": 2100,
+};
+/** this course is below the player's level (skill = the "How well do you play chess?" answer; none = nothing skipped) */
+export function courseSkipped(courseId: string, skill: number | undefined = playStore.get().skill): boolean {
+  return skill != null && (COURSE_SKILL[courseId] ?? 0) < skill;
+}
+/** passed, or skipped at the player's level */
+export function lessonDone(courseId: string, lessonId: string, progress: Record<string, LessonProgress>, skill: number | undefined = playStore.get().skill): boolean {
+  return !!progress[lessonId]?.passed || courseSkipped(courseId, skill);
+}
+
+/** The lesson to continue with: the first lesson not done after the last one touched, else the first not done overall.
+ *  v1.9.0: courses below the player's level count as done here (skipped). */
+export function nextLesson(courses: Course[], skill: number | undefined = playStore.get().skill): { course: Course; lesson: Lesson; index: number } | null {
   const all = courses.flatMap((c) => c.lessons.map((l) => ({ course: c, lesson: l })));
   const { progress, lastLesson } = courseStore.get();
+  const done = (i: number) => lessonDone(all[i].course.id, all[i].lesson.id, progress, skill);
   const start = lastLesson ? all.findIndex((x) => x.lesson.id === lastLesson) : -1;
-  if (start >= 0 && !progress[all[start].lesson.id]?.passed) return { ...all[start], index: start };
-  for (let i = Math.max(0, start); i < all.length; i++) if (!progress[all[i].lesson.id]?.passed) return { ...all[i], index: i };
-  for (let i = 0; i < all.length; i++) if (!progress[all[i].lesson.id]?.passed) return { ...all[i], index: i };
+  if (start >= 0 && !done(start)) return { ...all[start], index: start };
+  for (let i = Math.max(0, start); i < all.length; i++) if (!done(i)) return { ...all[i], index: i };
+  for (let i = 0; i < all.length; i++) if (!done(i)) return { ...all[i], index: i };
   return null;
 }
 

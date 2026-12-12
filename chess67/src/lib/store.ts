@@ -114,22 +114,11 @@ export const BOARD_THEMES: BoardTheme[] = [
 /** Piece sets (credits and licences: public/pieces/LICENSE.md). The first one is the default (v1.8.4: Classic). */
 export const PIECE_SETS = [
   { id: "cburnett", name: "Classic", credit: "Colin M.L. Burnett, GPLv2+" },
-  { id: "staunty", name: "Staunty", credit: "sadsnake1, CC BY-NC-SA 4.0" },
-  { id: "maestro", name: "Maestro", credit: "sadsnake1, CC BY-NC-SA 4.0" },
   { id: "merida", name: "Merida", credit: "Armando Hernandez Marroquin, GPLv2+" },
-  { id: "california", name: "California", credit: "Jerry S., CC BY-NC-SA 4.0" },
-  { id: "cardinal", name: "Cardinal", credit: "sadsnake1, CC BY-NC-SA 4.0" },
-  { id: "fresca", name: "Fresca", credit: "sadsnake1, CC BY-NC-SA 4.0" },
-  { id: "tatiana", name: "Tatiana", credit: "sadsnake1, CC BY-NC-SA 4.0" },
   { id: "pirouetti", name: "Pirouetti", credit: "pirouetti, AGPLv3+" },
   // v1.7: more free sets from lichess (licences checked against lila's COPYING.md, see public/pieces/LICENSE.md)
+  // v1.9.0: every set under a non-commercial licence (CC BY-NC / BY-NC-SA) was removed: Chess 67 sells Plus now
   { id: "chessnut", name: "Chessnut", credit: "Alexis Luengas, Apache 2.0" },
-  { id: "gioco", name: "Gioco", credit: "sadsnake1, CC BY-NC-SA 4.0" },
-  { id: "icpieces", name: "IC Pieces", credit: "sadsnake1, CC BY-NC-SA 4.0" },
-  { id: "dubrovny", name: "Dubrovny", credit: "sadsnake1, CC BY-NC-SA 4.0" },
-  { id: "caliente", name: "Caliente", credit: "avi, CC BY-NC-SA 4.0" },
-  { id: "anarcandy", name: "Anarcandy", credit: "caderek, CC BY-NC-SA 4.0" },
-  { id: "cooke", name: "Cooke", credit: "fejfar, CC BY-NC-SA 4.0" },
   { id: "fantasy", name: "Fantasy", credit: "Maurizio Monge, MIT" },
   { id: "celtic", name: "Celtic", credit: "Maurizio Monge, MIT" },
   { id: "spatial", name: "Spatial", credit: "Maurizio Monge, MIT" },
@@ -267,7 +256,12 @@ if (!["light", "dark", "auto"].includes(settingsStore.get().appearance)) setting
     storeFor("settings")!.replace({ ...st, ...next });
   }
 }
-if (!PIECE_SETS.some((p) => p.id === settingsStore.get().pieceSet)) settingsStore.set({ pieceSet: NEW_DEFAULTS.pieceSet });
+// v1.9.0: a removed set (the non-commercial ones), also when it comes back from an account copy, becomes Classic
+const fixPieces = () => {
+  if (!PIECE_SETS.some((p) => p.id === settingsStore.get().pieceSet)) settingsStore.set({ pieceSet: NEW_DEFAULTS.pieceSet });
+};
+fixPieces();
+settingsStore.subscribe(fixPieces);
 // v1.1: bright theme is the default unless the user chose dark themselves
 if (!settingsStore.get().themeChosen && settingsStore.get().appTheme !== "light") settingsStore.set({ appTheme: "light" });
 

@@ -1,3 +1,6 @@
+import { useUnlocked } from "../lib/plus.ts";
+import { navigate } from "../lib/nav.ts";
+import { GoldKing } from "./Plus.tsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Chess } from "chess.js";
 import Board, { type Arrow } from "./Board.tsx";
@@ -184,7 +187,9 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
 
   // v1.7.4: users who trained before the picker existed keep all lines until they pick
   const legacy = st.families === null && Object.keys(st.cards).length > 0;
-  const allMode = st.allLines || legacy;
+  // v1.9.0 Plus: drills on every line; free players drill their chosen repertoire (everyone while PLUS_LIVE is off)
+  const plusOpen = useUnlocked();
+  const allMode = plusOpen ? st.allLines || legacy : false;
   const chosen = st.families ?? [];
   const [picking, setPicking] = useState(false);
   const needPick = !allMode && !chosen.length;
@@ -365,6 +370,7 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
           setPicking(false);
         }}
         onAll={() => {
+          if (!plusOpen) return navigate("plus");
           trainerStore.set({ allLines: true });
           setPicking(false);
         }}
@@ -419,7 +425,7 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
             <button className="btn" onClick={() => setPicking(true)}>
               {chosen.length ? t("Add more openings") : t("Pick your openings")}
             </button>
-            {!allMode && (
+            {!allMode && plusOpen && (
               <button className="btn" onClick={() => trainerStore.set({ allLines: true })}>
                 {t("All lines")}
               </button>
@@ -467,8 +473,9 @@ export default function OpeningTrainer({ lines }: { lines: Line[] }) {
                 <button className={!allMode ? "on" : ""} onClick={() => (chosen.length ? trainerStore.set({ allLines: false }) : setPicking(true))}>
                   {t("My openings")}
                 </button>
-                <button className={allMode ? "on" : ""} onClick={() => trainerStore.set({ allLines: true })}>
+                <button className={allMode ? "on" : ""} onClick={() => (plusOpen ? trainerStore.set({ allLines: true }) : navigate("plus"))} title={plusOpen ? undefined : t("Drills on every line are part of Plus.")}>
                   {t("All lines")}
+                  {!plusOpen && <GoldKing size={14} />}
                 </button>
               </div>
               {!allMode &&

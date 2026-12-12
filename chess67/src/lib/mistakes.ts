@@ -11,6 +11,9 @@ export interface MistakePuzzle extends Puzzle {
   played: string;
 }
 
+import { fixOrder } from "./fixOrder.ts";
+export { fixOrder, FIX_CLASSES } from "./fixOrder.ts";
+
 export function mistakePuzzles(): MistakePuzzle[] {
   const out: MistakePuzzle[] = [];
   for (const g of gamesStore.get().games) {
@@ -27,10 +30,12 @@ export function mistakePuzzles(): MistakePuzzle[] {
     const fens = main.map((n) => n.fen);
     const ucis = main.slice(1).map((n) => n.uci!);
     if (ucis.join(" ") !== rv.ucis.join(" ")) continue; // review belongs to a different version of the game
-    rv.review.moves.forEach((m, i) => {
+    // v1.9.0: inaccuracies too, worst first within each game (one puzzle per move)
+    const order = fixOrder(rv.review.moves, (k) => (fens[k].split(" ")[1] as "w" | "b"), g.userColor);
+    order.forEach((k) => {
+      const i = k; // move k is played from position k (fens[k]); the puzzle starts one move earlier
+      const m = rv.review.moves[k];
       if (i < 1 || !m.bestUci) return;
-      if (!["blunder", "mistake", "miss"].includes(m.cls)) return;
-      if (fens[i].split(" ")[1] !== g.userColor) return;
       const opp = g.userColor === "w" ? g.black : g.white;
       out.push({
         id: `my-${g.id}-${i}`,

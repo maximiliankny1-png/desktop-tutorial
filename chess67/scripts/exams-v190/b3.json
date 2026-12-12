@@ -1,0 +1,143 @@
+{
+"b-endprinciples": [
+ ["What is the '3P rule'?", "Push passed pawns", "Protect, prepare, promote the queen", "Play three pawn moves in a row", "Put pieces on pawns"],
+ ["No passed pawn yet. What should you do?", "Prepare the pawn most likely to become one", "Wait for the opponent", "Trade all pawns", "Push every pawn at once"],
+ ["Why are two connected passed pawns so strong?", "They protect each other and are almost unstoppable", "They can move two squares each", "They can't be blocked", "They promote twice"],
+ ["How can a rook stop the enemy king from joining the fight?", "Cut it off along a rank or file", "Stand next to it", "Give endless checks", "Trade itself off"],
+ ["Queen against a pawn on the 7th: what do the zigzag checks achieve?", "They force the king in front of its pawn, gaining time for your king", "They win the pawn at once", "They give stalemate", "They swap queens"],
+ ["In the endgame, the king should be used…", "Actively, like an extra attacking piece", "Only for defence in the corner", "Behind its own pawns", "As little as possible"]
+],
+"b-cct": [
+ ["Your opponent threatens something. Before answering, you should…", "Still check your own checks, captures and threats", "Answer the threat at once without looking", "Offer a draw", "Move the king"],
+ ["When is a check worth playing?", "When the follow-up improves your position", "Always, every check is good", "Never in the opening", "Only with the queen"],
+ ["After a forcing move, what do you do with the checklist?", "Run it again in the new position", "Stop, the work is done", "Only look at captures", "Only look at the opponent's threats"],
+ ["Is it ever right to give a rook for a bishop?", "Yes, if the forcing line wins more a few moves later", "Never", "Only in the opening", "Only if the bishop gives check"],
+ ["Checks and captures give nothing. What's next on the list?", "Threats that win something bigger", "Random pawn moves", "Resigning", "Moving the king"],
+ ["Why look at the opponent's captures too?", "To see what they can take after your move", "To copy their moves", "To slow the game down", "It isn't necessary"]
+],
+"b-blunders": [
+ ["Why do many blunders happen?", "We move on autopilot without checking the square", "Pieces are hard to see", "The clock is too slow", "Because of en passant"],
+ ["Over the board, until when can you still change the square of a touched piece?", "Until you let go of it", "Never once touched", "Until your opponent moves", "Until the end of the game"],
+ ["Online there's no touch-move. What is the same habit there?", "Stop and look at the position again before you click", "Premove every move", "Click as fast as possible", "Play only forced moves"],
+ ["Your first plan fails. What's the mistake to avoid?", "Jumping to a second plan without checking it", "Thinking again", "Looking at checks", "Taking your hand off the board"],
+ ["What happened to the queen in the typical autopilot blunder?", "It landed on a square where it could simply be taken", "It gave checkmate", "It was promoted", "It castled"],
+ ["Why does taking your hand off the board help?", "Your hand blocks your view and makes you rush", "It's required by the rules", "It stops the clock", "It lets you touch another piece"]
+],
+"b-notation": [
+ ["What does exd5 mean?", "The e-pawn captures on d5", "The king moves to e5", "A piece on e captures a queen", "The d-pawn moves to e5"],
+ ["How is castling on the king's side written?", "O-O", "O-O-O", "Kg1", "K-R"],
+ ["What does e8=Q mean?", "A pawn promotes to a queen on e8", "The queen moves to e8", "A pawn captures on e8", "Check on e8"],
+ ["Which square is the bottom-left corner from White's side?", "a1", "h1", "a8", "h8"],
+ ["Two rooks, on e1 and e3, can both go to e2. How do you write the e1 rook's move?", "R1e2", "Ree2", "Re1e2+", "Rae2"],
+ ["What does the + sign after a move mean?", "Check", "Checkmate", "A good move", "A capture"]
+],
+"b-clock": [
+ ["Roughly how much of your time does the example budget give the middlegame?", "About 45%", "About 5%", "About 90%", "None"],
+ ["Why write your time on the scoresheet?", "It shows where you spent time when you analyse later", "The rules demand it", "To stop the clock", "To distract your opponent"],
+ ["You're down on time. How should you play?", "Keep it simple with improving and forcing moves", "Start a long calculation", "Make random fast moves", "Offer a draw every move"],
+ ["You're up on time. Should you play fast too?", "No, still take the time the position needs", "Yes, always blitz", "Only in the endgame", "Yes, to flag your opponent"],
+ ["Where do players often lose a lot of time?", "The first move after their preparation ends", "On forced recaptures", "On the first move of the game", "While the opponent thinks"],
+ ["How far behind your opponent on the clock should you let yourself fall?", "Not more than a few minutes", "Half your time", "It doesn't matter", "Exactly ten minutes"]
+],
+"i-deflection": [
+ ["What is another name for deflection mentioned in the lesson?", "Decoy", "Zwischenzug", "Fianchetto", "Opposition"],
+ ["Which pieces are the best deflection targets?", "Pieces with only one defender", "Pieces defended three times", "Pawns on the 2nd rank", "The king in the corner"],
+ ["Your opponent tries to trade first. What should you look for?", "An in-between capture with check", "A quiet pawn move", "Castling", "A draw offer"],
+ ["How can a check help set up a deflection?", "It forces a block or move, so the king can be lured off what it protects", "Checks stop all tactics", "It wins the queen directly every time", "It never helps"],
+ ["In a pawn race, what can a knight check like ...Ne2+ deflect?", "The piece guarding the promotion square", "Your own king", "A pawn on the 2nd rank", "Nothing"]
+],
+"i-decoy": [
+ ["What does a decoy usually involve?", "A sacrifice that lures a piece onto a bad square", "A quiet retreat", "Castling", "Trading pawns"],
+ ["Why can a piece be 'protected' without any direct recapture?", "A tactic, like a fork, punishes taking it", "Pieces are always protected", "The rules forbid taking it", "It's on its starting square"],
+ ["Do decoys always win material?", "No, sometimes they set up a mating net", "Yes, always", "Only with knights", "Only in the endgame"],
+ ["In the Bxf7+ example, why can't the king go to d7?", "It isn't a legal square for the king there", "The king can't move", "The queen stands there", "It's checkmate"],
+ ["What question helps you find a decoy?", "Which square would be terrible for their king or queen, and can I force it there?", "Which pawn can I push?", "How do I castle fastest?", "Which piece is worth the least?"]
+],
+"i-removing": [
+ ["A piece is attacked twice and defended twice. How can you win it?", "Capture or chase away one defender", "Attack it a third time is never possible", "Wait for the opponent", "Trade queens"],
+ ["Why is threatening a defender with a cheaper piece strong?", "The opponent can't save both pieces", "Cheap pieces can't be taken", "It's always check", "It forces castling"],
+ ["Why is merely offering a trade (like Bb5 offering a swap) not enough?", "The opponent can just trade and keep everything defended", "Trades are illegal", "It loses the bishop for free", "It is always stalemate"],
+ ["What is the most common way of removing a defender?", "Deflection", "Castling", "En passant", "Promotion"],
+ ["Before playing a 'removing the defender' tactic, you must check…", "The opponent's best defence", "Only your own threats", "The clock", "Nothing"]
+],
+"i-overload": [
+ ["How many jobs does an overloaded defender have?", "More than one", "None", "Exactly one", "It depends on the clock"],
+ ["What happens when you make an overloaded piece do one job?", "The other job fails", "Both jobs are done", "The piece becomes stronger", "The game is drawn"],
+ ["Can a pawn be overloaded?", "Yes, pawns can be overloaded too", "No, only pieces", "Only on the 7th rank", "Only if it is passed"],
+ ["In the Nd5 example, what happens once the f6 knight is gone?", "Qxh7 is mate with the bishop's help", "Black castles", "White loses the queen", "Nothing"],
+ ["Before letting one of your pieces guard several things, ask…", "Can the opponent exploit it?", "Is it a knight?", "Is it my turn?", "Can I castle?"]
+],
+"i-zwischenzug": [
+ ["What is the Italian name for an in-between move?", "Intermezzo", "Fianchetto", "Piano", "Gambit"],
+ ["After an in-between check, what usually still happens?", "You make the expected move anyway", "The game ends", "Your opponent gets two moves", "You must retreat"],
+ ["Your queen is lost anyway. What should you do with it first?", "Take the most valuable thing you can", "Retreat it", "Give it back for nothing", "Hide it in the corner"],
+ ["When your opponent wins material, what should you look for before recapturing?", "A counter-threat such as a mate threat", "The draw button", "A pawn push on the edge", "Nothing; recapture at once"],
+ ["In the …Bxf3+ example, what did the in-between check gain?", "Rook against bishop instead of an even trade", "A draw", "Nothing", "The opponent's king"]
+],
+"tac-cct": [
+ ["Besides checks, captures and threats, what else does the full method list?", "Pawn contacts and breaks", "Castling rights", "The clock times", "Opening names"],
+ ["What do you do after listing the candidates?", "Cross them out one by one, checking forcing replies", "Play the first one", "Play the one with the most pieces", "Pick one at random"],
+ ["At first, where should you write the candidate moves?", "On paper", "Nowhere", "On the board", "In the chat"],
+ ["What is calculation called in the lesson?", "The most important skill in chess", "A waste of time", "Only for grandmasters", "Something engines do"],
+ ["Why do 'stupid' checks deserve a look?", "Some of them win", "They're always bad", "They save time", "They force stalemate"]
+],
+"mate-all": [
+ ["What is 'luft'?", "An escape square for the king, made with a pawn move", "A type of castling", "A queen sacrifice", "A knight fork"],
+ ["In Boden's mate, which pieces mate?", "Two bishops on crossing diagonals", "Two knights", "Two rooks", "Queen and king"],
+ ["What blocks the king in an epaulette mate?", "Its own pieces on both sides", "Enemy pawns", "The board edge only", "Two enemy rooks"],
+ ["Where is the king in the Arabian mate?", "In the corner", "In the centre", "On the 4th rank", "Next to its queen"],
+ ["Why learn mating patterns?", "They appear again and again in real games", "They're only for puzzles", "They're required by the rules", "They replace calculation completely"]
+],
+"mate-four": [
+ ["What made the back rank weak in the Capablanca example?", "Overloaded defenders deflected by a queen sacrifice", "An open h-file", "A missing queen", "Doubled pawns"],
+ ["In a hook mate, what protects the knight?", "A pawn or another piece", "The king", "Nothing", "The opponent's rook"],
+ ["Which piece gives the final mate in a smothered mate?", "A knight", "A rook", "A bishop", "A pawn"],
+ ["Why did White give up a piece with Rxf7 then Ke5 in the example?", "Black couldn't stop the doubled rooks returning to the 7th", "To force a draw", "To castle", "To promote a pawn"],
+ ["What does a queen sacrifice often force before a smothered mate?", "A rook onto the square that blocks the king", "The king into the centre", "A pawn promotion", "A trade of knights"]
+],
+"mate-smothered": [
+ ["Which pieces surround the king in a smothered mate?", "Its own pieces", "The opponent's pawns", "Two enemy queens", "Nobody; the king is alone"],
+ ["How can the defender stop a smothered mate after the knight checks?", "Only by capturing the knight", "By blocking the check", "By castling", "It can't be in check"],
+ ["When the enemy king is surrounded by its own pieces, what should you check?", "Which squares your knights can reach", "Whether you can castle", "Your pawn structure", "The 50-move rule"],
+ ["In the Sicilian example, which Black move boxed in his own king?", "...Ne7", "...e5", "...a6", "...Qa5"],
+ ["Why does a knight suit this mate best?", "It jumps, so it can't be blocked", "It's the strongest piece", "It moves along ranks", "It can't be captured"]
+],
+"i-anastasia": [
+ ["Where does the king stand in Anastasia's mate?", "On the edge, driven out of its castled position", "In the centre", "In the opposite corner, next to its queen", "On its starting square"],
+ ["Which squares does a knight on e7 cover for a king on h8?", "g6 and g8", "h7 and h6", "f7 and f8", "e8 and d8"],
+ ["What blocks the king's last flight square in the typical pattern?", "Its own g-pawn", "A White pawn", "The queen", "Nothing"],
+ ["Which heavy piece delivers the mate along the edge file?", "A rook (or queen)", "A bishop", "A knight", "A pawn"],
+ ["What is the 'skeleton' of Anastasia's mate?", "Edge king, knight covering escapes, heavy piece on the open edge file", "Two bishops and a king", "Queen and king against king", "Pawn on the 7th rank"]
+],
+"i-legal": [
+ ["In Legal's trap, after 6.Nxe5 Bxd1 7.Bxf7+, where must Black's king go?", "e7", "d7", "f8", "e8"],
+ ["Which White pieces give Legal's mate?", "Two knights and a bishop", "Queen and rook", "Two bishops", "Rook and knight"],
+ ["If Black doesn't take the queen but plays ...Nxe5 (bishop on h5), what does White do?", "Take the bishop, Qxh5, and stay a pawn up", "Resign", "Castle", "Play Nd5#"],
+ ["Which move does Black play to pin the knight in the trap line?", "...Bg4", "...Bc5", "...Nf6", "...Be7"],
+ ["What does h3 force before Nxe5?", "The bishop must decide: take, retreat to h5, or retreat elsewhere", "Castling", "A queen trade", "Nothing"]
+],
+"i-oppcastle": [
+ ["What decides most opposite-side castling races?", "Who makes contact first", "Who has more pawns", "Who castled first", "Who has the bishop pair"],
+ ["Why can a wasted tempo lose the game here?", "The race is so close that every move counts", "Tempo means a piece", "It breaks the 50-move rule", "It forces a draw"],
+ ["How can the defender keep files closed?", "By not taking the attacking pawn", "By taking everything", "By castling again", "By trading queens"],
+ ["What should you do instead of slow preparation like h5 and Rg1?", "Make contact at once, even with a pawn offer", "Castle again", "Trade queens", "Wait for the opponent"],
+ ["When you look for the mate, which moves come first?", "Checks", "Quiet king moves", "Pawn pushes on the other wing", "Retreats"],
+ ["Which pieces should join the pawn storm?", "Every piece, especially the rooks on the opening files", "Only the king", "Only pawns", "Only the queen"]
+],
+"i-h6attack": [
+ ["What is the pawn on h6 called in attacking terms?", "A hook for your pawns", "A passed pawn", "A backward pawn", "An isolated pawn"],
+ ["Why can White offer g4 as a sacrifice?", "If Black takes, the g-file opens for White's rooks", "It wins the queen", "It forces mate in one", "It stops castling"],
+ ["Black has played ...h6. When should Black castle?", "After the opponent commits, so he can't simply castle the other way and storm", "Always at once", "Never", "Only queenside"],
+ ["A rook on the g-file pins g7. Which bishop capture then works?", "Bxh6", "Bxa7", "Bxf7", "Bxd5"],
+ ["After opening lines, what should you avoid?", "Drifting into a slow plan", "Using the open files", "Bringing rooks", "Giving checks"],
+ ["What should you find before calculating an attack?", "Your top three candidate moves", "The opening name", "Your opponent's rating", "The number of pawns"]
+],
+"i-matepatterns": [
+ ["Which battery often mates on h7?", "Queen and bishop", "Two knights", "Rook and king", "Two pawns"],
+ ["What does the Greek gift Bxh7+ usually prepare?", "Ng5 and a queen attack on the king", "A queen trade", "Castling", "A pawn promotion"],
+ ["Which defender often guards h7 and must be removed?", "The knight on f6", "The rook on a8", "The bishop on c8", "The pawn on a7"],
+ ["When the dark-squared bishop is gone, which mate idea gets stronger?", "A queen-and-bishop clamp on the dark squares near g7", "Smothered mate in the corner", "The ladder mate", "Back-rank mate only"],
+ ["In a knight-and-bishop clamp, which piece gives mate?", "The knight, while the bishop takes away squares", "The bishop alone", "The king", "A pawn"],
+ ["In the 'boomerang', what does the bishop do after capturing?", "Comes back to cut off the king's escape", "Stays on h7", "Gets traded for a rook", "Promotes"]
+]
+}
