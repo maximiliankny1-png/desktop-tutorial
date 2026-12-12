@@ -1,3 +1,32 @@
+# Session handoff: v1.9.0 (12 Dec 2026, builder on the PC)
+
+Did `v190/PROMPT.md` (details: CHECKLIST.md 2026-12-12 v1.9.0, `chess67/CLAUDE.md` v1.9.0 line). **Plus is built and switched off** (`app_config.plus_live = false`): nothing is limited and no price is shown until you turn it on. Also: private live-game channel, the 12 non-commercial piece sets removed (`LICENSES.md`), Play > Lichess, Game Review on one page with "Fix your mistakes", promo codes, courses start at your level, 10-question exams, ad spaces (off), golden king badge / top-bar entry / dev avatar.
+
+## Your to-do list for turning on Plus
+1. **Register the business** (needed by Paddle, Google Play payments, VAT and the legal notice). Then update `PROVIDER` in `scripts/legal-pages.mjs` and run `npm run legal`.
+2. **Paddle** (paddle.com): create an account and finish verification (business details, website review). Create the product "Chess 67 Plus" with two prices: USD 2.99 / month and USD 19.99 / year. Then:
+   - Developer tools > Authentication: a **client-side token** and an **API key**.
+   - Notification destination: URL `https://nklszmlsmtlrlhtniybf.supabase.co/functions/v1/paddle-webhook`, events `subscription.*` and `adjustment.*`; copy its **secret**.
+   - Customer portal: on (default).
+   - In `.env.production` (public values): `VITE_PADDLE_CLIENT_TOKEN=...`, `VITE_PADDLE_ENV=production`, `VITE_PADDLE_PRICE_MONTHLY=pri_...`, `VITE_PADDLE_PRICE_YEARLY=pri_...`.
+   - Supabase secrets (prod): `PADDLE_WEBHOOK_SECRET`, `PADDLE_API_KEY`, `PADDLE_ENV=production`.
+   - Try it first with a Paddle **sandbox** account (`VITE_PADDLE_ENV=sandbox`, `PADDLE_ENV=sandbox`, sandbox keys) on the dev project.
+3. **Google Play**: Play Console > set up a **payments (merchant) profile**; upload the app (package `com.chess67.app`, signed with the existing key) at least to internal testing; Monetize > Subscriptions: `plus_monthly` and `plus_yearly` with one base plan each (auto-renewing). Google Cloud: a **service account** with access in Play Console (Users and permissions: view financial data, manage orders and subscriptions); its JSON key -> Supabase secret `GOOGLE_PLAY_SERVICE_ACCOUNT`. Real-time developer notifications: a Pub/Sub topic with a push subscription to `https://nklszmlsmtlrlhtniybf.supabase.co/functions/v1/play-verify?key=<random>` and the same random string as secret `PLAY_RTDN_KEY`. Add license testers for test purchases.
+4. **Secrets**: `supabase secrets set --project-ref nklszmlsmtlrlhtniybf NAME=value ...` (never commit them).
+5. **Turn it on**: in SQL (Dashboard > SQL editor): `update public.app_config set value = 'true' where key = 'plus_live';` (apps pick it up within 30 min / on the next start). Turning it off again is the same with `'false'`.
+
+Ads (later, optional): business registration + an EU consent banner (CMP) first, then AdSense (website) / AdMob (Android, needs a native plugin), ids in `VITE_ADSENSE_CLIENT`, `VITE_ADSENSE_SLOT_SIDE`, `VITE_ADSENSE_SLOT_BANNER`, and `update public.app_config set value='true' where key='ads_live'`. Until then the spaces show our own posters, and only once Plus is on.
+
+Promo codes: put the prod secret key (`sb_secret_...`) as `SUPABASE_SECRET_KEY=` in `C:\Chess 67\.env.local` (git-ignored), then `node scripts/promo.mjs create --days 30 --uses 10 --note testers` / `list` / `disable <code>`.
+
+## Not done / skipped
+- Exams stay English (all course content is English by design; only the UI is translated).
+- No real Lichess game was played (no Lichess test account); the Board API flow is covered by a mocked stream.
+- The correctly signed Paddle webhook was not run end to end (setting a test secret on dev was refused in agent mode); bad/missing/wrong-secret signatures are rejected on dev, signing logic is unit-tested.
+- App icon and profile pictures unchanged, as asked (Part D/E).
+
+---
+
 # Session handoff: v1.8.4 (11 Dec 2026, builder on the PC)
 
 Did `v184/PROMPT.md` (details: CHECKLIST.md 2026-12-11 v1.8.4, `chess67/CLAUDE.md` v1.8.4 line + "Where data lives"). **Online moves** now reach the opponent by Realtime broadcast (~60 ms on prod) and older server copies can't roll a move back; `make-move` (deployed to dev + prod) waits for the move it answers and answers `{warm:true}`. **Per-player data:** sign-out resets the device to a new player's state; another account fully replaces local data. **Defaults:** Green, Classic, Soft felt 40%. **Skill question** on first start (web Home card, app setup step, Settings). Test accounts made on prod by `scripts/test-v184.mjs` (`maximilian.kny1+c67v184...` plus-addresses, confirmed by SQL) were deleted by the script; their confirmation emails may be in the inbox. Release `chess67-v1.8.4` (exe, AppImage, deb, signed APK; dmg waits for a macOS runner, re-run `npm run deploy` when it lands), website live with 1.8.4, installed on the PC. Skipped: desktop-app account-switch test and clean WebView folder start (would wipe the user's own local data on this PC).

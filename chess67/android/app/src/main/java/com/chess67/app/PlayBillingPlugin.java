@@ -71,7 +71,7 @@ public class PlayBillingPlugin extends Plugin implements PurchasesUpdatedListene
                 JSArray out = new JSArray();
                 details.clear();
                 if (res != null) {
-                    for (ProductDetails d : res.getProductDetailsList()) {
+                    for (ProductDetails d : res) {
                         details.add(d);
                         JSObject o = new JSObject();
                         o.put("id", d.getProductId());
