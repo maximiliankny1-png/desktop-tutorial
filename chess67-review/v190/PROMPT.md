@@ -73,6 +73,15 @@ PART G: GAME REVIEW ON ONE PAGE, PUZZLES FROM YOUR MISTAKES, PROMO CODES
 2. Puzzles from your mistakes (Plus): at the end of every review, a "Fix your mistakes" section turns each of your inaccuracies, mistakes, misses and blunders into a puzzle (one per move, worst first). The player gets the position before their move and tries to find a better one. A correct move is confirmed. A wrong move, or the "Show me" button, plays the engine's best line out on the board. Save them in a "My mistakes" list in Puzzles so they can be replayed. Free players see the section locked with one short line about Plus (while PLUS_LIVE is off, everyone gets it).
 3. Promo codes for Plus: a `promo_codes` table (code stored hashed, Plus length in days or forever, max uses, expiry date, note) and `promo_redemptions` (who used which code, when). Only the server can read or write them (RLS on, no grants for anon/authenticated). A `redeem_promo(code)` function (security definer, rate-limited, one use per account per code) adds a Plus entry to `subscriptions` with source `promo` and the end date, or none for forever. Add "Redeem code" under More > Account. Codes are created only by the developer: write `scripts/promo.mjs` (uses the service key from the local .env, never shipped) to create, list and disable codes, e.g. `node scripts/promo.mjs create --days 30 --uses 10 --note testers`. Give the developer's own account Plus forever. Test: a valid code works once, a used/expired/wrong code gives a clear message, and a signed-in user can't read the codes table.
 
+PART H: COURSES START AT YOUR LEVEL, LONGER EXAMS
+1. Skill level unlocks the courses: the "How well do you play chess?" answer from v1.8.4 decides where a player starts in Learn.
+   - Complete beginner: starts at the first course and does them all.
+   - Higher levels: every course below their level is marked done ("Skipped: at your level", not counted as passed exams or XP/badges) and the first course at their level is next. Map each course to a level in one table in the code and list it in your summary.
+   - Skipped courses stay open: players can still do them, and passing one then counts normally.
+   - If the player changes their level later (Settings), the skips update, but a course they really finished never goes back to undone.
+   - Existing players keep everything they've done.
+2. Exams: every exam in Learn gets 10 questions instead of 5. Write the new questions for each course's topic, mixed types as now. Every position must be legal, checked with chess.js, and every answer checked with Stockfish where a move is the answer. Add the new questions in all 41 languages. Pass mark stays the same percentage (e.g. 4/5 becomes 8/10). Key points and exams are Plus (Part A), so this makes Plus worth more.
+
 PART F: QA, RELEASE, INSTALL
 - Run `npm test`, `npm run test:web`, the new Plus, Lichess and Realtime tests and the v1.8.4 tests. Everything must pass.
 - New strings in all 41 locales.
