@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- Alert animation, rendered to transparent .webm for StreamElements (see SETUP.md).
+     alert.html?type=follow|sub|raid|cheer|tip   (4 seconds, 900x420) -->
+<html><head><meta charset="utf-8"><title>alert</title>
+<style>html,body{margin:0;width:900px;height:420px;overflow:hidden;background:transparent}canvas{display:block}</style></head>
+<body><canvas id="c" width="900" height="420"></canvas>
+<script src="kit.js"></script>
+<script>
+{
+const g = c.getContext('2d'), W = 900, H = 420, D = 4;
+const A = {
+  follow: ['NEW FOLLOWER!', COL.cyan, COL.purple],
+  sub: ['NEW SUB!', COL.purple, COL.cyan],
+  raid: ['RAID INCOMING!', COL.yellow, COL.purple],
+  cheer: ['BITS!', COL.cyan, COL.yellow],
+  tip: ['THANK YOU!', COL.green, COL.cyan]
+}[arg('type', 'follow')];
+const back = x => { const s = 1.9; return 1 + (s + 1) * (x - 1) ** 3 + s * (x - 1) ** 2; };
+const cl = x => Math.max(0, Math.min(1, x));
+const parts = Array.from({ length: 26 }, (_, i) => ({ a: i / 26 * Math.PI * 2 + (i % 3) * .2, v: 260 + (i * 73) % 240, s: 12 + (i * 37) % 16, c: i % 2 ? A[1] : A[2] }));
+function draw(t) {
+  g.clearRect(0, 0, W, H);
+  const inn = cl(t / .45), out = cl((t - (D - .45)) / .45);
+  const sc = back(inn) * (1 - out * .3), al = 1 - out;
+  if (al <= 0 || inn <= 0) return;
+  // burst of squares
+  const bt = t - .15;
+  if (bt > 0 && bt < 1.2) parts.forEach(p => {
+    const d = p.v * (1 - (1 - cl(bt / 1.1)) ** 3), x = W / 2 + Math.cos(p.a) * d * 1.4, y = 170 + Math.sin(p.a) * d * .7;
+    g.save(); g.globalAlpha = (1 - cl(bt / 1.2)) * al; g.translate(x, y); g.rotate(bt * 6 + p.a);
+    g.fillStyle = p.c; g.strokeStyle = INK; g.lineWidth = 4; g.fillRect(-p.s / 2, -p.s / 2, p.s, p.s); g.strokeRect(-p.s / 2, -p.s / 2, p.s, p.s); g.restore();
+  });
+  g.save(); g.globalAlpha = al; g.translate(W / 2, 200 + out * 60); g.scale(sc, sc);
+  // banner
+  const bw = 760, bh = 150;
+  g.shadowColor = A[1]; g.shadowBlur = 40;
+  g.fillStyle = INK; rr(g, -bw / 2 - 8, -bh / 2 - 8, bw + 16, bh + 16, 34); g.fill(); g.shadowBlur = 0;
+  const gr = g.createLinearGradient(-bw / 2, 0, bw / 2, 0); gr.addColorStop(0, '#1b0f4d'); gr.addColorStop(1, '#152a6e');
+  g.fillStyle = gr; rr(g, -bw / 2, -bh / 2, bw, bh, 28); g.fill();
+  g.lineWidth = 7; g.strokeStyle = A[1]; g.stroke();
+  // shine sweep
+  const sx = -bw / 2 + ((t * 1.1) % 2) * bw;
+  g.save(); rr(g, -bw / 2, -bh / 2, bw, bh, 28); g.clip(); g.globalAlpha = .18; g.fillStyle = '#fff';
+  g.beginPath(); g.moveTo(sx, -bh / 2); g.lineTo(sx + 60, -bh / 2); g.lineTo(sx - 10, bh / 2); g.lineTo(sx - 70, bh / 2); g.fill(); g.restore();
+  // title text
+  g.font = '80px Lilita'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  const tw = g.measureText(A[0]).width, fs = Math.min(1, (bw - 230) / tw);
+  g.save(); g.translate(60, 6); g.scale(fs, fs); g.lineWidth = 16; g.strokeStyle = INK; g.strokeText(A[0], 0, 0); g.fillStyle = '#fff'; g.fillText(A[0], 0, 0); g.restore();
+  // jumping cube on the left
+  const j = Math.abs(Math.sin(t * Math.PI * 1.6)) * 26;
+  g.save(); g.translate(-bw / 2 + 80, -j + 2); g.rotate(Math.floor(t * 1.6) * Math.PI / 2 + cl((t * 1.6) % 1 * 1.6) * Math.PI / 2); cube(g, 92, A[1], A[2]); g.restore();
+  g.restore();
+}
+window.__ready = fontsReady().then(() => loop(draw));
+}
+</script></body></html>

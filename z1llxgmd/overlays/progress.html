@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- Level progress tracker. OBS Browser source 900x150.
+     progress.html?level=Quantum Processing&best=0&att=0
+     Update best (and att = attempts) in the source's URL when you get a new best. -->
+<html><head><meta charset="utf-8"><title>progress</title>
+<style>
+@font-face{font-family:Lilita;src:url(fonts/LilitaOne.ttf)}
+@font-face{font-family:Mont;src:url(fonts/Montserrat900.ttf);font-weight:900}
+html,body{margin:0;width:100vw;height:100vh;overflow:hidden;background:transparent}
+.box{position:absolute;inset:8px;padding:10px 20px 14px;background:#0A0820dd;border:6px solid #0A0820;border-radius:18px;box-shadow:0 0 0 3px #B57BFF88;display:grid;grid-template-rows:auto 1fr;gap:8px;color:#fff}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.lv{font:clamp(22px,22vh,42px)/1 Lilita,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.at{font:900 clamp(14px,14vh,24px) Mont,sans-serif;opacity:.85;flex:none}
+.tr{position:relative;border:5px solid #fff;border-radius:999px;background:#ffffff1f;box-shadow:0 0 0 4px #0A0820;overflow:hidden}
+.fi{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#3FE0FF,#B57BFF);transition:width 1.2s cubic-bezier(.2,1.4,.4,1);box-shadow:0 0 18px #3FE0FF}
+.pc{position:absolute;inset:0;display:grid;place-items:center;font:clamp(18px,20vh,38px)/1 Lilita,sans-serif;text-shadow:0 0 6px #0A0820,0 3px 0 #0A0820}
+</style></head>
+<body><div class="box"><div class="top"><div class="lv" id="lv"></div><div class="at" id="at"></div></div>
+<div class="tr"><div class="fi" id="fi"></div><div class="pc" id="pc"></div></div></div>
+<script src="kit.js"></script>
+<script>
+{
+const best = Math.max(0, Math.min(100, +arg('best', 0)));
+lv.textContent = arg('level', 'Quantum Processing');
+const a = +arg('att', 0); at.textContent = a ? `${a.toLocaleString('en')} attempts` : '';
+pc.textContent = best >= 100 ? 'COMPLETED!' : `BEST ${best}%`;
+setTimeout(() => fi.style.width = best + '%', 200);
+}
+</script></body></html>

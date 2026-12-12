@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- Bottom info bar. OBS Browser source 1920x90, placed at the bottom.
+     bar.html?m=Goal: Quantum Processing 100%|Type !discord to join the Goons|Follow for daily GD
+     Messages are separated by |, each shows for 8 seconds. -->
+<html><head><meta charset="utf-8"><title>bar</title>
+<style>
+@font-face{font-family:Lilita;src:url(fonts/LilitaOne.ttf)}
+@font-face{font-family:Mont;src:url(fonts/Montserrat900.ttf);font-weight:900}
+html,body{margin:0;width:100vw;height:100vh;overflow:hidden;background:transparent}
+.bar{position:absolute;inset:8px 8px 8px 8px;display:flex;align-items:center;gap:22px;padding:0 22px;background:linear-gradient(90deg,#1b0f4dee,#152a6eee);border:6px solid #0A0820;border-radius:18px;box-shadow:0 0 0 3px #3FE0FF66}
+.logo{display:flex;align-items:center;gap:12px;font:44px Lilita,sans-serif;color:#fff;flex:none}
+.logo i{width:40px;height:40px;background:#3FE0FF;border:4px solid #0A0820;border-radius:5px;box-shadow:inset 0 0 0 9px #3FE0FF,inset 0 0 0 30px #B57BFF}
+.sep{width:6px;align-self:stretch;margin:14px 0;background:linear-gradient(#3FE0FF,#B57BFF);border-radius:3px;flex:none}
+.m{flex:1;font:900 34px Mont,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .4s,transform .4s}
+.m.out{opacity:0;transform:translateY(20px)}
+.cmd{flex:none;font:38px Lilita,sans-serif;color:#0A0820;background:#FFD43B;border:4px solid #0A0820;border-radius:12px;padding:4px 16px}
+</style></head>
+<body><div class="bar"><div class="logo"><i></i>Z1LLxGMD</div><div class="sep"></div><div class="m" id="m"></div><div class="cmd" id="cmd"></div></div>
+<script src="kit.js"></script>
+<script>
+{
+const ms = arg('m', 'Goal: Quantum Processing 100%|Type !discord to join the Goons|Follow for more GD').split('|');
+cmd.textContent = arg('cmd', '!discord');
+let i = 0; m.textContent = ms[0];
+setInterval(() => { m.classList.add('out'); setTimeout(() => { i = (i + 1) % ms.length; m.textContent = ms[i]; m.classList.remove('out'); }, 400); }, 8000);
+}
+</script></body></html>

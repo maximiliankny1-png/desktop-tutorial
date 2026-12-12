@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- Full-screen scenes. OBS Browser source 1920x1080.
+     screen.html?mode=start&t=Quantum Processing grind&min=5
+     mode: start | brb | end    t: subtitle    min: countdown minutes (start only) -->
+<html><head><meta charset="utf-8"><title>Z1LLxGMD screen</title>
+<style>html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0d0b2e}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="kit.js"></script>
+<script>
+{
+const g = c.getContext('2d'), W = 1920, H = 1080, GY = 840;
+const mode = arg('mode', 'start');
+const TXT = { start: 'STARTING SOON', brb: 'BE RIGHT BACK', end: 'THANKS FOR WATCHING' }[mode] || arg('title', 'STARTING SOON');
+const SUB = arg('t', { start: 'Grab a snack, Goons', brb: "Don't go anywhere", end: 'See you next stream, Goons' }[mode]);
+const MIN = +arg('min', 0), V = 520, P = 1.5, JT = 0.52, CX = 430, CS = 86;
+function bg(t) {
+  const gr = g.createLinearGradient(0, 0, W, H);
+  gr.addColorStop(0, '#1b0f4d'); gr.addColorStop(.55, '#152a6e'); gr.addColorStop(1, '#0c4a7a');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  // GD background squares, slow parallax
+  g.save(); g.globalAlpha = .07; g.strokeStyle = '#fff'; g.lineWidth = 3;
+  const s = 220, off = -(t * V * .15) % s;
+  for (let x = off - s; x < W + s; x += s) for (let y = -40; y < GY; y += s) g.strokeRect(x + 10, y + 10, s - 20, s - 20);
+  g.restore();
+  // floating particles
+  for (let i = 0; i < 40; i++) {
+    const x = (i * 397 - t * (40 + i % 5 * 18)) % W, y = (i * 211) % (GY - 80) + 20;
+    g.fillStyle = i % 2 ? 'rgba(63,224,255,.35)' : 'rgba(181,123,255,.35)';
+    const z = 6 + i % 4 * 3; g.fillRect((x + W) % W, y + Math.sin(t + i) * 12, z, z);
+  }
+}
+function ground(t) {
+  g.fillStyle = '#0a1240'; g.fillRect(0, GY, W, H - GY);
+  const b = 120, off = -(t * V) % b;
+  g.strokeStyle = 'rgba(63,224,255,.18)'; g.lineWidth = 3;
+  for (let x = off; x < W + b; x += b) { g.strokeRect(x, GY + 6, b, b); g.strokeRect(x - b / 2, GY + b + 6, b, b); }
+  const gl = g.createLinearGradient(0, 0, W, 0); gl.addColorStop(0, COL.cyan); gl.addColorStop(1, COL.purple);
+  g.shadowColor = COL.cyan; g.shadowBlur = 24; g.fillStyle = gl; g.fillRect(0, GY - 3, W, 6); g.shadowBlur = 0;
+}
+function spikes(t) {
+  const k0 = Math.floor(t / P) - 1;
+  for (let k = k0; k < k0 + 10; k++) {
+    const x = CX + k * P * V - t * V; if (x < -100 || x > W + 100) continue;
+    g.beginPath(); g.moveTo(x - 38, GY); g.lineTo(x, GY - 70); g.lineTo(x + 38, GY); g.closePath();
+    g.fillStyle = '#141432'; g.fill(); g.lineWidth = 6; g.strokeStyle = '#fff'; g.lineJoin = 'round'; g.stroke();
+  }
+}
+function player(t) {
+  const ph = ((t % P) + P) % P; let u = -1;
+  if (ph > P - JT / 2) u = (ph - (P - JT / 2)) / JT; else if (ph < JT / 2) u = (ph + JT / 2) / JT;
+  const y = u < 0 ? 0 : 4 * 190 * u * (1 - u), turns = Math.floor((t + JT / 2) / P);
+  const rot = (turns + (u < 0 ? 0 : u)) * Math.PI / 2;
+  // trail
+  for (let i = 1; i < 8; i++) { g.globalAlpha = .12 * (8 - i) / 8; g.fillStyle = COL.cyan; g.fillRect(CX - CS / 2 - i * 26, GY - CS - y + 10, CS * .6, CS * .6); }
+  g.globalAlpha = 1;
+  g.save(); g.translate(CX, GY - CS / 2 - y); g.rotate(rot); cube(g, CS); g.restore();
+}
+function text(t) {
+  g.textAlign = 'center'; g.lineJoin = 'round';
+  const pop = 1 + Math.sin(t * 2.2) * .015;
+  g.save(); g.translate(W / 2, 330); g.scale(pop, pop);
+  g.font = '150px Lilita'; g.lineWidth = 22; g.strokeStyle = INK; g.strokeText(TXT, 0, 0);
+  const tg = g.createLinearGradient(-600, -120, 600, 0); tg.addColorStop(0, COL.cyan); tg.addColorStop(1, COL.purple);
+  g.fillStyle = tg; g.fillText(TXT, 0, 0); g.restore();
+  g.font = '900 52px Mont'; g.fillStyle = '#fff'; g.lineWidth = 12; g.strokeStyle = INK;
+  g.strokeText(SUB, W / 2, 420); g.fillText(SUB, W / 2, 420);
+  if (mode === 'start' && MIN > 0) {
+    const left = Math.max(0, MIN * 60 - t), s = left > 0 ? `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}` : 'ANY SECOND NOW';
+    g.font = '96px Lilita'; g.lineWidth = 16; g.strokeText(s, W / 2, 560); g.fillStyle = COL.yellow; g.fillText(s, W / 2, 560);
+  }
+  // logo chip + links
+  g.font = '64px Lilita'; g.textAlign = 'left'; g.lineWidth = 14;
+  g.save(); g.translate(70, 120); cube(g, 74); g.restore();
+  g.strokeText('Z1LLxGMD', 125, 143); g.fillStyle = '#fff'; g.fillText('Z1LLxGMD', 125, 143);
+  g.font = '900 34px Mont'; g.textAlign = 'center'; g.fillStyle = 'rgba(255,255,255,.92)';
+  g.fillText('twitch.tv/z1llxgmd   •   youtube.com/@z1llxgmd   •   !discord', W / 2, 1010);
+}
+fontsReady().then(() => loop(t => { bg(t); spikes(t); ground(t); player(t); text(t); }));
+}
+</script></body></html>
