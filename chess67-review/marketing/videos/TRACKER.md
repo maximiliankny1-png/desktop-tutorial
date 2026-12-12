@@ -5,3 +5,6 @@ Numbers 7 days after posting. "Kept" = viewers who stayed past the start (YouTub
 | # | Posted | Format | Video | TikTok views | Shorts views | Reels views | Kept % | % watched | Shares | Saves | Profile visits | Link clicks | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 01 | | workbench | intro | | | | | | | | | | |
+| 02 | | who-plays | nd4 | | | | | | | | | | |
+| 03 | | lesson | back-rank | | | | | | | | | | |
+| 04 | | ladder | ep01 | | | | | | | | | | |

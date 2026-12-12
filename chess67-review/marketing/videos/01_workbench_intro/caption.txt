@@ -1,0 +1,2 @@
+I'm building a chess app on my own. Here's what it does so far.
+#chess #indiedev #learnchess #buildinpublic
