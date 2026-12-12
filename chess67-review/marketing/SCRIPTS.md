@@ -1,6 +1,6 @@
 # Five scripts
 
-For the strongest formats in [PLAN.md](PLAN.md). VO is what the creator says, in their own voice, recorded on a phone mic in a quiet room. Read it the way you'd say it to a friend; change any word that doesn't sound like you. Anything in [square brackets] gets filled in at recording time from the real app or the real game. Never invent it. Names of people (Lena, Marco, Dad) are placeholders for whoever really takes part, with their consent.
+For the strongest formats in [PLAN.md](PLAN.md). VO is the voiceover, made in ElevenLabs (see WORKSPACE.html for the steps). The explorer offers 1100 to 1900, so script 1 uses 1100, 1500 and 1900. Anything in [square brackets] gets filled in at recording time from the real app or the real game. Never invent it. Names of people (Lena, Marco, Dad) are placeholders for whoever really takes part, with their consent.
 
 None of them says the app's name out loud. The end frame carries one small line, "Link in bio", which survives a rename.
 

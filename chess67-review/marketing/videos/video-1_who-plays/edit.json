@@ -1,5 +1,5 @@
 {
-  "voice": "raw/voice.m4a",
+  "voice": "raw/voice.mp3",
   "clips": [
     {
       "_note": "times and crop are filled in once the recording exists",
@@ -9,9 +9,9 @@
     }
   ],
   "replace": {
-    "six hundred": "600",
-    "twelve hundred": "1200",
-    "two thousand": "2000"
+    "eleven hundred": "1100",
+    "fifteen hundred": "1500",
+    "nineteen hundred": "1900"
   },
   "end": "Human-moves explorer · link in bio"
 }

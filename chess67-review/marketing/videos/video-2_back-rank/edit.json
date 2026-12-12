@@ -1,5 +1,5 @@
 {
-  "voice": "raw/voice.m4a",
+  "voice": "raw/voice.mp3",
   "clips": [
     {
       "_note": "times and crop are filled in once the recording exists",

@@ -1,6 +1,6 @@
 # Videos
 
-One folder per video, named `NN_format_short-name` in posting order, e.g. `01_workbench_intro`, `02_who-plays_nd4`. Format names match [PLAN.md](../PLAN.md): `who-plays`, `ladder`, `your-game`, `lesson`, `zero-to-one`, `workbench`, `table`, `reply`.
+One folder per video, named `video-N_short-name` in posting order, e.g. `video-1_who-plays`. Format names match [PLAN.md](../PLAN.md): `who-plays`, `ladder`, `your-game`, `lesson`, `zero-to-one`, `workbench`, `table`, `reply`.
 
 Inside each folder:
 

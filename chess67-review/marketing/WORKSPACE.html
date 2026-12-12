@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ads workspace · Videos 1–6</title>
+<style>
+  :root { --ink:#18181c; --ink2:#55555f; --line:#e4e4ea; --s1:#f4f4f6; --hi:#ffd23f; --good:#2f9e63; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, "Segoe UI", sans-serif; color:var(--ink); background:#fff; }
+  nav { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); padding:10px 16px; display:flex; gap:6px; flex-wrap:wrap; }
+  nav a { text-decoration:none; color:var(--ink); background:var(--s1); padding:6px 12px; border-radius:999px; font-weight:600; font-size:14px; }
+  nav a:hover { background:var(--hi); }
+  main { max-width:820px; margin:0 auto; padding:8px 16px 80px; }
+  section { padding:28px 0 36px; border-bottom:3px solid var(--ink); }
+  h1 { font-size:34px; line-height:1.15; margin:8px 0 4px; letter-spacing:-.5px; }
+  h2 { font-size:20px; margin:26px 0 8px; }
+  .mark { background:linear-gradient(transparent 55%, var(--hi) 55%); }
+  .meta { color:var(--ink2); margin:0 0 14px; }
+  .due { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:14px 0; }
+  .due div { background:var(--s1); border-radius:14px; padding:10px 12px; }
+  .due b { display:block; font-size:13px; color:var(--ink2); font-weight:600; }
+  .due span { font-size:18px; font-weight:800; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:13px; color:var(--ink2); }
+  ol.steps { padding-left:0; list-style:none; counter-reset:s; }
+  ol.steps > li { counter-increment:s; position:relative; padding:10px 0 10px 44px; border-bottom:1px solid var(--line); }
+  ol.steps > li::before { content:counter(s); position:absolute; left:0; top:9px; width:30px; height:30px; border-radius:50%; background:var(--ink); color:#fff; font-weight:800; text-align:center; line-height:30px; }
+  label.chk { display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-bottom:1px solid var(--line); cursor:pointer; }
+  label.chk input { width:20px; height:20px; margin-top:2px; accent-color:var(--good); flex:none; }
+  label.chk.done span { color:var(--ink2); text-decoration:line-through; }
+  .min { margin-left:auto; flex:none; font-weight:700; font-size:14px; background:var(--hi); border-radius:999px; padding:1px 10px; height:fit-content; }
+  .box { background:var(--s1); border-radius:16px; padding:14px 16px; margin:10px 0; }
+  .vo { white-space:pre-wrap; font-size:17px; line-height:1.6; background:#fff; border:2px solid var(--ink); border-radius:14px; padding:14px 16px; margin:8px 0; }
+  .vo .gap { background:#ffe7a0; border-radius:4px; padding:0 3px; }
+  .cap { white-space:pre-wrap; font-family:ui-monospace, Consolas, monospace; font-size:14px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  button.copy { font:inherit; font-weight:700; font-size:14px; border:0; border-radius:10px; padding:8px 14px; background:var(--ink); color:#fff; cursor:pointer; }
+  button.copy.ok { background:var(--good); }
+  .fields { display:grid; grid-template-columns:1fr; gap:8px; margin:8px 0; }
+  .fields label { font-size:14px; font-weight:600; display:flex; flex-direction:column; gap:3px; }
+  .fields input { font:inherit; padding:8px 10px; border:1px solid #c9c9d2; border-radius:10px; }
+  .fields input:focus { outline:3px solid var(--hi); border-color:var(--ink); }
+  .fen { font-family:ui-monospace, Consolas, monospace; font-size:13px; word-break:break-all; }
+  .tip { font-size:14px; color:var(--ink2); }
+  .send { background:var(--hi); border-radius:16px; padding:14px 16px; font-weight:600; margin-top:16px; }
+  details { margin:10px 0; }
+  summary { cursor:pointer; font-weight:700; }
+  @media (max-width:560px){ .due { grid-template-columns:1fr; } h1 { font-size:28px; } }
+  @media print { nav, button.copy { display:none; } section { page-break-before:always; border:0; } section:first-child { page-break-before:avoid; } }
+</style>
+</head>
+<body>
+<nav>
+  <a href="#start">Start here</a>
+  <a href="#v1">Video 1</a><a href="#v2">Video 2</a><a href="#v3">Video 3</a>
+  <a href="#v4">Video 4</a><a href="#v5">Video 5</a><a href="#v6">Video 6</a>
+  <a href="#voice">Voice (ElevenLabs)</a>
+</nav>
+<main>
+
+<!-- ============ START ============ -->
+<section id="start">
+  <h1>Your ads, <span class="mark">video by video</span></h1>
+  <p class="meta">Three videos a week: Monday, Wednesday, Friday. Every page has what to record, how long it takes, the voiceover text to paste into ElevenLabs, and the caption. Ticks and the blanks you fill in are saved in this page.</p>
+
+  <table>
+    <tr><th>Video</th><th>What it is</th><th>Record</th><th>Send me</th><th>Post</th></tr>
+    <tr><td><a href="#v1">1</a></td><td>Who plays this? The knight on d4</td><td>Today, Sat 12 Dec · 10 min</td><td>Sat 12 Dec</td><td>Mon 14 Dec</td></tr>
+    <tr><td><a href="#v2">2</a></td><td>Back-rank lesson + test</td><td>Sun 13 Dec · 10 min</td><td>Sun 13 Dec</td><td>Wed 16 Dec</td></tr>
+    <tr><td><a href="#v3">3</a></td><td>Sev's Ladder, episode 1</td><td>Mon 14 Dec · 25 min (one game)</td><td>Tue 15 Dec</td><td>Fri 18 Dec</td></tr>
+    <tr><td><a href="#v4">4</a></td><td>Who's building this (you at your desk)</td><td>Wed 16 Dec · 15 min</td><td>Thu 17 Dec</td><td>Mon 21 Dec</td></tr>
+    <tr><td><a href="#v5">5</a></td><td>Who plays this? The Fried Liver</td><td>Fri 18 Dec · 10 min</td><td>Sat 19 Dec</td><td>Wed 23 Dec</td></tr>
+    <tr><td><a href="#v6">6</a></td><td>Sev's Ladder, episode 2</td><td>Sun 20 Dec · 25 min (one game)</td><td>Mon 21 Dec</td><td>Fri 25 Dec</td></tr>
+  </table>
+
+  <h2>How every video works</h2>
+  <ol class="steps">
+    <li><b>Record</b> what the video's page says. Screen recording on the PC: <b>Win + Alt + R</b> starts and stops it (it saves to Videos &gt; Captures). Do it in the desktop app or the website, full window.</li>
+    <li><b>Make the voice</b> in ElevenLabs from the page's voiceover text (steps on every page and under <a href="#voice">Voice</a>).</li>
+    <li><b>Send it to me:</b> drag the recording (and the voice MP3, if you made it) into this chat and type <b>"Video N"</b>. I cut it to 1080×1920, put the board big in the top half and send the finished video back in the chat.</li>
+    <li><b>Post it</b> with the caption from the page. On TikTok, turn on <b>"AI-generated content"</b> because the voice is AI.</li>
+  </ol>
+  <div class="box"><b>Video 1 is different:</b> you asked for it back <b>without a voice</b>, so you can try ElevenLabs and add the voice yourself. From Video 2 on, you can do the same or just send me the MP3 and I'll put it in with captions.</div>
+</section>
+
+<!-- ============ VIDEO 1 ============ -->
+<section id="v1">
+  <h1>Video 1 · <span class="mark">Who plays this?</span></h1>
+  <p class="meta">One position, what players rated 1100, 1500 and 1900 actually play there, read from the app's Human moves panel. About 32 seconds.</p>
+  <div class="due"><div><b>Record</b><span>Today, Sat 12 Dec</span></div><div><b>Time it takes</b><span>10 min</span></div><div><b>Posts</b><span>Mon 14 Dec</span></div></div>
+
+  <h2>Record</h2>
+  <label class="chk"><input type="checkbox" data-k="v1c1"><span>Open the app: <b>Review</b> (bishop) → <b>Analysis</b>. Play these moves on the board: <b>e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5</b>. White to move. Open the <b>Human moves</b> tab.</span><span class="min">2 min</span></label>
+  <label class="chk"><input type="checkbox" data-k="v1c2"><span><b>Recording A.</b> Win + Alt + R. Hold the position 5 seconds. Under "Players rated" click <b>1100</b>, wait 5 seconds, then <b>1500</b>, wait 5 seconds, then <b>1900</b>, wait 5 seconds. Win + Alt + R to stop.</span><span class="min">1 min</span></label>
+  <label class="chk"><input type="checkbox" data-k="v1c3"><span><b>Write down</b> the top move and its % at each rating in the boxes under Voiceover.</span><span class="min">1 min</span></label>
+  <label class="chk"><input type="checkbox" data-k="v1c4"><span><b>Recording B.</b> From the same position, play slowly, about 2 seconds per move: <b>Nxf7, Qxg2, Rf1, Qxe4+, Be2, Nf3#</b>. Hold the mate 3 seconds. Go back to the position and play <b>Bxf7+, Ke7, O-O</b>. Stop.</span><span class="min">2 min</span></label>
+  <label class="chk"><input type="checkbox" data-k="v1c5"><span>Drag both recordings into this chat and type <b>"Video 1"</b>. I send it back without a voice.</span><span class="min">1 min</span></label>
+  <p class="tip">If the top move at 1100 isn't knight takes f7, send me the three numbers anyway and I'll rewrite the lines.</p>
+
+  <h2>Voiceover</h2>
+  <div class="fields">
+    <label>% at 1100 playing knight takes f7<input data-k="v1a" placeholder="e.g. 41"></label>
+    <label>Top move at 1500, in words<input data-k="v1b" placeholder="e.g. bishop takes f7, check"></label>
+    <label>% at 1500 for that move<input data-k="v1c" placeholder="e.g. 33"></label>
+    <label>% at 1900 playing bishop takes f7<input data-k="v1d" placeholder="e.g. 58"></label>
+  </div>
+  <div class="vo" id="vo1" data-tpl="Same position, three ratings. Here's what each one actually plays.
+
+At eleven hundred, {v1a} percent take on f7 with the knight. It forks the queen and the rook. Looks great.
+
+But the queen takes g2. Then e4, with check. The bishop blocks… and knight f3 is checkmate. The bishop can't take it. It's pinned.
+
+At fifteen hundred, the top move is {v1b}, at {v1c} percent.
+
+At nineteen hundred, {v1d} percent play bishop takes f7, check, first. The king has to move, White castles, and g2 is safe.
+
+Same position. The rating changes the order you do things in."></div>
+  <button class="copy" data-copy="vo1">Copy voiceover</button>
+  <div class="box"><b>Make the voice (ElevenLabs):</b> elevenlabs.io → <b>Text to Speech</b> → pick your voice (the same one every time) → model <b>Eleven v3</b> → paste the text → <b>Generate</b> 2–3 times → download the best one as MP3. Full steps under <a href="#voice">Voice</a>.</div>
+
+  <h2>Caption</h2>
+  <div class="cap" id="cap1">What 1100, 1500 and 1900 rated players actually play here
+#chess #chesstips #chesstraps #learnchess</div>
+  <button class="copy" data-copy="cap1">Copy caption</button>
+  <div class="send">When it's done: drag the files into this chat and type "Video 1".</div>
+</section>
+
+<!-- ============ VIDEO 2 ============ -->
+<section id="v2">
+  <h1>Video 2 · <span class="mark">Back rank, then a test</span></h1>
+  <p class="meta">The back-rank mate in 20 seconds, then one exam question with a 3-second countdown. The answer goes in the pinned comment. About 30 seconds.</p>
+  <div class="due"><div><b>Record</b><span>Sun 13 Dec</span></div><div><b>Time it takes</b><span>10 min</span></div><div><b>Posts</b><span>Wed 16 Dec</span></div></div>
+
+  <h2>Record</h2>
+  <p class="tip">Each position below is a FEN: paste it into the Board editor (More → Board editor), then open it in Analysis so you can move the pieces.</p>
+  <label class="chk"><input type="checkbox" data-k="v2c1"><span><b>Recording A, the mate.</b> Paste: <span class="fen">6k1/5ppp/8/8/8/8/r4PPP/3R2K1 w - - 0 1</span>. Start recording, hold 3 seconds, play <b>Rd8#</b>, hold 3 seconds. Stop.</span><span class="min">3 min</span></label>
+  <label class="chk"><input type="checkbox" data-k="v2c2"><span><b>Recording B, the escape square.</b> Paste: <span class="fen">6k1/5pp1/7p/8/8/8/r4PPP/3R2K1 w - - 0 1</span> (the h-pawn is on h6). Record: hold 3 seconds, play <b>Rd8+</b>, then <b>Kh7</b>, hold 3 seconds. Stop.</span><span class="min">3 min</span></label>
+  <label class="chk"><input type="checkbox" data-k="v2c3"><span><b>Recording C, the test.</b> Paste: <span class="fen">6k1/1b3ppp/8/8/8/8/5PPP/R3R1K1 w - - 0 1</span>. Record 10 seconds with no moves. Stop.</span><span class="min">2 min</span></label>
+  <label class="chk"><input type="checkbox" data-k="v2c4"><span>Make the two voice parts below in ElevenLabs. I put the 3 seconds of silence between them.</span><span class="min">5 min</span></label>
+  <label class="chk"><input type="checkbox" data-k="v2c5"><span>Drag the 3 recordings and 2 MP3s into this chat and type <b>"Video 2"</b>.</span><span class="min">1 min</span></label>
+
+  <h2>Voiceover, part 1</h2>
+  <div class="vo" id="vo2a">Back-rank mate, in twenty seconds. Then a test.
+
+The king's own pawns box it in. One rook on the back rank, and it's over.
+
+That's why strong players push a pawn early. Here, h6. Now the king has a square to breathe.
+
+Your turn. White to move. One of these rook moves is mate. The other one loses the rook.</div>
+  <button class="copy" data-copy="vo2a">Copy part 1</button>
+  <h2>Voiceover, part 2</h2>
+  <div class="vo" id="vo2b">Answer's in the comments. I'll go through it in the next lesson.</div>
+  <button class="copy" data-copy="vo2b">Copy part 2</button>
+  <div class="box"><b>Make the voice (ElevenLabs):</b> elevenlabs.io → <b>Text to Speech</b> → your voice (same as Video 1) → model <b>Eleven v3</b> → paste part 1 → <b>Generate</b> → download MP3. Same for part 2. Full steps under <a href="#voice">Voice</a>.</div>
+
+  <h2>Caption</h2>
+  <div class="cap" id="cap2">Back-rank mate in 20 seconds, then a test. Which rook move is mate?
+#chess #chesspuzzle #chesstactics #learnchess</div>
+  <button class="copy" data-copy="cap2">Copy caption</button>
+  <h2>Pin this comment right after posting</h2>
+  <div class="cap" id="pin2">Re8 is mate. Ra8 looks the same, but the bishop on b7 takes it.</div>
+  <button class="copy" data-copy="pin2">Copy comment</button>
+  <div class="send">When it's done: drag the files into this chat and type "Video 2".</div>
+</section>
+
+<!-- ============ VIDEO 3 ============ -->
+<section id="v3">
+  <h1>Video 3 · <span class="mark">Sev's Ladder, episode 1</span></h1>
+  <p class="meta">A weekly series: you play Sev starting at 400. Win and Sev goes up 50; lose and it drops 25. One game, cut down to the three moments that decided it. About 40 seconds.</p>
+  <div class="due"><div><b>Record</b><span>Mon 14 Dec</span></div><div><b>Time it takes</b><span>25 min</span></div><div><b>Posts</b><span>Fri 18 Dec</span></div></div>
+
+  <h2>Record</h2>
+  <label class="chk"><input type="checkbox" data-k="v3c1"><span><b>Play</b> (queen) → Play Sev. Set Sev to <b>400</b> by hand (not Recommended). Pick a 10-minute game.</span><span class="min">1 min</span></label>
+  <label class="chk"><input type="checkbox" data-k="v3c2"><span>Win + Alt + R, then <b>play the whole game</b>. Keep the chat open so Sev's lines are on screen. Stop when the game ends. Win or lose, keep it: a loss in episode 1 is a fine start.</span><span class="min">20 min</span></label>
+  <label class="chk"><input type="checkbox" data-k="v3c3"><span>Fill in the boxes below right after the game, while you remember. Or skip them: send me the recording and I'll write the voice from it.</span><span class="min">3 min</span></label>
+  <label class="chk"><input type="checkbox" data-k="v3c4"><span>Drag the recording (and the voice MP3, if you made it) into this chat and type <b>"Video 3"</b>.</span><span class="min">1 min</span></label>
+
+  <h2>Voiceover</h2>
+  <div class="fields">
+    <label>Moment 1: what happened, one sentence<input data-k="v3a" placeholder="e.g. On move six it leaves its bishop hanging"></label>
+    <label>Something Sev said in the chat, word for word<input data-k="v3b" placeholder="e.g. Hm. I didn't see that."></label>
+    <label>Your honest reaction to it<input data-k="v3c" placeholder="e.g. Neither did I, to be fair"></label>
+    <label>The moment that decided it<input data-k="v3d" placeholder="e.g. Then I forked its king and rook and it was over"></label>
+    <label>Sev's new rating, in words<input data-k="v3e" placeholder="four hundred fifty (win) or three hundred seventy-five (loss)"></label>
+  </div>
+  <div class="vo" id="vo3" data-tpl="This bot is called Sev. It's set to four hundred, and it's meant to play like a real four hundred player. Mistakes and all. Every time I beat it, it goes up fifty.
+
+{v3a}. That's a very human mistake.
+
+Then it said this. {v3b} … {v3c}.
+
+{v3d}.
+
+Sev's at {v3e} now. Episode two is next Friday."></div>
+  <button class="copy" data-copy="vo3">Copy voiceover</button>
+  <div class="box"><b>Make the voice (ElevenLabs):</b> elevenlabs.io → <b>Text to Speech</b> → your voice (same as before) → model <b>Eleven v3</b> → paste the text → <b>Generate</b> 2–3 times → download the best as MP3. Full steps under <a href="#voice">Voice</a>.</div>
+
+  <h2>Caption</h2>
+  <div class="cap" id="cap3">I'm playing a bot that plays like a real person, from 400 up. Episode 1.
+#chess #chessbot #chessgame #learnchess</div>
+  <button class="copy" data-copy="cap3">Copy caption</button>
+  <div class="send">When it's done: drag the files into this chat and type "Video 3".</div>
+</section>
+
+<!-- ============ VIDEO 4 ============ -->
+<section id="v4">
+  <h1>Video 4 · <span class="mark">Who's building this</span></h1>
+  <p class="meta">You at your real desk, the app on the screen: what it does and why you're making it. Pin this one to the top of every account. About 32 seconds.</p>
+  <div class="due"><div><b>Record</b><span>Wed 16 Dec</span></div><div><b>Time it takes</b><span>15 min</span></div><div><b>Posts</b><span>Mon 21 Dec</span></div></div>
+
+  <h2>Record</h2>
+  <label class="chk"><input type="checkbox" data-k="v4c1"><span><b>Screen 1:</b> a game against Sev with at least one chat line showing. 20 seconds is plenty.</span><span class="min">2 min</span></label>
+  <label class="chk"><input type="checkbox" data-k="v4c2"><span><b>Screen 2:</b> a lesson: the video for 3 seconds, then the key points, then one exam question.</span><span class="min">2 min</span></label>
+  <label class="chk"><input type="checkbox" data-k="v4c3"><span><b>Screen 3:</b> the openings trainer stepping through one line with the arrows.</span><span class="min">2 min</span></label>
+  <label class="chk"><input type="checkbox" data-k="v4c4"><span><b>Phone, held upright:</b> over your shoulder at the desk, the app on the monitor, your hand on the mouse. 15 seconds. Daylight, desk as it is, no tidying needed.</span><span class="min">3 min</span></label>
+  <label class="chk"><input type="checkbox" data-k="v4c5"><span><b>Phone:</b> your hands off the keyboard, or your face if you're fine with it. 5 seconds.</span><span class="min">2 min</span></label>
+  <label class="chk"><input type="checkbox" data-k="v4c6"><span>Drag everything into this chat and type <b>"Video 4"</b>.</span><span class="min">2 min</span></label>
+
+  <h2>Voiceover</h2>
+  <div class="fields">
+    <label>Why you started it, one sentence, in your words<input data-k="v4a" placeholder="e.g. I was stuck at nine hundred and wanted something that made me actually practise"></label>
+  </div>
+  <div class="vo" id="vo4" data-tpl="I'm building a chess app on my own, and I'm going to show you all of it here. Including the parts that don't work yet.
+
+This is Sev, the bot. You set its rating, and it plays the moves real people at that rating play. Its mistakes are human ones.
+
+There are courses. A short video, the key points, practice on the board, then an exam, so you know it stuck.
+
+{v4a}.
+
+Every week I'll post what I changed, and why. Tell me what's missing."></div>
+  <button class="copy" data-copy="vo4">Copy voiceover</button>
+  <div class="box"><b>Make the voice (ElevenLabs):</b> elevenlabs.io → <b>Text to Speech</b> → your voice (same as before) → model <b>Eleven v3</b> → paste the text → <b>Generate</b> 2–3 times → download the best as MP3. Full steps under <a href="#voice">Voice</a>.</div>
+
+  <h2>Caption</h2>
+  <div class="cap" id="cap4">I'm building a chess app on my own. Here's what it does so far.
+#chess #indiedev #learnchess #buildinpublic</div>
+  <button class="copy" data-copy="cap4">Copy caption</button>
+  <div class="send">When it's done: drag the files into this chat and type "Video 4".</div>
+</section>
+
+<!-- ============ VIDEO 5 ============ -->
+<section id="v5">
+  <h1>Video 5 · <span class="mark">Who plays this? The Fried Liver</span></h1>
+  <p class="meta">Same format as Video 1, with a new position. Black to move after the knight jumps to g5. About 32 seconds.</p>
+  <div class="due"><div><b>Record</b><span>Fri 18 Dec</span></div><div><b>Time it takes</b><span>10 min</span></div><div><b>Posts</b><span>Wed 23 Dec</span></div></div>
+
+  <h2>Record</h2>
+  <label class="chk"><input type="checkbox" data-k="v5c1"><span>Open <b>Review</b> → <b>Analysis</b>. Play: <b>e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5</b>. Black to move. Open <b>Human moves</b>.</span><span class="min">2 min</span></label>
+  <label class="chk"><input type="checkbox" data-k="v5c2"><span><b>Recording A.</b> Hold 5 seconds, then click <b>1100</b>, <b>1500</b>, <b>1900</b>, 5 seconds each. Stop.</span><span class="min">1 min</span></label>
+  <label class="chk"><input type="checkbox" data-k="v5c3"><span><b>Write down</b> the top move and its % at each rating in the boxes below.</span><span class="min">1 min</span></label>
+  <label class="chk"><input type="checkbox" data-k="v5c4"><span><b>Recording B.</b> From the position, 2 seconds per move: <b>Nxd5, Nxf7, Kxf7, Qf3+, Ke6, Nc3</b>. Hold 3 seconds. Go back and play <b>Na5, Bb5+, c6, dxc6, bxc6</b>. Stop.</span><span class="min">2 min</span></label>
+  <label class="chk"><input type="checkbox" data-k="v5c5"><span>Make the voice, then drag the recordings and the MP3 into this chat and type <b>"Video 5"</b>.</span><span class="min">5 min</span></label>
+  <p class="tip">If the top move at 1100 isn't knight takes d5, send me the numbers and I'll rewrite the lines.</p>
+
+  <h2>Voiceover</h2>
+  <div class="fields">
+    <label>% at 1100 playing knight takes d5<input data-k="v5a" placeholder="e.g. 52"></label>
+    <label>Top move at 1500, in words<input data-k="v5b" placeholder="e.g. knight a5"></label>
+    <label>% at 1500 for that move<input data-k="v5c" placeholder="e.g. 40"></label>
+    <label>% at 1900 playing knight a5<input data-k="v5d" placeholder="e.g. 63"></label>
+  </div>
+  <div class="vo" id="vo5" data-tpl="Same position, three ratings. Black to move.
+
+At eleven hundred, {v5a} percent take back on d5 with the knight. That lets White do this. Knight takes f7. King takes. Queen f3, check, and the king has to walk into the middle. It's called the Fried Liver.
+
+At fifteen hundred, the top move is {v5b}, at {v5c} percent.
+
+At nineteen hundred, {v5d} percent play knight a5. It hits the bishop and keeps the king at home.
+
+Same position. The higher the rating, the less they want that pawn back right away."></div>
+  <button class="copy" data-copy="vo5">Copy voiceover</button>
+  <div class="box"><b>Make the voice (ElevenLabs):</b> elevenlabs.io → <b>Text to Speech</b> → your voice (same as before) → model <b>Eleven v3</b> → paste the text → <b>Generate</b> 2–3 times → download the best as MP3. Full steps under <a href="#voice">Voice</a>.</div>
+
+  <h2>Caption</h2>
+  <div class="cap" id="cap5">The Fried Liver: what 1100, 1500 and 1900 rated players play here
+#chess #chessopenings #friedliver #learnchess</div>
+  <button class="copy" data-copy="cap5">Copy caption</button>
+  <div class="send">When it's done: drag the files into this chat and type "Video 5".</div>
+</section>
+
+<!-- ============ VIDEO 6 ============ -->
+<section id="v6">
+  <h1>Video 6 · <span class="mark">Sev's Ladder, episode 2</span></h1>
+  <p class="meta">The next game, with Sev at its new rating from episode 1. About 40 seconds.</p>
+  <div class="due"><div><b>Record</b><span>Sun 20 Dec</span></div><div><b>Time it takes</b><span>25 min</span></div><div><b>Posts</b><span>Fri 25 Dec</span></div></div>
+
+  <h2>Record</h2>
+  <label class="chk"><input type="checkbox" data-k="v6c1"><span><b>Play</b> → Play Sev. Set Sev to its rating after episode 1 (450 if you won, 375 if you lost). 10-minute game.</span><span class="min">1 min</span></label>
+  <label class="chk"><input type="checkbox" data-k="v6c2"><span>Win + Alt + R, play the whole game with the chat open, stop at the end.</span><span class="min">20 min</span></label>
+  <label class="chk"><input type="checkbox" data-k="v6c3"><span>Fill in the boxes, or just send me the recording and I'll write the voice.</span><span class="min">3 min</span></label>
+  <label class="chk"><input type="checkbox" data-k="v6c4"><span>Drag the files into this chat and type <b>"Video 6"</b>.</span><span class="min">1 min</span></label>
+
+  <h2>Voiceover</h2>
+  <div class="fields">
+    <label>Sev's rating this game, in words<input data-k="v6r" placeholder="e.g. four hundred fifty"></label>
+    <label>Moment 1, one sentence<input data-k="v6a" placeholder="what happened first that mattered"></label>
+    <label>Something Sev said, word for word<input data-k="v6b"></label>
+    <label>Your reaction<input data-k="v6c"></label>
+    <label>The moment that decided it<input data-k="v6d"></label>
+    <label>Sev's new rating, in words<input data-k="v6e"></label>
+  </div>
+  <div class="vo" id="vo6" data-tpl="Episode two. Sev is at {v6r}.
+
+{v6a}.
+
+And then, in the chat. {v6b} … {v6c}.
+
+{v6d}.
+
+Sev's at {v6e}. Episode three is next Friday."></div>
+  <button class="copy" data-copy="vo6">Copy voiceover</button>
+  <div class="box"><b>Make the voice (ElevenLabs):</b> elevenlabs.io → <b>Text to Speech</b> → your voice (same as before) → model <b>Eleven v3</b> → paste the text → <b>Generate</b> 2–3 times → download the best as MP3. Full steps under <a href="#voice">Voice</a>.</div>
+
+  <h2>Caption</h2>
+  <div class="cap" id="cap6">Episode 2 of playing a bot that plays like a real person.
+#chess #chessbot #chessgame #learnchess</div>
+  <button class="copy" data-copy="cap6">Copy caption</button>
+  <div class="send">When it's done: drag the files into this chat and type "Video 6".</div>
+</section>
+
+<!-- ============ VOICE ============ -->
+<section id="voice">
+  <h1>Voice · <span class="mark">ElevenLabs</span></h1>
+  <p class="meta">The same steps for every video.</p>
+  <ol class="steps">
+    <li>Go to <b>elevenlabs.io</b> and sign in. Open <b>Text to Speech</b>.</li>
+    <li><b>Pick your voice once</b> and keep it for every video, so it becomes the channel's voice. In the Voice Library, filter for English, "Conversational" or "Narrative". Play the Video 1 text with 3–4 voices and pick the one that sounds like a person talking to a friend, not an announcer. Write its name here so you don't lose it:
+      <div class="fields"><label>My voice<input data-k="voice" placeholder="voice name"></label></div></li>
+    <li>Model: <b>Eleven v3</b> (the most natural). If a take sounds off, generate it again; if v3 keeps doing it, try <b>Multilingual v2</b>.</li>
+    <li>Paste the text from the video's page. Numbers are already written as words, because the voice reads them better that way. <b>Generate</b> 2–3 times and keep the best one.</li>
+    <li><b>Download</b> it as MP3 and drag it into this chat with "Video N".</li>
+  </ol>
+  <h2>Is the free plan enough?</h2>
+  <div class="box">
+    <p style="margin-top:0"><b>Not for these ads.</b> The free plan is for non-commercial use only and needs an ElevenLabs credit, and these videos advertise an app with a paid Plus tier. The cheapest plan that covers commercial use is <b>Starter, about $6 a month</b> (about $5 a month paid yearly), with 30,000 credits.</p>
+    <p><b>The amount is fine either way:</b> one video's text is about 450–600 characters, so 13 videos a month with 3 takes each is about 20,000 credits. That's too much for the free 10,000, and fits Starter.</p>
+    <p style="margin-bottom:0"><b>Fine on free:</b> trying voices today, and Video 1's test. Switch to Starter before you post. Check the current price on elevenlabs.io/pricing.</p>
+  </div>
+  <h2>When you post</h2>
+  <div class="box">TikTok: turn on <b>"AI-generated content"</b> under More options. YouTube and Instagram: if they ask whether the video uses AI, say yes for the voice. It's honest, and the footage itself is all real.</div>
+</section>
+
+</main>
+<script>
+  const KEY = 'chess-ads-workspace';
+  const st = JSON.parse(localStorage.getItem(KEY) || '{}');
+  const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+  const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  function render() {
+    document.querySelectorAll('[data-tpl]').forEach(el => {
+      el.innerHTML = esc(el.dataset.tpl).replace(/\{(\w+)\}/g, (_, k) =>
+        st[k] ? esc(st[k]) : '<span class="gap">[fill in above]</span>');
+    });
+  }
+  document.querySelectorAll('input[data-k]').forEach(inp => {
+    const k = inp.dataset.k;
+    if (inp.type === 'checkbox') {
+      inp.checked = !!st[k];
+      inp.closest('label').classList.toggle('done', inp.checked);
+      inp.addEventListener('change', () => { st[k] = inp.checked; inp.closest('label').classList.toggle('done', inp.checked); save(); });
+    } else {
+      inp.value = st[k] || '';
+      inp.addEventListener('input', () => { st[k] = inp.value.trim(); save(); render(); });
+    }
+  });
+  document.querySelectorAll('button.copy').forEach(b => b.addEventListener('click', async () => {
+    const text = document.getElementById(b.dataset.copy).innerText;
+    try { await navigator.clipboard.writeText(text); }
+    catch { const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+    const old = b.textContent; b.textContent = 'Copied'; b.classList.add('ok');
+    setTimeout(() => { b.textContent = old; b.classList.remove('ok'); }, 1400);
+  }));
+  render();
+</script>
+</body>
+</html>

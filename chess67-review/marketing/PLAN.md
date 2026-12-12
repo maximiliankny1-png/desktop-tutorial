@@ -6,7 +6,7 @@ Written 12 Dec 2026. The evidence behind each choice is in [RESEARCH.md](RESEARC
 
 1. Never mention, show or compare to chess.com or any other chess company: no logos, no usernames on their sites, no "better than", no "free alternative to". That includes the import-your-games feature: don't film it.
 2. No cheap hooks. No fake shock faces, no "you won't believe", no rage bait, no thumbnail that shows something the video doesn't have. Every hook is a promise the video keeps within its runtime.
-3. Real human in every video: a voice, hands on a board, a face, or a real friend. No AI voices, no AI avatars, no stock footage. Sev and Coach Ellis appear only as what they are: screens in the app.
+3. Real footage in every video: the real app, real games, real hands, the real desk. No AI avatars, no AI images, no stock footage. Sev and Coach Ellis appear only as what they are: screens in the app. **Voice: ElevenLabs** (user's decision, 12 Dec 2026). Pick one expressive voice and keep it for every video, so it becomes the channel's voice. Write numbers as words, and turn on the platform's AI-generated label when posting.
 4. Don't lean on the name. The app may be renamed, so no video says "Chess 67" out loud or puns on 6-7. The name lives in the bio, the link and one small end-frame line that can be swapped in the edit.
 5. Nothing gets posted or scheduled by Claude. The user posts by hand.
 

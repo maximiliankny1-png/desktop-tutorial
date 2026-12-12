@@ -1,0 +1,19 @@
+{
+  "voice": "raw/voice.mp3",
+  "clips": [
+    {
+      "_note": "filled in once the recording exists",
+      "src": "raw/screen.mp4",
+      "layout": "board",
+      "crop": null,
+      "speed": 2
+    }
+  ],
+  "cards": [
+    {
+      "text": "EP 2 · SEV [rating]",
+      "from": 0
+    }
+  ],
+  "end": "Episode 3 next Friday · link in bio"
+}
