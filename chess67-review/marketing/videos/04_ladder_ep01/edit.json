@@ -1,0 +1,19 @@
+{
+  "voice": "raw/voice.m4a",
+  "clips": [
+    {
+      "_note": "times and crop are filled in once the recording exists",
+      "src": "raw/screen.mp4",
+      "layout": "board",
+      "crop": null,
+      "speed": 2
+    }
+  ],
+  "cards": [
+    {
+      "text": "EP 1 · SEV 400",
+      "from": 0
+    }
+  ],
+  "end": "Episode 2 next Sunday · link in bio"
+}

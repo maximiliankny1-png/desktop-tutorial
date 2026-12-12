@@ -4,3 +4,5 @@
 *.m4a
 *.mkv
 raw/
+build/
+qa/

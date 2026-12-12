@@ -1,0 +1,12 @@
+{
+  "voice": "raw/voice.m4a",
+  "clips": [
+    {
+      "_note": "times and crop are filled in once the recording exists",
+      "src": "raw/desk.mp4",
+      "layout": "full",
+      "crop": null
+    }
+  ],
+  "end": "Link in bio"
+}

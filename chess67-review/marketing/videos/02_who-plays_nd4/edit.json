@@ -1,0 +1,17 @@
+{
+  "voice": "raw/voice.m4a",
+  "clips": [
+    {
+      "_note": "times and crop are filled in once the recording exists",
+      "src": "raw/screen.mp4",
+      "layout": "board",
+      "crop": null
+    }
+  ],
+  "replace": {
+    "six hundred": "600",
+    "twelve hundred": "1200",
+    "two thousand": "2000"
+  },
+  "end": "Human-moves explorer · link in bio"
+}

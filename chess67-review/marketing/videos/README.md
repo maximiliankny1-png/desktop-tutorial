@@ -14,3 +14,5 @@ Inside each folder:
 Video files stay on your PC (`.gitignore` here keeps them out of git). Text goes in git so the next chat can read it.
 
 After posting, add a row to [TRACKER.md](TRACKER.md). Fill the numbers in 7 days later, once views have settled.
+
+To turn the recordings into `final.mp4`, see [tools/README.md](../tools/README.md): drop the files in `raw/`, then `python tools/cut.py build videos/<folder>`.

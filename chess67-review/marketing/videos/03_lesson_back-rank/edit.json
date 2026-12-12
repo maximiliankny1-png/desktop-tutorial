@@ -1,0 +1,24 @@
+{
+  "voice": "raw/voice.m4a",
+  "clips": [
+    {
+      "_note": "times and crop are filled in once the recording exists",
+      "src": "raw/screen.mp4",
+      "layout": "board",
+      "crop": null
+    }
+  ],
+  "texts": [
+    {
+      "text": "WHITE TO MOVE",
+      "from": 17,
+      "to": 25,
+      "pos": "top"
+    }
+  ],
+  "timer": {
+    "at": 22,
+    "seconds": 3
+  },
+  "end": "Answer in the pinned comment"
+}
