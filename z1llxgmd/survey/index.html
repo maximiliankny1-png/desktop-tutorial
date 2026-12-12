@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zelex GMD survey</title>
+<title>Z1LLxGMD survey</title>
 <meta name="claude:search" content="A setup questionnaire for a Geometry Dash YouTube and Twitch channel. The creator fills in their channel, stream setup, friends, skill level, content wishes, schedule and branding so their editor can plan videos and Shorts. Bright blue game-style page with a yellow cube, grouped question cards, a progress bar and autosave.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -50,7 +50,7 @@ button.alt{background:transparent;color:var(--ink);border:2px solid var(--line);
 <body>
 <header>
   <div>
-    <h1>Zelex GMD: setup survey</h1>
+    <h1>Z1LLxGMD: setup survey</h1>
     <p>Everything I need to plan and edit your videos. Skip anything you don't know. Answers save automatically, so you can stop and come back.</p>
   </div>
   <div class="cube" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="6" y="6" width="88" height="88" rx="6" fill="#ffd43b" stroke="#10213d" stroke-width="6"/><rect x="26" y="26" width="48" height="48" fill="#33d1ff" stroke="#10213d" stroke-width="5"/><rect x="40" y="40" width="20" height="20" fill="#ffd43b" stroke="#10213d" stroke-width="4"/></svg></div>
@@ -64,13 +64,19 @@ button.alt{background:transparent;color:var(--ink);border:2px solid var(--line);
 {
 const S=[
  ["you","You & the channel","The basics.",[
-  ["name","t","What name should captions and titles use for you?","e.g. Zelex"],
+  ["name","t","What name should captions and titles use for you?","e.g. Z1LL"],
+  ["say","t","How do you say your name out loud? (so I spell it right when the transcript hears it)","e.g. \"Zill\""],
+  ["age","c","Your age range","Affects YouTube settings and sponsors.",["Under 13","13-15","16-17","18+"]],
+  ["handles","t","Your TikTok / Instagram / Discord server links"],
+  ["langmix","c","How much of your talking is German?","",["Almost all English","About half","Mostly German"]],
   ["yt","t","YouTube channel link"],
   ["twitch","t","Twitch channel link"],
   ["size","t","Current numbers: YouTube subs / average views per video / Twitch average viewers"],
   ["twstatus","c","Twitch status","",["Not affiliate yet","Affiliate","Partner"]],
   ["tz","t","Your timezone / country","e.g. Germany (CET)"],
-  ["uploaded","a","What's on the YouTube channel right now?","Videos, Shorts, nothing yet? Anything that did well?"]]],
+  ["uploaded","a","What's on the YouTube channel right now?","Videos, Shorts, nothing yet? Anything that did well?"],
+  ["ypp","c","YouTube monetization","",["Not monetized","In YouTube Partner Program"]],
+  ["tried","a","What have you tried before that didn't work? (so we don't repeat it)"]]],
  ["friends","Your friend(s)","Who's on stream with you.",[
   ["friend","t","Your main friend's name (as it should appear in captions)"],
   ["fhow","c","How often are they on stream?","",["Every stream","Most streams","Sometimes","Only content streams"]],
@@ -78,7 +84,11 @@ const S=[
   ["fvoice","c","How do they join?","",["Discord call","Same room as me","In-game only / other"]],
   ["flang","c","Which languages do they speak on stream?","",["English","German","Both"]],
   ["others","a","Anyone else who shows up regularly? Names + how often"],
-  ["fyt","t","Does your friend have their own channel? Link (for collab shoutouts)"]]],
+  ["fyt","t","Does your friend have their own channel? Link (for collab shoutouts)"],
+  ["fsay","t","How do you say your friend's name out loud?"],
+  ["fok","c","Is your friend OK being in videos and Shorts on your channel?","",["Yes, fully","Yes, but ask first for some things","Not sure, I'll ask"]],
+  ["fmoney","c","Anything agreed about sharing money or credit with your friend?","",["No, it's my channel","Credit them in titles/descriptions","Split money","Not decided"]],
+  ["fdefault","c","If I can't tell who's talking, which colour should the line get?","",["Mine (yellow)","Friend's (cyan)","White (neutral)"]]]],
  ["setup","Stream setup","So I can crop Shorts and split voices right.",[
   ["soft","c","What do you stream with?","",["OBS","Streamlabs","Twitch Studio","Other"]],
   ["cam","c","What cameras do you show?","Pick all",["Facecam","Handcam","Both","No camera"],1],
@@ -87,14 +97,23 @@ const S=[
   ["tracks","c","Can you record your mic, Discord and game on separate audio tracks in OBS?","This makes the two caption colours exact.",["Yes, already do","Yes, show me how","No / not sure"]],
   ["local","c","Do you record locally too, or only the Twitch VOD?","",["Local recording + Twitch","Twitch VOD only"]],
   ["send","c","How will you send me VODs?","",["Twitch VOD link","Google Drive link","Both"]],
-  ["res","t","Stream resolution / FPS","e.g. 1080p60"]]],
+  ["res","t","Stream resolution / FPS","e.g. 1080p60"],
+  ["vodlen","t","How long are your streams usually?","e.g. 3 hours"],
+  ["pastb","c","Is \"Store past broadcasts\" turned on in Twitch settings? (needed for VOD links)","",["Yes","No","Don't know"]],
+  ["spotify","c","Do you play music (Spotify etc.) on stream?","Copyrighted music in the VOD can get videos claimed; I'd mute it.",["No","Yes, sometimes","Yes, always"]],
+  ["chatbot","t","Chat bots / commands / alerts on stream (e.g. Nightbot, StreamElements, !level)"],
+  ["sample","c","Can you send me one short test recording (5 min) before the first real VOD?","Lets me set up crops and voice tracks.",["Yes","Just use a real VOD"]]]],
  ["game","Geometry Dash","Your level, so I can tell what's impressive.",[
   ["hardest","t","Your hardest demon beaten"],
   ["grind","t","What level are you grinding right now? Your best %"],
   ["fhardest","t","Your friend's hardest demon"],
   ["build","c","Do you build levels?","",["Yes, a lot","A little","No"]],
   ["mods","t","Mods/clients you use on stream (e.g. Geode, Mega Hack, click sounds, % display)"],
-  ["goals","a","Big GD goals for the next few months","e.g. first extreme, top 100 level, get a level rated"]]],
+  ["goals","a","Big GD goals for the next few months","e.g. first extreme, top 100 level, get a level rated"],
+  ["gdname","t","Your GD account name (and your friend's)"],
+  ["mode","c","What do you play most?","Pick all",["Demons","Platformer","Challenges","Recent tab","Viewer levels","Building"],1],
+  ["best","t","What are you best at? (wave, ship, timings, memory, platformer...)"],
+  ["practice","c","Show practice mode / start positions in videos?","",["Yes","Only real attempts","Doesn't matter"]]]],
  ["content","Content","What you want to make.",[
   ["types","c","What content do you want on the channel?","Pick all",["Challenges with my friend","Achievements / completions","Level building","Viewer levels / ratings","Collabs with bigger GD creators","Funny moments / compilations","Progress series on a hard level","Other games too"],1],
   ["ideas","a","Any video ideas you already have?"],
@@ -102,7 +121,14 @@ const S=[
   ["swear","c","Swearing in videos","",["Keep it","Bleep it","Bleep only the worst ones"]],
   ["kids","c","Is your audience mostly young (under 16)?","Affects swearing/thumbnails.",["Yes","No","Don't know"]],
   ["music","c","Background music in edits?","",["Yes, copyright-free","Only GD level music","No music"]],
-  ["fav","a","Other GD/gaming YouTubers you love, and what you love about them"]]],
+  ["fav","a","Other GD/gaming YouTubers you love, and what you love about them"],
+  ["jokes","a","Inside jokes, catchphrases, running bits or nicknames (so I can use them in edits)"],
+  ["community","t","Do your viewers have a name? (e.g. \"the Z1LL squad\")"],
+  ["vlen","c","Preferred main video length","",["8-12 min","12-20 min","20-30 min","Whatever fits"]],
+  ["title","c","Title style you like","",["Clean (I Beat X)","Hype CAPS (I BEAT X!!)","Question (Can We Beat X?)","You pick"]],
+  ["thumbstyle","c","Thumbnail style","",["Big face + level + number","Gameplay screenshot + text","Bright cartoon style","You pick"]],
+  ["memes","c","Meme edits (sound effects, zooms, memes)","",["Lots","A few on big moments","Barely any"]],
+  ["edittime","c","How much do you want to check before posting?","",["Send the final video only","Send the plan first, then the video","I want to approve every cut"]]]],
  ["sched","Schedule","What's realistic for you.",[
   ["days","c","Which days can you stream?","Pick all",["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],1],
   ["times","t","Usual stream times + length","e.g. 18:00-21:00"],
@@ -110,16 +136,24 @@ const S=[
   ["perweek","c","How many main videos per week do you want?","",["1","2","As many as possible"]],
   ["shorts","c","Shorts per week","",["3-4","5-7 (daily)","More"]],
   ["platforms","c","Post Shorts where?","Pick all",["YouTube Shorts","TikTok","Instagram Reels"],1],
-  ["busy","a","School/work/holidays I should plan around?"]]],
+  ["busy","a","School/work/holidays I should plan around?"],
+  ["speed","c","How fast after a stream should the video be ready?","",["Same day","2-3 days","Within a week","No rush"]],
+  ["first","t","When do you want the first video out?","e.g. this Saturday"],
+  ["backlog","c","Do you have old VODs or recordings I can use right away?","",["Yes, several","A few","No, start fresh"]]]],
  ["brand","Look & brand","How the channel should look.",[
   ["logo","c","Do you have a logo / profile picture you like?","",["Yes, keep it","Have one, want a new one","Nothing yet"]],
   ["colors","t","Favourite colours / brand colours","Captions are you = yellow, friend = cyan unless you want others"],
   ["thumbs","c","Will you send face photos (reactions) for thumbnails?","",["Yes","Only screenshots from stream","No face on thumbnails"]],
   ["banner","c","Want me to make a YouTube banner and stream overlays?","",["Banner","Overlays / alerts","Both","Neither"]],
-  ["intro","c","Intro in videos?","",["No intro (recommended)","Short 2-3 s logo sting"]]]],
+  ["intro","c","Intro in videos?","",["No intro (recommended)","Short 2-3 s logo sting"]],
+  ["font","t","Any font or style you like (link or name)?"],
+  ["watermark","c","Channel logo/watermark in the corner of videos?","",["Yes","No"]],
+  ["endscreen","c","End screen","",["Next video + subscribe button","Just next video","None"]]]],
  ["goal","Goals","Last one.",[
   ["main","c","Main goal for the channel","Pick all",["More subscribers","Monetization","Grow my Twitch","Get known in the GD community","Just fun"],1],
   ["target","t","A target you'd love to hit (and by when)","e.g. 10k subs by summer"],
+  ["sponsor","c","Interested in sponsors later?","",["Yes","Maybe","No"]],
+  ["contact","c","How should I reach you when I need a decision?","",["Here in chat","Email","Discord"]],
   ["extra","a","Anything else I should know?"]]]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

@@ -1,6 +1,6 @@
-# Zelex GMD: channel plan
+# Z1LLxGMD: channel plan
 
-Twitch streams (Zelex + a friend, Geometry Dash, English and German) turned into YouTube videos and Shorts. This file is the source of truth for how the channel works.
+Twitch streams (Z1LL + a friend, Geometry Dash, English and German) turned into YouTube videos and Shorts. This file is the source of truth for how the channel works.
 
 ---
 
@@ -23,7 +23,7 @@ What this means for you:
 - **The sweet spot for a friends + challenge channel is 12-25 min.** That's TCD's whole catalogue and Doggie's collabs. 30+ min only works when the video is a story (a full verification, a TwitchCon trip).
 - **One idea per video, said in the title.** "We Played X", "X vs Y", "Can We X?", "Geometry Dash, But X", "I Beat X".
 - **The big records go up separately and short (2-5 min)**, even if they happened mid-stream. They get the most views of anything.
-- Full VODs: if you want them public, put them on a second channel ("Zelex VODs"), not the main one. They're low retention and confuse what the main channel is about.
+- Full VODs: if you want them public, put them on a second channel ("Z1LLxGMD VODs"), not the main one. They're low retention and confuse what the main channel is about.
 
 **Decision:** main channel = 12-25 min edited concept videos + 2-5 min achievement videos + daily Shorts.
 
@@ -128,10 +128,10 @@ Two friends, two languages, GD. Lean into the duo.
 6. **"[Friend] Controls My Settings"**: they pick FPS, colors, invisible mode, mirrored, etc.
 7. **"Beating A Demon With Only Callouts"**: one plays blindfolded, the other calls the jumps.
 8. **"We Rated Our Viewers' Levels"**: send-in stream, rank them in a tier list.
-9. **"Zelex vs [current Top hardest level] for 1 hour"**: how far can I get.
+9. **"Z1LL vs [current Top hardest level] for 1 hour"**: how far can I get.
 10. **"Cheapest Lives Challenge"**: 50 lives across 10 levels, each level harder.
 11. **"We Played The Worst Rated Levels In GD"**.
-12. **Monthly "Zelex GMD Best Moments"** compilation from the clip bank.
+12. **Monthly "Z1LLxGMD Best Moments"** compilation from the clip bank.
 
 Titles: short, the idea in 3-6 words, one caps word for the stakes ("Every Death, My Friend Adds An OBSTACLE"). Thumbnails: both faces reacting, the level art, one number (%, lives, deaths), max 3 words.
 
@@ -167,4 +167,4 @@ Titles: short, the idea in 3-6 words, one caps word for the stakes ("Every Death
 2. Your timezone, if it isn't CET.
 3. Your channel's current size and a link (so I can run `/yt-audit` on it).
 4. Whether you can set up the OBS separate tracks (section 4).
-Setup survey: zelex-gmd/survey/index.html, published as artifact b19df1c2-3a5f-4d10-b278-22836d272748 (answers saved in its db doc survey/answers; read with db_get).
+Setup survey: z1llxgmd/survey/index.html, published as artifact b19df1c2-3a5f-4d10-b278-22836d272748 (answers saved in its db doc survey/answers; read with db_get).
