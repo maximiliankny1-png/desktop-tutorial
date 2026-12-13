@@ -4,9 +4,12 @@
 // (never rated, bad positions refused), no takebacks in rated games (refused by the server).
 // Usage: node scripts/test-v191-backend.mjs [url] [publishableKey]
 import { createClient } from "@supabase/supabase-js";
+import { spawnSync } from "node:child_process";
 
-const URL_ = process.argv[2] || process.env.C67_TEST_URL || "https://mxjjwtahnrluwwtrosse.supabase.co";
-const KEY = process.argv[3] || process.env.C67_TEST_KEY || "sb_publishable_srjyWx2FB-8CE7A9CEGN6Q_Sllyx_jR";
+// TARGET=prod: the production project (test accounts confirmed by SQL, deleted at the end)
+const PROD = process.env.TARGET === "prod";
+const URL_ = PROD ? "https://nklszmlsmtlrlhtniybf.supabase.co" : process.argv[2] || process.env.C67_TEST_URL || "https://mxjjwtahnrluwwtrosse.supabase.co";
+const KEY = PROD ? "sb_publishable_ehMMQwrOBuoKlpQLq9Fx_Q_npVCZIv0" : process.argv[3] || process.env.C67_TEST_KEY || "sb_publishable_srjyWx2FB-8CE7A9CEGN6Q_Sllyx_jR";
 const PW = "Knight-fork-" + Math.random().toString(36).slice(2, 8);
 const run = Math.random().toString(36).slice(2, 7);
 
@@ -21,8 +24,14 @@ const client = () => createClient(URL_, KEY, { auth: { persistSession: false, au
 async function newUser(tag) {
   const s = client();
   const username = `t${run}_${tag}`;
-  const email = `c67test+${run}${tag}@example.com`;
+  const email = PROD ? `maximilian.kny1+c67b191${run}${tag}@gmail.com` : `c67test+${run}${tag}@example.com`;
   const { data, error } = await s.auth.signUp({ email, password: PW, options: { data: { username, avatar: "Q-b", terms: "yes" } } });
+  if (PROD && !error) {
+    spawnSync("node_modules/@supabase/cli-windows-x64/bin/supabase.exe", ["db", "query", "--remote=nklszmlsmtlrlhtniybf", "--yes", `update auth.users set email_confirmed_at = now() where email = '${email}' and email_confirmed_at is null`], { encoding: "utf8" });
+    const r = await s.auth.signInWithPassword({ email, password: PW });
+    if (r.error) throw new Error(`signin ${tag}: ${r.error.message}`);
+    return { s, id: data.user.id, username, email };
+  }
   if (error || !data.session) throw new Error(`signup ${tag}: ${error?.message ?? "no session"}`);
   return { s, id: data.user.id, username, email };
 }

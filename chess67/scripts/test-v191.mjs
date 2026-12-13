@@ -12,6 +12,7 @@ import { preview } from "vite";
 import { chromium } from "playwright-core";
 import { createClient } from "@supabase/supabase-js";
 import { mkdirSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -62,9 +63,14 @@ const made = [];
 async function account(tag, country) {
   const s = createClient(URL_, KEY, { auth: { persistSession: false } });
   const name = `c67u${run}${tag}`;
-  const email = `c67v191-${run}${tag}@example.com`;
+  const email = PROD ? `maximilian.kny1+c67v191${run}${tag}@gmail.com` : `c67v191-${run}${tag}@example.com`;
   const { data, error } = await s.auth.signUp({ email, password: PW, options: { data: { username: name, avatar: tag === "a" ? "N-y" : "Q-b", terms: "yes" } } });
   if (error) throw new Error("sign-up " + error.message);
+  // production asks for an e-mail confirmation: confirm the test account by SQL, then sign in (deleted at the end)
+  if (PROD) {
+    spawnSync(join(root, "node_modules", "@supabase", "cli-windows-x64", "bin", "supabase.exe"), ["db", "query", "--remote=nklszmlsmtlrlhtniybf", "--yes", `update auth.users set email_confirmed_at = now() where email = '${email}' and email_confirmed_at is null`], { encoding: "utf8" });
+    await s.auth.signInWithPassword({ email, password: PW });
+  }
   const a = { s, name, email, id: data.user.id };
   made.push(a);
   if (country) await s.from("profiles").update({ country }).eq("id", a.id);
