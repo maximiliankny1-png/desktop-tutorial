@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!-- Z1LLxGMD alerts with Z1LL's own GD icons. Rendered to transparent .webm by render.js.
+     alert.html?type=follow|sub|resub|giftsub|giftbomb|cheer|tip|raid -->
+<html><head><meta charset="utf-8"><title>alert</title>
+<style>html,body{margin:0;width:1000px;height:560px;overflow:hidden;background:transparent}canvas{display:block}</style></head>
+<body><canvas id="c" width="1000" height="560"></canvas>
+<script>
+{
+const g = c.getContext('2d'), W = 1000, H = 560;
+const PINK = '#F6A9F4', CYAN = '#3FD8F7', INK = '#17111F', YEL = '#FFD43B';
+const type = new URLSearchParams(location.search).get('type') || 'follow';
+// [title, icon, accent, duration]
+const A = {
+  follow: ['NEW FOLLOWER!', 'cube', CYAN, 4],
+  sub: ['NEW SUB!', 'ship', PINK, 4.5],
+  resub: ['RESUB!', 'robot', CYAN, 4.5],
+  giftsub: ['GIFTED SUB!', 'ufo', PINK, 4.5],
+  giftbomb: ['GIFT BOMB!', 'spider', YEL, 5],
+  cheer: ['BITS!', 'ball', CYAN, 4],
+  tip: ['THANK YOU!', 'swing', PINK, 4.5],
+  raid: ['RAID!', 'wave', YEL, 5.5]
+}[type];
+const [TITLE, ICON, ACC, D] = A;
+const NAMES = ['cube', 'ship', 'ball', 'ufo', 'wave', 'robot', 'spider', 'swing'];
+const IMG = {};
+const cl = x => Math.max(0, Math.min(1, x));
+const back = x => { const s = 1.7; return 1 + (s + 1) * (x - 1) ** 3 + s * (x - 1) ** 2; };
+const eo = x => 1 - (1 - cl(x)) ** 3;
+const BW = 820, BH = 130, BX = W / 2, BY = 320, S = 150; // icon box size
+const TOP = BY - BH / 2 - 4, BOT = BY + BH / 2 + 4; // banner = the ground
+const IX = BX - BW / 2 + 120, IY = TOP - S / 2 + 6; // icon rest spot (standing on the banner)
+const UY = BOT + S / 2 - 6; // hanging under the banner
+function icon(n, x, y, rot = 0, sc = 1, flip = false, alpha = 1) {
+  const im = IMG[n]; if (!im) return;
+  const k = S * sc / Math.max(im.width, im.height);
+  g.save(); g.globalAlpha *= alpha; g.translate(x, y); g.rotate(rot); g.scale(k, flip ? -k : k);
+  g.drawImage(im, -im.width / 2, -im.height / 2); g.restore();
+}
+// where the main icon is at time t: {x,y,r,f(lip)}
+function pose(t) {
+  const enter = 0.9;
+  switch (ICON) {
+    case 'cube': { // 3 hops in, 90 deg per hop, then idle hops
+      if (t < enter) { const u = t / enter, hop = (u * 3) % 1, n = Math.floor(u * 3);
+        return { x: -120 + (IX + 120) * u, y: IY - 4 * 120 * hop * (1 - hop), r: (n + eo(hop * 1.3)) * Math.PI / 2 }; }
+      const h = ((t - enter) % 1.1) / .45, jj = h < 1 ? 4 * 60 * h * (1 - h) : 0;
+      return { x: IX, y: IY - jj, r: (3 + Math.floor((t - enter) / 1.1) + (h < 1 ? eo(h * 1.2) : 1)) * Math.PI / 2 }; }
+    case 'ship': { const u = cl(t / 1.1), x = -150 + (IX + 150) * eo(u), y = IY - 70 * Math.sin(u * Math.PI * 2) * (1 - u) - Math.sin(t * 3) * 10;
+      return { x, y, r: -Math.cos(u * Math.PI * 2) * .5 * (1 - u) - Math.cos(t * 3) * .08 }; }
+    case 'robot': { if (t < enter) { const u = t / enter; return { x: -120 + (IX + 120) * u, y: IY - 4 * 210 * u * (1 - u), r: 0 }; }
+      const h = ((t - enter) % 1.2) / .6, jj = h < 1 ? 4 * 90 * h * (1 - h) : 0; return { x: IX, y: IY - jj, r: 0 }; }
+    case 'ufo': { const x = -120 + (IX + 120) * eo(t / 1.2), p = (t % .5) / .5; return { x, y: IY - 30 - 50 * (1 - p) * p * 4 * .6 + p * 20, r: 0 }; }
+    case 'spider': { const x = -120 + (IX + 120) * eo(t / .6), k = t > .9 ? Math.floor((t - .9) / .7) % 2 : 0; return { x: t > .9 ? IX + Math.floor((t - .9) / .7) * 70 : x, y: k ? UY : IY, r: 0, f: !!k, tele: t > .9 && ((t - .9) % .7) < .08 }; }
+    case 'ball': { const x = -120 + (IX + 120) * eo(t / 1.2), up = t > 1.6 && t < 2.8;
+      return { x: up ? x + (t - 1.6) * 120 : t > 2.8 ? x + 144 : x, y: up ? UY : IY, r: (x + t * 200) / 60, f: up }; }
+    case 'swing': { const x = -120 + (IX + 120) * eo(t / 1.3); return { x, y: IY - 20 + Math.sin(t * 3.2) * 34, r: Math.sin(t * 3.2 + 1) * .25, f: Math.sin(t * 1.6) < 0 }; }
+    case 'wave': { // zigzag across the top, leading the parade
+      const x = -150 + t * 330, z = ((t * 2.2) % 2); const y = 60 + (z < 1 ? z : 2 - z) * 90;
+      return { x, y, r: (z < 1 ? 1 : -1) * Math.PI / 4 }; }
+  }
+}
+function burst(t, x, y, t0) {
+  const bt = t - t0; if (bt < 0 || bt > 1) return;
+  for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2, d = (90 + (i * 37) % 80) * eo(bt / .9), s = 10 + i % 3 * 5;
+    g.save(); g.globalAlpha = 1 - bt; g.translate(x + Math.cos(a) * d * 1.3, y - Math.abs(Math.sin(a)) * d * .8 - 10); g.rotate(bt * 8 + a);
+    g.fillStyle = i % 2 ? PINK : CYAN; g.strokeStyle = INK; g.lineWidth = 3; g.fillRect(-s / 2, -s / 2, s, s); g.strokeRect(-s / 2, -s / 2, s, s); g.restore(); }
+}
+function banner(t, sc) {
+  g.save(); g.translate(BX, BY); g.scale(sc, sc);
+  g.shadowColor = ACC; g.shadowBlur = 36; g.fillStyle = INK; g.beginPath(); g.roundRect(-BW / 2 - 8, -BH / 2 - 8, BW + 16, BH + 16, 34); g.fill(); g.shadowBlur = 0;
+  const gr = g.createLinearGradient(-BW / 2, 0, BW / 2, 0); gr.addColorStop(0, '#2a1640'); gr.addColorStop(1, '#3a1d52');
+  g.fillStyle = gr; g.beginPath(); g.roundRect(-BW / 2, -BH / 2, BW, BH, 28); g.fill(); g.lineWidth = 7; g.strokeStyle = ACC; g.stroke();
+  g.save(); g.clip(); const sx = -BW / 2 + ((t * 1.1) % 2) * BW; g.globalAlpha = .16; g.fillStyle = '#fff';
+  g.beginPath(); g.moveTo(sx, -BH / 2); g.lineTo(sx + 60, -BH / 2); g.lineTo(sx - 10, BH / 2); g.lineTo(sx - 70, BH / 2); g.fill(); g.restore();
+  g.font = '88px Lilita'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  const TX = 0, tw = g.measureText(TITLE).width, fs = Math.min(1, (BW - 100) / tw);
+  g.save(); g.translate(TX, 6); g.scale(fs, fs); g.lineWidth = 16; g.strokeStyle = INK; g.strokeText(TITLE, 0, 0);
+  const tg = g.createLinearGradient(0, -40, 0, 40); tg.addColorStop(0, '#fff'); tg.addColorStop(1, ACC === YEL ? '#ffe9a0' : '#ffe0fb');
+  g.fillStyle = tg; g.fillText(TITLE, 0, 0); g.restore();
+  g.restore();
+}
+function draw(t) {
+  g.clearRect(0, 0, W, H);
+  const out = cl((t - (D - .4)) / .4), al = 1 - out; if (al <= 0) return;
+  g.save(); g.globalAlpha = al;
+  if (type === 'giftbomb') for (let i = 0; i < 6; i++) if (t > .5) { // little gifts raining
+    const x = 120 + i * 150 + (i % 2) * 40, y = -40 + ((t * 300 + i * 97) % 300);
+    g.save(); g.translate(x, y); g.rotate(t * 2 + i); g.fillStyle = i % 2 ? PINK : CYAN; g.strokeStyle = INK; g.lineWidth = 4;
+    g.fillRect(-16, -16, 32, 32); g.strokeRect(-16, -16, 32, 32); g.fillStyle = YEL; g.fillRect(-4, -16, 8, 32); g.restore(); }
+  const bsc = back(cl((t - .05) / .45)); if (bsc > 0) banner(t, bsc * (1 - out * .25));
+  // trails for ship / wave
+  if (ICON === 'ship' || ICON === 'wave' || ICON === 'ball') for (let k = 10; k > 0; k--) { const p = pose(Math.max(0, t - k * .035));
+    g.globalAlpha = al * (1 - k / 11) * .5; g.fillStyle = k % 2 ? PINK : CYAN; const s = 26 - k * 1.6; g.fillRect(p.x - 40 - s / 2, p.y - s / 2, s, s); }
+  g.globalAlpha = al;
+  if (ICON === 'raid') {}
+  if (ICON === 'wave') { // the parade: all other icons hop behind the wave
+    NAMES.filter(n => n !== 'wave').forEach((n, i) => { const x = -150 + t * 330 - (i + 1) * 118, hop = Math.abs(Math.sin(t * 6 + i)) * 30;
+      if (x > -100 && x < W + 100) icon(n, x, TOP - S * .38 - hop, Math.sin(t * 5 + i) * .15, .78); });
+  }
+  const p = pose(t);
+  if (p.tele) { g.fillStyle = YEL; g.globalAlpha = al * .7; g.fillRect(p.x - 8, IY - S / 2, 16, UY - IY + S); g.globalAlpha = al; }
+  icon(ICON, p.x, p.y, p.r, ICON === 'wave' ? .8 : 1, p.f);
+  burst(t, IX, IY + S / 3, ICON === 'wave' ? 9 : .9);
+  g.restore();
+}
+const T0 = performance.now();
+window.__draw = draw;
+window.__ready = Promise.all([
+  new FontFace('Lilita', 'url(fonts/LilitaOne.ttf)').load().then(f => document.fonts.add(f)),
+  ...NAMES.map(n => new Promise(r => { const im = new Image(); im.onload = () => { IMG[n] = im; r(); }; im.onerror = r; im.src = `icons/${n}.png`; }))
+]).then(() => { if (window.__t == null) { const f = () => { draw(((performance.now() - T0) / 1000) % (D + .6)); requestAnimationFrame(f); }; f(); } });
+}
+</script></body></html>
