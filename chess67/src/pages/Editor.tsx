@@ -2,7 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { Chessground } from "chessground";
 import type { Api } from "chessground/api";
 import type { Piece, Role } from "chessground/types";
-import { Chess } from "chess.js";
+import { Chess, fenProblem } from "../lib/chess.ts";
+import { problemText } from "../components/GameSetup.tsx";
+import { ONLINE } from "../lib/supa.ts";
+import { accountState } from "../lib/account.ts";
 import { boardColors, useSettings } from "../lib/store.ts";
 import { boardSvg } from "../components/Board.tsx";
 import { Icon } from "../components/icons.tsx";
@@ -97,16 +100,10 @@ export default function Editor({ initialFen }: { initialFen?: string }) {
   const castling = (["K", "Q", "k", "q"] as const).filter((c) => can[c] && castle[c]).join("") || "-";
   const fen = `${placement} ${turn} ${castling} - 0 1`;
 
-  let valid: string | null = null;
-  try {
-    const c = new Chess(fen);
-    // the side not to move must not be in check
-    const flipped = new Chess(fen.replace(/ [wb] /, turn === "w" ? " b " : " w "), { skipValidation: true });
-    if (flipped.inCheck()) valid = `${turn === "w" ? "Black" : "White"} is in check but it's not their move`;
-    void c;
-  } catch (e) {
-    valid = e instanceof Error ? e.message.replace(/^Invalid FEN: /, "") : t("Invalid position");
-  }
+  // v1.9.1: the same legality check as custom-position games (one king each, no pawns on the first or last rank,
+  // the side not to move isn't in check)
+  const problem = fenProblem(fen);
+  const valid: string | null = problem ? problemText(problem) : null;
 
   const loadFen = () => {
     const tt = fenInput.trim();
@@ -243,6 +240,16 @@ export default function Editor({ initialFen }: { initialFen?: string }) {
             </button>
             <button className="btn grow" disabled={!!valid} onClick={() => navigate("play", { fen })}>
               <Icon.play /> {t("Play vs bot")}
+            </button>
+          </div>
+          <div className="row">
+            {ONLINE && accountState().user && (
+              <button className="btn grow" disabled={!!valid} onClick={() => navigate("friends", { fen })}>
+                {t("Challenge a friend")}
+              </button>
+            )}
+            <button className="btn grow" disabled={!!valid} onClick={() => navigate("lichess", { fen })}>
+              {t("Play on Lichess")}
             </button>
           </div>
         </div>

@@ -2,7 +2,7 @@ import { MeAvatar, myName } from "../App.tsx";
 import { autoSevLevel, recommendedElo, useMyRating } from "../lib/myRating.ts";
 import { setMusicBlock } from "../lib/music.ts";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
-import { Chess } from "chess.js";
+import { Chess } from "../lib/chess.ts";
 import Board, { type Arrow } from "../components/Board.tsx";
 import BoardLayout from "../components/BoardLayout.tsx";
 import { FocusButton, MoveBar } from "../components/FocusLayout.tsx";
@@ -34,6 +34,7 @@ import { START_FEN, today } from "../lib/tree.ts";
 import { openingOf } from "../lib/openings.ts";
 import { boardIntoView, useIsMobile } from "../lib/mobile.ts";
 import { t } from "../lib/i18n.ts";
+import { TimePick, VariantPick, startFenOf, validTc, type StartPos } from "../components/GameSetup.tsx";
 
 type Phase = "setup" | "playing";
 
@@ -137,7 +138,9 @@ function remaining(c: ClockState, side: "w" | "b"): number {
 
 export default function Play({ params }: { params?: NavState["params"] }) {
   const prefs = playStore.use();
+  const [timeCustom, setTimeCustom] = useState(() => prefs.time !== "none" && !TIME_OPTIONS.some((o) => o.value === prefs.time));
   const [customFen, setCustomFen] = useState<string | null>(params?.fen ?? null);
+  const [startPos, setStartPos] = useState<StartPos>({ variant: "standard", fen: null });
   const settings = useSettings();
   const my = useMyRating();
   const [phase, setPhase] = useState<Phase>("setup");
@@ -198,6 +201,8 @@ export default function Play({ params }: { params?: NavState["params"] }) {
 
   useEffect(
     () => () => {
+      // v1.9.1 Part B: leaving the page keeps the game: save it (with the clocks) so coming back picks it up
+      persistRef.current();
       gen.current++;
       sf.current?.terminate();
       sf.current = null;
@@ -455,7 +460,8 @@ export default function Play({ params }: { params?: NavState["params"] }) {
   // ------------------------------------------------------------ start / controls
   const start = () => {
     gen.current++;
-    const startFen = customFen ?? START_FEN;
+    // v1.9.1: Chess960 vs Sev (a random start, or the number picked); custom positions come from the Board editor
+    const startFen = customFen ?? (!coach && startPos.variant === "chess960" ? (startFenOf(startPos) ?? START_FEN) : START_FEN);
     const sideToMove = startFen.split(" ")[1] === "b" ? "b" : "w";
     const color =
       prefs.color === "random" ? (customFen ? sideToMove : Math.random() < 0.5 ? "w" : "b") : prefs.color;
@@ -480,7 +486,7 @@ export default function Play({ params }: { params?: NavState["params"] }) {
       takebacks: 0,
       coach,
       lesson: lessonId,
-      rated: !customFen && !coach,
+      rated: startFen === START_FEN && !coach,
     };
     coachState.current = newCoachState();
     setChat([{ from: "bot", text: greeting(prefs.elo, coach) }]);
@@ -536,6 +542,13 @@ export default function Play({ params }: { params?: NavState["params"] }) {
     boardIntoView();
     if (chess.turn() !== sv.userColor) setTimeout(() => void botTurn(), 400);
   };
+
+  // v1.9.1 Part B: coming back to Play (the "Game in progress" bar, or the Play tab within 30 minutes) carries on
+  // with the unfinished game straight away instead of starting over
+  useEffect(() => {
+    if (unfinished && !params?.elo && !params?.fen && !lessonId && (params?.resume || Date.now() - unfinished.savedAt < 30 * 60_000)) resume(unfinished);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const takeback = () => {
     const st = g.current;
@@ -842,8 +855,35 @@ export default function Play({ params }: { params?: NavState["params"] }) {
 
         <div className="col">
           <span className="label">{t("Time control")}</span>
-          <Seg value={prefs.time} options={TIME_OPTIONS} onChange={(v) => playStore.set({ time: v })} />
+          <Seg
+            value={timeCustom ? "custom" : prefs.time}
+            options={[...TIME_OPTIONS, { value: "custom", label: t("Custom") }]}
+            onChange={(v) => {
+              if (v === "custom") {
+                setTimeCustom(true);
+                if (prefs.time === "none") playStore.set({ time: "10+5" });
+              } else {
+                setTimeCustom(false);
+                playStore.set({ time: v });
+              }
+            }}
+          />
+          {timeCustom && (
+            <TimePick
+              customOnly
+              presets={[]}
+              value={prefs.time === "none" ? { base: 600, inc: 5 } : { base: Math.round(Number(prefs.time.split("+")[0]) * 60), inc: Number(prefs.time.split("+")[1]) || 0 }}
+              onChange={(tc) => validTc(tc) && playStore.set({ time: `${tc.base / 60}+${tc.inc}` })}
+            />
+          )}
         </div>
+
+        {!customFen && !coach && (
+          <div className="col">
+            <span className="label">{t("Start position")}</span>
+            <VariantPick value={startPos} onChange={setStartPos} allowPosition={false} />
+          </div>
+        )}
 
         <div className="col" style={{ gap: 0 }}>
           <Switch label={t("Allow takebacks")} checked={prefs.takebacks} onChange={(v) => playStore.set({ takebacks: v })} />

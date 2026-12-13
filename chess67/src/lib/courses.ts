@@ -1,5 +1,6 @@
 import { currentLanguage, tx } from "./i18n.ts";
 import { createStore, playStore } from "./store.ts";
+import { levelLessonsFor, placementStart } from "./placement.ts";
 
 export type Level = "Beginner" | "Intermediate" | "Skilled" | "Master";
 export const LEVELS: Level[] = ["Beginner", "Intermediate", "Skilled", "Master"];
@@ -112,8 +113,14 @@ export const COURSE_SKILL: Record<string, number> = {
   "m-thinking": 2100,
 };
 /** this course is below the player's level (skill = the "How well do you play chess?" answer; none = nothing skipped) */
-export function courseSkipped(courseId: string, skill: number | undefined = playStore.get().skill): boolean {
-  return skill != null && (COURSE_SKILL[courseId] ?? 0) < skill;
+// v1.9.1 Part E: placement rounds DOWN to the start of a course (lib/placement.ts): the level is a point on the list
+// of lessons; only whole courses before the course it falls in are skipped, never part of one, and a lower course
+// that comes later in the list is never skipped past a course at the player's level.
+export function courseSkipped(courseId: string, skill: number | undefined = playStore.get().skill, courses: Course[] | null = coursesCached()): boolean {
+  if (skill == null) return false;
+  if (!courses) return (COURSE_SKILL[courseId] ?? 0) < skill;
+  const sizes = courses.map((c) => ({ id: c.id, lessons: c.lessons.length }));
+  return placementStart(sizes, levelLessonsFor(sizes, COURSE_SKILL, skill)).skipped.includes(courseId);
 }
 /** passed, or skipped at the player's level */
 export function lessonDone(courseId: string, lessonId: string, progress: Record<string, LessonProgress>, skill: number | undefined = playStore.get().skill): boolean {

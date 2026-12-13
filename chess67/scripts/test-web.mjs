@@ -213,8 +213,16 @@ async function move(page, dev, uci) {
 }
 const blackPieces = (page) => page.evaluate(() => [...document.querySelectorAll(".board-cg piece.black")].map((p) => p.className + p.style.transform).sort().join("|"));
 
+/** v1.9.1: Play picks an unfinished Sev game back up, so a check that needs the set-up page drops the saved game first
+ * (leaving Play saves it, hence leave, drop, then open Play) */
+async function freshPlay(page, params) {
+  await go(page, "settings");
+  await page.evaluate(() => localStorage.removeItem("c67:current"));
+  await go(page, "play", params);
+}
+
 async function playVsSev(page, dev, label) {
-  await go(page, "play");
+  await freshPlay(page);
   await page.locator("button.btn.primary.big", { hasText: "Play" }).click();
   await page.waitForSelector(".board-cg piece.white.pawn");
   await page.waitForTimeout(500);
@@ -351,7 +359,7 @@ async function darkStickyBars(page, dev) {
   await page.waitForTimeout(500);
   const blobs = await page.evaluate(() => [...document.querySelectorAll(".coords-board span")].filter((e) => { const b = getComputedStyle(e).backgroundColor; return b !== "rgba(0, 0, 0, 0)" && b !== "transparent"; }).length);
   check(blobs === 0, `${dev.name}: Board vision board has no label blobs (${blobs})`);
-  await go(page, "play");
+  await freshPlay(page);
   await page.waitForTimeout(500);
   const playH = await page.evaluate(() => [...document.querySelectorAll("button.btn.big")].find((b) => b.textContent.trim() === "Play")?.getBoundingClientRect().height ?? 0);
   check(playH >= 52, `${dev.name}: Play button is big (${playH}px)`);
@@ -369,7 +377,7 @@ async function profile(page, dev) {
   const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64");
   await page.locator("#profile input[type=file]").setInputFiles({ name: "me.png", mimeType: "image/png", buffer: png });
   await page.waitForFunction(() => JSON.parse(localStorage.getItem("c67:settings") || "{}").avatarImage?.startsWith("data:image/jpeg"), null, { timeout: 5000 }).catch(() => {});
-  await go(page, "play");
+  await freshPlay(page);
   await page.waitForTimeout(600);
   const r = await page.evaluate(() => ({
     photos: document.querySelectorAll("img.me-photo").length,
@@ -384,7 +392,7 @@ async function profile(page, dev) {
 
 /** v1.4 premove queue: 3 premoves while Sev thinks, shown as numbered red squares, played one per reply */
 async function premoveQueue(page, dev) {
-  await go(page, "play", { key: "premoves" }); // a fresh Play page (the game from the previous check is still open)
+  await freshPlay(page, { key: "premoves" }); // a fresh Play page (the game from the previous check is still open)
   await page.locator("button.btn.primary.big", { hasText: "Play" }).click();
   await page.waitForSelector(".board-cg piece.white.pawn");
   await page.waitForTimeout(400);
@@ -427,7 +435,7 @@ async function premoveQueue(page, dev) {
   // clearing: a fresh game, fixed position. Sev is held at 8 s, so after 1. e4 we queue two premoves and clear them
   // before Sev can reply at all: no check or capture from Sev can change the position (e5 is empty, Black hasn't moved).
   await page.evaluate(() => (window.__c67botDelay = 8000));
-  await go(page, "play", { key: "premoves-clear" });
+  await freshPlay(page, { key: "premoves-clear" });
   await page.locator("button.btn.primary.big", { hasText: "Play" }).click();
   await page.waitForSelector(".board-cg piece.white.pawn");
   await page.waitForTimeout(400);
@@ -510,7 +518,7 @@ async function musicLobby(page, dev) {
   await page.waitForTimeout(1500);
   let m = await page.evaluate(() => window.__c67.musicState());
   check(m.gain < 0.01, `${dev.name}: no music in Puzzles (gain ${m.gain.toFixed(2)})`);
-  await go(page, "play");
+  await freshPlay(page);
   await page.waitForTimeout(400);
   await page.locator(".main button.btn.big", { hasText: /^Play$/ }).first().click();
   await page.waitForTimeout(1600);

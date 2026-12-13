@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
-import { Chess } from "chess.js";
+import { Chess } from "../lib/chess.ts";
 import Board, { EvalBar, ThinEvalBar, type Arrow } from "../components/Board.tsx";
 import BoardLayout from "../components/BoardLayout.tsx";
 import MoveTree from "../components/MoveTree.tsx";
@@ -32,7 +32,7 @@ import { PlusCard, PlusLock } from "../components/Plus.tsx";
 import { AdSlot } from "../components/Ads.tsx";
 import { canReview, countReview, useUnlocked } from "../lib/plus.ts";
 import { fixOrder } from "../lib/fixOrder.ts";
-import { ellisSpeech } from "../lib/coach.ts";
+import { ellisPrepare, ellisSpeech } from "../lib/coach.ts";
 
 type Tab = "moves" | "review" | "human" | "load";
 
@@ -80,6 +80,8 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
   const [engineOn, setEngineOn] = useState(true);
   const [lines, setLines] = useState<{ fen: string; lines: EngineLine[]; depth: number }>({ fen: "", lines: [], depth: 0 });
   const [review, setReview] = useState<GameReview | null>(null);
+  // v1.9.1: Coach Ellis's opening lines for this review, none repeated
+  if (review) ellisPrepare(review.moves);
   const [reviewIds, setReviewIds] = useState<string[]>([]);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [tab, setTab] = useState<Tab>((params?.tab as Tab) ?? "moves");
@@ -635,13 +637,22 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
         </span>
       </>
     ) : null;
+  const atEnd = !!review && mainIdx === reviewIds.length - 1 && reviewIds.length > 1;
+  const endReminder =
+    atEnd && open && fixList.length > 0 && !practice ? (
+      <button className="rv-fix-cta small-cta" data-testid="fix-reminder" onClick={() => setPractice(true)}>
+        <Icon.target />
+        <span className="grow">{t("That's the whole game. Now fix your {count, plural, one {mistake} other {# mistakes}}?", { count: fixList.length })}</span>
+        <span aria-hidden className="rv-fix-arrow">{"\u2192"}</span>
+      </button>
+    ) : null;
   const feedback = curReview ? (
     <Coach
       mv={curReview}
       moveLabel={moveLabel(mainIdx - 1, startFen, curReview.san)}
       titleLabel={t("Coach Ellis")}
       clsLabel={t(CLS_INFO[curReview.cls].label)}
-      actions={open ? showLine : null}
+      actions={open ? (endReminder ? <>{showLine}{endReminder}</> : showLine) : null}
       brief={!open}
       locked={<PlusLock line={t("Coach Ellis's full explanations are part of Plus.")} />}
     />
@@ -884,6 +895,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
   const tabNow: Tab = review ? "moves" : tab;
   const scrollTop = () => document.querySelectorAll(".main").forEach((e) => e.scrollTo({ top: 0, behavior: "smooth" }));
   const KEY_MOMENTS = ["brilliant", "great", "miss", "mistake", "blunder"];
+  const BAD_CLS = ["inaccuracy", "miss", "mistake", "blunder"];
   const moments = review ? review.moves.map((m, k) => ({ m, k })).filter(({ m }) => KEY_MOMENTS.includes(m.cls)) : [];
   const after =
     review && !practice ? (
@@ -893,6 +905,16 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
           {stats4}
           {reviewSummary}
         </section>
+        {open && fixList.length > 0 && (
+          <button className="rv-fix-cta" data-testid="fix-cta" onClick={() => { setPractice(true); scrollTop(); }}>
+            <Icon.target />
+            <span className="grow col" style={{ gap: 2 }}>
+              <b>{t("{count, plural, one {Fix your mistake} other {Fix your # mistakes}}", { count: fixList.length })}</b>
+              <span className="small">{t("Each one becomes a puzzle: find the better move.")}</span>
+            </span>
+            <span aria-hidden className="rv-fix-arrow">{"\u2192"}</span>
+          </button>
+        )}
         <section className="rv-sec card col" data-testid="key-moments">
           <h2>{t("Key moments")}</h2>
           {moments.length === 0 && <span className="muted">{t("A clean game: no big swings.")}</span>}
@@ -917,6 +939,12 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
                     {(open ? sp.lines : sp.lines.slice(0, 1)).join(" ")}
                     {open && sp.better ? " " + sp.better : ""}
                   </span>
+                  {open && BAD_CLS.includes(m.cls) && m.bestPv.length > 0 && treeRef.current.find(reviewIds[k]) && (
+                    <span className="small rv-km-line" dir="ltr">
+                      <span className="faint">{t("Best line")}: </span>
+                      {numberedLine(treeRef.current.find(reviewIds[k])!.fen, pvToSan(treeRef.current.find(reviewIds[k])!.fen, m.bestPv, 6))}
+                    </span>
+                  )}
                 </span>
               </button>
             );

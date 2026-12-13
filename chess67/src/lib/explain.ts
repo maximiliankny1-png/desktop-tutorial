@@ -5,7 +5,8 @@
 //  2. what the engine's preferred move would have done instead,
 // using simple board detectors: hanging pieces, forks, pins, skewers, mates, material swings,
 // king safety (castling, pawn shield) and queen trades into won endgames.
-import { Chess, type Move, type Square } from "chess.js";
+import { Chess, type Move, type Square } from "./chess.ts";
+import { allHold, type Claim } from "./coachFacts.ts";
 
 export const VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
 export const NAME: Record<string, string> = { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen", k: "king" };
@@ -36,6 +37,8 @@ export interface Explanation {
   problem: string;
   /** why the engine's move is better, starting with the move, e.g. "Qd2 keeps the queen protected." */
   better: string | null;
+  /** v1.9.1: false when a claim failed its check and the plain fallback is used */
+  checked?: boolean;
 }
 
 // ----------------------------------------------------------------- helpers
@@ -441,8 +444,71 @@ function goodNote(x: ExplainInput): string {
   return `${x.san} improves your position without giving anything away.`;
 }
 
-// ----------------------------------------------------------------- main
+// ----------------------------------------------------------------- v1.9.1: every claim checked
+/**
+ * Coach Ellis must be right first. The note is built from the engine's line and board detectors (explainRaw), then
+ * every concrete claim in it is checked again on the board (lib/coachFacts.ts): a fork has to attack those pieces, an
+ * "undefended" piece must have no defender, "is checkmate" must be mate, a mate count must match the engine, the better
+ * move must be legal and the engine's own. A note whose claim fails is replaced by a plainer sentence that is true.
+ */
 export function explain(x: ExplainInput): Explanation {
+  const raw = explainRaw(x);
+  const claims: { fen: string; claims: Claim[] }[] = [];
+  const add = (fen: string, cl: Claim) => claims.push({ fen, claims: [cl] });
+  const after = (() => {
+    try {
+      return new Chess(x.fenAfter);
+    } catch {
+      return null;
+    }
+  })();
+  // "is checkmate" / "is mate"
+  if (/ is checkmate\.| is mate\b/.test(raw.problem) && x.san.includes("#")) add(x.fenAfter, { kind: "mate", n: 0 });
+  // mate counts must be the engine's
+  const mIn = raw.problem.match(/mate in (\d+)/);
+  if (mIn) {
+    const n = +mIn[1];
+    const engine = [x.mateAfter, x.mateBefore].map((v) => (v === null ? null : Math.abs(v)));
+    if (!engine.includes(n) && !(x.mateAfter !== null && Math.abs(x.mateAfter) - 1 === n)) claims.push({ fen: x.fenAfter, claims: [{ kind: "mate", n, engineMate: null }] });
+  }
+  // "leaves your knight on e5 undefended": no defender there after the move, and the reply takes it
+  const und = raw.problem.match(/leaves your (\w+) on ([a-h][1-8]) undefended/);
+  if (und && after) {
+    const sq = und[2] as Square;
+    const p = after.get(sq);
+    const defended = p ? after.attackers(sq, p.color).length > 0 : true;
+    if (!p || defended) claims.push({ fen: x.fenAfter, claims: [{ kind: "hangs", square: "z9" }] }); // fails on purpose
+    if (x.replyPv[0]) add(x.fenAfter, { kind: "captures", uci: x.replyPv[0] });
+  }
+  // "allows Nd4, forking your queen and rook": the reply's piece attacks pieces of those kinds
+  const fk = raw.problem.match(/allows (\S+), forking your (.+)\.$/);
+  if (fk && x.replyPv[0]) {
+    const rp = play(x.fenAfter, x.replyPv[0]);
+    if (!rp) claims.push({ fen: x.fenAfter, claims: [{ kind: "better", uci: "a1a1" }] });
+    else {
+      const names = fk[2].split(/, | and /).map((w) => w.trim());
+      const targets = targetsOf(rp.c, rp.m.to, rp.m.color).filter((p) => names.includes(NAME[p.type])).map((p) => p.sq);
+      add(rp.c.fen(), { kind: "fork", square: rp.m.to, targets: targets.length >= 2 ? targets : ["z9", "z9"] });
+    }
+  }
+  // "Better was Qxd7": legal here and the engine's move
+  if (raw.better && x.bestPv[0]) add(x.fenBefore, { kind: "better", uci: x.bestPv[0] });
+  const failed = claims.some((c) => !allHold(c.fen, c.claims));
+  if (!failed) return raw;
+  // a claim didn't hold: say only what is certain (the engine's numbers and its move)
+  const bestSan = sanOf(x.fenBefore, x.bestPv[0]);
+  const drop = (x.cpBefore - x.cpAfter) / 100;
+  const problem =
+    x.bad || x.miss
+      ? drop >= 1
+        ? `${x.san} gives away about ${drop.toFixed(1)} pawns' worth of advantage.`
+        : `${x.san} lets the advantage slip a little.`
+      : `${x.san} keeps the position on track.`;
+  const better = raw.better && bestSan && x.bestPv[0] !== x.uci ? `Better was ${bestSan}.` : null;
+  return { problem, better, checked: false };
+}
+
+function explainRaw(x: ExplainInput): Explanation {
   const side = new Chess(x.fenBefore).turn();
   const opp = side === "w" ? "b" : "w";
   const reply = x.replyPv[0];

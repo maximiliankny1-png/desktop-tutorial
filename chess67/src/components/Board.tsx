@@ -5,7 +5,7 @@ import type { Api } from "chessground/api";
 import type { Config } from "chessground/config";
 import type { Key } from "chessground/types";
 import type { DrawShape } from "chessground/draw";
-import { Chess, SQUARES } from "chess.js";
+import { Chess, SQUARES } from "../lib/chess.ts";
 import { useSettings, boardColors } from "../lib/store.ts";
 import { t } from "../lib/i18n.ts";
 

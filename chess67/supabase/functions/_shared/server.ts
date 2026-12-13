@@ -1,6 +1,6 @@
 // Edge function helpers (Deno only): CORS, JSON replies, the caller's user, the admin client, ending a game.
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { rateGame, START, type Rating } from "./glicko2.ts";
+import { rateGame, NEW_PLAYER, type EloPlayer } from "./elo.ts";
 import { tooShortToRate, type Ending } from "./rules.ts";
 
 export const cors = {
@@ -68,6 +68,7 @@ export interface DbGame {
   status: "active" | "finished" | "aborted";
   rated: boolean;
   tclass: string;
+  variant?: string;
   draw_offer: "w" | "b" | null;
   takeback_offer: "w" | "b" | null;
 }
@@ -81,23 +82,22 @@ export async function loadGame(db: SupabaseClient, id: unknown): Promise<DbGame 
 export const colorOf = (g: DbGame, user: string): "w" | "b" | null => (g.white_id === user ? "w" : g.black_id === user ? "b" : null);
 
 /**
- * Ends the game once and, for rated games, writes both players' new Glicko-2 ratings in the same database
- * transaction (finish_game). Ratings are computed only here, on the server.
+ * Ends the game once and, for rated games, writes both players' new FIDE Elo ratings in the same database
+ * transaction (finish_game). Ratings are computed only here, on the server (v1.9.1: Elo replaced Glicko-2).
  */
 export async function endGame(db: SupabaseClient, g: DbGame, end: Ending): Promise<boolean> {
-  let w: (Rating & { diff: number }) | null = null;
-  let b: (Rating & { diff: number }) | null = null;
+  let w: Record<string, number> | null = null;
+  let b: Record<string, number> | null = null;
   // too short (fewer than 5 moves each): not rated, finish_game marks it too_short
   if (g.rated && end.result && !tooShortToRate(g.ply)) {
-    const { data } = await db.from("ratings").select("user_id, rating, rd, vol").eq("tclass", g.tclass).in("user_id", [g.white_id, g.black_id].filter(Boolean));
-    const find = (id: string | null): Rating => {
-      const r = (data ?? []).find((x: { user_id: string }) => x.user_id === id) as Rating | undefined;
-      return r ? { rating: r.rating, rd: r.rd, vol: r.vol } : { ...START };
+    const { data } = await db.from("ratings").select("user_id, rating, games, peak").eq("tclass", g.tclass).in("user_id", [g.white_id, g.black_id].filter(Boolean));
+    const find = (id: string | null): EloPlayer => {
+      const r = (data ?? []).find((x: { user_id: string }) => x.user_id === id) as { rating: number; games: number; peak: number | null } | undefined;
+      return r ? { rating: r.rating, games: r.games, peak: Math.max(r.peak ?? r.rating, r.rating) } : { ...NEW_PLAYER };
     };
-    const before = { w: find(g.white_id), b: find(g.black_id) };
-    const after = rateGame(before.w, before.b, end.result);
-    w = { ...after.white, diff: Math.round(after.white.rating) - Math.round(before.w.rating) };
-    b = { ...after.black, diff: Math.round(after.black.rating) - Math.round(before.b.rating) };
+    const after = rateGame(find(g.white_id), find(g.black_id), end.result);
+    w = after.white;
+    b = after.black;
   }
   const { data, error } = await db.rpc("finish_game", { p_game: g.id, p_result: end.result, p_reason: end.reason, p_white: w, p_black: b });
   if (error) throw error;

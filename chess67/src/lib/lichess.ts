@@ -6,7 +6,7 @@
 //  - Rate limits: one request at a time; after a 429 wait a full minute.
 //  - Engine assistance or any outside help is forbidden (our fair-play lock covers Lichess games too).
 import { useSyncExternalStore } from "react";
-import { Chess } from "chess.js";
+import { Chess } from "./chess.ts";
 import { isAndroidApp, isTauri, WEBSITE } from "./platform.ts";
 import { tx } from "./i18n.ts";
 
@@ -14,8 +14,8 @@ export const LICHESS = "https://lichess.org";
 const CLIENT_ID = "chess-67.pages.dev";
 const SCOPES = "board:play challenge:write";
 
-import { challengeAllowed, clockAt, ndjsonSplitter, normaliseUci, replayMoves, seekAllowed, speedOf, SEEK_TCS, CHALLENGE_TCS, type Speed } from "./lichessRules.ts";
-export { challengeAllowed, clockAt, ndjsonSplitter, normaliseUci, replayMoves, seekAllowed, speedOf, SEEK_TCS, CHALLENGE_TCS, type Speed };
+import { challengeAllowed, clockAt, lichessClockOk, ndjsonSplitter, normaliseUci, replayMoves, seekAllowed, speedOf, toXFen, SEEK_TCS, CHALLENGE_TCS, type Speed } from "./lichessRules.ts";
+export { challengeAllowed, clockAt, lichessClockOk, ndjsonSplitter, normaliseUci, replayMoves, seekAllowed, speedOf, toXFen, SEEK_TCS, CHALLENGE_TCS, type Speed };
 export const SPEED_LABEL: Record<Speed, string> = { ultraBullet: tx("UltraBullet"), bullet: tx("Bullet"), blitz: tx("Blitz"), rapid: tx("Rapid"), classical: tx("Classical") };
 
 // ------------------------------------------------------------------ token storage (device only)
@@ -303,11 +303,23 @@ export function cancelSeek() {
   seekAbort = null;
   set({ seeking: false });
 }
-export async function challengeUser(username: string, minutes: number, inc: number, rated: boolean, color: "random" | "white" | "black"): Promise<string | null> {
-  if (!challengeAllowed(minutes * 60, inc)) return "time_control";
+export async function challengeUser(
+  username: string,
+  minutes: number,
+  inc: number,
+  rated: boolean,
+  color: "random" | "white" | "black",
+  variant: "standard" | "chess960" | "fromPosition" = "standard",
+  fen: string | null = null,
+): Promise<string | null> {
+  // v1.9.1: any clock Lichess allows (custom times), Chess960 and custom positions (a set position is never rated there)
+  const base = Math.round(minutes * 60);
+  if (!lichessClockOk(base, inc)) return "time_control";
   if (!/^[A-Za-z0-9_-]{2,30}$/.test(username)) return "no_such_user";
+  const params: Record<string, string | number | boolean> = { rated: fen ? false : rated, "clock.limit": base, "clock.increment": inc, color, variant };
+  if (fen) params.fen = toXFen(fen);
   try {
-    const r = await api<{ id?: string; challenge?: Record<string, any> }>(`/api/challenge/${encodeURIComponent(username)}`, form({ rated, "clock.limit": minutes * 60, "clock.increment": inc, color, variant: "standard" }));
+    const r = await api<{ id?: string; challenge?: Record<string, any> }>(`/api/challenge/${encodeURIComponent(username)}`, form(params));
     const c = r.challenge ?? (r as Record<string, any>);
     if (c?.id) set({ challenges: [...st.challenges.filter((x) => x.id !== c.id), toChallenge(c, "out")] });
     return null;

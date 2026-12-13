@@ -24,7 +24,7 @@ import { copyText, toast } from "../lib/toast.ts";
 import { t } from "../lib/i18n.ts";
 import { ChallengeLists, NeedAccount } from "./Online.tsx";
 
-export default function Friends() {
+export default function Friends(props: { fen?: string } = {}) {
   const acc = useAccount();
   const soc = useSocial();
   const [name, setName] = useState("");
@@ -66,6 +66,7 @@ export default function Friends() {
       <h1>
         <Marked text={t("Your [friends]")} />
       </h1>
+      {props.fen && <p className="live-notice">{t("Pick a friend to challenge from your position.")}</p>}
       <div className="friends-grid">
         <div className="col" style={{ gap: 16 }}>
           <ChallengeLists />
@@ -190,7 +191,7 @@ export default function Friends() {
         </div>
       </div>
       {card && <PlayerCard id={card} onClose={() => setCard(null)} />}
-      {ch && <ChallengeDialog to={{ id: ch.id, username: ch.username }} onClose={() => setCh(null)} />}
+      {ch && <ChallengeDialog to={{ id: ch.id, username: ch.username }} fen={props.fen} onClose={() => setCh(null)} />}
     </div>
   );
 }

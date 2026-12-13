@@ -1,6 +1,7 @@
 import { setMusicBlock } from "../lib/music.ts";
-import { useEffect, useMemo, useState } from "react";
-import { Chess } from "chess.js";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { activeLiveGame, subscribeLive } from "../lib/online.ts";
+import { Chess } from "../lib/chess.ts";
 import Board from "../components/Board.tsx";
 import PuzzleRunner from "../components/PuzzleRunner.tsx";
 import { Icon } from "../components/icons.tsx";
@@ -217,6 +218,8 @@ function LessonView({ course, lesson, onBack, onNext }: { course: Course; lesson
   const pr = courseStore.use().progress[lesson.id] ?? {};
   // v1.9.0 Plus: the video and its practice stay free; key points (our own summary) and the exam are Plus
   const open = useUnlocked();
+  // v1.9.1: no exams during a live game
+  const liveGame = useSyncExternalStore(subscribeLive, activeLiveGame);
   const go = (s: Step) => {
     if (step === "video") markLesson(lesson.id, { watched: true });
     if (step === "summary") markLesson(lesson.id, { read: true });
@@ -292,7 +295,15 @@ function LessonView({ course, lesson, onBack, onNext }: { course: Course; lesson
         />
       )}
 
-      {step === "exam" && open && <Exam lesson={lesson} onNext={onNext} />}
+      {step === "exam" && open && liveGame && (
+        <div className="card col live-lock" style={{ gap: 10 }}>
+          <h3>{t("Finish your game first")}</h3>
+          <button className="btn primary" onClick={() => navigate("online", { gameId: liveGame })}>
+            {t("Back to your game")}
+          </button>
+        </div>
+      )}
+      {step === "exam" && open && !liveGame && <Exam lesson={lesson} onNext={onNext} />}
 
       {nextStep && (
         <div className="row" style={{ justifyContent: "flex-end", marginTop: 16 }}>

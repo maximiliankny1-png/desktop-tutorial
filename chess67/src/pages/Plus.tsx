@@ -6,7 +6,7 @@ import { useAccount } from "../lib/account.ts";
 import { navigate } from "../lib/nav.ts";
 import { ONLINE, supa } from "../lib/supa.ts";
 import { PLUS_FEATURES, plusLive, refreshPlus, usePlus, type Plan } from "../lib/plus.ts";
-import { buyPlus, manageSubscription, restorePurchases } from "../lib/payments.ts";
+import { buyPlus, manageSubscription, PLAY_BILLING, restorePurchases } from "../lib/payments.ts";
 import { isAndroidApp, WEBSITE } from "../lib/platform.ts";
 import { toast } from "../lib/toast.ts";
 import { currentLanguage, t } from "../lib/i18n.ts";
@@ -190,7 +190,7 @@ export default function PlusPage() {
           </ul>
           <span className="small muted">{t("Always free: every lesson video and its practice, Sev, friends and online play, the openings explorer, the daily puzzle, 25 puzzles and 2 Game Reviews a day.")}</span>
         </div>
-        {isAndroidApp && acc.user && (
+        {isAndroidApp && PLAY_BILLING && acc.user && (
           <button className="btn ghost small" style={{ alignSelf: "flex-start" }} onClick={async () => toast(await restorePurchases())}>
             {t("Restore purchases")}
           </button>

@@ -1,6 +1,9 @@
 // v1.9.0 Plus payments. Website + desktop apps: Paddle Billing (merchant of record, EU VAT), Paddle's checkout in a
-// browser window. Android: Google Play Billing (PlayBilling plugin in android/). Nothing here grants Plus: the server
-// does (paddle-webhook, play-verify), and the app re-reads `my_plus` afterwards.
+// browser window. Nothing here grants Plus: the server does (paddle-webhook, play-verify), and the app re-reads
+// `my_plus` afterwards.
+// v1.9.1: the app launches without the Play Store (website, APK from the website, desktop apps), so the Android app
+// pays through Paddle too: the checkout opens on the website in the phone's browser, exactly like the desktop apps.
+// Google Play Billing (PlayBilling plugin, play-verify) stays in the code but is OFF (PLAY_BILLING).
 import { callFn, ONLINE } from "./supa.ts";
 import { accountState } from "./account.ts";
 import { isAndroidApp, isTauri, WEBSITE } from "./platform.ts";
@@ -18,7 +21,11 @@ export const PADDLE = {
 export const PLAY_PRODUCTS = { monthly: "plus_monthly", yearly: "plus_yearly" } as const;
 const PACKAGE = "com.chess67.app";
 
-export const paymentsReady = () => (isAndroidApp ? true : !!(PADDLE.token && PADDLE.price.monthly && PADDLE.price.yearly));
+/** Google Play Billing: off since v1.9.1 (no Play Store release); Android uses Paddle like everything else */
+export const PLAY_BILLING = false;
+const usePlay = () => isAndroidApp && PLAY_BILLING;
+
+export const paymentsReady = () => (usePlay() ? true : !!(PADDLE.token && PADDLE.price.monthly && PADDLE.price.yearly));
 
 // ------------------------------------------------------------------ Paddle (web)
 type PaddleJs = {
@@ -53,13 +60,13 @@ function loadPaddle(): Promise<PaddleJs> {
 /** localised prices (Paddle on the web, Play on Android); null = show the USD defaults */
 export async function localPrices(): Promise<Partial<Record<Plan, string>> | null> {
   try {
-    if (isAndroidApp) {
+    if (usePlay()) {
       const r = await playBilling()?.products({ ids: Object.values(PLAY_PRODUCTS) });
       if (!r) return null;
       const by = Object.fromEntries(r.products.map((p) => [p.id, p.price]));
       return { monthly: by[PLAY_PRODUCTS.monthly], yearly: by[PLAY_PRODUCTS.yearly] };
     }
-    if (isTauri || !paymentsReady()) return null;
+    if (isTauri || isAndroidApp || !paymentsReady()) return null;
     const P = await loadPaddle();
     const r = await P.PricePreview({ items: [{ priceId: PADDLE.price.monthly, quantity: 1 }, { priceId: PADDLE.price.yearly, quantity: 1 }] });
     const by = Object.fromEntries(r.data.details.lineItems.map((l) => [l.price.id, l.formattedTotals.total]));
@@ -76,6 +83,11 @@ export function checkoutUrl(plan: Plan, user: { id: string; email: string }): st
 }
 
 function openExternal(url: string) {
+  if (isAndroidApp) {
+    // Capacitor: a _system target opens the phone's browser, not the app's WebView
+    window.open(url, "_system");
+    return;
+  }
   const tauri = (window as unknown as { __TAURI__?: { opener?: { openUrl: (u: string) => Promise<void> } } }).__TAURI__;
   if (tauri?.opener) void tauri.opener.openUrl(url);
   else window.open(url, "_blank", "noopener");
@@ -87,8 +99,9 @@ export async function buyPlus(plan: Plan, waiver: boolean): Promise<string | nul
   if (!ONLINE || !u) return t("Create a free account to get Plus");
   if (!waiver) return t("Tick the box to start Plus straight away.");
   if (!paymentsReady()) return t("Payments aren't set up yet.");
-  if (isAndroidApp) return buyOnPlay(plan, u.id);
-  if (isTauri) {
+  if (usePlay()) return buyOnPlay(plan, u.id);
+  // the apps (desktop, and Android without the Play Store) open the website's Paddle checkout in the browser
+  if (isTauri || isAndroidApp) {
     openExternal(checkoutUrl(plan, u));
     return null;
   }

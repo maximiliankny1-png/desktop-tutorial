@@ -1,6 +1,6 @@
 // Live-game rules, shared by the edge functions (Deno, chess.js via the import map) and the Node unit tests.
 // Pure: no database, no clock of its own. `now` is always the SERVER's time in ms.
-import { Chess } from "chess.js";
+import { Chess } from "./chess960.ts";
 
 export type Color = "w" | "b";
 export type Result = "1-0" | "0-1" | "1/2-1/2";
@@ -156,3 +156,15 @@ export function takeback(g: GameRow, asker: Color): { fen: string; moves: string
   const moves = g.moves.slice(0, g.ply - n);
   return { fen: replay(g.start_fen, moves).fen(), moves, ply: moves.length };
 }
+
+/** v1.9.1: the rating pool for a time control, by estimated game length (minutes + 40 x increment, as on lichess);
+ * Chess960 has one pool of its own. Same rule as SQL public.tclass_of. */
+export type Pool = "bullet" | "blitz" | "rapid" | "classical" | "chess960";
+export function poolOf(baseS: number, incS: number, variant = "standard"): Pool {
+  if (variant === "chess960") return "chess960";
+  const est = baseS + 40 * incS;
+  return est < 180 ? "bullet" : est < 480 ? "blitz" : est < 1500 ? "rapid" : "classical";
+}
+/** custom clocks: 30 s to 5 h per side, increment 0-60 s (same rule as SQL private.valid_tc) */
+export const validTimeControl = (baseS: number, incS: number) =>
+  Number.isInteger(baseS) && Number.isInteger(incS) && baseS >= 30 && baseS <= 18000 && incS >= 0 && incS <= 60;

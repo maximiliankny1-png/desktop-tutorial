@@ -203,6 +203,7 @@ export class Stockfish {
   private current: Job | null = null;
   private pending: Job | null = null;
   private multipv = 1;
+  private chess960 = false;
   private stopping = false;
   private listeners: ((line: string) => void)[] = [];
   private isReady = false;
@@ -279,6 +280,13 @@ export class Stockfish {
     if (mpv !== this.multipv) {
       this.send(`setoption name MultiPV value ${mpv}`);
       this.multipv = mpv;
+    }
+    // v1.9.1: Chess960 positions (castling named by rook file, Shredder-FEN) need UCI_Chess960; castling moves then
+    // come back as "king takes rook" (e.g. b1h1), which lib/chess.ts understands
+    const is960 = /^[A-Ha-h]+$/.test(o.fen.split(" ")[2] ?? "-");
+    if (is960 !== this.chess960) {
+      this.send(`setoption name UCI_Chess960 value ${is960}`);
+      this.chess960 = is960;
     }
     const moves = o.moves && o.moves.length ? ` moves ${o.moves.join(" ")}` : "";
     this.send(`position fen ${o.fen}${moves}`);

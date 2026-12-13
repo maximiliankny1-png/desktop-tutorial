@@ -2,7 +2,7 @@
 // A move shows at once (yours optimistically, the opponent's from the Realtime broadcast) before the server has
 // stored it. Until the server's copy catches up, an older copy (a 15 s safety poll, a reconnect reload, a late
 // Realtime update) must not put the board back: that was the "move undoes itself / pieces jump" bug.
-import { Chess } from "chess.js";
+import { Chess } from "./chess.ts";
 
 export interface LiveCore {
   fen: string;

@@ -568,3 +568,26 @@
   padding-inline-start: 20px;
   line-height: 1.7;
 }
+
+/* v1.9.1: online player bars: the avatar fills the bar's round slot, centred, the piece at 72% like everywhere else;
+   the flag sits next to the name */
+.player-bar .avatar .avatar-btn {
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+.player-bar .avatar .pl-avatar,
+.player-bar .avatar .dev-avatar {
+  width: 100% !important;
+  height: 100% !important;
+}
+.player-bar .avatar .pl-avatar img {
+  width: 72%;
+  height: 72%;
+  margin: auto;
+}
+.player-bar .row > .flag {
+  margin-inline-start: 6px;
+  align-self: center;
+}

@@ -6,6 +6,7 @@ import { addFriend, blockUser, challenge, removeFriend, reportPlayer, requestMes
 import { toast } from "../lib/toast.ts";
 import { currentLanguage, t } from "../lib/i18n.ts";
 import { DevKingAvatar, PlusBadge } from "./Plus.tsx";
+import { POOL_LABEL, TimePick, VariantPick, startFenOf, validTc, type StartPos, type Tc } from "./GameSetup.tsx";
 
 /** built-in avatars (no photo uploads, so nothing to moderate): a chess piece on a coloured circle, "N-y" */
 export const AVATAR_PIECES = ["K", "Q", "R", "B", "N", "P"] as const;
@@ -46,13 +47,13 @@ export function countryName(code: string): string {
 export const COUNTRY_CODES =
   "AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW".split(" ");
 
-export const TCLASS_LABEL = { bullet: () => t("Bullet"), blitz: () => t("Blitz"), rapid: () => t("Rapid") };
+export const TCLASS_LABEL = POOL_LABEL;
 
-/** the three online ratings (with "?" for the first 10 rated games in a class) */
+/** the online ratings (bullet, blitz, rapid; classical and Chess960 once played) (with "?" for the first 10 rated games in a class) */
 export function RatingTiles(props: { ratings: Profile["ratings"] }) {
   return (
     <div className="rating-tiles">
-      {(["bullet", "blitz", "rapid"] as const).map((c) => (
+      {(["bullet", "blitz", "rapid", "classical", "chess960"] as const).filter((c) => ["bullet", "blitz", "rapid"].includes(c) || props.ratings?.[c]).map((c) => (
         <div key={c} className="rating-tile">
           <span className="label">{TCLASS_LABEL[c]()}</span>
           <b className="tnum">{ratingLabel(props.ratings?.[c])}</b>
@@ -245,8 +246,9 @@ export function ReportDialog(props: { id: string; username: string; gameId?: str
 }
 
 const PREF_KEY = "c67-challenge-prefs";
-/** time control (1+0 ... 30+0), colour and rated/casual; the friend has 10 minutes to accept */
-export function ChallengeDialog(props: { to: { id: string; username: string }; onClose: () => void; rematchOf?: string }) {
+/** time control (presets or custom), start position (standard, Chess960, custom), colour and rated/casual; the
+ * friend has 10 minutes to accept */
+export function ChallengeDialog(props: { to: { id: string; username: string }; onClose: () => void; rematchOf?: string; fen?: string }) {
   const saved = (() => {
     try {
       return JSON.parse(localStorage.getItem(PREF_KEY) || "{}");
@@ -254,15 +256,19 @@ export function ChallengeDialog(props: { to: { id: string; username: string }; o
       return {};
     }
   })();
-  const [tc, setTc] = useState<string>(saved.tc ?? "5+0");
+  const old = typeof saved.tc === "string" ? TIME_CONTROLS.find((x) => x.label === saved.tc) : null;
+  const [tc, setTc] = useState<Tc>(saved.tcv && validTc(saved.tcv) ? saved.tcv : old ? { base: old.base, inc: old.inc } : { base: 300, inc: 0 });
+  const [start, setStart] = useState<StartPos>(props.fen ? { variant: "fromPosition", fen: props.fen } : saved.start?.variant === "chess960" ? { variant: "chess960", fen: saved.start.fen ?? null, n960: saved.start.n960 ?? null } : { variant: "standard", fen: null });
   const [color, setColor] = useState<"white" | "black" | "random">(saved.color ?? "random");
   const [rated, setRated] = useState<boolean>(saved.rated ?? true);
   const [busy, setBusy] = useState(false);
+  const custom = start.variant === "fromPosition";
+  const ok = validTc(tc) && (!custom || !!start.fen);
   const send = async () => {
+    if (!ok) return;
     setBusy(true);
-    localStorage.setItem(PREF_KEY, JSON.stringify({ tc, color, rated }));
-    const c = TIME_CONTROLS.find((x) => x.label === tc)!;
-    const err = await challenge(props.to.id, c.base, c.inc, color, rated, props.rematchOf);
+    localStorage.setItem(PREF_KEY, JSON.stringify({ tcv: tc, color, rated, start: start.variant === "chess960" ? start : { variant: "standard" } }));
+    const err = await challenge(props.to.id, tc.base, tc.inc, color, rated && !custom, props.rematchOf, start.variant, startFenOf(start));
     setBusy(false);
     if (err) return toast(err);
     toast(t("Challenge sent to {name}. It's open for 10 minutes.", { name: props.to.username }));
@@ -274,8 +280,14 @@ export function ChallengeDialog(props: { to: { id: string; username: string }; o
         <h2>{t("Challenge {name}", { name: props.to.username })}</h2>
         <div className="col">
           <span className="label">{t("Time control")}</span>
-          <Seg value={tc} options={TIME_CONTROLS.map((x) => ({ value: x.label, label: x.label.replace("+", " | ") }))} onChange={setTc} />
+          <TimePick value={tc} onChange={setTc} presets={TIME_CONTROLS} />
         </div>
+        {!props.rematchOf && (
+          <div className="col">
+            <span className="label">{t("Start position")}</span>
+            <VariantPick value={start} onChange={setStart} />
+          </div>
+        )}
         {!props.rematchOf && (
           <div className="col">
             <span className="label">{t("You play")}</span>
@@ -290,12 +302,21 @@ export function ChallengeDialog(props: { to: { id: string; username: string }; o
             />
           </div>
         )}
-        <Switch label={t("Rated")} hint={rated ? t("Counts for your online rating") : t("Casual: no rating change, takebacks allowed")} checked={rated} onChange={setRated} />
+        {custom ? (
+          <span className="muted small">{t("Casual: no rating change, takebacks allowed")}</span>
+        ) : (
+          <Switch
+            label={t("Rated")}
+            hint={rated ? (start.variant === "chess960" ? t("Counts for your Chess960 rating. No takebacks.") : t("Counts for your online rating. No takebacks.")) : t("Casual: no rating change, takebacks allowed")}
+            checked={rated}
+            onChange={setRated}
+          />
+        )}
         <div className="row">
           <button className="btn grow" onClick={props.onClose}>
             {t("Cancel")}
           </button>
-          <button className="btn grow primary" disabled={busy} onClick={send}>
+          <button className="btn grow primary" disabled={busy || !ok} onClick={send}>
             {t("Send challenge")}
           </button>
         </div>

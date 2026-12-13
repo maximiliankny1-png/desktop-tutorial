@@ -2,7 +2,7 @@ import { useUnlocked } from "../lib/plus.ts";
 import { navigate } from "../lib/nav.ts";
 import { GoldKing } from "./Plus.tsx";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Chess } from "chess.js";
+import { Chess } from "../lib/chess.ts";
 import Board, { type Arrow } from "./Board.tsx";
 import { createStore } from "../lib/store.ts";
 import { playSound, soundForMove } from "../lib/sound.ts";
@@ -14,7 +14,7 @@ import OpeningLearn from "./OpeningLearn.tsx";
 import { guideFor } from "../lib/openingGuide.ts";
 import { FAMILIES, REP_GROUPS, familyById, familyOf, suggestedFamilies } from "../lib/repertoire.ts";
 import { useMyRating } from "../lib/myRating.ts";
-import type { Move } from "chess.js";
+import type { Move } from "../lib/chess.ts";
 
 type Line = [eco: string, name: string, pgn: string];
 

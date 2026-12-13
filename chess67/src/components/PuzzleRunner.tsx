@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Chess } from "chess.js";
+import { Chess } from "../lib/chess.ts";
 import Board from "./Board.tsx";
 import { loadPuzzles, pickPuzzle, themeIdByKey, type Puzzle } from "../lib/puzzles.ts";
 import { playSound, soundForMove } from "../lib/sound.ts";

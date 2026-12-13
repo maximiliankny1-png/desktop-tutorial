@@ -1,5 +1,5 @@
 // Sev's personality: short chat lines about your moves and its own.
-import { Chess, type Move } from "chess.js";
+import { Chess, type Move } from "../lib/chess.ts";
 import { Stockfish, whiteCp, winPercent } from "./stockfish.ts";
 
 export const BOT_NAME = "Sev";

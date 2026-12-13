@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Chess } from "chess.js";
+import { Chess } from "../lib/chess.ts";
 import { maiaEvaluate } from "../engines/maia/client.ts";
 import { MAIA_LEVELS, type MaiaResult } from "../engines/maia/maia.ts";
 import { createStore } from "../lib/store.ts";

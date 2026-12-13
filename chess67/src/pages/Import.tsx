@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Chess } from "chess.js";
+import { Chess } from "../lib/chess.ts";
 import { Icon } from "../components/icons.tsx";
 import { navigate } from "../lib/nav.ts";
 import { saveGame, settingsStore, useSettings, gamesStore, type SavedGame } from "../lib/store.ts";

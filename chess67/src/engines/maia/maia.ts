@@ -1,4 +1,4 @@
-import { Chess } from "chess.js";
+import { Chess } from "../../lib/chess.ts";
 import { MaiaNet, loadWeights } from "./net.ts";
 import { encodePosition, policyIndex } from "./encode.ts";
 

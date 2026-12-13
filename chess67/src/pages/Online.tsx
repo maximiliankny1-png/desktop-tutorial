@@ -2,7 +2,7 @@
 // During a live game the engine, hints, eval bar, opening explorer, Sev's chat and Coach Ellis are off and hidden
 // (this screen has none of them, and App.tsx locks the pages that do). Leaving the tab doesn't pause the clock.
 import { useEffect, useRef, useState } from "react";
-import { Chess } from "chess.js";
+import { Chess } from "../lib/chess.ts";
 import Board from "../components/Board.tsx";
 import BoardLayout from "../components/BoardLayout.tsx";
 import { FocusButton, MoveBar } from "../components/FocusLayout.tsx";
@@ -30,6 +30,10 @@ import { navigate } from "../lib/nav.ts";
 import { setMusicBlock } from "../lib/music.ts";
 import { playSound, soundForMove } from "../lib/sound.ts";
 import { serverNow } from "../lib/supa.ts";
+import { stakesK } from "../lib/elo.ts";
+
+/** +8 / −12 */
+const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `\u2212${-n}` : "0");
 import { toast } from "../lib/toast.ts";
 import { useIsMobile } from "../lib/mobile.ts";
 import { t } from "../lib/i18n.ts";
@@ -306,12 +310,13 @@ function LiveGameView(props: { id: string }) {
       startFen={g.start_fen}
       avatar={
         <button className="avatar-btn" onClick={() => (c === opp && oppId ? setCard(oppId) : undefined)} aria-label={name(c)}>
-          <PlayerAvatar id={avatar(c)} size={36} deleted={!(c === "w" ? g.white_name : g.black_name)} />
+          <PlayerAvatar id={avatar(c)} size={30} deleted={!(c === "w" ? g.white_name : g.black_name)} />
         </button>
       }
       clock={clockEl(c)}
       extra={
         <>
+          <Flag code={c === "w" ? g.white_country : g.black_country} />
           <PlusBadge id={c === "w" ? g.white_id : g.black_id} />
           {c === opp && gone !== null && active ? <span className="pill bad">{t("Disconnected")}</span> : null}
         </>
@@ -339,6 +344,11 @@ function LiveGameView(props: { id: string }) {
     if (r.error === "opponent_connected") toast(t("Your opponent is back."));
     else if (r.error && r.error !== "not_active") toast(t("Something went wrong. Try again."));
   };
+  // v1.9.1 Part A: before a rated game starts, what it can do to your rating (FIDE Elo, the K the server stored)
+  const myK = mine === "w" ? g.white_k : g.black_k;
+  const myR = mine === "w" ? g.white_rating : g.black_rating;
+  const oppR = mine === "w" ? g.black_rating : g.white_rating;
+  const stakes = g.rated && active && g.ply < 10 && myK && myR != null && oppR != null ? stakesK(myK, myR, oppR) : null;
   const offerIn = g.draw_offer === opp;
   const offerOut = g.draw_offer === mine;
   const tbIn = g.takeback_offer === opp;
@@ -398,7 +408,7 @@ function LiveGameView(props: { id: string }) {
 
   const rematch = async () => {
     if (!oppId) return;
-    const err = await challenge(oppId, g.base_ms / 1000, g.inc_ms / 1000, "random", g.rated, g.id);
+    const err = await challenge(oppId, g.base_ms / 1000, g.inc_ms / 1000, "random", g.rated, g.id, g.variant ?? "standard", g.variant && g.variant !== "standard" ? g.start_fen : null);
     if (err) return toast(err);
     setRematchSent(true);
     toast(t("Rematch offered. Colours are swapped."));
@@ -520,7 +530,13 @@ function LiveGameView(props: { id: string }) {
         <span style={{ fontWeight: 700 }}>{t("vs {name}", { name: name(opp) })}</span>
         <span className="faint small">
           {tcText(g.base_ms / 1000, g.inc_ms / 1000)} · {g.rated ? t("Rated") : t("Casual")}
+          {g.variant === "chess960" ? ` · ${t("Chess960")}` : g.variant === "fromPosition" ? ` · ${t("Custom position")}` : ""}
         </span>
+        {stakes && (
+          <span className="small stakes" data-testid="stakes">
+            {t("Rating: win {win} · draw {draw} · loss {loss}", { win: signed(stakes.win), draw: signed(stakes.draw), loss: signed(stakes.loss) })}
+          </span>
+        )}
       </div>
       {oppId && (
         <button className="btn small ghost" onClick={() => setReport(true)}>
@@ -666,6 +682,7 @@ export function ChallengeLists() {
               </b>
               <span className="muted small">
                 {tcText(c.base_s, c.inc_s)} · {c.rated ? t("Rated") : t("Casual")}
+                {c.variant === "chess960" ? ` · ${t("Chess960")}` : c.variant === "fromPosition" ? ` · ${t("Custom position")}` : ""}
                 {c.rematch_of ? ` · ${t("Rematch")}` : ""}
               </span>
             </span>
@@ -692,7 +709,8 @@ export function ChallengeLists() {
                 {c.other_name} <PlusBadge id={c.to_id} />
               </b>
               <span className="muted small">
-                {tcText(c.base_s, c.inc_s)} · {c.rated ? t("Rated") : t("Casual")} · {t("expires {time}", { time: new Date(c.expires_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) })}
+                {tcText(c.base_s, c.inc_s)} · {c.rated ? t("Rated") : t("Casual")}
+                {c.variant === "chess960" ? ` · ${t("Chess960")}` : c.variant === "fromPosition" ? ` · ${t("Custom position")}` : ""} · {t("expires {time}", { time: new Date(c.expires_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) })}
               </span>
             </span>
             <button className="btn small" onClick={() => void cancelChallenge(c.id)}>

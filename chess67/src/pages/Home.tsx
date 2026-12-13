@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Chess } from "chess.js";
+import { Chess } from "../lib/chess.ts";
 import { progressStore, weekSummary, ACHIEVEMENTS, checkAchievements, todayDone, weekRow, activityStreak, today } from "../lib/progress.ts";
 import { courseSkipped, courseStore, coursesCached, loadCourses, nextLesson, LEVEL_LABEL, type Course, type Level } from "../lib/courses.ts";
 import { dailyPuzzle, loadPuzzles, themeKeys, type Puzzle } from "../lib/puzzles.ts";

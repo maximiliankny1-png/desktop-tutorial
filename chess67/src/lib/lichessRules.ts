@@ -1,7 +1,7 @@
 // v1.9.0 Play on Lichess: the pure rules (time controls, move + clock mapping, ndjson), tested in Node.
 // Board API time controls (official spec, github.com/lichess-org/api, 12 Dec 2026): seeks Rapid / Classical only;
 // direct challenges also Blitz.
-import { Chess } from "chess.js";
+import { Chess } from "./chess.ts";
 
 export type Speed = "ultraBullet" | "bullet" | "blitz" | "rapid" | "classical";
 /** Lichess's speed for a clock: estimated duration = base + 40 x increment (seconds) */
@@ -13,6 +13,35 @@ export function speedOf(baseSec: number, incSec: number): Speed {
 export const seekAllowed = (baseSec: number, incSec: number) => ["rapid", "classical"].includes(speedOf(baseSec, incSec));
 /** a direct challenge through the Board API: Blitz, Rapid or Classical */
 export const challengeAllowed = (baseSec: number, incSec: number) => ["blitz", "rapid", "classical"].includes(speedOf(baseSec, incSec));
+/** v1.9.1: Lichess's own clock limits for a challenge: 0, 15, 30, 45, 60, 90 s, then whole minutes up to 180 min;
+ * increment 0-180 s (and through the Board API at least Blitz) */
+export function lichessClockOk(baseSec: number, incSec: number): boolean {
+  const okBase = [15, 30, 45, 60, 90].includes(baseSec) || (baseSec % 60 === 0 && baseSec >= 60 && baseSec <= 10800);
+  return okBase && Number.isInteger(incSec) && incSec >= 0 && incSec <= 180 && challengeAllowed(baseSec, incSec);
+}
+/** Lichess wants X-FEN (KQkq) for 960 starts: our FENs name the castling rooks by file (Shredder-FEN) */
+export function toXFen(fen: string): string {
+  const t = fen.split(" ");
+  if (!/^[A-Ha-h]+$/.test(t[2] ?? "")) return fen;
+  const row = (r: string) => {
+    const out: string[] = [];
+    for (const ch of r) if (/\d/.test(ch)) for (let i = 0; i < +ch; i++) out.push("");
+    else out.push(ch);
+    return out;
+  };
+  const ranks = t[0].split("/");
+  const files = "abcdefgh";
+  const conv = [...t[2]].map((ch) => {
+    const white = ch === ch.toUpperCase();
+    const r = row(ranks[white ? 7 : 0]);
+    const kf = r.indexOf(white ? "K" : "k");
+    const f = files.indexOf(ch.toLowerCase());
+    const side = f > kf ? "k" : "q";
+    return white ? side.toUpperCase() : side;
+  });
+  t[2] = ["K", "Q", "k", "q"].filter((c) => conv.includes(c)).join("") || "-";
+  return t.join(" ");
+}
 /** what we offer (minutes + seconds) */
 export const SEEK_TCS: [number, number][] = [
   [10, 0],
@@ -29,7 +58,7 @@ export function normaliseUci(c: Chess, uci: string): string {
   const to = uci.slice(2, 4);
   const p = c.get(from as never) as { type: string; color: string } | undefined;
   const q = c.get(to as never) as { type: string; color: string } | undefined;
-  if (p?.type === "k" && q?.type === "r" && q.color === p.color) {
+  if (!(c as { is960?: () => boolean }).is960?.() && p?.type === "k" && q?.type === "r" && q.color === p.color) {
     const rank = from[1];
     return from + (to[0] > from[0] ? "g" : "c") + rank;
   }

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Chess } from "chess.js";
+import { Chess } from "../lib/chess.ts";
 import { Icon } from "../components/icons.tsx";
 import { Stockfish, whiteCp, winPercent } from "../engines/stockfish.ts";
 import { CLS_INFO, type GameReview } from "../lib/review.ts";

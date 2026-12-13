@@ -3843,3 +3843,129 @@ input:-webkit-autofill {
     font-size: 10px;
   }
 }
+
+/* v1.9.1 Part B: "Game in progress" bar at the top of every other page while a game runs */
+.game-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto 12px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--bg);
+  font: inherit;
+  font-size: 14px;
+  text-align: start;
+  cursor: pointer;
+  min-height: 44px;
+}
+.game-bar .muted {
+  color: inherit;
+  opacity: 0.75;
+}
+.game-bar .gb-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.game-bar .gb-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--good);
+  flex: none;
+}
+.game-bar .gb-clocks {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+.game-bar .gb-clock {
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: rgba(127, 127, 127, 0.25);
+  font-weight: 700;
+}
+.game-bar .gb-clock.on {
+  background: var(--hi);
+  color: #18181c;
+}
+.game-bar .gb-turn {
+  background: var(--hi);
+  color: #18181c;
+  flex: none;
+}
+@media (max-width: 760px), (orientation: portrait) {
+  .game-bar {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+  .game-bar .gb-turn {
+    display: none;
+  }
+}
+
+/* v1.9.1 Part D: "Fix your N mistakes ->" right under the accuracy summary, and the reminder at the end */
+.rv-fix-cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 18px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--hi);
+  color: #18181c;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.rv-fix-cta svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+.rv-fix-cta b {
+  font-size: 17px;
+  font-weight: 800;
+}
+.rv-fix-cta .rv-fix-arrow {
+  font-size: 22px;
+  font-weight: 800;
+}
+.rv-fix-cta.small-cta {
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.rv-fix-cta.small-cta svg {
+  width: 20px;
+  height: 20px;
+}
+.rv-km-line {
+  display: block;
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+
+/* v1.9.1 Part F: Android "Update available" */
+.update-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-width: 1180px;
+  margin: 0 auto 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--s1);
+  border: 1px solid var(--line);
+  font-size: 14px;
+}

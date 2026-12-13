@@ -5,7 +5,7 @@ export type Page = "home" | "courses" | "play" | "puzzles" | "learn" | "analysis
 export interface NavState {
   page: Page;
   /** analysis: open a saved game / pgn / fen */
-  params?: { gameId?: string; pgn?: string; fen?: string; moves?: string[]; review?: boolean; tab?: string; section?: string; coach?: string; lesson?: string; elo?: number; color?: "w" | "b"; key?: number; user?: string; mode?: string };
+  params?: { gameId?: string; pgn?: string; fen?: string; moves?: string[]; review?: boolean; tab?: string; section?: string; coach?: string; lesson?: string; elo?: number; color?: "w" | "b"; key?: number; user?: string; mode?: string; resume?: boolean };
 }
 
 let state: NavState = { page: "home" };

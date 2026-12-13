@@ -9,6 +9,8 @@ import type { Puzzle } from "./puzzles.ts";
 export interface MistakePuzzle extends Puzzle {
   label: string;
   played: string;
+  /** v1.9.1: the game it's from (to open its review) */
+  gameId?: string;
 }
 
 import { fixOrder } from "./fixOrder.ts";
@@ -45,6 +47,7 @@ export function mistakePuzzles(): MistakePuzzle[] {
         themes: [],
         label: t("vs {opponent} · move {move} ({cls})", { opponent: opp, move: Math.floor(i / 2) + 1, cls: t(CLS_INFO[m.cls].label).toLowerCase() }),
         played: m.san,
+        gameId: g.id,
       });
     });
   }

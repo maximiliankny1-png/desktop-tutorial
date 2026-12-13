@@ -15,7 +15,7 @@ export interface Profile {
   country: string | null;
   created_at: string;
   games: number;
-  ratings: Partial<Record<"bullet" | "blitz" | "rapid", { rating: number; rd: number; games: number }>>;
+  ratings: Partial<Record<"bullet" | "blitz" | "rapid" | "classical" | "chess960", { rating: number; rd: number; games: number }>>;
   relation?: "self" | "friend" | "outgoing" | "incoming" | "blocked" | "none";
   /** v1.9.0: set only by the server (subscriptions / the database) */
   is_plus?: boolean;

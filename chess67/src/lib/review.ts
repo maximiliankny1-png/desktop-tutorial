@@ -1,7 +1,8 @@
-import { Chess } from "chess.js";
+import { Chess } from "./chess.ts";
 import { Stockfish, nativeAvailable, whiteCp, winPercent, type EngineLine } from "../engines/stockfish.ts";
 import { lookupOpening } from "./openings.ts";
-import { explain } from "./explain.ts";
+import { explain, materialSwing } from "./explain.ts";
+import { isBrilliantCandidate, SHALLOW_DEPTH } from "./brilliant.ts";
 import { classifyMove, type Cls } from "./classify.ts";
 
 export type { Cls } from "./classify.ts";
@@ -203,8 +204,11 @@ function emptyCounts(): Record<Cls, number> {
 /** native Stockfish 19 (desktop app) vs the WASM build: node budget factor for about the same review time */
 export const NATIVE_NODE_FACTOR = 3;
 
+// v1.9.1 Part D: deeper by default. Normal = 500k nodes (depth 17-20 in the middlegame with the full net, up from 400k), which
+// keeps a 40-move game around 30 s on an average PC with three WASM workers (the desktop app's native engine gets 3x
+// the nodes in about the same time). Still a fixed node budget, so reviews stay reproducible.
 export function reviewNodes(setting: number): number {
-  const table: Record<number, number> = { 11: 150_000, 14: 400_000, 16: 1_000_000, 22: 3_000_000 };
+  const table: Record<number, number> = { 11: 200_000, 14: 500_000, 16: 1_200_000, 22: 4_000_000 };
   return table[setting] ?? Math.round(400_000 * Math.pow(1.6, setting - 14));
 }
 
@@ -296,6 +300,14 @@ export async function reviewGame(
     return toPosEval(res.lines, fen.split(" ")[1] === "w", res.depth);
   };
 
+  // v1.9.1: a weak, shallow search for the Brilliant rule ("would a club player's engine find it at once?")
+  let shallowEngine: Stockfish | null = null;
+  const shallowBest = async (fen: string): Promise<string | null> => {
+    shallowEngine ??= new Stockfish("full");
+    shallowEngine.newGame();
+    const res = await shallowEngine.analyze({ fen, depth: SHALLOW_DEPTH, multipv: 1 });
+    return res.lines[0]?.pv[0] ?? null;
+  };
   const moverRating = (white: boolean): number | null => (white ? ratings.w : ratings.b);
   try {
   for (let i = 1; i < total; i++) {
@@ -339,6 +351,38 @@ export async function reviewGame(
       } else {
         cls = "best";
         loss = 0;
+      }
+    }
+
+    // v1.9.1 Part D: Brilliant must be rare (rule and examples in lib/brilliant.ts): the material must stay given up
+    // along the engine's line (not won straight back), it must be (near) best, not obvious to a shallow search, and
+    // the position must not have been completely winning already.
+    if (cls === "brilliant" && !signal.cancelled) {
+      const side = moverWhite ? "w" : "b";
+      const swing = materialSwing(fens[i - 1], [uci, ...after.pv], side, 4);
+      const ok = isBrilliantCandidate({
+        sacrifice: swing.net <= -2,
+        lossVsBest: loss,
+        foundAtLowDepth: (await shallowBest(fens[i - 1])) === uci,
+        winBefore: before.secondCp !== null ? winPercent(sign * before.secondCp) : winPercent(sign * before.cp),
+        winAfter,
+        rating: moverRating(moverWhite),
+      });
+      if (!ok) {
+        const plain = classifyMove({
+          book: false,
+          isBest: before.best === uci,
+          winBefore: winPercent(sign * before.cp),
+          winAfter,
+          secondWin: before.secondCp !== null ? winPercent(sign * before.secondCp) : null,
+          sacrifice: false,
+          mateBefore: before.mate !== null ? sign * before.mate : null,
+          mateAfter: after.mate !== null ? sign * after.mate : null,
+          prevCls: moves.length ? moves[moves.length - 1].cls : null,
+          capture: sans[i - 1].includes("x"),
+          rating: moverRating(moverWhite),
+        });
+        cls = plain.cls;
       }
     }
 
@@ -389,6 +433,7 @@ export async function reviewGame(
   }
   } finally {
     (altEngine as Stockfish | null)?.terminate();
+    (shallowEngine as Stockfish | null)?.terminate();
   }
   if (signal.cancelled) return null;
 

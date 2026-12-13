@@ -11,7 +11,7 @@ import {
   cancelChallenge,
   cancelSeek,
   CHALLENGE_TCS,
-  challengeAllowed,
+  lichessClockOk,
   challengeUser,
   clockAt,
   connect,
@@ -34,8 +34,9 @@ import { navigate } from "../lib/nav.ts";
 import { saveGame } from "../lib/store.ts";
 import { soundForMove, playSound } from "../lib/sound.ts";
 import { toast } from "../lib/toast.ts";
-import { Chess } from "chess.js";
+import { Chess } from "../lib/chess.ts";
 import { t } from "../lib/i18n.ts";
+import { TimePick, VariantPick, type StartPos, type Tc } from "../components/GameSetup.tsx";
 
 const errText = (e: string | null) =>
   !e
@@ -50,7 +51,7 @@ const errText = (e: string | null) =>
             ? t("You cancelled the connection.")
             : t("Something went wrong. Try again.");
 
-export default function Lichess(props: { gameId?: string }) {
+export default function Lichess(props: { gameId?: string; fen?: string }) {
   const s = useLichess();
   const [game, setGame] = useState<string | null>(props.gameId ?? s.playing ?? null);
   useEffect(() => {
@@ -58,13 +59,15 @@ export default function Lichess(props: { gameId?: string }) {
     return () => void off();
   }, []);
   if (game && s.token) return <LichessGame id={game} onLeave={() => setGame(null)} />;
-  return <Lobby />;
+  return <Lobby fen={props.fen} />;
 }
 
-function Lobby() {
+function Lobby(props: { fen?: string }) {
   const s = useLichess();
   const [user, setUser] = useState("");
-  const [tc, setTc] = useState(0);
+  // v1.9.1: presets or a custom clock (within Lichess's limits), Chess960 or a custom position
+  const [tc, setTc] = useState<Tc>({ base: 300, inc: 3 });
+  const [start, setStart] = useState<StartPos>(props.fen ? { variant: "fromPosition", fen: props.fen } : { variant: "standard", fen: null });
   const [rated, setRated] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(s.error);
@@ -148,8 +151,9 @@ function Lobby() {
                 e.preventDefault();
                 setBusy(true);
                 setErr(null);
-                const [m, i] = CHALLENGE_TCS[tc];
-                const r = await challengeUser(user.trim(), m, i, rated, "random");
+                // a random 960 start is drawn by Lichess (so it can be rated); a chosen number or position is sent
+                const fen = start.variant === "standard" ? null : start.variant === "chess960" ? start.fen : start.fen;
+                const r = await challengeUser(user.trim(), tc.base / 60, tc.inc, rated, "random", start.variant, fen);
                 setBusy(false);
                 if (r) setErr(r);
                 else {
@@ -161,17 +165,18 @@ function Lobby() {
               <h2 style={{ margin: 0 }}>{t("Challenge a Lichess player")}</h2>
               <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
                 <input className="grow" value={user} onChange={(e) => setUser(e.target.value)} placeholder={t("Lichess username")} autoCapitalize="none" spellCheck={false} />
-                <select value={tc} onChange={(e) => setTc(Number(e.target.value))}>
-                  {CHALLENGE_TCS.map(([m, i], k) => (
-                    <option key={k} value={k} disabled={!challengeAllowed(m * 60, i)}>
-                      {tcText(m, i)}
-                    </option>
-                  ))}
-                </select>
-                <button className="btn primary" type="submit" disabled={busy || !user.trim()}>
+                <button className="btn primary" type="submit" disabled={busy || !user.trim() || !lichessClockOk(tc.base, tc.inc) || (start.variant === "fromPosition" && !start.fen)}>
                   {t("Challenge")}
                 </button>
               </div>
+              <TimePick
+                value={tc}
+                onChange={setTc}
+                presets={CHALLENGE_TCS.map(([m, i]) => ({ base: m * 60, inc: i }))}
+                allow={(x) => (lichessClockOk(x.base, x.inc) ? null : t("Lichess doesn't allow that time control here."))}
+              />
+              <VariantPick value={start} onChange={setStart} />
+              {start.variant !== "standard" && start.fen && <span className="small muted">{t("Games from a set position are casual on Lichess.")}</span>}
             </form>
             {errText(err) && <span className="small bad-ink">{errText(err)}</span>}
 

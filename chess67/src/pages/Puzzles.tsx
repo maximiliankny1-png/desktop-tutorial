@@ -1,5 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from "react";
-import { Chess } from "chess.js";
+import { Chess } from "../lib/chess.ts";
 import Board, { type Arrow } from "../components/Board.tsx";
 import BoardLayout from "../components/BoardLayout.tsx";
 import { FocusButton, MoveBar } from "../components/FocusLayout.tsx";
@@ -62,6 +62,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
     played: string;
     n: number;
     of: number;
+    gameId?: string;
   } | null>(null);
   const daily = progressStore.use().daily;
   const [theme, setTheme] = useState<number | null>(null);
@@ -182,6 +183,7 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
         played: p.played,
         n: m.i + 1,
         of: m.list.length,
+        gameId: p.gameId,
       });
       startPuzzle(p);
       return;
@@ -899,6 +901,12 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
           })}{" "}
           <b>{mineInfo.played}</b>
           {t(". Find the better move.")}
+          {mineInfo.gameId && (
+            <button className="link-btn" onClick={() => navigate("analysis", { gameId: mineInfo.gameId, review: true })}>
+              {" "}
+              {t("Open the game review")}
+            </button>
+          )}
         </div>
       )}
       {(!isChallenge || ch?.active) && !mobile && statusBox()}

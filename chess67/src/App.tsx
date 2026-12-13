@@ -33,6 +33,8 @@ import { hasStoredSession } from "./lib/supa.ts";
 import { isNativeApp } from "./lib/platform.ts";
 import { acceptChallenge, addFriend, declineChallenge, dismissPopup, incomingCount, requestMessage, setPendingInvite, tcLabel, usePendingInvite, useSocial } from "./lib/social.ts";
 import { activeLiveGame, subscribeLive } from "./lib/online.ts";
+import { GameBar } from "./components/GameBar.tsx";
+import { UpdateBanner } from "./components/UpdateBanner.tsx";
 import { ONLINE } from "./lib/supa.ts";
 import { toast } from "./lib/toast.ts";
 import { loadOpenings } from "./lib/openings.ts";
@@ -173,12 +175,13 @@ function NavPieces(props: { cls: string; active: Section; badge?: number }) {
 }
 
 /** v1.8: during a live game the engine pages are locked (engine, eval, explorer, Sev's chat, Coach Ellis) */
-const LOCKED_DURING_LIVE: Page[] = ["analysis", "learn", "play", "editor"];
+// v1.9.1: also Puzzles (and Learn exams, in Courses), so nobody gets help mid-game; Settings, Friends, chat stay open
+const LOCKED_DURING_LIVE: Page[] = ["analysis", "learn", "play", "editor", "puzzles"];
 function LiveLock(props: { gameId: string; lichess?: boolean }) {
   return (
     <div className="page">
-      <div className="card col" style={{ gap: 12, maxWidth: 520 }}>
-        <h2>{t("You're in a live game")}</h2>
+      <div className="card col live-lock" style={{ gap: 12, maxWidth: 520 }}>
+        <h2>{t("Finish your game first")}</h2>
         <span className="muted">{t("The engine, hints, the opening explorer and Sev are off until your online game is over.")}</span>
         <button className="btn primary" onClick={() => (props.lichess ? navigate("lichess") : navigate("online", { gameId: props.gameId }))}>
           {t("Back to your game")}
@@ -400,7 +403,7 @@ export default function App() {
       content = <Online key={nav.params?.gameId ?? "lobby"} gameId={nav.params?.gameId} />;
       break;
     case "friends":
-      content = <Friends />;
+      content = <Friends key={nav.params?.key ?? "f"} fen={nav.params?.fen} />;
       break;
     case "account":
       content = <Account key={nav.params?.key ?? "acc"} mode={nav.params?.mode} />;
@@ -409,7 +412,7 @@ export default function App() {
       content = <PlusPage />;
       break;
     case "lichess":
-      content = <LichessPage key={nav.params?.gameId ?? "lobby"} gameId={nav.params?.gameId} />;
+      content = <LichessPage key={nav.params?.gameId ?? "lobby"} gameId={nav.params?.gameId} fen={nav.params?.fen} />;
       break;
     default:
       content = <Home />;
@@ -419,7 +422,7 @@ export default function App() {
 
   // a live game is on: no engine, explorer or Sev until it's over (Game Review of an online game included)
   if (liveId && LOCKED_DURING_LIVE.includes(nav.page)) content = <LiveLock gameId={liveId} />;
-  else if (lichessId && (LOCKED_DURING_LIVE.includes(nav.page) || nav.page === "puzzles")) content = <LiveLock gameId={lichessId} lichess />;
+  else if (lichessId && LOCKED_DURING_LIVE.includes(nav.page)) content = <LiveLock gameId={lichessId} lichess />;
   const sec = sectionOf(nav.page);
   const tabs = sectionTabs(sec, nav);
   const streak = activityStreak();
@@ -472,6 +475,8 @@ export default function App() {
       <main className="main">
         {mobile && tabs && !reviewHeader && <div className="sec-tabs-wrap">{tabRow}</div>}
         {ONLINE && <ConfirmBanner />}
+        <UpdateBanner />
+        <GameBar nav={nav} />
         {content}
       </main>
       {mobile ? <NavPieces cls="tabbar" active={sec} badge={incomingCount(soc)} /> : <NavPieces cls="dock" active={sec} badge={incomingCount(soc)} />}

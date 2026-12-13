@@ -32,6 +32,9 @@ export interface Challenge {
   rematch_of: string | null;
   created_at: string;
   expires_at: string;
+  /** v1.9.1 */
+  variant?: "standard" | "chess960" | "fromPosition";
+  start_fen?: string | null;
 }
 export interface SocialState {
   me: string | null;
@@ -55,8 +58,10 @@ export const TIME_CONTROLS = [
   { base: 900, inc: 10, label: "15+10" },
   { base: 1800, inc: 0, label: "30+0" },
 ] as const;
-export const tcLabel = (base: number, inc: number) => `${base / 60}+${inc}`;
-export const tclassOf = (base: number, inc: number): "bullet" | "blitz" | "rapid" => (base + 40 * inc < 180 ? "bullet" : base + 40 * inc < 480 ? "blitz" : "rapid");
+/** "5+3"; custom times under a minute or with seconds: "0:30+0", "2:30+1" */
+export const tcLabel = (base: number, inc: number) =>
+  `${base % 60 === 0 ? base / 60 : `${Math.floor(base / 60)}:${String(base % 60).padStart(2, "0")}`}+${inc}`;
+export { poolOf as tclassOf } from "./pools.ts";
 
 let st: SocialState = { me: null, friends: [], challenges: [], popup: null, loaded: false };
 const subs = new Set<() => void>();
@@ -201,14 +206,28 @@ export const reportPlayer = (id: string, reason: "name" | "cheating" | "abuse" |
   rpc("report_player", { p_user: id, p_reason: reason, p_details: details || null, p_game: game ?? null });
 
 // ---------------------------------------------------------------------------------------------- challenges
-export async function challenge(to: string, base: number, inc: number, color: "white" | "black" | "random", rated: boolean, rematchOf?: string): Promise<string | null> {
+export async function challenge(
+  to: string,
+  base: number,
+  inc: number,
+  color: "white" | "black" | "random",
+  rated: boolean,
+  rematchOf?: string,
+  variant: "standard" | "chess960" | "fromPosition" = "standard",
+  fen: string | null = null,
+): Promise<string | null> {
   const s = await supa();
-  const { error } = await s.rpc("create_challenge", { p_to: to, p_base: base, p_inc: inc, p_color: color, p_rated: rated, p_rematch: rematchOf ?? null });
+  // v1.9.1: custom clocks, Chess960 and custom positions (never rated); the server checks the limits again
+  // standard games send only the old parameters, so they also work against a server that isn't on v1.9.1 yet
+  const args: Record<string, unknown> = { p_to: to, p_base: base, p_inc: inc, p_color: color, p_rated: variant === "fromPosition" ? false : rated, p_rematch: rematchOf ?? null };
+  if (variant !== "standard") Object.assign(args, { p_variant: variant, p_fen: fen });
+  const { error } = await s.rpc("create_challenge", args);
   reloadSoon();
   if (!error) return null;
   if (/open_challenge/.test(error.message)) return t("There's already an open challenge between you two.");
   if (/not_friends/.test(error.message)) return t("You can only challenge friends.");
   if (/unavailable/.test(error.message)) return t("This player can't be challenged right now.");
+  if (/bad_position/.test(error.message)) return t("That position can't be played.");
   return t("Something went wrong. Try again.");
 }
 export async function acceptChallenge(id: string): Promise<string | null> {

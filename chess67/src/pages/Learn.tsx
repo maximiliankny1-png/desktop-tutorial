@@ -1,6 +1,6 @@
 import OpeningLearn from "../components/OpeningLearn.tsx";
 import { useEffect, useMemo, useState } from "react";
-import { Chess } from "chess.js";
+import { Chess } from "../lib/chess.ts";
 import Board from "../components/Board.tsx";
 import { Icon } from "../components/icons.tsx";
 import { navigate } from "../lib/nav.ts";

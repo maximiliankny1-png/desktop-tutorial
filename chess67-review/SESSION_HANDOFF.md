@@ -1,3 +1,28 @@
+# Session handoff: v1.9.1 (13 Dec 2026, builder on the PC)
+
+Did `v191/PROMPT.md` (details: CHECKLIST.md 2026-12-13 v1.9.1, `chess67/CLAUDE.md` v1.9.1 line). Online ratings are now FIDE Elo; games keep running when you open other tabs (bar with clocks at the top); custom clocks, Chess960 and custom positions everywhere; no takebacks in rated games; Game Review: "Fix your N mistakes" card, rarer Brilliant, deeper search, checked Coach Ellis notes; courses start at the beginning of a course; Android pays through Paddle and checks the website for updates.
+
+**Production status:** see the end of this entry (RELEASE).
+
+## Going live with Plus through Paddle (what you must do)
+Everything is wired for **sandbox** and Google Play Billing is off (`PLAY_BILLING = false`): web, desktop and Android all open Paddle's checkout on the website; `paddle-webhook` writes the subscription (created / updated = renew / canceled / past_due / paused / resumed; refunds and chargebacks via `adjustment.*` end Plus at once); the app re-reads Plus after checkout. `plus_live` stays **off**.
+1. **Paddle sandbox first** (sandbox-vendors.paddle.com, free, no verification): product "Chess 67 Plus", prices USD 2.99 / month and USD 19.99 / year. Developer tools > Authentication: a client-side token + an API key. Notifications: destination `https://mxjjwtahnrluwwtrosse.supabase.co/functions/v1/paddle-webhook` (dev), events `subscription.*` + `adjustment.*`, copy the secret.
+   - `chess67/.env.development`: `VITE_PADDLE_CLIENT_TOKEN=test_...`, `VITE_PADDLE_ENV=sandbox`, `VITE_PADDLE_PRICE_MONTHLY=pri_...`, `VITE_PADDLE_PRICE_YEARLY=pri_...`
+   - dev secrets: `supabase secrets set --project-ref mxjjwtahnrluwwtrosse PADDLE_WEBHOOK_SECRET=... PADDLE_API_KEY=... PADDLE_ENV=sandbox`
+   - test card 4242 4242 4242 4242 (any future date, CVC 100); then `C67_TEST_PADDLE_SECRET=<secret> node scripts/test-v190-backend.mjs` runs the signed-webhook check too.
+2. **Live:** a Paddle live account: business details + identity verification (needs the registered business), website review (chess-67.pages.dev with terms, privacy, refund policy, prices visible), **payout bank account** (Payouts > bank details). Recreate the product + the two prices in live.
+3. **Live keys, where they go:** public ones in `chess67/.env.production` (`VITE_PADDLE_CLIENT_TOKEN=live_...`, `VITE_PADDLE_ENV=production`, `VITE_PADDLE_PRICE_MONTHLY`, `VITE_PADDLE_PRICE_YEARLY`), then `npm run deploy` and a new app release; secret ones only as Supabase secrets on prod: `supabase secrets set --project-ref nklszmlsmtlrlhtniybf PADDLE_WEBHOOK_SECRET=... PADDLE_API_KEY=... PADDLE_ENV=production` (notification destination `https://nklszmlsmtlrlhtniybf.supabase.co/functions/v1/paddle-webhook`).
+4. **Turn it on:** SQL editor on prod: `update public.app_config set value = 'true' where key = 'plus_live';`
+Google Play Billing is not needed any more (no Play Store); its code stays for later.
+
+## Not done / skipped
+- A Paddle sandbox account and a signed end-to-end webhook: needs an account (signing up in your name), skipped as the prompt says.
+- Real Lichess game (no Lichess test account); the 960/custom challenge parameters follow the official API.
+- Coach Ellis's lines stay English (all coach speech is English by design); the 41 new UI strings are in all 40 languages.
+- The prompt's formula reads `E = 1 / (1 + 10^(-(opponent - you)/400))`, which would give the stronger player the lower expectation; the code uses FIDE's actual formula `1 / (1 + 10^((opponent - you)/400))` (tests against FIDE's table).
+
+---
+
 # Session handoff: v1.9.0 (12 Dec 2026, builder on the PC)
 
 Did `v190/PROMPT.md` (details: CHECKLIST.md 2026-12-12 v1.9.0, `chess67/CLAUDE.md` v1.9.0 line). **Plus is built and switched off** (`app_config.plus_live = false`): nothing is limited and no price is shown until you turn it on. Also: private live-game channel, the 12 non-commercial piece sets removed (`LICENSES.md`), Play > Lichess, Game Review on one page with "Fix your mistakes", promo codes, courses start at your level, 10-question exams, ad spaces (off), golden king badge / top-bar entry / dev avatar.

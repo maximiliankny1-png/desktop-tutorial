@@ -1,7 +1,7 @@
 // v1.7: what an opening move does, in one line (Openings > Train). Plain heuristics on the position before and
 // after the move: castling, captures and recaptures, checks, pins, attacks on pieces, development, centre pawns,
 // fianchettos. English only, like the rest of the opening content.
-import { Chess, type Move, type Square } from "chess.js";
+import { Chess, type Move, type Square } from "./chess.ts";
 
 const NAME: Record<string, string> = { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen", k: "king" };
 const VAL: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };

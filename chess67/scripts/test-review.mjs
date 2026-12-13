@@ -74,8 +74,20 @@ check(r.moves.every((m) => (m.explain ?? "").split("Better was").length <= 2), "
 const l = await review(LEGAL);
 const nxe5 = l.moves.find((m) => m.san === "Nxe5");
 const bxd1 = l.moves.find((m) => m.san === "Bxd1");
-check(nxe5?.cls === "brilliant", `Legal: 5.Nxe5 is Brilliant (${nxe5?.cls})`);
+// v1.9.1 rule (lib/brilliant.ts): a 2-ply search plays 5.Nxe5 anyway (it wins a pawn), so it is not a hidden sacrifice
+check(nxe5?.cls === "best" || nxe5?.cls === "great", `Legal: 5.Nxe5 is Best, not Brilliant (obvious to a shallow search) (${nxe5?.cls})`);
 check(bxd1?.cls === "blunder" && /mate/.test(bxd1?.explain ?? ""), `Legal: 5...Bxd1 is a Blunder that allows mate (${bxd1?.cls}: ${bxd1?.explain})`);
+
+// v1.9.1 Part D: the deeper review (500k nodes per position, Normal) stays around 30 s for a 40-move game
+const FISCHER =
+  '[White "Fischer"]\n[Black "Spassky"]\n[Result "1-0"]\n\n1. c4 e6 2. Nf3 d5 3. d4 Nf6 4. Nc3 Be7 5. Bg5 O-O 6. e3 h6 7. Bh4 b6 8. cxd5 Nxd5 9. Bxe7 Qxe7 10. Nxd5 exd5 11. Rc1 Be6 12. Qa4 c5 13. Qa3 Rc8 14. Bb5 a6 15. dxc5 bxc5 16. O-O Ra7 17. Be2 Nd7 18. Nd4 Qf8 19. Nxe6 fxe6 20. e4 d4 21. f4 Qe7 22. e5 Rb8 23. Bc4 Kh8 24. Qh3 Nf8 25. b3 a5 26. f5 exf5 27. Rxf5 Nh7 28. Rcf1 Qd8 29. Qg3 Re7 30. h4 Rbb7 31. e6 Rbc7 32. Qe5 Qe8 33. a4 Qd8 34. R1f2 Qe8 35. R2f3 Qd8 36. Bd3 Qe8 37. Qe4 Nf6 38. Rxf6 gxf6 39. Rxf6 Kg8 40. Bc4 Kh8 41. Qf4 1-0';
+const t0 = Date.now();
+const f = await review(FISCHER);
+const secs = (Date.now() - t0) / 1000;
+const mistakesWithLine = f.moves.filter((m) => ["inaccuracy", "mistake", "miss", "blunder"].includes(m.cls)).every((m) => m.bestPv.length >= 2);
+console.log(`     41-move game reviewed in ${secs.toFixed(1)} s (${f.moves.length} moves, ${(await page.evaluate(() => navigator.hardwareConcurrency))} threads here)`);
+check(secs < 60, `41-move game: review time ${secs.toFixed(1)} s (target about 30 s on an average PC)`);
+check(mistakesWithLine, "every mistake has a best line (2+ moves)");
 
 check(errors.length === 0, "no page errors" + (errors.length ? ": " + errors.join(" | ") : ""));
 await browser.close();

@@ -141,8 +141,8 @@ try {
   // ---------------------------------------------------------------- challenges
   let gameId;
   {
-    const bad = await A.s.rpc("create_challenge", { p_to: B.id, p_base: 77, p_inc: 0, p_color: "white", p_rated: true });
-    ok(!!bad.error, "only the listed time controls");
+    const bad = await A.s.rpc("create_challenge", { p_to: B.id, p_base: 20, p_inc: 0, p_color: "white", p_rated: true });
+    ok(!!bad.error, "time controls outside 30 s - 5 h are refused (v1.9.1: custom clocks)");
     const c = await A.s.rpc("create_challenge", { p_to: B.id, p_base: 60, p_inc: 0, p_color: "white", p_rated: true });
     ok(!c.error && c.data, "challenge a friend", JSON.stringify(c.error));
     const dup = await B.s.rpc("create_challenge", { p_to: A.id, p_base: 180, p_inc: 0, p_color: "random", p_rated: false });
