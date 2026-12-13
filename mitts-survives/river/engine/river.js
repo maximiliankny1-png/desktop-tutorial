@@ -231,14 +231,15 @@ Object.assign(CARDS, {
 });
 
 // ===================================================================== inserts
-function portholeFrame(c) { c.save(); c.fillStyle = '#0b0a0c'; c.beginPath(); c.rect(0, 0, W, H); c.arc(960, 540, 440, 0, 7, true); c.fill('evenodd'); circ(c, 960, 540, 470); c.lineWidth = 64; c.strokeStyle = '#4a4448'; c.stroke(); circ(c, 960, 540, 440); c.lineWidth = 8; c.strokeStyle = '#2a2628'; c.stroke();
+function portholeFrame(c) { c.save(); c.fillStyle = '#0b0a0c'; c.beginPath(); c.rect(0, 0, W, H); c.moveTo(1400, 540); c.arc(960, 540, 440, 0, Math.PI * 2, true); c.closePath(); c.fill('evenodd'); circ(c, 960, 540, 470); c.lineWidth = 64; c.strokeStyle = '#4a4448'; c.stroke(); circ(c, 960, 540, 440); c.lineWidth = 8; c.strokeStyle = '#2a2628'; c.stroke();
   for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5; circ(c, 960 + Math.cos(a) * 470, 540 + Math.sin(a) * 470, 12); fl(c, '#6a6266'); } c.restore(); }
 function holdView(c, t, close, lt, knock) { vgrad(c, 0, 0, W, H, [[0, '#0e0a0c'], [1, '#22161a']]); glow(c, 960, 200, 900, 'rgba(255,80,60,A)', .18);
   if (!close) { for (let r = 0; r < 4; r++) for (let i = 0; i < 9; i++) { const R = rng(r * 20 + i), x = 520 + i * 110 + (r % 2) * 50 + R() * 20, y = 520 + r * 90, s = 180 + r * 40;
       paleFig(c, { x, y, s, t, pose: 'sit', seed: r * 9 + i, flip: 1, top: ['#d8702a', '#b85a20'], headTilt: 0, face: { eye: 'normal', mouth: 'flat', look: [.9, 0] } }); if ((r + i) % 3 === 0) { cap(c, x + s * .2, y - 4, x + s * .5, y + 6, 4, '#6a6a70'); } } }
   else { const x = 900, y = 860, s = 640, kk = knock ? Math.max(0, Math.sin(lt * 7)) : 0; for (let i = 0; i < 4; i++) paleFig(c, { x: 360 + i * 420 - (i > 1 ? -300 : 0), y: 700, s: 300, t, pose: 'sit', seed: 50 + i, flip: 1, top: ['#d8702a', '#b85a20'], face: { eye: 'normal', mouth: 'flat', look: [.9, 0] } });
+    c.save(); c.translate(890, 770); c.rotate(-.24); c.translate(-890, -770);
     paleFig(c, { x, y, s, t, pose: 'sit', seed: 7, flip: 1, top: ['#d8702a', '#b85a20'], reach: knock ? [x + 200, y - 10 - kk * 50] : null, face: { eye: 'normal', mouth: 'flat', look: [1, 0] } });
-    const hx = x + .03 * s, hy = y - .72 * s; c.fillStyle = '#a8442a'; c.beginPath(); c.ellipse(hx + .1 * s, hy + .1 * s, .1 * s, .07 * s, .3, 0, 7); c.fill(); c.fillRect(hx - .04 * s, hy - .07 * s, .12 * s, .05 * s);
+    const hx = x + .1 * s, hy = y - .57 * s; c.fillStyle = '#a8442a'; c.beginPath(); c.ellipse(hx + .02 * s, hy + .185 * s, .085 * s, .05 * s, -.35, 0, Math.PI * 2); c.fill(); c.restore();
     if (knock) for (let i = 0; i < 3; i++) { c.strokeStyle = `rgba(255,220,210,${kk * (.5 - i * .14)})`; c.lineWidth = 6; c.beginPath(); c.arc(x + 210, y, 40 + i * 30, Math.PI, 0); c.stroke(); } }
   c.fillStyle = 'rgba(255,255,255,.05)'; c.fillRect(0, 0, W, H); }
 const _drawInsertR = drawInsert;
