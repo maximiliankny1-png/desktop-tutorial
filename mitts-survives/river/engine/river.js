@@ -93,9 +93,9 @@ function bennyAt(S, t) { const T = mornT(S), tIn = T.benny, x0 = 430; // porridg
   const d = (t - tIn) * 560, x = x0 + d; if (x < CAPT_DOOR) return { x, flip: 1, pose: 'run', ph: d / 80, prop: propPot, a: 1 };
   const tOut = T.oil - 1.4; if (t < tOut) return null; const k = clamp((t - tOut) / 1.0); return { x: lerp(CAPT_DOOR, 2600, k), flip: -1, pose: k < 1 ? 'walk' : 'stand', ph: k * 4, a: clamp(k * 3), give: t > T.oil - .2 && t < T.oil + 1.0, hold: t < T.oil + .4 }; }
 SETX.morning = (o, S, set, t) => { const T = mornT(S); DECK_SCN = S; window.CHAIRX = 180; const d = (t - S.start) * 70, tm = T.noon.start;
-  o.river = { tod: 'day', coast: true, dist: d, mouthAt: t > tm ? -400 + (d - (tm - S.start) * 70) * .4 : null }; o.sun = 1; };
+  o.river = { tod: 'day', coast: true, dist: d, mouthAt: t > tm ? 250 + (d - (tm - S.start) * 70) * .4 : null }; o.sun = 1; };
 BEFORE.morning = (c, S, set, t, list) => { // crew + families on deck (back row), the sailor at the bow who points
-  const T = mornT(S), back = HG - 46; [[-1560, 2], [-1380, 4, 'kid'], [-1240, 7], [-300, 3], [2050, 5, 'old'], [2700, 1], [2860, 6, 'kid']].forEach(([x, sd, k]) => crewMember(c, x, back, k === 'kid' ? 300 : 470, t, sd, { flip: x < 600 ? 1 : -1, top: k === 'kid' ? ['#c8503a', '#a83e2c'] : k === 'old' ? ['#6a5a48', '#544636'] : null }));
+  const T = mornT(S), back = HG - 46; [[-2750, 2], [-2450, 4, 'kid'], [-2250, 7], [-300, 3], [2050, 5, 'old'], [2700, 1], [2960, 6, 'kid']].forEach(([x, sd, k]) => crewMember(c, x, back, k === 'kid' ? 300 : 470, t, sd, { flip: x < 600 ? 1 : -1, top: k === 'kid' ? ['#c8503a', '#a83e2c'] : k === 'old' ? ['#6a5a48', '#544636'] : null }));
   const pt = t > T.noon.start + .6; crewMember(c, -1900, back, 470, t, 9, { flip: -1, pose: pt ? 'point' : 'stand', face: pt ? { eye: 'wide', mouth: 'open', look: [1, 0] } : undefined });
   const b = bennyAt(S, t); if (b) human(c, { kind: 'sailor', x: b.x, y: b.give ? HG : back + (b.x > 2300 ? 46 * clamp((b.x - 2300) / 160) : 0), s: b.give ? 500 : 470, t, pose: b.pose, ph: b.ph, flip: b.flip, seed: 8, apron: true, top: ['#e8e4dc', '#cfc8bc'], prop: b.hold ? propBottle : b.prop, alpha: b.a, reach: b.give ? [2430, HG - 300] : null, face: { eye: 'wide', raise: .5, mouth: 'smile', look: [.6, 0] } }); };
 CHOREO.morning = (q, S, si, t) => { const T = mornT(S);
@@ -107,7 +107,7 @@ CHOREO.morning = (q, S, si, t) => { const T = mornT(S);
 function whT(S) { return S._wT || (S._wT = { box: WT(S, /opens a metal box/, 'opens'), hands: WT(S, /opens a metal box/, 'hands'), zip: WT(S, /zips the flare pistol/, 'zips'), horn: WT(S, /puts Mrs\. Okafor's hand/, 'hand') }); }
 SETX.wheel = (o, S, set, t) => { const T = whT(S); o.boxOpen = t > T.box + .2; o.dusk = 0; };
 CHOREO.wheel = (q, S, si, t) => { const T = whT(S); const G = HG;
-  if (q.id === 'C') { if (win(t, T.box - .3, T.hands)) q.reachTo = [600, G - 370]; if (win(t, T.hands - .1, T.hands + 1.2)) { q.reachTo = [650, G - 300]; q.prop = propFlare; } if (win(t, T.horn - .3, T.horn + 2.2)) q.reachTo = [1420, G - 470];
+  if (q.id === 'C') { if (win(t, T.box - .3, T.hands)) q.reachTo = [720, G - 440]; if (win(t, T.hands - .1, T.hands + 1.2)) { q.reachTo = [650, G - 300]; q.prop = propFlare; } if (win(t, T.horn - .3, T.horn + 2.2)) q.reachTo = [1420, G - 470];
     if (!q.reachTo && !q.moving && q.x > 900 && q.x < 1020) { q.reachTo = [WH_WHEEL - 120, G - 420]; q.reachB = [WH_WHEEL + 60, G - 470]; } }
   if (q.id === 'M') { if (win(t, T.hands + .5, T.hands + 1.3)) q.reachTo = [650, G - 300]; if (t > T.hands + 1.1 && t < T.zip + .8) q.prop = propFlare; }
   if (q.id === 'O' && t > T.horn + .2) q.reachTo = [WH_HORN + 20, G - 520]; };

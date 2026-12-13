@@ -73,7 +73,7 @@ SETS.wheel = {
       // chart table with the river map, the flare box
       rr(c, WH_CHART - 260, G - 320, 520, 40, 8); fl(c, '#7a5a3e'); cap(c, WH_CHART - 230, G - 290, WH_CHART - 230, G, 18, '#5a4230'); cap(c, WH_CHART + 230, G - 290, WH_CHART + 230, G, 18, '#5a4230');
       poly(c, [[WH_CHART - 230, G - 322], [WH_CHART + 220, G - 322], [WH_CHART + 200, G - 336], [WH_CHART - 210, G - 336]], '#efe5cf'); cap(c, WH_CHART - 180, G - 328, WH_CHART + 140, G - 330, 4, '#6a8aa8');
-      rr(c, WH_CHART + 150, G - 380, 110, 50, 6); fl(c, o.boxOpen ? '#8a8e94' : '#6a7078'); if (o.boxOpen) { poly(c, [[WH_CHART + 150, G - 380], [WH_CHART + 260, G - 380], [WH_CHART + 266, G - 430], [WH_CHART + 156, G - 430]], '#8a8e94'); }
+      rr(c, 650, G - 450, 120, 50, 6); fl(c, o.boxOpen ? '#8a8e94' : '#e0702a'); label(c, 'FLARES', 710, G - 418, 18, '#1d1d22', 'center'); if (o.boxOpen) { poly(c, [[650, G - 450], [770, G - 450], [776, G - 500], [656, G - 500]], '#c85a20'); }
       // the ship's wheel on its pedestal (almost as tall as Mitts)
       const wx = WH_WHEEL, wy = G - 330, a = o.wheelA || Math.sin(t * .3) * .08; rr(c, wx - 40, wy, 80, G - wy, 10); fl(c, '#6a4a30');
       c.save(); c.translate(wx, wy); c.rotate(a); for (let i = 0; i < 8; i++) { const an = i * Math.PI / 4; cap(c, 0, 0, Math.cos(an) * 205, Math.sin(an) * 205, 14, '#8a5a34'); circ(c, Math.cos(an) * 205, Math.sin(an) * 205, 12); fl(c, '#a06a3e'); }
@@ -201,7 +201,11 @@ function riverBG(c, t, cam, o) { // called between the sea and the ship. o.river
   layer(c, cam, 0, () => { vgrad(c, -400, -200, W + 800, H + 400, SKYP[tod] || SKYP.day); if (tod === 'dusk') { glow(c, 1500, 640, 800, 'rgba(255,170,100,A)', .55); circ(c, 1500, 660, 70); fl(c, '#ffd8a0'); }
     if (tod === 'fognight') { const R = rng(3); for (let i = 0; i < 40; i++) { c.fillStyle = `rgba(255,255,255,${.05 + R() * .15})`; c.fillRect(R() * W, R() * 400, 2, 2); } } });
   layer(c, cam, .18, () => { const off = d * .4, y = 640; riverWater(c, y - 8, 500, tod, t, 0); const i0 = Math.floor((-3600 - off) / 600) - 1;
-    for (let i = i0; i < i0 + 18; i++) bankTile(c, i, i * 600 + off, y, tod, r.coast ? 'cliff' : 'trees'); });
+    const m = r.mouthAt; for (let i = i0; i < i0 + 18; i++) { const x = i * 600 + off;
+      if (m != null && x > m - 100 && x < m + 700) { // the river mouth: a gap in the cliffs, low green hills far away, brown water running inland
+        c.fillStyle = mix('#8a9a7a', '#2a2e34', tod === 'dusk' ? .4 : 0); c.beginPath(); c.moveTo(x, y - 6); for (let k = 0; k <= 6; k++) c.lineTo(x + k * 100, y - 40 - 26 * Math.sin((x + k * 100) * .004) ** 2); c.lineTo(x + 600, y - 6); c.fill();
+        c.fillStyle = 'rgba(120,96,64,.55)'; c.fillRect(x, y - 8, 600, 12); continue; }
+      bankTile(c, i, x, y, tod, r.coast ? 'cliff' : 'trees'); } });
   layer(c, cam, .3, () => { // drowned town, the Pale in the shallows, the fallen bridge (positions in "river metres")
     const off = d * .7, wy = 590, R0 = rng(77);
     if (r.town) { const [a, b] = r.town; for (let i = 0; i < 14; i++) { const R = rng(i + 50), hx0 = a + i * ((b - a) / 14) + off; if (hx0 < cam.x * .3 + 960 * .7 - 2400 || hx0 > cam.x * .3 + 960 * .7 + 2400) continue;
@@ -211,8 +215,8 @@ function riverBG(c, t, cam, o) { // called between the sea and the ship. o.river
       // the Pale standing in the water (waist deep), swaying with the knocks
       for (let i = 0; i < 16; i++) { const R = rng(i + 140), px = a + 300 + i * ((b - a - 600) / 16) + R() * 80 + off, py = wy + 40 + R() * 40, sw = (r.sway || 0) * Math.sin(t * 2.1 + i * .3) * .14;
         if (px < cam.x * .3 + 672 - 2400 || px > cam.x * .3 + 672 + 2400) continue;
-        c.save(); c.beginPath(); c.rect(px - 200, py - 400, 400, 400 - 108); c.clip(); c.translate(px, py); c.rotate(sw); paleSmall(c, 0, 0, 260, t, i + 3, { flip: r.lookHold ? 1 : (i % 2 ? 1 : -1), tilt: 0 }); c.restore();
-        c.fillStyle = 'rgba(255,240,220,.25)'; ell(c, px, py - 108, 44, 6); c.fill(); } }
+        c.save(); c.beginPath(); c.rect(px - 200, py - 460, 400, 460 - 78); c.clip(); c.translate(px, py); c.rotate(sw); paleSmall(c, 0, 0, 300, t, i + 3, { flip: r.lookHold ? 1 : (i % 2 ? 1 : -1), tilt: 0 }); c.restore();
+        c.fillStyle = 'rgba(255,240,220,.3)'; ell(c, px, py - 78, 52, 7); c.fill(); c.fillStyle = 'rgba(255,240,220,.15)'; ell(c, px, py - 74, 80, 5); c.fill(); } }
     if (r.bridge != null) { const bx = r.bridge + off; c.fillStyle = mix('#9a9690', '#2a2a30', tod === 'dusk' ? .4 : 0);
       for (const sx of [-1, 1]) { c.fillRect(bx + sx * 520 - 60, wy - 420, 120, 460); poly(c, [[bx + sx * 1400, wy - 430], [bx + sx * 520, wy - 430], [bx + sx * 380, wy - 360 + (sx > 0 ? 40 : -20)], [bx + sx * 380, wy - 320], [bx + sx * 1400, wy - 330]], null); c.fill(); }
       poly(c, [[bx - 380, wy - 330], [bx - 240, wy - 80], [bx - 100, wy - 40], [bx - 260, wy - 300]], mix('#8a8680', '#222228', .3)); poly(c, [[bx + 380, wy - 360], [bx + 200, wy - 60], [bx + 80, wy - 30], [bx + 260, wy - 330]], mix('#8a8680', '#222228', .3));
