@@ -51,8 +51,14 @@ function pose(t) {
       const h = ((t - enter) % 1.2) / .6, jj = h < 1 ? 4 * 90 * h * (1 - h) : 0; return { x: IX, y: IY - jj, r: 0 }; }
     case 'ufo': { const x = -120 + (IX + 120) * eo(t / 1.2), p = (t % .5) / .5; return { x, y: IY - 30 - 50 * (1 - p) * p * 4 * .6 + p * 20, r: 0 }; }
     case 'spider': { const x = -120 + (IX + 120) * eo(t / .6), k = t > .9 ? Math.floor((t - .9) / .7) % 2 : 0; return { x: t > .9 ? IX + Math.floor((t - .9) / .7) * 70 : x, y: k ? UY : IY, r: 0, f: !!k, tele: t > .9 && ((t - .9) % .7) < .08 }; }
-    case 'ball': { const x = -120 + (IX + 120) * eo(t / 1.2), up = t > 1.6 && t < 2.8;
-      return { x: up ? x + (t - 1.6) * 120 : t > 2.8 ? x + 144 : x, y: up ? UY : IY, r: (x + t * 200) / 60, f: up }; }
+    case 'ball': { // rolls in on top, gravity-flips under the banner, rolls, flips back
+      const x0 = -120 + (IX + 120) * eo(t / 1.2), x = x0 + Math.max(0, t - 1.2) * 70; // keeps rolling slowly
+      const F1 = 1.5, F2 = 2.8, FT = .28, ease = u => u * u; // a flip accelerates like gravity
+      let k = 0; // 0 = on top, 1 = under
+      if (t >= F1 && t < F1 + FT) k = ease((t - F1) / FT); else if (t >= F1 + FT && t < F2) k = 1;
+      else if (t >= F2 && t < F2 + FT) k = 1 - ease((t - F2) / FT);
+      const y = IY + (UY - IY) * k, r = (x + 120) / (S / 2); // roll angle = distance / radius
+      return { x, y, r: k > .5 ? -r : r, f: k > .5, behind: k > 0 && k < 1 }; }
     case 'swing': { const x = -120 + (IX + 120) * eo(t / 1.3); return { x, y: IY - 20 + Math.sin(t * 3.2) * 34, r: Math.sin(t * 3.2 + 1) * .25, f: Math.sin(t * 1.6) < 0 }; }
     case 'wave': { // zigzag across the top, leading the parade
       const x = -150 + t * 330, z = ((t * 2.2) % 2); const y = 60 + (z < 1 ? z : 2 - z) * 90;
@@ -100,6 +106,7 @@ function draw(t) {
   const p = pose(t);
   if (p.tele) { g.fillStyle = YEL; g.globalAlpha = al * .7; g.fillRect(p.x - 8, IY - S / 2, 16, UY - IY + S); g.globalAlpha = al; }
   icon(ICON, p.x, p.y, p.r, ICON === 'wave' ? .8 : 1, p.f);
+  if (p.behind && bsc > 0) banner(t, bsc * (1 - out * .25)); // ball passes behind the banner when it flips
   burst(t, IX, IY + S / 3, ICON === 'wave' ? 9 : .9);
   g.restore();
 }
