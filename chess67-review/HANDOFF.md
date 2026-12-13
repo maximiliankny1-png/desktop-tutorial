@@ -46,3 +46,13 @@ git pull, then read chess67-review/v182/PROMPT.md and do v1.8.2.
 - It is the only place that **creates** promo codes (Plus for N days or forever, max uses, expiry, note), **validates/activates** them, lists who redeemed what, and **turns Plus off again** when a code's time runs out (plus a manual "revoke" button).
 - Holds the service key locally (from the local `.env`), so it must stay off GitHub builds and out of the repo's shipped files.
 - When we get to it: it replaces the `scripts/promo.mjs` command-line tool from v1.9 Part G. The in-app "Redeem code" button and the `redeem_promo` server function stay. Expiry should still also be enforced on the server (the `subscriptions` end date), so Plus ends on time even when the side app isn't running.
+
+## Release plan (user, 13 Dec 2026): no Play Store at launch
+- **2.0 launches without the Play Store:** website (also on phones), the Android APK from the website, and the desktop apps. No closed beta and no 12-testers/14-days rule. The old "v1.10 closed beta" step is dropped.
+- **Play Store later,** once there are real players to be testers.
+- **Plus on Android goes through Paddle** like web and desktop (no Google Play Billing while there's no Play Store). Keep any Play Billing code from v1.9 switched off.
+- **Next prompt (after the 1.9 review) must include:**
+  - Android update check: on start, the APK compares its version with the website's `downloads.json`, and if a newer one exists, shows "Update available" and opens the APK download (signed with the same key, so it installs over the old one).
+  - Plus checkout on Android through Paddle in the browser.
+- **Before launch, the user checks:** whether Google's developer verification for APKs outside the Play Store already applies in Austria/EU.
+- **Order:** 1.9 review and fixes, then 2.0 once the domain (playchess67.com) and Plus payments (business registration + Paddle) are ready. The user is away 18–30 Dec, so work resumes on 31 Dec.
