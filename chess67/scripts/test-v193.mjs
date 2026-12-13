@@ -66,7 +66,7 @@ for (const [name, w, h] of [["phone", 375, 812], ["desk", 1280, 800]]) {
   // new piece and sound sets in Settings
   await go("settings", { section: "custom" });
   await page.locator(".piece-opt").first().waitFor();
-  await page.waitForLoadState("networkidle");
+  await page.waitForFunction(() => [...document.querySelectorAll(".piece-opt img")].every((i) => i.complete), null, { timeout: 60000 });
   const broken = await page.locator(".piece-opt img").evaluateAll((a) => a.filter((i) => !i.complete || !i.naturalWidth).map((i) => i.src));
   ok((await page.locator(".piece-opt").count()) === 22 && !broken.length, `${name} 22 piece sets with previews`, broken.join(" "));
   await page.screenshot({ path: join(shots, `pieces-${name}.png`), fullPage: true });
