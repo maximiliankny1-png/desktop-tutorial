@@ -216,7 +216,12 @@ const blackPieces = (page) => page.evaluate(() => [...document.querySelectorAll(
 /** v1.9.1: Play picks an unfinished Sev game back up, so a check that needs the set-up page drops the saved game first
  * (leaving Play saves it, hence leave, drop, then open Play) */
 async function freshPlay(page, params) {
-  await go(page, "settings");
+  await page.evaluate(() => localStorage.removeItem("c67:current"));
+  await go(page, "play", params);
+  await page.waitForTimeout(300);
+  if (await page.locator("button.btn.primary.big", { hasText: "Play" }).count()) return;
+  // we were on Play: leaving it saved the game again
+  await go(page, "more");
   await page.evaluate(() => localStorage.removeItem("c67:current"));
   await go(page, "play", params);
 }

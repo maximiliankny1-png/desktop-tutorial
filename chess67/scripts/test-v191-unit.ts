@@ -143,6 +143,19 @@ ok(chess960Number(chess960Fen(123)) === 123, "960 number round trip");
   ok(out.ok && out.san === "O-O", "server: 960 castle by king-takes-rook UCI");
   ok(row.fen.split(" ")[0].split("/")[7] === "BBQNRRK1", "after O-O: K g1, R f1: " + row.fen);
 }
+// a 960 game's PGN round trip (Game Review reads it back)
+{
+  const c = new Chess("r1k4r/pppppppp/8/8/8/8/PPPPPPPP/R1K4R w HAha - 0 1");
+  c.move("e4");
+  c.move("e5");
+  c.move("O-O");
+  c.setHeader("White", "A");
+  const p = c.pgn();
+  ok(/\[Variant "Chess960"\]/.test(p) && /\[FEN "r1k4r/.test(p) && /2\. O-O/.test(p), "960 PGN has Variant, FEN and O-O");
+  const d = new Chess();
+  d.loadPgn(p);
+  ok(d.is960() && d.history().join(" ") === "e4 e5 O-O" && d.fen() === c.fen() && d.getHeaders().White === "A", "960 PGN loads back (moves, position, headers)");
+}
 // stalemate / mate detection still works in 960 mode
 {
   const c = new Chess("k7/2Q5/1K6/8/8/8/8/7R b H - 0 1");

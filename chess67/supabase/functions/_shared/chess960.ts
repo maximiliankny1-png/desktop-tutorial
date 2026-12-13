@@ -159,6 +159,13 @@ export class Chess extends ChessJS {
     else this.rep960.set(k, n);
   }
 
+  /** chess.js load() rewrites the SetUp/FEN headers: a castle or an undo must not change the game's headers */
+  private reloadKeepHeaders(fen: string) {
+    const h = { ...this.getHeaders() };
+    super.load(fen, { skipValidation: true, preserveHeaders: true });
+    for (const [k, v] of Object.entries(h)) if (v != null) this.setHeader(k, v);
+  }
+
   /** the castling moves available now (960 mode only) */
   private castles(): CastleInfo[] {
     const r = this.r960;
@@ -285,7 +292,7 @@ export class Chess extends ChessJS {
     if (castle) {
       mv = this.castleMove(castle);
       const us = this.turn();
-      super.load(this.afterCastle(castle), { skipValidation: true });
+      this.reloadKeepHeaders(this.afterCastle(castle));
       this.r960[us] = [];
     } else {
       const us = this.turn();
@@ -311,7 +318,7 @@ export class Chess extends ChessJS {
     const s = this.h960.pop();
     if (!s) return null;
     this.bump(-1);
-    super.load(s.fen, { skipValidation: true });
+    this.reloadKeepHeaders(s.fen);
     this.r960 = s.rights;
     return s.move;
   }
@@ -341,6 +348,28 @@ export class Chess extends ChessJS {
   override isDraw(): boolean {
     if (!this.r960) return super.isDraw();
     return this.isDrawByFiftyMoves() || this.isStalemate() || this.isInsufficientMaterial() || this.isThreefoldRepetition();
+  }
+
+  /** a PGN with a Chess960 start (FEN header with 960 castling): headers + main line, read here (chess.js can't parse
+   * 960 castling); any other PGN goes to chess.js */
+  override loadPgn(pgn: string, opts?: { strict?: boolean; newlineChar?: string }): void {
+    const fen = /\[FEN\s+"([^"]+)"\]/.exec(pgn)?.[1];
+    if (!fen || !parse960(fen)) {
+      super.loadPgn(pgn, opts);
+      return;
+    }
+    const headers = [...pgn.matchAll(/\[(\w+)\s+"([^"]*)"\]/g)].map((m) => [m[1], m[2]] as const);
+    let text = pgn.replace(/\[[^\]]*\]/g, " ");
+    text = text.replace(/\{[^}]*\}/g, " ").replace(/;[^\n]*/g, " ");
+    while (/\([^()]*\)/.test(text)) text = text.replace(/\([^()]*\)/g, " ");
+    const tokens = text
+      .replace(/\$\d+/g, " ")
+      .split(/\s+/)
+      .map((t) => t.replace(/^\d+\.+/, "").replace(/[!?]+$/, ""))
+      .filter((t) => t && !/^(1-0|0-1|1\/2-1\/2|\*)$/.test(t));
+    this.load(fen);
+    for (const t of tokens) this.move(t);
+    for (const [k, v] of headers) this.setHeader(k, v);
   }
 
   override pgn(opts?: { newline?: string; maxWidth?: number }): string {

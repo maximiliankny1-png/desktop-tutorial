@@ -3901,9 +3901,17 @@ input:-webkit-autofill {
   flex: none;
 }
 @media (max-width: 760px), (orientation: portrait) {
+  /* phones: the bar sits in the top gap above the page, so nothing below it moves (boards still fit) */
   .game-bar {
     font-size: 13px;
-    padding: 8px 12px;
+    padding: 4px 12px;
+    min-height: 32px;
+    height: 32px;
+    margin: calc(-1 * var(--top-gap, 36px) + 2px) auto 2px;
+    border-radius: 10px;
+  }
+  .game-bar .gb-clock {
+    padding: 1px 6px;
   }
   .game-bar .gb-turn {
     display: none;
