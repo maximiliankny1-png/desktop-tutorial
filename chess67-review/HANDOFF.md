@@ -51,8 +51,11 @@ git pull, then read chess67-review/v182/PROMPT.md and do v1.8.2.
 - **2.0 launches without the Play Store:** website (also on phones), the Android APK from the website, and the desktop apps. No closed beta and no 12-testers/14-days rule. The old "v1.10 closed beta" step is dropped.
 - **Play Store later,** once there are real players to be testers.
 - **Plus on Android goes through Paddle** like web and desktop (no Google Play Billing while there's no Play Store). Keep any Play Billing code from v1.9 switched off.
-- **Next prompt (after the 1.9 review) must include:**
+- **Next prompt (after the 1.9 review) must include** (done: in v191/PROMPT.md Part F):
   - Android update check: on start, the APK compares its version with the website's `downloads.json`, and if a newer one exists, shows "Update available" and opens the APK download (signed with the same key, so it installs over the old one).
   - Plus checkout on Android through Paddle in the browser.
 - **Before launch, the user checks:** whether Google's developer verification for APKs outside the Play Store already applies in Austria/EU.
 - **Order:** 1.9 review and fixes, then 2.0 once the domain (playchess67.com) and Plus payments (business registration + Paddle) are ready. The user is away 18–30 Dec, so work resumes on 31 Dec.
+
+## v1.10 plan (user, 13 Dec 2026)
+- Finish the exam translations: the new exam questions from v1.9 into all 41 languages, run on **Sonnet or Haiku** to save usage, after the weekly limit resets (week of 14 Dec; not 18-30 Dec).
