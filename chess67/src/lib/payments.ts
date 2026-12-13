@@ -57,7 +57,7 @@ function loadPaddle(): Promise<PaddleJs> {
   return paddle;
 }
 
-/** localised prices (Paddle on the web, Play on Android); null = show the USD defaults */
+/** localised prices (Paddle on the web, Play on Android); null = show the euro defaults */
 export async function localPrices(): Promise<Partial<Record<Plan, string>> | null> {
   try {
     if (usePlay()) {

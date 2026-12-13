@@ -66,11 +66,13 @@ export function normaliseUci(c: Chess, uci: string): string {
 }
 
 /** the position after Lichess's move list ("e2e4 e7e5 ..."), with SAN for our move list */
-export function replayMoves(initialFen: string, moves: string): { fen: string; san: string[]; uci: string[]; last: [string, string] | null; turn: "w" | "b" } {
+export function replayMoves(initialFen: string, moves: string): { fens: string[]; lasts: [string, string][]; fen: string; san: string[]; uci: string[]; last: [string, string] | null; turn: "w" | "b" } {
   const c = initialFen && initialFen !== "startpos" ? new Chess(initialFen) : new Chess();
   const san: string[] = [];
   const uci: string[] = [];
   let last: [string, string] | null = null;
+  const fens = [c.fen()]; // position after each ply (fens[0] = start), for stepping back through the game
+  const lasts: [string, string][] = [];
   for (const raw of moves.trim() ? moves.trim().split(/\s+/) : []) {
     const u = normaliseUci(c, raw);
     try {
@@ -78,11 +80,13 @@ export function replayMoves(initialFen: string, moves: string): { fen: string; s
       san.push(m.san);
       uci.push(u);
       last = [m.from, m.to];
+      fens.push(c.fen());
+      lasts.push(last);
     } catch {
       break;
     }
   }
-  return { fen: c.fen(), san, uci, last, turn: c.turn() };
+  return { fens, lasts, fen: c.fen(), san, uci, last, turn: c.turn() };
 }
 
 /**

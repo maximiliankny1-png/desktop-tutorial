@@ -6,7 +6,7 @@ import { ONLINE, supa } from "./supa.ts";
 import { accountState, onAccount, onUserChange } from "./account.ts";
 import { t, tx } from "./i18n.ts";
 
-export const PRICES = { monthly: { usd: 2.99 }, yearly: { usd: 19.99 } } as const;
+export const PRICES = { monthly: { eur: 2.99 }, yearly: { eur: 19.99 } } as const;
 export type Plan = keyof typeof PRICES;
 /** free daily allowances (local midnight) */
 import { FREE_PUZZLES, FREE_REVIEWS, isUnlocked, localDay, puzzleAllowed, reviewAllowed, usageFor, type Usage } from "./plusRules.ts";
@@ -182,10 +182,10 @@ export function countReview(gameId: string, now = new Date()) {
 }
 
 // ------------------------------------------------------------------ prices
-/** the price shown: Paddle's localised preview when available, else USD */
+/** the price shown: Paddle's localised preview when available, else euros */
 export function priceLabel(plan: Plan, local?: string | null): string {
   if (local) return local;
-  return `$${PRICES[plan].usd.toFixed(2)}`;
+  return `€${PRICES[plan].eur.toFixed(2)}`;
 }
 export const planLabel = (plan: Plan) => (plan === "monthly" ? t("per month") : t("per year"));
 

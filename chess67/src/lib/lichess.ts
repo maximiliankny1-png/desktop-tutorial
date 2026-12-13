@@ -113,7 +113,7 @@ export async function api<T = unknown>(path: string, init: RequestInit = {}, tok
       throw new Error((j as { error?: string } | null)?.error ?? `http_${r.status}`);
     }
     const ct = r.headers.get("content-type") ?? "";
-    return (ct.includes("json") ? r.json() : r.text()) as Promise<T>;
+    return (ct.includes("application/json") ? r.json() : r.text()) as Promise<T>;
   };
   const p = chain.then(run, run);
   chain = p.catch(() => {});
@@ -124,6 +124,23 @@ const form = (o: Record<string, string | number | boolean | undefined>) => {
   for (const [k, v] of Object.entries(o)) if (v !== undefined) f.set(k, String(v));
   return { method: "POST", body: f, headers: { "Content-Type": "application/x-www-form-urlencoded" } } as RequestInit;
 };
+
+/** v1.9.2: a player's recent games (public API, NDJSON with PGN). Goes through the same one-at-a-time queue (429 =
+ * "rate_limited"); with a connected account the token is sent, so private and unlisted games show too. */
+export async function userGames(username: string): Promise<Record<string, any>[]> {
+  const text = await api<string>(`/api/games/user/${encodeURIComponent(username)}?max=30&pgnInJson=true&clocks=true&opening=true`, { headers: { Accept: "application/x-ndjson" } });
+  const out: Record<string, any>[] = [];
+  const feed = ndjsonSplitter((o) => out.push(o));
+  feed(text + "\n");
+  return out;
+}
+
+/** is there a Lichess player of this name? (unsure, e.g. offline: true) */
+export const userExists = (username: string) =>
+  api(`/api/user/${encodeURIComponent(username)}`).then(
+    () => true,
+    (e: Error) => !(e.message === "http_404" || e.message === "Not found"),
+  );
 
 /** an ndjson stream (outside the one-at-a-time queue: streams stay open) */
 export async function stream(path: string, onObj: (o: Record<string, unknown>) => void, signal: AbortSignal, init: RequestInit = {}): Promise<void> {

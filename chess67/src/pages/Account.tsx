@@ -35,6 +35,15 @@ export const LEGAL = { privacy: `${WEBSITE}/privacy/`, terms: `${WEBSITE}/terms/
 export function LegalLinks() {
   return (
     <div className="row wrap legal-links" style={{ gap: 14 }}>
+      <a
+        href={`${WEBSITE}/plus`}
+        onClick={(e) => {
+          e.preventDefault();
+          navigate("plus");
+        }}
+      >
+        {/* i18n-ignore */ "Plus"}
+      </a>
       <a href={LEGAL.privacy} target="_blank" rel="noreferrer">
         {t("Privacy policy")}
       </a>

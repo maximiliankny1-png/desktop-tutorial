@@ -1,5 +1,5 @@
 // v1.9.0 the Plus section (opened by the golden king in the top bar): status or plans, then "Redeem code" at the bottom.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Marked } from "../components/Mark.tsx";
 import { GoldKing, clearPlusBadges, usePrices } from "../components/Plus.tsx";
 import { useAccount } from "../lib/account.ts";
@@ -9,6 +9,7 @@ import { PLUS_FEATURES, plusLive, refreshPlus, usePlus, type Plan } from "../lib
 import { buyPlus, manageSubscription, PLAY_BILLING, restorePurchases } from "../lib/payments.ts";
 import { isAndroidApp, WEBSITE } from "../lib/platform.ts";
 import { toast } from "../lib/toast.ts";
+import { LEGAL } from "./Account.tsx";
 import { currentLanguage, t } from "../lib/i18n.ts";
 
 /** redeem_promo answers -> what the player reads */
@@ -90,6 +91,8 @@ export default function PlusPage() {
   const [plan, setPlan] = useState<Plan>("yearly");
   const [waiver, setWaiver] = useState(false);
   const [busy, setBusy] = useState(false);
+  // v1.9.2: the public address chess-67.pages.dev/plus (boot.tsx); leaving the page gives the plain address back
+  useEffect(() => () => void (location.pathname.startsWith("/plus") && history.replaceState(null, "", "/")), []);
   const date = (iso: string) => new Date(iso).toLocaleDateString(currentLanguage(), { year: "numeric", month: "long", day: "numeric" });
 
   const buy = async () => {
@@ -131,6 +134,19 @@ export default function PlusPage() {
       <div className="card col" style={{ gap: 10 }} data-testid="plus-off">
         <h2 style={{ margin: 0 }}>{t("Everything is free right now")}</h2>
         <span className="muted">{t("Chess 67 Plus isn't on sale yet. Until it is, everything below is free for everyone.")}</span>
+        <div className="plus-plans" data-testid="plus-prices">
+          {(["yearly", "monthly"] as Plan[]).map((pl) => (
+            <div key={pl} className="plus-plan">
+              <b>{pl === "yearly" ? t("Yearly") : t("Monthly")}</b>
+              <span className="tnum plus-plan-price" dir="ltr">{pl === "yearly" ? price.yearly : price.monthly}</span>
+              <span className="small muted">{pl === "yearly" ? t("per year") : t("per month")}</span>
+            </div>
+          ))}
+        </div>
+        <span className="small muted">{t("Renews automatically until you cancel. Cancel any time: Plus stays until the end of the period.")}</span>
+        <button className="btn big" disabled style={{ alignSelf: "flex-start" }}>
+          {t("Coming soon")}
+        </button>
       </div>
     );
   } else {
@@ -157,7 +173,7 @@ export default function PlusPage() {
             </button>
             <span className="small muted">
               {t("Renews automatically until you cancel. Cancel any time: Plus stays until the end of the period.")}{" "}
-              <a href={`${WEBSITE}/terms#plus`} target="_blank" rel="noreferrer">
+              <a href={`${WEBSITE}/terms/#plus`} target="_blank" rel="noreferrer">
                 {t("Terms")}
               </a>
             </span>
@@ -196,6 +212,20 @@ export default function PlusPage() {
           </button>
         )}
         <Redeem />
+        <div className="row wrap legal-links small" style={{ gap: 14 }} data-testid="plus-legal">
+          {(
+            [
+              [t("Terms of use"), LEGAL.terms],
+              [t("Privacy policy"), LEGAL.privacy],
+              [t("Refunds and withdrawal"), `${WEBSITE}/terms/#refunds`],
+              [t("Legal notice"), LEGAL.legal],
+            ] as const
+          ).map(([label, href]) => (
+            <a key={href} href={href} target="_blank" rel="noreferrer">
+              {label}
+            </a>
+          ))}
+        </div>
       </div>
     </div>
   );

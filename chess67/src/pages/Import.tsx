@@ -5,7 +5,8 @@ import { navigate } from "../lib/nav.ts";
 import { saveGame, settingsStore, useSettings, gamesStore, type SavedGame } from "../lib/store.ts";
 import { splitPgn, normalizePgn } from "../lib/tree.ts";
 import { toast } from "../lib/toast.ts";
-import { t } from "../lib/i18n.ts";
+import { currentLanguage, t } from "../lib/i18n.ts";
+import { useLichess, userExists, userGames } from "../lib/lichess.ts";
 
 type Source = "chess.com" | "lichess" | "file";
 
@@ -68,6 +69,7 @@ async function fetchJson(url: string) {
 
 export default function Import() {
   const settings = useSettings();
+  const connected = useLichess().account?.username;
   const [source, setSource] = useState<Source>("chess.com");
   const [user, setUser] = useState(settings.chessComUser);
   const [games, setGames] = useState<ImportedGame[]>([]);
@@ -82,7 +84,7 @@ export default function Import() {
     setError(null);
     setArchives([]);
     setArchiveIdx(-1);
-    setUser(source === "chess.com" ? settingsStore.get().chessComUser : source === "lichess" ? settingsStore.get().lichessUser : "");
+    setUser(source === "chess.com" ? settingsStore.get().chessComUser : source === "lichess" ? settingsStore.get().lichessUser || connected || "" : "");
   }, [source]);
 
   const loadChessComMonth = async (list: string[], idx: number, username: string, append: boolean) => {
@@ -129,18 +131,15 @@ export default function Import() {
         await loadChessComMonth(list, list.length - 1, username, false);
       } else if (source === "lichess") {
         settingsStore.set({ lichessUser: username });
-        const r = await fetch(
-          `https://lichess.org/api/games/user/${encodeURIComponent(username)}?max=40&pgnInJson=true&clocks=true&opening=true`,
-          { headers: { Accept: "application/x-ndjson" } },
-        );
-        if (r.status === 404) throw new Error("User not found");
-        if (!r.ok) throw new Error(`Request failed (${r.status})`);
-        const text = await r.text();
+        const list = await userGames(username).catch(async (e: Error) => {
+          if (e.message === "rate_limited") throw new Error(t("Lichess asks us to slow down. Try again in a minute."));
+          // the export answers 404 for an unknown name, but also when Lichess turns the request away: ask who it is
+          if ((e.message === "http_404" || e.message === "Not found") && !(await userExists(username))) throw new Error(t("No Lichess player with that name."));
+          throw new Error(t("Something went wrong. Try again."));
+        });
         const out: ImportedGame[] = [];
-        for (const line of text.split("\n")) {
-          if (!line.trim()) continue;
-          const g = JSON.parse(line);
-          if (g.variant !== "standard" && g.variant !== "fromPosition") continue;
+        for (const g of list) {
+          if (g.variant !== "standard" && g.variant !== "fromPosition" && g.variant !== "chess960") continue;
           const w = g.players?.white;
           const b = g.players?.black;
           const wn = w?.user?.name ?? (w?.aiLevel ? `Stockfish level ${w.aiLevel}` : "Anonymous");
@@ -156,6 +155,7 @@ export default function Import() {
             result: g.winner === "white" ? "1-0" : g.winner === "black" ? "0-1" : g.status === "started" ? "*" : "1/2-1/2",
             date: new Date(g.createdAt),
             timeClass: g.speed,
+            timeControl: g.clock ? `${g.clock.initial / 60}+${g.clock.increment}` : undefined,
             userColor: wn.toLowerCase() === lower ? "w" : bn.toLowerCase() === lower ? "b" : undefined,
             url: `https://lichess.org/${g.id}`,
             source: "lichess",
@@ -249,8 +249,8 @@ export default function Import() {
         <button className={source === "chess.com" ? "on" : ""} onClick={() => setSource("chess.com")}>
           chess.com
         </button>
-        <button className={source === "lichess" ? "on" : ""} onClick={() => setSource("lichess")}>
-          lichess
+        <button className={source === "lichess" ? "on" : ""} onClick={() => setSource("lichess")} data-testid="from-lichess">
+          {t("From Lichess")}
         </button>
         <button className={source === "file" ? "on" : ""} onClick={() => setSource("file")}>
           {t("PGN file")}
@@ -295,6 +295,12 @@ export default function Import() {
           </label>
           <span className="muted small">{t("Or paste a PGN on the Analysis page → Load.")}</span>
         </div>
+      )}
+
+      {source === "lichess" && connected && connected.toLowerCase() !== user.trim().toLowerCase() && (
+        <button className="btn ghost small" style={{ marginTop: 8 }} onClick={() => setUser(connected)}>
+          {t("Use my account ({name})", { name: connected })}
+        </button>
       )}
 
       {source === "chess.com" && !games.length && !error && (
@@ -356,7 +362,10 @@ export default function Import() {
                     ) : (
                       <span className="pill">{g.result}</span>
                     )}
-                    <span className="faint small">{isNaN(g.date.getTime()) ? "" : g.date.toLocaleDateString()}</span>
+                    <span className="faint small tnum">
+                      {g.source === "lichess" && g.timeControl ? <span dir="ltr">{g.timeControl} · </span> : null}
+                      {isNaN(g.date.getTime()) ? "" : g.date.toLocaleDateString(currentLanguage())}
+                    </span>
                   </div>
                   <div className="row" style={{ gap: 4 }}>
                     <button

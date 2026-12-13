@@ -98,7 +98,7 @@ export function PlusEntry() {
   );
 }
 
-/** the localised prices once (Paddle / Play), else USD */
+/** the localised prices once (Paddle / Play), else euros */
 export function usePrices() {
   const [local, setLocal] = useState<Partial<Record<"monthly" | "yearly", string>> | null>(null);
   useEffect(() => {

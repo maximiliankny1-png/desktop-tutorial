@@ -4,7 +4,10 @@
 import { useEffect, useReducer, useRef, useState } from "react";
 import Board from "../components/Board.tsx";
 import BoardLayout from "../components/BoardLayout.tsx";
-import { formatClock, PlayerBar } from "../components/common.tsx";
+import { formatClock, Modal, PlayerBar } from "../components/common.tsx";
+import { FocusButton, MoveBar } from "../components/FocusLayout.tsx";
+import { Icon } from "../components/icons.tsx";
+import { useIsMobile } from "../lib/mobile.ts";
 import { Marked } from "../components/Mark.tsx";
 import {
   acceptChallenge,
@@ -256,6 +259,10 @@ function LichessGame(props: { id: string; onLeave: () => void }) {
   const [resetKey, setResetKey] = useState(0);
   const saved = useRef(false);
   const me = s.account?.id?.toLowerCase();
+  // v1.9.2: the same layout as our own online games (move navigation, focus / fullscreen mode)
+  const mobile = useIsMobile();
+  const [viewIdx, setViewIdx] = useState<number | null>(null); // ply shown; null = the live position
+  const [confirm, setConfirm] = useState<"resign" | null>(null); // our dialog: window.confirm() would drop fullscreen
 
   useEffect(() => {
     const ac = new AbortController();
@@ -369,63 +376,107 @@ function LichessGame(props: { id: string; onLeave: () => void }) {
     : null;
 
   const act = (p: Promise<unknown>) => p.catch((e: Error) => toast(errText(e.message) ?? ""));
-  const panel = (
-    <div className="col" style={{ gap: 10 }}>
-      <div className="card col" style={{ gap: 6 }}>
-        <b>{over ? resultText : myTurn ? t("Your move") : t("Waiting for {name}", { name: pl(opp).name })}</b>
-        <span className="small muted">
-          {t("On Lichess")} · {g.rated ? t("Rated") : t("Casual")} ·{" "}
-          <a href={`${LICHESS}/${props.id}`} target="_blank" rel="noreferrer">
-            {t("Open on lichess.org")}
-          </a>
-        </span>
-      </div>
-      <div className="lichess-moves tnum" dir="ltr">
-        {pos.san.map((m, i) => (
-          <span key={i}>
-            {i % 2 === 0 ? `${Math.floor(i / 2) + 1}. ` : ""}
-            {m}{" "}
-          </span>
-        ))}
-      </div>
-      {!over ? (
-        <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
-          {pos.san.length < 2 ? (
-            <button className="btn" onClick={() => act(gameApi.abort(props.id))}>
-              {t("Abort")}
-            </button>
-          ) : (
-            <button className="btn" onClick={() => confirm(t("Resign this game?")) && act(gameApi.resign(props.id))}>
-              {t("Resign")}
-            </button>
-          )}
-          {oppDraw ? (
-            <>
-              <button className="btn primary" onClick={() => act(gameApi.draw(props.id, true))}>
-                {t("Accept draw")}
-              </button>
-              <button className="btn" onClick={() => act(gameApi.draw(props.id, false))}>
-                {t("Decline")}
-              </button>
-            </>
-          ) : (
-            <button className="btn" onClick={() => act(gameApi.draw(props.id, true))}>
-              {t("Offer draw")}
-            </button>
-          )}
-        </div>
+  const plies = pos.san.length;
+  const shownIdx = viewIdx === null ? plies : Math.min(viewIdx, plies);
+  const atLive = shownIdx === plies;
+  const show = (i: number) => setViewIdx(i >= plies ? null : Math.max(0, i));
+
+  const moveNav = (
+    <div className="controls">
+      <button className="btn icon" title={t("First")} onClick={() => show(0)}>
+        <Icon.first />
+      </button>
+      <button className="btn icon" title={t("Back")} onClick={() => show(shownIdx - 1)}>
+        <Icon.prev />
+      </button>
+      <button className="btn icon" title={t("Forward")} onClick={() => show(shownIdx + 1)}>
+        <Icon.next />
+      </button>
+      <button className="btn icon" title={t("Live")} onClick={() => setViewIdx(null)}>
+        <Icon.last />
+      </button>
+      <FocusButton />
+    </div>
+  );
+
+  const buttons = !over ? (
+    <div className="row wrap" style={{ flex: "none", gap: 8 }}>
+      {oppDraw ? (
+        <>
+          <button className="btn grow primary" onClick={() => act(gameApi.draw(props.id, true))}>
+            {t("Accept draw")}
+          </button>
+          <button className="btn grow" onClick={() => act(gameApi.draw(props.id, false))}>
+            {t("Decline")}
+          </button>
+        </>
       ) : (
-        <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
-          <button className="btn y" onClick={() => navigate("analysis", { gameId: "lichess-" + props.id, review: true })}>
-            {t("Review this game")}
-          </button>
-          <button className="btn" onClick={props.onLeave}>
-            {t("Back to Lichess")}
-          </button>
-        </div>
+        <button className="btn grow" disabled={plies < 2} onClick={() => act(gameApi.draw(props.id, true))}>
+          {t("Offer draw")}
+        </button>
       )}
+      {plies < 2 ? (
+        <button className="btn grow danger" onClick={() => act(gameApi.abort(props.id))}>
+          <Icon.x /> {t("Abort")}
+        </button>
+      ) : (
+        <button className="btn grow danger" onClick={() => setConfirm("resign")}>
+          <Icon.flag /> {t("Resign")}
+        </button>
+      )}
+    </div>
+  ) : (
+    <div className="row wrap" style={{ flex: "none", gap: 8 }}>
+      <button className="btn grow y" onClick={() => navigate("analysis", { gameId: "lichess-" + props.id, review: true })}>
+        {t("Review this game")}
+      </button>
+      <button className="btn grow" onClick={props.onLeave}>
+        {t("Back to Lichess")}
+      </button>
+    </div>
+  );
+
+  const rows: JSX.Element[] = [];
+  for (let i = 0; i < plies; i += 2) {
+    const mv = (j: number) =>
+      pos.san[j] ? (
+        <span className={`move ${shownIdx === j + 1 ? "cur" : ""}`} onClick={() => show(j + 1)}>
+          {pos.san[j]}
+        </span>
+      ) : (
+        <span />
+      );
+    rows.push(
+      <div className="mrow" key={i}>
+        <span className="mno">{i / 2 + 1}.</span>
+        {mv(i)}
+        {mv(i + 1)}
+      </div>,
+    );
+  }
+
+  const info = (
+    <div className="card col" style={{ gap: 6, padding: 12, flex: "none" }}>
+      <b>{over ? resultText : myTurn ? t("Your move") : t("Waiting for {name}", { name: pl(opp).name })}</b>
+      <span className="small muted">
+        {t("On Lichess")} · {g.rated ? t("Rated") : t("Casual")} ·{" "}
+        <a href={`${LICHESS}/${props.id}`} target="_blank" rel="noreferrer">
+          {t("Open on lichess.org")}
+        </a>
+      </span>
+    </div>
+  );
+
+  const panel = (
+    <>
+      {!mobile && info}
+      <div className="moves-box">
+        <div className="moves" dir="ltr">
+          {rows.length ? rows : <div className="faint" style={{ padding: 14 }}>{myTurn ? t("Your move.") : t("Waiting for your opponent...")}</div>}
+        </div>
+      </div>
       {chat.length > 0 && (
-        <div className="card col lichess-chat small" style={{ gap: 4 }} dir="ltr">
+        <div className="card col lichess-chat small" style={{ gap: 4, flex: "none" }} dir="ltr">
           {chat.map((c, i) => (
             <span key={i}>
               <b>{c.user}</b>: {c.text}
@@ -436,7 +487,7 @@ function LichessGame(props: { id: string; onLeave: () => void }) {
       {!over && (
         <form
           className="row"
-          style={{ gap: 6 }}
+          style={{ gap: 6, flex: "none" }}
           onSubmit={(e) => {
             e.preventDefault();
             const f = e.currentTarget.elements.namedItem("msg") as HTMLInputElement;
@@ -450,7 +501,10 @@ function LichessGame(props: { id: string; onLeave: () => void }) {
           </button>
         </form>
       )}
-    </div>
+      {!mobile && moveNav}
+      {!mobile && buttons}
+      {mobile && info}
+    </>
   );
 
   return (
@@ -459,14 +513,15 @@ function LichessGame(props: { id: string; onLeave: () => void }) {
       bottom={bar(mine)}
       board={
         <Board
-          fen={pos.fen}
+          fen={atLive ? pos.fen : pos.fens[shownIdx]}
           orientation={orientation}
-          movable={over ? null : orientation}
-          premove
+          movable={over || !atLive ? null : orientation}
+          premove={atLive}
           resetKey={resetKey}
-          lastMove={pos.last}
+          lastMove={atLive ? pos.last : shownIdx > 0 ? pos.lasts[shownIdx - 1] : null}
           onMove={(from, to, promo) => {
             const u = from + to + (promo ?? "");
+            setViewIdx(null);
             setG((old) => (old ? { ...old, moves: (old.moves ? old.moves + " " : "") + u } : old));
             gameApi.move(props.id, u).catch((e: Error) => {
               // refused: take the move back off the board (the stream's next state is the truth anyway)
@@ -478,6 +533,63 @@ function LichessGame(props: { id: string; onLeave: () => void }) {
         />
       }
       panel={panel}
+      underBoard={
+        mobile ? (
+          <div className="game-buttons col">
+            {moveNav}
+            {buttons}
+          </div>
+        ) : undefined
+      }
+      focusSide={
+        !over ? (
+          <>
+            {oppDraw ? (
+              <button className="btn primary" onClick={() => act(gameApi.draw(props.id, true))}>
+                {t("Accept draw")}
+              </button>
+            ) : (
+              <button className="btn" disabled={plies < 2} onClick={() => act(gameApi.draw(props.id, true))}>
+                {t("½ Draw")}
+              </button>
+            )}
+            <button className="btn danger" onClick={() => (plies < 2 ? void act(gameApi.abort(props.id)) : setConfirm("resign"))}>
+              {plies < 2 ? t("Abort") : t("Resign")}
+            </button>
+          </>
+        ) : undefined
+      }
+      moveBar={
+        <MoveBar
+          onPrev={() => show(shownIdx - 1)}
+          onNext={() => show(shownIdx + 1)}
+          onLast={() => setViewIdx(null)}
+          label={over ? resultText : shownIdx > 0 ? `${Math.ceil(shownIdx / 2)}${shownIdx % 2 ? "." : "..."} ${pos.san[shownIdx - 1]}` : t("Start")}
+        />
+      }
+      overlay={
+        confirm && !over ? (
+          <Modal onClose={() => setConfirm(null)} width={320}>
+            <div className="col" style={{ gap: 14, textAlign: "center" }}>
+              <h2>{t("Resign this game?")}</h2>
+              <div className="row">
+                <button className="btn grow" onClick={() => setConfirm(null)}>
+                  {t("Cancel")}
+                </button>
+                <button
+                  className="btn grow primary"
+                  onClick={() => {
+                    setConfirm(null);
+                    void act(gameApi.resign(props.id));
+                  }}
+                >
+                  {t("Resign")}
+                </button>
+              </div>
+            </div>
+          </Modal>
+        ) : undefined
+      }
     />
   );
 }

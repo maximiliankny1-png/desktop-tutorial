@@ -2,7 +2,7 @@
 // English only, as the v1.8 prompt allows). Run after editing: node scripts/legal-pages.mjs
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const UPDATED = "12 December 2026";
+const UPDATED = "13 December 2026";
 const PROVIDER = {
   name: "Maximilian Kny",
   address: ["ul. San Stefano 22A", "1504 Sofia", "Bulgaria"],
@@ -123,6 +123,7 @@ const terms = page(
   "Terms of use",
   `<h1><span>Terms of use</span></h1>
 <p class="muted">Last updated ${UPDATED}.</p>
+<p><a href="/plus">Chess 67 Plus: what it includes and what it costs</a></p>
 <p>Chess 67 is a free chess app run by ${PROVIDER.name} (see the <a href="/legal/">legal notice</a>). By creating an account you agree to these terms.</p>
 
 <h2>Who can have an account</h2>
@@ -131,12 +132,12 @@ const terms = page(
 <h2 id="plus">Chess 67 Plus (paid subscription)</h2>
 <p>Chess 67 stays free to use. <b>Chess 67 Plus</b> is an optional subscription that adds unlimited puzzles and Game Reviews, Coach Ellis's full explanations, puzzles from your own mistakes, lesson key points and exams, openings training on every line, stats and progress charts, and no ads. Lesson videos, their practice puzzles, Sev, friends and online play, the openings explorer and the daily puzzle stay free.</p>
 <ul>
-<li><b>Price:</b> USD 2.99 a month or USD 19.99 a year (or the equivalent shown in your currency), including VAT where it applies. The price is shown before you pay.</li>
+<li><b>Price:</b> €2.99 a month or €19.99 a year (or the equivalent shown in your currency), including VAT where it applies. The price is shown before you pay.</li>
 <li><b>Who sells it:</b> on the website and in the desktop apps, our reseller <b>Paddle</b> (Paddle.com Market Ltd) is the merchant of record and Paddle's <a href="https://www.paddle.com/legal/checkout-buyer-terms" rel="noreferrer">buyer terms</a> also apply; in the Android app, Plus is bought through <b>Google Play</b> under Google Play's terms.</li>
 <li><b>Renewal:</b> Plus renews automatically at the end of each month or year at the then-current price until you cancel. We'll tell you in advance before any price change applies to you.</li>
 <li><b>Cancelling:</b> at any time, in the app (Plus &gt; Manage subscription) or in Google Play. You keep Plus until the end of the period you've paid for; there's no refund for the rest of a started period, except where the law gives you one.</li>
 <li><b>Your 14-day right of withdrawal (EU/UK):</b> as a consumer you may withdraw from the purchase within 14 days without giving a reason. Because Plus is digital content that starts straight away, at checkout we ask you to agree that it starts immediately and to confirm that you then lose this right; if you don't, Plus can't start before the 14 days are over. To withdraw, contact Paddle (via the receipt email) or Google Play, or write to us.</li>
-<li><b>Refunds and chargebacks:</b> if a payment is refunded or charged back, Plus ends at once.</li>
+<li id="refunds"><b>Refunds and chargebacks:</b> for purchases made outside Google Play, <b>Paddle</b>, as merchant of record, handles refunds: ask through the link in your Paddle receipt or at <a href="https://paddle.net" rel="noreferrer">paddle.net</a>, or write to us and we'll help. Google Play purchases are refunded through Google Play. An approved refund goes back to the way you paid. If a payment is refunded or charged back, Plus ends at once.</li>
 <li><b>Codes:</b> promo codes give Plus for the stated time (or for good). They can't be exchanged for money and can be used once per account.</li>
 <li><b>Plus belongs to your Chess 67 account</b> and works on every device where you sign in. You need a free account to buy it.</li>
 </ul>
