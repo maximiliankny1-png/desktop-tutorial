@@ -285,9 +285,9 @@ scene("fog", "deck", "The fog", ("01:50", "02:24"), "ominous", [
 scene("dawn", "deck", "First light", ("05:48", "05:58"), "ominous", [
     L("N", "At first light, the captain comes running across the deck.", "tense", cam="at -300 560 .8", act="C:run -740"),
     L("C", "Mitts. Theo. Up. Now. Both of you.", "tense", cam="talk C", act="M:stand +.4; M:walk -1460 +1.0"),
-    L("N", "The cargo hatch is open.", "ominous", cam="at 1570 560 .9"),
+    L("N", "The cargo hatch is open.", "ominous", cam="at 1570 560 .9", act="C:walk 2350 +.2; T:walk 1980 +.5; M:walk 1640 +1.0; B:run 1300 +1.6"),
     L("N", "The big steel lid is standing straight up. The padlock is lying on the deck, snapped clean in half.", "ominous", cam="insert padlock"),
-    L("N", "Mitts walks to the edge, and looks down into the hold.", "tense", cam="at 1100 560 .8", act="C:walk 2350 +.2; T:walk 1980 +.5; M:walk 1640 +1.0; B:run 1300 +1.6"),
+    L("N", "Mitts walks to the edge, and looks down into the hold.", "tense", cam="at 1500 560 .9"),
     L("N", "It's empty. Forty chains, lying in the dark. Every one of them open.", "ominous", cam="insert holdempty"),
     L("C", "Tomas.", "weak", cam="talk C"),
     L("N", "From the hatch to the railing, there are wet footprints on the deck. Bare feet. Dozens of them. All going one way.", "ominous", cam="at 1200 640 1.0"),

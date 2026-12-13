@@ -1,9 +1,9 @@
 [
- {"start": "The captain stays back. Mitts walks up", "end": "Nobody answers them. Not ever.", "title": "OPEN THE DOOR", "head": ["THEY KNOW", "HIS NAME!"], "t": 138.5, "cx": 0.5, "br": 1, "cy": 0.5, "z": 1.0},
+ {"start": "The captain stays back. Mitts walks up", "end": "Nobody answers them. Not ever.", "title": "OPEN THE DOOR", "head": ["THEY KNOW", "HIS NAME!"], "t": 141, "cx": 0.56, "br": 1, "cy": 0.5, "z": 1.15},
  {"start": "There's a whole town here, half underwater", "end": "the knocking fades under the noise", "title": "THE DROWNED TOWN", "head": ["THEY'RE ALL", "WATCHING"], "t": 482, "cx": 0.5, "br": 1, "cy": 0.5, "z": 1.0},
  {"start": "A sailor lays a long plank", "end": "They heard.", "title": "THEY HEARD US", "head": ["THEY", "HEARD US"], "t": 612, "cx": 0.5, "br": 1, "cy": 0.5, "z": 1.0},
  {"start": "Mitts takes the bottle of cooking oil", "end": "the Pale come running", "title": "COME HOME, THEO", "head": ["COME HOME,", "THEO…"], "t": 676, "cx": 0.5, "br": 1, "cy": 0.5, "z": 1.0},
- {"start": "Mrs. Okafor leans on the horn", "end": "Not one of them jumps.", "title": "RUN!", "head": ["RUN FOR", "THE SHIP!"], "t": 759, "cx": 0.5, "br": 1, "cy": 0.5, "z": 1.0},
+ {"start": "Mrs. Okafor leans on the horn", "end": "Not one of them jumps.", "title": "RUN!", "head": ["RUN FOR", "THE SHIP!"], "t": 760, "cx": 0.8, "br": 1, "cy": 0.5, "z": 1.15},
  {"start": "At two in the morning, something wakes him", "end": "I think they're ready now.", "title": "THEY'RE COUNTING US", "head": ["THEY'RE", "COUNTING US"], "t": 927, "cx": 0.5, "br": 1, "cy": 0.5, "z": 1.0},
- {"start": "At first light, the captain comes running", "end": "Biscuit growls. Low, and long.", "title": "SEE YOU IN HAVEN", "head": ["THE HOLD", "IS EMPTY"], "t": 1018.5, "cx": 0.5, "br": 1, "cy": 0.5, "z": 1.0}
+ {"start": "At first light, the captain comes running", "end": "Biscuit growls. Low, and long.", "title": "SEE YOU IN HAVEN", "head": ["THE HOLD", "IS EMPTY"], "t": 1015.5, "cx": 0.6, "br": 1, "cy": 0.5, "z": 1.0}
 ]
