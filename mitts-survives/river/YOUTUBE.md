@@ -1,33 +1,27 @@
-# Mitts Survives: Harbor Station (20:30, 1920x1080, 60 fps)
+# Mitts Survives: The River (1920x1080, 60 fps)
 
-**Thumbnail:** `thumbs/youtube_thumbnail.jpg` (2560x1440, poster style, v2 7 Dec): "WHO'S IN THE HOLD?", the steel hatch open on the deck with red light and two pale arms reaching out, SOS Morse on the lid, a red arrow, Mitts worried + Biscuit growling, Captain Varga shushing in the bridge window. Rebuild: `node tools/posters.js thumbs harbor_yt2`.
+**Thumbnail:** `thumbs/youtube_thumbnail.jpg` (poster style): "DON'T ANSWER THEM!", Greyford lock at dusk, the whole town of Pale pouring down the hill and along the wall, Theo walking towards them with blank eyes, Mitts grabbing his arm, Biscuit growling. Rebuild: `node tools/posters.js thumbs river_yt`.
 
-**Title:** 400 Zombies Were Waiting at the Dock... | Mitts Survives: Harbor Station
+**Title:** The Whole Town Was Calling His Name... | Mitts Survives: The River
 
 **Description**
-The radio said "Welcome, Mitts". He never told it his name.
+Forty pale sailors chained in the hold. And one of them knows Mitts's name.
 
-Now four hundred Pale stand on the dock of Harbor Station, and the only way out is a boat at the end of a half-kilometre breakwater. From an old coastguard hut on the hill, Mitts reads a Morse message blinking from the ships: DON'T COME TO THE DOCK. BOAT. END OF BREAKWATER. FIRST LIGHT. NO RADIO.
+Captain Varga has one rule on the Cormorant: nobody answers them. Not ever. But the ship has to go 100 km up a river full of the Pale, past a drowned town where they stand waist-deep in the water, watching the hold, swaying in time with the knocking. And at Greyford, the gates of the lock have to be opened by hand. A rusty iron wheel, one bottle of cooking oil, and a screech that wakes the whole town.
 
-A silent walk through the fishing town of Saltmarsh. A bottle rolling towards a drain. A loudspeaker, a stolen radio and Theo's craziest plan yet. Mrs. Okafor on Mitts's back, waves breaking over the stones, and a captain with one rule: two minutes at the ladder, then we go.
+Then the voices start calling Theo home.
 
-They made it to the ship. So who is knocking from inside the hold?
+A run along the lock wall, a rope ladder, a pale hand on Theo's jacket, Mrs. Okafor on the ship's horn, and a night of fog where Theo finally learns what the knocking means.
+
+They're not asking for help. They're counting us.
 
 New Mitts Survives every week. Subscribe: @mitts_survives
 
 CHAPTERS
-0:00 They know his name
-1:01 The lookout
-6:00 Saltmarsh
-8:33 Harbor Station
-11:21 The dock
-13:21 The breakwater
-16:47 The Cormorant
-19:16 The hold
-20:19 To be continued
+(filled in from the final timeline)
 
 **Hashtags (first three show above the title):** #MittsSurvives #AnimatedStory #ZombieApocalypse #SurvivalStory #Animation #PostApocalyptic #StickmanAnimation
 
-**Tags:** mitts survives, harbor station, animated survival story, zombie apocalypse animation, post apocalyptic animation, stickman survival, survival story, mitts and biscuit, the pale, morse code, sos signal, zombie boat escape, animated story, stick figure animation, survival series, road to the sea
+**Tags:** mitts survives, the river, animated survival story, zombie apocalypse animation, post apocalyptic animation, stickman survival, survival story, mitts and biscuit, the pale, river lock, zombie ship, haunted ship hold, animated story, stick figure animation, survival series, harbor station
 
-**Voices (Chatterbox):** narrator, Mitts, Theo, Mrs. Okafor, the Pale whisper "X" (as before), Theo through the fish-market loudspeaker "Q" (PA filter in `sound.py`) and Captain Ines Varga (new, `voices/captain_ref.wav`).
+**Voices (Chatterbox):** narrator, Mitts, Theo, Mrs. Okafor, Captain Varga, the Pale whisper "X" (all as in Harbor Station).
