@@ -1,3 +1,16 @@
+# Session handoff: v1.9.2 (13 Dec 2026, builder on the PC)
+
+Did `v192/PROMPT.md`. **Released:** tag `chess67-v1.9.2` (exe, dmg, AppImage, deb, signed APK versionCode 25), website deployed, installed on the PC. No database migration and no edge-function change.
+
+- **Lichess:** fullscreen in Lichess games (same layout as online games); Game Review > Import > From Lichess (30 recent games, Chess960 too).
+- **Plus page:** https://chess-67.pages.dev/plus (euro prices, renewal, Terms / Privacy / Refunds / Legal notice, "Coming soon"). Terms name Paddle as merchant of record and say it handles refunds.
+
+## Not passed / still open
+1. **Paddle sandbox test stopped at checkout:** Paddle answers `transaction_default_checkout_url_not_set`. In sandbox-vendors.paddle.com > Checkout > Checkout settings, set **Default payment link** to `https://chess-67.pages.dev/` (the live account needs the same). Then: `VITE_PLUS_TEST=1 npx vite build --mode development --outDir dist-e2e` and `PLAN=monthly node scripts/test-v192-paddle.mjs`, then `PLAN=yearly`. Webhook, Plus and portal cancel are **not tested**; the script's steps after the price screen have never run, so selectors may need fixing.
+2. **Real Lichess import not confirmed:** from this PC the export (`/api/games/user/{name}`) answered 404 for every user, in the live-site test too, so the app shows "Something went wrong". List, 960 opening and error messages pass against mocked Lichess data. Try it in a normal browser (More > Review > Import > From Lichess); if it fails there too, look at what Lichess now requires for that endpoint.
+
+---
+
 # Session handoff: v1.9.1 (13 Dec 2026, builder on the PC)
 
 Did `v191/PROMPT.md` (details: CHECKLIST.md 2026-12-13 v1.9.1, `chess67/CLAUDE.md` v1.9.1 line). Online ratings are now FIDE Elo; games keep running when you open other tabs (bar with clocks at the top); custom clocks, Chess960 and custom positions everywhere; no takebacks in rated games; Game Review: "Fix your N mistakes" card, rarer Brilliant, deeper search, checked Coach Ellis notes; courses start at the beginning of a course; Android pays through Paddle and checks the website for updates.
