@@ -19,6 +19,7 @@ Google Play Billing is not needed any more (no Play Store); its code stays for l
 - A Paddle sandbox account and a signed end-to-end webhook: needs an account (signing up in your name), skipped as the prompt says.
 - Real Lichess game (no Lichess test account); the 960/custom challenge parameters follow the official API.
 - Coach Ellis's lines stay English (all coach speech is English by design); the 41 new UI strings are in all 40 languages.
+- **RELEASE (pending):** code is on `main`, dev Supabase has the migration + functions and passes every test, the signed APK 1.9.1 (versionCode 24) is built in `C:\Chess 67\release\`. Production steps need approval first (the agent was not allowed to change the production database on its own): `supabase db push --remote --yes` (prod link), `supabase functions deploy --use-api --yes`, then `npm run deploy`, tag `chess67-v1.9.1` (CI builds exe/dmg/AppImage/deb), `gh release upload chess67-v1.9.1 release/Chess67.apk`, install on the PC, and `TARGET=prod` live game test. Don't deploy the website before the prod migration (Chess960/custom challenges and Elo need it; standard play works either way).
 - The prompt's formula reads `E = 1 / (1 + 10^(-(opponent - you)/400))`, which would give the stronger player the lower expectation; the code uses FIDE's actual formula `1 / (1 + 10^((opponent - you)/400))` (tests against FIDE's table).
 
 ---
