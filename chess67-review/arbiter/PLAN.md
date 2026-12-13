@@ -1,6 +1,6 @@
 # Chess67 Arbiter: plan
 
-Status: **plan only, nothing built yet.** Written 12 Dec 2026 from `HANDOFF.md` and Part G of `chess67-review/v190/PROMPT.md`.
+Status: **built 13 Dec 2026** in `C:\Chess67 Arbiter\` (private, outside this repo), against v1.9. Written 12 Dec from `HANDOFF.md` and Part G. Changes from the plan below: codes are created through `promo_create` (no dashes, because the server hash keeps them); gifts are `promo` rows with `external_id` `grant:<uuid>`; `dev` rows are editable like promo rows. See `NEEDS.md` for what v1.9 already covers.
 
 v1.9 is not in `chess67/supabase/migrations/` yet (the newest is v1.8.3), so Arbiter is built against the Part G names below. Every table and column name lives in one file (`schema.mjs`), so connecting to the real v1.9 schema is a one-file change. What the Chess 67 builder has to add or confirm is in `NEEDS.md`.
 

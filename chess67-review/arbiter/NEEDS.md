@@ -1,26 +1,21 @@
 # What the Chess 67 builder needs to add (for Chess67 Arbiter)
 
-Chess67 Arbiter is a local admin app on the developer's PC (see `PLAN.md`). It doesn't change `chess67/` or add migrations itself. These are the things v1.9 (or a v1.9.x migration) needs so Arbiter can work. If v1.9 already does an item, tick it and note the real name.
+Chess67 Arbiter is a local admin app on the developer's PC (see `PLAN.md`). It doesn't change `chess67/` or add migrations.
 
-## Must have
+**Updated 13 Dec 2026, after v1.9 (`20261212120000_v190_plus.sql`):** Arbiter works with v1.9 as it is. Nothing below blocks it.
 
-1. **One hash rule for codes.** `redeem_promo(code)` normalises the code as uppercase with everything but `A-Z 0-9` removed, then compares `encode(digest(<normalised>, 'sha256'), 'hex')` with `promo_codes.code_hash` (`pgcrypto`). Arbiter stores codes the same way.
-   - Test vector: `k7pm-qx4r-9twa` → normalised `K7PMQX4R9TWA` → sha256 hex of that string. Both sides must agree.
-2. **`promo_codes` columns** (Part G plus what Arbiter needs): `id`, `code_hash` (unique), `code_hint` (first 4 characters, so a list can tell codes apart), `plus_days` (int, null = forever), `max_uses`, `expires_at` (null = never), `note`, `disabled` (bool, default false), `created_at`. `redeem_promo` must refuse disabled codes.
-3. **`promo_redemptions`:** `id`, `code_id`, `user_id`, `redeemed_at`, and `subscription_id` (the Plus entry it created), so revoking from a code's detail view hits the right entry.
-4. **`subscriptions`:**
-   - `source` allows `'grant'` as well as `promo`, `paddle` and `play` (Arbiter gives Plus without a code).
-   - It has a `note` column (for "developer", "friend").
-   - An end date column (`current_period_end`, null = forever) and a `status` that includes `active`, `expired` and `revoked`.
-   - Several rows per user are allowed: a user has Plus if **any** row is active and its end is null or in the future. If v1.9 keeps one row per user instead, say so here, and Arbiter will update that row instead of adding one.
-5. **Plus ends on time without Arbiter:**
-   - The Plus check in `get_profile` and the client uses the end date (`status = 'active' and (end is null or end > now())`), not only `status`. Then Plus stops at the right second even before any job runs.
-   - A scheduled job (`pg_cron`, hourly) sets `status = 'expired'` on active rows whose end has passed. Only `promo` and `grant` rows; Paddle and Play keep being set by their webhooks.
-6. **Grants for the service role:** if v1.8.3's grants migration revoked default privileges, give `service_role` `select, insert, update` on `promo_codes`, `promo_redemptions` and `subscriptions`, and `select` on `profiles`. Still **no** grants for `anon` and `authenticated` on the promo tables.
-7. **Revoke reaches the app:** after Arbiter sets a row to `revoked`, the app must lose Plus on its next profile refresh (app start, foreground, or a Plus-gated action). Please confirm how soon that is.
+## Already done by v1.9 (checked)
 
-## Nice to have
+- Codes hashed as `sha256(upper(btrim(code)))` (`private.promo_hash`). Arbiter creates codes through `promo_create`, so the hash always matches. It also re-checks the stored hash after each create.
+- `promo_codes.disabled`, and `redeem_promo` refuses disabled codes.
+- Each redemption's Plus entry can be found: `subscriptions.external_id = '<code_id>:<user_id>'`.
+- Plus ends on time without Arbiter: `has_plus` / `my_plus` / `get_profile` check `current_period_end` live, and `c67-plus-flags` (pg_cron, hourly) refreshes `profiles.is_plus`.
+- `service_role` has the grants Arbiter needs on `promo_codes`, `promo_redemptions` and `subscriptions`. The promo tables and `promo_*` functions are closed to `anon` and `authenticated`.
+- Revoke reaches the app: Arbiter sets `status = 'ended'` and `current_period_end = now()`, the trigger clears `is_plus`, and `my_plus()` is false at once.
 
-8. Indexes: `promo_redemptions(code_id)`, `promo_redemptions(user_id)`, `subscriptions(user_id)`.
-9. Use the new Supabase **secret key** (`sb_secret_...`) for Arbiter, separate from any key edge functions use, so it can be rotated on its own.
-10. A one-line note in `SESSION_HANDOFF` that promo codes are managed with Chess67 Arbiter, which lives on the developer's PC outside the repo.
+## Nice to have (small, later)
+
+1. **Dashes in codes:** `promo_hash` keeps inner dashes and spaces. Codes made by `scripts/promo.mjs` (`XXXXX-XXXXX`) must be typed with the dash, or they're "invalid". Arbiter's codes have no dashes, so they're not affected. Fix: `upper(regexp_replace(p_code, '[\s-]', '', 'g'))` in `promo_hash`, then re-hash existing codes or make `promo.mjs` drop the dash.
+2. **A `grant` source:** Plus given without a code is stored as `source = 'promo'`, `external_id = 'grant:<uuid>'`, because the `source` check only allows paddle/play/promo/dev. Adding `'grant'` to the check would make it clearer in SQL. Arbiter can switch over in one line (`db.mjs`).
+3. **A `note` column on `subscriptions`:** a gift's note ("friend", "developer") is kept only in Arbiter's local log for now.
+4. **Expired rows stay `active`:** the hourly job updates `is_plus` but leaves `status = 'active'` on promo rows past their end. It's harmless (every check uses the end date), and Arbiter's Expired tab can switch them to `ended`. If you'd rather the server tidy them, add `update subscriptions set status = 'ended' where source in ('promo','dev') and status = 'active' and current_period_end < now()` to `refresh_plus_flags`.
