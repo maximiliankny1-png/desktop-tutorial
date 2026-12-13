@@ -1,6 +1,6 @@
 # Sound credits
 
-Real recordings (no synthesis): wooden chess pieces, a marble coaster, plastic board-game pieces and UI clicks. Single hits were cut, trimmed and lightly EQ'd for
+Sets 1-9 are real recordings (no synthesis): wooden chess pieces, a marble coaster, plastic board-game pieces and UI clicks. Single hits were cut, trimmed and lightly EQ'd for
 Chess 67 (`design/sounds/make_sounds.py`, `design/sounds/options/make_options.py`, v1.4 sets: `design/sounds/options/make_v14.py`, levelled to the same loudness). Every source is public
 domain (CC0 1.0) and credited here anyway.
 
@@ -19,7 +19,17 @@ Each set has `move1-3`, `capture`, `check` and `castle`.
 | `8_soft_plastic/` | dull, soft plastic tap | [Board game taps and clatter](https://freesound.org/people/taure/sounds/569788/) | taure | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `9_minimal_click/` | quiet minimal UI tick | [Minimal UI pack: pops, clicks, ticks](https://freesound.org/people/DesignDean/sounds/538236/) | DesignDean | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
-## Shared by every set
+## Synthesized sets (v1.9.3)
+Made by Chess 67 from scratch (no recordings) with `design/sounds/options/make_v193.py`; ours. Each also has its own `end.mp3`.
+
+| Folder | Character |
+|---|---|
+| `10_glass/` | a clear glass tap |
+| `11_woodblock/` | hollow and snappy |
+| `12_hand_drum/` | low, soft drum taps |
+| `13_droplet/` | small water drops |
+
+## Shared by sets 1-9 (and `start.mp3` by every set)
 | File | Source | Author | Licence |
 |---|---|---|---|
 | `start.mp3` | [Chess_foley](https://freesound.org/people/Amatsuuu/sounds/629181/) | Amatsuuu | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |

@@ -1059,14 +1059,14 @@ export default function Settings(props: { section?: string }) {
               <br />
               {t("Puzzles & opening names: lichess.org open database (CC0).")}
               <br />
-              {t("Pieces (via lichess.org, unmodified):")}{" "}
-              {PIECE_SETS.filter((p) => p.id !== "chess67")
+              {t("Pieces (via lichess.org):")}{" "}
+              {PIECE_SETS.filter((p) => p.credit !== "original Chess 67 design")
                 .map((p) => `${p.name} (${p.credit})`)
                 .join("; ")}
-              . {t("Chess 67 original set. Board: chessground (GPLv3).")}
+              . {t("Chess 67, Walnut, Slate and Punch are our own sets. Board: chessground (GPLv3).")}
               <br />
               {t(
-                "Sounds: recordings from Freesound by Amatsuuu, JJTaynos, MattyCauldron, taure, IENBA, loganzsound and DesignDean (all CC0).",
+                "Sounds: recordings from Freesound by Amatsuuu, JJTaynos, MattyCauldron, taure, IENBA, loganzsound and DesignDean (all CC0); Glass, Woodblock, Hand drum and Droplet are synthesized by Chess 67.",
               )}
               <br />
               {t(

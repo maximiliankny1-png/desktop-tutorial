@@ -89,7 +89,7 @@ function Lobby(props: { fen?: string }) {
           <div className="card col" style={{ gap: 12 }}>
             <span>{t("Connect your Lichess account to play Lichess's big pool of players from Chess 67, on our board.")}</span>
             <span className="small muted">{t("Your Lichess login stays on this device. Chess 67 never sees your password and never stores the connection on its server.")}</span>
-            <button className="btn primary" style={{ alignSelf: "flex-start" }} onClick={() => void connect()} data-testid="lichess-connect" disabled={s.token != null && !s.checked}>
+            <button className="btn primary" style={{ alignSelf: "flex-start" }} onClick={() => void connect("lichess")} data-testid="lichess-connect" disabled={s.token != null && !s.checked}>
               {t("Connect Lichess")}
             </button>
             {errText(err) && <span className="small bad-ink">{errText(err)}</span>}

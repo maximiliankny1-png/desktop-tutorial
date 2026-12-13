@@ -35,6 +35,14 @@ const style = document.createElement("style");
 style.textContent = css.join("\n");
 document.head.appendChild(style);
 
+/** back from Lichess's sign-in: to Import if the connect button there started it, else Play > Lichess */
+function backFromLichess() {
+  const back = sessionStorage.getItem("c67-lichess-open");
+  sessionStorage.removeItem("c67-lichess-open");
+  if (back === "import") navigate("import", { tab: "lichess" });
+  else navigate("lichess");
+}
+
 // External links (e.g. "Open on YouTube") open in the system browser on desktop.
 document.addEventListener("click", (e) => {
   const a = (e.target as HTMLElement).closest?.("a[target=_blank]") as HTMLAnchorElement | null;
@@ -142,7 +150,7 @@ if (ONLINE) {
   // v1.9.0 Plus: server flags + the player's Plus state; a desktop app's checkout link opens Paddle here
   void import("./lib/plus.ts").then((m) => m.initPlus());
   // v1.9.0 Play on Lichess: the stored connection, or Lichess's answer after "Connect Lichess"
-  void import("./lib/lichess.ts").then((m) => m.initLichess().then(() => { if (m.lichessState().token && location.search === "" && sessionStorage.getItem("c67-lichess-open")) { sessionStorage.removeItem("c67-lichess-open"); navigate("lichess"); } }));
+  void import("./lib/lichess.ts").then((m) => m.initLichess().then(() => { if (m.lichessState().token && location.search === "" && sessionStorage.getItem("c67-lichess-open")) { backFromLichess(); } }));
   if (location.search.includes("plus-checkout=1")) void import("./lib/payments.ts").then((m) => m.handleCheckoutLink(location.href));
   if (location.search.includes("plus-done=1")) {
     history.replaceState(null, "", "/");
@@ -152,7 +160,7 @@ if (ONLINE) {
     void import("@capacitor/app").then(({ App: CapApp }) => {
       void CapApp.addListener("appUrlOpen", ({ url }) => {
         if (url.includes("/auth/callback/lichess")) {
-          void import("./lib/lichess.ts").then((m) => m.handleLichessRedirect(url)).then(() => navigate("lichess"));
+          void import("./lib/lichess.ts").then((m) => m.handleLichessRedirect(url)).then(backFromLichess);
           return;
         }
         void initAccount().then(() => openLink(url, true));

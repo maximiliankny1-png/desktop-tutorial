@@ -19,11 +19,16 @@ export const SOUND_SETS = [
   { id: "7_marble", name: tx("Marble"), desc: tx("Hard, bright stone") },
   { id: "8_soft_plastic", name: tx("Soft plastic"), desc: tx("Dull club-set plastic") },
   { id: "9_minimal_click", name: tx("Minimal click"), desc: tx("A quiet UI tick") },
+  // v1.9.3: synthesized (design/sounds/options/make_v193.py), each with its own game-end sound
+  { id: "10_glass", name: tx("Glass"), desc: tx("A clear glass tap"), ownEnd: true },
+  { id: "11_woodblock", name: tx("Woodblock"), desc: tx("Hollow and snappy"), ownEnd: true },
+  { id: "12_hand_drum", name: tx("Hand drum"), desc: tx("Low, soft drum taps"), ownEnd: true },
+  { id: "13_droplet", name: tx("Droplet"), desc: tx("Small water drops"), ownEnd: true },
 ] as const;
 export const DEFAULT_SOUND_SET = "4_soft_felt"; // v1.8.4 default
 
 const SET_FILES = ["move1", "move2", "move3", "capture", "check", "castle"] as const;
-type SetSample = (typeof SET_FILES)[number];
+type SetSample = (typeof SET_FILES)[number] | "end";
 /** shared by every set, with a small level trim in dB */
 const SHARED = { start: 0, end: -1.5 } as const;
 type SharedSample = keyof typeof SHARED;
@@ -45,8 +50,9 @@ function loadSet(c: AudioContext, id: string): Promise<void> {
   let p = setLoads.get(id);
   if (!p) {
     const bufs = (setBuffers[id] ??= {});
+    const files: SetSample[] = [...SET_FILES, ...(SOUND_SETS.some((s) => s.id === id && "ownEnd" in s) ? (["end"] as const) : [])];
     p = Promise.all(
-      SET_FILES.map((n) =>
+      files.map((n) =>
         loadFile(c, `/sounds/${id}/${n}.mp3`)
           .then((b) => {
             bufs[n] = b;
@@ -79,14 +85,15 @@ function loadSamples(c: AudioContext) {
 
 /** play a recorded sample; returns false if it isn't loaded yet */
 function sample(c: AudioContext, name: Sample, t: number, gainDb = 0, rate = 1, setId = currentSet()): boolean {
-  const shared = name === "start" || name === "end";
-  const buf = shared ? sharedBuffers[name] : setBuffers[setId]?.[name];
+  const own = name === "end" ? setBuffers[setId]?.end : undefined;
+  const shared = !own && (name === "start" || name === "end");
+  const buf = own ?? (shared ? sharedBuffers[name as SharedSample] : setBuffers[setId]?.[name as SetSample]);
   if (!buf) return false;
   const src = c.createBufferSource();
   src.buffer = buf;
   src.playbackRate.value = rate;
   const g = c.createGain();
-  g.gain.value = 10 ** (((shared ? SHARED[name] : 0) + gainDb) / 20);
+  g.gain.value = 10 ** (((shared ? SHARED[name as SharedSample] : 0) + gainDb) / 20);
   src.connect(g).connect(master!);
   src.start(t);
   return true;

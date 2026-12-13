@@ -128,6 +128,15 @@ export const PIECE_SETS = [
   { id: "rhosgfx", name: "RhosGFX", credit: "RhosGFX, CC0 1.0" },
   { id: "pixel", name: "Pixel", credit: "therealqtpi, AGPLv3+" },
   { id: "shapes", name: "Shapes", credit: "flugsio, CC BY-SA 4.0" },
+  // v1.9.3: more free lichess sets + three of our own (design/pieces/make_v193.mjs)
+  { id: "firi", name: "Firi", credit: "James Faure, CC BY 4.0" },
+  { id: "kiwen-suwi", name: "Kiwen-suwi", credit: "neverRare, CC BY 4.0" },
+  { id: "letter", name: "Letter", credit: "usolando, AGPLv3+" },
+  { id: "mono", name: "Mono", credit: "Thibault Duplessis and Colin M.L. Burnett, GPLv2+, recoloured" },
+  { id: "shahi-ivory-brown", name: "Shahi", credit: "Tamer Karatekin, DeepSeaChess, Sahi Font License" },
+  { id: "walnut", name: "Walnut", credit: "original Chess 67 design" },
+  { id: "slate", name: "Slate", credit: "original Chess 67 design" },
+  { id: "punch", name: "Punch", credit: "original Chess 67 design" },
   { id: "chess67", name: "Chess 67", credit: "original Chess 67 design" },
 ];
 

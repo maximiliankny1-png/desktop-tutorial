@@ -70,10 +70,15 @@ export function sectionOf(page: Page): Section {
   if (page === "plus") return "more";
   return page as Section;
 }
+export const rememberReview = (id: string) => void (sessionReview = id);
 export const isReviewOpen = (n: NavState) => n.page === "analysis" && !!(n.params?.gameId || n.params?.pgn || n.params?.review);
-/** Review opens the last game you played or imported, else My games */
+/** v1.9.3: nothing from an earlier run is restored. Game review opens what was opened or played since the app (or
+ * page) started, kept in memory only; else My games, where saved games can be reviewed again. */
+const startedAt = Date.now();
+let sessionReview: string | null = null;
 export function openReview() {
-  const g = gamesStore.get().games[0];
+  const games = gamesStore.get().games;
+  const g = games.find((x) => x.id === sessionReview) ?? (games[0] && Date.parse(games[0].date) >= startedAt ? games[0] : undefined);
   if (g) navigate("analysis", { gameId: g.id });
   else navigate("library");
 }
@@ -388,7 +393,7 @@ export default function App() {
       content = <Achievements />;
       break;
     case "import":
-      content = <Import />;
+      content = <Import source={nav.params?.tab} />;
       break;
     case "library":
       content = <Library />;

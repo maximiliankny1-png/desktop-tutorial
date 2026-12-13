@@ -1,3 +1,9 @@
+# Session handoff: v1.9.3 (14 Dec 2026, builder on the PC)
+
+Did `v193/PROMPT.md`: Lichess import with the player's token (not connected: connect button), Game Review starts empty after a restart, 8 new piece sets (Firi, Kiwen-suwi, Letter, Mono, Shahi + our Walnut, Slate, Punch), 4 new sound sets. No database or edge-function change. `scripts/test-v193.mjs` and `npm test` pass. Paddle is still left for the user.
+
+---
+
 # Session handoff: v1.9.2 (13 Dec 2026, builder on the PC)
 
 Did `v192/PROMPT.md`. **Released:** tag `chess67-v1.9.2` (exe, dmg, AppImage, deb, signed APK versionCode 25), website deployed, installed on the PC. No database migration and no edge-function change.

@@ -125,9 +125,10 @@ const form = (o: Record<string, string | number | boolean | undefined>) => {
   return { method: "POST", body: f, headers: { "Content-Type": "application/x-www-form-urlencoded" } } as RequestInit;
 };
 
-/** v1.9.2: a player's recent games (public API, NDJSON with PGN). Goes through the same one-at-a-time queue (429 =
- * "rate_limited"); with a connected account the token is sent, so private and unlisted games show too. */
+/** v1.9.2: a player's recent games (NDJSON with PGN). Goes through the same one-at-a-time queue (429 = "rate_limited").
+ * v1.9.3: Lichess answers 404 to anonymous exports, so it needs the connected account's token ("not_connected"). */
 export async function userGames(username: string): Promise<Record<string, any>[]> {
+  if (!st.token) throw new Error("not_connected");
   const text = await api<string>(`/api/games/user/${encodeURIComponent(username)}?max=30&pgnInJson=true&clocks=true&opening=true`, { headers: { Accept: "application/x-ndjson" } });
   const out: Record<string, any>[] = [];
   const feed = ndjsonSplitter((o) => out.push(o));
@@ -168,12 +169,12 @@ const random = (n = 32) => b64url(crypto.getRandomValues(new Uint8Array(n)));
 /** where Lichess sends the player back: the page itself (web, desktop webview), or an App Link (Android) */
 export const redirectUri = () => (isAndroidApp ? `${WEBSITE}/auth/callback/lichess` : `${location.origin}/`);
 
-export async function connect() {
+export async function connect(back: "lichess" | "import" = "lichess") {
   const verifier = random(48);
   const state = random(16);
   localStorage.setItem(VERIFIER, verifier);
   localStorage.setItem(STATE, state);
-  sessionStorage.setItem("c67-lichess-open", "1"); // back on Play > Lichess after the round trip
+  sessionStorage.setItem("c67-lichess-open", back); // back on the page that asked, after the round trip
   const challenge = b64url(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier))));
   const q = new URLSearchParams({ response_type: "code", client_id: CLIENT_ID, redirect_uri: redirectUri(), code_challenge_method: "S256", code_challenge: challenge, scope: SCOPES, state });
   const url = `${LICHESS}/oauth?${q}`;

@@ -26,7 +26,7 @@ import { summarizeGame, moverOf, moveLabel } from "../lib/reviewSummary.ts";
 import { t } from "../lib/i18n.ts";
 import { setTopChip } from "../lib/topbar.ts";
 import { SevFace } from "../components/Faces.tsx";
-import { MeAvatar } from "../App.tsx";
+import { MeAvatar, rememberReview } from "../App.tsx";
 import { CountUp } from "../components/art/index.tsx";
 import { PlusCard, PlusLock } from "../components/Plus.tsx";
 import { AdSlot } from "../components/Ads.tsx";
@@ -172,6 +172,7 @@ export default function Analysis({ params }: { params?: NavState["params"] }) {
           return;
         }
         const tt = GameTree.fromPgn(g.pgn);
+        rememberReview(g.id);
         resetTo(tt, { id: g.id, orient: g.userColor === "b" ? "black" : "white", user: g.userColor });
         const cached = load<StoredReview | null>("review:" + g.id, null);
         const ucis = tt.mainline().slice(1).map((n) => n.uci!);

@@ -5,9 +5,9 @@ use; anything licensed for non-commercial use only was removed. Credits are also
 
 | What | Where | Licence | Commercial use | Notes |
 |---|---|---|---|---|
-| Piece sets | `public/pieces/` | GPLv2+, GPLv3+, AGPLv3+, Apache 2.0, MIT, CC BY 4.0, CC BY-SA 4.0, CC0, ours | yes | Per set in `public/pieces/LICENSE.md`. The 12 CC BY-NC-SA sets were removed in v1.9.0. |
+| Piece sets | `public/pieces/` | GPLv2+, GPLv3+, AGPLv3+, Apache 2.0, MIT, CC BY 4.0, CC BY-SA 4.0, CC0, Sahi Font License 1.0, ours | yes | Per set in `public/pieces/LICENSE.md`. The 12 CC BY-NC-SA sets were removed in v1.9.0. |
 | Navigation icons | `public/pieces/cburnett/` | GPLv2+ (Colin M.L. Burnett) | yes | Unmodified; the golden king (Plus) is our own drawing on cburnett's outline, under the same GPLv2+. |
-| Move sounds | `public/sounds/` | CC0 1.0 (Freesound) | yes | `public/sounds/LICENSE.md`. Not the lichess sounds (not free). |
+| Move sounds | `public/sounds/` | CC0 1.0 (Freesound); sets 10-13 ours (synthesized) | yes | `public/sounds/LICENSE.md`. Not the lichess sounds (not free). |
 | Lobby music | `public/music/` | CC BY 4.0, Kevin MacLeod (incompetech.com) | yes, with credit | Credit lines exactly as he asks: `public/music/LICENSE.md` and Settings > About. |
 | Stockfish 19 | `public/engine/` (web/Android), desktop sidecar | GPLv3 | yes | Source offered: link in Settings > About (official-stockfish/Stockfish, nmrugg/stockfish.js). |
 | Maia networks | `public/maia/` | GPLv3 (CSSLab, University of Toronto) | yes | Source: github.com/CSSLab/maia-chess, linked in About. |

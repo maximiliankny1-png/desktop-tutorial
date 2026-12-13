@@ -114,3 +114,8 @@ What I check every time the project is pushed. Order = priority.
 - [x] /plus on the live site, phone + desktop; euro prices; refunds in Terms
 - [ ] Paddle sandbox purchase + cancel (default payment link not set in Paddle)
 - [x] Released 1.9.2 (five downloads), deployed, installed
+
+## 2026-12-14 v1.9.3
+- [x] Lichess import with token / connect message
+- [x] Game Review empty after restart or reload
+- [x] 8 piece sets, 4 sound sets, previews in Settings

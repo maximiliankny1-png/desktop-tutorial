@@ -6,7 +6,7 @@ import { saveGame, settingsStore, useSettings, gamesStore, type SavedGame } from
 import { splitPgn, normalizePgn } from "../lib/tree.ts";
 import { toast } from "../lib/toast.ts";
 import { currentLanguage, t } from "../lib/i18n.ts";
-import { useLichess, userExists, userGames } from "../lib/lichess.ts";
+import { connect, useLichess, userExists, userGames } from "../lib/lichess.ts";
 
 type Source = "chess.com" | "lichess" | "file";
 
@@ -67,10 +67,11 @@ async function fetchJson(url: string) {
   return r.json();
 }
 
-export default function Import() {
+export default function Import(props: { source?: string }) {
   const settings = useSettings();
-  const connected = useLichess().account?.username;
-  const [source, setSource] = useState<Source>("chess.com");
+  const lichess = useLichess();
+  const connected = lichess.account?.username;
+  const [source, setSource] = useState<Source>(props.source === "lichess" ? "lichess" : "chess.com");
   const [user, setUser] = useState(settings.chessComUser);
   const [games, setGames] = useState<ImportedGame[]>([]);
   const [archives, setArchives] = useState<string[]>([]);
@@ -78,6 +79,8 @@ export default function Import() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<string>("all");
+  /** v1.9.3: the export needs the player's own Lichess token */
+  const needsConnect = source === "lichess" && !lichess.token;
 
   useEffect(() => {
     setGames([]);
@@ -242,7 +245,7 @@ export default function Import() {
             <span className="mark">{t("Import games")}</span>
           </h1>
       <div className="muted" style={{ marginBottom: 18 }}>
-        {t("Pull your games from chess.com or lichess (public data, no login) and review them with Stockfish for free.")}
+        {t("Pull your games from chess.com or Lichess and review them with Stockfish for free.")}
       </div>
 
       <div className="tabs" style={{ marginBottom: 16 }}>
@@ -257,7 +260,14 @@ export default function Import() {
         </button>
       </div>
 
-      {source !== "file" ? (
+      {needsConnect ? (
+        <div className="card col" style={{ gap: 12, maxWidth: 560 }}>
+          <span>{t("Connect your Lichess account to import games")}</span>
+          <button className="btn primary" style={{ alignSelf: "flex-start" }} onClick={() => void connect("import")} data-testid="lichess-connect">
+            {t("Connect Lichess")}
+          </button>
+        </div>
+      ) : source !== "file" ? (
         <form
           className="row"
           style={{ maxWidth: 560 }}
@@ -309,13 +319,13 @@ export default function Import() {
         </div>
       )}
 
-      {error && (
+      {error && !needsConnect && (
         <div className="error" style={{ marginTop: 14, maxWidth: 560 }}>
           {error}
         </div>
       )}
 
-      {games.length > 0 && (
+      {games.length > 0 && !needsConnect && (
         <div className="card" style={{ marginTop: 18, padding: 8 }}>
           <div className="row" style={{ padding: "6px 10px 10px", justifyContent: "space-between" }}>
             <span className="muted">
