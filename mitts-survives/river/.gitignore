@@ -8,3 +8,6 @@ voice.log
 make.log
 out/
 make2.log
+shorts.log
+shorts/_ov*.png
+shorts/*.mp4
