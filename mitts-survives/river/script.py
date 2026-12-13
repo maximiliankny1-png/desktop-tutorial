@@ -51,7 +51,7 @@ scene("hull", "hull", "The hold", ("23:59", "24:31"), "ominous", [
     L("N", "Then, further down the corridor, past the door, another ladder creaks.", "tense", cam="at 2400 520 1.0"),
     L("N", "Biscuit growls. But it's only Theo, climbing down in his blanket, with his hair sticking up.", "tense", cam="at 2500 540 1.0", act="T:walk 2450 +1.9"),
     L("T", "I heard knocking. In my cabin. Right through the wall.", "weak", cam="talk T"),
-    L("N", "He walks up to the door, and looks through the little window. For a long time, he doesn't say anything.", "ominous", cam="at 1550 560 1.1", act="T:walk 1680"),
+    L("N", "He walks up to the door, and looks through the little window. For a long time, he doesn't say anything.", "ominous", cam="at 1550 560 1.1", act="T:walk 1700; M:walk 1270 +.3; B:walk 1050 +.6"),
     L("T", "Returned. That's what Doctor Pell wrote next to my name. Isn't it?", "weak", cam="talk T"),
     L("C", "Yes.", "calm", cam="talk C"),
     L("T", "Then I belong in there. With them.", "weak", cam="talk T"),

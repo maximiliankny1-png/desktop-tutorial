@@ -215,8 +215,8 @@ function riverBG(c, t, cam, o) { // called between the sea and the ship. o.river
       // the Pale standing in the water (waist deep), swaying with the knocks
       for (let i = 0; i < 16; i++) { const R = rng(i + 140), px = a + 300 + i * ((b - a - 600) / 16) + R() * 80 + off, py = wy + 40 + R() * 40, sw = (r.sway || 0) * Math.sin(t * 2.1 + i * .3) * .14;
         if (px < cam.x * .3 + 672 - 2400 || px > cam.x * .3 + 672 + 2400) continue;
-        c.save(); c.beginPath(); c.rect(px - 200, py - 460, 400, 460 - 78); c.clip(); c.translate(px, py); c.rotate(sw); paleSmall(c, 0, 0, 300, t, i + 3, { flip: r.lookHold ? 1 : (i % 2 ? 1 : -1), tilt: 0 }); c.restore();
-        c.fillStyle = 'rgba(255,240,220,.3)'; ell(c, px, py - 78, 52, 7); c.fill(); c.fillStyle = 'rgba(255,240,220,.15)'; ell(c, px, py - 74, 80, 5); c.fill(); } }
+        const PS = 180, k = PS / 300; c.save(); c.beginPath(); c.rect(px - 120, py - 460 * k, 240, (460 - 78) * k); c.clip(); c.translate(px, py); c.rotate(sw); paleSmall(c, 0, 0, PS, t, i + 3, { flip: r.lookHold ? 1 : (i % 2 ? 1 : -1), tilt: 0 }); c.restore();
+        c.fillStyle = 'rgba(255,240,220,.3)'; ell(c, px, py - 78 * k, 52 * k, 5); c.fill(); c.fillStyle = 'rgba(255,240,220,.15)'; ell(c, px, py - 74 * k, 80 * k, 4); c.fill(); } }
     if (r.bridge != null) { const bx = r.bridge + off; c.fillStyle = mix('#9a9690', '#2a2a30', tod === 'dusk' ? .4 : 0);
       for (const sx of [-1, 1]) { c.fillRect(bx + sx * 520 - 60, wy - 420, 120, 460); poly(c, [[bx + sx * 1400, wy - 430], [bx + sx * 520, wy - 430], [bx + sx * 380, wy - 360 + (sx > 0 ? 40 : -20)], [bx + sx * 380, wy - 320], [bx + sx * 1400, wy - 330]], null); c.fill(); }
       poly(c, [[bx - 380, wy - 330], [bx - 240, wy - 80], [bx - 100, wy - 40], [bx - 260, wy - 300]], mix('#8a8680', '#222228', .3)); poly(c, [[bx + 380, wy - 360], [bx + 200, wy - 60], [bx + 80, wy - 30], [bx + 260, wy - 330]], mix('#8a8680', '#222228', .3));

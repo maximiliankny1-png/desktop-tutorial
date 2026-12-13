@@ -18,7 +18,18 @@ They're not asking for help. They're counting us.
 New Mitts Survives every week. Subscribe: @mitts_survives
 
 CHAPTERS
-(filled in from the final timeline)
+0:00 They know his name
+0:42 The hold
+3:41 Day six
+5:18 The plan
+7:26 The drowned town
+8:55 Greyford Lock
+11:45 The run
+13:04 Aboard
+13:38 Supper
+14:41 The fog
+16:39 First light
+18:05 To be continued
 
 **Hashtags (first three show above the title):** #MittsSurvives #AnimatedStory #ZombieApocalypse #SurvivalStory #Animation #PostApocalyptic #StickmanAnimation
 
