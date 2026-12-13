@@ -2,8 +2,8 @@
 // Same conventions: ground y HG = 880, a person ~520 tall. Every set is drawn x -3000..5000 so no camera runs off it.
 const HULL_LADDER = -200, HULL_DOOR = 1560, HULL_PORT = [1560, HG - 430];
 const WH_WHEEL = 960, WH_CHART = 330, WH_HORN = 1470, WH_RADIO = 1760, WH_DOOR = -160;
-const LK_WHEEL = 2150, LK_HOUSE = 3000, LK_GATE = 2640, LK_SIGN = 1230, LK_SHIPY = HG - 90;
-const CAB_DOOR = 2720, CAPT_DOOR = 2440;
+const LK_WHEEL = 2300, LK_HOUSE = 1700, LK_GATE = 2900, LK_SIGN = 1100, LK_SHIPY = HG - 90;
+const CAB_DOOR = -1100, CAPT_DOOR = 2440;
 function rivets(c, x0, x1, y, step, col = 'rgba(0,0,0,.28)') { for (let x = x0; x < x1; x += step) { circ(c, x, y, 4); fl(c, col); } }
 function pipe(c, x0, x1, y, w, col, hi) { cap(c, x0, y, x1, y, w, col); cap(c, x0, y - w * .22, x1, y - w * .22, w * .22, hi); for (let x = x0 + 120; x < x1; x += 420) { c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(x, y - w * .7, 16, w * 1.4); } }
 // a pale figure for distant use (s small), with optional sway
@@ -31,9 +31,9 @@ SETS.hull = {
       // red caged bulbs
       for (let x = -2600; x < 5000; x += 640) { cap(c, x, G - 830, x, G - 790, 6, '#2a2a2e'); circ(c, x, G - 770, 22); fl(c, '#ff5040'); c.lineWidth = 3; c.strokeStyle = '#2a2a2e'; c.stroke(); cap(c, x - 22, G - 770, x + 22, G - 770, 3, '#2a2a2e'); glow(c, x, G - 760, 460, GL_RED, .32); }
       // the ladder down from the deck above (hole in the ceiling)
-      const lx = HULL_LADDER; c.fillStyle = '#060608'; c.fillRect(lx - 90, -700, 180, G - 980 + 700); c.fillStyle = 'rgba(255,80,60,.12)'; c.fillRect(lx - 90, G - 1000, 180, 30);
+      for (const lx of [HULL_LADDER, 2700]) { c.fillStyle = '#060608'; c.fillRect(lx - 90, -700, 180, G - 980 + 700); c.fillStyle = 'rgba(255,80,60,.12)'; c.fillRect(lx - 90, G - 1000, 180, 30);
       for (const rx of [lx - 62, lx + 62]) { cap(c, rx, -600, rx, G - 4, 12, '#6a6266'); cap(c, rx - 3, -600, rx - 3, G - 4, 3, 'rgba(255,255,255,.18)'); }
-      for (let y = G - 60; y > -600; y -= 74) cap(c, lx - 62, y, lx + 62, y, 9, '#8a8286');
+      for (let y = G - 60; y > -600; y -= 74) cap(c, lx - 62, y, lx + 62, y, 9, '#8a8286'); }
       // the watertight door with its porthole, the chain and the padlock
       const dx = HULL_DOOR; rr(c, dx - 190, G - 640, 380, 640, 40); fl(c, '#4a4448'); rr(c, dx - 160, G - 610, 320, 600, 34); fl(c, mix('#5a5458', '#4a1e1a', o.redDoor || 0));
       for (const yy of [G - 560, G - 90]) { rr(c, dx + 120, yy, 40, 50, 8); fl(c, '#2e2a2e'); }
@@ -73,7 +73,7 @@ SETS.wheel = {
       // chart table with the river map, the flare box
       rr(c, WH_CHART - 260, G - 320, 520, 40, 8); fl(c, '#7a5a3e'); cap(c, WH_CHART - 230, G - 290, WH_CHART - 230, G, 18, '#5a4230'); cap(c, WH_CHART + 230, G - 290, WH_CHART + 230, G, 18, '#5a4230');
       poly(c, [[WH_CHART - 230, G - 322], [WH_CHART + 220, G - 322], [WH_CHART + 200, G - 336], [WH_CHART - 210, G - 336]], '#efe5cf'); cap(c, WH_CHART - 180, G - 328, WH_CHART + 140, G - 330, 4, '#6a8aa8');
-      rr(c, WH_CHART + 120, G - 380, 110, 50, 6); fl(c, o.boxOpen ? '#8a8e94' : '#6a7078'); if (o.boxOpen) { poly(c, [[WH_CHART + 120, G - 380], [WH_CHART + 230, G - 380], [WH_CHART + 236, G - 430], [WH_CHART + 126, G - 430]], '#8a8e94'); }
+      rr(c, WH_CHART + 150, G - 380, 110, 50, 6); fl(c, o.boxOpen ? '#8a8e94' : '#6a7078'); if (o.boxOpen) { poly(c, [[WH_CHART + 150, G - 380], [WH_CHART + 260, G - 380], [WH_CHART + 266, G - 430], [WH_CHART + 156, G - 430]], '#8a8e94'); }
       // the ship's wheel on its pedestal (almost as tall as Mitts)
       const wx = WH_WHEEL, wy = G - 330, a = o.wheelA || Math.sin(t * .3) * .08; rr(c, wx - 40, wy, 80, G - wy, 10); fl(c, '#6a4a30');
       c.save(); c.translate(wx, wy); c.rotate(a); for (let i = 0; i < 8; i++) { const an = i * Math.PI / 4; cap(c, 0, 0, Math.cos(an) * 205, Math.sin(an) * 205, 14, '#8a5a34'); circ(c, Math.cos(an) * 205, Math.sin(an) * 205, 12); fl(c, '#a06a3e'); }
@@ -137,7 +137,7 @@ SETS.lock = {
       const fy = 640; vgrad(c, -3600, fy - 10, 9000, 160, [[0, mix('#a49a8e', '#4a4652', dusk)], [1, mix('#7a7268', '#2e2a36', dusk)]]); c.fillStyle = mix('#c4baae', '#5a5664', dusk); c.fillRect(-3600, fy - 18, 9000, 14);
       for (let x = -3600; x < 5400; x += 120) cap(c, x, fy - 18, x, fy - 70, 4, mix('#6a5a4a', '#2a2630', dusk)); cap(c, -3600, fy - 70, 5400, fy - 70, 5, mix('#6a5a4a', '#2a2630', dusk));
       const fw = 2350; rr(c, fw - 12, fy - 140, 24, 130, 6); fl(c, '#2a2a30'); c.save(); c.translate(fw, fy - 150); c.rotate(o.wheelA || 0); circ(c, 0, 0, 62); c.lineWidth = 9; c.strokeStyle = '#3a3a42'; c.stroke(); for (let i = 0; i < 6; i++) cap(c, 0, 0, Math.cos(i) * 62, Math.sin(i) * 62, 5, '#3a3a42'); c.restore();
-      for (const s of o.farSailors || []) human(c, { kind: 'sailor', x: s.x, y: fy - 16, s: 230, t, pose: s.pose || 'stand', flip: s.flip || -1, seed: s.seed, ph: s.ph, vest: true, reachTo: s.reach, face: { eye: 'normal', mouth: 'flat', look: [0, 0] } });
+      for (const s of o.farSailors || []) human(c, { kind: 'sailor', x: s.x, y: fy - 16, s: 230, t, pose: s.pose || 'stand', flip: s.flip || -1, seed: s.seed, ph: s.ph, vest: true, reach: s.reach, face: { eye: 'normal', mouth: 'flat', look: [0, 0] } });
       if (o.farBoat != null) { const bx = o.farBoat; poly(c, [[bx - 120, fy + 60], [bx + 120, fy + 60], [bx + 90, fy + 100], [bx - 90, fy + 100]], '#8a5a3a'); }
     });
     layer(c, cam, .8, () => { // the lock water between the walls
@@ -145,7 +145,7 @@ SETS.lock = {
       for (let i = 0; i < 40; i++) { const R = rng(i + 8), y = 590 + R() * 280, x = -3600 + ((R() * 9000 + t * 18) % 9000); cap(c, x, y, x + 60 + R() * 80, y, 3, `rgba(255,220,190,${.12 + R() * .15})`); }
     });
     layer(c, cam, .8, () => { // the gates: closed = a steel wall across the chamber; opening = the leaves swing into the walls
-      const k = o.gate || 0, gw = lerp(360, 50, eio(k)), gx = LK_GATE * .8 + 192;
+      const k = o.gate || 0, gw = lerp(360, 50, eio(k)), gx = LK_GATE * .8 + 192 * 1;
       for (const side of [-1, 1]) { const x0 = side < 0 ? gx - 180 : gx + 180 - gw / 2; rr(c, x0, 520, gw / 2, 360, 6); fl(c, mix('#4a3a34', '#1a1618', dusk)); for (let y = 540; y < 870; y += 60) cap(c, x0 + 6, y, x0 + gw / 2 - 6, y, 5, 'rgba(0,0,0,.3)'); }
       rr(c, gx - 200, 500, 400, 22, 6); fl(c, mix('#6a5a4a', '#24202a', dusk));
     });
@@ -153,7 +153,7 @@ SETS.lock = {
     if (o.shipX != null) layer(c, cam, .9, () => { c.save(); c.translate(0, Math.sin(t * 1.2) * 4); shipSide(c, o.shipX, LK_SHIPY - 40, dusk > .7 ? .5 : 0, { lit: o.shipLit });
       if (o.plank) { cap(c, o.shipX + 400, LK_SHIPY - 460, o.shipX + 640, LK_SHIPY + 20, 22, '#8a6a48'); }
       if (o.ladder) { const lx = o.shipX + o.ladder; for (const rx of [lx - 30, lx + 30]) cap(c, rx, LK_SHIPY - 440, rx, LK_SHIPY + 60, 6, '#c9b48a'); for (let y = LK_SHIPY - 420; y < LK_SHIPY + 60; y += 46) cap(c, lx - 30, y, lx + 30, y, 6, '#c9b48a'); }
-      for (const s of o.shipSailors || []) human(c, { kind: 'sailor', x: o.shipX + s.dx, y: LK_SHIPY - 330, s: 420, t, pose: 'stand', flip: s.flip || 1, seed: s.seed, vest: true, reachTo: s.reach, face: { eye: 'wide', mouth: 'open', look: [0, .3] } });
+      for (const s of o.shipSailors || []) human(c, { kind: 'sailor', x: o.shipX + s.dx, y: LK_SHIPY - 330, s: 420, t, pose: 'stand', flip: s.flip || 1, seed: s.seed, vest: true, reach: s.reach, face: { eye: 'wide', mouth: 'open', look: [0, .3] } });
       c.restore(); });
     layer(c, cam, 1, () => { // the near wall: the walkway, railing, sign, wheel, control house
       vgrad(c, -3600, G - 70, 9000, 110, [[0, mix('#c8beb0', '#6a6470', dusk)], [1, mix('#b0a696', '#58525e', dusk)]]); vgrad(c, -3600, G + 40, 9000, 500, [[0, mix('#8a8276', '#3a3644', dusk)], [1, mix('#5a544a', '#1e1c26', dusk)]]);
@@ -169,13 +169,13 @@ SETS.lock = {
       poly(c, [[hx - 300, G - 560], [hx, G - 720], [hx + 300, G - 560]], mix('#4a3a3e', '#1c1820', dusk)); rr(c, hx - 200, G - 420, 190, 150, 6); fl(c, '#2a2a30'); rr(c, hx - 190, G - 410, 170, 130, 4); fl(c, mix('#6a7480', '#1c2028', dusk));
       c.fillStyle = 'rgba(255,255,255,.14)'; c.fillRect(hx - 180, G - 400, 40, 110); rr(c, hx + 60, G - 330, 130, 330, 6); fl(c, mix('#3a4a5a', '#141a22', dusk)); circ(c, hx + 166, G - 170, 8); fl(c, '#c9a04a');
       // the big wheel and its gear box
-      const wx = LK_WHEEL, wy = G - 290; rr(c, wx - 110, G - 150, 220, 150, 10); fl(c, '#2e2c30'); circ(c, wx - 40, G - 90, 34); fl(c, '#3e3a3e'); circ(c, wx + 46, G - 96, 24); fl(c, '#3e3a3e');
+      const wx = LK_WHEEL, wy = G - 270; rr(c, wx - 110, G - 150, 220, 150, 10); fl(c, '#2e2c30'); circ(c, wx - 40, G - 90, 34); fl(c, '#3e3a3e'); circ(c, wx + 46, G - 96, 24); fl(c, '#3e3a3e');
       if (o.oil) { c.fillStyle = `rgba(200,170,60,${.55 * o.oil})`; ell(c, wx, G - 70, 90 * o.oil, 16); c.fill(); for (let i = 0; i < 4; i++) cap(c, wx - 60 + i * 40, G - 150, wx - 60 + i * 40, G - 150 + 70 * o.oil, 6, `rgba(200,170,60,${.6 * o.oil})`); }
       rr(c, wx - 24, wy, 48, G - 150 - wy, 6); fl(c, '#2a2a30');
-      c.save(); c.translate(wx, wy); c.rotate(o.wheelA || 0); circ(c, 0, 0, 230); c.lineWidth = 26; c.strokeStyle = '#3a3a42'; c.stroke(); c.lineWidth = 6; c.strokeStyle = 'rgba(160,90,50,.6)'; c.stroke();
-      for (let i = 0; i < 6; i++) { const an = i * Math.PI / 3; cap(c, 0, 0, Math.cos(an) * 220, Math.sin(an) * 220, 16, '#3a3a42'); cap(c, Math.cos(an) * 230, Math.sin(an) * 230, Math.cos(an) * 290, Math.sin(an) * 290, 14, '#4a4a52'); }
+      c.save(); c.translate(wx, wy); c.rotate(o.wheelA || 0); circ(c, 0, 0, 190); c.lineWidth = 24; c.strokeStyle = '#3a3a42'; c.stroke(); c.lineWidth = 6; c.strokeStyle = 'rgba(160,90,50,.6)'; c.stroke();
+      for (let i = 0; i < 6; i++) { const an = i * Math.PI / 3; cap(c, 0, 0, Math.cos(an) * 182, Math.sin(an) * 182, 14, '#3a3a42'); cap(c, Math.cos(an) * 190, Math.sin(an) * 190, Math.cos(an) * 236, Math.sin(an) * 236, 13, '#4a4a52'); }
       circ(c, 0, 0, 40); fl(c, '#5a5a62'); c.restore();
-      if (o.screech) for (let i = 0; i < 3; i++) { c.strokeStyle = `rgba(255,240,220,${o.screech * (.5 - i * .14)})`; c.lineWidth = 5; c.beginPath(); c.arc(wx, wy, 300 + i * 50, -1, -.2); c.stroke(); c.beginPath(); c.arc(wx, wy, 300 + i * 50, Math.PI + .2, Math.PI + 1); c.stroke(); }
+      if (o.screech) for (let i = 0; i < 3; i++) { c.strokeStyle = `rgba(255,240,220,${o.screech * (.5 - i * .14)})`; c.lineWidth = 5; c.beginPath(); c.arc(wx, wy, 260 + i * 50, -1, -.2); c.stroke(); c.beginPath(); c.arc(wx, wy, 260 + i * 50, Math.PI + .2, Math.PI + 1); c.stroke(); }
     });
     if (dusk > .6) layer(c, cam, 1, () => { c.fillStyle = `rgba(10,10,40,${(dusk - .6) * .6})`; c.fillRect(-3600, -900, 9000, 2400); });
   }
@@ -203,7 +203,7 @@ function riverBG(c, t, cam, o) { // called between the sea and the ship. o.river
   layer(c, cam, .18, () => { const off = d * .4, y = 640; riverWater(c, y - 8, 500, tod, t, 0); const i0 = Math.floor((-3600 - off) / 600) - 1;
     for (let i = i0; i < i0 + 18; i++) bankTile(c, i, i * 600 + off, y, tod, r.coast ? 'cliff' : 'trees'); });
   layer(c, cam, .3, () => { // drowned town, the Pale in the shallows, the fallen bridge (positions in "river metres")
-    const off = d * .7, wy = 700, R0 = rng(77);
+    const off = d * .7, wy = 590, R0 = rng(77);
     if (r.town) { const [a, b] = r.town; for (let i = 0; i < 14; i++) { const R = rng(i + 50), hx0 = a + i * ((b - a) / 14) + off; if (hx0 < cam.x * .3 + 960 * .7 - 2400 || hx0 > cam.x * .3 + 960 * .7 + 2400) continue;
         if (i === 6) { c.fillStyle = mix('#9a8e82', '#20222a', tod === 'dusk' ? .4 : 0); c.fillRect(hx0, wy - 520, 140, 520); poly(c, [[hx0 - 10, wy - 520], [hx0 + 70, wy - 700], [hx0 + 150, wy - 520]], '#5a4a4e'); circ(c, hx0 + 70, wy - 420, 30); fl(c, '#e8e0cc'); continue; }
         if (i === 9) { rr(c, hx0, wy - 150, 420, 150, 18); fl(c, '#d8a830'); for (let k = 0; k < 6; k++) { rr(c, hx0 + 20 + k * 66, wy - 130, 50, 50, 6); fl(c, '#2a3a4a'); } cap(c, hx0 + 420, wy - 120, hx0 + 450, wy - 140, 8, '#1d1d22'); rr(c, hx0 + 440, wy - 160, 26, 40, 4); fl(c, '#1d1d22'); continue; }
@@ -211,8 +211,8 @@ function riverBG(c, t, cam, o) { // called between the sea and the ship. o.river
       // the Pale standing in the water (waist deep), swaying with the knocks
       for (let i = 0; i < 16; i++) { const R = rng(i + 140), px = a + 300 + i * ((b - a - 600) / 16) + R() * 80 + off, py = wy + 40 + R() * 40, sw = (r.sway || 0) * Math.sin(t * 2.1 + i * .3) * .14;
         if (px < cam.x * .3 + 672 - 2400 || px > cam.x * .3 + 672 + 2400) continue;
-        c.save(); c.beginPath(); c.rect(px - 200, py - 400, 400, 400 - 90); c.clip(); c.translate(px, py); c.rotate(sw); paleSmall(c, 0, 0, 220, t, i + 3, { flip: r.lookHold ? 1 : (i % 2 ? 1 : -1), tilt: 0 }); c.restore();
-        c.fillStyle = 'rgba(255,240,220,.25)'; ell(c, px, py - 92, 40, 6); c.fill(); } }
+        c.save(); c.beginPath(); c.rect(px - 200, py - 400, 400, 400 - 108); c.clip(); c.translate(px, py); c.rotate(sw); paleSmall(c, 0, 0, 260, t, i + 3, { flip: r.lookHold ? 1 : (i % 2 ? 1 : -1), tilt: 0 }); c.restore();
+        c.fillStyle = 'rgba(255,240,220,.25)'; ell(c, px, py - 108, 44, 6); c.fill(); } }
     if (r.bridge != null) { const bx = r.bridge + off; c.fillStyle = mix('#9a9690', '#2a2a30', tod === 'dusk' ? .4 : 0);
       for (const sx of [-1, 1]) { c.fillRect(bx + sx * 520 - 60, wy - 420, 120, 460); poly(c, [[bx + sx * 1400, wy - 430], [bx + sx * 520, wy - 430], [bx + sx * 380, wy - 360 + (sx > 0 ? 40 : -20)], [bx + sx * 380, wy - 320], [bx + sx * 1400, wy - 330]], null); c.fill(); }
       poly(c, [[bx - 380, wy - 330], [bx - 240, wy - 80], [bx - 100, wy - 40], [bx - 260, wy - 300]], mix('#8a8680', '#222228', .3)); poly(c, [[bx + 380, wy - 360], [bx + 200, wy - 60], [bx + 80, wy - 30], [bx + 260, wy - 330]], mix('#8a8680', '#222228', .3));

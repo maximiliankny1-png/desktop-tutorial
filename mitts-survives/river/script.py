@@ -17,25 +17,25 @@ scene("open", "deck", "The finger", ("23:52", "23:58"), "ominous", [
     L("C", "Don't answer them. Whatever they say. Whatever voice they use.", "whisper", cam="talk C"),
     L("M", "There are people down there. They're asking for help.", "whisper", cam="talk M"),
     L("C", "They're not asking for anything. Come with me. Quietly. And bring the dog.", "whisper", cam="talk C"),
-    L("N", "Biscuit growls one more time at the hatch. Then he follows Mitts, pressed tight against his legs.", "tense", cam="at 1300 620 1.0", act="C:walk 2440 +.1; B:run 2250 +.2; M:walk 2140 +.4"),
+    L("N", "Biscuit growls one more time at the hatch. Then he follows Mitts, pressed tight against his legs.", "tense", cam="at 1300 620 1.0", act="B:growl; C:walk 2440 +.1; M:walk 2040 +.2; B:run 1860 +1.4"),
     L("N", "The captain pulls the steel door open. Inside, a red light. A ladder, going down.", "ominous", cam="at 2300 560 1.0"),
-], cast={"M": (760, "stand"), "B": (880, "stand"), "O": (180, "sit"), "C": (2440, "stand", -1)}, day=5)
+], cast={"M": (760, "stand"), "B": (580, "stand"), "O": (180, "sit"), "C": (2440, "stand", -1)}, day=5)
 scene("title", "title", "Title", ("23:58", "23:58"), "ominous", [], hold=3.2, day=5)
 
 # ---------------------------------------------------------------- 1. THE HOLD (inside the ship)
-scene("hull", "hull", "The hold", ("23:59", "0:31"), "ominous", [
+scene("hull", "hull", "The hold", ("23:59", "24:31"), "ominous", [
     L("N", "Inside, the ship is all steel and pipes, lit by little red bulbs. It smells of diesel, and rust, and the sea.", "calm", cam="wide"),
-    L("N", "They climb down the ladder, two decks down, into the belly of the ship.", "calm", cam="at -100 520 .95", act="C:walk 300 +2.0; M:walk 60 +3.0; B:walk -70 +3.6"),
-    L("N", "At the end of a long corridor, there's a heavy steel door, with a chain wrapped around the handle, and a padlock the size of a fist.", "ominous", cam="at 1500 560 1.25", act="M:walk 1150 +.2; B:walk 1010 +.5; C:walk 760 +.9"),
+    L("N", "They climb down the ladder, two decks down, into the belly of the ship.", "calm", cam="at -100 520 .95", act="M:walk 520 +1.9; B:walk 330 +3.6"),
+    L("N", "At the end of a long corridor, there's a heavy steel door, with a chain wrapped around the handle, and a padlock the size of a fist.", "ominous", cam="at 1500 560 1.25", act="M:walk 1150 +.2; B:walk 960 +.5; C:walk 620 +.9"),
     L("N", "In the middle of the door, there's one small, round window.", "ominous", cam="at 1500 470 2.0"),
     L("C", "Look. Just look. Don't knock, and don't talk.", "whisper", cam="talk C"),
-    L("N", "The captain steps aside. Mitts walks up to the little window, and looks through.", "tense", cam="at 1300 560 1.2", act="C:walk 640 +.1; M:walk 1460 +.6; B:walk 1180 +1.0"),
+    L("N", "The captain stays back. Mitts walks up to the little window, and looks through.", "tense", cam="at 1300 560 1.2", act="C:walk 560 +.1; M:walk 1460 +.6; B:walk 1200 +1.0"),
     L("N", "The hold is huge and dark. And it's full of people.", "ominous", cam="insert porthole"),
     L("N", "Thirty, maybe forty of them. Sitting in rows on the floor, in old orange work jackets. Some of them have chains around their ankles.", "ominous", cam="insert porthole"),
     L("N", "Their skin is pale. Their eyes are open. And every single face is turned towards the door.", "ominous", cam="insert porthole"),
     L("N", "Towards Mitts.", "ominous", cam="close M"),
     L("M", "Okay. Okay okay okay. Think, Mitts.", "whisper", cam="close M"),
-    L("N", "He steps back from the window, very slowly.", "tense", cam="at 1200 560 1.15", act="M:walk 1330"),
+    L("N", "He steps back from the window, very slowly.", "tense", cam="at 1200 560 1.15", act="M:walk 1330; B:walk 1120 +.3"),
     L("C", "They were my crew. Every month, we sent a boat up the coast to find diesel. The fuel runs.", "calm", cam="talk C"),
     L("C", "Most boats came back in two days. Some came back after two weeks. Smiling. Saying everything was fine.", "ominous", cam="talk C"),
     L("C", "Then, one by one, they started hearing voices. Whispering at night. Knocking on the walls.", "ominous", cam="talk C"),
@@ -64,7 +64,7 @@ scene("hull", "hull", "The hold", ("23:59", "0:31"), "ominous", [
     L("N", "The captain looks at the two of them for a long moment.", "calm", cam="at 1150 560 1.0"),
     L("C", "Fine. He sleeps in the cabin next to mine. And you sleep in front of his door. Deal?", "calm", cam="talk C"),
     L("M", "Deal.", "glad", cam="talk M"),
-    L("N", "As they climb back up the ladder, the knocking starts again behind them. Slower now. Like a clock.", "ominous", cam="at 2000 540 .85", act="T:walk 2700 +.2; M:walk 2700 +1.4; B:run 2700 +2.4; C:walk 2700 +2.6", fx="knock"),
+    L("N", "As they climb back up the ladder, the knocking starts again behind them. Slower now. Like a clock.", "ominous", cam="at 2000 540 .85", act="T:walk 2700 +.2; M:walk 2700 +1.4; B:run 2700 +2.4; C:walk 2700 +3.0", fx="knock"),
 ], cast={"C": (-200, "stand"), "M": (-200, "stand"), "B": (-200, "stand"), "T": (2700, "stand", -1)}, day=5)
 
 # ---------------------------------------------------------------- 2. MORNING ON DECK (day six, the coast)
@@ -76,7 +76,7 @@ scene("morning", "deck", "Day six", ("07:10", "11:55"), "warm", [
     L("N", "Benny nods, very fast, and hurries back to the galley with his pot.", "warm", cam="at 330 600 .95"),
     L("O", "He'll learn. They always learn.", "glad", cam="talk O"),
     L("N", "At the railing, Theo is watching the sea. He hasn't slept. There are dark rings under his eyes.", "calm", cam="at 1000 560 1.15"),
-    L("N", "Mitts comes and stands next to him. Biscuit lies down on the deck between them, his chin on Mitts's shoe.", "calm", cam="at 1080 600 1.1", act="B:walk 1060 +.2; B:lie +1.6; M:walk 1190 +.9"),
+    L("N", "Mitts comes and stands next to him. Biscuit lies down on the deck between them, his chin on Mitts's shoe.", "calm", cam="at 1080 600 1.1", act="B:walk 1100 +.2; B:lie +2.0; M:walk 1270 +.9"),
     L("M", "You heard them again last night. Didn't you?", "calm", cam="talk M"),
     L("T", "All night. Not words. Just a hum. Like a crowd in another room.", "weak", cam="talk T"),
     L("T", "In the cave, it was the same. I thought it was the water.", "weak", cam="talk T"),
@@ -87,14 +87,14 @@ scene("morning", "deck", "Day six", ("07:10", "11:55"), "warm", [
     L("T", "Like our deal in the cave.", "calm", cam="talk T"),
     L("N", "They shake on it. Theo's hand is ice cold.", "calm", cam="at 1060 520 1.7"),
     L("N", "Mitts tip: if you ever feel seasick on a boat, don't hide down below. Get fresh air, keep your eyes on the horizon, and sip water.", "calm", cam="wide", card="seasick"),
-    L("N", "On his way past the galley, Mitts borrows a little bottle of cooking oil from Benny. Just in case.", "calm", cam="at 2250 600 1.05", act="M:walk 2280 +.2"),
+    L("N", "On his way past the galley, Mitts borrows a little bottle of cooking oil from Benny. Just in case.", "calm", cam="at 2250 600 1.05", act="M:walk 2260 +.2"),
     L("N", "Around noon, a sailor at the front of the ship shouts and points. Ahead, the cliffs open up into a wide, brown mouth of water.", "tense", cam="at 400 520 .8"),
     L("N", "The river.", "ominous", cam="reveal"),
 ], cast={"O": (180, "sit"), "T": (930, "stand"), "B": (1250, "stand", -1), "M": (1700, "stand", -1)}, day=6)
 
 # ---------------------------------------------------------------- 3. THE WHEELHOUSE (the plan)
 scene("wheel", "wheel", "The plan", ("12:10", "12:40"), "calm", [
-    L("N", "The captain calls them up to the wheelhouse. Big windows on three sides, a brass compass, and a ship's wheel almost as tall as Mitts.", "calm", cam="wide", act="M:walk 560 +.3; B:walk 380 +.8; T:walk 200 +1.3"),
+    L("N", "The captain calls them up to the wheelhouse. Big windows on three sides, a brass compass, and a ship's wheel almost as tall as Mitts.", "calm", cam="wide", act="M:walk 480 +.3; B:run 320 +.8; T:walk 140 +1.3"),
     L("N", "On the chart table, there's a map of the river, covered in pencil marks.", "calm", cam="insert rivermap"),
     L("C", "Here's the problem. A hundred kilometres upstream, there's a town called Greyford. And a lock.", "calm", cam="talk C"),
     L("O", "A lock? Like on a door?", "calm", cam="talk O"),
@@ -109,7 +109,7 @@ scene("wheel", "wheel", "The plan", ("12:10", "12:40"), "calm", [
     L("M", "Then it's me and Theo on one side. And two of your sailors on the other.", "tense", cam="talk M"),
     L("O", "And what am I doing while you're all out there? Knitting?", "tense", cam="talk O"),
     L("C", "You're staying up here with me, with your hand on the ship's horn. If the Pale come, one long blast, and everybody runs back to the ship.", "calm", cam="talk C"),
-    L("N", "The captain puts Mrs. Okafor's hand on the big brass handle of the horn.", "calm", cam="at 1400 560 1.3", act="C:walk 1250 +.1"),
+    L("N", "The captain puts Mrs. Okafor's hand on the big brass handle of the horn.", "calm", cam="at 1400 560 1.3", act="C:walk 1220 +.1"),
     L("O", "Finally. A job with some responsibility.", "glad", cam="talk O"),
     L("N", "On the shelf by the window, Mitts notices the ship's radio. Someone has wrapped tape round and round the dial, so it can never be switched on.", "calm", cam="insert taperadio"),
     L("C", "We stopped using the radio a year ago. That's how they found our last port. They listened.", "ominous", cam="talk C"),
@@ -125,7 +125,7 @@ scene("wheel", "wheel", "The plan", ("12:10", "12:40"), "calm", [
     L("C", "Red means come. Green means stay away.", "calm", cam="talk C"),
     L("C", "And if you ever have to fire the green one, son, I'll know something has gone very wrong.", "ominous", cam="talk C"),
     L("N", "Mitts zips the flare pistol into his backpack, next to Pell's notebook.", "calm", cam="close M"),
-], cast={"C": (960, "stand"), "O": (1520, "stand", -1), "M": (-420, "stand"), "T": (-420, "stand"), "B": (-420, "stand")}, day=6)
+], cast={"C": (960, "stand"), "O": (1560, "stand", -1), "M": (-420, "stand"), "T": (-760, "stand"), "B": (-560, "stand")}, day=6)
 
 # ---------------------------------------------------------------- 4. UP THE RIVER (the drowned town, the bridge)
 scene("upriver", "deck", "Up the river", ("13:20", "18:40"), "ominous", [
@@ -148,21 +148,21 @@ scene("upriver", "deck", "Up the river", ("13:20", "18:40"), "ominous", [
     L("N", "In the afternoon, they reach a fallen bridge. The middle has dropped into the water, and the ship squeezes through the gap, with a metre to spare on each side.", "tense", cam="at 900 470 .62"),
     L("N", "Mitts holds his breath the whole way through. So does Biscuit.", "tense", cam="at 1200 600 1.2"),
     L("N", "Then, just before sunset, the river bends. And there it is. Greyford.", "ominous", cam="reveal"),
-], cast={"O": (180, "sit"), "C": (520, "stand"), "T": (840, "stand"), "M": (1100, "stand"), "B": (1210, "stand")}, day=6)
+], cast={"O": (180, "sit"), "C": (560, "stand"), "T": (900, "stand"), "M": (1240, "stand"), "B": (1400, "stand")}, day=6)
 
 # ---------------------------------------------------------------- 5. GREYFORD LOCK (sunset -> dusk)
 scene("lock", "lock", "Greyford Lock", ("18:44", "19:21"), "tense", [
     L("N", "Two concrete walls. A huge pair of steel gates. And beside them, a little brick control house. Behind it, the town climbs the hill. Silent. Every window dark.", "ominous", cam="reveal"),
     L("N", "The captain brings the Cormorant in slowly, right up to the wall, and the engine goes quiet.", "calm", cam="at 300 520 .62"),
-    L("N", "A sailor lays a long plank from the deck to the top of the wall. Theo, Mitts and Biscuit cross it, one at a time.", "tense", cam="at 300 520 .8", act="T:walk 900 +1.6; M:walk 720 +2.6; B:walk 560 +3.4"),
+    L("N", "A sailor lays a long plank from the deck to the top of the wall. Theo, Mitts and Biscuit cross it, one at a time.", "tense", cam="at 300 520 .8", act="T:walk 1060 +1.6; M:walk 720 +2.6; B:walk 560 +3.4"),
     L("N", "Across the water, two sailors row a little boat to the far wall, and climb up.", "tense", cam="at 1600 470 .72"),
-    L("N", "On the lock wall, everything is quiet. Rusty railings, seagull droppings, and a sign.", "calm", cam="at 1150 560 1.0", act="T:walk 1320 +.2; M:walk 1160 +.5; B:walk 1040 +.8"),
+    L("N", "On the lock wall, everything is quiet. Rusty railings, seagull droppings, and a sign.", "calm", cam="at 1150 560 1.0", act="T:walk 1500 +.2; M:walk 1160 +.5; B:walk 1000 +.8"),
     L("N", "Greyford Lock. No swimming.", "calm", cam="insert locksign"),
     L("T", "Funny.", "tense", cam="talk T"),
-    L("N", "They creep past the control house. Through the dusty window, Mitts can see a desk, a kettle, and a calendar on the wall, still open on the month it all ended.", "calm", cam="insert calendar", act="T:walk 1880 +.2; M:walk 1560 +.5; B:walk 1430 +.8"),
+    L("N", "They creep past the control house. Through the dusty window, Mitts can see a desk, a kettle, and a calendar on the wall, still open on the month it all ended.", "calm", cam="insert calendar", act="T:walk 2040 +.2; M:walk 1700 +.5; B:walk 1540 +.8"),
     L("M", "Twelve hundred and four days.", "whisper", cam="talk M"),
     L("T", "Somebody was making tea.", "whisper", cam="talk T"),
-    L("N", "The big iron wheel stands at the edge of the wall, near the control house. It's as tall as Mitts, with handles all the way round the rim.", "calm", cam="at 2300 560 1.0", act="T:walk 2560 +.2; M:walk 2050 +.4; B:walk 1920 +.7"),
+    L("N", "The big iron wheel stands at the edge of the wall, near the control house. It's as tall as Mitts, with handles all the way round the rim.", "calm", cam="at 2300 560 1.0", act="T:walk 2560 +.2; M:walk 2050 +.4; B:walk 1880 +.7"),
     L("M", "Okay. When I nod, we turn. Slow. Together.", "whisper", cam="talk M"),
     L("N", "Across the water, on the far wall, the two sailors reach their wheel, and wave.", "calm", cam="at 2400 430 .8"),
     L("N", "Mitts nods. He and Theo grab the handles, and pull.", "tense", cam="at 2300 560 1.15"),
@@ -184,13 +184,13 @@ scene("lock", "lock", "Greyford Lock", ("18:44", "19:21"), "tense", [
     L("M", "Hear what?", "whisper", cam="talk M"),
     L("T", "They're saying my name. All of them. Theo. Come home, Theo.", "whisper", cam="talk T"),
     L("X", "Theo. Come home, Theo. We kept your place.", "whisper", cam="at 2900 380 .7"),
-    L("N", "Theo lets go of the wheel. And he takes one step towards the town. Then another.", "ominous", cam="at 2600 560 .95", act="T:walk 2860 +.6"),
+    L("N", "Theo lets go of the wheel. And he takes one step towards the town. Then another.", "ominous", cam="at 2600 560 .95", act="T:walk 2900 +.6"),
     L("N", "Biscuit growls, low and long.", "tense", cam="close B"),
-    L("N", "Mitts lets go too, runs after him, grabs Theo by the arm, and pulls him back.", "panic", cam="at 2650 560 1.05", act="M:run 2700 +.2"),
+    L("N", "Mitts lets go too, runs after him, grabs Theo by the arm, and pulls him back.", "panic", cam="at 2650 560 1.05", act="M:run 2620 +.2"),
     L("M", "Theo! Look at me. You're not going anywhere. You promised. Tell me first, remember?", "panic", cam="talk M"),
     L("N", "Theo blinks. Like somebody waking up.", "calm", cam="close T"),
     L("T", "I'm here. I'm here. Sorry.", "weak", cam="talk T"),
-    L("N", "Then, at the top of the town, a door bangs open.", "panic", cam="at 2900 380 .7", fx="bang", act="M:walk 2480 +.2; T:walk 2660 +.6"),
+    L("N", "Then, at the top of the town, a door bangs open.", "panic", cam="at 2900 380 .7", fx="bang", act="M:walk 2420 +.2; T:walk 2760 +.6"),
     L("N", "And another. And another.", "panic", cam="at 2900 380 .7", fx="bang"),
     L("N", "Down the steep streets of Greyford, the Pale come running.", "panic", cam="at 2900 420 .62"),
 ], cast={"M": (340, "stand"), "T": (340, "stand"), "B": (340, "stand")}, day=6)
@@ -203,10 +203,10 @@ scene("horn", "wheel", "The horn", ("19:21", "19:21"), "panic", [
 scene("escape", "lock", "The run", ("19:22", "19:31"), "panic", [
     L("N", "The horn booms out over the town. On the far wall, the two sailors are already running for their boat.", "panic", cam="at 1900 470 .72"),
     L("N", "The gates are open just wide enough. The Cormorant's engine roars, and the ship starts to slide forward into the lock.", "panic", cam="at 1200 470 .62", fx="engine"),
-    L("N", "Mitts and Theo run along the top of the wall, with Biscuit racing ahead of them.", "panic", cam="follow", act="B:run 1150 +.2; M:run 1400 +.3; T:run 1640 +.35"),
+    L("N", "Mitts and Theo run along the top of the wall, with Biscuit racing ahead of them.", "panic", cam="follow", act="B:run 1100 +.2; M:run 1450 +.3; T:run 1800 +.35"),
     L("N", "Halfway along, Mitts's foot slips on the wet concrete. He goes down hard on one knee.", "panic", cam="follow", act="M:crouch +.4; T:stand +.5"),
     L("N", "Biscuit stops, turns round, and barks at him. Get up. Get up.", "panic", cam="close B", act="B:face 1"),
-    L("N", "He gets up.", "tense", cam="at 1300 560 .95", act="M:run 1400 +.1; T:run 1640 +.2; B:face -1 +.4"),
+    L("N", "He gets up.", "tense", cam="at 1300 560 .95", act="M:stand +.1; B:face -1 +.4"),
     L("N", "Behind them, the first of the Pale reach the control house.", "panic", cam="at 2600 560 .75"),
     L("N", "The ship slides along the wall towards them. A sailor throws a rope ladder over the side.", "panic", cam="at 1200 520 .8"),
     L("C", "Jump! Jump now!", "panic", cam="at 1200 520 .8"),
@@ -217,10 +217,10 @@ scene("escape", "lock", "The run", ("19:22", "19:31"), "panic", [
     L("N", "Up on the bridge, the captain pushes the throttle all the way forward, and the Cormorant pulls away from the wall.", "panic", cam="at 1200 470 .75", fx="engine"),
     L("N", "On the wall, the Pale skid to a stop at the edge. Twenty of them. Thirty. Standing in a line, staring down at the water.", "ominous", cam="at 1600 520 .7"),
     L("N", "Not one of them jumps.", "ominous", cam="at 1600 520 .7"),
-], cast={"B": (1920, "stand", -1), "M": (2480, "stand", -1), "T": (2660, "stand", -1)}, day=6)
+], cast={"B": (1850, "stand", -1), "M": (2480, "stand", -1), "T": (2840, "stand", -1)}, day=6)
 
 scene("aboard", "deck", "Aboard", ("19:32", "19:40"), "calm", [
-    L("N", "On deck, Theo drops to his knees, gasping. There's a long rip down the back of his jacket. But he's alive.", "calm", cam="at 900 600 1.1", act="T:crouch +.5"),
+    L("N", "On deck, Theo drops to his knees, gasping. There's a long rip down the back of his jacket. But he's alive.", "calm", cam="at 800 600 1.0", act="T:crouch +.5"),
     L("M", "Everyone okay? The sailors?", "tense", cam="talk M"),
     L("C", "Both back. Both fine. Nice work, Mitts.", "warm", cam="talk C"),
     L("O", "Did you see me on that horn? Forty years of choir. I've still got the lungs.", "glad", cam="talk O"),
@@ -228,14 +228,14 @@ scene("aboard", "deck", "Aboard", ("19:32", "19:40"), "calm", [
     L("M", "Third time's free. After that, I start charging.", "glad", cam="talk M", act="T:stand +.3"),
     L("N", "Theo laughs. Properly laughs. For the first time since the cave.", "warm", cam="close T"),
     L("N", "Behind them, the ship sails out of the lock and up the dark river. And the whole town of Greyford is knocking.", "ominous", cam="reveal", fx="knock"),
-], cast={"M": (1000, "stand"), "T": (760, "stand"), "B": (1120, "stand"), "O": (300, "stand"), "C": (1500, "stand", -1)}, day=6)
+], cast={"M": (1000, "stand"), "T": (600, "stand"), "B": (1180, "stand"), "O": (220, "stand"), "C": (1560, "stand", -1)}, day=6)
 
 # ---------------------------------------------------------------- 5b. SUPPER (dusk on deck)
 scene("supper", "deck", "Supper", ("20:30", "21:15"), "warm", [
     L("N", "Later, they eat Benny's porridge on the deck, out of tin mugs, while the last of the light disappears behind the trees.", "warm", cam="wide"),
     L("N", "It's cream. Not grey.", "warm", cam="at 330 600 1.3"),
     L("O", "See? He learned.", "glad", cam="talk O"),
-    L("N", "Then Mrs. Okafor gets up, with a needle and thread from somewhere, and sews up the long rip in the back of Theo's jacket, stitch by stitch.", "warm", cam="at 1900 600 1.1", act="O:walk 1800 +.4"),
+    L("N", "Then Mrs. Okafor gets up, with a needle and thread from somewhere, and sews up the long rip in the back of Theo's jacket, stitch by stitch.", "warm", cam="at 1900 600 1.1", act="O:walk 1760 +.4"),
     L("O", "Hold still. Nobody in my family walks around in a ripped jacket.", "warm", cam="talk O"),
     L("T", "Your family?", "weak", cam="talk T"),
     L("O", "You heard me.", "warm", cam="talk O"),
@@ -257,12 +257,12 @@ scene("fog", "deck", "The fog", ("01:50", "02:24"), "ominous", [
     L("N", "Mitts sits up. The cabin door behind him is open. And Theo's bunk is empty.", "tense", cam="at -1050 560 1.15", act="M:sit; M:stand +2.4"),
     L("M", "Theo?", "whisper", cam="talk M"),
     L("N", "Biscuit is already up, ears flat, staring into the fog.", "tense", cam="close B", act="B:stand"),
-    L("N", "Mitts creeps across the deck, with Biscuit right behind him. Wet steel. Fog everywhere. He can only see a few metres ahead.", "tense", cam="follow", act="M:walk 1000 +.3; B:run 870 +.9"),
+    L("N", "Mitts creeps across the deck, with Biscuit right behind him. Wet steel. Fog everywhere. He can only see a few metres ahead.", "tense", cam="follow", act="M:walk 940 +.3; B:run 790 +.9"),
     L("N", "Then he hears it. Tap. Tap. Tap. Coming from the cargo hatch.", "ominous", cam="at 1700 620 1.1"),
     L("N", "Theo is kneeling next to the hatch, in his blanket. Tapping on the steel with one finger.", "ominous", cam="at 1340 640 1.4"),
     L("N", "Three short. Three long. Three short.", "ominous", cam="at 1360 660 1.8"),
     L("N", "And from below, something taps back.", "ominous", cam="at 1560 700 1.3", fx="knock"),
-    L("M", "Theo. Stop. Theo, stop it!", "tense", cam="talk M", act="M:walk 1060"),
+    L("M", "Theo. Stop. Theo, stop it!", "tense", cam="talk M", act="M:walk 1010"),
     L("N", "Mitts grabs his hand.", "tense", cam="at 1180 640 1.6"),
     L("N", "Theo looks up at him. His eyes are wet. But he's awake. He's completely awake.", "calm", cam="close T"),
     L("T", "I wasn't answering them, Mitts. I was listening. I needed to know what they're saying.", "weak", cam="talk T"),
@@ -278,16 +278,16 @@ scene("fog", "deck", "The fog", ("01:50", "02:24"), "ominous", [
     L("T", "In the cave, I used to hear them say the same thing, over and over. Not yet. They're not ready yet.", "ominous", cam="talk T"),
     L("M", "Ready for what?", "whisper", cam="talk M"),
     L("T", "I think they're ready now.", "ominous", cam="close T"),
-    L("N", "Mitts walks Theo back to his cabin. Then he sits down in front of the door, with his back against it. He doesn't sleep again.", "calm", cam="at -600 560 .75", act="B:run -1470 +.2; M:walk -1320 +.5; T:walk -1100 +.9; M:walk -1170 +6.2; M:sit +7.0"),
-], cast={"M": (-1100, "lie"), "B": (-1240, "lie"), "T": (1290, "crouch")}, day=7)
+    L("N", "Mitts walks Theo back to his cabin. Then he sits down in front of the door, with his back against it. He doesn't sleep again.", "calm", cam="follow", act="B:run -1640 +.2; M:walk -1440 +.3; T:walk -1100 +1.3; M:walk -1170 +6.4; M:sit +7.2"),
+], cast={"M": (-1100, "lie"), "B": (-1290, "lie"), "T": (1290, "crouch")}, day=7)
 
 # ---------------------------------------------------------------- 7. DAWN (the empty hold)
 scene("dawn", "deck", "First light", ("05:48", "05:58"), "ominous", [
-    L("N", "At first light, the captain comes running across the deck.", "tense", cam="at -300 560 .8", act="C:run -820"),
-    L("C", "Mitts. Theo. Up. Now. Both of you.", "tense", cam="talk C", act="M:stand +.4; M:walk -1350 +1.0"),
+    L("N", "At first light, the captain comes running across the deck.", "tense", cam="at -300 560 .8", act="C:run -740"),
+    L("C", "Mitts. Theo. Up. Now. Both of you.", "tense", cam="talk C", act="M:stand +.4; M:walk -1460 +1.0"),
     L("N", "The cargo hatch is open.", "ominous", cam="at 1570 560 .9"),
     L("N", "The big steel lid is standing straight up. The padlock is lying on the deck, snapped clean in half.", "ominous", cam="insert padlock"),
-    L("N", "Mitts walks to the edge, and looks down into the hold.", "tense", cam="at 1100 560 .8", act="C:walk 2150 +.2; T:walk 1950 +.5; M:walk 1300 +.9; B:run 1170 +1.3"),
+    L("N", "Mitts walks to the edge, and looks down into the hold.", "tense", cam="at 1100 560 .8", act="C:walk 2350 +.2; T:walk 1980 +.5; M:walk 1640 +1.0; B:run 1300 +1.6"),
     L("N", "It's empty. Forty chains, lying in the dark. Every one of them open.", "ominous", cam="insert holdempty"),
     L("C", "Tomas.", "weak", cam="talk C"),
     L("N", "From the hatch to the railing, there are wet footprints on the deck. Bare feet. Dozens of them. All going one way.", "ominous", cam="at 1200 640 1.0"),
@@ -306,6 +306,6 @@ scene("dawn", "deck", "First light", ("05:48", "05:58"), "ominous", [
     L("X", "See you in Haven.", "whisper", cam="insert walkie2"),
     L("N", "Biscuit growls. Low, and long.", "ominous", cam="close B", fx="blackout"),
     L("-", "", "ominous", cam="wide", hold=1.6),
-], cast={"M": (-1170, "sit"), "B": (-1470, "lie"), "T": (-1100, "stand"), "O": (-1750, "sit"), "C": (2600, "stand", -1)}, day=8)
+], cast={"M": (-1170, "sit"), "B": (-1700, "lie"), "T": (-1100, "stand"), "O": (-1950, "sit"), "C": (2600, "stand", -1)}, day=7)
 
-scene("end", "end", "End card", ("05:58", "05:58"), "calm", [], hold=11.0, day=8)
+scene("end", "end", "End card", ("05:58", "05:58"), "calm", [], hold=11.0, day=7)

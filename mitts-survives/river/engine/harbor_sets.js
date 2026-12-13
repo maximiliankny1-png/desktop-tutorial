@@ -369,7 +369,7 @@ SETS.deck = {
       cap(c, bx + 700, G - 1180, bx + 700, G - 1380, 12, rail); cap(c, bx + 690, G - 1382, bx + 712, G - 1392, 12, rail); poly(c, [[bx + 900, G - 1180], [bx + 1080, G - 1200], [bx + 1090, G - 1188], [bx + 910, G - 1168]], rail);
       label(c, 'CORMORANT', bx + 540, G - 260, 70, mix('#2a3a5a', '#4a4e5a', night), 'center');
       // the deckchair (with blankets at night)
-      const dc = DECK_CHAIR; poly(c, [[dc - 90, G - 150], [dc + 90, G - 150], [dc + 70, G - 130], [dc - 70, G - 130]], mix('#3a6a9a', '#141e2e', night)); cap(c, dc - 80, G - 140, dc - 110, G, 7, '#6a5a48'); cap(c, dc + 80, G - 140, dc + 110, G, 7, '#6a5a48'); poly(c, [[dc - 90, G - 150], [dc - 70, G - 150], [dc - 150, G - 420], [dc - 170, G - 420]], mix('#3a6a9a', '#141e2e', night));
+      const dc = o.chairX != null ? o.chairX : DECK_CHAIR; poly(c, [[dc - 90, G - 150], [dc + 90, G - 150], [dc + 70, G - 130], [dc - 70, G - 130]], mix('#3a6a9a', '#141e2e', night)); cap(c, dc - 80, G - 140, dc - 110, G, 7, '#6a5a48'); cap(c, dc + 80, G - 140, dc + 110, G, 7, '#6a5a48'); poly(c, [[dc - 90, G - 150], [dc - 70, G - 150], [dc - 150, G - 420], [dc - 170, G - 420]], mix('#3a6a9a', '#141e2e', night));
     });
     if (typeof DECK_FG === 'function') DECK_FG(c, t, cam, o);
     if (night) layer(c, cam, 1, () => { c.fillStyle = 'rgba(4,6,20,.35)'; c.fillRect(-3400, -600, 9400, 2400); });

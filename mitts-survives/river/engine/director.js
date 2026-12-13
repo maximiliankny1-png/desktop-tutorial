@@ -53,7 +53,7 @@ function simulate() {
           seg(id, { t0: t0 + dur, x0: x1, x1, pose: pose === 'push' ? 'push' : 'stand', flip: f, still: pose === 'push', turn: true });
         } else { seg(id, { t0, x0: nowX, x1: nowX, pose, flip: l.flip }); if (pose === 'cough') seg(id, { t0: t0 + 1.8, x0: nowX, x1: nowX, pose: 'stand', flip: l.flip }); }
       });
-      if (S.chars.B && /growl/i.test(L.t)) { const b = last('B'), bx = posAt(b, L.start); seg('B', { t0: L.start, x0: bx, x1: bx, pose: 'growl', flip: b.flip }); seg('B', { t0: L.end + .4, x0: bx, x1: bx, pose: 'stand', flip: b.flip }); }
+      if (S.chars.B && /growl/i.test(L.t) && !/(^|;)\s*B:/.test(L.act || '')) { const b = last('B'), bx = posAt(b, L.start); seg('B', { t0: L.start, x0: bx, x1: bx, pose: 'growl', flip: b.flip }); seg('B', { t0: L.end + .4, x0: bx, x1: bx, pose: 'stand', flip: b.flip }); }
     });
   });
   // facing: a character only turns when it walks, when a shot places it, or to face the person it is talking with
@@ -370,7 +370,7 @@ function drawCaption(c, t) {
 }
 function clockText(S, t) { const a = clockMin(S.clock[0]), b = clockMin(S.clock[1]), m = Math.round(lerp(a, b, clamp((t - S.start) / S.dur))); const h = Math.floor(m / 60) % 24, mm = m % 60, ap = h >= 12 ? 'PM' : 'AM'; return `DAY ${S.day || 2} · ${((h + 11) % 12) + 1}:${String(mm).padStart(2, '0')} ${ap}`; }
 function drawHUD(c, t, S) { if (S.id === 'title' || S.id === 'end') return; c.save(); c.setTransform(SS, 0, 0, SS, 0, 0);
-  rr(c, 56, 44, 600, 56, 28); fl(c, '#e8483f'); c.fillStyle = '#fff'; c.font = '700 26px Poppins'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('MITTS SURVIVES · HARBOR STATION', 356, 74);
+  rr(c, 56, 44, 600, 56, 28); fl(c, '#e8483f'); c.fillStyle = '#fff'; c.font = '700 26px Poppins'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('MITTS SURVIVES · THE RIVER', 356, 74);
   rr(c, 56, 112, 340, 50, 25); fl(c, 'rgba(14,16,28,.8)'); circ(c, 92, 137, 9); fl(c, (Math.floor(t * 2) % 2) ? '#ff5a4a' : '#7a2a24'); c.fillStyle = '#fff'; c.font = '700 24px Poppins'; c.textAlign = 'left'; c.fillText(clockText(S, t), 114, 139); c.restore(); }
 // ---------- 8. frame ----------
 const grain = document.createElement('canvas'); grain.width = grain.height = 256; (() => { const g = grain.getContext('2d'), id = g.createImageData(256, 256), R = rng(5); for (let i = 0; i < id.data.length; i += 4) { const v = 128 + (R() - .5) * 150; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } g.putImageData(id, 0, 0); })();
