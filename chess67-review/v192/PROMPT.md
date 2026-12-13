@@ -1,0 +1,13 @@
+Chess 67 v1.9.2: small update (Lichess fullscreen + game import, a public Plus page for Paddle's review). Run git pull first. Work through it without asking. Use few turns and short output. Sonnet is fine for this one.
+
+PART A: LICHESS
+1. Fullscreen in Lichess games: the same fullscreen button and layout as our own online games (phone and desktop, the clock and move list stay usable). Leaving fullscreen never ends or resigns the game.
+2. Import Lichess games: in Game Review (next to the existing import), "From Lichess": type a Lichess username (or use the connected Lichess account), load their recent games through the public Lichess API (`/api/games/user/{username}`, NDJSON, `max=30`, with PGN, respecting rate limits and showing a friendly message on 429), list them (opponent, result, time control, date), and open any of them in Game Review. Chess960 and custom-start games must open from their real start position. No Lichess token needed for public games; if the account is connected, use the token so private/unlisted games also show.
+
+PART B: A PUBLIC PLUS PAGE (Paddle reviews the website before approving live payments)
+- Add a public page `/plus` on the website, reachable from the footer and from the Plus section, that shows even while `plus_live` is off: what Plus includes, the prices ($2.99 / month, $19.99 / year), that it renews automatically and can be cancelled any time, and links to Terms, Privacy, the refund/withdrawal section and the legal notice (Impressum) with a contact email. Same look as the app, all 41 languages for the short texts. No buy button while `plus_live` is off ("Coming soon").
+- Check that Terms name Paddle as the reseller/merchant of record for payments and say how refunds work (Paddle handles them). Update `scripts/legal-pages.mjs` if not, and run `npm run legal`.
+
+PART C: QA, RELEASE
+- Tests green; one real Lichess import on the live site; `/plus` checked on phone and desktop.
+- Bump to 1.9.2, release all five downloads, deploy, install on the user's PC, short summary.
