@@ -16,7 +16,7 @@ body{margin:0;background:transparent}</style></head><body><canvas id="c" width="
 <script>
 // Shorts title overlays (1080x1920 PNG, transparent window y 656..1264 for the 16:9 video). Every part has its own title design.
 const cv = document.getElementById('c'), c = cv.getContext('2d'), W = 1080, H = 1920, VY = 656, BH = 608, VB = VY + BH;
-const SERIES = 'MITTS SURVIVES · HARBOR STATION';
+const SERIES = 'MITTS SURVIVES · THE RIVER';
 function rng(s) { return () => (s = (s * 16807) % 2147483647) / 2147483647; }
 function grad(x0, y0, x1, y1, st) { const g = c.createLinearGradient(x0, y0, x1, y1); st.forEach(([o, col]) => g.addColorStop(o, col)); return g; }
 function rg(x, y, r0, r1, st) { const g = c.createRadialGradient(x, y, r0, x, y, r1); st.forEach(([o, col]) => g.addColorStop(o, col)); return g; }
@@ -35,8 +35,8 @@ function stripes(y, h, a, b, sw = 60, ang = 1) { c.save(); c.beginPath(); c.rect
 function noise(alpha, seed = 7, y0 = 0, y1 = H) { const r = rng(seed); c.save(); for (let i = 0; i < 9000; i++) { c.fillStyle = r() < .5 ? `rgba(0,0,0,${alpha})` : `rgba(255,255,255,${alpha})`; c.fillRect(r() * W, y0 + r() * (y1 - y0), 2, 2); } c.restore(); }
 function windowFrame(col, lw = 8, r = 0) { c.save(); c.lineWidth = lw; c.strokeStyle = col; c.beginPath(); c.roundRect(-lw, VY - lw / 2, W + lw * 2, BH + lw, r); c.stroke(); c.restore(); }
 function cutWindow() { c.save(); c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000'; c.fillRect(0, VY, W, BH); c.restore(); }
-function nextLine(n, NP) { return n < NP ? `FOLLOW FOR PART ${n + 1}` : 'TO BE CONTINUED…'; }
-const YT = 'FULL VIDEO ON YOUTUBE @mitts_survives';
+function nextLine(n, NP) { return 'WATCH THE FULL EPISODE'; }
+const YT = 'ON YOUTUBE · @mitts_survives';
 
 const STYLES = {
   // 1: an old radio set: LCD display, speaker grille, green glow
@@ -44,10 +44,10 @@ const STYLES = {
     c.fillStyle = grad(0, 0, 0, H, [[0, '#2b2d2a'], [1, '#1a1b19']]); c.fillRect(0, 0, W, H); noise(.05, 3);
     rr(40, 70, W - 80, 540, 34, grad(0, 70, 0, 610, [[0, '#3c3f3a'], [1, '#262824']]), '#111', 6);
     for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(130 + i * 70, 140, 18, 0, 7); c.fillStyle = i ? '#555' : '#c8362f'; c.fill(); }
-    txt('HARBOR STATION RX-9', W - 90, 140, 'Bebas', 44, '#9aa094', { align: 'right', ls: 4 });
+    txt('CORMORANT RX-9', W - 90, 140, 'Bebas', 44, '#9aa094', { align: 'right', ls: 4 });
     rr(90, 190, W - 180, 330, 18, '#0d1f12', '#000', 6);
     c.save(); c.globalAlpha = .12; for (let y = 200; y < 515; y += 6) { c.fillStyle = '#7dff9b'; c.fillRect(96, y, W - 192, 2); } c.restore();
-    txt(`CH 09   PART ${String(n).padStart(2, '0')}/${NP}   ▮▮▮▯`, W / 2, 245, 'VT', 58, '#7dff9b', { glow: '#2bff6a', blur: 18 });
+    txt(`CH 09   CLIP ${String(n).padStart(2, '0')}/${NP}   ▮▮▮▯`, W / 2, 245, 'VT', 58, '#7dff9b', { glow: '#2bff6a', blur: 18 });
     txt(sp.title, W / 2, 390, 'VT', 150, '#b6ffc6', { glow: '#2bff6a', blur: 34, maxw: 860 });
     txt('▸ ' + SERIES, W / 2, 482, 'VT', 44, '#5fd07b', { maxw: 840 });
     windowFrame('#111', 14, 8);
@@ -64,7 +64,7 @@ const STYLES = {
     paper(50, 620, 11); c.save(); c.globalAlpha = .5; noise(.06, 5, 50, 620); c.restore();
     txt('— TELEGRAM —', W / 2, 115, 'Elite', 50, '#7a2b20', { ls: 6 });
     c.fillStyle = '#7a2b20'; c.fillRect(90, 150, W - 180, 4); c.fillRect(90, 160, W - 180, 2);
-    txt(`FROM: THE CORMORANT   PART ${n} OF ${NP}`, W / 2, 215, 'Elite', 40, '#2c2a26');
+    txt(`FROM: THE CORMORANT   CLIP ${n} OF ${NP}`, W / 2, 215, 'Elite', 40, '#2c2a26');
     txt(sp.title + ' STOP', W / 2, 340, 'Elite', 120, '#1c1a17', { maxw: 900 });
     txt('–··  –––  –·  ·––––·  –', W / 2, 455, 'Elite', 60, '#7a2b20', { ls: 4 });
     txt(SERIES, W / 2, 545, 'Elite', 34, '#5a554b');
@@ -78,7 +78,7 @@ const STYLES = {
     c.fillStyle = '#17121c'; c.fillRect(0, 0, W, H);
     c.save(); c.strokeStyle = 'rgba(255,255,255,.05)'; c.lineWidth = 3; for (let y = 0; y < H; y += 56) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); for (let x = (y / 56 % 2) * 60; x < W; x += 120) { c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + 56); c.stroke(); } } c.restore();
     c.fillStyle = rg(W / 2, 320, 50, 600, [[0, 'rgba(255,60,170,.25)'], [1, 'rgba(255,60,170,0)']]); c.fillRect(0, 0, W, VY);
-    txt(`PART   ${n}/${NP}`, W / 2, 120, 'Monoton', 70, '#8ff6ff', { glow: '#18d4ff', blur: 30, passes: 3 });
+    txt(`CLIP   ${n}/${NP}`, W / 2, 120, 'Monoton', 70, '#8ff6ff', { glow: '#18d4ff', blur: 30, passes: 3 });
     const sp3 = t => t.replace(/ /g, '   '); const words = sp.title.split(' '), half = Math.ceil(words.length / 2), l1 = words.slice(0, half).join(' '), l2 = words.slice(half).join(' ');
     if (l2) { txt(sp3(l1), W / 2, 290, 'Monoton', 130, '#ffd0ee', { glow: '#ff2fa8', blur: 40, passes: 3 }); txt(sp3(l2), W / 2, 440, 'Monoton', 130, '#ffd0ee', { glow: '#ff2fa8', blur: 40, passes: 3 }); }
     else txt(sp3(l1), W / 2, 360, 'Monoton', 150, '#ffd0ee', { glow: '#ff2fa8', blur: 40, passes: 3 });
@@ -94,7 +94,7 @@ const STYLES = {
     c.strokeStyle = '#e07a7a'; c.lineWidth = 4; c.beginPath(); c.moveTo(120, 0); c.lineTo(120, H); c.stroke();
     for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(58, 200 + i * 520, 22, 0, 7); c.fillStyle = '#20262e'; c.fill(); }
     txt('Day 1,204 · coastguard hut', 160, 150, 'Marker', 46, '#3d4f8a', { align: 'left' });
-    txt(`Part ${n} / ${NP}`, W - 70, 150, 'Marker', 46, '#c8362f', { align: 'right' });
+    txt(`Clip ${n} / ${NP}`, W - 70, 150, 'Marker', 46, '#c8362f', { align: 'right' });
     c.save(); c.translate(W / 2 + 40, 330); c.rotate(-.03); txt(sp.title, 0, 0, 'Marker', 140, '#1d2547', { maxw: 860 }); c.restore();
     c.strokeStyle = '#c8362f'; c.lineWidth = 7; c.beginPath(); c.moveTo(180, 425); c.bezierCurveTo(400, 410, 700, 440, 980, 415); c.stroke();
     txt(SERIES.toLowerCase(), W / 2 + 40, 540, 'Marker', 40, '#3d4f8a');
@@ -107,7 +107,7 @@ const STYLES = {
     c.fillStyle = grad(0, 0, 0, H, [[0, '#060a1c'], [.5, '#111a3a'], [1, '#060a1c']]); c.fillRect(0, 0, W, H);
     const r = rng(19); for (let i = 0; i < 240; i++) { c.globalAlpha = .3 + r() * .7; c.fillStyle = '#fff'; c.beginPath(); c.arc(r() * W, r() * H, r() * 2.4 + .4, 0, 7); c.fill(); } c.globalAlpha = 1;
     c.beginPath(); c.arc(880, 150, 60, 0, 7); c.fillStyle = '#f5ecd0'; c.fill(); c.beginPath(); c.arc(905, 135, 58, 0, 7); c.fillStyle = '#0a1028'; c.fill();
-    txt(`— Part ${n} of ${NP} —`, W / 2, 170, 'Lora', 46, '#c9b98a', { ls: 3 });
+    txt(`— Clip ${n} of ${NP} —`, W / 2, 170, 'Lora', 46, '#c9b98a', { ls: 3 });
     txt(sp.title, W / 2, 330, 'Abril', 118, '#f5ecd0', { glow: 'rgba(255,220,140,.6)', blur: 30, maxw: 900 });
     c.strokeStyle = '#c9b98a'; c.lineWidth = 2; c.beginPath(); c.moveTo(250, 430); c.lineTo(460, 430); c.moveTo(620, 430); c.lineTo(830, 430); c.stroke();
     c.beginPath(); c.arc(W / 2, 430, 10, 0, 7); c.fillStyle = '#ffcf5a'; c.shadowColor = '#ffcf5a'; c.shadowBlur = 20; c.fill(); c.shadowBlur = 0;
@@ -120,7 +120,7 @@ const STYLES = {
   hazard(n, NP, sp) {
     c.fillStyle = '#141414'; c.fillRect(0, 0, W, H);
     stripes(40, 90, '#f2c230', '#141414', 55); stripes(VY - 70, 50, '#f2c230', '#141414', 40);
-    txt(`WARNING · PART ${n}/${NP}`, W / 2, 210, 'BlackOps', 64, '#f2c230', { ls: 2 });
+    txt(`WARNING · CLIP ${n}/${NP}`, W / 2, 210, 'BlackOps', 64, '#f2c230', { ls: 2 });
     rr(70, 270, W - 140, 220, 16, '#f2c230');
     txt(sp.title, W / 2, 384, 'BlackOps', 130, '#141414', { maxw: 880 });
     txt(SERIES, W / 2, 545, 'Bebas', 46, '#f2c230', { ls: 5 });
@@ -134,7 +134,7 @@ const STYLES = {
     c.fillStyle = '#ffd23a'; c.fillRect(0, 0, W, H);
     c.save(); c.translate(W / 2, 330); for (let i = 0; i < 28; i++) { c.rotate(Math.PI * 2 / 28); c.fillStyle = i % 2 ? '#ffb21f' : '#ffd23a'; c.beginPath(); c.moveTo(0, 0); c.lineTo(1400, -150); c.lineTo(1400, 150); c.fill(); } c.restore();
     c.fillStyle = 'rgba(200,60,20,.18)'; for (let y = 0; y < H; y += 26) for (let x = (y / 26 % 2) * 13; x < W; x += 26) { c.beginPath(); c.arc(x, y, 5, 0, 7); c.fill(); }
-    c.save(); c.translate(150, 100); c.rotate(-.08); rr(-90, -46, 260, 92, 10, '#e8483f', '#111', 7); txt(`PART ${n}`, 40, 4, 'Bangers', 70, '#fff'); c.restore();
+    c.save(); c.translate(150, 100); c.rotate(-.08); rr(-90, -46, 260, 92, 10, '#e8483f', '#111', 7); txt(`CLIP ${n}`, 40, 4, 'Bangers', 70, '#fff'); c.restore();
     c.beginPath(); c.ellipse(W / 2, 340, 470, 175, 0, 0, 7); c.moveTo(700, 480); c.lineTo(820, 600); c.lineTo(600, 500); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 9; c.strokeStyle = '#111'; c.stroke();
     c.beginPath(); c.ellipse(W / 2, 340, 470, 175, 0, 0, 7); c.fillStyle = '#fff'; c.fill();
     txt(sp.title + '!', W / 2, 345, 'Bangers', 140, '#111', { maxw: 820, ls: 3 });
@@ -179,7 +179,7 @@ const STYLES = {
     const tapeAt = (y, rot, word) => { c.save(); c.translate(W / 2, y); c.rotate(rot); c.fillStyle = '#ffd600'; c.fillRect(-W, -40, W * 2, 80); c.fillStyle = '#111';
       c.font = '50px Bebas'; c.textAlign = 'center'; c.textBaseline = 'middle'; const step = c.measureText(word).width + 50; for (let x = -W; x < W; x += step) c.fillText(word, x, 4); c.restore(); };
     tapeAt(90, -.06, 'DANGER  ✕  DO NOT CROSS  ✕');
-    txt(`PART ${n} / ${NP}`, W / 2, 210, 'Bebas', 80, '#ff8a7a', { ls: 10 });
+    txt(`CLIP ${n} / ${NP}`, W / 2, 210, 'Bebas', 80, '#ff8a7a', { ls: 10 });
     txt(sp.title, W / 2, 360, 'Bebas', 200, '#fff', { maxw: 980, shadow: '#000', sx: 0, sy: 10 });
     txt(SERIES, W / 2, 500, 'Bebas', 48, '#ffb3a8', { ls: 6 });
     tapeAt(600, .03, 'CAUTION  ✕  PALE AHEAD  ✕');
@@ -191,7 +191,7 @@ const STYLES = {
   tide(n, NP, sp) {
     c.fillStyle = grad(0, 0, 0, H, [[0, '#0b3c5d'], [.35, '#0e5a7a'], [.65, '#0b3c5d'], [1, '#06223a']]); c.fillRect(0, 0, W, H);
     c.lineWidth = 4; for (let k = 0; k < 9; k++) { c.strokeStyle = `rgba(190,235,255,${.08 + k * .02})`; c.beginPath(); for (let x = 0; x <= W; x += 10) c.lineTo(x, 470 + k * 22 + Math.sin(x / 70 + k) * 12); c.stroke(); }
-    rr(70, 70, 360, 76, 38, 'rgba(255,255,255,.16)'); txt(`TIDE · PART ${n}/${NP}`, 250, 110, 'Poppins', 34, '#e6f7ff');
+    rr(70, 70, 360, 76, 38, 'rgba(255,255,255,.16)'); txt(`TIDE · CLIP ${n}/${NP}`, 250, 110, 'Poppins', 34, '#e6f7ff');
     txt(sp.title, W / 2, 300, 'Abril', 136, '#ffffff', { maxw: 940, shadow: 'rgba(0,20,40,.5)' });
     c.strokeStyle = '#7fe0ff'; c.lineWidth = 6; c.beginPath(); for (let x = 140; x <= 940; x += 8) c.lineTo(x, 410 - Math.sin((x - 140) / 800 * Math.PI * 3) * 26); c.stroke();
     txt(SERIES, W / 2, 615, 'Poppins', 32, '#bfefff', { ls: 2 });
@@ -205,7 +205,7 @@ const STYLES = {
     c.fillStyle = grad(0, 0, 0, VY, [[0, '#3b2a6b'], [.45, '#e8607a'], [1, '#ffb15a']]); c.fillRect(0, 0, W, VY);
     c.fillStyle = rg(W / 2, 600, 40, 420, [[0, 'rgba(255,240,180,1)'], [.3, 'rgba(255,220,140,.8)'], [1, 'rgba(255,200,120,0)']]); c.fillRect(0, 0, W, VY);
     c.beginPath(); c.arc(W / 2, 640, 170, Math.PI, 0); c.fillStyle = '#fff4c8'; c.fill();
-    txt(`PART ${n}/${NP}`, W / 2, 110, 'Anton', 66, '#fff4c8', { ls: 6 });
+    txt(`CLIP ${n}/${NP}`, W / 2, 110, 'Anton', 66, '#fff4c8', { ls: 6 });
     txt(sp.title, W / 2, 300, 'Anton', 170, '#2a1640', { maxw: 980 });
     txt(SERIES, W / 2, 440, 'Poppins', 34, '#2a1640', { ls: 2 });
     c.fillStyle = grad(0, VB, 0, H, [[0, '#ffb15a'], [.4, '#c64f6e'], [1, '#2a1640']]); c.fillRect(0, VB, W, H - VB);
@@ -219,7 +219,7 @@ const STYLES = {
     rr(80, 70, W - 160, 300, 24, '#16161a', '#2c2c33', 6);
     txt('88:88', W / 2, 225, 'Rubik', 170, '#2a0d0d');
     txt('02:00', W / 2, 225, 'Rubik', 170, '#ff3b30', { glow: '#ff1a10', blur: 30 });
-    txt(`PART ${n}/${NP}  ·  AT THE LADDER`, W / 2, 330, 'Poppins', 30, '#888');
+    txt(`CLIP ${n}/${NP}  ·  THE RUN`, W / 2, 330, 'Poppins', 30, '#888');
     txt(sp.title, W / 2, 470, 'Rubik', 96, '#fff', { maxw: 920 });
     txt(SERIES, W / 2, 575, 'Poppins', 32, '#ff6b62', { ls: 2 });
     windowFrame('#ff3b30', 5);
@@ -234,7 +234,7 @@ const STYLES = {
       rr(x + 18, y + 18, w - 36, h - 36, 18, null, 'rgba(90,60,10,.6)', 3);
       [[x + 40, y + 40], [x + w - 40, y + 40], [x + 40, y + h - 40], [x + w - 40, y + h - 40]].forEach(([a, b]) => { c.beginPath(); c.arc(a, b, 11, 0, 7); c.fillStyle = grad(a - 10, b - 10, a + 10, b + 10, [[0, '#fff0b8'], [1, '#7a5418']]); c.fill(); }); };
     plate(70, 110, W - 140, 440);
-    txt(`· VESSEL LOG · PART ${n} OF ${NP} ·`, W / 2, 200, 'Bebas', 46, '#5a3a0c', { ls: 5 });
+    txt(`· VESSEL LOG · CLIP ${n} OF ${NP} ·`, W / 2, 200, 'Bebas', 46, '#5a3a0c', { ls: 5 });
     txt(sp.title, W / 2, 330, 'Abril', 130, '#4a2e06', { maxw: 820, shadow: 'rgba(255,240,190,.6)', sx: 0, sy: 4 });
     txt(SERIES, W / 2, 455, 'Bebas', 42, '#5a3a0c', { ls: 5 });
     windowFrame('#c8973c', 10, 6);
@@ -263,16 +263,16 @@ const STYLES = {
     c.fillStyle = rg(W / 2, 330, 30, 640, [[0, 'rgba(200,0,0,.35)'], [1, 'rgba(200,0,0,0)']]); c.fillRect(0, 0, W, VY);
     const morse = '··· ––– ···'; let x = 200; c.fillStyle = '#ff2b20'; c.shadowColor = '#ff2b20'; c.shadowBlur = 24;
     for (const ch of morse) { if (ch == '·') { c.beginPath(); c.arc(x, 120, 16, 0, 7); c.fill(); x += 52; } else if (ch == '–') { rr(x - 16, 104, 70, 32, 16, '#ff2b20'); x += 92; } else x += 40; } c.shadowBlur = 0;
-    txt(`FINAL PART · ${n}/${NP}`, W / 2, 220, 'Poppins', 36, '#ff8a80', { ls: 6 });
+    txt(`CLIP ${n}/${NP}`, W / 2, 220, 'Poppins', 36, '#ff8a80', { ls: 6 });
     txt(sp.title, W / 2, 380, 'Anton', 200, '#fff', { glow: '#ff1a10', blur: 40 });
     txt(SERIES, W / 2, 540, 'Poppins', 34, '#ff8a80', { ls: 3 });
     windowFrame('#ff2b20', 5);
-    txt('TO BE CONTINUED…', W / 2, VB + 220, 'Anton', 96, '#fff', { glow: '#ff1a10', blur: 30, ls: 4 });
-    txt('NEXT: THE RIVER', W / 2, VB + 330, 'Poppins', 44, '#ff8a80', { ls: 4 });
+    txt('WATCH THE FULL EPISODE', W / 2, VB + 220, 'Anton', 80, '#fff', { glow: '#ff1a10', blur: 30, ls: 4 });
+    txt('NEXT: BACK TO HAVEN', W / 2, VB + 330, 'Poppins', 44, '#ff8a80', { ls: 4 });
     txt(YT, W / 2, VB + 420, 'Poppins', 34, '#aaa');
   },
 };
-const ORDER = ['radio', 'telegram', 'neon', 'logbook', 'night', 'hazard', 'comic', 'slate', 'folder', 'tape', 'tide', 'sunrise', 'timer', 'brass', 'ledger', 'sos'];
+const ORDER = ['comic', 'tide', 'hazard', 'night', 'timer', 'neon', 'sos'];
 window.overlay = async (n, NP, sp) => {
   await Promise.all(['Anton', 'Elite', 'Marker', 'Bungee', 'VT', 'Bebas', 'Monoton', 'Rubik', 'Bangers', 'Abril', 'BlackOps', 'Poppins', 'Lora'].map(f => document.fonts.load(`60px ${f}`, 'AZ09·–')));
   c.clearRect(0, 0, W, H); c.save(); STYLES[ORDER[(n - 1) % ORDER.length]](n, NP, sp); c.restore(); cutWindow();

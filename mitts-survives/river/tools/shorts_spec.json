@@ -1,18 +1,9 @@
 [
- {"end": "Is that door going to hold?", "title": "THEY KNOW HIS NAME", "head": ["THEY KNOW", "HIS NAME!"], "t": 17, "cx": 0.5, "br": 1, "cy": 0.5, "z": 1.05},
- {"end": "Don't. Come. To. The. Dock.", "title": "THE MORSE CODE", "head": ["DON'T COME", "TO THE DOCK"], "t": 143, "cx": 0.42, "br": 1, "cy": 0.5, "z": 1.0},
- {"end": "Or the ones who've been talking on the radio are coming.", "title": "ANSWER THE SHIPS", "head": ["THEY", "ANSWERED!"], "t": 201, "cx": 0.55, "br": 1, "cy": 0.45, "z": 1.1},
- {"end": "Outside, something is walking up the hill.", "title": "ACTING STRANGE", "head": ["SOMETHING'S", "OUTSIDE…"], "t": 304, "cx": 0.3, "br": 1.15, "cy": 0.6, "z": 1.25},
- {"end": "Mrs. Okafor's cane goes tap, tap, tap", "title": "WE SAW YOUR LIGHT", "head": ["WE SAW", "YOUR LIGHT"], "t": 322, "cx": 0.33, "br": 1.15, "cy": 0.55, "z": 1.1},
- {"end": "Mitts is still crouched by the drain", "title": "THE BOTTLE", "head": ["DON'T", "MOVE!"], "t": 443, "cx": 0.6, "br": 1, "cy": 0.5, "z": 1.0},
- {"end": "A big radio sits on the desk.", "title": "400 ON THE DOCK", "head": ["400 OF", "THEM!"], "t": 490, "cx": 0.2, "br": 1, "cy": 0.45, "z": 1.5},
- {"end": "On the dock, four hundred heads turn at once.", "title": "THE HARBOUR OFFICE", "head": ["400 HEADS", "TURN…"], "t": 610, "cx": 0.5, "br": 1, "cy": 0.55, "z": 1.25},
- {"end": "Mitts hands him the radio.", "title": "THEO'S PLAN", "head": ["THEO HAS", "A PLAN"], "t": 645, "cx": 0.45, "br": 1, "cy": 0.5, "z": 1.0},
- {"end": "One Pale stops. A tall one", "title": "ACROSS THE DOCK", "head": ["ONE OF THEM", "STOPPED…"], "t": 760, "cx": 0.55, "br": 1, "cy": 0.48, "z": 1.2},
- {"end": "Now!", "title": "THE BREAKWATER", "head": ["ONE WAVE", "AND WE'RE GONE"], "t": 843, "cx": 0.4, "br": 1, "cy": 0.5, "z": 1.1},
- {"end": "A grey motor boat, with three people", "title": "FIRST LIGHT", "head": ["WHERE IS", "THE BOAT?"], "t": 882, "cx": 0.5, "br": 1, "cy": 0.5, "z": 1.0},
- {"end": "For a second, he's gone. Just white water.", "title": "TWO MINUTES", "head": ["TWO", "MINUTES!"], "t": 955, "cx": 0.25, "br": 1, "cy": 0.55, "z": 1.2},
- {"end": "Captain Ines Varga. Welcome aboard", "title": "THE CORMORANT", "head": ["WE MADE", "IT!"], "t": 1044, "cx": 0.45, "br": 1, "cy": 0.5, "z": 1.0},
- {"end": "She looks at the word next to Theo's name.", "title": "RETURNED", "head": ["WHAT DOES", "RETURNED MEAN?"], "t": 1116, "cx": 0.55, "br": 1, "cy": 0.5, "z": 1.0},
- {"end": null, "title": "THE HOLD", "head": ["DON'T OPEN", "THE HOLD!"], "t": 1186, "cx": 0.62, "br": 1.15, "cy": 0.5, "z": 1.0}
+ {"start": "The captain stays back. Mitts walks up", "end": "Nobody answers them. Not ever.", "title": "OPEN THE DOOR", "head": ["THEY KNOW", "HIS NAME!"], "t": 0, "cx": 0.5, "br": 1, "cy": 0.5, "z": 1.0},
+ {"start": "There's a whole town here, half underwater", "end": "the knocking fades under the noise", "title": "THE DROWNED TOWN", "head": ["THEY'RE ALL", "WATCHING"], "t": 0, "cx": 0.5, "br": 1, "cy": 0.5, "z": 1.0},
+ {"start": "A sailor lays a long plank", "end": "They heard.", "title": "THEY HEARD US", "head": ["THEY", "HEARD US"], "t": 0, "cx": 0.5, "br": 1, "cy": 0.5, "z": 1.0},
+ {"start": "Mitts takes the bottle of cooking oil", "end": "the Pale come running", "title": "COME HOME, THEO", "head": ["COME HOME,", "THEO…"], "t": 0, "cx": 0.5, "br": 1, "cy": 0.5, "z": 1.0},
+ {"start": "Mrs. Okafor leans on the horn", "end": "Not one of them jumps.", "title": "RUN!", "head": ["RUN FOR", "THE SHIP!"], "t": 0, "cx": 0.5, "br": 1, "cy": 0.5, "z": 1.0},
+ {"start": "At two in the morning, something wakes him", "end": "I think they're ready now.", "title": "THEY'RE COUNTING US", "head": ["THEY'RE", "COUNTING US"], "t": 0, "cx": 0.5, "br": 1, "cy": 0.5, "z": 1.0},
+ {"start": "At first light, the captain comes running", "end": "Biscuit growls. Low, and long.", "title": "SEE YOU IN HAVEN", "head": ["THE HOLD", "IS EMPTY"], "t": 0, "cx": 0.5, "br": 1, "cy": 0.5, "z": 1.0}
 ]
