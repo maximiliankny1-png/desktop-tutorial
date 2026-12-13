@@ -1,0 +1,10 @@
+seg/
+stills/
+*.mp4
+audio.wav
+events.json
+__pycache__/
+voice.log
+make.log
+out/
+vo/

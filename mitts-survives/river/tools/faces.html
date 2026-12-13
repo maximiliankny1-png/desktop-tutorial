@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Poppins;font-weight:700;src:url(../../dead-city/source/engine/fonts/Poppins-Bold.ttf)}body{margin:0;background:#000}</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="../engine/core.js"></script><script src="../engine/cast.js"></script>
+<script>
+const c = document.getElementById('c').getContext('2d');
+const MF = { panic: { eye: 'wide', raise: .7, tilt: -.6, mouth: 'open' }, tense: { raise: .1, tilt: .45, mouth: 'frown' }, ominous: { raise: .3, tilt: -.45, mouth: 'frown' }, whisper: { raise: .2, tilt: -.35, mouth: 'flat', eye: 'wide' }, weak: { tilt: -.7, eye: 'half', mouth: 'frown' }, warm: { tilt: -.15, mouth: 'smile' }, glad: { raise: .25, mouth: 'grin' }, calm: { mouth: 'smile' } };
+window.draw = (t) => { c.fillStyle = '#dfe6e0'; c.fillRect(0, 0, 1920, 1080);
+  Object.keys(MF).forEach((m, i) => { human(c, { kind: ['mitts','theo','okafor','pell'][i % 4], x: 140 + i * 230, y: 560, s: 640, t, pose: 'stand', face: MF[m], cane: true, pack: true }); c.fillStyle = '#000'; c.font = '700 26px Poppins'; c.fillText(m, 90 + i * 230, 600); });
+  c.fillStyle = '#5d7186'; c.fillRect(980, 1000 - 230, 240, 230); const ca = t * 5.5, cx = 990, cy = 1000 - 130; c.lineWidth = 8; c.strokeStyle = '#333'; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(ca) * 40, cy + Math.sin(ca) * 40); c.stroke();
+  human(c, { kind: 'mitts', x: 990 - 104, y: 1000, s: 520, t, pose: 'pump', reach: [cx + Math.cos(ca) * 40, cy + Math.sin(ca) * 40], face: MF.tense, pack: true });
+  human(c, { kind: 'okafor', x: 1150, y: 1000, s: 478, t, pose: 'pour', flip: -1, reach: [cx + 24, cy - 70], face: MF.calm, cane: true });
+  biscuit(c, { x: 300, y: 1060, s: 420, t, pose: 'stand' }); biscuit(c, { x: 640, y: 1060, s: 420, t, pose: 'sit' });
+  human(c, { kind: 'pell', x: 1600, y: 1060, s: 900, t, pose: 'stand', face: MF.calm, flip: -1 });
+};
+draw(0);
+</script></body></html>

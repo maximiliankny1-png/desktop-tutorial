@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Poppins;font-weight:700;src:url(../../dead-city/source/engine/fonts/Poppins-Bold.ttf)}body{margin:0;background:#000}</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="../engine/core.js"></script><script src="../engine/cast.js"></script><script src="../engine/sets_a.js"></script><script src="../engine/sets_b.js"></script><script src="../engine/sets_c.js"></script><script src="../engine/cards.js"></script>
+<script>
+// preview of the new sets: draw(i) shows set number i with a typical camera and the cast placed
+const c = document.getElementById('c').getContext('2d');
+const V = [
+  ['road', { x: 1290, y: 600, z: .56 }, { tod: 'day', variant: 'city', dist: 4000, speed: 1 }],
+  ['road', { x: 1290, y: 600, z: .56 }, { tod: 'dusk', variant: 'mountain', dist: 9000, speed: 1, head: 1 }],
+  ['busint', { x: 1000, y: 560, z: .95 }, { tod: 'day', variant: 'fields', dist: 5000, speed: 1 }],
+  ['station', { x: 960, y: 580, z: .86 }, { faces: 1, hose: 1, cans: 4 }],
+  ['camp', { x: 900, y: 580, z: .75 }, { ring: 1, head: 1, brake: 1 }],
+  ['bridge', { x: 1600, y: 600, z: .62 }, { drop: 1 }],
+  ['rail', { x: 860, y: 560, z: .8 }, { dist: 3000, speed: 1, pump: 1 }],
+  ['sea', { x: 960, y: 580, z: .8 }, { dock: 1, blink: 1 }],
+];
+window.draw = i => { const [set, cam, o] = V[i]; c.setTransform(1, 0, 0, 1, 0, 0); SETS[set].draw(c, 1.2, cam, Object.assign({ t: 1.2 }, o));
+  if (['station', 'camp', 'bridge', 'sea'].includes(set)) layer(c, cam, 1, () => { human(c, { kind: 'mitts', x: 700, y: 880, s: 520, t: 1, pack: true }); biscuit(c, { x: 810, y: 880, s: 236, t: 1, crown: true }); human(c, { kind: 'okafor', x: 960, y: 880, s: 478, t: 1, cane: true }); human(c, { kind: 'theo', x: 450, y: 880, s: 545, t: 1 }); });
+  if (set === 'rail') layer(c, cam, 1, () => { human(c, { kind: 'mitts', x: 560, y: 770, s: 520, t: 1, pack: true }); human(c, { kind: 'theo', x: 1080, y: 770, s: 545, t: 1, flip: -1 }); biscuit(c, { x: 1300, y: 770, s: 236, t: 1, crown: true }); });
+};
+</script></body></html>
