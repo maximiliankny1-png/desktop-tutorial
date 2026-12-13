@@ -9,6 +9,10 @@ PART B: A PUBLIC PLUS PAGE (Paddle reviews the website before approving live pay
 - Change every other place that still says $2.99 / $19.99 (Plus section, ads posters, terms) to €2.99 / €19.99.
 - Check that Terms name Paddle as the reseller/merchant of record for payments and say how refunds work (Paddle handles them). Update `scripts/legal-pages.mjs` if not, and run `npm run legal`.
 
+PART D: PADDLE SANDBOX TEST (the user set up the sandbox account on 13 Dec)
+- The public sandbox values are in `.env.development` (client token, monthly and yearly price IDs, all in EUR). The user sets `PADDLE_ENV=sandbox`, `PADDLE_API_KEY` and `PADDLE_WEBHOOK_SECRET` on the dev Supabase project (mxjjwtahnrluwwtrosse) themselves. If `supabase secrets list --project-ref mxjjwtahnrluwwtrosse` doesn't show them yet, skip this part and say so.
+- On the dev build: buy monthly Plus with Paddle's test card (4242 4242 4242 4242, any future date, CVC 100), check the webhook arrives, Plus shows (golden king, limits gone), then cancel in the customer portal and check Plus ends. Same for yearly. Report what passed.
+
 PART C: QA, RELEASE
 - Tests green; one real Lichess import on the live site; `/plus` checked on phone and desktop.
 - Bump to 1.9.2, release all five downloads, deploy, install on the user's PC, short summary.
