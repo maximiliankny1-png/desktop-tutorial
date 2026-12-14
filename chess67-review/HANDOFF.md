@@ -59,3 +59,8 @@ git pull, then read chess67-review/v182/PROMPT.md and do v1.8.2.
 
 ## v1.10 plan (user, 13 Dec 2026)
 - Finish the exam translations: the new exam questions from v1.9 into all 41 languages, run on **Sonnet or Haiku** to save usage, after the weekly limit resets (week of 14 Dec; not 18-30 Dec).
+
+## v1.10.1 status (14 Dec 2026)
+- **Paused:** the exam translations wait for a fresh weekly usage limit (after 31 Dec).
+- **Done:** German, saved on branch `v1101-wip`, not merged. `v1101/PROMPT.md` says to resume from it.
+- **This week (user):** functions, bug fixes, ads and the Paddle setup. No translations.
