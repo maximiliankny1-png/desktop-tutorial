@@ -155,6 +155,8 @@ export default function Settings(props: { section?: string }) {
   const acc = useAccount();
   const set = settingsStore.set;
   const [confirmReset, setConfirmReset] = useState(false);
+  // a new language is only applied once confirmed, asked in the current one
+  const [pendingLanguage, setPendingLanguage] = useState<string | null>(null);
   const [pending, setPending] = useState<Backup | null>(null);
   const [pasteOpen, setPasteOpen] = useState(false);
   const [pasteText, setPasteText] = useState("");
@@ -517,11 +519,7 @@ export default function Settings(props: { section?: string }) {
               className="lang-select"
               aria-label={t("Language")}
               value={s.language || "auto"}
-              onChange={(e) => {
-                set({ language: e.target.value });
-                // the interface is built in the chosen language when the app starts
-                setTimeout(() => location.reload(), 60);
-              }}
+              onChange={(e) => setPendingLanguage(e.target.value)}
             >
               <option value="auto">{t("Match device")}</option>
               {LANGUAGES.map((l) => (
@@ -1349,6 +1347,34 @@ export default function Settings(props: { section?: string }) {
                 }}
               >
                 {t("Import")}
+              </button>
+            </div>
+          </div>
+        </Modal>
+      )}
+
+      {pendingLanguage && (
+        <Modal onClose={() => setPendingLanguage(null)} width={380}>
+          <div className="col" style={{ gap: 14 }}>
+            <h2>
+              {t("Change the language to {language}?", {
+                language: LANGUAGES.find((l) => l.code === pendingLanguage)?.name ?? t("Match device"),
+              })}
+            </h2>
+            <div className="row">
+              <button className="btn grow" onClick={() => setPendingLanguage(null)}>
+                {t("Cancel")}
+              </button>
+              <button
+                className="btn grow primary"
+                onClick={() => {
+                  set({ language: pendingLanguage });
+                  setPendingLanguage(null);
+                  // the interface is built in the chosen language when the app starts
+                  setTimeout(() => location.reload(), 60);
+                }}
+              >
+                {t("Change")}
               </button>
             </div>
           </div>
