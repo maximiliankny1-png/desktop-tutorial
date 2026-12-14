@@ -115,6 +115,7 @@ export const BOARD_THEMES: BoardTheme[] = [
 export const PIECE_SETS = [
   { id: "cburnett", name: "Classic", credit: "Colin M.L. Burnett, GPLv2+" },
   { id: "merida", name: "Merida", credit: "Armando Hernandez Marroquin, GPLv2+" },
+  { id: "meridian", name: "Meridian", credit: "Martin Sedlak, github.com/kmar, CC0, recoloured" },
   { id: "pirouetti", name: "Pirouetti", credit: "pirouetti, AGPLv3+" },
   // v1.7: more free sets from lichess (licences checked against lila's COPYING.md, see public/pieces/LICENSE.md)
   // v1.9.0: every set under a non-commercial licence (CC BY-NC / BY-NC-SA) was removed: Chess 67 sells Plus now

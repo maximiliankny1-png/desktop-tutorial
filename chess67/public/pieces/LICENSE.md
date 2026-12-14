@@ -17,6 +17,7 @@ The lichess sets are used unmodified, as distributed by lichess.org (github.com/
 | `rhosgfx/` | RhosGFX | RhosGFX | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `pixel/` | Pixel | therealqtpi | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.html) |
 | `shapes/` | Shapes | flugsio | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `meridian/` | Meridian (`meridian_shaded`, recoloured by us; not from lichess) | [Martin Sedlak](https://github.com/kmar/chess_svg_piece_sets) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `firi/` | Firi | [James Faure](https://github.com/jfaure/Firi-pieceset) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `kiwen-suwi/` | Kiwen-suwi | [neverRare](https://github.com/neverRare) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `letter/` | Letter | [usolando](https://lichess.org/@/usolando) | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.html) |

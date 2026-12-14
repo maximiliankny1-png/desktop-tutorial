@@ -20,7 +20,7 @@ const ok = (c, name, extra = "") => {
 };
 const browser = await chromium.launch({ channel: "chrome", args: ["--autoplay-policy=no-user-gesture-required"] });
 const errors = [];
-const NEW_SETS = ["firi", "kiwen-suwi", "letter", "mono", "shahi-ivory-brown", "walnut", "slate", "punch"];
+const NEW_SETS = ["meridian", "firi", "kiwen-suwi", "letter", "mono", "shahi-ivory-brown", "walnut", "slate", "punch"];
 const NEW_SOUNDS = ["10_glass", "11_woodblock", "12_hand_drum", "13_droplet"];
 const PGN = `[Event "t"]\n[White "Me"]\n[Black "Them"]\n[Result "1-0"]\n\n1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7# 1-0\n`;
 
@@ -68,7 +68,7 @@ for (const [name, w, h] of [["phone", 375, 812], ["desk", 1280, 800]]) {
   await page.locator(".piece-opt").first().waitFor();
   await page.waitForFunction(() => [...document.querySelectorAll(".piece-opt img")].every((i) => i.complete), null, { timeout: 60000 });
   const broken = await page.locator(".piece-opt img").evaluateAll((a) => a.filter((i) => !i.complete || !i.naturalWidth).map((i) => i.src));
-  ok((await page.locator(".piece-opt").count()) === 22 && !broken.length, `${name} 22 piece sets with previews`, broken.join(" "));
+  ok((await page.locator(".piece-opt").count()) === 23 && !broken.length, `${name} 23 piece sets with previews`, broken.join(" "));
   await page.screenshot({ path: join(shots, `pieces-${name}.png`), fullPage: true });
   for (const set of NEW_SETS) {
     for (const c of "wb")
