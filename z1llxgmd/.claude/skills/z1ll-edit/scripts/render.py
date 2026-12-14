@@ -131,6 +131,7 @@ for i, seg in enumerate(TL, 1):
     au.append('aresample=48000,aformat=channel_layouts=stereo')
     if seg['fr']: au.append(f"apad=pad_dur={seg['fr']}")
     au.append(f"atrim=0:{seg['dur'] + seg['fr']:.4f}")
+    L_ = seg['dur'] + seg['fr']; au.append(f'afade=t=in:st=0:d=0.03,afade=t=out:st={max(0, L_ - 0.03):.4f}:d=0.03')   # no clicks at cuts
     fo = tmp / f'seg{i:03d}.mp4'
     fc = f"[0:v]{','.join(v)}[v];[0:a:{mix_idx}]{','.join(au)}[a]"
     run(['ffmpeg', '-y', '-v', 'error', '-ss', f'{s0:.3f}', '-to', f'{s1:.3f}', '-i', str(src), '-filter_complex', fc,
