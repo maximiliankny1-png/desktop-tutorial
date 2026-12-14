@@ -1,0 +1,1733 @@
+{
+ "chunk": 8,
+ "courses": [
+  {
+   "id": "m-endgames",
+   "title": "Advanced Endgames"
+  },
+  {
+   "id": "m-theory",
+   "title": "Deep Opening Theory"
+  },
+  {
+   "id": "m-classics",
+   "title": "Classic Games of World Champions"
+  },
+  {
+   "id": "m-thinking",
+   "title": "Thinking Like a Master"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "m-vancura",
+   "questions": [
+    {
+     "q": "What is the result of the Vancura position with correct defence?",
+     "options": [
+      "A draw",
+      "A win for the side with the pawn",
+      "A win for the defender",
+      "Unclear"
+     ]
+    },
+    {
+     "q": "Where should the defending king stand?",
+     "options": [
+      "g7 (or h7)",
+      "Next to the pawn",
+      "a8",
+      "In the centre"
+     ]
+    },
+    {
+     "q": "Why shouldn't the king go towards the pawn?",
+     "options": [
+      "It allows a rook skewer trick that wins the rook",
+      "It's stalemate",
+      "It's illegal",
+      "The pawn promotes immediately"
+     ]
+    },
+    {
+     "q": "Where does the defending rook go in the key manoeuvre?",
+     "options": [
+      "To the 6th rank, attacking the pawn from the side",
+      "Behind the pawn on the a-file",
+      "To the 1st rank",
+      "To h8"
+     ]
+    },
+    {
+     "q": "Why f6 rather than g6 for the rook?",
+     "options": [
+      "From f6 it can still give the needed side checks",
+      "g6 is attacked by the pawn",
+      "f6 protects the king",
+      "No reason"
+     ]
+    },
+    {
+     "q": "Which pawn is involved in the Vancura position?",
+     "options": [
+      "An a-pawn (rook pawn) on the 6th",
+      "A d-pawn on the 2nd",
+      "A b-pawn on the 7th",
+      "No pawn"
+     ]
+    },
+    {
+     "q": "What does ...Ke7 run into?",
+     "options": [
+      "a6-a7 tricks with a rook skewer",
+      "A smothered mate",
+      "Stalemate",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "From where does the defending rook attack the a6 pawn?",
+     "options": [
+      "From the side, on the 6th rank",
+      "From behind on the a-file",
+      "From the front",
+      "It doesn't attack it"
+     ]
+    },
+    {
+     "q": "Does an extra g- or h-pawn for White change the result, per the lesson?",
+     "options": [
+      "No, it's still a draw",
+      "Yes, it's an easy win",
+      "It loses for White",
+      "It becomes stalemate"
+     ]
+    },
+    {
+     "q": "What does the side-on rook do to White's rook?",
+     "options": [
+      "Ties it to the defence of the pawn",
+      "Traps it",
+      "Forces a trade",
+      "Nothing"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-bnmate",
+   "questions": [
+    {
+     "q": "Which corner can you checkmate in with bishop and knight?",
+     "options": [
+      "A corner of the same colour as your bishop",
+      "Any corner",
+      "The opposite colour of your bishop",
+      "Only a1"
+     ]
+    },
+    {
+     "q": "Where will a smart defender run?",
+     "options": [
+      "To a corner of the opposite colour",
+      "To the centre",
+      "Next to your king",
+      "To the bishop's corner"
+     ]
+    },
+    {
+     "q": "Which of these can't force mate at all?",
+     "options": [
+      "Two knights alone",
+      "King and queen",
+      "King and rook",
+      "Two bishops"
+     ]
+    },
+    {
+     "q": "What is the first phase of the technique?",
+     "options": [
+      "Bring your king close and push the enemy king to the edge",
+      "Sacrifice the knight",
+      "Promote a pawn",
+      "Check with the bishop every move"
+     ]
+    },
+    {
+     "q": "How many moves do you have to deliver mate under the 50-move rule?",
+     "options": [
+      "50 moves",
+      "100 moves",
+      "20 moves",
+      "Unlimited"
+     ]
+    },
+    {
+     "q": "You have a light-squared bishop. In which corners can you mate?",
+     "options": [
+      "a8 and h1",
+      "a1 and h8",
+      "Any corner",
+      "None"
+     ]
+    },
+    {
+     "q": "What does the knight do when the king hides in the wrong corner?",
+     "options": [
+      "Controls the corner square and helps drive the king out",
+      "Gives endless checks",
+      "Goes to the centre",
+      "Gets traded"
+     ]
+    },
+    {
+     "q": "How many moves do you have under the 50-move rule?",
+     "options": [
+      "50",
+      "25",
+      "100",
+      "Unlimited"
+     ]
+    },
+    {
+     "q": "Which basic mate is the hardest?",
+     "options": [
+      "Bishop and knight",
+      "King and queen",
+      "King and rook",
+      "Two rooks"
+     ]
+    },
+    {
+     "q": "How should you practise this mate?",
+     "options": [
+      "Against an engine until it's automatic",
+      "Only by reading",
+      "Never; it's too rare",
+      "Only blindfold"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-ocb",
+   "questions": [
+    {
+     "q": "Why are opposite-coloured bishop endings drawish?",
+     "options": [
+      "The defending bishop can sacrifice itself for the pawns and the bishops never fight over the same squares",
+      "Bishops can't move",
+      "Kings can't approach",
+      "It's a rule"
+     ]
+    },
+    {
+     "q": "What is White's winning setup in the example?",
+     "options": [
+      "Pawn on e6, king on e5, then push f6 with support",
+      "Trade bishops",
+      "Push the pawns without the king",
+      "Bring the king to a8"
+     ]
+    },
+    {
+     "q": "Why does …Bb3 lose?",
+     "options": [
+      "White checks and walks the king to support e6",
+      "It hangs the bishop",
+      "It's stalemate",
+      "It allows mate in one"
+     ]
+    },
+    {
+     "q": "What happens if Black's bishop leaves its diagonal to attack f5?",
+     "options": [
+      "e6 is pushed immediately",
+      "Black wins a pawn",
+      "White must resign",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "How many correct defensive plans does Black have, according to the video?",
+     "options": [
+      "Only one, with many ways to go wrong",
+      "Dozens",
+      "None, it's lost",
+      "Two"
+     ]
+    },
+    {
+     "q": "Why can even two extra pawns fail to win with opposite bishops?",
+     "options": [
+      "The defending bishop can sacrifice itself for both pawns",
+      "Bishops can't move",
+      "Pawns can't promote",
+      "The king blocks itself"
+     ]
+    },
+    {
+     "q": "What can the defending bishop always do in the end?",
+     "options": [
+      "Sacrifice itself for the last pawn",
+      "Promote",
+      "Give perpetual check",
+      "Change colour"
+     ]
+    },
+    {
+     "q": "How does the correct defence stop the pawns?",
+     "options": [
+      "Blockade them on the bishop's colour with king and bishop",
+      "Attack with the king",
+      "Trade bishops",
+      "Push its own pawns"
+     ]
+    },
+    {
+     "q": "Which route does White's king take in the winning line against ...Bb3?",
+     "options": [
+      "d4-c5-d6, to the opposite side",
+      "Straight to h8",
+      "Back to e1",
+      "It stays put"
+     ]
+    },
+    {
+     "q": "Which White setup wins the example?",
+     "options": [
+      "Pawn on e6, king on e5, then f6 with the king's support",
+      "Pawn on a7",
+      "Queen promotion at once",
+      "Bishop trade"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-reti",
+   "questions": [
+    {
+     "q": "Who composed the famous study in the video?",
+     "options": [
+      "Richard Réti",
+      "Paul Morphy",
+      "Mikhail Tal",
+      "Magnus Carlsen"
+     ]
+    },
+    {
+     "q": "What is White's first move?",
+     "options": [
+      "Kg7",
+      "c7",
+      "Kh7",
+      "Kg8"
+     ]
+    },
+    {
+     "q": "Why does the diagonal king move work?",
+     "options": [
+      "It approaches both pawns at once",
+      "It gives check",
+      "It traps the black king",
+      "It promotes the c-pawn"
+     ]
+    },
+    {
+     "q": "What is the final result of the study?",
+     "options": [
+      "A draw",
+      "White wins",
+      "Black wins",
+      "Stalemate on move 2"
+     ]
+    },
+    {
+     "q": "Which fundamental tactic does the king's play illustrate?",
+     "options": [
+      "The double attack (two threats at once)",
+      "The pin",
+      "The skewer",
+      "The discovered check"
+     ]
+    },
+    {
+     "q": "In Réti's study, which pawn does White have?",
+     "options": [
+      "A c-pawn",
+      "An h-pawn",
+      "An a-pawn",
+      "None"
+     ]
+    },
+    {
+     "q": "After 1.Kg7 h4 2.Kf6, what does the king threaten?",
+     "options": [
+      "To catch the h-pawn",
+      "Mate",
+      "To promote at once",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "If Black takes on c6, how does White draw?",
+     "options": [
+      "The king steps into the square of the h-pawn and catches it",
+      "White promotes",
+      "Stalemate at once",
+      "White resigns"
+     ]
+    },
+    {
+     "q": "Why does the diagonal walk cost the king nothing?",
+     "options": [
+      "A diagonal step brings it closer in two directions at once",
+      "Kings move two squares",
+      "The board is smaller diagonally",
+      "It's a special rule"
+     ]
+    },
+    {
+     "q": "White Kh8, Pc6; Black Ka6, Ph5; White to move. Which move draws?",
+     "options": [
+      "Kg7",
+      "c7",
+      "Kh7",
+      "Kg8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-najdorf",
+   "questions": [
+    {
+     "q": "What is the signature move of the Najdorf?",
+     "options": [
+      "5…a6",
+      "5…g6",
+      "5…e5",
+      "5…Nc6"
+     ]
+    },
+    {
+     "q": "Which world champions used the Najdorf to great effect?",
+     "options": [
+      "Fischer and Kasparov",
+      "Capablanca and Tal",
+      "Steinitz and Lasker",
+      "Botvinnik and Smyslov"
+     ]
+    },
+    {
+     "q": "What does 2…d6 control?",
+     "options": [
+      "The e5 square",
+      "The h-file",
+      "The a8 corner",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Why does Black play …Nf6 before White gets c4?",
+     "options": [
+      "To invite Nc3, which blocks the c-pawn",
+      "To attack the queen",
+      "To castle quickly",
+      "To trade knights"
+     ]
+    },
+    {
+     "q": "If White plays f3 instead of Nc3, which plan creates pressure?",
+     "options": [
+      "…Nc6 and …Qb6",
+      "…h5",
+      "…Kd7",
+      "…Rb8"
+     ]
+    },
+    {
+     "q": "After 1.e4 c5, how can Black recapture a d4 pawn?",
+     "options": [
+      "With a flank pawn, keeping a central majority",
+      "Only with the queen",
+      "With the king",
+      "It can't"
+     ]
+    },
+    {
+     "q": "Why does Black play ...Nf6 before White gets c4?",
+     "options": [
+      "To invite Nc3, which blocks the c-pawn",
+      "To win a pawn",
+      "To castle at once",
+      "To trap the queen"
+     ]
+    },
+    {
+     "q": "What does 5...a6 keep White's pieces off?",
+     "options": [
+      "b5",
+      "e5",
+      "d5",
+      "h5"
+     ]
+    },
+    {
+     "q": "Which pawn break does ...a6 prepare on the queenside?",
+     "options": [
+      "...b5",
+      "...h5",
+      "...f5",
+      "...d5 at once"
+     ]
+    },
+    {
+     "q": "After 4.Nxd4, how is White's knight placed?",
+     "options": [
+      "Beautifully centralised",
+      "Trapped",
+      "On the rim",
+      "Pinned"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-berlin",
+   "questions": [
+    {
+     "q": "The Berlin Defence is a reply to which opening?",
+     "options": [
+      "The Ruy Lopez",
+      "The Italian Game",
+      "The London System",
+      "The English Opening"
+     ]
+    },
+    {
+     "q": "Which Black move characterises the Berlin?",
+     "options": [
+      "3…Nf6",
+      "3…a6",
+      "3…f5",
+      "3…d6"
+     ]
+    },
+    {
+     "q": "What is the main line called after 8.Qxd8+ Kxd8?",
+     "options": [
+      "The Berlin endgame",
+      "The Marshall Attack",
+      "The Fried Liver",
+      "The Exchange Slav"
+     ]
+    },
+    {
+     "q": "What compensation does Black have for losing castling rights?",
+     "options": [
+      "The bishop pair, with queens already off",
+      "An extra queen",
+      "A passed a-pawn",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "When is the Berlin especially useful according to the video?",
+     "options": [
+      "When you're happy with a draw against a stronger opponent",
+      "When you must win at all costs",
+      "Only in blitz",
+      "Only against 1.d4"
+     ]
+    },
+    {
+     "q": "After 8.Qxd8+ Kxd8, what has Black lost?",
+     "options": [
+      "The right to castle",
+      "A rook",
+      "The bishop pair",
+      "The d-pawn"
+     ]
+    },
+    {
+     "q": "Why is the lost castling right not a big problem?",
+     "options": [
+      "The queens are gone",
+      "Black can castle later anyway",
+      "The king is in the corner",
+      "White can't castle either"
+     ]
+    },
+    {
+     "q": "Where can Black's king stand and help in the Berlin endgame?",
+     "options": [
+      "In the centre",
+      "In the corner only",
+      "On a1",
+      "Nowhere"
+     ]
+    },
+    {
+     "q": "Which files do White's rooks want?",
+     "options": [
+      "The d- and e-files",
+      "The a- and h-files",
+      "The b- and g-files",
+      "None"
+     ]
+    },
+    {
+     "q": "How would you describe the Berlin's character?",
+     "options": [
+      "Highly theoretical and very drawish",
+      "Wild and unsound",
+      "A quick mating attack",
+      "A pawn sacrifice opening"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-grunfeld",
+   "questions": [
+    {
+     "q": "Which move defines the Grünfeld after 1.d4 Nf6 2.c4 g6 3.Nc3?",
+     "options": [
+      "3…d5",
+      "3…Bg7",
+      "3…e5",
+      "3…c5"
+     ]
+    },
+    {
+     "q": "Which central point does Black target?",
+     "options": [
+      "d4",
+      "e5",
+      "f2",
+      "a2"
+     ]
+    },
+    {
+     "q": "What is the downside of advancing pawns mentioned in the video?",
+     "options": [
+      "They leave weak squares behind them",
+      "They can't be defended",
+      "They block the king",
+      "They lose material"
+     ]
+    },
+    {
+     "q": "What is the main book line called after 4.cxd5 Nxd5 5.e4 Nxc3 6.bxc3?",
+     "options": [
+      "The Exchange variation",
+      "The Najdorf",
+      "The Berlin",
+      "The Marshall"
+     ]
+    },
+    {
+     "q": "How does the video describe the Grünfeld strategy?",
+     "options": [
+      "Double-edged: big success or disaster",
+      "Completely safe",
+      "A forced draw",
+      "Only for White"
+     ]
+    },
+    {
+     "q": "What does Black give up in the Grünfeld?",
+     "options": [
+      "Central pawn occupation, for rapid development and pressure",
+      "A piece",
+      "The queen",
+      "Castling"
+     ]
+    },
+    {
+     "q": "Which Black pieces hit d4 in the Exchange variation?",
+     "options": [
+      "The g7 bishop, ...c5, the knights and sometimes the queen",
+      "Only the king",
+      "Only pawns on the kingside",
+      "The rooks on the h-file"
+     ]
+    },
+    {
+     "q": "How is the Grünfeld described?",
+     "options": [
+      "Double-edged: glorious success or disaster",
+      "Always a draw",
+      "Risk-free",
+      "A beginners' trap"
+     ]
+    },
+    {
+     "q": "After 6.bxc3 Bg7, which White pawns form the big centre?",
+     "options": [
+      "c3, d4 and e4",
+      "a2, b2 and c2",
+      "f2, g2 and h2",
+      "d3 and e3"
+     ]
+    },
+    {
+     "q": "Why do advanced pawns leave weaknesses?",
+     "options": [
+      "Pawns can't move backwards to cover the squares behind them",
+      "They are easy to promote",
+      "They block the king",
+      "They can't be defended"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-catalan",
+   "questions": [
+    {
+     "q": "Where does White's light-squared bishop go in the Catalan?",
+     "options": [
+      "g2 (fianchetto)",
+      "c4",
+      "b5",
+      "d3"
+     ]
+    },
+    {
+     "q": "What happens if Black takes the c4 pawn?",
+     "options": [
+      "The g2 bishop's diagonal opens and White often regains the pawn",
+      "White loses immediately",
+      "Black wins a piece",
+      "The game is drawn"
+     ]
+    },
+    {
+     "q": "How does White fight a black …b5 holding the pawn?",
+     "options": [
+      "Undermine with a4 and b3",
+      "Push h4",
+      "Castle long",
+      "Trade queens"
+     ]
+    },
+    {
+     "q": "When is Qb3 especially useful?",
+     "options": [
+      "When b7 is a weakness after Black's bishop moves",
+      "Always on move 2",
+      "Never",
+      "Only in endgames"
+     ]
+    },
+    {
+     "q": "How does the video characterise the Catalan?",
+     "options": [
+      "Slow and positional, with steady pressure",
+      "A sharp attacking gambit",
+      "A drawish trap",
+      "Only for beginners"
+     ]
+    },
+    {
+     "q": "Which central pawns does White set up in the Catalan?",
+     "options": [
+      "d4 and c4",
+      "e4 and f4",
+      "a4 and b4",
+      "g4 and h4"
+     ]
+    },
+    {
+     "q": "Which knight jump can win the c4 pawn back?",
+     "options": [
+      "Ne5",
+      "Na3",
+      "Nh3",
+      "Nd2 only"
+     ]
+    },
+    {
+     "q": "In the ideal case, what does White have after regaining the pawn?",
+     "options": [
+      "Two central pawns and more space",
+      "A piece more",
+      "A mating attack",
+      "A worse structure"
+     ]
+    },
+    {
+     "q": "Which central push takes the centre in typical Catalan plans?",
+     "options": [
+      "e4",
+      "h4",
+      "a4",
+      "g4"
+     ]
+    },
+    {
+     "q": "Which kind of game does the Catalan give?",
+     "options": [
+      "Slow, positional pressure",
+      "A fast knockout",
+      "A forced draw",
+      "Immediate tactics"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-opera",
+   "questions": [
+    {
+     "q": "Where was the Opera Game played?",
+     "options": [
+      "In an opera box in Paris, 1858",
+      "In a London coffee house",
+      "In New Orleans in 1900",
+      "Online"
+     ]
+    },
+    {
+     "q": "Which opening did Black choose?",
+     "options": [
+      "The Philidor Defence (…d6)",
+      "The Sicilian",
+      "The French",
+      "The King's Gambit"
+     ]
+    },
+    {
+     "q": "Why didn't Morphy play Qxb7?",
+     "options": [
+      "He preferred rapid development over grabbing material",
+      "It was illegal",
+      "It lost the queen",
+      "He didn't see it"
+     ]
+    },
+    {
+     "q": "What was Morphy's 10th move?",
+     "options": [
+      "Nxb5!, a sacrifice to open lines",
+      "Qxb7",
+      "O-O",
+      "h3"
+     ]
+    },
+    {
+     "q": "How did the game end?",
+     "options": [
+      "Qb8+! Nxb8 Rd8#",
+      "Qxf7#",
+      "A draw",
+      "Black resigned after losing a rook"
+     ]
+    },
+    {
+     "q": "How old was Morphy when he played the Opera Game?",
+     "options": [
+      "21",
+      "13",
+      "40",
+      "65"
+     ]
+    },
+    {
+     "q": "What did Morphy call grabbing b7 instead of developing?",
+     "options": [
+      "A butcher's move",
+      "A brilliant move",
+      "A fork",
+      "Castling"
+     ]
+    },
+    {
+     "q": "Which side did Morphy castle?",
+     "options": [
+      "Queenside (O-O-O)",
+      "Kingside",
+      "He didn't castle",
+      "Both"
+     ]
+    },
+    {
+     "q": "What did 3...Bg4?! lead to?",
+     "options": [
+      "Black giving up the bishop pair and falling behind",
+      "A Black win",
+      "A draw",
+      "A queen trade"
+     ]
+    },
+    {
+     "q": "After 1.e4 e5 2.Nf3 d6 3.d4 Bg4 4.dxe5 Bxf3 5.Qxf3 dxe5 6.Bc4 Nf6 7.Qb3 Qe7 8.Nc3 c6 9.Bg5 b5 10.Nxb5 cxb5 11.Bxb5+ Nbd7 12.O-O-O Rd8 13.Rxd7 Rxd7 14.Rd1 Qe6 15.Bxd7+ Nxd7, what is White's winning move?",
+     "options": [
+      "Qb8+",
+      "Rxd7",
+      "Qxe6",
+      "Qb5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-immortal",
+   "questions": [
+    {
+     "q": "Who played the Immortal Game?",
+     "options": [
+      "Anderssen vs Kieseritzky",
+      "Morphy vs the Duke",
+      "Fischer vs Byrne",
+      "Kasparov vs Topalov"
+     ]
+    },
+    {
+     "q": "Which opening was played?",
+     "options": [
+      "The King's Gambit (Bishop's Gambit)",
+      "The Ruy Lopez",
+      "The Sicilian",
+      "The London System"
+     ]
+    },
+    {
+     "q": "What did Kasparov say about 4…b5?",
+     "options": [
+      "He would never play that position as Black",
+      "It's the best move",
+      "It wins for Black",
+      "He played it often"
+     ]
+    },
+    {
+     "q": "Which pieces did Anderssen sacrifice?",
+     "options": [
+      "A bishop, both rooks and the queen",
+      "Only a pawn",
+      "Only the queen",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "What was the final move?",
+     "options": [
+      "Be7# after Qf6+ Nxf6",
+      "Qxf7#",
+      "Rd8#",
+      "Nf7#"
+     ]
+    },
+    {
+     "q": "Where and when was the Immortal Game played?",
+     "options": [
+      "London, 1851",
+      "Paris, 1858",
+      "New York, 1956",
+      "Moscow, 1985"
+     ]
+    },
+    {
+     "q": "After 3...Qh4+ 4.Kf1, what has White lost?",
+     "options": [
+      "The right to castle",
+      "A rook",
+      "The queen",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Which era of chess does the Immortal Game show off?",
+     "options": [
+      "The romantic era",
+      "The computer era",
+      "The hypermodern era",
+      "The Soviet school"
+     ]
+    },
+    {
+     "q": "Which pieces formed the final mating net?",
+     "options": [
+      "A knight, a bishop and a pawn",
+      "Two queens",
+      "Two rooks",
+      "Only the king"
+     ]
+    },
+    {
+     "q": "How did Anderssen keep gaining time early on?",
+     "options": [
+      "By harassing the black queen while developing",
+      "By castling",
+      "By trading pieces",
+      "By pushing rook pawns"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-century",
+   "questions": [
+    {
+     "q": "How old was Fischer when he played the Game of the Century?",
+     "options": [
+      "13",
+      "18",
+      "21",
+      "10"
+     ]
+    },
+    {
+     "q": "Who was Fischer's opponent?",
+     "options": [
+      "Donald Byrne",
+      "Boris Spassky",
+      "Samuel Reshevsky",
+      "Mikhail Tal"
+     ]
+    },
+    {
+     "q": "Which opening rule did Byrne break?",
+     "options": [
+      "Moving the same piece twice in the opening",
+      "Castling too early",
+      "Not controlling the centre",
+      "Moving the queen too late"
+     ]
+    },
+    {
+     "q": "What was Fischer's famous 11th move?",
+     "options": [
+      "…Na4!!",
+      "…Qb6",
+      "…Be6",
+      "…Rfe8"
+     ]
+    },
+    {
+     "q": "What happened after 17…Be6!!?",
+     "options": [
+      "Fischer gave up his queen for pieces and a decisive attack",
+      "Fischer resigned",
+      "The game was drawn",
+      "Byrne got mated immediately"
+     ]
+    },
+    {
+     "q": "In which city was the Game of the Century played?",
+     "options": [
+      "New York",
+      "London",
+      "Paris",
+      "Reykjavik"
+     ]
+    },
+    {
+     "q": "After ...dxc4, what did White's queen have to do?",
+     "options": [
+      "Recapture and lose time",
+      "Retreat home",
+      "Nothing",
+      "Give check"
+     ]
+    },
+    {
+     "q": "What would follow if White took the knight on a4?",
+     "options": [
+      "...Nxe4, hitting queen and bishop",
+      "Black resigns",
+      "A queen trade",
+      "Stalemate"
+     ]
+    },
+    {
+     "q": "What did Fischer get for his queen after 17...Be6!!?",
+     "options": [
+      "A rook, two bishops and a pawn plus a crushing attack",
+      "Nothing",
+      "Only a pawn",
+      "A draw"
+     ]
+    },
+    {
+     "q": "Which tactic collected material after the queen sacrifice?",
+     "options": [
+      "A windmill of discovered checks",
+      "En passant",
+      "A pin on the queen",
+      "A fortress"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-capablanca",
+   "questions": [
+    {
+     "q": "What impression do Capablanca's games often give, according to the video?",
+     "options": [
+      "He seems to do nothing, then wins the endgame",
+      "He attacks wildly from move one",
+      "He always plays gambits",
+      "He avoids endgames"
+     ]
+    },
+    {
+     "q": "Which opening did Capablanca play in the featured game?",
+     "options": [
+      "The London System",
+      "The King's Gambit",
+      "The Sicilian",
+      "The Catalan"
+     ]
+    },
+    {
+     "q": "What was his main strategy in the game?",
+     "options": [
+      "Exchange pieces whenever possible and head for the endgame",
+      "Keep all pieces on",
+      "Sacrifice for an attack",
+      "Push the h-pawn"
+     ]
+    },
+    {
+     "q": "What did Bb5+ achieve?",
+     "options": [
+      "It forced a block and allowed more exchanges",
+      "It won the queen",
+      "It was checkmate",
+      "It lost a piece"
+     ]
+    },
+    {
+     "q": "What is the main lesson?",
+     "options": [
+      "Clean simplification plus endgame technique can beat weaker opponents",
+      "Always avoid trades",
+      "Openings don't matter",
+      "Never play the London"
+     ]
+    },
+    {
+     "q": "Against weaker players, what did Capablanca usually do?",
+     "options": [
+      "Simplified into a better endgame",
+      "Played wild gambits",
+      "Offered draws",
+      "Attacked at all costs"
+     ]
+    },
+    {
+     "q": "What was the known worry in the London line he chose?",
+     "options": [
+      "...c5 and ...Qb6 against b2",
+      "A smothered mate",
+      "Losing on time",
+      "The Fried Liver"
+     ]
+    },
+    {
+     "q": "What did Qa4 do for a while?",
+     "options": [
+      "Stopped Black from castling",
+      "Won a rook",
+      "Forced mate",
+      "Traded queens"
+     ]
+    },
+    {
+     "q": "Which modern move did Capablanca not play, choosing Bd3 instead?",
+     "options": [
+      "Nbd2",
+      "e4",
+      "Qb3",
+      "h4"
+     ]
+    },
+    {
+     "q": "What is Capablanca's style best known for?",
+     "options": [
+      "Simple, clean play and great endgame technique",
+      "Wild sacrifices",
+      "Opening traps",
+      "Time scrambles"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-tal",
+   "questions": [
+    {
+     "q": "Who was Tal's opponent in this training game?",
+     "options": [
+      "Alexander Koblents, his trainer",
+      "Mikhail Botvinnik",
+      "Bobby Fischer",
+      "Anatoly Karpov"
+     ]
+    },
+    {
+     "q": "Which opening was played?",
+     "options": [
+      "Sicilian Najdorf",
+      "Queen's Gambit",
+      "Ruy Lopez",
+      "French Defence"
+     ]
+    },
+    {
+     "q": "What did Tal do when his queen was attacked by …Bb7?",
+     "options": [
+      "He ignored it and captured on f6",
+      "He retreated the queen",
+      "He traded queens",
+      "He resigned"
+     ]
+    },
+    {
+     "q": "Why was Nxe6 strong?",
+     "options": [
+      "It exposed the black king on a dangerous diagonal",
+      "It won the queen immediately",
+      "It was checkmate",
+      "It defended his own king"
+     ]
+    },
+    {
+     "q": "How many sacrifices does the video highlight?",
+     "options": [
+      "At least three",
+      "None",
+      "Exactly one",
+      "Ten"
+     ]
+    },
+    {
+     "q": "What was Tal's nickname?",
+     "options": [
+      "The Magician from Riga",
+      "The Iron Man",
+      "The Butcher",
+      "The Professor"
+     ]
+    },
+    {
+     "q": "Which side did Tal castle?",
+     "options": [
+      "Long (queenside)",
+      "Short (kingside)",
+      "He didn't castle",
+      "Both"
+     ]
+    },
+    {
+     "q": "Instead of the main move g4, which move did Tal choose?",
+     "options": [
+      "Be2",
+      "h4",
+      "a4",
+      "Nb3"
+     ]
+    },
+    {
+     "q": "Which pawn push hit Black's rook and knight after ...b5?",
+     "options": [
+      "e5",
+      "a4",
+      "g4",
+      "c4"
+     ]
+    },
+    {
+     "q": "Why are Tal's sacrifices so hard to face in practice?",
+     "options": [
+      "The defender must find many only-moves",
+      "They're always sound",
+      "They win material at once",
+      "They force a draw"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-kasparov",
+   "questions": [
+    {
+     "q": "Who did Kasparov beat in his 'Immortal' game?",
+     "options": [
+      "Veselin Topalov",
+      "Anatoly Karpov",
+      "Viswanathan Anand",
+      "Vladimir Kramnik"
+     ]
+    },
+    {
+     "q": "Which opening did Topalov surprise Kasparov with?",
+     "options": [
+      "The Pirc Defence (1…d6)",
+      "The Sicilian",
+      "The French",
+      "The Berlin"
+     ]
+    },
+    {
+     "q": "Why did Kasparov play Bh6 early?",
+     "options": [
+      "To trade bishops so Black couldn't castle kingside safely",
+      "To win a pawn",
+      "To trap the queen",
+      "To prepare castling"
+     ]
+    },
+    {
+     "q": "Where did Kasparov's knight go via c1 and b3?",
+     "options": [
+      "a5",
+      "f5",
+      "h4",
+      "e6"
+     ]
+    },
+    {
+     "q": "What was the famous 24th move?",
+     "options": [
+      "Rxd4!!",
+      "Qxb7+",
+      "Nd5",
+      "O-O-O"
+     ]
+    },
+    {
+     "q": "Where and when was Kasparov's Immortal played?",
+     "options": [
+      "Wijk aan Zee, 1999",
+      "London, 1851",
+      "Moscow, 1985",
+      "Linares, 2005"
+     ]
+    },
+    {
+     "q": "Why did Topalov choose the Pirc?",
+     "options": [
+      "To avoid Kasparov's preparation",
+      "To force a draw",
+      "Because it wins by force",
+      "By accident"
+     ]
+    },
+    {
+     "q": "Where did both kings end up?",
+     "options": [
+      "On the queenside",
+      "On the kingside",
+      "In the centre",
+      "In opposite corners"
+     ]
+    },
+    {
+     "q": "What did Nd5! do before the rook sacrifice?",
+     "options": [
+      "Traded off a defender",
+      "Gave mate",
+      "Won a queen",
+      "Blocked the d-file forever"
+     ]
+    },
+    {
+     "q": "After 24.Rxd4!!, what happened to Black's king?",
+     "options": [
+      "It was chased across the board",
+      "It castled",
+      "It hid on h8",
+      "It stayed safe"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-zugzwang",
+   "questions": [
+    {
+     "q": "What does zugzwang mean?",
+     "options": [
+      "Any move worsens the position, but you must move",
+      "A draw by repetition",
+      "A forced checkmate",
+      "A pawn promotion"
+     ]
+    },
+    {
+     "q": "Where is zugzwang most common?",
+     "options": [
+      "In endgames and blocked positions",
+      "In the opening",
+      "Only with queens on the board",
+      "Never in real games"
+     ]
+    },
+    {
+     "q": "How do you keep the zugzwang in your favour?",
+     "options": [
+      "Take away the opponent's waiting moves and keep one yourself",
+      "Trade all the pieces",
+      "Give lots of checks",
+      "Push all your pawns"
+     ]
+    },
+    {
+     "q": "In the video's ending, why couldn't the stronger side win without zugzwang?",
+     "options": [
+      "Everything was blockaded and defended",
+      "There were no pawns",
+      "The kings were in check",
+      "It was a pawn race"
+     ]
+    },
+    {
+     "q": "Can you pass a move in chess?",
+     "options": [
+      "No, and that's why zugzwang exists",
+      "Yes, once per game",
+      "Only in endgames",
+      "Only the king can"
+     ]
+    },
+    {
+     "q": "Which question reveals a zugzwang?",
+     "options": [
+      "What if my opponent could pass?",
+      "Which piece is worth most?",
+      "How many checks do I have?",
+      "Can I castle?"
+     ]
+    },
+    {
+     "q": "How do you keep zugzwang in your favour?",
+     "options": [
+      "Take away the opponent's waiting moves and keep a spare one yourself",
+      "Push all your pawns",
+      "Trade every piece",
+      "Give checks"
+     ]
+    },
+    {
+     "q": "Which king-and-pawn idea is a kind of zugzwang?",
+     "options": [
+      "The opposition",
+      "Castling",
+      "En passant",
+      "Under-promotion"
+     ]
+    },
+    {
+     "q": "In which positions is zugzwang most common?",
+     "options": [
+      "Endgames and blocked positions",
+      "The first five moves",
+      "Open middlegames with queens",
+      "Never in real games"
+     ]
+    },
+    {
+     "q": "What is a 'spare' move?",
+     "options": [
+      "A harmless waiting move you can make when needed",
+      "An illegal move",
+      "A check",
+      "A capture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-twoweak",
+   "questions": [
+    {
+     "q": "What does the principle of two weaknesses say?",
+     "options": [
+      "Create a second weakness far from the first so the defender can't hold both",
+      "Never attack weaknesses",
+      "Two pawns are always better than one",
+      "Trade queens to win"
+     ]
+    },
+    {
+     "q": "Why attack the first weakness first?",
+     "options": [
+      "To tie the defender's pieces to it",
+      "To win it immediately every time",
+      "To trade your rooks",
+      "To lose a tempo on purpose"
+     ]
+    },
+    {
+     "q": "Which of these can count as a weakness?",
+     "options": [
+      "An exposed king or a weak square",
+      "A well-protected passed pawn",
+      "A castled king with all pawns",
+      "A bishop on a long open diagonal"
+     ]
+    },
+    {
+     "q": "Where should the second weakness be?",
+     "options": [
+      "Far from the first, on the other side of the board",
+      "Right next to the first",
+      "Behind your own pawns",
+      "It doesn't matter"
+     ]
+    },
+    {
+     "q": "Why is one weakness usually not enough to win?",
+     "options": [
+      "It can usually be defended",
+      "It's always a draw",
+      "Weaknesses don't matter",
+      "The rules forbid it"
+     ]
+    },
+    {
+     "q": "Why should the second weakness be far from the first?",
+     "options": [
+      "The defender's pieces are too slow to switch between them",
+      "It's easier to see",
+      "It makes a fortress",
+      "So your king is safe"
+     ]
+    },
+    {
+     "q": "Besides pawns, which of these can be a weakness?",
+     "options": [
+      "A weak square or a passive piece",
+      "A centralised queen",
+      "A protected passed pawn",
+      "A connected rook"
+     ]
+    },
+    {
+     "q": "What does attacking the first weakness do?",
+     "options": [
+      "Ties the defender's pieces down",
+      "Wins at once",
+      "Forces a draw",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Which modern game illustrated the method?",
+     "options": [
+      "So vs Mamedyarov (2022)",
+      "Morphy's Opera Game",
+      "The Immortal Game",
+      "Kasparov vs Topalov"
+     ]
+    },
+    {
+     "q": "What kind of play does the method need?",
+     "options": [
+      "Patient pressure, then a second front",
+      "A quick mating attack",
+      "Trading everything",
+      "Time pressure"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-initiative",
+   "questions": [
+    {
+     "q": "What does it mean to have the initiative?",
+     "options": [
+      "You make threats the opponent must answer",
+      "You have more pawns",
+      "You castled first",
+      "Your clock has more time"
+     ]
+    },
+    {
+     "q": "How can a move gain a tempo?",
+     "options": [
+      "By improving a piece while making a threat",
+      "By moving a piece back",
+      "By offering a draw",
+      "By moving the king twice"
+     ]
+    },
+    {
+     "q": "Is the initiative permanent?",
+     "options": [
+      "No, it fades, so convert it into something lasting",
+      "Yes, it lasts all game",
+      "Only in the endgame",
+      "Only with queens on the board"
+     ]
+    },
+    {
+     "q": "Besides checks, what can keep the initiative?",
+     "options": [
+      "Controlling key empty squares and positional threats",
+      "Doing nothing",
+      "Trading every piece",
+      "Pushing the h-pawn without reason"
+     ]
+    },
+    {
+     "q": "What should you do before the initiative fades?",
+     "options": [
+      "Cash it in for something lasting",
+      "Keep it forever",
+      "Offer a draw",
+      "Retreat"
+     ]
+    },
+    {
+     "q": "Which kind of move builds the initiative?",
+     "options": [
+      "A developing or improving move that comes with a threat",
+      "A quiet retreat",
+      "A random pawn move",
+      "Resigning"
+     ]
+    },
+    {
+     "q": "What can keep the initiative when direct attacks run out?",
+     "options": [
+      "X-ray pressure and quiet threats",
+      "Trading queens",
+      "Castling",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Who decides what happens next when you have the initiative?",
+     "options": [
+      "You",
+      "Your opponent",
+      "The clock",
+      "Nobody"
+     ]
+    },
+    {
+     "q": "Which lasting gains can the initiative bring?",
+     "options": [
+      "Material, a better structure or a weak king",
+      "A faster clock",
+      "A new opening",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Is having the initiative the same as giving checks?",
+     "options": [
+      "No, positional threats and key squares count too",
+      "Yes, only checks",
+      "Only captures",
+      "Only pawn moves"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-calc",
+   "questions": [
+    {
+     "q": "What should you do before calculating?",
+     "options": [
+      "Understand the position: material and king safety",
+      "Calculate every legal move",
+      "Play the first check you see",
+      "Look at your clock"
+     ]
+    },
+    {
+     "q": "What is the golden rule for candidate moves?",
+     "options": [
+      "Forcing forward moves",
+      "Retreat first",
+      "Quiet pawn moves",
+      "Always trade queens"
+     ]
+    },
+    {
+     "q": "Which opponent reply should you assume?",
+     "options": [
+      "Their best reply, especially forcing ones",
+      "The one you hope for",
+      "A random move",
+      "A resignation"
+     ]
+    },
+    {
+     "q": "When should you stop calculating a line?",
+     "options": [
+      "When the position is quiet and can be evaluated",
+      "After exactly ten moves",
+      "Never",
+      "When you run out of pieces"
+     ]
+    },
+    {
+     "q": "What should you understand before you calculate?",
+     "options": [
+      "The position: material and both kings",
+      "Your rating",
+      "The opening's name",
+      "The time control"
+     ]
+    },
+    {
+     "q": "Why prefer the most forcing option in an attack?",
+     "options": [
+      "A weak threat gives the opponent time",
+      "Forcing moves are always sound",
+      "They save clock time only",
+      "The rules say so"
+     ]
+    },
+    {
+     "q": "What do 'forward' moves go into?",
+     "options": [
+      "The opponent's half of the board",
+      "Your own back rank",
+      "The corners",
+      "Nowhere"
+     ]
+    },
+    {
+     "q": "What should you keep clear before playing the first move of a line?",
+     "options": [
+      "The final position",
+      "The opening name",
+      "Your opponent's face",
+      "The number of pawns"
+     ]
+    },
+    {
+     "q": "Is calculating as deep as possible the main goal?",
+     "options": [
+      "No, calculating the right moves well is",
+      "Yes, always",
+      "Only in blitz",
+      "Only for engines"
+     ]
+    },
+    {
+     "q": "Which opponent replies deserve the most attention?",
+     "options": [
+      "Their forcing replies",
+      "The ones you hope for",
+      "Random moves",
+      "King moves only"
+     ]
+    }
+   ]
+  }
+ ]
+}

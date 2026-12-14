@@ -1,0 +1,1733 @@
+{
+ "chunk": 8,
+ "courses": [
+  {
+   "id": "m-endgames",
+   "title": "Advanced Endgames"
+  },
+  {
+   "id": "m-theory",
+   "title": "Deep Opening Theory"
+  },
+  {
+   "id": "m-classics",
+   "title": "Classic Games of World Champions"
+  },
+  {
+   "id": "m-thinking",
+   "title": "Thinking Like a Master"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "m-vancura",
+   "questions": [
+    {
+     "q": "Was ist das Ergebnis der Vančura-Stellung bei korrekter Verteidigung?",
+     "options": [
+      "Remis",
+      "Ein Sieg für die Seite mit dem Bauern",
+      "Ein Sieg für den Verteidiger",
+      "Unklar"
+     ]
+    },
+    {
+     "q": "Wo sollte der verteidigende König stehen?",
+     "options": [
+      "g7 (oder h7)",
+      "Neben dem Bauern",
+      "a8",
+      "Im Zentrum"
+     ]
+    },
+    {
+     "q": "Warum sollte der König nicht auf den Bauern zugehen?",
+     "options": [
+      "Es erlaubt einen Turmspieß-Trick, der den Turm gewinnt",
+      "Es ist Patt",
+      "Es ist illegal",
+      "Der Bauer wandelt sofort um"
+     ]
+    },
+    {
+     "q": "Wohin zieht der verteidigende Turm im Schlüsselmanöver?",
+     "options": [
+      "Auf die 6. Reihe, um den Bauern von der Seite anzugreifen",
+      "Hinter den Bauern auf der a-Linie",
+      "Auf die 1. Reihe",
+      "Nach h8"
+     ]
+    },
+    {
+     "q": "Warum f6 statt g6 für den Turm?",
+     "options": [
+      "Von f6 aus kann er die nötigen Seitenschachs noch geben",
+      "g6 wird vom Bauern angegriffen",
+      "f6 schützt den König",
+      "Es gibt keinen Grund"
+     ]
+    },
+    {
+     "q": "Welcher Bauer ist in der Vančura-Stellung beteiligt?",
+     "options": [
+      "Ein a-Bauer (Turmbauer) auf der 6.",
+      "Ein d-Bauer auf der 2.",
+      "Ein b-Bauer auf der 7.",
+      "Kein Bauer"
+     ]
+    },
+    {
+     "q": "Worauf läuft ...Ke7 hinaus?",
+     "options": [
+      "Auf a6-a7-Tricks mit einem Turmspieß",
+      "Ein Erstickungsmatt",
+      "Patt",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Von wo aus greift der verteidigende Turm den a6-Bauern an?",
+     "options": [
+      "Von der Seite, auf der 6. Reihe",
+      "Von hinten auf der a-Linie",
+      "Von vorne",
+      "Er greift ihn nicht an"
+     ]
+    },
+    {
+     "q": "Ändert ein zusätzlicher g- oder h-Bauer für Weiß laut Lektion das Ergebnis?",
+     "options": [
+      "Nein, es bleibt remis",
+      "Ja, es ist ein leichter Sieg",
+      "Es verliert für Weiß",
+      "Es wird Patt"
+     ]
+    },
+    {
+     "q": "Was bewirkt der seitlich stehende Turm gegen den weißen Turm?",
+     "options": [
+      "Er bindet ihn an die Verteidigung des Bauern",
+      "Er fängt ihn",
+      "Er erzwingt einen Tausch",
+      "Nichts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-bnmate",
+   "questions": [
+    {
+     "q": "In welcher Ecke kann man mit Läufer und Springer Schachmatt setzen?",
+     "options": [
+      "In einer Ecke der gleichen Farbe wie dein Läufer",
+      "In jeder Ecke",
+      "In der Ecke der Gegenfarbe deines Läufers",
+      "Nur auf a1"
+     ]
+    },
+    {
+     "q": "Wohin läuft ein kluger Verteidiger?",
+     "options": [
+      "In eine Ecke der Gegenfarbe",
+      "In die Mitte",
+      "Neben deinen König",
+      "In die Ecke deines Läufers"
+     ]
+    },
+    {
+     "q": "Welche Kombination kann überhaupt nicht matt setzen?",
+     "options": [
+      "Zwei Springer allein",
+      "König und Dame",
+      "König und Turm",
+      "Zwei Läufer"
+     ]
+    },
+    {
+     "q": "Was ist die erste Phase der Technik?",
+     "options": [
+      "Den eigenen König nahe heranführen und den gegnerischen an den Rand drängen",
+      "Den Springer opfern",
+      "Einen Bauern umwandeln",
+      "Jeden Zug mit dem Läufer schachsetzen"
+     ]
+    },
+    {
+     "q": "Wie viele Züge hast du unter der 50-Züge-Regel, um matt zu setzen?",
+     "options": [
+      "50 Züge",
+      "100 Züge",
+      "20 Züge",
+      "Unbegrenzt"
+     ]
+    },
+    {
+     "q": "Du hast einen Läufer auf einem hellen Feld. In welchen Ecken kannst du matt setzen?",
+     "options": [
+      "a8 und h1",
+      "a1 und h8",
+      "In jeder Ecke",
+      "In keiner"
+     ]
+    },
+    {
+     "q": "Was macht der Springer, wenn der König in der falschen Ecke steckt?",
+     "options": [
+      "Kontrolliert das Eckfeld und hilft, den König hinauszutreiben",
+      "Gibt endlos Schach",
+      "Geht ins Zentrum",
+      "Wird getauscht"
+     ]
+    },
+    {
+     "q": "Wie viele Züge hast du unter der 50-Züge-Regel?",
+     "options": [
+      "50",
+      "25",
+      "100",
+      "Unbegrenzt"
+     ]
+    },
+    {
+     "q": "Welches Grundmatt ist am schwersten?",
+     "options": [
+      "Läufer und Springer",
+      "König und Dame",
+      "König und Turm",
+      "Zwei Türme"
+     ]
+    },
+    {
+     "q": "Wie solltest du dieses Matt üben?",
+     "options": [
+      "Gegen eine Engine, bis es automatisch geht",
+      "Nur durch Lesen",
+      "Nie; es kommt zu selten vor",
+      "Nur blind"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-ocb",
+   "questions": [
+    {
+     "q": "Warum sind Endspiele mit ungleichfarbigen Läufern remisanfällig?",
+     "options": [
+      "Der verteidigende Läufer kann sich für die Bauern opfern, und die Läufer kämpfen nie um dieselben Felder",
+      "Läufer können nicht ziehen",
+      "Könige können sich nicht nähern",
+      "Es ist eine Regel"
+     ]
+    },
+    {
+     "q": "Was ist Weiß' Gewinnaufbau im Beispiel?",
+     "options": [
+      "Bauer auf e6, König auf e5, dann f6 mit Unterstützung",
+      "Läufer tauschen",
+      "Die Bauern ohne König schieben",
+      "Den König nach a8 bringen"
+     ]
+    },
+    {
+     "q": "Warum verliert …Bb3?",
+     "options": [
+      "Weiß gibt Schach und bringt den König, um e6 zu stützen",
+      "Der Läufer hängt",
+      "Es ist Patt",
+      "Es erlaubt Matt in einem Zug"
+     ]
+    },
+    {
+     "q": "Was passiert, wenn der schwarze Läufer seine Diagonale verlässt, um f5 anzugreifen?",
+     "options": [
+      "e6 wird sofort vorgeschoben",
+      "Schwarz gewinnt einen Bauern",
+      "Weiß muss aufgeben",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Wie viele richtige Verteidigungspläne hat Schwarz laut Video?",
+     "options": [
+      "Nur einen, mit vielen Fehlermöglichkeiten",
+      "Dutzende",
+      "Keinen, es ist verloren",
+      "Zwei"
+     ]
+    },
+    {
+     "q": "Warum können selbst zwei zusätzliche Bauern mit ungleichfarbigen Läufern nicht gewinnen?",
+     "options": [
+      "Der verteidigende Läufer kann sich für beide Bauern opfern",
+      "Läufer können nicht ziehen",
+      "Bauern können nicht umwandeln",
+      "Der König blockiert sich selbst"
+     ]
+    },
+    {
+     "q": "Was kann der verteidigende Läufer am Ende immer tun?",
+     "options": [
+      "Sich für den letzten Bauern opfern",
+      "Umwandeln",
+      "Dauerschach geben",
+      "Die Farbe wechseln"
+     ]
+    },
+    {
+     "q": "Wie stoppt die richtige Verteidigung die Bauern?",
+     "options": [
+      "Blockade auf der Läuferfarbe mit König und Läufer",
+      "Mit dem König angreifen",
+      "Läufer tauschen",
+      "Eigene Bauern schieben"
+     ]
+    },
+    {
+     "q": "Welchen Weg nimmt Weiß' König in der Gewinnlinie gegen ...Bb3?",
+     "options": [
+      "d4-c5-d6, auf die andere Seite",
+      "Direkt nach h8",
+      "Zurück nach e1",
+      "Er bleibt stehen"
+     ]
+    },
+    {
+     "q": "Welcher weiße Aufbau gewinnt das Beispiel?",
+     "options": [
+      "Bauer auf e6, König auf e5, dann f6 mit Unterstützung des Königs",
+      "Bauer auf a7",
+      "Sofortige Umwandlung der Dame",
+      "Läufertausch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-reti",
+   "questions": [
+    {
+     "q": "Wer hat die berühmte Studie im Video komponiert?",
+     "options": [
+      "Richard Réti",
+      "Paul Morphy",
+      "Michail Tal",
+      "Magnus Carlsen"
+     ]
+    },
+    {
+     "q": "Was ist Weiß' erster Zug?",
+     "options": [
+      "Kg7",
+      "c7",
+      "Kh7",
+      "Kg8"
+     ]
+    },
+    {
+     "q": "Warum funktioniert der diagonale Königszug?",
+     "options": [
+      "Er nähert sich beiden Bauern gleichzeitig",
+      "Er gibt Schach",
+      "Er fängt den schwarzen König",
+      "Er wandelt den c-Bauern um"
+     ]
+    },
+    {
+     "q": "Was ist das Endergebnis der Studie?",
+     "options": [
+      "Remis",
+      "Weiß gewinnt",
+      "Schwarz gewinnt",
+      "Patt schon im zweiten Zug"
+     ]
+    },
+    {
+     "q": "Welche grundlegende Taktik zeigt das Königsspiel?",
+     "options": [
+      "Der Doppelangriff (zwei Drohungen gleichzeitig)",
+      "Die Fesselung",
+      "Der Spieß",
+      "Der Abzugsschach"
+     ]
+    },
+    {
+     "q": "Welchen Bauern hat Weiß in Rétis Studie?",
+     "options": [
+      "Einen c-Bauern",
+      "Einen h-Bauern",
+      "Einen a-Bauern",
+      "Keinen"
+     ]
+    },
+    {
+     "q": "Was droht der König nach 1.Kg7 h4 2.Kf6?",
+     "options": [
+      "Den h-Bauern zu fangen",
+      "Matt",
+      "Sofortige Umwandlung",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Wenn Schwarz auf c6 schlägt, wie remisiert Weiß?",
+     "options": [
+      "Der König tritt in das Feld des h-Bauern und fängt ihn",
+      "Weiß wandelt um",
+      "Sofort Patt",
+      "Weiß gibt auf"
+     ]
+    },
+    {
+     "q": "Warum kostet der diagonale Königsgang den König nichts?",
+     "options": [
+      "Ein Diagonalschritt bringt ihn in zwei Richtungen gleichzeitig näher",
+      "Könige ziehen zwei Felder",
+      "Das Brett ist diagonal kleiner",
+      "Es ist eine Sonderregel"
+     ]
+    },
+    {
+     "q": "Weiß: Kh8, Pc6; Schwarz: Ka6, Ph5; Weiß am Zug. Welcher Zug remisiert?",
+     "options": [
+      "Kg7",
+      "c7",
+      "Kh7",
+      "Kg8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-najdorf",
+   "questions": [
+    {
+     "q": "Was ist der Kennzug des Najdorf?",
+     "options": [
+      "5…a6",
+      "5…g6",
+      "5…e5",
+      "5…Nc6"
+     ]
+    },
+    {
+     "q": "Welche Weltmeister nutzten den Najdorf erfolgreich?",
+     "options": [
+      "Fischer und Kasparov",
+      "Capablanca und Tal",
+      "Steinitz und Lasker",
+      "Botwinnik und Smyslow"
+     ]
+    },
+    {
+     "q": "Was kontrolliert der Zug 2…d6?",
+     "options": [
+      "Das Feld e5",
+      "Die h-Linie",
+      "Die Ecke a8",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Warum spielt Schwarz ...Nf6, bevor Weiß c4 erreicht?",
+     "options": [
+      "Um Nc3 zu provozieren, das den c-Bauern blockiert",
+      "Um die Dame anzugreifen",
+      "Um schnell zu rochieren",
+      "Um Springer zu tauschen"
+     ]
+    },
+    {
+     "q": "Wenn Weiß f3 statt Nc3 spielt, welcher Plan erzeugt Druck?",
+     "options": [
+      "…Nc6 und …Qb6",
+      "…h5",
+      "…Kd7",
+      "…Rb8"
+     ]
+    },
+    {
+     "q": "Wie kann Schwarz nach 1.e4 c5 einen Bauern auf d4 zurückschlagen?",
+     "options": [
+      "Mit einem Flügelbauern und behält damit die Zentrumsmehrheit",
+      "Nur mit der Dame",
+      "Mit dem König",
+      "Gar nicht"
+     ]
+    },
+    {
+     "q": "Warum spielt Schwarz ...Nf6, bevor Weiß c4 erreicht?",
+     "options": [
+      "Um Nc3 zu provozieren, das den c-Bauern blockiert",
+      "Um einen Bauern zu gewinnen",
+      "Um sofort zu rochieren",
+      "Um die Dame zu fangen"
+     ]
+    },
+    {
+     "q": "Was hält 5…a6 von Weiß' Figuren fern?",
+     "options": [
+      "b5",
+      "e5",
+      "d5",
+      "h5"
+     ]
+    },
+    {
+     "q": "Welchen Bauernhebel bereitet ...a6 am Damenflügel vor?",
+     "options": [
+      "...b5",
+      "...h5",
+      "...f5",
+      "...d5 sofort"
+     ]
+    },
+    {
+     "q": "Wie steht Weiß' Springer nach 4.Nxd4?",
+     "options": [
+      "Hervorragend zentralisiert",
+      "Gefangen",
+      "Am Rand",
+      "Gefesselt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-berlin",
+   "questions": [
+    {
+     "q": "Die Berliner Verteidigung ist eine Antwort auf welche Eröffnung?",
+     "options": [
+      "Die Spanische Partie (Ruy Lopez)",
+      "Das Italienische Spiel",
+      "Das London-System",
+      "Die Englische Eröffnung"
+     ]
+    },
+    {
+     "q": "Welcher schwarze Zug kennzeichnet die Berliner?",
+     "options": [
+      "3…Nf6",
+      "3…a6",
+      "3…f5",
+      "3…d6"
+     ]
+    },
+    {
+     "q": "Wie heißt die Hauptlinie nach 8.Qxd8+ Kxd8?",
+     "options": [
+      "Das Berliner Endspiel",
+      "Der Marshall-Angriff",
+      "Die Gebratene Leber (Fried Liver)",
+      "Die Abtausch-Slawische"
+     ]
+    },
+    {
+     "q": "Was entschädigt Schwarz für das verlorene Rochaderecht?",
+     "options": [
+      "Das Läuferpaar, bei bereits getauschten Damen",
+      "Eine zusätzliche Dame",
+      "Ein freier a-Freibauer",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Wann ist die Berliner laut Video besonders nützlich?",
+     "options": [
+      "Wenn du mit einem Remis gegen einen stärkeren Gegner zufrieden bist",
+      "Wenn du um jeden Preis gewinnen musst",
+      "Nur im Blitz",
+      "Nur gegen 1.d4"
+     ]
+    },
+    {
+     "q": "Was hat Schwarz nach 8.Qxd8+ Kxd8 verloren?",
+     "options": [
+      "Das Recht zu rochieren",
+      "Einen Turm",
+      "Das Läuferpaar",
+      "Den d-Bauern"
+     ]
+    },
+    {
+     "q": "Warum ist das verlorene Rochaderecht kein großes Problem?",
+     "options": [
+      "Die Damen sind weg",
+      "Schwarz kann später trotzdem rochieren",
+      "Der König steht in der Ecke",
+      "Weiß kann auch nicht rochieren"
+     ]
+    },
+    {
+     "q": "Wo kann Schwarz' König im Berliner Endspiel stehen und helfen?",
+     "options": [
+      "Im Zentrum",
+      "Nur in der Ecke",
+      "Auf a1",
+      "Nirgends"
+     ]
+    },
+    {
+     "q": "Welche Linien wollen Weiß' Türme?",
+     "options": [
+      "Die d- und e-Linie",
+      "Die a- und h-Linie",
+      "Die b- und g-Linie",
+      "Keine"
+     ]
+    },
+    {
+     "q": "Wie würdest du den Charakter der Berliner beschreiben?",
+     "options": [
+      "Sehr theoretisch und oft remisträchtig",
+      "Wild und unsolide",
+      "Ein schneller Mattangriff",
+      "Eine Bauernopfer-Eröffnung"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-grunfeld",
+   "questions": [
+    {
+     "q": "Welcher Zug kennzeichnet die Grünfeld-Verteidigung nach 1.d4 Nf6 2.c4 g6 3.Nc3?",
+     "options": [
+      "3…d5",
+      "3…Bg7",
+      "3…e5",
+      "3…c5"
+     ]
+    },
+    {
+     "q": "Auf welchen zentralen Punkt zielt Schwarz?",
+     "options": [
+      "d4",
+      "e5",
+      "f2",
+      "a2"
+     ]
+    },
+    {
+     "q": "Was ist der Nachteil von Bauernvorstößen, den das Video nennt?",
+     "options": [
+      "Sie lassen schwache Felder hinter sich zurück",
+      "Sie können nicht verteidigt werden",
+      "Sie blockieren den König",
+      "Sie verlieren Material"
+     ]
+    },
+    {
+     "q": "Wie heißt die wichtigste Buchvariante nach 4.cxd5 Nxd5 5.e4 Nxc3 6.bxc3?",
+     "options": [
+      "Die Abtauschvariante",
+      "Der Najdorf",
+      "Die Berliner",
+      "Der Marshall"
+     ]
+    },
+    {
+     "q": "Wie beschreibt das Video die Grünfeld-Strategie?",
+     "options": [
+      "Zweischneidig: großer Erfolg oder Katastrophe",
+      "Völlig sicher",
+      "Ein erzwungenes Remis",
+      "Nur für Weiß"
+     ]
+    },
+    {
+     "q": "Was gibt Schwarz in der Grünfeld auf?",
+     "options": [
+      "Die zentrale Besetzung mit Bauern, für schnelle Entwicklung und Druck",
+      "Eine Figur",
+      "Die Dame",
+      "Die Rochade"
+     ]
+    },
+    {
+     "q": "Welche schwarzen Figuren greifen in der Abtauschvariante d4 an?",
+     "options": [
+      "Der Läufer auf g7, ...c5, die Springer und manchmal die Dame",
+      "Nur der König",
+      "Nur Bauern auf dem Königsflügel",
+      "Die Türme auf der h-Linie"
+     ]
+    },
+    {
+     "q": "Wie wird die Grünfeld beschrieben?",
+     "options": [
+      "Zweischneidig: glorreicher Erfolg oder Katastrophe",
+      "Immer remis",
+      "Risikofrei",
+      "Eine Falle für Anfänger"
+     ]
+    },
+    {
+     "q": "Welche weißen Bauern bilden nach 6.bxc3 Bg7 das große Zentrum?",
+     "options": [
+      "c3, d4 und e4",
+      "a2, b2 und c2",
+      "f2, g2 und h2",
+      "d3 und e3"
+     ]
+    },
+    {
+     "q": "Warum hinterlassen vorgerückte Bauern Schwächen?",
+     "options": [
+      "Bauern können nicht zurückziehen, um die Felder hinter ihnen zu decken",
+      "Sie sind leicht umzuwandeln",
+      "Sie blockieren den König",
+      "Sie können nicht verteidigt werden"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-catalan",
+   "questions": [
+    {
+     "q": "Wohin zieht Weiß' Läufer auf dem hellen Feld in der Katalanischen Eröffnung?",
+     "options": [
+      "g2 (Fianchetto)",
+      "c4",
+      "b5",
+      "d3"
+     ]
+    },
+    {
+     "q": "Was passiert, wenn Schwarz den c4-Bauern schlägt?",
+     "options": [
+      "Die Diagonale des g2-Läufers öffnet sich, und Weiß holt den Bauern oft zurück",
+      "Weiß verliert sofort",
+      "Schwarz gewinnt eine Figur",
+      "Die Partie wird remis"
+     ]
+    },
+    {
+     "q": "Wie bekämpft Weiß das schwarze ...b5, das den Bauern hält?",
+     "options": [
+      "Mit a4 und b3 untergraben",
+      "Mit h4 schieben",
+      "Lang rochieren",
+      "Damen tauschen"
+     ]
+    },
+    {
+     "q": "Wann ist Qb3 besonders nützlich?",
+     "options": [
+      "Wenn b7 nach dem Zug des schwarzen Läufers eine Schwäche ist",
+      "Immer auf Zug 2",
+      "Nie",
+      "Nur im Endspiel"
+     ]
+    },
+    {
+     "q": "Wie charakterisiert das Video die Katalanische Eröffnung?",
+     "options": [
+      "Langsam und positionell, mit stetigem Druck",
+      "Ein scharfes Angriffsgambit",
+      "Eine remisträchtige Falle",
+      "Nur für Anfänger"
+     ]
+    },
+    {
+     "q": "Welche zentralen Bauern baut Weiß in der Katalanischen auf?",
+     "options": [
+      "d4 und c4",
+      "e4 und f4",
+      "a4 und b4",
+      "g4 und h4"
+     ]
+    },
+    {
+     "q": "Welcher Springersprung kann den c4-Bauern zurückgewinnen?",
+     "options": [
+      "Ne5",
+      "Na3",
+      "Nh3",
+      "Nur Nd2"
+     ]
+    },
+    {
+     "q": "Im Idealfall: Was hat Weiß, nachdem es den Bauern zurückgewonnen hat?",
+     "options": [
+      "Zwei zentrale Bauern und mehr Raum",
+      "Eine Figur mehr",
+      "Einen Mattangriff",
+      "Eine schlechtere Struktur"
+     ]
+    },
+    {
+     "q": "Welcher zentrale Bauernzug übernimmt in typischen Katalanischen Plänen das Zentrum?",
+     "options": [
+      "e4",
+      "h4",
+      "a4",
+      "g4"
+     ]
+    },
+    {
+     "q": "Welche Art Partie bietet die Katalanische?",
+     "options": [
+      "Langsamer, positioneller Druck",
+      "Ein schneller K.-o.-Sieg",
+      "Ein erzwungenes Remis",
+      "Sofortige Taktik"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-opera",
+   "questions": [
+    {
+     "q": "Wo wurde die Opernpartie gespielt?",
+     "options": [
+      "In einer Opernloge in Paris, 1858",
+      "In einem Londoner Kaffeehaus",
+      "In New Orleans im Jahr 1900",
+      "Online"
+     ]
+    },
+    {
+     "q": "Welche Eröffnung wählte Schwarz?",
+     "options": [
+      "Die Philidor-Verteidigung (…d6)",
+      "Der Sizilianer",
+      "Die französische Verteidigung",
+      "Das Königsgambit"
+     ]
+    },
+    {
+     "q": "Warum spielte Morphy nicht Qxb7?",
+     "options": [
+      "Er zog schnelle Entwicklung dem Schlagen von Material vor",
+      "Es war illegal",
+      "Es verlor die Dame",
+      "Er hat es nicht gesehen"
+     ]
+    },
+    {
+     "q": "Was war Morphys 10. Zug?",
+     "options": [
+      "Nxb5!, ein Opfer, um Linien zu öffnen",
+      "Qxb7",
+      "O-O",
+      "h3"
+     ]
+    },
+    {
+     "q": "Wie endete die Partie?",
+     "options": [
+      "Qb8+! Nxb8 Rd8#",
+      "Qxf7#",
+      "Remis",
+      "Schwarz gab auf, nachdem er einen Turm verloren hatte"
+     ]
+    },
+    {
+     "q": "Wie alt war Morphy, als er die Opernpartie spielte?",
+     "options": [
+      "21",
+      "13",
+      "40",
+      "65"
+     ]
+    },
+    {
+     "q": "Wie nannte Morphy das Schlagen auf b7 statt zu entwickeln?",
+     "options": [
+      "Einen Metzgerzug",
+      "Einen brillanten Zug",
+      "Eine Gabel",
+      "Rochade"
+     ]
+    },
+    {
+     "q": "Auf welcher Seite rochierte Morphy?",
+     "options": [
+      "Lang (Damenseite, O-O-O)",
+      "Kurz (Königsseite)",
+      "Er rochierte nicht",
+      "Beide"
+     ]
+    },
+    {
+     "q": "Wozu führte 3...Bg4?!",
+     "options": [
+      "Schwarz gab das Läuferpaar ab und geriet ins Hintertreffen",
+      "Ein Sieg für Schwarz",
+      "Remis",
+      "Ein Damentausch"
+     ]
+    },
+    {
+     "q": "Was ist nach 1.e4 e5 2.Nf3 d6 3.d4 Bg4 4.dxe5 Bxf3 5.Qxf3 dxe5 6.Bc4 Nf6 7.Qb3 Qe7 8.Nc3 c6 9.Bg5 b5 10.Nxb5 cxb5 11.Bxb5+ Nbd7 12.O-O-O Rd8 13.Rxd7 Rxd7 14.Rd1 Qe6 15.Bxd7+ Nxd7 Weiß' Gewinnzug?",
+     "options": [
+      "Qb8+",
+      "Rxd7",
+      "Qxe6",
+      "Qb5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-immortal",
+   "questions": [
+    {
+     "q": "Wer spielte die Unsterbliche Partie?",
+     "options": [
+      "Anderssen gegen Kieseritzky",
+      "Morphy gegen den Herzog",
+      "Fischer gegen Byrne",
+      "Kasparov gegen Topalov"
+     ]
+    },
+    {
+     "q": "Welche Eröffnung wurde gespielt?",
+     "options": [
+      "Das Königsgambit (Läufergambit)",
+      "Die Spanische Partie (Ruy Lopez)",
+      "Der Sizilianer",
+      "Das London-System"
+     ]
+    },
+    {
+     "q": "Was sagte Kasparov über 4…b5?",
+     "options": [
+      "Er würde diese Stellung als Schwarzer nie spielen",
+      "Es ist der beste Zug",
+      "Es gewinnt für Schwarz",
+      "Er spielte es oft"
+     ]
+    },
+    {
+     "q": "Welche Figuren opferte Anderssen?",
+     "options": [
+      "Einen Läufer, beide Türme und die Dame",
+      "Nur einen Bauern",
+      "Nur die Dame",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Was war der letzte Zug?",
+     "options": [
+      "Be7# nach Qf6+ Nxf6",
+      "Qxf7#",
+      "Rd8#",
+      "Nf7#"
+     ]
+    },
+    {
+     "q": "Wo und wann wurde die Unsterbliche Partie gespielt?",
+     "options": [
+      "London, 1851",
+      "Paris, 1858",
+      "New York, 1956",
+      "Moskau, 1985"
+     ]
+    },
+    {
+     "q": "Was hat Weiß nach 3...Qh4+ 4.Kf1 verloren?",
+     "options": [
+      "Das Recht zu rochieren",
+      "Einen Turm",
+      "Die Dame",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Welche Epoche des Schachs zeigt die Unsterbliche Partie?",
+     "options": [
+      "Die Romantik",
+      "Die Computer-Ära",
+      "Die Hypermoderne",
+      "Die sowjetische Schule"
+     ]
+    },
+    {
+     "q": "Welche Figuren bildeten das abschließende Mattnetz?",
+     "options": [
+      "Ein Springer, ein Läufer und ein Bauer",
+      "Zwei Damen",
+      "Zwei Türme",
+      "Nur der König"
+     ]
+    },
+    {
+     "q": "Wie gewann Anderssen früh immer wieder Zeit?",
+     "options": [
+      "Indem er die schwarze Dame jagte, während er entwickelte",
+      "Durch Rochade",
+      "Durch Figurentausch",
+      "Durch Randbauern-Vorstöße"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-century",
+   "questions": [
+    {
+     "q": "Wie alt war Fischer, als er die Partie des Jahrhunderts spielte?",
+     "options": [
+      "13",
+      "18",
+      "21",
+      "10"
+     ]
+    },
+    {
+     "q": "Wer war Fischers Gegner?",
+     "options": [
+      "Donald Byrne",
+      "Boris Spasski",
+      "Samuel Reshevsky",
+      "Michail Tal"
+     ]
+    },
+    {
+     "q": "Welche Eröffnungsregel verletzte Byrne?",
+     "options": [
+      "Dieselbe Figur in der Eröffnung zweimal zu ziehen",
+      "Zu früh zu rochieren",
+      "Das Zentrum nicht zu kontrollieren",
+      "Die Dame zu spät zu ziehen"
+     ]
+    },
+    {
+     "q": "Was war Fischers berühmter 11. Zug?",
+     "options": [
+      "…Na4!!",
+      "…Qb6",
+      "…Be6",
+      "…Rfe8"
+     ]
+    },
+    {
+     "q": "Was geschah nach 17…Be6!!?",
+     "options": [
+      "Fischer gab seine Dame für Figuren und einen entscheidenden Angriff",
+      "Fischer gab auf",
+      "Die Partie endete remis",
+      "Byrne wurde sofort matt gesetzt"
+     ]
+    },
+    {
+     "q": "In welcher Stadt wurde die Partie des Jahrhunderts gespielt?",
+     "options": [
+      "New York",
+      "London",
+      "Paris",
+      "Reykjavík"
+     ]
+    },
+    {
+     "q": "Was musste Weiß' Dame nach ...dxc4 tun?",
+     "options": [
+      "Zurückschlagen und dabei Zeit verlieren",
+      "Nach Hause zurückziehen",
+      "Nichts",
+      "Schach geben"
+     ]
+    },
+    {
+     "q": "Was wäre gefolgt, wenn Weiß den Springer auf a4 geschlagen hätte?",
+     "options": [
+      "…Nxe4, das Dame und Läufer angreift",
+      "Schwarz gibt auf",
+      "Ein Damentausch",
+      "Patt"
+     ]
+    },
+    {
+     "q": "Was bekam Fischer für seine Dame nach 17...Be6!!?",
+     "options": [
+      "Einen Turm, zwei Läufer und einen Bauern plus einen vernichtenden Angriff",
+      "Nichts",
+      "Nur einen Bauern",
+      "Ein Remis"
+     ]
+    },
+    {
+     "q": "Welche Taktik sammelte nach dem Damenopfer Material ein?",
+     "options": [
+      "Eine Windmühle aus Abzugsschachs",
+      "En passant",
+      "Eine Fesselung der Dame",
+      "Eine Festung"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-capablanca",
+   "questions": [
+    {
+     "q": "Welchen Eindruck machen Capablancas Partien laut Video oft?",
+     "options": [
+      "Er scheint nichts zu tun und gewinnt dann das Endspiel",
+      "Er greift von Zug eins an wild an",
+      "Er spielt immer Gambits",
+      "Er vermeidet Endspiele"
+     ]
+    },
+    {
+     "q": "Welche Eröffnung spielte Capablanca in der besprochenen Partie?",
+     "options": [
+      "Das London-System",
+      "Das Königsgambit",
+      "Der Sizilianer",
+      "Die Katalanische Eröffnung"
+     ]
+    },
+    {
+     "q": "Was war seine Hauptstrategie in der Partie?",
+     "options": [
+      "Figuren tauschen, wann immer möglich, und ins Endspiel gehen",
+      "Alle Figuren auf dem Brett lassen",
+      "Für einen Angriff opfern",
+      "Den h-Bauern schieben"
+     ]
+    },
+    {
+     "q": "Was erreichte Bb5+?",
+     "options": [
+      "Es erzwang eine Blockade und erlaubte weitere Tausche",
+      "Es gewann die Dame",
+      "Es war Schachmatt",
+      "Es verlor eine Figur"
+     ]
+    },
+    {
+     "q": "Was ist die Hauptlehre?",
+     "options": [
+      "Saubere Vereinfachung plus Endspieltechnik kann schwächere Gegner besiegen",
+      "Tausche nie",
+      "Eröffnungen sind unwichtig",
+      "Spiele nie das London-System"
+     ]
+    },
+    {
+     "q": "Was tat Capablanca gegen schwächere Spieler meist?",
+     "options": [
+      "Er vereinfachte in ein besseres Endspiel",
+      "Er spielte wilde Gambits",
+      "Er bot Remis an",
+      "Er griff um jeden Preis an"
+     ]
+    },
+    {
+     "q": "Welche bekannte Sorge gab es in der gewählten London-Linie?",
+     "options": [
+      "...c5 und ...Qb6 gegen b2",
+      "Ein Erstickungsmatt",
+      "Verlieren auf Zeit",
+      "Die Fried Liver"
+     ]
+    },
+    {
+     "q": "Was tat Qa4 eine Zeit lang?",
+     "options": [
+      "Verhinderte, dass Schwarz rochiert",
+      "Gewann einen Turm",
+      "Erzwang Matt",
+      "Tauschte die Damen"
+     ]
+    },
+    {
+     "q": "Welchen modernen Zug spielte Capablanca nicht, sondern wählte stattdessen Bd3?",
+     "options": [
+      "Nbd2",
+      "e4",
+      "Qb3",
+      "h4"
+     ]
+    },
+    {
+     "q": "Wofür ist Capablancas Stil am bekanntesten?",
+     "options": [
+      "Einfaches, sauberes Spiel und hervorragende Endspieltechnik",
+      "Wilde Opfer",
+      "Eröffnungsfallen",
+      "Zeitnotschlachten"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-tal",
+   "questions": [
+    {
+     "q": "Wer war Tals Gegner in dieser Trainingspartie?",
+     "options": [
+      "Alexander Koblenz, sein Trainer",
+      "Michail Botwinnik",
+      "Bobby Fischer",
+      "Anatoli Karpow"
+     ]
+    },
+    {
+     "q": "Welche Eröffnung wurde gespielt?",
+     "options": [
+      "Sizilianer Najdorf",
+      "Damengambit",
+      "Spanische Partie",
+      "Französische Verteidigung"
+     ]
+    },
+    {
+     "q": "Was tat Tal, als seine Dame durch …Bb7 angegriffen wurde?",
+     "options": [
+      "Er ignorierte es und schlug auf f6",
+      "Er zog die Dame zurück",
+      "Er tauschte die Damen",
+      "Er gab auf"
+     ]
+    },
+    {
+     "q": "Warum war Nxe6 stark?",
+     "options": [
+      "Es entblößte den schwarzen König auf einer gefährlichen Diagonale",
+      "Es gewann sofort die Dame",
+      "Es war Schachmatt",
+      "Es verteidigte seinen eigenen König"
+     ]
+    },
+    {
+     "q": "Wie viele Opfer hebt das Video hervor?",
+     "options": [
+      "Mindestens drei",
+      "Keines",
+      "Genau eines",
+      "Zehn"
+     ]
+    },
+    {
+     "q": "Was war Tals Spitzname?",
+     "options": [
+      "Der Zauberer aus Riga",
+      "Der Eiserne Mann",
+      "Der Metzger",
+      "Der Professor"
+     ]
+    },
+    {
+     "q": "Auf welcher Seite rochierte Tal?",
+     "options": [
+      "Lang (Damenseite)",
+      "Kurz (Königsseite)",
+      "Er rochierte nicht",
+      "Beide"
+     ]
+    },
+    {
+     "q": "Anstelle des Hauptzugs g4: Welchen Zug wählte Tal?",
+     "options": [
+      "Be2",
+      "h4",
+      "a4",
+      "Nb3"
+     ]
+    },
+    {
+     "q": "Welcher Bauernzug traf nach …b5 Schwarz' Turm und Springer?",
+     "options": [
+      "e5",
+      "a4",
+      "g4",
+      "c4"
+     ]
+    },
+    {
+     "q": "Warum sind Tals Opfer in der Praxis so schwer zu verteidigen?",
+     "options": [
+      "Der Verteidiger muss viele einzig mögliche Züge finden",
+      "Sie sind immer korrekt",
+      "Sie gewinnen sofort Material",
+      "Sie erzwingen Remis"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-kasparov",
+   "questions": [
+    {
+     "q": "Wen besiegte Kasparov in seiner „Unsterblichen“ Partie?",
+     "options": [
+      "Weselin Topalow",
+      "Anatoli Karpow",
+      "Viswanathan Anand",
+      "Wladimir Kramnik"
+     ]
+    },
+    {
+     "q": "Mit welcher Eröffnung überraschte Topalow Kasparov?",
+     "options": [
+      "Der Pirc-Verteidigung (1…d6)",
+      "Der Sizilianer",
+      "Die französische Verteidigung",
+      "Die Berliner"
+     ]
+    },
+    {
+     "q": "Warum spielte Kasparov früh Bh6?",
+     "options": [
+      "Um Läufer zu tauschen, damit Schwarz nicht sicher kurz rochieren kann",
+      "Um einen Bauern zu gewinnen",
+      "Um die Dame zu fangen",
+      "Um die Rochade vorzubereiten"
+     ]
+    },
+    {
+     "q": "Wohin gelangte Kasparovs Springer über c1 und b3?",
+     "options": [
+      "a5",
+      "f5",
+      "h4",
+      "e6"
+     ]
+    },
+    {
+     "q": "Was war der berühmte 24. Zug?",
+     "options": [
+      "Rxd4!!",
+      "Qxb7+",
+      "Nd5",
+      "O-O-O"
+     ]
+    },
+    {
+     "q": "Wo und wann wurde Kasparovs Unsterbliche gespielt?",
+     "options": [
+      "Wijk aan Zee, 1999",
+      "London, 1851",
+      "Moskau, 1985",
+      "Linares, 2005"
+     ]
+    },
+    {
+     "q": "Warum wählte Topalow die Pirc?",
+     "options": [
+      "Um Kasparovs Vorbereitung zu umgehen",
+      "Um Remis zu erzwingen",
+      "Weil sie erzwungen gewinnt",
+      "Aus Versehen"
+     ]
+    },
+    {
+     "q": "Wo landeten beide Könige?",
+     "options": [
+      "Auf dem Damenflügel",
+      "Auf dem Königsflügel",
+      "Im Zentrum",
+      "In gegenüberliegenden Ecken"
+     ]
+    },
+    {
+     "q": "Was tat Nd5! vor dem Turmopfer?",
+     "options": [
+      "Tauschte einen Verteidiger ab",
+      "Setzte matt",
+      "Gewann eine Dame",
+      "Blockierte die d-Linie für immer"
+     ]
+    },
+    {
+     "q": "Was geschah mit dem schwarzen König nach 24.Rxd4!!?",
+     "options": [
+      "Er wurde über das Brett gejagt",
+      "Er rochierte",
+      "Er versteckte sich auf h8",
+      "Er blieb sicher"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-zugzwang",
+   "questions": [
+    {
+     "q": "Was bedeutet Zugzwang?",
+     "options": [
+      "Jeder Zug verschlechtert die Stellung, aber man muss ziehen",
+      "Ein Remis durch Wiederholung",
+      "Ein erzwungenes Schachmatt",
+      "Eine Bauernumwandlung"
+     ]
+    },
+    {
+     "q": "Wo ist Zugzwang am häufigsten?",
+     "options": [
+      "In Endspielen und blockierten Stellungen",
+      "In der Eröffnung",
+      "Nur mit Damen auf dem Brett",
+      "In echten Partien nie"
+     ]
+    },
+    {
+     "q": "Wie behältst du die Zugzwang zu deinen Gunsten?",
+     "options": [
+      "Dem Gegner seine Wartezüge nehmen und selbst einen behalten",
+      "Alle Figuren tauschen",
+      "Viele Schachs geben",
+      "Alle Bauern schieben"
+     ]
+    },
+    {
+     "q": "Warum konnte die stärkere Seite im Endspiel des Videos ohne Zugzwang nicht gewinnen?",
+     "options": [
+      "Alles war blockiert und verteidigt",
+      "Es gab keine Bauern",
+      "Die Könige standen im Schach",
+      "Es war ein Bauernrennen"
+     ]
+    },
+    {
+     "q": "Kann man in der Schachpartie einen Zug aussetzen?",
+     "options": [
+      "Nein, und deshalb gibt es Zugzwang",
+      "Ja, einmal pro Partie",
+      "Nur im Endspiel",
+      "Nur der König kann es"
+     ]
+    },
+    {
+     "q": "Welche Frage zeigt eine Zugzwang auf?",
+     "options": [
+      "Was wäre, wenn mein Gegner passen könnte?",
+      "Welche Figur ist am meisten wert?",
+      "Wie viele Schachs habe ich?",
+      "Kann ich rochieren?"
+     ]
+    },
+    {
+     "q": "Wie behältst du Zugzwang zu deinen Gunsten?",
+     "options": [
+      "Dem Gegner seine Wartezüge nehmen und selbst einen Reservezug behalten",
+      "Alle Bauern schieben",
+      "Jede Figur tauschen",
+      "Schach geben"
+     ]
+    },
+    {
+     "q": "Welche Bauern-Königs-Idee ist eine Art Zugzwang?",
+     "options": [
+      "Die Opposition",
+      "Rochade",
+      "En passant",
+      "Unterverwandlung"
+     ]
+    },
+    {
+     "q": "In welchen Stellungen ist Zugzwang am häufigsten?",
+     "options": [
+      "Endspiele und blockierte Stellungen",
+      "Die ersten fünf Züge",
+      "Offene Mittelspiele mit Damen",
+      "In echten Partien nie"
+     ]
+    },
+    {
+     "q": "Was ist ein „Reservezug“?",
+     "options": [
+      "Ein harmloser Wartezug, den du bei Bedarf machen kannst",
+      "Ein illegaler Zug",
+      "Ein Schach",
+      "Ein Schlag"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-twoweak",
+   "questions": [
+    {
+     "q": "Was besagt das Prinzip der zwei Schwächen?",
+     "options": [
+      "Schaffe eine zweite Schwäche weit entfernt von der ersten, damit der Verteidiger nicht beide halten kann",
+      "Schwächen nie angreifen",
+      "Zwei Bauern sind immer besser als einer",
+      "Damen tauschen, um zu gewinnen"
+     ]
+    },
+    {
+     "q": "Warum die erste Schwäche zuerst angreifen?",
+     "options": [
+      "Um die Figuren des Verteidigers an sie zu binden",
+      "Um sie sofort jedes Mal zu gewinnen",
+      "Um die Türme zu tauschen",
+      "Um absichtlich ein Tempo zu verlieren"
+     ]
+    },
+    {
+     "q": "Was davon kann als Schwäche gelten?",
+     "options": [
+      "Ein entblößter König oder ein schwaches Feld",
+      "Ein gut geschützter Freibauer",
+      "Ein rochierter König mit allen Bauern",
+      "Ein Läufer auf einer langen offenen Diagonale"
+     ]
+    },
+    {
+     "q": "Wo sollte die zweite Schwäche liegen?",
+     "options": [
+      "Weit entfernt von der ersten, auf der anderen Seite des Brettes",
+      "Direkt neben der ersten",
+      "Hinter den eigenen Bauern",
+      "Das spielt keine Rolle"
+     ]
+    },
+    {
+     "q": "Warum reicht eine Schwäche meist nicht zum Gewinnen?",
+     "options": [
+      "Sie lässt sich meist verteidigen",
+      "Es ist immer remis",
+      "Schwächen spielen keine Rolle",
+      "Die Regeln verbieten es"
+     ]
+    },
+    {
+     "q": "Warum sollte die zweite Schwäche weit von der ersten entfernt sein?",
+     "options": [
+      "Die Figuren des Verteidigers sind zu langsam, um zwischen ihnen zu wechseln",
+      "Sie ist leichter zu sehen",
+      "Sie bildet eine Festung",
+      "Damit dein König sicher ist"
+     ]
+    },
+    {
+     "q": "Welche dieser Dinge kann außer Bauern eine Schwäche sein?",
+     "options": [
+      "Ein schwaches Feld oder eine passive Figur",
+      "Eine zentralisierte Dame",
+      "Ein geschützter Freibauer",
+      "Ein verbundener Turm"
+     ]
+    },
+    {
+     "q": "Was bewirkt ein Angriff auf die erste Schwäche?",
+     "options": [
+      "Er bindet die Figuren des Verteidigers",
+      "Er gewinnt sofort",
+      "Er erzwingt Remis",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Welche moderne Partie zeigte die Methode?",
+     "options": [
+      "So gegen Mamedjarow (2022)",
+      "Morphys Opernpartie",
+      "Die Unsterbliche Partie",
+      "Kasparov gegen Topalow"
+     ]
+    },
+    {
+     "q": "Welche Spielweise braucht die Methode?",
+     "options": [
+      "Geduldigen Druck, dann eine zweite Front",
+      "Einen schnellen Mattangriff",
+      "Alles tauschen",
+      "Zeitdruck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-initiative",
+   "questions": [
+    {
+     "q": "Was bedeutet es, die Initiative zu haben?",
+     "options": [
+      "Du machst Drohungen, auf die der Gegner antworten muss",
+      "Du hast mehr Bauern",
+      "Du hast zuerst rochiert",
+      "Deine Uhr hat mehr Zeit"
+     ]
+    },
+    {
+     "q": "Wie kann ein Zug ein Tempo gewinnen?",
+     "options": [
+      "Indem er eine Figur verbessert und dabei eine Drohung aufstellt",
+      "Indem er eine Figur zurückzieht",
+      "Indem er Remis anbietet",
+      "Indem er den König zweimal zieht"
+     ]
+    },
+    {
+     "q": "Ist die Initiative dauerhaft?",
+     "options": [
+      "Nein, sie verblasst, also verwandle sie in etwas Bleibendes",
+      "Ja, sie hält die ganze Partie",
+      "Nur im Endspiel",
+      "Nur mit Damen auf dem Brett"
+     ]
+    },
+    {
+     "q": "Was kann neben Schachs die Initiative halten?",
+     "options": [
+      "Die Kontrolle wichtiger leerer Felder und positionelle Drohungen",
+      "Nichts tun",
+      "Jede Figur tauschen",
+      "Den h-Bauern ohne Grund schieben"
+     ]
+    },
+    {
+     "q": "Was solltest du tun, bevor die Initiative verblasst?",
+     "options": [
+      "Sie in etwas Bleibendes umsetzen",
+      "Sie für immer behalten",
+      "Remis anbieten",
+      "Zurückweichen"
+     ]
+    },
+    {
+     "q": "Welche Art Zug baut die Initiative auf?",
+     "options": [
+      "Ein Entwicklungs- oder Verbesserungszug, der mit einer Drohung kommt",
+      "Ein ruhiger Rückzug",
+      "Ein zufälliger Bauernzug",
+      "Aufgeben"
+     ]
+    },
+    {
+     "q": "Was kann die Initiative halten, wenn direkte Angriffe ausgehen?",
+     "options": [
+      "Röntgendruck und ruhige Drohungen",
+      "Damentausch",
+      "Rochade",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Wer entscheidet, was als Nächstes passiert, wenn du die Initiative hast?",
+     "options": [
+      "Du",
+      "Dein Gegner",
+      "Die Uhr",
+      "Niemand"
+     ]
+    },
+    {
+     "q": "Welche bleibenden Gewinne kann die Initiative bringen?",
+     "options": [
+      "Material, eine bessere Struktur oder einen schwachen König",
+      "Eine schnellere Uhr",
+      "Eine neue Eröffnung",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Ist die Initiative dasselbe wie Schachgeben?",
+     "options": [
+      "Nein, auch positionelle Drohungen und Schlüsselfelder zählen",
+      "Ja, nur Schachs",
+      "Nur Schläge",
+      "Nur Bauernzüge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-calc",
+   "questions": [
+    {
+     "q": "Was solltest du vor dem Berechnen tun?",
+     "options": [
+      "Die Stellung verstehen: Material und Königssicherheit",
+      "Jeden legalen Zug berechnen",
+      "Das erste Schach spielen, das du siehst",
+      "Auf deine Uhr schauen"
+     ]
+    },
+    {
+     "q": "Was ist die goldene Regel für Kandidatenzüge?",
+     "options": [
+      "Erzwingende Vorwärtszüge",
+      "Zuerst zurückziehen",
+      "Ruhige Bauernzüge",
+      "Immer Damen tauschen"
+     ]
+    },
+    {
+     "q": "Welche Antwort des Gegners solltest du annehmen?",
+     "options": [
+      "Seine beste Antwort, besonders die erzwingenden",
+      "Die, auf die du hoffst",
+      "Einen zufälligen Zug",
+      "Ein Aufgeben"
+     ]
+    },
+    {
+     "q": "Wann solltest du das Berechnen einer Linie beenden?",
+     "options": [
+      "Wenn die Stellung ruhig ist und bewertet werden kann",
+      "Nach genau zehn Zügen",
+      "Nie",
+      "Wenn dir die Figuren ausgehen"
+     ]
+    },
+    {
+     "q": "Was solltest du verstehen, bevor du berechnest?",
+     "options": [
+      "Die Stellung: Material und beide Könige",
+      "Deine Wertung",
+      "Den Namen der Eröffnung",
+      "Die Bedenkzeit"
+     ]
+    },
+    {
+     "q": "Warum im Angriff die zwingendste Option bevorzugen?",
+     "options": [
+      "Eine schwache Drohung gibt dem Gegner Zeit",
+      "Erzwingende Züge sind immer korrekt",
+      "Sie sparen nur Bedenkzeit",
+      "Die Regeln verlangen es"
+     ]
+    },
+    {
+     "q": "Wohin führen Vorwärtszüge?",
+     "options": [
+      "In die Hälfte des Gegners",
+      "Auf die eigene Grundreihe",
+      "In die Ecken",
+      "Nirgendwohin"
+     ]
+    },
+    {
+     "q": "Was solltest du vor dem ersten Zug einer Linie klar haben?",
+     "options": [
+      "Die Endstellung",
+      "Den Eröffnungsnamen",
+      "Das Gesicht deines Gegners",
+      "Die Anzahl der Bauern"
+     ]
+    },
+    {
+     "q": "Ist so tief wie möglich zu berechnen das Hauptziel?",
+     "options": [
+      "Nein, die richtigen Züge gut zu berechnen ist es",
+      "Ja, immer",
+      "Nur im Blitz",
+      "Nur für Engines"
+     ]
+    },
+    {
+     "q": "Welchen gegnerischen Antworten sollte man die meiste Aufmerksamkeit schenken?",
+     "options": [
+      "Seinen erzwingenden Antworten",
+      "Denen, auf die du hoffst",
+      "Zufälligen Zügen",
+      "Nur Königszügen"
+     ]
+    }
+   ]
+  }
+ ]
+}

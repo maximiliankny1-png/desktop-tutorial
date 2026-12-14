@@ -1,0 +1,1064 @@
+{
+ "chunk": 4,
+ "courses": [
+  {
+   "id": "i-black",
+   "title": "Opening Repertoire for Black"
+  },
+  {
+   "id": "i-practical",
+   "title": "Time Management & Practical Play"
+  },
+  {
+   "id": "i-pawns",
+   "title": "Pawn Endgames"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "i-sicilian",
+   "questions": [
+    {
+     "q": "Which move defines the Sicilian Defence?",
+     "options": [
+      "1…c5 against 1.e4",
+      "1…e5",
+      "1…c6",
+      "1…d5"
+     ]
+    },
+    {
+     "q": "What is the Open Sicilian?",
+     "options": [
+      "White plays Nf3 and d4, trading in the centre",
+      "White plays g3 without d4",
+      "White plays b4",
+      "Black plays …e5 first"
+     ]
+    },
+    {
+     "q": "What does the video say about rating and the Sicilian?",
+     "options": [
+      "Ideally play it around 2000+, since it's very complex",
+      "It's only for beginners",
+      "It's unsound",
+      "It's the easiest opening"
+     ]
+    },
+    {
+     "q": "Which setup is recommended against the Closed Sicilian (Nc3)?",
+     "options": [
+      "An early …a6 and …b5",
+      "…Qa5 and …Qxa2",
+      "…h5 and …h4",
+      "Copying White's moves"
+     ]
+    },
+    {
+     "q": "Which Sicilian family does the video recommend for lower-rated players?",
+     "options": [
+      "…e6 Sicilians like the Pin variation",
+      "The Najdorf main line",
+      "The Dragon Yugoslav Attack",
+      "None"
+     ]
+    },
+    {
+     "q": "The Smith-Morra Gambit starts with which White move after 1.e4 c5 2.d4 cxd4?",
+     "options": [
+      "3.c3",
+      "3.Nf3",
+      "3.f4",
+      "3.b4"
+     ]
+    },
+    {
+     "q": "What is the Alapin?",
+     "options": [
+      "A sideline with 2.c3",
+      "The main Open Sicilian",
+      "A Black gambit",
+      "A queen sacrifice"
+     ]
+    },
+    {
+     "q": "Why choose a Sicilian system that overlaps with your setup against the closed lines?",
+     "options": [
+      "You develop the same way against everything and learn less theory",
+      "It forces White to resign",
+      "It avoids castling",
+      "It wins a pawn"
+     ]
+    },
+    {
+     "q": "Which Black moves define the Dragon setup?",
+     "options": [
+      "...g6 and ...Bg7 (with ...Nc6)",
+      "...e5 and ...Be7",
+      "...b6 and ...Bb7",
+      "...f5 and ...Nf6"
+     ]
+    },
+    {
+     "q": "What does ...a6 mark in the Najdorf?",
+     "options": [
+      "The Najdorf's key move",
+      "A blunder",
+      "A gambit",
+      "The Dragon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-carokann",
+   "questions": [
+    {
+     "q": "What are Black's first two moves in the Caro-Kann?",
+     "options": [
+      "…c6 and …d5",
+      "…e6 and …d5",
+      "…c5 and …d6",
+      "…d6 and …g6"
+     ]
+    },
+    {
+     "q": "In the Exchange variation, which pieces come out first?",
+     "options": [
+      "Knights before bishops",
+      "The queen",
+      "Rooks",
+      "The king"
+     ]
+    },
+    {
+     "q": "What does the video recommend against an early c4 (Panov)?",
+     "options": [
+      "Play solidly with …e6, then …b6 and …Bb7",
+      "Resign the d-pawn",
+      "Play …g5",
+      "Trade queens immediately"
+     ]
+    },
+    {
+     "q": "If White defends e4 with Nc3, what should Black do?",
+     "options": [
+      "Take on e4",
+      "Push …d4",
+      "Play …f5",
+      "Retreat"
+     ]
+    },
+    {
+     "q": "What is the …gxf6 recapture line called in the video?",
+     "options": [
+      "Bronstein-Larsen",
+      "Tartakower",
+      "Panov",
+      "Advance"
+     ]
+    },
+    {
+     "q": "What is a big strength of the Caro-Kann?",
+     "options": [
+      "The light-squared bishop gets out before ...e6",
+      "It wins material by force",
+      "It castles queenside fast",
+      "It avoids all theory"
+     ]
+    },
+    {
+     "q": "Against an early c4 (Panov), which fianchetto does the video recommend?",
+     "options": [
+      "...b6 and ...Bb7",
+      "...g6 and ...Bg7",
+      "No fianchetto at all",
+      "...h6 and ...g5"
+     ]
+    },
+    {
+     "q": "When should Black capture on c4 in the Panov?",
+     "options": [
+      "When it makes White's bishop move twice",
+      "Never",
+      "On move one",
+      "Only after castling"
+     ]
+    },
+    {
+     "q": "Against a Blackmar-Diemer style f3 gambit, what does the lesson suggest?",
+     "options": [
+      "Give the pawn back by pushing and keep developing",
+      "Grab every pawn",
+      "Resign the centre",
+      "Play ...Qa5 at once"
+     ]
+    },
+    {
+     "q": "In the Exchange variation, where can the light bishop go?",
+     "options": [
+      "f5 or g4",
+      "Only c8",
+      "a6 only",
+      "It must stay home"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-french",
+   "questions": [
+    {
+     "q": "What are Black's first two moves in the French?",
+     "options": [
+      "…e6 and …d5",
+      "…c6 and …d5",
+      "…e5 and …Nf6",
+      "…d6 and …e5"
+     ]
+    },
+    {
+     "q": "What is Black's key reply to the Advance variation (3.e5)?",
+     "options": [
+      "…c5, undermining the centre",
+      "…f6 immediately",
+      "…Bd7",
+      "…a6"
+     ]
+    },
+    {
+     "q": "Which squares does Black's pressure focus on?",
+     "options": [
+      "d4",
+      "h2",
+      "a2",
+      "e1"
+     ]
+    },
+    {
+     "q": "Where should Black's king's knight go in the Advance?",
+     "options": [
+      "f5 (via h6 or e7)",
+      "a6",
+      "e4",
+      "g4"
+     ]
+    },
+    {
+     "q": "What is the 'French bishop'?",
+     "options": [
+      "Black's light-squared bishop, blocked by the e6 pawn",
+      "White's dark-squared bishop",
+      "A bishop on b5",
+      "A fianchettoed bishop"
+     ]
+    },
+    {
+     "q": "After 3.e5 c5, which Black pieces join the pressure on d4?",
+     "options": [
+      "...Nc6 and ...Qb6",
+      "...Bb4 and ...Ba5",
+      "...Rh8-h6",
+      "...Kd7"
+     ]
+    },
+    {
+     "q": "Why not grab d4 too early in the Advance French?",
+     "options": [
+      "Tricks like Bd3 or Bb5+ can win Black's queen",
+      "It's illegal",
+      "It loses on time",
+      "It gives stalemate"
+     ]
+    },
+    {
+     "q": "If White captures on c5 (dxc5), how does Black recapture?",
+     "options": [
+      "With the bishop",
+      "With the king",
+      "With a pawn on b6",
+      "Black can't"
+     ]
+    },
+    {
+     "q": "What price does Black pay for the French's solid structure?",
+     "options": [
+      "A blocked light-squared bishop",
+      "A weak king forever",
+      "A missing knight",
+      "No castling"
+     ]
+    },
+    {
+     "q": "Which useful developing move helps before taking on d4?",
+     "options": [
+      "...Bd7",
+      "...Ke7",
+      "...h5",
+      "...Ra7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-kid",
+   "questions": [
+    {
+     "q": "Which colours can play the King's Indian setup, per the video?",
+     "options": [
+      "Both White and Black",
+      "Only Black",
+      "Only White",
+      "Only against 1.e4"
+     ]
+    },
+    {
+     "q": "What is the fianchetto in this setup?",
+     "options": [
+      "g3/…g6 with the bishop on g2/g7",
+      "Bishop to b5",
+      "Queen to a4",
+      "Rook to the 3rd rank"
+     ]
+    },
+    {
+     "q": "Why push only one of the e- and c-pawns in the centre?",
+     "options": [
+      "Pushing both blocks in your pieces",
+      "It's illegal",
+      "It loses a pawn",
+      "It prevents castling"
+     ]
+    },
+    {
+     "q": "Why retreat the knight in the kingside-attack plan?",
+     "options": [
+      "To free the f-pawn to advance",
+      "To trade it",
+      "To defend the queen",
+      "To stop a check"
+     ]
+    },
+    {
+     "q": "As Black against 1.e4, what should you play first?",
+     "options": [
+      "The pawn (…d6), not the knight",
+      "…Nf6 immediately",
+      "…c5",
+      "…e5"
+     ]
+    },
+    {
+     "q": "What does d3 (...d6) do in the King's Indian setup?",
+     "options": [
+      "Holds back the opponent's e-pawn",
+      "Wins a pawn",
+      "Starts a queenside attack",
+      "Prepares queenside castling"
+     ]
+    },
+    {
+     "q": "Which pawn advances in the kingside-attack plan after the knight retreats?",
+     "options": [
+      "The f-pawn",
+      "The a-pawn",
+      "The h-pawn only",
+      "The b-pawn"
+     ]
+    },
+    {
+     "q": "As Black against 1.e4, why play ...d6 before ...Nf6?",
+     "options": [
+      "...Nf6 first allows the Alekhine instead",
+      "...Nf6 is illegal",
+      "...d6 wins a pawn",
+      "It avoids castling"
+     ]
+    },
+    {
+     "q": "Where can White's other bishop go in this setup?",
+     "options": [
+      "To g5, or b2 via b3",
+      "To h7",
+      "Nowhere, it stays home",
+      "To a8"
+     ]
+    },
+    {
+     "q": "Besides the kingside attack, which other plan is reasonable?",
+     "options": [
+      "Expanding on the queenside",
+      "Trading queens on move 5",
+      "Walking the king to the centre",
+      "Pushing the h-pawn to h6 alone"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-slav",
+   "questions": [
+    {
+     "q": "Which pawn moves define the Slav?",
+     "options": [
+      "…d5 and …c6",
+      "…e6 and …d5",
+      "…g6 and …d6",
+      "…c5 and …d5"
+     ]
+    },
+    {
+     "q": "What is the Semi-Slav setup?",
+     "options": [
+      "Adding …e6 for a triangle of pawns",
+      "Taking on c4 and holding it with …b5",
+      "Fianchettoing with …g6",
+      "Playing …e5 early"
+     ]
+    },
+    {
+     "q": "Why does White often play a4 in the Open Slav?",
+     "options": [
+      "To stop …b5 holding the c4 pawn",
+      "To attack the king",
+      "To trap the queen",
+      "To prepare castling"
+     ]
+    },
+    {
+     "q": "What is the main drawback of the solid Semi-Slav setup mentioned?",
+     "options": [
+      "A good White player breaks with e4 at the right moment",
+      "It loses a piece",
+      "It can't castle",
+      "It's illegal against 1.d4"
+     ]
+    },
+    {
+     "q": "What does the …d5/…c6 setup become against 1.e4?",
+     "options": [
+      "The Caro-Kann",
+      "The French",
+      "The Sicilian",
+      "The Pirc"
+     ]
+    },
+    {
+     "q": "Which structure is the Slav the 1.d4 version of?",
+     "options": [
+      "The Caro-Kann",
+      "The Sicilian",
+      "The French",
+      "The King's Indian"
+     ]
+    },
+    {
+     "q": "What is the Chebanenko Slav?",
+     "options": [
+      "...a6 and ...b5",
+      "...g6",
+      "...e6 triangle",
+      "...dxc4 on move 2"
+     ]
+    },
+    {
+     "q": "What does the Schlechter Slav add?",
+     "options": [
+      "...g6",
+      "...b6",
+      "...h5",
+      "...f5"
+     ]
+    },
+    {
+     "q": "In the Semi-Slav plan, where does Black's queen bishop go?",
+     "options": [
+      "b7, after ...b6",
+      "f5 at once",
+      "g4",
+      "It stays on c8 all game"
+     ]
+    },
+    {
+     "q": "When should you recapture on d5 with the e-pawn?",
+     "options": [
+      "When it opens your light-squared bishop",
+      "Never",
+      "Only in the endgame",
+      "Only after ...h6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-timetrouble",
+   "questions": [
+    {
+     "q": "What should you do with forced, only moves?",
+     "options": [
+      "Play them immediately",
+      "Think as long as possible",
+      "Offer a draw",
+      "Look at all other moves first"
+     ]
+    },
+    {
+     "q": "Why record your time on the scoresheet?",
+     "options": [
+      "To see later where you spend the most time",
+      "It's required to win",
+      "To distract your opponent",
+      "To stop the clock"
+     ]
+    },
+    {
+     "q": "When should you plan your next moves?",
+     "options": [
+      "While your opponent is thinking",
+      "Only on your own time",
+      "After the game",
+      "Never"
+     ]
+    },
+    {
+     "q": "What's a good habit before the game starts?",
+     "options": [
+      "Be on time with your first moves prepared",
+      "Arrive late to save energy",
+      "Decide to play fast every move",
+      "Skip the opening"
+     ]
+    },
+    {
+     "q": "Why be at the board on time with your first moves ready?",
+     "options": [
+      "Clock time is worth more than extra preparation",
+      "It's the only rule",
+      "To scare the opponent",
+      "Late players win more"
+     ]
+    },
+    {
+     "q": "Several moves look about equally good. What should you do?",
+     "options": [
+      "Just pick one",
+      "Calculate all of them to the end",
+      "Offer a draw",
+      "Wait for inspiration"
+     ]
+    },
+    {
+     "q": "Which kind of move should you play fairly quickly?",
+     "options": [
+      "Obvious, natural moves like developing the last piece",
+      "Sharp sacrifices",
+      "The first move after preparation",
+      "Endgame breakthroughs"
+     ]
+    },
+    {
+     "q": "What should you do during your opponent's move?",
+     "options": [
+      "Guess their reply and prepare yours",
+      "Walk around without thinking",
+      "Look at other games only",
+      "Write down random moves"
+     ]
+    },
+    {
+     "q": "When it's your move, what helps most?",
+     "options": [
+      "Staying focused on the position",
+      "Checking your phone",
+      "Talking to your opponent",
+      "Counting pieces only"
+     ]
+    },
+    {
+     "q": "What does tracking your time per move show you?",
+     "options": [
+      "Which area costs you too much time, so you can fix it",
+      "Your opponent's rating",
+      "The opening name",
+      "Nothing useful"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-speed",
+   "questions": [
+    {
+     "q": "What's the danger of playing too fast in the opening?",
+     "options": [
+      "A careless move leads to tunnel vision and a later blunder",
+      "You run out of time",
+      "You can't castle",
+      "Nothing in a long game"
+     ]
+    },
+    {
+     "q": "What's the danger of playing too slowly?",
+     "options": [
+      "No time left for the critical moments",
+      "Playing too many good moves",
+      "Winning on time",
+      "Fewer blunders"
+     ]
+    },
+    {
+     "q": "What does the video say about recapturing?",
+     "options": [
+      "Don't snap back automatically: check for something better",
+      "Always recapture instantly",
+      "Never recapture",
+      "Only recapture with the queen"
+     ]
+    },
+    {
+     "q": "What is a time benchmark?",
+     "options": [
+      "A limit like 'never more than a minute behind' in a 3-minute game",
+      "A fixed opening repertoire",
+      "The time control itself",
+      "A clock that stops on draws"
+     ]
+    },
+    {
+     "q": "You're winning on time and material. What should you avoid?",
+     "options": [
+      "Trading into a lost ending just to flag",
+      "Protecting your pawns",
+      "Keeping threats",
+      "Playing good moves"
+     ]
+    },
+    {
+     "q": "Playing too slowly often means…",
+     "options": [
+      "You don't know your openings' plans yet",
+      "You play too many checks",
+      "Your clock is broken",
+      "You're too strong"
+     ]
+    },
+    {
+     "q": "In a 3-minute game, about how far behind on the clock is too far?",
+     "options": [
+      "About a minute",
+      "Ten seconds",
+      "Two and a half minutes",
+      "Never a problem"
+     ]
+    },
+    {
+     "q": "Low on time with a big advantage, what should you do?",
+     "options": [
+      "Give checks, cut the king off and premove simple sequences",
+      "Start long calculations",
+      "Offer a draw",
+      "Sacrifice pieces"
+     ]
+    },
+    {
+     "q": "How can you train fast instincts?",
+     "options": [
+      "Bullet games or 30-second puzzles",
+      "Only long classical games",
+      "Reading opening books",
+      "Not at all"
+     ]
+    },
+    {
+     "q": "How many times per game should you think for a long time?",
+     "options": [
+      "Only a few times",
+      "Every move",
+      "Never",
+      "Exactly once per piece"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-blitz",
+   "questions": [
+    {
+     "q": "Why shouldn't you resign quickly in blitz?",
+     "options": [
+      "Time and mistakes can still turn the game",
+      "It's against the rules",
+      "It lowers your opponent's rating",
+      "Resigning is never allowed"
+     ]
+    },
+    {
+     "q": "What's the risk with premoves?",
+     "options": [
+      "They can blunder if the opponent plays something unexpected",
+      "They're illegal in blitz",
+      "They use more time",
+      "They only work with pawns"
+     ]
+    },
+    {
+     "q": "Which openings suit blitz best?",
+     "options": [
+      "Practical setups you understand",
+      "The longest main lines",
+      "Random new openings every game",
+      "Only gambits"
+     ]
+    },
+    {
+     "q": "Where should you use your thinking time?",
+     "options": [
+      "In critical positions",
+      "On every move equally",
+      "In the opening only",
+      "Never"
+     ]
+    },
+    {
+     "q": "Why make your opponent 'find the mate'?",
+     "options": [
+      "They might not find it with little time",
+      "It's the rules",
+      "It wastes your time",
+      "It forces a draw"
+     ]
+    },
+    {
+     "q": "Why does Nakamura choose sidelines like 1.b3?",
+     "options": [
+      "To get opponents out of their preparation",
+      "Because main lines lose",
+      "To lose faster",
+      "They're the only legal moves"
+     ]
+    },
+    {
+     "q": "What does 'be a troublemaker' mean in blitz?",
+     "options": [
+      "Keep the position complex and make threats",
+      "Trade everything",
+      "Resign early",
+      "Play only defensive moves"
+     ]
+    },
+    {
+     "q": "Up material or short of time, what helps?",
+     "options": [
+      "Trading pieces into a simple position",
+      "Keeping every piece",
+      "Sacrificing the queen",
+      "Pushing rook pawns"
+     ]
+    },
+    {
+     "q": "You notice you're talking to your mouse. What should you do?",
+     "options": [
+      "Stop and take a break",
+      "Play ten more games",
+      "Increase the time control to bullet",
+      "Resign every game"
+     ]
+    },
+    {
+     "q": "When is a premove safe?",
+     "options": [
+      "Only when you're sure the opponent's reply can't punish it",
+      "Always",
+      "Never in blitz",
+      "Only in the opening"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-outside",
+   "questions": [
+    {
+     "q": "What is an outside passed pawn?",
+     "options": [
+      "A passed pawn far away from the other pawns, often on the edge",
+      "A pawn on the 7th rank",
+      "A doubled pawn",
+      "A pawn that can't move"
+     ]
+    },
+    {
+     "q": "Why is it so strong?",
+     "options": [
+      "It drags the enemy king away so your king can take other pawns",
+      "It promotes immediately",
+      "It protects your king",
+      "It can't be captured"
+     ]
+    },
+    {
+     "q": "What must exist for the plan to work?",
+     "options": [
+      "Targets (pawns) on the other side for your king",
+      "Rooks on the board",
+      "Both queens",
+      "Opposite-coloured bishops"
+     ]
+    },
+    {
+     "q": "In the second example, how did White create an outside passer?",
+     "options": [
+      "With a pawn sacrifice (f5)",
+      "By promoting",
+      "By trading rooks",
+      "By castling"
+     ]
+    },
+    {
+     "q": "What warning does the video give?",
+     "options": [
+      "Calculate concretely: the wrong king move can lose",
+      "Never push the outside pawn",
+      "Always trade into a queen ending",
+      "Avoid pawn endgames"
+     ]
+    },
+    {
+     "q": "Does an outside passed pawn need to be far advanced to be strong?",
+     "options": [
+      "No, it's strong even if it isn't advanced",
+      "Yes, it must be on the 7th",
+      "Only if it's protected",
+      "Only on the a-file"
+     ]
+    },
+    {
+     "q": "While the enemy king chases the outside pawn, what does your king do?",
+     "options": [
+      "Walks into the centre and eats the other pawns",
+      "Stays home",
+      "Runs to the same side",
+      "Hides in the corner"
+     ]
+    },
+    {
+     "q": "Why can the outside pawn win even if the opponent is a tempo ahead?",
+     "options": [
+      "Their king ends up too far away",
+      "Pawns move twice",
+      "It always queens with check",
+      "It can't be captured"
+     ]
+    },
+    {
+     "q": "How can you create an outside passer?",
+     "options": [
+      "With a pawn sacrifice, calculated concretely",
+      "By castling",
+      "By trading queens",
+      "By waiting"
+     ]
+    },
+    {
+     "q": "Where is an outside passed pawn usually found?",
+     "options": [
+      "Far from the other pawns, often on the edge",
+      "In the centre next to other pawns",
+      "Behind its king",
+      "On its starting square"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-triangulation",
+   "questions": [
+    {
+     "q": "What is triangulation used for?",
+     "options": [
+      "Losing a tempo to pass the move to the opponent",
+      "Winning a piece",
+      "Castling",
+      "Promoting faster"
+     ]
+    },
+    {
+     "q": "Why couldn't the king simply walk in at the start?",
+     "options": [
+      "The enemy king mirrored every move",
+      "It was in check",
+      "A pawn blocked it",
+      "It was stalemate"
+     ]
+    },
+    {
+     "q": "How many moves does the triangle take to return to the same square?",
+     "options": [
+      "Three (an odd number)",
+      "Two",
+      "Four",
+      "One"
+     ]
+    },
+    {
+     "q": "Why can't the defending king copy the triangle?",
+     "options": [
+      "Pawns restrict it to shuttling back and forth (an even number of moves)",
+      "It's checkmated",
+      "It has no legal moves",
+      "It can only move diagonally"
+     ]
+    },
+    {
+     "q": "Which concept is triangulation closely related to?",
+     "options": [
+      "Opposition / zugzwang",
+      "Castling",
+      "En passant",
+      "Fianchetto"
+     ]
+    },
+    {
+     "q": "What does triangulation 'lose' on purpose?",
+     "options": [
+      "A tempo",
+      "A pawn",
+      "The opposition forever",
+      "A piece"
+     ]
+    },
+    {
+     "q": "What must the opponent do once they're to move in the critical position?",
+     "options": [
+      "Give way, so your king reaches the key square",
+      "Promote a pawn",
+      "Castle",
+      "Nothing, it's a draw"
+     ]
+    },
+    {
+     "q": "What usually restricts the defending king so it can't copy the triangle?",
+     "options": [
+      "Pawns",
+      "The 50-move rule",
+      "Its own queen",
+      "The board edge only"
+     ]
+    },
+    {
+     "q": "In which endings is triangulation useful?",
+     "options": [
+      "Pawn endings where you need to pass the move",
+      "Only queen endings",
+      "Only in the opening",
+      "Only with knights"
+     ]
+    },
+    {
+     "q": "Which key square did the king reach in the lesson's example?",
+     "options": [
+      "g6",
+      "a1",
+      "d4",
+      "h8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-breakthrough",
+   "questions": [
+    {
+     "q": "What is a pawn breakthrough?",
+     "options": [
+      "Sacrificing pawns to create a passed pawn that promotes",
+      "Capturing en passant",
+      "Promoting to a knight",
+      "Advancing the king"
+     ]
+    },
+    {
+     "q": "In the a/b/c-pawn example, what is White's first move?",
+     "options": [
+      "b6!",
+      "a6",
+      "c6",
+      "Kf2"
+     ]
+    },
+    {
+     "q": "Why does the symmetrical example favour White?",
+     "options": [
+      "White's pawns are further advanced",
+      "White has an extra pawn",
+      "Black's king is in check",
+      "It's Black to move"
+     ]
+    },
+    {
+     "q": "What did the video say about breakthrough moves?",
+     "options": [
+      "They are rarely natural moves; you must think outside the box",
+      "They're always obvious",
+      "They only work with rooks on the board",
+      "They're illegal in blitz"
+     ]
+    },
+    {
+     "q": "In the second example, which move broke through?",
+     "options": [
+      "…b4!",
+      "…f5",
+      "…Kd6",
+      "…a5"
+     ]
+    },
+    {
+     "q": "Why don't breakthrough moves look natural?",
+     "options": [
+      "They often put a pawn where it can be taken",
+      "They are always checks",
+      "They retreat pieces",
+      "They are illegal"
+     ]
+    },
+    {
+     "q": "What must you count before a breakthrough?",
+     "options": [
+      "The race: does your new passed pawn queen first?",
+      "Your rating",
+      "The number of pieces",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Why train 'impossible' pawn pushes?",
+     "options": [
+      "They widen the moves you look at",
+      "They're always winning",
+      "They're required in endgames",
+      "They save time"
+     ]
+    },
+    {
+     "q": "After b6! axb6, what is White's next move in the a/b/c example?",
+     "options": [
+      "c6!",
+      "axb6",
+      "Kg2",
+      "b7"
+     ]
+    },
+    {
+     "q": "White to move: pawns a5, b5, c5 against a7, b7, c7, kings far away. Which move wins?",
+     "options": [
+      "b6",
+      "a6",
+      "Kh2",
+      "Kg2"
+     ]
+    }
+   ]
+  }
+ ]
+}

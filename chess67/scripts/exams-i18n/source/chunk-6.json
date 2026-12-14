@@ -1,0 +1,1254 @@
+{
+ "chunk": 6,
+ "courses": [
+  {
+   "id": "s-structures",
+   "title": "Pawn Structures"
+  },
+  {
+   "id": "s-attack",
+   "title": "Calculation & Attacking the King"
+  },
+  {
+   "id": "s-visual",
+   "title": "Visualisation"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "mid-minority",
+   "questions": [
+    {
+     "q": "What is a minority attack?",
+     "options": [
+      "Attacking with all your minor pieces",
+      "Using fewer pawns on one wing to attack the opponent's pawn majority there",
+      "Sacrificing the queen",
+      "Attacking only with the king"
+     ]
+    },
+    {
+     "q": "What is the main purpose of the minority attack?",
+     "options": [
+      "To checkmate quickly",
+      "To create weaknesses in the opponent's pawn structure",
+      "To promote a pawn immediately",
+      "To trade queens"
+     ]
+    },
+    {
+     "q": "In the example, which move prepared the b5 break?",
+     "options": [
+      "a4",
+      "h4",
+      "e4",
+      "Kh1"
+     ]
+    },
+    {
+     "q": "What do the exchanges open up for your rooks?",
+     "options": [
+      "A semi-open file",
+      "The back rank",
+      "The long diagonal",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "What warning does the video give?",
+     "options": [
+      "Never push the b-pawn",
+      "Don't trade all the pieces: the defender may get an outside passed pawn",
+      "Always trade queens first",
+      "Avoid doubling rooks"
+     ]
+    },
+    {
+     "q": "Which of White's pawns usually take part in a minority attack?",
+     "options": [
+      "The a- and b-pawns",
+      "The f- and g-pawns",
+      "The d- and e-pawns",
+      "All eight"
+     ]
+    },
+    {
+     "q": "What should the attacker do with the rooks?",
+     "options": [
+      "Double them on the semi-open file against the weak pawn",
+      "Keep them in the corners",
+      "Trade them off at once",
+      "Put them on the kingside"
+     ]
+    },
+    {
+     "q": "Why do attacking rooks usually win the weak pawn?",
+     "options": [
+      "Attackers are active while defenders are stuck",
+      "Rooks can't defend",
+      "The weak pawn can't move",
+      "It's forced by the rules"
+     ]
+    },
+    {
+     "q": "Why keep the queens on?",
+     "options": [
+      "In a pure pawn ending the defender's outside passer can win",
+      "Queens can't be traded",
+      "To avoid stalemate",
+      "It's the rule"
+     ]
+    },
+    {
+     "q": "What are Black's options when White plays b5?",
+     "options": [
+      "Capture, ignore it or push past: each leaves a weakness",
+      "Only resign",
+      "Castle",
+      "Nothing changes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mid-backward",
+   "questions": [
+    {
+     "q": "What makes a pawn 'backward'?",
+     "options": [
+      "It has moved backwards",
+      "It can't advance with the support of a friendly pawn",
+      "It's on the back rank",
+      "It's doubled"
+     ]
+    },
+    {
+     "q": "When is a backward pawn an especially big weakness?",
+     "options": [
+      "When it's on an open file",
+      "When the queens are traded",
+      "When it's on the a-file",
+      "Never"
+     ]
+    },
+    {
+     "q": "Which is one of the rules for playing against a backward pawn?",
+     "options": [
+      "Trade the queens immediately",
+      "Trade minor pieces and place a piece in front of the pawn",
+      "Attack on the other wing only",
+      "Push your own pawns"
+     ]
+    },
+    {
+     "q": "If you put a knight on the hole and it's captured, how should you recapture?",
+     "options": [
+      "With a pawn",
+      "With a piece, so the pawn stays backward",
+      "Don't recapture",
+      "With the king"
+     ]
+    },
+    {
+     "q": "How can the defender avoid a backward pawn in the video's example?",
+     "options": [
+      "Recapture with the b-pawn instead of the rook",
+      "Castle queenside",
+      "Trade queens",
+      "Push the h-pawn"
+     ]
+    },
+    {
+     "q": "What is the square in front of a backward pawn on an open file called?",
+     "options": [
+      "A hole",
+      "An outpost for the owner",
+      "A passed square",
+      "A key square"
+     ]
+    },
+    {
+     "q": "Why keep queens on against a backward pawn?",
+     "options": [
+      "It keeps the defender busy and the pressure on",
+      "Queens defend it",
+      "It forces a draw",
+      "It's the rule"
+     ]
+    },
+    {
+     "q": "How can the defender break free?",
+     "options": [
+      "Trade off the pawn that holds it back (like ...f5)",
+      "Never move it",
+      "Castle",
+      "Trade queens"
+     ]
+    },
+    {
+     "q": "Which Sicilian pawn often becomes backward?",
+     "options": [
+      "d6",
+      "a7",
+      "h7",
+      "f7"
+     ]
+    },
+    {
+     "q": "What should you pile on a backward pawn?",
+     "options": [
+      "Attackers",
+      "Your own pawns",
+      "Nothing",
+      "The king"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mid-hanging",
+   "questions": [
+    {
+     "q": "What are hanging pawns?",
+     "options": [
+      "Two side-by-side pawns on the 4th rank with no pawns on the neighbouring files",
+      "Pawns that are undefended",
+      "Doubled pawns",
+      "Pawns on the 7th rank"
+     ]
+    },
+    {
+     "q": "Are hanging pawns good or bad, according to the video?",
+     "options": [
+      "Always good",
+      "Always bad",
+      "It depends on the position",
+      "They're illegal"
+     ]
+    },
+    {
+     "q": "What does the side WITH hanging pawns usually want?",
+     "options": [
+      "To trade queens",
+      "To play the middlegame, using space and breaks like d5",
+      "To reach a pawn endgame",
+      "To castle queenside"
+     ]
+    },
+    {
+     "q": "What does the side playing AGAINST hanging pawns want?",
+     "options": [
+      "Keep all the pieces on",
+      "Trade pieces, go towards the endgame and attack the pawns",
+      "Push their own pawns",
+      "Attack on the kingside"
+     ]
+    },
+    {
+     "q": "Which break did Kasparov play against Portisch?",
+     "options": [
+      "d5",
+      "a4",
+      "g4",
+      "f3"
+     ]
+    },
+    {
+     "q": "Which pieces can defend hanging pawns?",
+     "options": [
+      "Only pieces, since no pawns stand beside them",
+      "Other pawns",
+      "Nobody",
+      "Only the king"
+     ]
+    },
+    {
+     "q": "How can the opponent make the pawns advance too early?",
+     "options": [
+      "Provoke them with ideas like ...b5 or ...e5",
+      "Castle",
+      "Trade queens",
+      "Ignore them"
+     ]
+    },
+    {
+     "q": "What does an early advance of hanging pawns create?",
+     "options": [
+      "Holes in front of them",
+      "Passed pawns that always win",
+      "Stalemate",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Where do hanging pawns usually stand?",
+     "options": [
+      "Side by side on the 4th rank, e.g. c4 and d4",
+      "On the 2nd rank",
+      "On the 7th rank",
+      "On the a- and h-files"
+     ]
+    },
+    {
+     "q": "After Kasparov's d5 break, which pieces became strong?",
+     "options": [
+      "His two bishops",
+      "His rooks only",
+      "His king",
+      "His knights on the rim"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s-iqp",
+   "questions": [
+    {
+     "q": "What makes the queen's pawn 'isolated'?",
+     "options": [
+      "No friendly pawns on the neighbouring c- and e-files",
+      "It is doubled",
+      "It is on the 7th rank",
+      "It is pinned"
+     ]
+    },
+    {
+     "q": "What is the first, most important plan for the side with the IQP?",
+     "options": [
+      "Advance the pawn to d5 at the right moment and open the position",
+      "Trade queens",
+      "Keep the pawn on d4 forever",
+      "Castle long"
+     ]
+    },
+    {
+     "q": "What does the side playing against the IQP want?",
+     "options": [
+      "Trade pieces and blockade the square in front of the pawn",
+      "Keep all pieces on",
+      "Push their own d-pawn",
+      "Attack on the queenside only"
+     ]
+    },
+    {
+     "q": "Why did White play a3 in the game example?",
+     "options": [
+      "To keep Black's knight out of b4",
+      "To attack the king",
+      "To prepare castling",
+      "It was a waiting move"
+     ]
+    },
+    {
+     "q": "According to the video, what was Black's mistake?",
+     "options": [
+      "Wasting time with …a6 and …b5 instead of developing (e.g. …b6/…Bb7)",
+      "Castling",
+      "Trading queens",
+      "Taking the pawn"
+     ]
+    },
+    {
+     "q": "Which square in front of White's IQP on d4 does the defender blockade?",
+     "options": [
+      "d5",
+      "d3",
+      "e4",
+      "c4"
+     ]
+    },
+    {
+     "q": "What does the IQP give its owner?",
+     "options": [
+      "Space and active pieces for an attack",
+      "A sure win",
+      "A better endgame",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Why does the defender trade pieces against an IQP?",
+     "options": [
+      "The pawn gets weaker as the attacking chances vanish",
+      "To castle",
+      "To promote",
+      "It's forced"
+     ]
+    },
+    {
+     "q": "Which Black setup was better against the IQP in the example?",
+     "options": [
+      "...b6 and ...Bb7",
+      "...a6 and ...b5",
+      "...h6 and ...g5",
+      "...Kh8"
+     ]
+    },
+    {
+     "q": "Which openings can lead to IQP positions?",
+     "options": [
+      "The Caro-Kann and the Queen's Gambit, among others",
+      "Only the King's Gambit",
+      "None",
+      "Only the Sicilian Dragon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s-pawns",
+   "questions": [
+    {
+     "q": "How does the video describe pawns?",
+     "options": [
+      "The fence/barrier of the position",
+      "The weakest pieces with no role",
+      "Only defenders",
+      "Pieces you should trade first"
+     ]
+    },
+    {
+     "q": "What happens when central pawns are traded?",
+     "options": [
+      "Files and diagonals open up and the position becomes more open",
+      "Nothing changes",
+      "The game is drawn",
+      "Kings become safe"
+     ]
+    },
+    {
+     "q": "In Nepomniachtchi–Svidler, what did White's pawns do to Black's knight?",
+     "options": [
+      "Restricted it until it was almost trapped",
+      "Protected it",
+      "Promoted next to it",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "What should you do if your opponent hasn't castled yet?",
+     "options": [
+      "Look to break open the centre",
+      "Close the position",
+      "Push edge pawns",
+      "Trade queens"
+     ]
+    },
+    {
+     "q": "Which tournament were the examples taken from?",
+     "options": [
+      "The Legends of Chess",
+      "The Candidates",
+      "The Olympiad",
+      "Titled Tuesday"
+     ]
+    },
+    {
+     "q": "Many pawns on the board usually mean…",
+     "options": [
+      "A closed game",
+      "An open game",
+      "A draw",
+      "A lost game"
+     ]
+    },
+    {
+     "q": "What should you ask before every pawn move?",
+     "options": [
+      "Which files and diagonals does it open, and for whom?",
+      "How fast can I push it?",
+      "Is it a passed pawn?",
+      "Can it give check?"
+     ]
+    },
+    {
+     "q": "What can ...a5 do in the lesson's example?",
+     "options": [
+      "Free the a6 square as an escape square",
+      "Win a piece",
+      "Castle",
+      "Mate"
+     ]
+    },
+    {
+     "q": "Is pushing many pawns early a good idea?",
+     "options": [
+      "Usually not",
+      "Yes, always",
+      "Only rook pawns",
+      "Only in the endgame"
+     ]
+    },
+    {
+     "q": "How can pawns work as barriers?",
+     "options": [
+      "By restricting the opponent's pieces",
+      "By protecting the queen",
+      "By blocking your own bishop",
+      "They can't"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s-candidate",
+   "questions": [
+    {
+     "q": "What is the first question to ask about the opponent's last move?",
+     "options": [
+      "What is its purpose?",
+      "How long did they think?",
+      "Was it a pawn move?",
+      "Can I copy it?"
+     ]
+    },
+    {
+     "q": "What is the second question?",
+     "options": [
+      "What is its drawback?",
+      "Is it a book move?",
+      "Did it give check?",
+      "Should I resign?"
+     ]
+    },
+    {
+     "q": "Which moves are 'dynamic' candidates?",
+     "options": [
+      "Checks, captures, threats and pawn breaks",
+      "King moves only",
+      "Retreats",
+      "Quiet rook moves"
+     ]
+    },
+    {
+     "q": "Which moves are 'static' candidates?",
+     "options": [
+      "Improving pieces and prophylaxis",
+      "Checks",
+      "Captures",
+      "Sacrifices"
+     ]
+    },
+    {
+     "q": "Whose games illustrated prophylactic thinking in the video?",
+     "options": [
+      "Anatoly Karpov",
+      "Mikhail Tal",
+      "Paul Morphy",
+      "Bobby Fischer"
+     ]
+    },
+    {
+     "q": "Which dynamic candidate comes first?",
+     "options": [
+      "Checks",
+      "Pawn breaks",
+      "Threats",
+      "Captures"
+     ]
+    },
+    {
+     "q": "What is prophylaxis?",
+     "options": [
+      "Preventing the opponent's plan",
+      "A sacrifice",
+      "A kind of check",
+      "Castling"
+     ]
+    },
+    {
+     "q": "In the first example, what was the drawback of c4?",
+     "options": [
+      "It left the bishop on d4 undefended",
+      "It hung the queen",
+      "It allowed mate",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "How did Karpov follow up his prophylactic central move?",
+     "options": [
+      "He improved a badly placed knight",
+      "He resigned",
+      "He sacrificed his queen",
+      "He castled twice"
+     ]
+    },
+    {
+     "q": "When are static candidates usually considered?",
+     "options": [
+      "After checking the dynamic ones",
+      "Before anything else",
+      "Never",
+      "Only in the opening"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s-kingattack",
+   "questions": [
+    {
+     "q": "What is the rule of +2?",
+     "options": [
+      "You need two more attacking pieces than there are defenders",
+      "Always attack with two pawns",
+      "Castle within two moves",
+      "Sacrifice two pieces"
+     ]
+    },
+    {
+     "q": "Why was …g5 a mistake in the first example?",
+     "options": [
+      "It pushed pawns on the side being attacked and allowed a sacrifice",
+      "It lost the queen",
+      "It was illegal",
+      "It allowed stalemate"
+     ]
+    },
+    {
+     "q": "After a sacrifice, what should the attacker look for?",
+     "options": [
+      "Checks and the most forcing moves",
+      "Quiet consolidation",
+      "A queen trade",
+      "A draw"
+     ]
+    },
+    {
+     "q": "What should the defender do when badly outnumbered around the king?",
+     "options": [
+      "Trade off attacking pieces",
+      "Push more pawns",
+      "Move the queen away",
+      "Ignore it"
+     ]
+    },
+    {
+     "q": "When is a sacrifice justified, according to the video?",
+     "options": [
+      "When you still have the piece majority around the king afterwards",
+      "Whenever it gives check",
+      "Only in the endgame",
+      "Never"
+     ]
+    },
+    {
+     "q": "You have 4 attackers near the king, the defender has 1. By the rule of +2…",
+     "options": [
+      "You have enough to break through",
+      "You need more",
+      "It's a draw",
+      "You must retreat"
+     ]
+    },
+    {
+     "q": "Which pawn levers can add attackers?",
+     "options": [
+      "f4-f5 or h4-h5",
+      "a2-a3",
+      "b2-b3",
+      "c2-c3"
+     ]
+    },
+    {
+     "q": "In the example, which moves broke the king's cover after the sacrifice?",
+     "options": [
+      "Bxf6 and Qg5+",
+      "Ra1 and Rb1",
+      "h3 and g3",
+      "O-O and Re1"
+     ]
+    },
+    {
+     "q": "What should you count before you sacrifice?",
+     "options": [
+      "Attackers against defenders near the king",
+      "The clock",
+      "Pawns on the queenside",
+      "Opening moves"
+     ]
+    },
+    {
+     "q": "Why should the defender avoid slow moves when outnumbered?",
+     "options": [
+      "The attack arrives first; trading attackers is needed",
+      "Slow moves are illegal",
+      "They lose on time",
+      "They force stalemate"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mid-greek",
+   "questions": [
+    {
+     "q": "Which three moves make up the classic Greek Gift?",
+     "options": [
+      "Bxh7+, Ng5+, Qh5",
+      "Qh5, Bc4, Qxf7",
+      "Nf5, Qg4, Rh3",
+      "e5, f4, f5"
+     ]
+    },
+    {
+     "q": "Why is the pawn on e5 called the 'attacking pawn'?",
+     "options": [
+      "It can promote",
+      "It removes or prevents a knight on f6, the key defender of h7",
+      "It attacks the queen",
+      "It protects the king"
+     ]
+    },
+    {
+     "q": "If Black has a bishop on e7, what extra condition is needed?",
+     "options": [
+      "A pawn on h4 so the h-file can open for the rook",
+      "A queen on a4",
+      "Castling queenside",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Which defensive resource can make the sacrifice fail?",
+     "options": [
+      "Bringing a piece to cover h7, like ...Nf6",
+      "Pushing the a-pawn",
+      "Castling queenside",
+      "Trading rooks"
+     ]
+    },
+    {
+     "q": "After Bxh7+ Kxh7 Ng5+ Kg8 Qh5 Re8, what does the video recommend?",
+     "options": [
+      "Qxf7+ first, then Qh8+ and mate",
+      "Retreat the knight",
+      "Castle",
+      "Trade queens"
+     ]
+    },
+    {
+     "q": "Which piece is sacrificed in the Greek Gift?",
+     "options": [
+      "The bishop, on h7",
+      "The queen, on h7",
+      "A rook, on f7",
+      "A knight, on g7"
+     ]
+    },
+    {
+     "q": "What must the defender do after Bxh7+ for the classic line?",
+     "options": [
+      "Take with the king",
+      "Ignore it",
+      "Block with the queen",
+      "Castle"
+     ]
+    },
+    {
+     "q": "Why can a pawn on h4 be needed?",
+     "options": [
+      "If ...Bxg5, hxg5 opens the h-file for the rook",
+      "To protect the king",
+      "To stop ...g6",
+      "It's never needed"
+     ]
+    },
+    {
+     "q": "Which Black move can make the Greek Gift fail?",
+     "options": [
+      "...Nf6 covering h7",
+      "...a6",
+      "...Rb8",
+      "...Kh8 before the sacrifice"
+     ]
+    },
+    {
+     "q": "If the king goes to g6, how does White keep the attack?",
+     "options": [
+      "Keep checking with Qg4 or h4-h5 and knight discoveries",
+      "Retreat the knight",
+      "Trade queens",
+      "Castle"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s-storm",
+   "questions": [
+    {
+     "q": "When do pawn storms usually happen?",
+     "options": [
+      "With opposite-side castling",
+      "Only in endgames",
+      "Only in the opening",
+      "When both kings are in the centre"
+     ]
+    },
+    {
+     "q": "What is the main point of a pawn storm?",
+     "options": [
+      "To trade pawns and open files for the rooks",
+      "To win pawns",
+      "To promote quickly",
+      "To force a draw"
+     ]
+    },
+    {
+     "q": "Why does a single advanced pawn usually not work?",
+     "options": [
+      "The defender can keep files closed (e.g. …g6 against h6)",
+      "It's illegal",
+      "It always gets captured",
+      "It blocks your own queen"
+     ]
+    },
+    {
+     "q": "How should the defender usually react to a lone pawn arriving?",
+     "options": [
+      "Push past it instead of capturing",
+      "Always capture it",
+      "Move the king away",
+      "Resign"
+     ]
+    },
+    {
+     "q": "Why can capturing the storming pawn be bad?",
+     "options": [
+      "It opens the file for the attacker's rook",
+      "It loses a tempo",
+      "It's illegal",
+      "It wins material"
+     ]
+    },
+    {
+     "q": "Why does the attacker need several pawns in a storm?",
+     "options": [
+      "One pawn alone rarely forces files open",
+      "Pawns can't move alone",
+      "It's the rules",
+      "To avoid stalemate"
+     ]
+    },
+    {
+     "q": "A lone pawn reaches h6. What can the defender often play?",
+     "options": [
+      "...g6, keeping files closed",
+      "...gxh6, opening the g-file",
+      "...Kh8 and resign",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Why can capturing a storming pawn be bad?",
+     "options": [
+      "It opens the file for the attacking rook",
+      "It loses a tempo only",
+      "It's illegal",
+      "It gives stalemate"
+     ]
+    },
+    {
+     "q": "Which pieces stand behind the storming pawns ready to use the files?",
+     "options": [
+      "The rooks",
+      "The knights",
+      "The king",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Whose storm usually wins in opposite-side castling?",
+     "options": [
+      "The side whose storm arrives first",
+      "The side with more pawns",
+      "Black",
+      "The side that castled first"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s-f7",
+   "questions": [
+    {
+     "q": "Why is f7 weak early in the game?",
+     "options": [
+      "Only the king defends it",
+      "It is attacked by the queen",
+      "It is on the edge",
+      "It can't be defended"
+     ]
+    },
+    {
+     "q": "Which black move often allows the Nxe5 / Bxf7+ tactics?",
+     "options": [
+      "…Bg4 pinning the knight",
+      "…a6",
+      "…O-O",
+      "…c5"
+     ]
+    },
+    {
+     "q": "In the Scotch Gambit trap, what follows Nxf7 Kxf7?",
+     "options": [
+      "Bc4+ checking the exposed king",
+      "Retreating the bishop",
+      "Castling",
+      "Trading queens"
+     ]
+    },
+    {
+     "q": "Which king move loses quickly after Bc4+ in that line?",
+     "options": [
+      "…Ke8, allowing Qh5+",
+      "…Kg6",
+      "…Kf8",
+      "…Ke7"
+     ]
+    },
+    {
+     "q": "Which pieces typically gang up on f7?",
+     "options": [
+      "Bishop on c4, knight on g5 and queen on h5",
+      "Two rooks on the a-file",
+      "Only pawns",
+      "The king and a rook"
+     ]
+    },
+    {
+     "q": "Which piece alone defends f7 at the start?",
+     "options": [
+      "The king",
+      "The queen",
+      "The bishop on f8",
+      "The knight on g8"
+     ]
+    },
+    {
+     "q": "When you see ...Bg4 (or Bg5), which tactics should you check?",
+     "options": [
+      "Nxe5 / Bxf7+ ideas",
+      "Castling",
+      "En passant",
+      "Under-promotion"
+     ]
+    },
+    {
+     "q": "After sacrificing on f7, what keeps the attack going?",
+     "options": [
+      "Follow-up checks",
+      "Quiet moves",
+      "Trading queens",
+      "Retreating"
+     ]
+    },
+    {
+     "q": "Why is f7 called the doorway to the king?",
+     "options": [
+      "It sits next to the king and is weakly defended",
+      "It's in the centre",
+      "It's a light square",
+      "It has a pawn"
+     ]
+    },
+    {
+     "q": "For White, which square is the f7 equivalent?",
+     "options": [
+      "f2",
+      "f7",
+      "c2",
+      "h2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s-squares",
+   "questions": [
+    {
+     "q": "What's the base of visualisation?",
+     "options": [
+      "Knowing the squares and what each piece sees",
+      "Memorising openings",
+      "Playing fast",
+      "Counting material"
+     ]
+    },
+    {
+     "q": "What colour is the bottom-right corner square for both players?",
+     "options": [
+      "Light",
+      "Dark",
+      "It depends on the side",
+      "Green"
+     ]
+    },
+    {
+     "q": "What is the knight-route exercise?",
+     "options": [
+      "Find a safe path for a knight to a target square",
+      "Count the knights on the board",
+      "Trade knights for bishops",
+      "Move the knight back home"
+     ]
+    },
+    {
+     "q": "What should you picture before playing a move that starts exchanges?",
+     "options": [
+      "The position after the exchanges and what each piece sees",
+      "The opening name",
+      "Your opponent's rating",
+      "Only your own king"
+     ]
+    },
+    {
+     "q": "Which colour is the bottom-left square (a1 for White)?",
+     "options": [
+      "Dark",
+      "Light",
+      "It changes each game",
+      "Neither"
+     ]
+    },
+    {
+     "q": "When naming a square, what comes first?",
+     "options": [
+      "The file letter",
+      "The rank number",
+      "The piece",
+      "The colour"
+     ]
+    },
+    {
+     "q": "Why count the squares a piece controls?",
+     "options": [
+      "It stops you hanging pieces",
+      "It's required",
+      "To find the opening name",
+      "It doesn't help"
+     ]
+    },
+    {
+     "q": "How should you practise coordinates?",
+     "options": [
+      "From both sides, also without coordinates on the board",
+      "Only as White",
+      "Only with the board labelled",
+      "Never"
+     ]
+    },
+    {
+     "q": "What are 'mental arrows'?",
+     "options": [
+      "Picturing what each piece sees after a sequence",
+      "Arrows drawn on the screen",
+      "Engine lines",
+      "Pawn chains"
+     ]
+    },
+    {
+     "q": "Which square is h1 for White?",
+     "options": [
+      "The bottom-right corner, a light square",
+      "The top-left corner",
+      "A dark corner",
+      "The centre"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s-visual",
+   "questions": [
+    {
+     "q": "What is visualisation in chess?",
+     "options": [
+      "Picturing and moving pieces in your mind",
+      "Memorising opening names",
+      "Playing quickly",
+      "Looking at the clock"
+     ]
+    },
+    {
+     "q": "What's the common training mistake from the video?",
+     "options": [
+      "Always moving the pieces when analysing at home",
+      "Playing too many games",
+      "Studying endgames",
+      "Using a clock"
+     ]
+    },
+    {
+     "q": "How does the video's exercise work?",
+     "options": [
+      "Read a few moves, picture the position, then compare with the board",
+      "Play blindfold games at once",
+      "Solve puzzles on a phone",
+      "Memorise one opening"
+     ]
+    },
+    {
+     "q": "How should you increase the difficulty?",
+     "options": [
+      "Add more moves at a time: three, then four, then five",
+      "Switch to bullet",
+      "Remove your own pieces",
+      "Play without a clock"
+     ]
+    },
+    {
+     "q": "Why is moving pieces during home analysis a training mistake?",
+     "options": [
+      "In tournaments you can never move them",
+      "It's illegal",
+      "It wastes pieces",
+      "It's too slow"
+     ]
+    },
+    {
+     "q": "The board is clear but the position in your head is blurry. What's the problem?",
+     "options": [
+      "Visualisation, not chess understanding",
+      "Your opening",
+      "Your clock",
+      "Your rating"
+     ]
+    },
+    {
+     "q": "Which feat shows the best players' visualisation?",
+     "options": [
+      "Blindfold simuls",
+      "Bullet games",
+      "Opening books",
+      "Puzzle rush"
+     ]
+    },
+    {
+     "q": "How many moves per side does the exercise start with?",
+     "options": [
+      "Three",
+      "Ten",
+      "One",
+      "Twenty"
+     ]
+    },
+    {
+     "q": "After picturing the moves, what do you do?",
+     "options": [
+      "Set up the position and compare",
+      "Ask an engine",
+      "Start a new game",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Does regular practice help visualisation?",
+     "options": [
+      "Yes, the picture gets sharper",
+      "No, it's talent only",
+      "Only for children",
+      "Only with engines"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s-visual2",
+   "questions": [
+    {
+     "q": "What is the 2x2 exercise?",
+     "options": [
+      "Picture two moves for each side, then play them out",
+      "Study a 2x2 corner of the board",
+      "Play two games at once",
+      "Solve two puzzles a day"
+     ]
+    },
+    {
+     "q": "Which positions are ideal for visualisation training?",
+     "options": [
+      "Endgames with few pieces",
+      "Opening theory",
+      "Full middlegames only",
+      "Random positions"
+     ]
+    },
+    {
+     "q": "Which candidate moves are easiest to calculate?",
+     "options": [
+      "Moves that leave the opponent very few replies",
+      "Quiet waiting moves",
+      "Moves that open the whole board",
+      "The first move you see"
+     ]
+    },
+    {
+     "q": "What should you see clearly before judging a line?",
+     "options": [
+      "The final position",
+      "The opening name",
+      "The clock",
+      "Your opponent's rating"
+     ]
+    },
+    {
+     "q": "How long can it take to go from 2x2 to 4x4?",
+     "options": [
+      "Months",
+      "A day",
+      "Ten minutes",
+      "Never possible"
+     ]
+    },
+    {
+     "q": "Why does even a wrong calculated line help in training?",
+     "options": [
+      "It still trains your visualisation",
+      "It doesn't",
+      "It wins rating points",
+      "It finds the opening"
+     ]
+    },
+    {
+     "q": "Which moves are easiest to calculate to the end?",
+     "options": [
+      "Moves that leave the opponent one or two replies",
+      "Quiet moves",
+      "Moves with many replies",
+      "Random moves"
+     ]
+    },
+    {
+     "q": "What should you double-check in the final position of a line?",
+     "options": [
+      "Stalemate tricks",
+      "The opening name",
+      "Your clock",
+      "The colour of the squares"
+     ]
+    },
+    {
+     "q": "Why are endgame studies good visualisation training?",
+     "options": [
+      "Few pieces make deep calculation easier",
+      "They are short",
+      "They have many pieces",
+      "They are always mate in one"
+     ]
+    },
+    {
+     "q": "What is hard once you recognise tactical patterns?",
+     "options": [
+      "Calculating and seeing the line to its end",
+      "Seeing the board",
+      "Remembering piece values",
+      "Moving pieces"
+     ]
+    }
+   ]
+  }
+ ]
+}

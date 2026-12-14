@@ -1,0 +1,1254 @@
+{
+ "chunk": 3,
+ "courses": [
+  {
+   "id": "i-mates",
+   "title": "Checkmate Patterns"
+  },
+  {
+   "id": "i-attack",
+   "title": "Attacking the King"
+  },
+  {
+   "id": "i-white",
+   "title": "Opening Repertoire for White"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "mate-all",
+   "questions": [
+    {
+     "q": "What usually causes a back rank mate?",
+     "options": [
+      "The king is trapped behind its own unmoved pawns",
+      "Too many pieces developed",
+      "Castling queenside",
+      "A pawn promotion"
+     ]
+    },
+    {
+     "q": "Which piece delivers a smothered mate?",
+     "options": [
+      "Bishop",
+      "Rook",
+      "Knight",
+      "Queen"
+     ]
+    },
+    {
+     "q": "What is Fool's mate?",
+     "options": [
+      "Mate with two bishops",
+      "The fastest mate: after f3 and g4, ...Qh4#",
+      "A back-rank mate with a rook",
+      "A mate in the endgame"
+     ]
+    },
+    {
+     "q": "Which two pieces work together in Arabian and Anastasia's mates?",
+     "options": [
+      "Two bishops",
+      "Rook and knight",
+      "Queen and king",
+      "Two knights"
+     ]
+    },
+    {
+     "q": "In the blind swine mate, where are the two rooks?",
+     "options": [
+      "On the first rank",
+      "On the 7th rank",
+      "On the a-file",
+      "Defending their king"
+     ]
+    },
+    {
+     "q": "What is 'luft'?",
+     "options": [
+      "An escape square for the king, made with a pawn move",
+      "A type of castling",
+      "A queen sacrifice",
+      "A knight fork"
+     ]
+    },
+    {
+     "q": "In Boden's mate, which pieces mate?",
+     "options": [
+      "Two bishops on crossing diagonals",
+      "Two knights",
+      "Two rooks",
+      "Queen and king"
+     ]
+    },
+    {
+     "q": "What blocks the king in an epaulette mate?",
+     "options": [
+      "Its own pieces on both sides",
+      "Enemy pawns",
+      "The board edge only",
+      "Two enemy rooks"
+     ]
+    },
+    {
+     "q": "Where is the king in the Arabian mate?",
+     "options": [
+      "In the corner",
+      "In the centre",
+      "On the 4th rank",
+      "Next to its queen"
+     ]
+    },
+    {
+     "q": "Why learn mating patterns?",
+     "options": [
+      "They appear again and again in real games",
+      "They're only for puzzles",
+      "They're required by the rules",
+      "They replace calculation completely"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mate-four",
+   "questions": [
+    {
+     "q": "What advice does the video give beginners to avoid back rank mate?",
+     "options": [
+      "Never castle",
+      "Open a window (make an escape square) in the middlegame",
+      "Keep the queen on the back rank",
+      "Push all pawns"
+     ]
+    },
+    {
+     "q": "In the blind swine mate, what are the two rooks doing?",
+     "options": [
+      "Defending the king",
+      "Attacking on the 7th rank",
+      "Controlling the a-file",
+      "Blocking pawns"
+     ]
+    },
+    {
+     "q": "What does the video say about getting both rooks to the 7th rank?",
+     "options": [
+      "It's usually a mistake",
+      "It usually wins the game",
+      "It's only good in the opening",
+      "It's illegal"
+     ]
+    },
+    {
+     "q": "In the basic hook mate, what protects the rook?",
+     "options": [
+      "A bishop",
+      "A knight (itself protected by a pawn)",
+      "The king",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "In the smothered mate examples, what usually comes before the knight mate?",
+     "options": [
+      "A queen sacrifice",
+      "Castling",
+      "A pawn promotion",
+      "A bishop retreat"
+     ]
+    },
+    {
+     "q": "What made the back rank weak in the Capablanca example?",
+     "options": [
+      "Overloaded defenders deflected by a queen sacrifice",
+      "An open h-file",
+      "A missing queen",
+      "Doubled pawns"
+     ]
+    },
+    {
+     "q": "In a hook mate, what protects the knight?",
+     "options": [
+      "A pawn or another piece",
+      "The king",
+      "Nothing",
+      "The opponent's rook"
+     ]
+    },
+    {
+     "q": "Which piece gives the final mate in a smothered mate?",
+     "options": [
+      "A knight",
+      "A rook",
+      "A bishop",
+      "A pawn"
+     ]
+    },
+    {
+     "q": "Why did White give up a piece with Rxf7 then Ke5 in the example?",
+     "options": [
+      "Black couldn't stop the doubled rooks returning to the 7th",
+      "To force a draw",
+      "To castle",
+      "To promote a pawn"
+     ]
+    },
+    {
+     "q": "What does a queen sacrifice often force before a smothered mate?",
+     "options": [
+      "A rook onto the square that blocks the king",
+      "The king into the centre",
+      "A pawn promotion",
+      "A trade of knights"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mate-smothered",
+   "questions": [
+    {
+     "q": "What blocks the king's escape squares in a smothered mate?",
+     "options": [
+      "The opponent's pawns",
+      "The king's own pieces",
+      "The edge of the board only",
+      "The enemy queen"
+     ]
+    },
+    {
+     "q": "In the first example (king h8, rook g8, pawns g7 and h7), which move mates?",
+     "options": [
+      "Qh7",
+      "Nf7",
+      "Rg8",
+      "Bh6"
+     ]
+    },
+    {
+     "q": "Why can't the defender block a knight check?",
+     "options": [
+      "Knights jump, so there's no line to block",
+      "Because it's a pin",
+      "The rules forbid it",
+      "Blocking is always illegal"
+     ]
+    },
+    {
+     "q": "Can smothered mate happen in the opening, according to the video?",
+     "options": [
+      "No, only in endgames",
+      "Yes, e.g. after a self-blocking ...Ne7, Nd6 is mate",
+      "Only with two knights",
+      "Only after castling"
+     ]
+    },
+    {
+     "q": "Which piece gave mate in the opening example?",
+     "options": [
+      "A knight on d6",
+      "A queen on f7",
+      "A bishop on b5",
+      "A rook on e8"
+     ]
+    },
+    {
+     "q": "Which pieces surround the king in a smothered mate?",
+     "options": [
+      "Its own pieces",
+      "The opponent's pawns",
+      "Two enemy queens",
+      "Nobody; the king is alone"
+     ]
+    },
+    {
+     "q": "How can the defender stop a smothered mate after the knight checks?",
+     "options": [
+      "Only by capturing the knight",
+      "By blocking the check",
+      "By castling",
+      "It can't be in check"
+     ]
+    },
+    {
+     "q": "When the enemy king is surrounded by its own pieces, what should you check?",
+     "options": [
+      "Which squares your knights can reach",
+      "Whether you can castle",
+      "Your pawn structure",
+      "The 50-move rule"
+     ]
+    },
+    {
+     "q": "In the Sicilian example, which Black move boxed in his own king?",
+     "options": [
+      "...Ne7",
+      "...e5",
+      "...a6",
+      "...Qa5"
+     ]
+    },
+    {
+     "q": "Why does a knight suit this mate best?",
+     "options": [
+      "It jumps, so it can't be blocked",
+      "It's the strongest piece",
+      "It moves along ranks",
+      "It can't be captured"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-anastasia",
+   "questions": [
+    {
+     "q": "Which two pieces form Anastasia's mate?",
+     "options": [
+      "Knight and rook (or queen)",
+      "Two bishops",
+      "Queen and king",
+      "Two knights"
+     ]
+    },
+    {
+     "q": "What is the knight's job in the pattern?",
+     "options": [
+      "To cover the king's flight squares",
+      "To give the final check",
+      "To defend its own king",
+      "To block the h-file"
+     ]
+    },
+    {
+     "q": "In the typical sequence, why sacrifice the queen on h7?",
+     "options": [
+      "To open the h-file for the rook",
+      "To win the rook back",
+      "To avoid stalemate",
+      "To promote a pawn"
+     ]
+    },
+    {
+     "q": "Which opening did the first game in the video come from?",
+     "options": [
+      "The Open Ruy Lopez",
+      "The Sicilian Najdorf",
+      "The London System",
+      "The French Defence"
+     ]
+    },
+    {
+     "q": "What mistake often leads to this mate?",
+     "options": [
+      "Grabbing material on the back rank while the king is weak",
+      "Castling queenside",
+      "Trading queens early",
+      "Pushing the a-pawn"
+     ]
+    },
+    {
+     "q": "Where does the king stand in Anastasia's mate?",
+     "options": [
+      "On the edge, driven out of its castled position",
+      "In the centre",
+      "In the opposite corner, next to its queen",
+      "On its starting square"
+     ]
+    },
+    {
+     "q": "Which squares does a knight on e7 cover for a king on h8?",
+     "options": [
+      "g6 and g8",
+      "h7 and h6",
+      "f7 and f8",
+      "e8 and d8"
+     ]
+    },
+    {
+     "q": "What blocks the king's last flight square in the typical pattern?",
+     "options": [
+      "Its own g-pawn",
+      "A White pawn",
+      "The queen",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Which heavy piece delivers the mate along the edge file?",
+     "options": [
+      "A rook (or queen)",
+      "A bishop",
+      "A knight",
+      "A pawn"
+     ]
+    },
+    {
+     "q": "What is the 'skeleton' of Anastasia's mate?",
+     "options": [
+      "Edge king, knight covering escapes, heavy piece on the open edge file",
+      "Two bishops and a king",
+      "Queen and king against king",
+      "Pawn on the 7th rank"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-legal",
+   "questions": [
+    {
+     "q": "Which piece does White offer in Legal's trap?",
+     "options": [
+      "The queen",
+      "A rook",
+      "The c4 bishop",
+      "A pawn on h3"
+     ]
+    },
+    {
+     "q": "If Black grabs the queen, how does White finish?",
+     "options": [
+      "Bxf7+ Ke7 Nd5#",
+      "Qh5#",
+      "Rxe5+",
+      "O-O"
+     ]
+    },
+    {
+     "q": "Why does the video recommend h3 before Nxe5?",
+     "options": [
+      "So that after …Nxe5 the bishop is no longer defended by the knight",
+      "To make luft",
+      "To stop …Qg5",
+      "It's just a waiting move"
+     ]
+    },
+    {
+     "q": "Which Black opening setup leads to the trap in the video?",
+     "options": [
+      "The Philidor-style …d6",
+      "The Sicilian",
+      "The French",
+      "The Caro-Kann"
+     ]
+    },
+    {
+     "q": "How can Black avoid the trap?",
+     "options": [
+      "Capture on f3 instead of keeping the pin",
+      "Castle queenside",
+      "Push …f5",
+      "Play …Qe7"
+     ]
+    },
+    {
+     "q": "In Legal's trap, after 6.Nxe5 Bxd1 7.Bxf7+, where must Black's king go?",
+     "options": [
+      "e7",
+      "d7",
+      "f8",
+      "e8"
+     ]
+    },
+    {
+     "q": "Which White pieces give Legal's mate?",
+     "options": [
+      "Two knights and a bishop",
+      "Queen and rook",
+      "Two bishops",
+      "Rook and knight"
+     ]
+    },
+    {
+     "q": "If Black doesn't take the queen but plays ...Nxe5 (bishop on h5), what does White do?",
+     "options": [
+      "Take the bishop, Qxh5, and stay a pawn up",
+      "Resign",
+      "Castle",
+      "Play Nd5#"
+     ]
+    },
+    {
+     "q": "Which move does Black play to pin the knight in the trap line?",
+     "options": [
+      "...Bg4",
+      "...Bc5",
+      "...Nf6",
+      "...Be7"
+     ]
+    },
+    {
+     "q": "What does h3 force before Nxe5?",
+     "options": [
+      "The bishop must decide: take, retreat to h5, or retreat elsewhere",
+      "Castling",
+      "A queen trade",
+      "Nothing"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-oppcastle",
+   "questions": [
+    {
+     "q": "Why are pawn storms safer with opposite-side castling?",
+     "options": [
+      "Pushing pawns doesn't weaken your own king",
+      "Pawns can't be captured",
+      "It forces a queen trade",
+      "The kings are already safe"
+     ]
+    },
+    {
+     "q": "In opposite-side castling races, what matters most?",
+     "options": [
+      "Speed: making contact first",
+      "Material",
+      "Keeping every pawn",
+      "Trading queens"
+     ]
+    },
+    {
+     "q": "What was the key idea of g6 in the game?",
+     "options": [
+      "Making contact at once instead of preparing slowly",
+      "Defending the king",
+      "Trading rooks",
+      "Stopping Black's queen"
+     ]
+    },
+    {
+     "q": "How do such attacks often finish?",
+     "options": [
+      "A sacrifice that removes the king's last defenders",
+      "A slow endgame",
+      "A draw offer",
+      "Castling again"
+     ]
+    },
+    {
+     "q": "What decides most opposite-side castling races?",
+     "options": [
+      "Who makes contact first",
+      "Who has more pawns",
+      "Who castled first",
+      "Who has the bishop pair"
+     ]
+    },
+    {
+     "q": "Why can a wasted tempo lose the game here?",
+     "options": [
+      "The race is so close that every move counts",
+      "Tempo means a piece",
+      "It breaks the 50-move rule",
+      "It forces a draw"
+     ]
+    },
+    {
+     "q": "How can the defender keep files closed?",
+     "options": [
+      "By not taking the attacking pawn",
+      "By taking everything",
+      "By castling again",
+      "By trading queens"
+     ]
+    },
+    {
+     "q": "What should you do instead of slow preparation like h5 and Rg1?",
+     "options": [
+      "Make contact at once, even with a pawn offer",
+      "Castle again",
+      "Trade queens",
+      "Wait for the opponent"
+     ]
+    },
+    {
+     "q": "When you look for the mate, which moves come first?",
+     "options": [
+      "Checks",
+      "Quiet king moves",
+      "Pawn pushes on the other wing",
+      "Retreats"
+     ]
+    },
+    {
+     "q": "Which pieces should join the pawn storm?",
+     "options": [
+      "Every piece, especially the rooks on the opening files",
+      "Only the king",
+      "Only pawns",
+      "Only the queen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-h6attack",
+   "questions": [
+    {
+     "q": "Why is a pawn on h6 a target?",
+     "options": [
+      "It's a weakness that invites sacrifices and pawn contact",
+      "It protects the king completely",
+      "It can promote soon",
+      "It blocks the opponent's queen"
+     ]
+    },
+    {
+     "q": "How does White use the g-pawn against the h6 structure?",
+     "options": [
+      "Push g4 to make contact or open the g-file",
+      "Keep it on g2",
+      "Trade it for a knight",
+      "Push it to g3 only"
+     ]
+    },
+    {
+     "q": "When does Bxh6 work in the game?",
+     "options": [
+      "When g7 is pinned by a rook on the g-file",
+      "Always, at once",
+      "Only in the endgame",
+      "When Black's queen is on h6"
+     ]
+    },
+    {
+     "q": "What should you find before calculating the attack?",
+     "options": [
+      "Your top candidate moves, forcing ones first",
+      "A draw offer",
+      "The longest line",
+      "Your opponent's rating"
+     ]
+    },
+    {
+     "q": "What is the pawn on h6 called in attacking terms?",
+     "options": [
+      "A hook for your pawns",
+      "A passed pawn",
+      "A backward pawn",
+      "An isolated pawn"
+     ]
+    },
+    {
+     "q": "Why can White offer g4 as a sacrifice?",
+     "options": [
+      "If Black takes, the g-file opens for White's rooks",
+      "It wins the queen",
+      "It forces mate in one",
+      "It stops castling"
+     ]
+    },
+    {
+     "q": "Black has played ...h6. When should Black castle?",
+     "options": [
+      "After the opponent commits, so he can't simply castle the other way and storm",
+      "Always at once",
+      "Never",
+      "Only queenside"
+     ]
+    },
+    {
+     "q": "A rook on the g-file pins g7. Which bishop capture then works?",
+     "options": [
+      "Bxh6",
+      "Bxa7",
+      "Bxf7",
+      "Bxd5"
+     ]
+    },
+    {
+     "q": "After opening lines, what should you avoid?",
+     "options": [
+      "Drifting into a slow plan",
+      "Using the open files",
+      "Bringing rooks",
+      "Giving checks"
+     ]
+    },
+    {
+     "q": "What should you find before calculating an attack?",
+     "options": [
+      "Your top three candidate moves",
+      "The opening name",
+      "Your opponent's rating",
+      "The number of pawns"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-matepatterns",
+   "questions": [
+    {
+     "q": "Which square is the target in the most common mate on a castled king?",
+     "options": [
+      "h7 (h2 for White)",
+      "a7",
+      "e8",
+      "d4"
+     ]
+    },
+    {
+     "q": "What is a smothered mate?",
+     "options": [
+      "A knight mates a king surrounded by its own pieces",
+      "A queen mates on the back rank",
+      "Two rooks mate on the edge",
+      "A pawn mates the king"
+     ]
+    },
+    {
+     "q": "What makes the dovetail mate work?",
+     "options": [
+      "A protected queen beside the king takes its diagonal escapes",
+      "A knight check from the corner",
+      "A pawn on the seventh rank",
+      "Two bishops side by side"
+     ]
+    },
+    {
+     "q": "What is the Greek gift?",
+     "options": [
+      "Bxh7+ followed by Ng5 and the queen",
+      "A rook sacrifice on g7",
+      "A knight fork on f7",
+      "A pawn storm on the queenside"
+     ]
+    },
+    {
+     "q": "Which battery often mates on h7?",
+     "options": [
+      "Queen and bishop",
+      "Two knights",
+      "Rook and king",
+      "Two pawns"
+     ]
+    },
+    {
+     "q": "What does the Greek gift Bxh7+ usually prepare?",
+     "options": [
+      "Ng5 and a queen attack on the king",
+      "A queen trade",
+      "Castling",
+      "A pawn promotion"
+     ]
+    },
+    {
+     "q": "Which defender often guards h7 and must be removed?",
+     "options": [
+      "The knight on f6",
+      "The rook on a8",
+      "The bishop on c8",
+      "The pawn on a7"
+     ]
+    },
+    {
+     "q": "When the dark-squared bishop is gone, which mate idea gets stronger?",
+     "options": [
+      "A queen-and-bishop clamp on the dark squares near g7",
+      "Smothered mate in the corner",
+      "The ladder mate",
+      "Back-rank mate only"
+     ]
+    },
+    {
+     "q": "In a knight-and-bishop clamp, which piece gives mate?",
+     "options": [
+      "The knight, while the bishop takes away squares",
+      "The bishop alone",
+      "The king",
+      "A pawn"
+     ]
+    },
+    {
+     "q": "In the 'boomerang', what does the bishop do after capturing?",
+     "options": [
+      "Comes back to cut off the king's escape",
+      "Stays on h7",
+      "Gets traded for a rook",
+      "Promotes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-italian",
+   "questions": [
+    {
+     "q": "What does Bc4 target in the Italian Game?",
+     "options": [
+      "The f7 pawn",
+      "The a7 pawn",
+      "The black queen",
+      "The h8 rook"
+     ]
+    },
+    {
+     "q": "Against the Giuoco Piano (3…Bc5), which move does the video recommend?",
+     "options": [
+      "4.c3, preparing d4",
+      "4.a4",
+      "4.Ng5",
+      "4.Qe2"
+     ]
+    },
+    {
+     "q": "After …Bb4+ in the main line, how does White respond?",
+     "options": [
+      "Bd2, offering a trade",
+      "Kf1",
+      "Nc3 losing a pawn",
+      "Qd2"
+     ]
+    },
+    {
+     "q": "Against 2…d6 (Philidor), what should White play?",
+     "options": [
+      "3.d4, gaining space",
+      "3.Bb5",
+      "3.h3",
+      "3.a3"
+     ]
+    },
+    {
+     "q": "What tactic works if Black greedily takes on e4?",
+     "options": [
+      "Bxf7+ followed by Qb3+ with a fork",
+      "A back-rank mate",
+      "A smothered mate",
+      "En passant"
+     ]
+    },
+    {
+     "q": "What is the main idea of c3 in the Italian?",
+     "options": [
+      "Prepare d4 and build a big centre",
+      "Stop ...Nb4 forever",
+      "Free the rook",
+      "Prepare castling queenside"
+     ]
+    },
+    {
+     "q": "Against 2...Nf6 (Petrov), what does the video suggest for White?",
+     "options": [
+      "3.d4, striking the centre",
+      "3.Nxe5 and Qe2",
+      "3.Bb5",
+      "3.h3"
+     ]
+    },
+    {
+     "q": "After 6.cxd4 Bb4+ 7.Bd2, what does White keep?",
+     "options": [
+      "Two strong centre pawns",
+      "An extra piece",
+      "The right to castle queenside only",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Which name is the Italian with 3...Bc5 also known by?",
+     "options": [
+      "Giuoco Piano",
+      "Two Knights Defence",
+      "Ruy Lopez",
+      "Scotch Game"
+     ]
+    },
+    {
+     "q": "Which three plans sum up the Italian for White?",
+     "options": [
+      "Castle, c3 + d4 for the centre, pressure on f7",
+      "Queen raid, h4, g4",
+      "Fianchetto both bishops",
+      "Push a- and b-pawns"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-ruy",
+   "questions": [
+    {
+     "q": "What does 3.Bb5 attack in the Ruy Lopez?",
+     "options": [
+      "The knight that defends e5",
+      "The black queen",
+      "The f7 pawn directly",
+      "The black king"
+     ]
+    },
+    {
+     "q": "After …Bg4 pinning your knight, what does the video recommend first?",
+     "options": [
+      "h3, asking the bishop",
+      "Qd2",
+      "Nc3",
+      "Resign the pawn"
+     ]
+    },
+    {
+     "q": "What is the trap when the bishop retreats to h5?",
+     "options": [
+      "Nxe5! offering the queen",
+      "Qxh5",
+      "g4",
+      "Bxf7+ immediately"
+     ]
+    },
+    {
+     "q": "What is White's classical plan against …Nf6?",
+     "options": [
+      "c3 and d4",
+      "a4 and b4",
+      "f4 and g4",
+      "Qh5"
+     ]
+    },
+    {
+     "q": "What punishes Black grabbing e4 too early in the video?",
+     "options": [
+      "Bd5, attacking pieces along the diagonals",
+      "Rf1",
+      "Ng1",
+      "a3"
+     ]
+    },
+    {
+     "q": "After 3...a6 in the Ruy Lopez, where does the bishop usually go?",
+     "options": [
+      "a4, keeping it",
+      "Takes on c6 at once, always",
+      "Back to f1",
+      "To e2"
+     ]
+    },
+    {
+     "q": "Why is the Ruy Lopez's Bb5 a strong move?",
+     "options": [
+      "It pressures the knight that defends e5",
+      "It wins a pawn at once",
+      "It gives check",
+      "It prepares queenside castling"
+     ]
+    },
+    {
+     "q": "After h3 and ...Bxf3 Qxf3, how is White doing?",
+     "options": [
+      "Well: the queen is active",
+      "Lost",
+      "Down a piece",
+      "Forced to trade queens"
+     ]
+    },
+    {
+     "q": "Which famous players have played the Ruy Lopez?",
+     "options": [
+      "Every world champion",
+      "Only beginners",
+      "Nobody since 1900",
+      "Only engines"
+     ]
+    },
+    {
+     "q": "In the trap line ...Bxd1 Bxf7+ Ke7 Nxc6+!, what does Nxc6+ do?",
+     "options": [
+      "Forks the king and the queen",
+      "Gives mate",
+      "Loses a piece",
+      "Castles"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-scotch",
+   "questions": [
+    {
+     "q": "Which move starts the Scotch Game after 1.e4 e5 2.Nf3 Nc6?",
+     "options": [
+      "3.d4",
+      "3.Bb5",
+      "3.Bc4",
+      "3.Nc3"
+     ]
+    },
+    {
+     "q": "What is the most common amateur mistake according to the video?",
+     "options": [
+      "4…Nxd4, letting the queen recapture centrally",
+      "4…Bc5",
+      "4…Nf6",
+      "4…Qh4"
+     ]
+    },
+    {
+     "q": "After 5.Qxd4 Nf6, what does White play?",
+     "options": [
+      "e5, kicking the knight",
+      "Qa4",
+      "Bg5",
+      "Nc3"
+     ]
+    },
+    {
+     "q": "What did the database statistics show?",
+     "options": [
+      "Masters almost never play …Nxd4; it's popular around 1500",
+      "Everyone plays …Nxd4",
+      "White always loses",
+      "The Scotch is unplayable"
+     ]
+    },
+    {
+     "q": "Which replies are stronger for Black?",
+     "options": [
+      "…Bc5 or …Nf6",
+      "…Nxd4",
+      "…f6",
+      "…Ke7"
+     ]
+    },
+    {
+     "q": "After 4...Nxd4 5.Qxd4, why is Black's position uncomfortable?",
+     "options": [
+      "White's queen dominates the centre and Black's development lags",
+      "Black is a piece down",
+      "Black can't castle ever",
+      "White is in check"
+     ]
+    },
+    {
+     "q": "After 5.Qxd4, does chasing the queen with ...c5 help Black?",
+     "options": [
+      "Not really, it leads nowhere",
+      "Yes, it wins the queen",
+      "Yes, it forces mate",
+      "It's illegal"
+     ]
+    },
+    {
+     "q": "What is White's idea with 3.d4 in the Scotch?",
+     "options": [
+      "Open the centre at once",
+      "Close the centre",
+      "Prepare a fianchetto",
+      "Prepare queenside castling"
+     ]
+    },
+    {
+     "q": "How strong were the players who chose 4...Nxd4 on average?",
+     "options": [
+      "About 1500",
+      "About 2700",
+      "About 2200",
+      "Under 500"
+     ]
+    },
+    {
+     "q": "After 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nxd4 5.Qxd4 Nf6, which is White's best move?",
+     "options": [
+      "e5",
+      "Bg5",
+      "Nc3",
+      "Qa4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-london",
+   "questions": [
+    {
+     "q": "Which bishop move defines the London System?",
+     "options": [
+      "Bf4 early",
+      "Bg5",
+      "Bb5+",
+      "Fianchetto on g2"
+     ]
+    },
+    {
+     "q": "If Black plays …Bd6 to trade bishops, what does the video recommend?",
+     "options": [
+      "Retreat the bishop to g3",
+      "Take on d6",
+      "Ignore it and castle",
+      "Play Bb5"
+     ]
+    },
+    {
+     "q": "Which square is called the 'million-dollar square'?",
+     "options": [
+      "e5",
+      "d5",
+      "c4",
+      "h7"
+     ]
+    },
+    {
+     "q": "Why play c3 before Nd2?",
+     "options": [
+      "So Black's knight can't use b4",
+      "To trap the queen",
+      "To prepare castling long",
+      "It doesn't matter"
+     ]
+    },
+    {
+     "q": "What is the tricky answer to an early …Qb6 hitting b2?",
+     "options": [
+      "Nc3, since taking on b2 is too dangerous",
+      "Qc1",
+      "b3",
+      "Resign the pawn"
+     ]
+    },
+    {
+     "q": "Which first moves define the London System?",
+     "options": [
+      "1.d4 and Bf4",
+      "1.e4 and Bc4",
+      "1.c4 and g3",
+      "1.Nf3 and b3"
+     ]
+    },
+    {
+     "q": "Why is the London easy to learn?",
+     "options": [
+      "You use the same solid setup against almost anything",
+      "It wins by force",
+      "Black can't play against it",
+      "It needs no development"
+     ]
+    },
+    {
+     "q": "After ...Bxg3 hxg3, what does White get?",
+     "options": [
+      "An open h-file for the rook",
+      "A lost position",
+      "Doubled f-pawns",
+      "An extra piece"
+     ]
+    },
+    {
+     "q": "What would Black's ...e5 do in the London if allowed freely?",
+     "options": [
+      "Equalise the game",
+      "Lose a piece",
+      "Give checkmate",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Which White pieces aim at Black's kingside in the attack plan?",
+     "options": [
+      "Knight on e5, bishop on d3, queen towards h5",
+      "Rooks on the a-file",
+      "Knights on a3 and h3",
+      "The king"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-qg",
+   "questions": [
+    {
+     "q": "What is the point of 2.c4 in the Queen's Gambit?",
+     "options": [
+      "Give up a pawn temporarily for central control",
+      "Win a piece",
+      "Prepare to castle long",
+      "Trap the queen"
+     ]
+    },
+    {
+     "q": "What is the Queen's Gambit Accepted?",
+     "options": [
+      "Black captures with 2…dxc4",
+      "Black plays 2…e6",
+      "Black plays 2…c6",
+      "White plays 2.Bf4"
+     ]
+    },
+    {
+     "q": "How does the video describe the Queen's Gambit Declined?",
+     "options": [
+      "A very solid opening that hasn't been broken in years",
+      "A losing gambit",
+      "An opening only for beginners",
+      "A trap"
+     ]
+    },
+    {
+     "q": "Which setup does the video recommend for White?",
+     "options": [
+      "Two knights, then Bf4 or Bg5",
+      "Early queen sortie",
+      "Fianchetto both bishops",
+      "f4 and g4"
+     ]
+    },
+    {
+     "q": "What is the 'fishing pole'?",
+     "options": [
+      "Leaving a piece on g5 so that …hxg5 opens the h-file for White",
+      "A queen trap on a5",
+      "A rook lift",
+      "A knight tour"
+     ]
+    },
+    {
+     "q": "After 2...dxc4 in the Queen's Gambit Accepted, how does White usually take the full centre?",
+     "options": [
+      "With e4",
+      "With b3",
+      "With h4",
+      "With Qd3 at once"
+     ]
+    },
+    {
+     "q": "How does a4 help if Black holds the pawn with ...b5?",
+     "options": [
+      "It undermines the b5 pawn",
+      "It wins the queen",
+      "It castles",
+      "It defends d4"
+     ]
+    },
+    {
+     "q": "What does Black risk by defending the extra pawn for too long?",
+     "options": [
+      "Falling behind in development",
+      "Getting mated in one",
+      "Losing on time",
+      "Nothing at all"
+     ]
+    },
+    {
+     "q": "Which Black setup is called the Semi-Slav?",
+     "options": [
+      "...c6 together with ...e6",
+      "...c5",
+      "...Bb4",
+      "...g6 and ...Bg7"
+     ]
+    },
+    {
+     "q": "What does the lesson advise about theory?",
+     "options": [
+      "Build a solid foundation, then add theory as your rating grows",
+      "Memorise everything now",
+      "Never learn any lines",
+      "Only play gambits"
+     ]
+    }
+   ]
+  }
+ ]
+}

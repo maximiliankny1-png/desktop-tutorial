@@ -1,0 +1,1444 @@
+{
+ "chunk": 2,
+ "courses": [
+  {
+   "id": "b-endgames",
+   "title": "Simple Endgames"
+  },
+  {
+   "id": "b-thinking",
+   "title": "Think Before You Move"
+  },
+  {
+   "id": "i-tactics",
+   "title": "Tactics Toolkit"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "b-kp",
+   "questions": [
+    {
+     "q": "Was ist die erste Regel bei König-und-Bauer-Endspielen laut Video?",
+     "options": [
+      "Den Bauern so schnell wie möglich vorschieben",
+      "Dein König geht voran, vor dem Bauern",
+      "Halte deinen König hinter dem Bauern",
+      "Tausche den Bauern"
+     ]
+    },
+    {
+     "q": "Welche Stellung gewinnt immer (bei einem Nicht-Turmbauern)?",
+     "options": [
+      "Dein König auf der 6. Reihe vor deinem Bauern",
+      "Dein Bauer auf der 4. Reihe",
+      "Könige stehen sich irgendwo gegenüber",
+      "Dein König auf der 1. Reihe"
+     ]
+    },
+    {
+     "q": "Welcher Bauer ist die Ausnahme, die oft nur remis bringt?",
+     "options": [
+      "Der e-Bauer",
+      "Der Turmbauer (a- oder h-Bauer)",
+      "Der d-Bauer",
+      "Der c-Bauer"
+     ]
+    },
+    {
+     "q": "Was ist Opposition?",
+     "options": [
+      "Könige stehen sich mit einem Feld dazwischen gegenüber, sodass die Seite am Zug weichen muss",
+      "Bauern blockieren sich gegenseitig",
+      "Zwei Türme auf einer Linie",
+      "Ein Trick mit Patt"
+     ]
+    },
+    {
+     "q": "Was ist Umgehung?",
+     "options": [
+      "Den König diagonal am gegnerischen König vorbeisetzen, um weiter vorzurücken",
+      "Umwandlung in einen Springer",
+      "Rochade",
+      "Den Bauern seitwärts ziehen"
+     ]
+    },
+    {
+     "q": "Wo sollte in König-und-Bauer-Endspielen der König meist stehen?",
+     "options": [
+      "Vor seinem Bauern",
+      "Hinter seinem Bauern",
+      "Neben seinem Bauern",
+      "Weit weg vom Bauern"
+     ]
+    },
+    {
+     "q": "Wenn der verteidigende König vor dem Bauern steht und die Opposition hält, ist das Ergebnis meist…",
+     "options": [
+      "Remis",
+      "Ein Sieg für die Bauernseite",
+      "Eine Niederlage für den Verteidiger",
+      "Patt schon im ersten Zug"
+     ]
+    },
+    {
+     "q": "Was ist Zugzwang?",
+     "options": [
+      "Ziehen müssen, wobei jeder Zug die Lage verschlechtert",
+      "Eine Art Schach",
+      "Die Umwandlung eines Bauern",
+      "Rochade auf der Damenseite"
+     ]
+    },
+    {
+     "q": "Warum verspielt zu frühes Vorschieben des Bauern oft den Sieg?",
+     "options": [
+      "Der König steht nicht mehr vorne und bahnt dem Bauern den Weg nicht",
+      "Bauern dürfen nicht zweimal ziehen",
+      "Es ist illegal",
+      "Es gibt Schach"
+     ]
+    },
+    {
+     "q": "Was hilft auch bei Endspielen mit mehr Bauern bei der Entscheidung?",
+     "options": [
+      "Die Opposition",
+      "Unterverwandlung",
+      "Rochade",
+      "En passant"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "end-opposition",
+   "questions": [
+    {
+     "q": "Wer „hat die Opposition“, wenn sich die Könige gegenüberstehen?",
+     "options": [
+      "Die Seite am Zug",
+      "Die Seite, die sie gerade herbeigeführt hat (die andere Seite muss ziehen)",
+      "Immer Weiß",
+      "Die Seite mit mehr Bauern"
+     ]
+    },
+    {
+     "q": "Was war im ersten Beispiel Weiß' einziger gewinnender Zug?",
+     "options": [
+      "Den Bauern vorschieben",
+      "Den König auf e5 stellen (ein Königszug)",
+      "Aufgeben",
+      "Ein Turmzug"
+     ]
+    },
+    {
+     "q": "Was sind Schlüsselfelder?",
+     "options": [
+      "Felder, die, einmal vom König erreicht, das Bauernendspiel gewinnen",
+      "Eckfelder",
+      "Felder, auf denen der Bauer umwandelt",
+      "Felder, die vom gegnerischen König angegriffen werden"
+     ]
+    },
+    {
+     "q": "Was ist Fernopposition?",
+     "options": [
+      "Könige auf derselben Linie mit drei Feldern dazwischen",
+      "Könige in gegenüberliegenden Ecken",
+      "Ein Turm, der aus der Ferne verteidigt",
+      "Ein Bauer auf der 7. Reihe"
+     ]
+    },
+    {
+     "q": "Welche sind die Schlüsselfelder bei einem a-Bauern?",
+     "options": [
+      "b7 und b8",
+      "a7 und a8",
+      "c6 und d6",
+      "h7 und h8"
+     ]
+    },
+    {
+     "q": "Die Könige stehen sich mit einem Feld dazwischen gegenüber. Die Seite am Zug…",
+     "options": [
+      "Muss weichen",
+      "Gewinnt sofort",
+      "Kann den anderen König schlagen",
+      "Muss einen Bauern ziehen"
+     ]
+    },
+    {
+     "q": "Wie hält der Verteidiger bei K+B gegen K meist remis?",
+     "options": [
+      "Indem er seinen König vor dem Bauern hält",
+      "Indem er den Bauern von hinten angreift",
+      "Indem er weit weg in die Ecke läuft",
+      "Durch Patt im ersten Zug"
+     ]
+    },
+    {
+     "q": "Welche sind bei einem Bauern auf e4 die Schlüsselfelder?",
+     "options": [
+      "d6, e6 und f6",
+      "d3, e3 und f3",
+      "Nur e5",
+      "a8 und h8"
+     ]
+    },
+    {
+     "q": "Warum ist es gut, wenn dein König weit vor dem Bauern steht?",
+     "options": [
+      "Der Bauer gibt dir einen zusätzlichen Wartezug, um die Opposition zurückzugewinnen",
+      "Der Bauer kann nicht geschlagen werden",
+      "Es vermeidet die 50-Züge-Regel",
+      "Es ist immer Patt"
+     ]
+    },
+    {
+     "q": "Bei welchem Bauern sind Pattfallen neben dem Turmbauern eine besondere Gefahr?",
+     "options": [
+      "Dem Springerbauern",
+      "Dem Königsbauern",
+      "Dem Damenbauern",
+      "Dem Läuferbauern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-square",
+   "questions": [
+    {
+     "q": "Was sagt dir die Quadratregel?",
+     "options": [
+      "Ob ein König einen Freibauern einholen kann",
+      "Wie man rochiert",
+      "Wohin du deinen Turm stellst",
+      "Ob eine Stellung Patt ist"
+     ]
+    },
+    {
+     "q": "Wie wird das Quadrat gezeichnet?",
+     "options": [
+      "Diagonal vom Bauern bis zur letzten Reihe, sodass ein Quadrat zum verteidigenden König entsteht",
+      "Nur um den König herum",
+      "Entlang der 4. Reihe",
+      "Von der Ecke bis zur Mitte"
+     ]
+    },
+    {
+     "q": "Wenn der verteidigende König in seinem Zug in das Quadrat ziehen kann, dann…",
+     "options": [
+      "Wandelt der Bauer trotzdem um",
+      "Fängt der König den Bauern",
+      "Ist es immer Patt",
+      "Musst du aufgeben"
+     ]
+    },
+    {
+     "q": "Was ändert sich, wenn der Bauer noch auf seinem Ausgangsfeld steht?",
+     "options": [
+      "Nichts",
+      "Er kann zwei Schritte ziehen, also zeichnet man das Quadrat ab dem Zielfeld",
+      "Er kann nicht gefangen werden",
+      "Er zieht diagonal"
+     ]
+    },
+    {
+     "q": "Was solltest du tun, wenn der gegnerische König das Quadrat erreichen kann?",
+     "options": [
+      "Den Bauern trotzdem vorschieben",
+      "Deinen eigenen König zur Unterstützung des Bauern holen",
+      "Den Bauern tauschen",
+      "Remis anbieten"
+     ]
+    },
+    {
+     "q": "Der Bauer zieht einen Schritt vor. Was passiert mit seinem Quadrat?",
+     "options": [
+      "Es wird kleiner",
+      "Es wird größer",
+      "Es bleibt gleich",
+      "Es wandert seitwärts"
+     ]
+    },
+    {
+     "q": "Was ist ein Freibauer?",
+     "options": [
+      "Ein Bauer ohne gegnerische Bauern vor sich oder auf den Nachbarlinien",
+      "Ein Bauer, der zweimal gezogen ist",
+      "Ein Bauer, der geschlagen wurde",
+      "Jeder Bauer auf der 7. Reihe"
+     ]
+    },
+    {
+     "q": "Der verteidigende König steht einen Schritt außerhalb des Quadrats, und die Seite des Bauern ist am Zug. Das Ergebnis?",
+     "options": [
+      "Der Bauer wandelt um",
+      "Der König fängt ihn",
+      "Patt",
+      "Der Bauer ist verloren"
+     ]
+    },
+    {
+     "q": "Warum ist die Quadratregel nützlich?",
+     "options": [
+      "Sie beantwortet ein Bauernrennen in Sekunden, ohne jeden Zug zu zählen",
+      "Sie sagt dir, wann du rochieren sollst",
+      "Sie zeigt, wohin die Dame geht",
+      "Sie funktioniert nur für Springer"
+     ]
+    },
+    {
+     "q": "Welche Linie bildet eine Seite des Quadrats?",
+     "options": [
+      "Die Diagonale vom Bauern zur Umwandlungsreihe",
+      "Die eigene Reihe des Bauern",
+      "Die lange Diagonale a1–h8",
+      "Der Brettrand"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-kpbasics",
+   "questions": [
+    {
+     "q": "Was sagt dir die Quadratregel?",
+     "options": [
+      "Ob der König einen Freibauern einholen kann",
+      "Welche Felder ein Läufer kontrolliert",
+      "Wo man rochiert",
+      "Wie viele Züge bis zum Schachmatt nötig sind"
+     ]
+    },
+    {
+     "q": "Wie hält der Verteidiger bei K+B gegen K meist remis?",
+     "options": [
+      "Indem er vor dem Bauern bleibt",
+      "Indem er den Bauern von hinten angreift",
+      "Indem er zur Ecke der anderen Seite läuft",
+      "Indem er neben den Bauern zieht"
+     ]
+    },
+    {
+     "q": "Was ist „Abdrängen“?",
+     "options": [
+      "Den eigenen König nutzen, um den Weg des gegnerischen Königs zu blockieren",
+      "Zwei Bauern nebeneinander vorschieben",
+      "In ein Turmendspiel tauschen",
+      "Mit der Dame Schach geben"
+     ]
+    },
+    {
+     "q": "Was ist Fernopposition?",
+     "options": [
+      "Könige auf derselben Linie mit drei Feldern dazwischen",
+      "Könige in gegenüberliegenden Ecken",
+      "Zwei Könige nebeneinander",
+      "Ein König weit weg von seinen Bauern"
+     ]
+    },
+    {
+     "q": "Was ist Abdrängen?",
+     "options": [
+      "Den eigenen König nutzen, um den Weg des gegnerischen Königs zu blockieren",
+      "Zwei Bauern nebeneinander vorschieben",
+      "Rochade mit vorne stehendem König",
+      "Einen Bauern en passant schlagen"
+     ]
+    },
+    {
+     "q": "Wenn sich die Könige gegenüberstehen, wie kann der Angreifer vorbeikommen?",
+     "options": [
+      "Durch Umgehung: seitlich um den König herum",
+      "Indem er zweimal rückwärts zieht",
+      "Indem er den Bauern vorschiebt",
+      "Indem er Remis anbietet"
+     ]
+    },
+    {
+     "q": "Fernopposition bedeutet, dass die Könige auf derselben Linie stehen mit…",
+     "options": [
+      "Drei (oder fünf) Feldern dazwischen",
+      "Keinem Feld dazwischen",
+      "Einem Feld dazwischen",
+      "Zwei Feldern dazwischen"
+     ]
+    },
+    {
+     "q": "König und Turmbauer gegen König ist meist…",
+     "options": [
+      "Remis",
+      "Ein leichter Sieg",
+      "Nur für Weiß ein Sieg",
+      "Eine Niederlage für die Bauernseite"
+     ]
+    },
+    {
+     "q": "Was solltest du prüfen, bevor du in ein Bauernendspiel tauschst?",
+     "options": [
+      "Ob der Gegner einen Bauernhebel hat",
+      "Ob du rochieren kannst",
+      "Wie viele Figuren du hast",
+      "Nur den Zugzähler für die 50-Züge-Regel"
+     ]
+    },
+    {
+     "q": "Wo sollte der angreifende König im Vergleich zu seinem Bauern stehen?",
+     "options": [
+      "Davor, nie daneben oder dahinter",
+      "Dahinter",
+      "Auf der gleichen Reihe",
+      "In der Ecke"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-endprinciples",
+   "questions": [
+    {
+     "q": "Was sollte der König im Endspiel tun?",
+     "options": [
+      "Aktiv werden und wie ein Springer ins Zentrum streben",
+      "In der Ecke bleiben",
+      "Sich hinter Bauern verstecken",
+      "Nur ziehen, wenn er im Schach steht"
+     ]
+    },
+    {
+     "q": "Wo gehören Türme im Verhältnis zu Freibauern hin?",
+     "options": [
+      "Hinter sie",
+      "Vor sie",
+      "Neben sie",
+      "Auf die Grundreihe"
+     ]
+    },
+    {
+     "q": "Warum auf Patt achten, wenn man gewinnt?",
+     "options": [
+      "Patt ist Remis, kein Sieg",
+      "Patt verliert die Partie",
+      "Das zählt nur im Blitz",
+      "Patt gibt dem Gegner eine Dame"
+     ]
+    },
+    {
+     "q": "Warum sind Läuferendspiele mit ungleichfarbigen Läufern oft remis?",
+     "options": [
+      "Der Verteidiger kann eine Festung auf der Farbe seines Läufers aufbauen",
+      "Läufer dürfen im Endspiel nicht ziehen",
+      "Beide Könige stehen im Patt",
+      "Bauern können nicht umwandeln"
+     ]
+    },
+    {
+     "q": "Was ist die „3P-Regel“?",
+     "options": [
+      "Freibauern vorschieben",
+      "Schützen, vorbereiten, Dame umwandeln",
+      "Drei Bauernzüge hintereinander spielen",
+      "Figuren auf Bauern stellen"
+     ]
+    },
+    {
+     "q": "Noch kein Freibauer. Was solltest du tun?",
+     "options": [
+      "Den Bauern vorbereiten, der am ehesten einer wird",
+      "Auf den Gegner warten",
+      "Alle Bauern tauschen",
+      "Alle Bauern gleichzeitig vorschieben"
+     ]
+    },
+    {
+     "q": "Warum sind zwei verbundene Freibauern so stark?",
+     "options": [
+      "Sie schützen einander und sind fast nicht aufzuhalten",
+      "Sie können jeweils zwei Felder ziehen",
+      "Sie können nicht blockiert werden",
+      "Sie wandeln zweimal um"
+     ]
+    },
+    {
+     "q": "Wie kann ein Turm verhindern, dass der gegnerische König in den Kampf eingreift?",
+     "options": [
+      "Ihn auf einer Reihe oder Linie abschneiden",
+      "Daneben stehen",
+      "Endlose Schachs geben",
+      "Sich selbst tauschen"
+     ]
+    },
+    {
+     "q": "Dame gegen einen Bauern auf der 7. Reihe: Was bewirken die Zickzack-Schachs?",
+     "options": [
+      "Sie zwingen den König vor seinen Bauern und verschaffen deinem König Zeit",
+      "Sie gewinnen sofort den Bauern",
+      "Sie erzwingen Patt",
+      "Sie tauschen die Damen"
+     ]
+    },
+    {
+     "q": "Im Endspiel sollte der König…",
+     "options": [
+      "Aktiv wie eine zusätzliche Angriffsfigur eingesetzt werden",
+      "Nur zur Verteidigung in der Ecke",
+      "Hinter den eigenen Bauern",
+      "So wenig wie möglich"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-cct",
+   "questions": [
+    {
+     "q": "In welcher Reihenfolge geht die CCT-Methode die Züge durch?",
+     "options": [
+      "Schach, dann Schlagen, dann Drohungen",
+      "Drohungen, dann ruhige Züge, dann Schach",
+      "Erst Bauernzüge, dann Figuren",
+      "Nur Schlagzüge"
+     ]
+    },
+    {
+     "q": "Warum zuerst erzwingende Züge prüfen?",
+     "options": [
+      "Sie begrenzen die Antworten des Gegners, daher sind sie am leichtesten zu berechnen",
+      "Sie sind immer der beste Zug",
+      "Sie sparen auf jeden Fall Bedenkzeit",
+      "Sie verlieren nie Material"
+     ]
+    },
+    {
+     "q": "Wessen Schachs, Schläge und Drohungen solltest du prüfen?",
+     "options": [
+      "Deine und die deines Gegners",
+      "Nur deine",
+      "Nur die deines Gegners",
+      "Nur die der Dame"
+     ]
+    },
+    {
+     "q": "Was bewirkt ein Zug „mit Drohung“?",
+     "options": [
+      "Er zwingt den Gegner zu antworten und behält die Initiative",
+      "Er lässt den Gegner frei wählen",
+      "Er gewinnt die Partie sofort",
+      "Er beendet deinen Zug zweimal"
+     ]
+    },
+    {
+     "q": "Dein Gegner droht etwas. Was solltest du vor der Antwort tun?",
+     "options": [
+      "Trotzdem deine eigenen Schachs, Schläge und Drohungen prüfen",
+      "Die Drohung sofort beantworten, ohne hinzuschauen",
+      "Remis anbieten",
+      "Den König ziehen"
+     ]
+    },
+    {
+     "q": "Wann lohnt sich ein Schach?",
+     "options": [
+      "Wenn die Fortsetzung deine Stellung verbessert",
+      "Immer, jedes Schach ist gut",
+      "In der Eröffnung nie",
+      "Nur mit der Dame"
+     ]
+    },
+    {
+     "q": "Was machst du mit der Checkliste nach einem erzwingenden Zug?",
+     "options": [
+      "Sie in der neuen Stellung erneut durchgehen",
+      "Aufhören, die Arbeit ist getan",
+      "Nur Schlagzüge ansehen",
+      "Nur die Drohungen des Gegners ansehen"
+     ]
+    },
+    {
+     "q": "Ist es je richtig, einen Turm für einen Läufer zu geben?",
+     "options": [
+      "Ja, wenn die erzwungene Linie einige Züge später mehr gewinnt",
+      "Nie",
+      "Nur in der Eröffnung",
+      "Nur wenn der Läufer Schach gibt"
+     ]
+    },
+    {
+     "q": "Schachs und Schläge bringen nichts. Was kommt als Nächstes auf die Liste?",
+     "options": [
+      "Drohungen, die etwas Größeres gewinnen",
+      "Zufällige Bauernzüge",
+      "Aufgeben",
+      "Den König ziehen"
+     ]
+    },
+    {
+     "q": "Warum auch die Schläge des Gegners prüfen?",
+     "options": [
+      "Um zu sehen, was er nach deinem Zug schlagen kann",
+      "Um seine Züge zu kopieren",
+      "Um die Partie zu verlangsamen",
+      "Es ist nicht nötig"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-blunders",
+   "questions": [
+    {
+     "q": "Du hast deine Dame berührt und siehst, dass ihr Feld schlecht ist. Was solltest du zuerst tun?",
+     "options": [
+      "Sie auf ihr Ausgangsfeld zurückstellen und neu überlegen",
+      "Sie trotzdem dorthin setzen",
+      "Eine andere Figur ziehen",
+      "Remis anbieten"
+     ]
+    },
+    {
+     "q": "Warum die Hand beim Überlegen vom Brett nehmen?",
+     "options": [
+      "Sie versperrt die Sicht und verleitet zum Hetzen",
+      "Es ist nach den Regeln verboten, sie dort zu lassen",
+      "Um Bedenkzeit zu sparen",
+      "Damit der Gegner deinen Plan nicht sieht"
+     ]
+    },
+    {
+     "q": "Wie viele Damenzüge hielten Schwarz in der Stellung aus dem Video im Spiel?",
+     "options": [
+      "Nur einer",
+      "Zwei",
+      "Fast alle",
+      "Keiner"
+     ]
+    },
+    {
+     "q": "Was ist der Fehler, den man vermeiden sollte, wenn die erste Idee scheitert?",
+     "options": [
+      "Schnell irgendeinen anderen Zug spielen, ohne ihn zu prüfen",
+      "Lange nachzudenken",
+      "Die Drohungen des Gegners anzusehen",
+      "Zum Ausgangsfeld zurückzugehen"
+     ]
+    },
+    {
+     "q": "Warum passieren so viele Patzer?",
+     "options": [
+      "Wir ziehen auf Autopilot, ohne das Feld zu prüfen",
+      "Figuren sind schwer zu sehen",
+      "Die Uhr ist zu langsam",
+      "Wegen en passant"
+     ]
+    },
+    {
+     "q": "Am Brett: Bis wann kannst du das Feld einer berührten Figur noch ändern?",
+     "options": [
+      "Bis du sie loslässt",
+      "Nie, sobald sie berührt ist",
+      "Bis dein Gegner zieht",
+      "Bis zum Ende der Partie"
+     ]
+    },
+    {
+     "q": "Online gibt es kein Berühren-Ziehen. Welche Gewohnheit ist dort dieselbe?",
+     "options": [
+      "Vor dem Klicken anhalten und die Stellung noch einmal ansehen",
+      "Jeden Zug vorziehen",
+      "So schnell wie möglich klicken",
+      "Nur erzwungene Züge spielen"
+     ]
+    },
+    {
+     "q": "Dein erster Plan scheitert. Was ist der Fehler, den man vermeiden sollte?",
+     "options": [
+      "Ohne Prüfung zu einem zweiten Plan springen",
+      "Noch einmal nachdenken",
+      "Auf Schachs achten",
+      "Die Hand vom Brett nehmen"
+     ]
+    },
+    {
+     "q": "Was passierte mit der Dame beim typischen Autopilot-Patzer?",
+     "options": [
+      "Sie landete auf einem Feld, wo sie einfach geschlagen werden konnte",
+      "Sie hat Schachmatt gesetzt",
+      "Sie wurde umgewandelt",
+      "Sie hat rochiert"
+     ]
+    },
+    {
+     "q": "Warum hilft es, die Hand vom Brett zu nehmen?",
+     "options": [
+      "Die Hand versperrt die Sicht und verleitet zum Hetzen",
+      "Die Regeln verlangen es",
+      "Es stoppt die Uhr",
+      "Man kann dann eine andere Figur berühren"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-notation",
+   "questions": [
+    {
+     "q": "Was bedeutet Nf3?",
+     "options": [
+      "Ein Springer zieht nach f3",
+      "Ein König zieht nach f3",
+      "Ein Bauer schlägt auf f3",
+      "Der Bauer auf f3 wandelt um"
+     ]
+    },
+    {
+     "q": "Was bedeutet das Zeichen #?",
+     "options": [
+      "Schachmatt",
+      "Schach",
+      "Schlagen",
+      "Rochade"
+     ]
+    },
+    {
+     "q": "Wie schreibt man die lange Rochade (Damenseite)?",
+     "options": [
+      "O-O-O",
+      "O-O",
+      "K-Q",
+      "Kc1#"
+     ]
+    },
+    {
+     "q": "Zwei Springer (auf b1 und f3) können beide nach d2. Wie schreibt man den Zug des Springers auf b1?",
+     "options": [
+      "Nbd2",
+      "Nd2",
+      "N1d2b",
+      "Kd2"
+     ]
+    },
+    {
+     "q": "Was bedeutet exd5?",
+     "options": [
+      "Der e-Bauer schlägt auf d5",
+      "Der König zieht nach e5",
+      "Eine Figur auf e schlägt eine Dame",
+      "Der d-Bauer zieht nach e5"
+     ]
+    },
+    {
+     "q": "Wie schreibt man die kurze Rochade (Königsseite)?",
+     "options": [
+      "O-O",
+      "O-O-O",
+      "Kg1",
+      "K-R"
+     ]
+    },
+    {
+     "q": "Was bedeutet e8=Q?",
+     "options": [
+      "Ein Bauer wandelt auf e8 in eine Dame um",
+      "Die Dame zieht nach e8",
+      "Ein Bauer schlägt auf e8",
+      "Schach auf e8"
+     ]
+    },
+    {
+     "q": "Welches Feld ist aus Sicht von Weiß die linke untere Ecke?",
+     "options": [
+      "a1",
+      "h1",
+      "a8",
+      "h8"
+     ]
+    },
+    {
+     "q": "Zwei Türme auf e1 und e3 können beide nach e2. Wie schreibt man den Zug des Turms auf e1?",
+     "options": [
+      "R1e2",
+      "Ree2",
+      "Re1e2+",
+      "Rae2"
+     ]
+    },
+    {
+     "q": "Was bedeutet das + nach einem Zug?",
+     "options": [
+      "Schach",
+      "Schachmatt",
+      "Ein guter Zug",
+      "Ein Schlagen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-clock",
+   "questions": [
+    {
+     "q": "Welche Züge solltest du schnell spielen?",
+     "options": [
+      "Erzwungene Züge wie offensichtliche Rückschläge",
+      "Jeden Zug im Mittelspiel",
+      "Züge in komplizierten Stellungen",
+      "Züge, bei denen du unsicher bist"
+     ]
+    },
+    {
+     "q": "Wo solltest du den größten Teil deiner Zeit verbringen?",
+     "options": [
+      "In kritischen Momenten, in denen sich Plan oder Ergebnis ändern kann",
+      "In den ersten drei Eröffnungszügen",
+      "Bei Zügen mit nur einer legalen Option",
+      "Beim Aufgeben"
+     ]
+    },
+    {
+     "q": "Was kannst du tun, während dein Gegner überlegt?",
+     "options": [
+      "Deine nächsten Züge planen und berechnen",
+      "Nichts Nützliches",
+      "Figuren im Kopf auf seinem Brett ziehen",
+      "Die Uhr anhalten"
+     ]
+    },
+    {
+     "q": "Warum auch die Uhr deines Gegners prüfen?",
+     "options": [
+      "Seine Zeitnot ändert, wie du spielen solltest",
+      "Es ist nach den Regeln vorgeschrieben",
+      "Es lässt deine Uhr langsamer laufen",
+      "Um ihn abzulenken"
+     ]
+    },
+    {
+     "q": "Wie viel deiner Zeit gibt das Beispiel-Zeitbudget dem Mittelspiel ungefähr?",
+     "options": [
+      "Etwa 45 %",
+      "Etwa 5 %",
+      "Etwa 90 %",
+      "Keine"
+     ]
+    },
+    {
+     "q": "Warum die Bedenkzeit auf dem Partieformular notieren?",
+     "options": [
+      "Es zeigt, wo du bei einer späteren Analyse Zeit verbraucht hast",
+      "Die Regeln verlangen es",
+      "Um die Uhr anzuhalten",
+      "Um deinen Gegner abzulenken"
+     ]
+    },
+    {
+     "q": "Du hast weniger Zeit. Wie solltest du spielen?",
+     "options": [
+      "Einfach halten, mit verbessernden und erzwingenden Zügen",
+      "Eine lange Berechnung beginnen",
+      "Zufällig und schnell ziehen",
+      "Bei jedem Zug Remis anbieten"
+     ]
+    },
+    {
+     "q": "Du hast mehr Zeit. Sollst du trotzdem schnell spielen?",
+     "options": [
+      "Nein, nimm weiter die Zeit, die die Stellung braucht",
+      "Ja, immer Blitz",
+      "Nur im Endspiel",
+      "Ja, um deinen Gegner auf Zeit zu setzen"
+     ]
+    },
+    {
+     "q": "Wo verlieren Spieler oft viel Zeit?",
+     "options": [
+      "Beim ersten Zug, nachdem ihre Vorbereitung endet",
+      "Bei erzwungenen Rückschlägen",
+      "Beim ersten Zug der Partie",
+      "Während der Gegner überlegt"
+     ]
+    },
+    {
+     "q": "Wie weit darfst du auf der Uhr hinter deinem Gegner zurückfallen?",
+     "options": [
+      "Nicht mehr als ein paar Minuten",
+      "Die Hälfte deiner Zeit",
+      "Das spielt keine Rolle",
+      "Genau zehn Minuten"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-deflection",
+   "questions": [
+    {
+     "q": "Was ist eine Ablenkung?",
+     "options": [
+      "Eine verteidigende Figur von dem wegzuzwingen, was sie schützt",
+      "Die Dame zurückziehen",
+      "Eine Art Rochade",
+      "Ein Schach abblocken"
+     ]
+    },
+    {
+     "q": "Warum im ersten Beispiel mit Schach schlagen, bevor man die Dame nimmt?",
+     "options": [
+      "Um den König wegzuziehen, damit er seine Dame nicht mehr deckt",
+      "Um einen Bauern zu gewinnen",
+      "Um Patt zu vermeiden",
+      "Weil es Matt ist"
+     ]
+    },
+    {
+     "q": "Nach dem Fehler des Weißen Bh6: Was war der einzige Verteidiger des Läufers?",
+     "options": [
+      "Die Dame auf d2",
+      "Ein Springer",
+      "Der König",
+      "Ein Bauer"
+     ]
+    },
+    {
+     "q": "Im Bauernrennen-Endspiel: Welcher Zug lenkte den Springer vom Umwandlungsfeld ab?",
+     "options": [
+      "…Ne2+",
+      "…Kf2",
+      "…Rb8",
+      "…Qa1"
+     ]
+    },
+    {
+     "q": "Was sagt das Video, warum Ablenkungen in echten Partien schwer sind?",
+     "options": [
+      "Sie sind mit vielen anderen Dingen vermischt, die gleichzeitig passieren",
+      "Sie kommen nur in der Eröffnung vor",
+      "Sie brauchen zwei Damen",
+      "Sie sind im Blitz verboten"
+     ]
+    },
+    {
+     "q": "Wie nennt man die Ablenkung noch im Lektionstext?",
+     "options": [
+      "Lockvogel",
+      "Zwischenzug",
+      "Fianchetto",
+      "Opposition"
+     ]
+    },
+    {
+     "q": "Welche Figuren sind die besten Ziele für eine Ablenkung?",
+     "options": [
+      "Figuren mit nur einem Verteidiger",
+      "Figuren, die dreimal gedeckt sind",
+      "Bauern auf der 2. Reihe",
+      "Der König in der Ecke"
+     ]
+    },
+    {
+     "q": "Dein Gegner versucht zuerst zu tauschen. Wonach solltest du suchen?",
+     "options": [
+      "Einem Zwischenschlag mit Schach",
+      "Einem ruhigen Bauernzug",
+      "Rochade",
+      "Einem Remisangebot"
+     ]
+    },
+    {
+     "q": "Wie kann ein Schach helfen, eine Ablenkung vorzubereiten?",
+     "options": [
+      "Es erzwingt eine Abwehr oder einen Zug, sodass der König von dem weggelockt wird, was er deckt",
+      "Schachs stoppen alle Taktiken",
+      "Es gewinnt die Dame jedes Mal direkt",
+      "Es hilft nie"
+     ]
+    },
+    {
+     "q": "Im Bauernrennen: Welche Figur kann ein Springerschach wie ...Ne2+ ablenken?",
+     "options": [
+      "Die Figur, die das Umwandlungsfeld bewacht",
+      "Den eigenen König",
+      "Einen Bauern auf der 2. Reihe",
+      "Nichts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-decoy",
+   "questions": [
+    {
+     "q": "Was ist ein „Giftfeld“?",
+     "options": [
+      "Ein Feld, auf dem eine Figur in eine Taktik läuft",
+      "Ein Feld, das nur von einem Bauern angegriffen wird",
+      "Das Umwandlungsfeld",
+      "Ein Eckfeld"
+     ]
+    },
+    {
+     "q": "Im Beispiel mit Bb5: Was bestrafte …Qxb5?",
+     "options": [
+      "Nc7+, der König und Dame gabelt",
+      "Rochade",
+      "Ein Matt auf der Grundreihe",
+      "Eine Umwandlung"
+     ]
+    },
+    {
+     "q": "Wofür diente der Lockvogel in Petrosian–Pachman?",
+     "options": [
+      "Um den König einem Mattmuster auszusetzen",
+      "Um einen Bauern zu gewinnen",
+      "Um einen Damentausch zu erzwingen",
+      "Um Patt zu vermeiden"
+     ]
+    },
+    {
+     "q": "Warum gewinnt Bxf7+ im Beispiel die Dame auf d8?",
+     "options": [
+      "Der König muss zurückschlagen, und er war der einzige Verteidiger der Dame",
+      "Es fängt den Turm",
+      "Es ist Schachmatt",
+      "Es wandelt einen Bauern um"
+     ]
+    },
+    {
+     "q": "Welche Figuren werden am häufigsten weggelockt?",
+     "options": [
+      "König und Dame",
+      "Bauern",
+      "Nur Springer",
+      "Nur Türme"
+     ]
+    },
+    {
+     "q": "Was beinhaltet ein Lockvogel meist?",
+     "options": [
+      "Ein Opfer, das eine Figur auf ein schlechtes Feld lockt",
+      "Einen ruhigen Rückzug",
+      "Rochade",
+      "Bauern tauschen"
+     ]
+    },
+    {
+     "q": "Warum kann eine Figur „geschützt“ sein, ohne dass sie direkt zurückgeschlagen wird?",
+     "options": [
+      "Eine Taktik wie eine Gabel bestraft das Schlagen",
+      "Figuren sind immer geschützt",
+      "Die Regeln verbieten das Schlagen",
+      "Sie steht auf ihrem Ausgangsfeld"
+     ]
+    },
+    {
+     "q": "Gewinnen Lockvögel immer Material?",
+     "options": [
+      "Nein, manchmal bereiten sie ein Mattnetz vor",
+      "Ja, immer",
+      "Nur mit Springern",
+      "Nur im Endspiel"
+     ]
+    },
+    {
+     "q": "Warum kann der König im Bxf7+-Beispiel nicht nach d7?",
+     "options": [
+      "Dort ist es für den König kein legales Feld",
+      "Der König kann nicht ziehen",
+      "Die Dame steht dort",
+      "Es ist Schachmatt"
+     ]
+    },
+    {
+     "q": "Welche Frage hilft dir, einen Lockvogel zu finden?",
+     "options": [
+      "Welches Feld wäre für ihren König oder ihre Dame schrecklich, und kann ich sie dorthin zwingen?",
+      "Welchen Bauern kann ich vorschieben?",
+      "Wie kann ich am schnellsten rochieren?",
+      "Welche Figur ist am wenigsten wert?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-removing",
+   "questions": [
+    {
+     "q": "Was bedeutet „Verteidiger entfernen“?",
+     "options": [
+      "Die Zielfigur öfter angreifen",
+      "Die Figur, die ein Ziel deckt, schlagen, wegjagen oder überlasten",
+      "Damen tauschen",
+      "Die eigenen Figuren verteidigen"
+     ]
+    },
+    {
+     "q": "Warum funktionierte Bb5 (ein Läufertausch anbieten) im Video nicht?",
+     "options": [
+      "Es ist illegal",
+      "Es war nur eine einzelne Drohung: Schwarz zog den Läufer einfach weg",
+      "Es verlor die Dame",
+      "Es erlaubte Matt"
+     ]
+    },
+    {
+     "q": "Was hat stattdessen funktioniert?",
+     "options": [
+      "Einen Verteidiger mit einer günstigeren Figur angreifen",
+      "Rochade",
+      "Den h-Bauern schieben",
+      "Zurückziehen"
+     ]
+    },
+    {
+     "q": "Was ist eine „überlastete“ Figur?",
+     "options": [
+      "Eine Figur, die viele Male gezogen wurde",
+      "Eine Figur, die zwei Dinge gleichzeitig deckt",
+      "Eine gefangene Figur",
+      "Ein gefesselter Bauer"
+     ]
+    },
+    {
+     "q": "Im Turm-Beispiel: Warum konnte Schwarz' Turm die Dame nicht weiter decken?",
+     "options": [
+      "Er musste nach einem Schach auf der Grundreihe zurückschlagen",
+      "Er war gefesselt",
+      "Er wurde zuerst geschlagen",
+      "Schwarz hatte keine Zeit mehr"
+     ]
+    },
+    {
+     "q": "Eine Figur wird zweimal angegriffen und zweimal gedeckt. Wie gewinnst du sie?",
+     "options": [
+      "Einen Verteidiger schlagen oder wegjagen",
+      "Ein drittes Mal angreifen ist nie möglich",
+      "Auf den Gegner warten",
+      "Damen tauschen"
+     ]
+    },
+    {
+     "q": "Warum ist es stark, einen Verteidiger mit einer günstigeren Figur zu bedrohen?",
+     "options": [
+      "Der Gegner kann nicht beide Figuren retten",
+      "Günstige Figuren können nicht geschlagen werden",
+      "Es ist immer Schach",
+      "Es erzwingt Rochade"
+     ]
+    },
+    {
+     "q": "Warum reicht es nicht, nur einen Tausch anzubieten (wie Bb5 als Abtausch)?",
+     "options": [
+      "Der Gegner kann einfach tauschen und alles bleibt gedeckt",
+      "Tausche sind verboten",
+      "Der Läufer geht kostenlos verloren",
+      "Es ist immer Patt"
+     ]
+    },
+    {
+     "q": "Welches ist die häufigste Art, einen Verteidiger zu entfernen?",
+     "options": [
+      "Ablenkung",
+      "Rochade",
+      "En passant",
+      "Umwandlung"
+     ]
+    },
+    {
+     "q": "Bevor du eine Taktik „Verteidiger entfernen“ spielst, musst du prüfen…",
+     "options": [
+      "Die beste Verteidigung des Gegners",
+      "Nur deine eigenen Drohungen",
+      "Die Uhr",
+      "Nichts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-overload",
+   "questions": [
+    {
+     "q": "Was ist eine überlastete Figur?",
+     "options": [
+      "Eine Figur, die gleichzeitig mehr als eine Figur oder ein Feld deckt",
+      "Eine Figur, die zweimal gezogen wurde",
+      "Ein gefesselter König",
+      "Ein doppelter Bauer"
+     ]
+    },
+    {
+     "q": "Welche Figur war im ersten Beispiel überlastet?",
+     "options": [
+      "Der Springer auf f6 (er deckt den Turm auf g4 und den Läufer auf d5)",
+      "Der weiße König",
+      "Die Dame auf c2",
+      "Der a-Bauer"
+     ]
+    },
+    {
+     "q": "Was ist ein Lockvogel?",
+     "options": [
+      "Eine gegnerische Figur auf ein Feld zwingen, das sie nicht betreten will",
+      "Eine Figur zurückziehen",
+      "Langer Rochade",
+      "Türme tauschen"
+     ]
+    },
+    {
+     "q": "Was bedeutet „den Wächter entfernen“?",
+     "options": [
+      "Eine Figur schlagen oder wegjagen, die etwas schützt",
+      "Den König vorziehen",
+      "Einen Bauern umwandeln",
+      "Damen tauschen"
+     ]
+    },
+    {
+     "q": "Was deckte der Springer auf f6 im letzten Beispiel?",
+     "options": [
+      "Den Bauern auf h7 (und damit den König)",
+      "Den Turm auf a8",
+      "Den Bauern auf e5",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Wie viele Aufgaben hat ein überlasteter Verteidiger?",
+     "options": [
+      "Mehr als eine",
+      "Keine",
+      "Genau eine",
+      "Das hängt von der Uhr ab"
+     ]
+    },
+    {
+     "q": "Was passiert, wenn du eine überlastete Figur nur eine Aufgabe erfüllen lässt?",
+     "options": [
+      "Die andere Aufgabe scheitert",
+      "Beide Aufgaben werden erfüllt",
+      "Die Figur wird stärker",
+      "Die Partie ist remis"
+     ]
+    },
+    {
+     "q": "Kann auch ein Bauer überlastet werden?",
+     "options": [
+      "Ja, auch Bauern können überlastet werden",
+      "Nein, nur Figuren",
+      "Nur auf der 7. Reihe",
+      "Nur wenn er ein Freibauer ist"
+     ]
+    },
+    {
+     "q": "Was passiert im Nd5-Beispiel, sobald der Springer auf f6 weg ist?",
+     "options": [
+      "Qxh7 ist mit Hilfe des Läufers Matt",
+      "Schwarz rochiert",
+      "Weiß verliert die Dame",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Bevor du eine deiner Figuren mehrere Dinge decken lässt, frag dich…",
+     "options": [
+      "Kann der Gegner das ausnutzen?",
+      "Ist es ein Springer?",
+      "Bin ich am Zug?",
+      "Kann ich rochieren?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-zwischenzug",
+   "questions": [
+    {
+     "q": "Was ist ein Zwischenzug?",
+     "options": [
+      "Ein Zug dazwischen, der anstelle des erwarteten Zurückschlagens gespielt wird",
+      "Eine Bauernumwandlung",
+      "Ein Trick mit der Rochade",
+      "Eine remisierte Stellung"
+     ]
+    },
+    {
+     "q": "Was für ein Zug ist ein Zwischenzug typischerweise?",
+     "options": [
+      "Ein ruhiger Bauernzug",
+      "Ein Schach oder eine starke Drohung, auf die der Gegner antworten muss",
+      "Ein Rückzug des Königs",
+      "Eine Aufgabe"
+     ]
+    },
+    {
+     "q": "Im ersten Beispiel: Was tat der Springer, bevor er die Dame zurückschlug?",
+     "options": [
+      "Er schlug einen Turm mit Schach",
+      "Er zog zurück",
+      "Er schlug einen Bauern",
+      "Er blockierte ein Schach"
+     ]
+    },
+    {
+     "q": "Welchen anderen Namen dafür nennt das Video?",
+     "options": [
+      "Intermezzo / Zwischenzug",
+      "Fianchetto",
+      "En passant",
+      "Zugzwang"
+     ]
+    },
+    {
+     "q": "Welche Gewohnheit lehrt die Lektion?",
+     "options": [
+      "Immer sofort zurückschlagen",
+      "Vor dem Zurückschlagen nach einem besseren Zwischenzug suchen",
+      "Nie mit Schach schlagen",
+      "Früh Damen tauschen"
+     ]
+    },
+    {
+     "q": "Wie heißt der Zwischenzug auf Italienisch?",
+     "options": [
+      "Intermezzo",
+      "Fianchetto",
+      "Piano",
+      "Gambit"
+     ]
+    },
+    {
+     "q": "Was passiert nach einem Zwischenschach meist trotzdem?",
+     "options": [
+      "Du machst trotzdem den erwarteten Zug",
+      "Die Partie endet",
+      "Dein Gegner bekommt zwei Züge",
+      "Du musst zurückziehen"
+     ]
+    },
+    {
+     "q": "Deine Dame ist sowieso verloren. Was solltest du zuerst damit tun?",
+     "options": [
+      "Das Wertvollste schlagen, was du kannst",
+      "Zurückziehen",
+      "Sie umsonst weggeben",
+      "Sie in die Ecke verstecken"
+     ]
+    },
+    {
+     "q": "Wenn dein Gegner Material gewinnt, wonach solltest du vor dem Zurückschlagen suchen?",
+     "options": [
+      "Einer Gegendrohung wie einer Mattdrohung",
+      "Dem Remisknopf",
+      "Einem Bauernzug am Rand",
+      "Nichts; sofort zurückschlagen"
+     ]
+    },
+    {
+     "q": "Im Beispiel mit …Bxf3+: Was gewann das Zwischenschach?",
+     "options": [
+      "Turm gegen Läufer statt eines gleichen Tauschs",
+      "Remis",
+      "Nichts",
+      "Den König des Gegners"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tac-cct",
+   "questions": [
+    {
+     "q": "Welche Züge soll die Methode auflisten?",
+     "options": [
+      "Nur ruhige Züge",
+      "Schach, Schlagen, direkte Angriffe und Bauernhebel",
+      "Nur Damenzüge",
+      "Nur Züge, die entwickeln"
+     ]
+    },
+    {
+     "q": "Warum übersieht unser Kopf laut Video gute Züge?",
+     "options": [
+      "Wir spielen zu langsam",
+      "Er streicht automatisch Kandidaten, die wie eine hängende Figur aussehen",
+      "Engines sind besser",
+      "Wir kennen die Regeln nicht"
+     ]
+    },
+    {
+     "q": "Wann sollte man die vollständige Auflistungsmethode anwenden?",
+     "options": [
+      "Bei jedem Zug im Blitz",
+      "Vor allem im Training, damit sie in Partien automatisch abläuft",
+      "Nur im Endspiel",
+      "Nie"
+     ]
+    },
+    {
+     "q": "Was zählt im Video als direkter Angriff?",
+     "options": [
+      "Jeder Zug in Richtung des gegnerischen Königs",
+      "Ein Zug, der tatsächlich droht, etwas zu gewinnen",
+      "Eine gut verteidigte Figur angreifen",
+      "Jeder Bauernzug"
+     ]
+    },
+    {
+     "q": "Wie lautete die Lösung der Beispielstellung?",
+     "options": [
+      "Dame f5 Schach",
+      "Läufer schlägt f4",
+      "Springer f5, danach Damenopfer auf g7 und Matt",
+      "Läufer a4"
+     ]
+    },
+    {
+     "q": "Was listet die vollständige Methode außer Schach, Schlägen und Drohungen noch auf?",
+     "options": [
+      "Bauernkontakte und Bauernhebel",
+      "Rochaderechte",
+      "Die Bedenkzeiten",
+      "Eröffnungsnamen"
+     ]
+    },
+    {
+     "q": "Was machst du, nachdem du die Kandidaten aufgelistet hast?",
+     "options": [
+      "Sie einzeln streichen und dabei erzwingende Antworten prüfen",
+      "Den ersten spielen",
+      "Den mit den meisten Figuren spielen",
+      "Einen zufällig auswählen"
+     ]
+    },
+    {
+     "q": "Wo solltest du die Kandidatenzüge am Anfang notieren?",
+     "options": [
+      "Auf Papier",
+      "Nirgends",
+      "Auf dem Brett",
+      "Im Chat"
+     ]
+    },
+    {
+     "q": "Wie wird das Berechnen in der Lektion genannt?",
+     "options": [
+      "Die wichtigste Fähigkeit im Schach",
+      "Zeitverschwendung",
+      "Nur für Großmeister",
+      "Etwas, das Engines tun"
+     ]
+    },
+    {
+     "q": "Warum verdienen „dumme“ Schachs einen Blick?",
+     "options": [
+      "Einige davon gewinnen",
+      "Sie sind immer schlecht",
+      "Sie sparen Zeit",
+      "Sie erzwingen Patt"
+     ]
+    }
+   ]
+  }
+ ]
+}

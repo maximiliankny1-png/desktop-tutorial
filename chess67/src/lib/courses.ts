@@ -39,19 +39,27 @@ export interface Course {
 }
 
 let cache: Course[] | null = null;
-/** v1.9.0: exam questions and answers in the app's language (public/exams/<lang>.json: English text -> translation) */
-export function translateExams(courses: Course[], map: Record<string, string>): Course[] {
-  const tr = (s: string) => map[s] || s;
+/** v1.10.1: exam questions and answer choices in the app's language. public/locales/exams/<lang>.json is keyed by
+ *  lesson id: 10 entries { q, options } in the English order, so the answer index never moves. A question missing
+ *  from the file (or a language without a file) stays English. */
+export type ExamTranslations = Record<string, { q: string; options: string[] }[]>;
+export function translateExams(courses: Course[], map: ExamTranslations): Course[] {
   for (const c of courses)
-    for (const l of c.lessons) l.exam = (l.exam || []).map((e) => ({ ...e, q: tr(e.q), options: e.options.map(tr) }));
+    for (const l of c.lessons) {
+      const tr = map[l.id];
+      l.exam = (l.exam || []).map((e, i) => {
+        const t = tr?.[i];
+        return t && t.options?.length === e.options.length ? { ...e, q: t.q || e.q, options: t.options.map((o, k) => o || e.options[k]) } : e;
+      });
+    }
   return courses;
 }
 export async function loadCourses(): Promise<Course[]> {
   if (!cache) {
     const courses = (await fetch("/courses.json").then((r) => r.json())).courses as Course[];
     const lang = currentLanguage();
-    let map: Record<string, string> = {};
-    if (lang !== "en") map = await fetch(`/exams/${lang}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+    let map: ExamTranslations = {};
+    if (lang !== "en") map = await fetch(`/locales/exams/${lang}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
     cache = translateExams(courses, map);
   }
   return cache;

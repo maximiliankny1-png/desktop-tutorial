@@ -1,0 +1,1064 @@
+{
+ "chunk": 4,
+ "courses": [
+  {
+   "id": "i-black",
+   "title": "Opening Repertoire for Black"
+  },
+  {
+   "id": "i-practical",
+   "title": "Time Management & Practical Play"
+  },
+  {
+   "id": "i-pawns",
+   "title": "Pawn Endgames"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "i-sicilian",
+   "questions": [
+    {
+     "q": "Welcher Zug kennzeichnet die Sizilianische Verteidigung?",
+     "options": [
+      "1…c5 gegen 1.e4",
+      "1…e5",
+      "1…c6",
+      "1…d5"
+     ]
+    },
+    {
+     "q": "Was ist der Open Sicilian?",
+     "options": [
+      "Weiß spielt Nf3 und d4 und tauscht im Zentrum",
+      "Weiß spielt g3 ohne d4",
+      "Weiß spielt b4",
+      "Schwarz spielt zuerst ...e5"
+     ]
+    },
+    {
+     "q": "Was sagt das Video zur Wertung und zum Sizilianer?",
+     "options": [
+      "Idealerweise ab etwa 2000 spielen, da er sehr komplex ist",
+      "Er ist nur für Anfänger",
+      "Er ist unsolide",
+      "Er ist die einfachste Eröffnung"
+     ]
+    },
+    {
+     "q": "Welcher Aufbau wird gegen den geschlossenen Sizilianer (Nc3) empfohlen?",
+     "options": [
+      "Frühes ...a6 und ...b5",
+      "...Qa5 und ...Qxa2",
+      "...h5 und ...h4",
+      "Die Züge von Weiß kopieren"
+     ]
+    },
+    {
+     "q": "Welche Sizilianer-Familie empfiehlt das Video für Spieler mit niedrigerer Wertung?",
+     "options": [
+      "Die ...e6-Sizilianer wie die Pin-Variante",
+      "Die Hauptvariante des Najdorf",
+      "Der Drachen mit dem Jugoslawischen Angriff",
+      "Keine"
+     ]
+    },
+    {
+     "q": "Mit welchem weißen Zug beginnt das Smith-Morra-Gambit nach 1.e4 c5 2.d4 cxd4?",
+     "options": [
+      "3.c3",
+      "3.Nf3",
+      "3.f4",
+      "3.b4"
+     ]
+    },
+    {
+     "q": "Was ist der Alapin?",
+     "options": [
+      "Eine Nebenvariante mit 2.c3",
+      "Der wichtigste Open Sicilian",
+      "Ein schwarzes Gambit",
+      "Ein Damenopfer"
+     ]
+    },
+    {
+     "q": "Warum ein Sizilianer-System wählen, das sich mit deinem Aufbau gegen geschlossene Systeme überschneidet?",
+     "options": [
+      "Du entwickelst gegen alles auf die gleiche Weise und lernst weniger Theorie",
+      "Es zwingt Weiß zur Aufgabe",
+      "Es vermeidet die Rochade",
+      "Es gewinnt einen Bauern"
+     ]
+    },
+    {
+     "q": "Welche schwarzen Züge kennzeichnen den Drachen-Aufbau?",
+     "options": [
+      "...g6 und ...Bg7 (mit ...Nc6)",
+      "...e5 und ...Be7",
+      "...b6 und ...Bb7",
+      "...f5 und ...Nf6"
+     ]
+    },
+    {
+     "q": "Was markiert ...a6 im Najdorf?",
+     "options": [
+      "Den Schlüsselzug des Najdorf",
+      "Einen groben Fehler",
+      "Ein Gambit",
+      "Den Drachen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-carokann",
+   "questions": [
+    {
+     "q": "Was sind Schwarz' erste beiden Züge in der Caro-Kann-Verteidigung?",
+     "options": [
+      "…c6 und …d5",
+      "…e6 und …d5",
+      "…c5 und …d6",
+      "…d6 und …g6"
+     ]
+    },
+    {
+     "q": "Welche Figuren kommen in der Abtauschvariante zuerst heraus?",
+     "options": [
+      "Springer vor Läufern",
+      "Die Dame",
+      "Türme",
+      "Der König"
+     ]
+    },
+    {
+     "q": "Was empfiehlt das Video gegen ein frühes c4 (Panow-Angriff)?",
+     "options": [
+      "Solide mit ...e6 spielen, dann ...b6 und ...Bb7",
+      "Den d-Bauern aufgeben",
+      "...g5 spielen",
+      "Sofort Damen tauschen"
+     ]
+    },
+    {
+     "q": "Wenn Weiß e4 mit Nc3 verteidigt, was sollte Schwarz tun?",
+     "options": [
+      "Auf e4 schlagen",
+      "...d4 vorschieben",
+      "...f5 spielen",
+      "Zurückweichen"
+     ]
+    },
+    {
+     "q": "Wie heißt die Linie mit dem Zurückschlagen ...gxf6 im Video?",
+     "options": [
+      "Bronstein-Larsen",
+      "Tartakower",
+      "Panow",
+      "Vorstoß"
+     ]
+    },
+    {
+     "q": "Was ist eine große Stärke der Caro-Kann?",
+     "options": [
+      "Der Läufer auf dem weißen Feld kommt vor ...e6 heraus",
+      "Sie gewinnt erzwungen Material",
+      "Sie rochiert schnell lang",
+      "Sie vermeidet jede Theorie"
+     ]
+    },
+    {
+     "q": "Gegen ein frühes c4 (Panow): Welches Fianchetto empfiehlt das Video?",
+     "options": [
+      "...b6 und ...Bb7",
+      "...g6 und ...Bg7",
+      "Gar kein Fianchetto",
+      "...h6 und ...g5"
+     ]
+    },
+    {
+     "q": "Wann sollte Schwarz im Panow auf c4 schlagen?",
+     "options": [
+      "Wenn es den weißen Läufer zweimal ziehen lässt",
+      "Nie",
+      "Auf dem ersten Zug",
+      "Erst nach der Rochade"
+     ]
+    },
+    {
+     "q": "Was schlägt die Lektion gegen ein Gambit mit f3 nach Art von Blackmar-Diemer vor?",
+     "options": [
+      "Den Bauern durch Vorstoßen zurückgeben und weiter entwickeln",
+      "Jeden Bauern nehmen",
+      "Das Zentrum aufgeben",
+      "Sofort ...Qa5 spielen"
+     ]
+    },
+    {
+     "q": "In der Abtauschvariante: Wohin kann der weiße Läufer ziehen?",
+     "options": [
+      "f5 oder g4",
+      "Nur c8",
+      "Nur a6",
+      "Er muss zu Hause bleiben"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-french",
+   "questions": [
+    {
+     "q": "Was sind Schwarz' erste beiden Züge in der französischen Verteidigung?",
+     "options": [
+      "…e6 und …d5",
+      "…c6 und …d5",
+      "…e5 und …Nf6",
+      "…d6 und …e5"
+     ]
+    },
+    {
+     "q": "Was ist Schwarz' Schlüsselantwort auf die Vorstoßvariante (3.e5)?",
+     "options": [
+      "…c5, um das Zentrum zu untergraben",
+      "…f6 sofort",
+      "…Bd7",
+      "…a6"
+     ]
+    },
+    {
+     "q": "Auf welche Felder richtet sich Schwarz' Druck?",
+     "options": [
+      "d4",
+      "h2",
+      "a2",
+      "e1"
+     ]
+    },
+    {
+     "q": "Wohin soll Schwarz' Königsspringer in der Vorstoßvariante?",
+     "options": [
+      "f5 (über h6 oder e7)",
+      "a6",
+      "e4",
+      "g4"
+     ]
+    },
+    {
+     "q": "Was ist der „französische Läufer“?",
+     "options": [
+      "Der schwarze Läufer auf dem weißen Feld, blockiert durch den e6-Bauern",
+      "Der dunkle Läufer von Weiß",
+      "Ein Läufer auf b5",
+      "Ein fianchettierter Läufer"
+     ]
+    },
+    {
+     "q": "Welche schwarzen Figuren verstärken nach 3.e5 c5 den Druck auf d4?",
+     "options": [
+      "...Nc6 und ...Qb6",
+      "...Bb4 und ...Ba5",
+      "...Rh8-h6",
+      "...Kd7"
+     ]
+    },
+    {
+     "q": "Warum d4 in der französischen Vorstoßvariante nicht zu früh schlagen?",
+     "options": [
+      "Tricks wie Bd3 oder Bb5+ können Schwarz' Dame gewinnen",
+      "Es ist illegal",
+      "Es verliert durch Zeitüberschreitung",
+      "Es erzwingt Patt"
+     ]
+    },
+    {
+     "q": "Wenn Weiß auf c5 schlägt (dxc5), wie schlägt Schwarz zurück?",
+     "options": [
+      "Mit dem Läufer",
+      "Mit dem König",
+      "Mit einem Bauern auf b6",
+      "Schwarz kann nicht zurückschlagen"
+     ]
+    },
+    {
+     "q": "Welchen Preis zahlt Schwarz für die solide Struktur der Französischen?",
+     "options": [
+      "Einen blockierten Läufer auf dem weißen Feld",
+      "Einen für immer schwachen König",
+      "Einen fehlenden Springer",
+      "Keine Rochade"
+     ]
+    },
+    {
+     "q": "Welcher nützliche Entwicklungszug hilft vor dem Schlagen auf d4?",
+     "options": [
+      "...Bd7",
+      "...Ke7",
+      "...h5",
+      "...Ra7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-kid",
+   "questions": [
+    {
+     "q": "Welche Farben können den King's-Indian-Aufbau spielen, laut Video?",
+     "options": [
+      "Weiß und Schwarz",
+      "Nur Schwarz",
+      "Nur Weiß",
+      "Nur gegen 1.e4"
+     ]
+    },
+    {
+     "q": "Was ist das Fianchetto in diesem Aufbau?",
+     "options": [
+      "g3/…g6 mit dem Läufer auf g2/g7",
+      "Läufer nach b5",
+      "Dame nach a4",
+      "Turm auf die 3. Reihe"
+     ]
+    },
+    {
+     "q": "Warum im Zentrum nur einen der Bauern auf e und c vorschieben?",
+     "options": [
+      "Beide vorzuschieben blockiert die eigenen Figuren",
+      "Es ist illegal",
+      "Es verliert einen Bauern",
+      "Es verhindert die Rochade"
+     ]
+    },
+    {
+     "q": "Warum den Springer im Plan für den Königsflügelangriff zurückziehen?",
+     "options": [
+      "Um den f-Bauern zum Vorrücken freizumachen",
+      "Um ihn zu tauschen",
+      "Um die Dame zu verteidigen",
+      "Um ein Schach abzuwehren"
+     ]
+    },
+    {
+     "q": "Was solltest du als Schwarz gegen 1.e4 zuerst spielen?",
+     "options": [
+      "Den Bauern (…d6), nicht den Springer",
+      "…Nf6 sofort",
+      "…c5",
+      "…e5"
+     ]
+    },
+    {
+     "q": "Was bewirkt d3 (...d6) im King's-Indian-Aufbau?",
+     "options": [
+      "Es hält den e-Bauern des Gegners zurück",
+      "Es gewinnt einen Bauern",
+      "Es startet einen Angriff auf dem Damenflügel",
+      "Es bereitet die lange Rochade vor"
+     ]
+    },
+    {
+     "q": "Welcher Bauer rückt im Plan für den Königsflügelangriff vor, nachdem der Springer zurückgeht?",
+     "options": [
+      "Der f-Bauer",
+      "Der a-Bauer",
+      "Nur der h-Bauer",
+      "Der b-Bauer"
+     ]
+    },
+    {
+     "q": "Warum als Schwarz gegen 1.e4 erst ...d6 und dann ...Nf6?",
+     "options": [
+      "...Nf6 zuerst erlaubt stattdessen das Aljechin",
+      "...Nf6 ist illegal",
+      "...d6 gewinnt einen Bauern",
+      "Es vermeidet die Rochade"
+     ]
+    },
+    {
+     "q": "Wohin kann der andere weiße Läufer in diesem Aufbau?",
+     "options": [
+      "Nach g5 oder nach b2 über b3",
+      "Nach h7",
+      "Nirgendwohin, er bleibt zu Hause",
+      "Nach a8"
+     ]
+    },
+    {
+     "q": "Welcher andere Plan ist neben dem Königsflügelangriff vernünftig?",
+     "options": [
+      "Ausbau auf dem Damenflügel",
+      "Damen auf Zug 5 tauschen",
+      "Den König ins Zentrum laufen lassen",
+      "Den h-Bauern allein auf h6 schieben"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-slav",
+   "questions": [
+    {
+     "q": "Welche Bauernzüge kennzeichnen die Slawische Verteidigung?",
+     "options": [
+      "…d5 und …c6",
+      "…e6 und …d5",
+      "…g6 und …d6",
+      "…c5 und …d5"
+     ]
+    },
+    {
+     "q": "Was ist der Semi-Slawische Aufbau?",
+     "options": [
+      "Mit …e6 ein Bauerndreieck hinzufügen",
+      "Auf c4 schlagen und mit …b5 halten",
+      "Mit …g6 fianchettieren",
+      "Frühes …e5"
+     ]
+    },
+    {
+     "q": "Warum spielt Weiß in der Offenen Slawischen oft a4?",
+     "options": [
+      "Um zu verhindern, dass …b5 den c4-Bauern hält",
+      "Um den König anzugreifen",
+      "Um die Dame zu fangen",
+      "Um die Rochade vorzubereiten"
+     ]
+    },
+    {
+     "q": "Was ist der wichtigste Nachteil des soliden Semi-Slawischen Aufbaus?",
+     "options": [
+      "Ein guter weißer Spieler bricht im richtigen Moment mit e4 durch",
+      "Er verliert eine Figur",
+      "Er kann nicht rochieren",
+      "Er ist gegen 1.d4 illegal"
+     ]
+    },
+    {
+     "q": "Was wird der Aufbau mit …d5/…c6 gegen 1.e4?",
+     "options": [
+      "Die Caro-Kann",
+      "Die französische Verteidigung",
+      "Der Sizilianer",
+      "Die Pirc"
+     ]
+    },
+    {
+     "q": "Die Slawische ist die 1.d4-Version welcher Struktur?",
+     "options": [
+      "Der Caro-Kann",
+      "Der Sizilianer",
+      "Der französischen Verteidigung",
+      "Der King's Indian"
+     ]
+    },
+    {
+     "q": "Was ist die Tschebanenko-Slawische?",
+     "options": [
+      "…a6 und …b5",
+      "…g6",
+      "Das …e6-Dreieck",
+      "…dxc4 auf dem zweiten Zug"
+     ]
+    },
+    {
+     "q": "Was fügt die Schlechter-Slawische hinzu?",
+     "options": [
+      "…g6",
+      "…b6",
+      "…h5",
+      "…f5"
+     ]
+    },
+    {
+     "q": "Im Semi-Slawischen Plan: Wohin zieht Schwarz' Damenläufer?",
+     "options": [
+      "Nach b7, nach ...b6",
+      "Sofort nach f5",
+      "Nach g4",
+      "Er bleibt die ganze Partie auf c8"
+     ]
+    },
+    {
+     "q": "Wann sollte man mit dem e-Bauern auf d5 zurückschlagen?",
+     "options": [
+      "Wenn er den eigenen hellfeldigen Läufer öffnet",
+      "Nie",
+      "Nur im Endspiel",
+      "Nur nach …h6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-timetrouble",
+   "questions": [
+    {
+     "q": "Was solltest du bei erzwungenen Zügen, die einzig möglichen Züge sind, tun?",
+     "options": [
+      "Sofort spielen",
+      "So lange wie möglich nachdenken",
+      "Remis anbieten",
+      "Erst alle anderen Züge ansehen"
+     ]
+    },
+    {
+     "q": "Warum deine Zeit auf dem Partieformular notieren?",
+     "options": [
+      "Um später zu sehen, wo du am meisten Zeit verbraucht hast",
+      "Es ist zum Gewinnen nötig",
+      "Um deinen Gegner abzulenken",
+      "Um die Uhr anzuhalten"
+     ]
+    },
+    {
+     "q": "Wann solltest du deine nächsten Züge planen?",
+     "options": [
+      "Während dein Gegner überlegt",
+      "Nur in deiner eigenen Bedenkzeit",
+      "Nach der Partie",
+      "Nie"
+     ]
+    },
+    {
+     "q": "Was ist eine gute Gewohnheit vor Partiebeginn?",
+     "options": [
+      "Pünktlich sein, mit vorbereiteten ersten Zügen",
+      "Spät kommen, um Energie zu sparen",
+      "Sich entscheiden, bei jedem Zug schnell zu spielen",
+      "Die Eröffnung überspringen"
+     ]
+    },
+    {
+     "q": "Warum pünktlich am Brett sein, mit vorbereiteten ersten Zügen?",
+     "options": [
+      "Bedenkzeit ist mehr wert als zusätzliche Vorbereitung",
+      "Es ist die einzige Regel",
+      "Um den Gegner einzuschüchtern",
+      "Späte Spieler gewinnen öfter"
+     ]
+    },
+    {
+     "q": "Mehrere Züge sehen ungefähr gleich gut aus. Was solltest du tun?",
+     "options": [
+      "Einfach einen auswählen",
+      "Alle bis zum Ende durchrechnen",
+      "Remis anbieten",
+      "Auf eine Eingebung warten"
+     ]
+    },
+    {
+     "q": "Welche Art von Zug solltest du ziemlich schnell spielen?",
+     "options": [
+      "Offensichtliche, natürliche Züge, etwa das Entwickeln der letzten Figur",
+      "Scharfe Opfer",
+      "Den ersten Zug nach der Vorbereitung",
+      "Endspieldurchbrüche"
+     ]
+    },
+    {
+     "q": "Was solltest du während des Zugs deines Gegners tun?",
+     "options": [
+      "Seine Antwort erraten und deine vorbereiten",
+      "Ohne Nachdenken herumlaufen",
+      "Nur andere Partien ansehen",
+      "Zufällige Züge aufschreiben"
+     ]
+    },
+    {
+     "q": "Wenn du am Zug bist, was hilft am meisten?",
+     "options": [
+      "Konzentriert bei der Stellung bleiben",
+      "Auf dein Handy schauen",
+      "Mit deinem Gegner reden",
+      "Nur die Figuren zählen"
+     ]
+    },
+    {
+     "q": "Was zeigt dir die Erfassung deiner Zeit pro Zug?",
+     "options": [
+      "Welcher Bereich dich zu viel Zeit kostet, damit du es beheben kannst",
+      "Die Wertung deines Gegners",
+      "Den Eröffnungsnamen",
+      "Nichts Nützliches"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-speed",
+   "questions": [
+    {
+     "q": "Was ist die Gefahr, in der Eröffnung zu schnell zu spielen?",
+     "options": [
+      "Ein achtloser Zug führt zu Tunnelblick und einem späteren Patzer",
+      "Du verlierst auf Zeit",
+      "Du kannst nicht rochieren",
+      "In einer langen Partie nichts"
+     ]
+    },
+    {
+     "q": "Was ist die Gefahr, zu langsam zu spielen?",
+     "options": [
+      "Für die kritischen Momente bleibt keine Zeit",
+      "Zu viele gute Züge spielen",
+      "Auf Zeit gewinnen",
+      "Weniger Patzer"
+     ]
+    },
+    {
+     "q": "Was sagt das Video zum Zurückschlagen?",
+     "options": [
+      "Nicht automatisch zurückschlagen: auf etwas Besseres prüfen",
+      "Immer sofort zurückschlagen",
+      "Nie zurückschlagen",
+      "Nur mit der Dame zurückschlagen"
+     ]
+    },
+    {
+     "q": "Was ist eine Zeit-Richtgröße?",
+     "options": [
+      "Eine Grenze wie „nie mehr als eine Minute hinten“ bei einer 3-Minuten-Partie",
+      "Ein festes Eröffnungsrepertoire",
+      "Die Bedenkzeit selbst",
+      "Eine Uhr, die bei Remis stoppt"
+     ]
+    },
+    {
+     "q": "Du gewinnst auf Zeit und Material. Was solltest du vermeiden?",
+     "options": [
+      "In ein verlorenes Endspiel zu tauschen, nur um auf Zeit zu verlieren",
+      "Deine Bauern zu schützen",
+      "Drohungen zu behalten",
+      "Gute Züge zu spielen"
+     ]
+    },
+    {
+     "q": "Zu langsam zu spielen bedeutet oft…",
+     "options": [
+      "Du kennst die Pläne deiner Eröffnungen noch nicht",
+      "Du gibst zu viele Schachs",
+      "Deine Uhr ist kaputt",
+      "Du bist zu stark"
+     ]
+    },
+    {
+     "q": "Wie weit darf man bei einer 3-Minuten-Partie auf der Uhr höchstens zurückliegen?",
+     "options": [
+      "Etwa eine Minute",
+      "Zehn Sekunden",
+      "Zweieinhalb Minuten",
+      "Nie ein Problem"
+     ]
+    },
+    {
+     "q": "Wenig Zeit, aber großer Vorteil: Was solltest du tun?",
+     "options": [
+      "Schach geben, den König abschneiden und einfache Folgen vorziehen",
+      "Lange Berechnungen beginnen",
+      "Remis anbieten",
+      "Figuren opfern"
+     ]
+    },
+    {
+     "q": "Wie kannst du schnelle Instinkte trainieren?",
+     "options": [
+      "Bullet-Partien oder 30-Sekunden-Puzzles",
+      "Nur lange klassische Partien",
+      "Eröffnungsbücher lesen",
+      "Gar nicht"
+     ]
+    },
+    {
+     "q": "Wie oft pro Partie solltest du lange nachdenken?",
+     "options": [
+      "Nur wenige Male",
+      "Bei jedem Zug",
+      "Nie",
+      "Genau einmal pro Figur"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-blitz",
+   "questions": [
+    {
+     "q": "Warum solltest du im Blitz nicht schnell aufgeben?",
+     "options": [
+      "Zeit und Fehler können die Partie noch drehen",
+      "Es ist nach den Regeln verboten",
+      "Es senkt die Wertung deines Gegners",
+      "Aufgeben ist nie erlaubt"
+     ]
+    },
+    {
+     "q": "Was ist das Risiko bei Vorzügen?",
+     "options": [
+      "Sie können zu einem Fehler werden, wenn der Gegner etwas Unerwartetes spielt",
+      "Sie sind im Blitz illegal",
+      "Sie verbrauchen mehr Zeit",
+      "Sie funktionieren nur mit Bauern"
+     ]
+    },
+    {
+     "q": "Welche Eröffnungen passen am besten zum Blitz?",
+     "options": [
+      "Praktische Aufbauten, die du verstehst",
+      "Die längsten Hauptvarianten",
+      "Jede Partie neue, zufällige Eröffnungen",
+      "Nur Gambits"
+     ]
+    },
+    {
+     "q": "Wo solltest du deine Bedenkzeit einsetzen?",
+     "options": [
+      "In kritischen Stellungen",
+      "Bei jedem Zug gleich viel",
+      "Nur in der Eröffnung",
+      "Nie"
+     ]
+    },
+    {
+     "q": "Warum deinen Gegner das Matt finden lassen?",
+     "options": [
+      "Er findet es vielleicht nicht, wenn er wenig Zeit hat",
+      "Es sind die Regeln",
+      "Es verschwendet deine Zeit",
+      "Es erzwingt Remis"
+     ]
+    },
+    {
+     "q": "Warum wählt Nakamura Nebenvarianten wie 1.b3?",
+     "options": [
+      "Um Gegner aus ihrer Vorbereitung zu bringen",
+      "Weil die Hauptvarianten verlieren",
+      "Um schneller zu verlieren",
+      "Es sind die einzigen legalen Züge"
+     ]
+    },
+    {
+     "q": "Was bedeutet „ein Störenfried sein“ im Blitz?",
+     "options": [
+      "Die Stellung kompliziert halten und Drohungen aufstellen",
+      "Alles tauschen",
+      "Früh aufgeben",
+      "Nur defensive Züge spielen"
+     ]
+    },
+    {
+     "q": "Du hast Material vorn oder wenig Zeit. Was hilft?",
+     "options": [
+      "Figuren in eine einfache Stellung tauschen",
+      "Jede Figur behalten",
+      "Die Dame opfern",
+      "Mit Turmbauern schieben"
+     ]
+    },
+    {
+     "q": "Du merkst, dass du mit deiner Maus sprichst. Was solltest du tun?",
+     "options": [
+      "Anhalten und eine Pause machen",
+      "Zehn weitere Partien spielen",
+      "Auf Bullet umstellen",
+      "Jede Partie aufgeben"
+     ]
+    },
+    {
+     "q": "Wann ist ein Vorzug sicher?",
+     "options": [
+      "Nur wenn du sicher bist, dass die Antwort des Gegners ihn nicht bestrafen kann",
+      "Immer",
+      "Im Blitz nie",
+      "Nur in der Eröffnung"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-outside",
+   "questions": [
+    {
+     "q": "Was ist ein äußerer Freibauer?",
+     "options": [
+      "Ein Freibauer weit weg von den anderen Bauern, oft am Rand",
+      "Ein Bauer auf der 7. Reihe",
+      "Ein verdoppelter Bauer",
+      "Ein Bauer, der nicht ziehen kann"
+     ]
+    },
+    {
+     "q": "Warum ist er so stark?",
+     "options": [
+      "Er lockt den gegnerischen König weg, sodass dein König andere Bauern holen kann",
+      "Er wandelt sofort um",
+      "Er schützt deinen König",
+      "Er kann nicht geschlagen werden"
+     ]
+    },
+    {
+     "q": "Was muss vorhanden sein, damit der Plan funktioniert?",
+     "options": [
+      "Ziele (Bauern) auf der anderen Seite für deinen König",
+      "Türme auf dem Brett",
+      "Beide Damen",
+      "Ungleichfarbige Läufer"
+     ]
+    },
+    {
+     "q": "Wie hat Weiß im zweiten Beispiel einen äußeren Freibauern geschaffen?",
+     "options": [
+      "Mit einem Bauernopfer (f5)",
+      "Durch Umwandlung",
+      "Durch Turmtausch",
+      "Durch Rochade"
+     ]
+    },
+    {
+     "q": "Welche Warnung gibt das Video?",
+     "options": [
+      "Konkret berechnen: der falsche Königszug kann verlieren",
+      "Den äußeren Bauern nie ziehen",
+      "Immer in ein Damenendspiel tauschen",
+      "Bauernendspiele vermeiden"
+     ]
+    },
+    {
+     "q": "Muss ein äußerer Freibauer weit vorgerückt sein, um stark zu sein?",
+     "options": [
+      "Nein, er ist auch stark, wenn er nicht weit vorgerückt ist",
+      "Ja, er muss auf der 7. Reihe stehen",
+      "Nur wenn er geschützt ist",
+      "Nur auf der a-Linie"
+     ]
+    },
+    {
+     "q": "Während der gegnerische König dem äußeren Bauern nachjagt, was macht dein König?",
+     "options": [
+      "Er geht ins Zentrum und holt die anderen Bauern",
+      "Er bleibt zu Hause",
+      "Er läuft auf dieselbe Seite",
+      "Er versteckt sich in der Ecke"
+     ]
+    },
+    {
+     "q": "Warum kann der äußere Bauer gewinnen, selbst wenn der Gegner einen Zug voraus ist?",
+     "options": [
+      "Sein König steht am Ende zu weit weg",
+      "Bauern ziehen zweimal",
+      "Er wandelt immer mit Schach um",
+      "Er kann nicht geschlagen werden"
+     ]
+    },
+    {
+     "q": "Wie kannst du einen äußeren Freibauern schaffen?",
+     "options": [
+      "Mit einem Bauernopfer, konkret berechnet",
+      "Durch Rochade",
+      "Durch Damentausch",
+      "Durch Warten"
+     ]
+    },
+    {
+     "q": "Wo findet man einen äußeren Freibauern meist?",
+     "options": [
+      "Weit weg von den anderen Bauern, oft am Rand",
+      "In der Mitte neben anderen Bauern",
+      "Hinter seinem König",
+      "Auf seinem Ausgangsfeld"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-triangulation",
+   "questions": [
+    {
+     "q": "Wofür wird Triangulation verwendet?",
+     "options": [
+      "Ein Tempo verlieren, um den Zug an den Gegner abzugeben",
+      "Eine Figur gewinnen",
+      "Rochade",
+      "Schneller umwandeln"
+     ]
+    },
+    {
+     "q": "Warum konnte der König zu Beginn nicht einfach hineinlaufen?",
+     "options": [
+      "Der gegnerische König hat jeden Zug gespiegelt",
+      "Er stand im Schach",
+      "Ein Bauer blockierte ihn",
+      "Es war Patt"
+     ]
+    },
+    {
+     "q": "Wie viele Züge braucht das Dreieck, um wieder auf dasselbe Feld zu kommen?",
+     "options": [
+      "Drei (eine ungerade Zahl)",
+      "Zwei",
+      "Vier",
+      "Einen"
+     ]
+    },
+    {
+     "q": "Warum kann der verteidigende König das Dreieck nicht nachmachen?",
+     "options": [
+      "Die Bauern zwingen ihn zum Hin- und Herziehen (eine gerade Anzahl Züge)",
+      "Er ist matt",
+      "Er hat keine legalen Züge",
+      "Er kann nur diagonal ziehen"
+     ]
+    },
+    {
+     "q": "Mit welchem Konzept hängt Triangulation eng zusammen?",
+     "options": [
+      "Opposition / Zugzwang",
+      "Rochade",
+      "En passant",
+      "Fianchetto"
+     ]
+    },
+    {
+     "q": "Was verliert die Triangulation absichtlich?",
+     "options": [
+      "Ein Tempo",
+      "Einen Bauern",
+      "Die Opposition für immer",
+      "Eine Figur"
+     ]
+    },
+    {
+     "q": "Was muss der Gegner tun, sobald er in der kritischen Stellung am Zug ist?",
+     "options": [
+      "Weichen, damit dein König das Schlüsselfeld erreicht",
+      "Einen Bauern umwandeln",
+      "Rochieren",
+      "Nichts, es ist remis"
+     ]
+    },
+    {
+     "q": "Was schränkt den verteidigenden König meist so ein, dass er das Dreieck nicht nachmachen kann?",
+     "options": [
+      "Bauern",
+      "Die 50-Züge-Regel",
+      "Seine eigene Dame",
+      "Nur der Brettrand"
+     ]
+    },
+    {
+     "q": "In welchen Endspielen ist Triangulation nützlich?",
+     "options": [
+      "In Bauernendspielen, in denen du den Zug abgeben musst",
+      "Nur in Damenendspielen",
+      "Nur in der Eröffnung",
+      "Nur mit Springern"
+     ]
+    },
+    {
+     "q": "Welches Schlüsselfeld erreichte der König im Beispiel der Lektion?",
+     "options": [
+      "g6",
+      "a1",
+      "d4",
+      "h8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-breakthrough",
+   "questions": [
+    {
+     "q": "Was ist ein Bauerndurchbruch?",
+     "options": [
+      "Bauern opfern, um einen Freibauern zu schaffen, der umwandelt",
+      "En passant schlagen",
+      "Umwandlung in einen Springer",
+      "Den König vorziehen"
+     ]
+    },
+    {
+     "q": "Im Beispiel mit a-, b- und c-Bauern: Was ist Weiß' erster Zug?",
+     "options": [
+      "b6!",
+      "a6",
+      "c6",
+      "Kf2"
+     ]
+    },
+    {
+     "q": "Warum begünstigt das symmetrische Beispiel Weiß?",
+     "options": [
+      "Die weißen Bauern sind weiter vorgerückt",
+      "Weiß hat einen Bauern mehr",
+      "Der schwarze König steht im Schach",
+      "Schwarz ist am Zug"
+     ]
+    },
+    {
+     "q": "Was sagte das Video über Durchbruchszüge?",
+     "options": [
+      "Sie sind selten natürliche Züge; man muss über den Tellerrand denken",
+      "Sie sind immer offensichtlich",
+      "Sie funktionieren nur mit Türmen auf dem Brett",
+      "Sie sind im Blitz illegal"
+     ]
+    },
+    {
+     "q": "Im zweiten Beispiel: Welcher Zug brach durch?",
+     "options": [
+      "…b4!",
+      "…f5",
+      "…Kd6",
+      "…a5"
+     ]
+    },
+    {
+     "q": "Warum wirken Durchbruchszüge nicht natürlich?",
+     "options": [
+      "Sie stellen oft einen Bauern dorthin, wo er geschlagen werden kann",
+      "Sie sind immer Schachs",
+      "Sie ziehen Figuren zurück",
+      "Sie sind illegal"
+     ]
+    },
+    {
+     "q": "Was musst du vor einem Durchbruch zählen?",
+     "options": [
+      "Das Rennen: Wandelt dein neuer Freibauer zuerst um?",
+      "Deine Wertung",
+      "Die Anzahl der Figuren",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Warum „unmögliche“ Bauernzüge trainieren?",
+     "options": [
+      "Sie erweitern die Züge, die du in Betracht ziehst",
+      "Sie gewinnen immer",
+      "Sie sind im Endspiel vorgeschrieben",
+      "Sie sparen Zeit"
+     ]
+    },
+    {
+     "q": "Was ist nach b6! axb6 in dem Beispiel mit a-, b- und c-Bauern Weiß' nächster Zug?",
+     "options": [
+      "c6!",
+      "axb6",
+      "Kg2",
+      "b7"
+     ]
+    },
+    {
+     "q": "Weiß am Zug: Bauern auf a5, b5, c5 gegen a7, b7, c7, Könige weit entfernt. Welcher Zug gewinnt?",
+     "options": [
+      "b6",
+      "a6",
+      "Kh2",
+      "Kg2"
+     ]
+    }
+   ]
+  }
+ ]
+}

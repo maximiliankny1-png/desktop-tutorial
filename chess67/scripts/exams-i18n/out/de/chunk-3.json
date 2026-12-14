@@ -1,0 +1,1254 @@
+{
+ "chunk": 3,
+ "courses": [
+  {
+   "id": "i-mates",
+   "title": "Checkmate Patterns"
+  },
+  {
+   "id": "i-attack",
+   "title": "Attacking the King"
+  },
+  {
+   "id": "i-white",
+   "title": "Opening Repertoire for White"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "mate-all",
+   "questions": [
+    {
+     "q": "Was verursacht meist ein Grundreihenmatt?",
+     "options": [
+      "Der König ist hinter den eigenen, nicht gezogenen Bauern eingeschlossen",
+      "Zu viele entwickelte Figuren",
+      "Rochade auf der Damenseite",
+      "Eine Bauernumwandlung"
+     ]
+    },
+    {
+     "q": "Welche Figur setzt ein Erstickungsmatt matt?",
+     "options": [
+      "Läufer",
+      "Turm",
+      "Springer",
+      "Dame"
+     ]
+    },
+    {
+     "q": "Was ist das Narrenmatt?",
+     "options": [
+      "Matt mit zwei Läufern",
+      "Das schnellste Matt: nach f3 und g4 folgt ...Qh4#",
+      "Ein Grundreihenmatt mit einem Turm",
+      "Ein Matt im Endspiel"
+     ]
+    },
+    {
+     "q": "Welche zwei Figuren wirken beim Arabischen Matt und beim Anastasia-Matt zusammen?",
+     "options": [
+      "Zwei Läufer",
+      "Turm und Springer",
+      "Dame und König",
+      "Zwei Springer"
+     ]
+    },
+    {
+     "q": "Beim Blind-Swine-Matt: Wo stehen die beiden Türme?",
+     "options": [
+      "Auf der ersten Reihe",
+      "Auf der 7. Reihe",
+      "Auf der a-Linie",
+      "Decken ihren König"
+     ]
+    },
+    {
+     "q": "Was ist „Luft“?",
+     "options": [
+      "Ein Fluchtfeld für den König, durch einen Bauernzug geschaffen",
+      "Eine Art Rochade",
+      "Ein Damenopfer",
+      "Eine Springergabel"
+     ]
+    },
+    {
+     "q": "Welche Figuren setzen beim Matt nach Boden matt?",
+     "options": [
+      "Zwei Läufer auf sich kreuzenden Diagonalen",
+      "Zwei Springer",
+      "Zwei Türme",
+      "Dame und König"
+     ]
+    },
+    {
+     "q": "Was blockiert den König beim Epauletten-Matt?",
+     "options": [
+      "Die eigenen Figuren auf beiden Seiten",
+      "Gegnerische Bauern",
+      "Nur der Brettrand",
+      "Zwei gegnerische Türme"
+     ]
+    },
+    {
+     "q": "Wo steht der König beim Arabischen Matt?",
+     "options": [
+      "In der Ecke",
+      "Im Zentrum",
+      "Auf der 4. Reihe",
+      "Neben seiner Dame"
+     ]
+    },
+    {
+     "q": "Warum Matt-Muster lernen?",
+     "options": [
+      "Sie tauchen in echten Partien immer wieder auf",
+      "Sie sind nur für Rätsel gedacht",
+      "Die Regeln verlangen es",
+      "Sie ersetzen das Berechnen vollständig"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mate-four",
+   "questions": [
+    {
+     "q": "Welchen Rat gibt das Video Anfängern, um ein Grundreihenmatt zu vermeiden?",
+     "options": [
+      "Niemals rochieren",
+      "Im Mittelspiel ein Fenster öffnen (ein Fluchtfeld schaffen)",
+      "Die Dame auf der Grundreihe lassen",
+      "Alle Bauern schieben"
+     ]
+    },
+    {
+     "q": "Was tun die beiden Türme beim Blind-Swine-Matt?",
+     "options": [
+      "Sie decken den König",
+      "Sie greifen auf der 7. Reihe an",
+      "Sie kontrollieren die a-Linie",
+      "Sie blockieren Bauern"
+     ]
+    },
+    {
+     "q": "Was sagt das Video darüber, beide Türme auf die 7. Reihe zu bringen?",
+     "options": [
+      "Es ist meist ein Fehler",
+      "Es gewinnt meist die Partie",
+      "Es ist nur in der Eröffnung gut",
+      "Es ist illegal"
+     ]
+    },
+    {
+     "q": "Was schützt den Turm beim einfachen Hakenmatt?",
+     "options": [
+      "Ein Läufer",
+      "Ein Springer (der selbst von einem Bauern gedeckt ist)",
+      "Der König",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Was kommt bei den Erstickungsmatt-Beispielen meist vor dem Springermatt?",
+     "options": [
+      "Ein Damenopfer",
+      "Rochade",
+      "Eine Bauernumwandlung",
+      "Ein Läuferrückzug"
+     ]
+    },
+    {
+     "q": "Was machte die Grundreihe im Capablanca-Beispiel schwach?",
+     "options": [
+      "Überlastete Verteidiger, die durch ein Damenopfer abgelenkt wurden",
+      "Eine offene h-Linie",
+      "Eine fehlende Dame",
+      "Verdoppelte Bauern"
+     ]
+    },
+    {
+     "q": "Was schützt beim Hakenmatt den Springer?",
+     "options": [
+      "Ein Bauer oder eine andere Figur",
+      "Der König",
+      "Nichts",
+      "Der Turm des Gegners"
+     ]
+    },
+    {
+     "q": "Welche Figur gibt das letzte Matt beim Erstickungsmatt?",
+     "options": [
+      "Ein Springer",
+      "Ein Turm",
+      "Ein Läufer",
+      "Ein Bauer"
+     ]
+    },
+    {
+     "q": "Warum opferte Weiß im Beispiel mit Rxf7 und danach Ke5 eine Figur?",
+     "options": [
+      "Schwarz konnte die verdoppelten Türme nicht daran hindern, auf die 7. Reihe zurückzukehren",
+      "Um Remis zu erzwingen",
+      "Um zu rochieren",
+      "Um einen Bauern umzuwandeln"
+     ]
+    },
+    {
+     "q": "Was erzwingt ein Damenopfer oft vor einem Erstickungsmatt?",
+     "options": [
+      "Einen Turm auf das Feld, das den König blockiert",
+      "Den König ins Zentrum",
+      "Eine Bauernumwandlung",
+      "Einen Springertausch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mate-smothered",
+   "questions": [
+    {
+     "q": "Was blockiert die Fluchtfelder des Königs beim Erstickungsmatt?",
+     "options": [
+      "Die gegnerischen Bauern",
+      "Die eigenen Figuren des Königs",
+      "Nur der Brettrand",
+      "Die gegnerische Dame"
+     ]
+    },
+    {
+     "q": "Im ersten Beispiel (König h8, Turm g8, Bauern g7 und h7): Welcher Zug setzt matt?",
+     "options": [
+      "Qh7",
+      "Nf7",
+      "Rg8",
+      "Bh6"
+     ]
+    },
+    {
+     "q": "Warum kann der Verteidiger ein Springerschach nicht abblocken?",
+     "options": [
+      "Springer springen, also gibt es keine Linie zum Blockieren",
+      "Weil es eine Fesselung ist",
+      "Die Regeln verbieten es",
+      "Abblocken ist immer illegal"
+     ]
+    },
+    {
+     "q": "Laut Video: Kann Erstickungsmatt in der Eröffnung vorkommen?",
+     "options": [
+      "Nein, nur im Endspiel",
+      "Ja, z. B. nach dem selbstblockierenden ...Ne7 ist Nd6 Matt",
+      "Nur mit zwei Springern",
+      "Nur nach einer Rochade"
+     ]
+    },
+    {
+     "q": "Welche Figur gab im Eröffnungsbeispiel das Matt?",
+     "options": [
+      "Ein Springer auf d6",
+      "Eine Dame auf f7",
+      "Ein Läufer auf b5",
+      "Ein Turm auf e8"
+     ]
+    },
+    {
+     "q": "Welche Figuren umgeben den König beim Erstickungsmatt?",
+     "options": [
+      "Die eigenen Figuren",
+      "Die gegnerischen Bauern",
+      "Zwei gegnerische Damen",
+      "Niemand; der König steht allein"
+     ]
+    },
+    {
+     "q": "Wie kann der Verteidiger ein Erstickungsmatt nach dem Springerschach verhindern?",
+     "options": [
+      "Nur indem er den Springer schlägt",
+      "Durch Abblocken des Schachs",
+      "Durch Rochade",
+      "Er kann nicht im Schach stehen"
+     ]
+    },
+    {
+     "q": "Wenn der gegnerische König von seinen eigenen Figuren umgeben ist, was solltest du prüfen?",
+     "options": [
+      "Welche Felder deine Springer erreichen können",
+      "Ob du rochieren kannst",
+      "Deine Bauernstruktur",
+      "Die 50-Züge-Regel"
+     ]
+    },
+    {
+     "q": "In der Sizilianisch-Beispielpartie: Welcher schwarze Zug hat den eigenen König eingeschlossen?",
+     "options": [
+      "...Ne7",
+      "...e5",
+      "...a6",
+      "...Qa5"
+     ]
+    },
+    {
+     "q": "Warum passt ein Springer am besten zu diesem Matt?",
+     "options": [
+      "Er springt, daher kann er nicht blockiert werden",
+      "Er ist die stärkste Figur",
+      "Er zieht entlang der Reihen",
+      "Er kann nicht geschlagen werden"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-anastasia",
+   "questions": [
+    {
+     "q": "Welche zwei Figuren bilden das Anastasia-Matt?",
+     "options": [
+      "Springer und Turm (oder Dame)",
+      "Zwei Läufer",
+      "Dame und König",
+      "Zwei Springer"
+     ]
+    },
+    {
+     "q": "Was ist die Aufgabe des Springers in diesem Muster?",
+     "options": [
+      "Die Fluchtfelder des Königs decken",
+      "Das letzte Schach geben",
+      "Den eigenen König verteidigen",
+      "Die h-Linie blockieren"
+     ]
+    },
+    {
+     "q": "Warum opfert man in der typischen Folge die Dame auf h7?",
+     "options": [
+      "Um die h-Linie für den Turm zu öffnen",
+      "Um den Turm zurückzugewinnen",
+      "Um Patt zu vermeiden",
+      "Um einen Bauern umzuwandeln"
+     ]
+    },
+    {
+     "q": "Aus welcher Eröffnung stammt die erste Partie im Video?",
+     "options": [
+      "Der Offenen Spanischen Partie (Open Ruy Lopez)",
+      "Dem Sizilianer Najdorf",
+      "Dem London-System",
+      "Der französischen Verteidigung"
+     ]
+    },
+    {
+     "q": "Welcher Fehler führt oft zu diesem Matt?",
+     "options": [
+      "Figuren von der Grundreihe holen, während der König schwach ist",
+      "Lange Rochade",
+      "Frühzeitiger Damentausch",
+      "Den a-Bauern schieben"
+     ]
+    },
+    {
+     "q": "Wo steht der König beim Anastasia-Matt?",
+     "options": [
+      "Am Rand, aus seiner rochierten Stellung vertrieben",
+      "Im Zentrum",
+      "In der gegenüberliegenden Ecke, neben seiner Dame",
+      "Auf seinem Ausgangsfeld"
+     ]
+    },
+    {
+     "q": "Welche Felder deckt ein Springer auf e7 für einen König auf h8?",
+     "options": [
+      "g6 und g8",
+      "h7 und h6",
+      "f7 und f8",
+      "e8 und d8"
+     ]
+    },
+    {
+     "q": "Was blockiert im typischen Muster das letzte Fluchtfeld des Königs?",
+     "options": [
+      "Der eigene g-Bauer",
+      "Ein weißer Bauer",
+      "Die Dame",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Welche schwere Figur setzt entlang der Randlinie matt?",
+     "options": [
+      "Ein Turm (oder eine Dame)",
+      "Ein Läufer",
+      "Ein Springer",
+      "Ein Bauer"
+     ]
+    },
+    {
+     "q": "Was ist das „Gerüst“ des Anastasia-Matts?",
+     "options": [
+      "Randkönig, Springer deckt die Fluchtfelder, schwere Figur auf der offenen Randlinie",
+      "Zwei Läufer und ein König",
+      "Dame und König gegen König",
+      "Bauer auf der 7. Reihe"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-legal",
+   "questions": [
+    {
+     "q": "Welche Figur bietet Weiß bei Legal's Falle an?",
+     "options": [
+      "Die Dame",
+      "Einen Turm",
+      "Den Läufer auf c4",
+      "Einen Bauern auf h3"
+     ]
+    },
+    {
+     "q": "Wenn Schwarz die Dame schlägt, wie beendet Weiß die Partie?",
+     "options": [
+      "Bxf7+ Ke7 Nd5#",
+      "Qh5#",
+      "Rxe5+",
+      "O-O"
+     ]
+    },
+    {
+     "q": "Warum empfiehlt das Video h3 vor Nxe5?",
+     "options": [
+      "Damit der Läufer nach …Nxe5 nicht mehr vom Springer gedeckt ist",
+      "Um Luft zu schaffen",
+      "Um …Qg5 zu verhindern",
+      "Es ist nur ein Wartezug"
+     ]
+    },
+    {
+     "q": "Welcher schwarze Aufbau führt in die Falle aus dem Video?",
+     "options": [
+      "Ein Philidor-artiges …d6",
+      "Der Sizilianer",
+      "Die französische Verteidigung",
+      "Die Caro-Kann-Verteidigung"
+     ]
+    },
+    {
+     "q": "Wie kann Schwarz der Falle entgehen?",
+     "options": [
+      "Auf f3 schlagen, statt die Fesselung zu behalten",
+      "Lange rochieren",
+      "...f5 ziehen",
+      "...Qe7 spielen"
+     ]
+    },
+    {
+     "q": "Wohin muss der schwarze König in Legal's Falle nach 6.Nxe5 Bxd1 7.Bxf7+?",
+     "options": [
+      "e7",
+      "d7",
+      "f8",
+      "e8"
+     ]
+    },
+    {
+     "q": "Welche weißen Figuren setzen Legal's Matt matt?",
+     "options": [
+      "Zwei Springer und ein Läufer",
+      "Dame und Turm",
+      "Zwei Läufer",
+      "Turm und Springer"
+     ]
+    },
+    {
+     "q": "Wenn Schwarz die Dame nicht schlägt, sondern ...Nxe5 (Läufer auf h5) spielt, was macht Weiß?",
+     "options": [
+      "Den Läufer schlagen, Qxh5, und bleibt einen Bauern vorne",
+      "Aufgeben",
+      "Rochieren",
+      "Nd5# spielen"
+     ]
+    },
+    {
+     "q": "Mit welchem Zug fesselt Schwarz in der Fallenlinie den Springer?",
+     "options": [
+      "...Bg4",
+      "...Bc5",
+      "...Nf6",
+      "...Be7"
+     ]
+    },
+    {
+     "q": "Was erzwingt h3 vor Nxe5?",
+     "options": [
+      "Der Läufer muss sich entscheiden: schlagen, nach h5 zurückziehen oder anders zurückziehen",
+      "Rochade",
+      "Ein Damentausch",
+      "Nichts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-oppcastle",
+   "questions": [
+    {
+     "q": "Warum sind Bauernstürme bei gegensätzlicher Rochade sicherer?",
+     "options": [
+      "Bauernzüge schwächen den eigenen König nicht",
+      "Bauern können nicht geschlagen werden",
+      "Es erzwingt einen Damentausch",
+      "Die Könige sind ohnehin sicher"
+     ]
+    },
+    {
+     "q": "Was ist bei Rennen nach gegensätzlicher Rochade am wichtigsten?",
+     "options": [
+      "Tempo: als Erster Kontakt herstellen",
+      "Material",
+      "Jeden Bauern behalten",
+      "Damen tauschen"
+     ]
+    },
+    {
+     "q": "Was war die Schlüsselidee von g6 in der Partie?",
+     "options": [
+      "Sofort Kontakt herstellen, statt langsam vorzubereiten",
+      "Den König verteidigen",
+      "Türme tauschen",
+      "Die schwarze Dame stoppen"
+     ]
+    },
+    {
+     "q": "Wie enden solche Angriffe oft?",
+     "options": [
+      "Mit einem Opfer, das die letzten Verteidiger des Königs entfernt",
+      "Mit einem langsamen Endspiel",
+      "Mit einem Remisangebot",
+      "Mit erneuter Rochade"
+     ]
+    },
+    {
+     "q": "Was entscheidet die meisten Rennen nach gegensätzlicher Rochade?",
+     "options": [
+      "Wer zuerst Kontakt herstellt",
+      "Wer mehr Bauern hat",
+      "Wer zuerst rochiert hat",
+      "Wer das Läuferpaar hat"
+     ]
+    },
+    {
+     "q": "Warum kann hier ein verlorenes Tempo die Partie kosten?",
+     "options": [
+      "Das Rennen ist so knapp, dass jeder Zug zählt",
+      "Tempo bedeutet eine Figur",
+      "Es bricht die 50-Züge-Regel",
+      "Es erzwingt Remis"
+     ]
+    },
+    {
+     "q": "Wie kann der Verteidiger die Linien geschlossen halten?",
+     "options": [
+      "Indem er den angreifenden Bauern nicht schlägt",
+      "Indem er alles schlägt",
+      "Indem er erneut rochiert",
+      "Indem er die Damen tauscht"
+     ]
+    },
+    {
+     "q": "Was solltest du stattdessen tun, statt langsamer Vorbereitung wie h5 und Rg1?",
+     "options": [
+      "Sofort Kontakt herstellen, auch mit einem Bauernangebot",
+      "Erneut rochieren",
+      "Die Damen tauschen",
+      "Auf den Gegner warten"
+     ]
+    },
+    {
+     "q": "Wenn du nach dem Matt suchst, welche Züge kommen zuerst?",
+     "options": [
+      "Schachs",
+      "Ruhige Königszüge",
+      "Bauernzüge auf dem anderen Flügel",
+      "Rückzüge"
+     ]
+    },
+    {
+     "q": "Welche Figuren sollten sich dem Bauernsturm anschließen?",
+     "options": [
+      "Jede Figur, besonders die Türme auf den offenen Linien",
+      "Nur der König",
+      "Nur Bauern",
+      "Nur die Dame"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-h6attack",
+   "questions": [
+    {
+     "q": "Warum ist ein Bauer auf h6 ein Ziel?",
+     "options": [
+      "Er ist eine Schwäche, die zu Opfern und Bauernkontakt einlädt",
+      "Er schützt den König vollständig",
+      "Er kann bald umwandeln",
+      "Er blockiert die gegnerische Dame"
+     ]
+    },
+    {
+     "q": "Wie nutzt Weiß den g-Bauern gegen die h6-Struktur?",
+     "options": [
+      "g4 ziehen, um Kontakt herzustellen oder die g-Linie zu öffnen",
+      "Auf g2 lassen",
+      "Gegen einen Springer tauschen",
+      "Nur auf g3 ziehen"
+     ]
+    },
+    {
+     "q": "Wann funktioniert Bxh6 in der Partie?",
+     "options": [
+      "Wenn g7 durch einen Turm auf der g-Linie gefesselt ist",
+      "Immer, sofort",
+      "Nur im Endspiel",
+      "Wenn die schwarze Dame auf h6 steht"
+     ]
+    },
+    {
+     "q": "Was solltest du finden, bevor du den Angriff berechnest?",
+     "options": [
+      "Deine besten Kandidatenzüge, zuerst die erzwingenden",
+      "Ein Remisangebot",
+      "Die längste Variante",
+      "Die Wertung deines Gegners"
+     ]
+    },
+    {
+     "q": "Wie nennt man den Bauern auf h6 in der Angriffssprache?",
+     "options": [
+      "Ein Haken für deine Bauern",
+      "Ein Freibauer",
+      "Ein zurückgebliebener Bauer",
+      "Ein isolierter Bauer"
+     ]
+    },
+    {
+     "q": "Warum kann Weiß g4 als Opfer anbieten?",
+     "options": [
+      "Wenn Schwarz schlägt, öffnet sich die g-Linie für Weiß' Türme",
+      "Es gewinnt die Dame",
+      "Es erzwingt Matt in einem Zug",
+      "Es verhindert die Rochade"
+     ]
+    },
+    {
+     "q": "Schwarz hat ...h6 gespielt. Wann sollte Schwarz rochieren?",
+     "options": [
+      "Nachdem der Gegner sich festgelegt hat, damit er nicht einfach auf der anderen Seite rochiert und stürmt",
+      "Sofort",
+      "Nie",
+      "Nur lang"
+     ]
+    },
+    {
+     "q": "Ein Turm auf der g-Linie fesselt g7. Welcher Läuferschlag funktioniert dann?",
+     "options": [
+      "Bxh6",
+      "Bxa7",
+      "Bxf7",
+      "Bxd5"
+     ]
+    },
+    {
+     "q": "Was solltest du nach geöffneten Linien vermeiden?",
+     "options": [
+      "In einen langsamen Plan abzurutschen",
+      "Die offenen Linien zu nutzen",
+      "Türme ins Spiel zu bringen",
+      "Schachs zu geben"
+     ]
+    },
+    {
+     "q": "Was solltest du finden, bevor du einen Angriff berechnest?",
+     "options": [
+      "Deine drei besten Kandidatenzüge",
+      "Den Eröffnungsnamen",
+      "Die Wertung deines Gegners",
+      "Die Anzahl der Bauern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-matepatterns",
+   "questions": [
+    {
+     "q": "Welches Feld ist das Ziel beim häufigsten Matt gegen einen rochierten König?",
+     "options": [
+      "h7 (h2 für Weiß)",
+      "a7",
+      "e8",
+      "d4"
+     ]
+    },
+    {
+     "q": "Was ist ein Erstickungsmatt?",
+     "options": [
+      "Ein Springer setzt einen König matt, der von eigenen Figuren umgeben ist",
+      "Eine Dame setzt auf der Grundreihe matt",
+      "Zwei Türme setzen auf dem Rand matt",
+      "Ein Bauer setzt den König matt"
+     ]
+    },
+    {
+     "q": "Was lässt das Schwalbenschwanz-Matt funktionieren?",
+     "options": [
+      "Eine gedeckte Dame neben dem König nimmt die Diagonal-Fluchtfelder",
+      "Ein Springerschach aus der Ecke",
+      "Ein Bauer auf der 7. Reihe",
+      "Zwei Läufer nebeneinander"
+     ]
+    },
+    {
+     "q": "Was ist das Griechische Geschenk?",
+     "options": [
+      "Bxh7+, danach Ng5 und die Dame",
+      "Ein Turmopfer auf g7",
+      "Eine Springergabel auf f7",
+      "Ein Bauernsturm auf dem Damenflügel"
+     ]
+    },
+    {
+     "q": "Welche Batterie setzt oft auf h7 matt?",
+     "options": [
+      "Dame und Läufer",
+      "Zwei Springer",
+      "Turm und König",
+      "Zwei Bauern"
+     ]
+    },
+    {
+     "q": "Was bereitet das Griechische Geschenk Bxh7+ meist vor?",
+     "options": [
+      "Ng5 und einen Damenangriff auf den König",
+      "Einen Damentausch",
+      "Rochade",
+      "Eine Bauernumwandlung"
+     ]
+    },
+    {
+     "q": "Welcher Verteidiger deckt oft h7 und muss entfernt werden?",
+     "options": [
+      "Der Springer auf f6",
+      "Der Turm auf a8",
+      "Der Läufer auf c8",
+      "Der Bauer auf a7"
+     ]
+    },
+    {
+     "q": "Wenn der Läufer auf dunklen Feldern fehlt, welche Matt-Idee wird stärker?",
+     "options": [
+      "Eine Klammer von Dame und Läufer auf den dunklen Feldern nahe g7",
+      "Erstickungsmatt in der Ecke",
+      "Das Leitermatt",
+      "Nur das Grundreihenmatt"
+     ]
+    },
+    {
+     "q": "Bei einer Klammer aus Springer und Läufer: Welche Figur setzt matt?",
+     "options": [
+      "Der Springer, während der Läufer Felder wegnimmt",
+      "Der Läufer allein",
+      "Der König",
+      "Ein Bauer"
+     ]
+    },
+    {
+     "q": "Was macht der Läufer beim „Bumerang“ nach dem Schlagen?",
+     "options": [
+      "Er kommt zurück, um die Fluchtfelder des Königs abzuschneiden",
+      "Er bleibt auf h7",
+      "Er wird gegen einen Turm getauscht",
+      "Er wandelt um"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-italian",
+   "questions": [
+    {
+     "q": "Auf welchen Bauern zielt Bc4 in der Italienischen Partie?",
+     "options": [
+      "Den f7-Bauern",
+      "Den a7-Bauern",
+      "Die schwarze Dame",
+      "Den Turm auf h8"
+     ]
+    },
+    {
+     "q": "Welchen Zug empfiehlt das Video gegen das Giuoco Piano (3…Bc5)?",
+     "options": [
+      "4.c3, um d4 vorzubereiten",
+      "4.a4",
+      "4.Ng5",
+      "4.Qe2"
+     ]
+    },
+    {
+     "q": "Wie reagiert Weiß in der Hauptvariante nach …Bb4+?",
+     "options": [
+      "Bd2 und bietet einen Tausch an",
+      "Kf1",
+      "Nc3 und verliert einen Bauern",
+      "Qd2"
+     ]
+    },
+    {
+     "q": "Was sollte Weiß gegen 2…d6 (Philidor) spielen?",
+     "options": [
+      "3.d4, um Raum zu gewinnen",
+      "3.Bb5",
+      "3.h3",
+      "3.a3"
+     ]
+    },
+    {
+     "q": "Welche Taktik funktioniert, wenn Schwarz gierig auf e4 schlägt?",
+     "options": [
+      "Bxf7+, gefolgt von Qb3+ mit Gabel",
+      "Ein Grundreihenmatt",
+      "Ein Erstickungsmatt",
+      "En passant"
+     ]
+    },
+    {
+     "q": "Was ist die Hauptidee von c3 in der Italienischen Partie?",
+     "options": [
+      "d4 vorbereiten und ein großes Zentrum bauen",
+      "...Nb4 für immer verhindern",
+      "Den Turm befreien",
+      "Die lange Rochade vorbereiten"
+     ]
+    },
+    {
+     "q": "Was schlägt das Video für Weiß gegen 2...Nf6 (Petrow) vor?",
+     "options": [
+      "3.d4, und greift das Zentrum an",
+      "3.Nxe5 und Qe2",
+      "3.Bb5",
+      "3.h3"
+     ]
+    },
+    {
+     "q": "Was behält Weiß nach 6.cxd4 Bb4+ 7.Bd2?",
+     "options": [
+      "Zwei starke Zentrumsbauern",
+      "Eine Extrafigur",
+      "Nur das Recht zur langen Rochade",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Unter welchem Namen ist die Italienische Partie mit 3...Bc5 außerdem bekannt?",
+     "options": [
+      "Giuoco Piano",
+      "Zwei-Springer-Verteidigung",
+      "Ruy Lopez",
+      "Schottische Partie"
+     ]
+    },
+    {
+     "q": "Welche drei Pläne fassen die Italienische Partie für Weiß zusammen?",
+     "options": [
+      "Rochieren, c3 + d4 für das Zentrum, Druck auf f7",
+      "Damenausflug, h4, g4",
+      "Beide Läufer fianchettieren",
+      "Den a- und b-Bauern schieben"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-ruy",
+   "questions": [
+    {
+     "q": "Was greift 3.Bb5 in der Spanischen Partie (Ruy Lopez) an?",
+     "options": [
+      "Den Springer, der e5 deckt",
+      "Die schwarze Dame",
+      "Den f7-Bauern direkt",
+      "Den schwarzen König"
+     ]
+    },
+    {
+     "q": "Was empfiehlt das Video zuerst, nachdem …Bg4 den Springer fesselt?",
+     "options": [
+      "h3 und fragt den Läufer",
+      "Qd2",
+      "Nc3",
+      "Den Bauern aufgeben"
+     ]
+    },
+    {
+     "q": "Was ist die Falle, wenn der Läufer nach h5 zurückgeht?",
+     "options": [
+      "Nxe5! und bietet die Dame an",
+      "Qxh5",
+      "g4",
+      "Sofort Bxf7+"
+     ]
+    },
+    {
+     "q": "Was ist Weiß' klassischer Plan gegen …Nf6?",
+     "options": [
+      "c3 und d4",
+      "a4 und b4",
+      "f4 und g4",
+      "Qh5"
+     ]
+    },
+    {
+     "q": "Was bestraft im Video das zu frühe Schlagen auf e4 durch Schwarz?",
+     "options": [
+      "Bd5, das Figuren entlang der Diagonalen angreift",
+      "Rf1",
+      "Ng1",
+      "a3"
+     ]
+    },
+    {
+     "q": "Wohin zieht der Läufer in der Spanischen Partie nach 3...a6 meist?",
+     "options": [
+      "Auf a4 und behält ihn",
+      "Schlägt sofort auf c6, immer",
+      "Zurück auf f1",
+      "Nach e2"
+     ]
+    },
+    {
+     "q": "Warum ist der Zug Bb5 in der Spanischen Partie stark?",
+     "options": [
+      "Er übt Druck auf den Springer aus, der e5 deckt",
+      "Er gewinnt sofort einen Bauern",
+      "Er gibt Schach",
+      "Er bereitet die lange Rochade vor"
+     ]
+    },
+    {
+     "q": "Wie steht Weiß nach h3 und ...Bxf3 Qxf3?",
+     "options": [
+      "Gut: die Dame ist aktiv",
+      "Verloren",
+      "Eine Figur im Rückstand",
+      "Zum Damentausch gezwungen"
+     ]
+    },
+    {
+     "q": "Welche berühmten Spieler haben die Spanische Partie gespielt?",
+     "options": [
+      "Jeder Weltmeister",
+      "Nur Anfänger",
+      "Seit 1900 niemand",
+      "Nur Engines"
+     ]
+    },
+    {
+     "q": "In der Fallenlinie ...Bxd1 Bxf7+ Ke7 Nxc6+!: Was macht Nxc6+?",
+     "options": [
+      "Gabelt König und Dame",
+      "Setzt matt",
+      "Verliert eine Figur",
+      "Rochiert"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-scotch",
+   "questions": [
+    {
+     "q": "Welcher Zug beginnt die Schottische Partie nach 1.e4 e5 2.Nf3 Nc6?",
+     "options": [
+      "3.d4",
+      "3.Bb5",
+      "3.Bc4",
+      "3.Nc3"
+     ]
+    },
+    {
+     "q": "Was ist laut Video der häufigste Anfängerfehler?",
+     "options": [
+      "4…Nxd4, sodass die Dame zentral zurückschlägt",
+      "4…Bc5",
+      "4…Nf6",
+      "4…Qh4"
+     ]
+    },
+    {
+     "q": "Was spielt Weiß nach 5.Qxd4 Nf6?",
+     "options": [
+      "e5, und treibt den Springer weg",
+      "Qa4",
+      "Bg5",
+      "Nc3"
+     ]
+    },
+    {
+     "q": "Was zeigte die Datenbankstatistik?",
+     "options": [
+      "Meister spielen …Nxd4 fast nie; es ist etwa bei 1500 beliebt",
+      "Jeder spielt …Nxd4",
+      "Weiß verliert immer",
+      "Die Schottische ist unspielbar"
+     ]
+    },
+    {
+     "q": "Welche Antworten sind für Schwarz stärker?",
+     "options": [
+      "…Bc5 oder …Nf6",
+      "…Nxd4",
+      "…f6",
+      "…Ke7"
+     ]
+    },
+    {
+     "q": "Warum ist Schwarz' Stellung nach 4...Nxd4 5.Qxd4 unangenehm?",
+     "options": [
+      "Die weiße Dame beherrscht das Zentrum und Schwarz' Entwicklung hinkt hinterher",
+      "Schwarz ist eine Figur im Rückstand",
+      "Schwarz kann nie rochieren",
+      "Weiß steht im Schach"
+     ]
+    },
+    {
+     "q": "Hilft es Schwarz, nach 5.Qxd4 die Dame mit ...c5 zu jagen?",
+     "options": [
+      "Nicht wirklich, es führt zu nichts",
+      "Ja, es gewinnt die Dame",
+      "Ja, es erzwingt Matt",
+      "Es ist illegal"
+     ]
+    },
+    {
+     "q": "Was ist Weiß' Idee mit 3.d4 in der Schottischen Partie?",
+     "options": [
+      "Das Zentrum sofort öffnen",
+      "Das Zentrum schließen",
+      "Ein Fianchetto vorbereiten",
+      "Die lange Rochade vorbereiten"
+     ]
+    },
+    {
+     "q": "Wie stark waren die Spieler im Durchschnitt, die 4...Nxd4 gewählt haben?",
+     "options": [
+      "Etwa 1500",
+      "Etwa 2700",
+      "Etwa 2200",
+      "Unter 500"
+     ]
+    },
+    {
+     "q": "Was ist nach 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nxd4 5.Qxd4 Nf6 Weiß' bester Zug?",
+     "options": [
+      "e5",
+      "Bg5",
+      "Nc3",
+      "Qa4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-london",
+   "questions": [
+    {
+     "q": "Welcher Läuferzug kennzeichnet das London-System?",
+     "options": [
+      "Frühes Bf4",
+      "Bg5",
+      "Bb5+",
+      "Fianchetto auf g2"
+     ]
+    },
+    {
+     "q": "Wenn Schwarz mit ...Bd6 Läufer tauschen will, was empfiehlt das Video?",
+     "options": [
+      "Den Läufer auf g3 zurückziehen",
+      "Auf d6 schlagen",
+      "Ignorieren und rochieren",
+      "Bb5 spielen"
+     ]
+    },
+    {
+     "q": "Welches Feld wird das „Millionen-Dollar-Feld“ genannt?",
+     "options": [
+      "e5",
+      "d5",
+      "c4",
+      "h7"
+     ]
+    },
+    {
+     "q": "Warum c3 vor Nd2 spielen?",
+     "options": [
+      "Damit Schwarz' Springer das Feld b4 nicht nutzen kann",
+      "Um die Dame zu fangen",
+      "Um die lange Rochade vorzubereiten",
+      "Es spielt keine Rolle"
+     ]
+    },
+    {
+     "q": "Was ist die knifflige Antwort auf ein frühes …Qb6, das b2 angreift?",
+     "options": [
+      "Nc3, denn b2 zu schlagen ist zu gefährlich",
+      "Qc1",
+      "b3",
+      "Den Bauern aufgeben"
+     ]
+    },
+    {
+     "q": "Welche ersten Züge kennzeichnen das London-System?",
+     "options": [
+      "1.d4 und Bf4",
+      "1.e4 und Bc4",
+      "1.c4 und g3",
+      "1.Nf3 und b3"
+     ]
+    },
+    {
+     "q": "Warum ist das London-System leicht zu lernen?",
+     "options": [
+      "Man verwendet denselben soliden Aufbau gegen fast alles",
+      "Es gewinnt erzwungen",
+      "Schwarz kann dagegen nicht spielen",
+      "Es braucht keine Entwicklung"
+     ]
+    },
+    {
+     "q": "Was erhält Weiß nach ...Bxg3 hxg3?",
+     "options": [
+      "Eine offene h-Linie für den Turm",
+      "Eine verlorene Stellung",
+      "Verdoppelte f-Bauern",
+      "Eine Extrafigur"
+     ]
+    },
+    {
+     "q": "Was würde Schwarz' ...e5 im London bewirken, wenn man es frei ziehen lässt?",
+     "options": [
+      "Das Spiel ausgleichen",
+      "Eine Figur verlieren",
+      "Schachmatt geben",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Welche weißen Figuren zielen im Angriffsplan auf Schwarz' Königsflügel?",
+     "options": [
+      "Springer auf e5, Läufer auf d3, Dame Richtung h5",
+      "Türme auf der a-Linie",
+      "Springer auf a3 und h3",
+      "Der König"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i-qg",
+   "questions": [
+    {
+     "q": "Was ist der Sinn von 2.c4 im Damengambit?",
+     "options": [
+      "Einen Bauern vorübergehend opfern, um das Zentrum zu kontrollieren",
+      "Eine Figur gewinnen",
+      "Die lange Rochade vorbereiten",
+      "Die Dame fangen"
+     ]
+    },
+    {
+     "q": "Was ist das angenommene Damengambit?",
+     "options": [
+      "Schwarz schlägt mit 2…dxc4",
+      "Schwarz spielt 2…e6",
+      "Schwarz spielt 2…c6",
+      "Weiß spielt 2.Bf4"
+     ]
+    },
+    {
+     "q": "Wie beschreibt das Video das abgelehnte Damengambit?",
+     "options": [
+      "Eine sehr solide Eröffnung, die seit Jahren nicht gebrochen wurde",
+      "Ein verlorenes Gambit",
+      "Eine Eröffnung nur für Anfänger",
+      "Eine Falle"
+     ]
+    },
+    {
+     "q": "Welchen Aufbau empfiehlt das Video für Weiß?",
+     "options": [
+      "Zwei Springer, dann Bf4 oder Bg5",
+      "Früher Damenausflug",
+      "Beide Läufer fianchettieren",
+      "f4 und g4"
+     ]
+    },
+    {
+     "q": "Was ist die „Angelrute“?",
+     "options": [
+      "Eine Figur auf g5 stehen lassen, damit ...hxg5 die h-Linie für Weiß öffnet",
+      "Eine Damenfalle auf a5",
+      "Ein Turmlift",
+      "Ein Springerrundflug"
+     ]
+    },
+    {
+     "q": "Wie nimmt Weiß nach 2...dxc4 im angenommenen Damengambit meist das ganze Zentrum?",
+     "options": [
+      "Mit e4",
+      "Mit b3",
+      "Mit h4",
+      "Sofort mit Qd3"
+     ]
+    },
+    {
+     "q": "Wie hilft a4, wenn Schwarz den Bauern mit ...b5 hält?",
+     "options": [
+      "Es untergräbt den b5-Bauern",
+      "Es gewinnt die Dame",
+      "Es rochiert",
+      "Es deckt d4"
+     ]
+    },
+    {
+     "q": "Was riskiert Schwarz, wenn er den zusätzlichen Bauern zu lange verteidigt?",
+     "options": [
+      "Rückstand in der Entwicklung",
+      "Matt in einem Zug",
+      "Zeitverlust",
+      "Überhaupt nichts"
+     ]
+    },
+    {
+     "q": "Welcher schwarze Aufbau heißt Semi-Slawisch?",
+     "options": [
+      "...c6 zusammen mit ...e6",
+      "...c5",
+      "...Bb4",
+      "...g6 und ...Bg7"
+     ]
+    },
+    {
+     "q": "Was rät die Lektion zur Theorie?",
+     "options": [
+      "Eine solide Grundlage aufbauen und Theorie hinzufügen, wenn deine Wertung steigt",
+      "Jetzt alles auswendig lernen",
+      "Nie Linien lernen",
+      "Nur Gambits spielen"
+     ]
+    }
+   ]
+  }
+ ]
+}

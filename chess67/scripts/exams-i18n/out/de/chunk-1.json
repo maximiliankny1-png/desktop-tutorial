@@ -1,0 +1,1923 @@
+{
+ "chunk": 1,
+ "courses": [
+  {
+   "id": "b-rules",
+   "title": "Rules & First Checkmates"
+  },
+  {
+   "id": "b-tactics",
+   "title": "Basic Tactics"
+  },
+  {
+   "id": "b-openings",
+   "title": "Opening Principles"
+  },
+  {
+   "id": "b-optraps",
+   "title": "Common Opening Traps"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "b-moves",
+   "questions": [
+    {
+     "q": "Wie zieht der Turm?",
+     "options": [
+      "Beliebig weit nach oben, unten und seitwärts",
+      "Diagonal",
+      "In L-Form",
+      "Immer nur ein Feld"
+     ]
+    },
+    {
+     "q": "Welche Aussage über den Läufer stimmt?",
+     "options": [
+      "Er bleibt immer auf Feldern seiner Ausgangsfarbe",
+      "Er kann über Figuren springen",
+      "Er zieht wie ein Turm",
+      "Er kann nur vorwärts ziehen"
+     ]
+    },
+    {
+     "q": "Die Dame zieht wie welche zwei Figuren kombiniert?",
+     "options": [
+      "Turm und Läufer",
+      "Springer und König",
+      "Bauer und Turm",
+      "Läufer und Springer"
+     ]
+    },
+    {
+     "q": "Welche Figur kann über andere Figuren springen?",
+     "options": [
+      "Der Springer",
+      "Der Läufer",
+      "Die Dame",
+      "Der Turm"
+     ]
+    },
+    {
+     "q": "Wie schlägt ein Bauer?",
+     "options": [
+      "Diagonal vorwärts",
+      "Geradeaus vorwärts",
+      "Rückwärts",
+      "Seitwärts"
+     ]
+    },
+    {
+     "q": "Wie weit kann der König in einem Zug ziehen?",
+     "options": [
+      "Ein Feld in jede Richtung",
+      "Zwei Felder in einer Linie",
+      "Beliebig weit diagonal",
+      "Wie ein Springer"
+     ]
+    },
+    {
+     "q": "Ein Bauer auf seinem Ausgangsfeld darf…",
+     "options": [
+      "Ein oder zwei Felder vorwärts ziehen",
+      "Nur ein Feld vorwärts ziehen",
+      "Zwei Felder diagonal ziehen",
+      "Ein Feld seitwärts ziehen"
+     ]
+    },
+    {
+     "q": "Darf ein Bauer jemals rückwärts ziehen?",
+     "options": [
+      "Nein, niemals",
+      "Ja, beim Schlagen",
+      "Ja, nachdem er zu einem Bauern umgewandelt wurde",
+      "Nur beim ersten Zug"
+     ]
+    },
+    {
+     "q": "Ein Läufer, der auf einem dunklen Feld startet…",
+     "options": [
+      "Bleibt die ganze Partie auf dunklen Feldern",
+      "Wechselt nach einem Schlagen die Farbe",
+      "Kann helle Felder erreichen, indem er geradeaus zieht",
+      "Muss zuerst auf ein helles Feld ziehen"
+     ]
+    },
+    {
+     "q": "Wie viele verschiedene Figurenarten hat jede Seite?",
+     "options": [
+      "Sechs",
+      "Fünf",
+      "Acht",
+      "Sechzehn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-special",
+   "questions": [
+    {
+     "q": "Was ist Patt?",
+     "options": [
+      "Der König steht im Schach und kann nicht entkommen",
+      "Die Seite am Zug steht nicht im Schach, hat aber keinen legalen Zug: Remis",
+      "Ein Spieler läuft die Zeit ab",
+      "Beide Spieler einigen sich auf Remis"
+     ]
+    },
+    {
+     "q": "Wann darf ein Bauer en passant schlagen?",
+     "options": [
+      "Jederzeit, wenn er neben einem gegnerischen Bauern steht",
+      "Direkt nachdem ein gegnerischer Bauer von seinem Ausgangsfeld zwei Felder vorgerückt ist und neben ihm landet",
+      "Nur auf der 8. Reihe",
+      "Nur wenn er Schach gibt"
+     ]
+    },
+    {
+     "q": "Was ist Unterverwandlung?",
+     "options": [
+      "Die Umwandlung eines Bauern in etwas anderes als eine Dame",
+      "Die Umwandlung auf der 7. Reihe",
+      "Die Weigerung umzuwandeln",
+      "Die gleichzeitige Umwandlung zweier Bauern"
+     ]
+    },
+    {
+     "q": "Wie beginnt man nach der Berühren-Ziehen-Regel die Rochade?",
+     "options": [
+      "Zuerst den Turm berühren",
+      "Zuerst den König berühren",
+      "Beide gleichzeitig berühren",
+      "Es spielt keine Rolle"
+     ]
+    },
+    {
+     "q": "Was passiert nach 75 Zügen ohne Schlagen und ohne Bauernzug?",
+     "options": [
+      "Nichts, die Partie geht weiter",
+      "Du darfst Remis beanspruchen",
+      "Die Partie ist automatisch remis",
+      "Der Spieler mit mehr Material gewinnt"
+     ]
+    },
+    {
+     "q": "Welche Figuren ziehen bei der Rochade?",
+     "options": [
+      "Der König und ein Turm",
+      "Der König und die Dame",
+      "Nur der König",
+      "Ein Turm und ein Springer"
+     ]
+    },
+    {
+     "q": "Ein Bauer erreicht die letzte Reihe. In welche Figur darf er NICHT umgewandelt werden?",
+     "options": [
+      "Einen König",
+      "Einen Springer",
+      "Einen Turm",
+      "Einen Läufer"
+     ]
+    },
+    {
+     "q": "Nachdem beide Seiten 50 Züge ohne Schlagen und ohne Bauernzug gespielt haben, darf ein Spieler…",
+     "options": [
+      "Remis beanspruchen",
+      "Durch Zeitüberschreitung verlieren",
+      "Aufgeben müssen",
+      "Einen Bauern ziehen müssen"
+     ]
+    },
+    {
+     "q": "Der Bauer deines Gegners ist gerade zwei Felder gezogen und landet neben deinem Bauern. Wann musst du en passant schlagen?",
+     "options": [
+      "Sofort, mit deinem nächsten Zug, oder gar nicht",
+      "Irgendwann später in der Partie",
+      "Nur wenn es Schach gibt",
+      "Nur mit einem Springer"
+     ]
+    },
+    {
+     "q": "Bei Partien am Brett: Mit welcher Hand sollst du die Uhr drücken?",
+     "options": [
+      "Mit derselben Hand, mit der du gezogen hast",
+      "Immer mit der linken Hand",
+      "Immer mit der rechten Hand",
+      "Mit einer Hand, vor dem Zug"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-check",
+   "questions": [
+    {
+     "q": "Was ist Schach?",
+     "options": [
+      "Der König wird angegriffen",
+      "Der König wird geschlagen",
+      "Die Partie endet remis",
+      "Eine Figur ist gefesselt"
+     ]
+    },
+    {
+     "q": "Was ist KEINE Möglichkeit, aus dem Schach zu kommen?",
+     "options": [
+      "Rochade",
+      "Den König ziehen",
+      "Dazwischenziehen",
+      "Den Angreifer schlagen"
+     ]
+    },
+    {
+     "q": "Was ist Schachmatt?",
+     "options": [
+      "Schach ohne legalen Ausweg",
+      "Jedes Schach",
+      "Ein Remis",
+      "Der Verlust deiner Dame"
+     ]
+    },
+    {
+     "q": "Wird der König im Spiel jemals tatsächlich geschlagen?",
+     "options": [
+      "Nein, die Partie endet beim Schachmatt",
+      "Ja, dann endet die Partie",
+      "Nur im Blitz",
+      "Nur von einem Bauern"
+     ]
+    },
+    {
+     "q": "Was ist Patt?",
+     "options": [
+      "Keine legalen Züge, aber kein Schach: Remis",
+      "Ein Sieg für den Angreifer",
+      "Ein Schachmatt mit zwei Türmen",
+      "Zeitüberschreitung"
+     ]
+    },
+    {
+     "q": "Dein König steht im Schach. Kannst du aus dem Schach heraus rochieren?",
+     "options": [
+      "Nein, Rochade aus dem Schach ist nicht erlaubt",
+      "Ja, immer",
+      "Nur auf der Damenseite",
+      "Nur wenn der Turm nicht bewegt wurde"
+     ]
+    },
+    {
+     "q": "Ein Springer gibt Schach. Welche Verteidigung ist unmöglich?",
+     "options": [
+      "Das Schach dazwischenstellen",
+      "Den König ziehen",
+      "Den Springer schlagen",
+      "Den Springer mit dem König schlagen, wenn er ungedeckt ist"
+     ]
+    },
+    {
+     "q": "Die Seite am Zug hat keine legalen Züge und steht IM Schach. Was ist das?",
+     "options": [
+      "Schachmatt",
+      "Patt",
+      "Remis durch Stellungswiederholung",
+      "Nichts Besonderes"
+     ]
+    },
+    {
+     "q": "Welches Material kann zusammen mit dem eigenen König einen einsamen gegnerischen König matt setzen?",
+     "options": [
+      "Zwei Läufer",
+      "Zwei Springer",
+      "Ein Läufer",
+      "Ein Springer"
+     ]
+    },
+    {
+     "q": "Wenn du leicht gewinnst, warum musst du auf Patt achten?",
+     "options": [
+      "Ein Patt verwandelt deinen Sieg in ein Remis",
+      "Patt bedeutet, dass du verlierst",
+      "Patt gibt dem Gegner einen freien Zug",
+      "Das spielt keine Rolle, wenn du gewinnst"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-qmate",
+   "questions": [
+    {
+     "q": "Welche Ecke sollst du anstreben?",
+     "options": [
+      "Die, die deinem König am nächsten ist",
+      "Eine weit von deinem eigenen König entfernte, damit dein König nicht stört",
+      "Immer a1",
+      "Die Mitte des Brettes"
+     ]
+    },
+    {
+     "q": "Wo soll deine Dame relativ zum gegnerischen König stehen?",
+     "options": [
+      "Direkt daneben",
+      "Einen Springerzug entfernt",
+      "Auf dem gegenüberliegenden Rand",
+      "Auf derselben Diagonale"
+     ]
+    },
+    {
+     "q": "Was tust du, sobald der gegnerische König die Ecke berührt?",
+     "options": [
+      "Mit der Dame weiter folgen",
+      "Nicht mehr folgen und deinen eigenen König heranholen",
+      "Damen tauschen",
+      "Schach geben"
+     ]
+    },
+    {
+     "q": "Welche Gefahr besteht, wenn du den König in der Ecke weiter verfolgst?",
+     "options": [
+      "Verlust der Dame",
+      "Patt",
+      "Dreifache Stellungswiederholung",
+      "Keine"
+     ]
+    },
+    {
+     "q": "Mit zwei Damen: Was ist die einfache, sichere Methode?",
+     "options": [
+      "Zuerst den eigenen König holen",
+      "Weiter Schach geben und dabei Linien blockieren, damit kein Patt entstehen kann",
+      "Eine Dame tauschen",
+      "Bauern schieben"
+     ]
+    },
+    {
+     "q": "Warum wählst du eine Ecke, die von deinem eigenen König weg liegt?",
+     "options": [
+      "Damit dein König der Box nicht im Weg steht",
+      "Weil Könige keine Ecken betreten können",
+      "Um die 50-Züge-Regel zu vermeiden",
+      "Damit die Dame sicherer ist"
+     ]
+    },
+    {
+     "q": "Während du den König verfolgst, was bleibt bei jedem Zug gleich?",
+     "options": [
+      "Die Dame hält Springerzug-Abstand zum König",
+      "Die Dame bleibt neben dem König",
+      "Die Dame gibt bei jedem Zug Schach",
+      "Die Dame bleibt auf der Grundreihe"
+     ]
+    },
+    {
+     "q": "Wohin soll dein König vor dem Matt idealerweise?",
+     "options": [
+      "Diagonal gegenüber der Ecke, außerhalb der Box",
+      "In die Ecke selbst",
+      "Neben seine eigene Dame am Rand",
+      "Irgendwohin, die Dame setzt allein matt"
+     ]
+    },
+    {
+     "q": "Wo gibt die Dame in der Ecke normalerweise das letzte Matt?",
+     "options": [
+      "Ein Feld diagonal von der Ecke entfernt, durch den König gedeckt",
+      "In der gegenüberliegenden Ecke",
+      "Zwei Felder entfernt, ungedeckt",
+      "Auf derselben Reihe wie dein König"
+     ]
+    },
+    {
+     "q": "Wie viele Felder solltest du dem eingeschlossenen König zum Hin- und Herziehen lassen, während dein König kommt?",
+     "options": [
+      "Zwei",
+      "Keines",
+      "Eines",
+      "Vier"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-rmate",
+   "questions": [
+    {
+     "q": "Wo muss der gegnerische König stehen, damit König und Turm ihn matt setzen?",
+     "options": [
+      "Am Rand des Brettes",
+      "In der Mitte",
+      "Neben seinen Bauern",
+      "Überall"
+     ]
+    },
+    {
+     "q": "Kannst du nur mit dem Turm, ohne deinen König, matt setzen?",
+     "options": [
+      "Nein, der König muss helfen",
+      "Ja, immer",
+      "Nur in der Ecke",
+      "Nur mit einem Schach"
+     ]
+    },
+    {
+     "q": "Was erzeugt der Turm bei dieser Technik?",
+     "options": [
+      "Eine Box, die der König nicht verlassen kann",
+      "Eine Gabel",
+      "Eine Fesselung",
+      "Eine Festung"
+     ]
+    },
+    {
+     "q": "Wenn kein Turmzug die Box verkleinert, was tust du?",
+     "options": [
+      "Einen Königszug machen",
+      "Ein zufälliges Schach geben",
+      "Remis anbieten",
+      "Den Turm zurückziehen"
+     ]
+    },
+    {
+     "q": "Welche Gefahr musst du meiden, wenn die Box winzig ist?",
+     "options": [
+      "Patt",
+      "Zeitverlust",
+      "Umwandlung",
+      "Rochade"
+     ]
+    },
+    {
+     "q": "Warum muss dein König bei der Turm-Matt-Technik helfen?",
+     "options": [
+      "Der Turm allein kann die Fluchtfelder nicht decken",
+      "Der König gibt das letzte Schach",
+      "Der Turm kann sich ohne König nicht bewegen",
+      "Könige müssen immer neben Türmen stehen"
+     ]
+    },
+    {
+     "q": "Was solltest du in der Technik zuerst tun?",
+     "options": [
+      "Deinen König heranholen, um den Turm zu decken",
+      "So viele Schachs wie möglich geben",
+      "Den Turm in eine Ecke stellen",
+      "Den gegnerischen König in die Mitte drücken"
+     ]
+    },
+    {
+     "q": "Was passiert mit der Box im Laufe der Züge?",
+     "options": [
+      "Sie wird immer kleiner",
+      "Sie bleibt gleich groß",
+      "Sie wird größer",
+      "Sie wandert auf die andere Seite"
+     ]
+    },
+    {
+     "q": "Der gegnerische König greift deinen ungedeckten Turm an. Eine gute Antwort ist…",
+     "options": [
+      "Den Turm weit entlang derselben Linie wegziehen",
+      "Den Turm aufgeben",
+      "Den König vom Turm wegziehen",
+      "Remis anbieten"
+     ]
+    },
+    {
+     "q": "König und Turm gegen König ist…",
+     "options": [
+      "Ein erzwungener Sieg",
+      "Immer remis",
+      "Nur mit der Dame ein Sieg",
+      "Nur im Zentrum ein Sieg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-ladder",
+   "questions": [
+    {
+     "q": "Braucht das Leitermatt die Hilfe des angreifenden Königs?",
+     "options": [
+      "Nein, die beiden Türme schaffen es allein",
+      "Ja, immer",
+      "Nur in der Ecke",
+      "Nur mit einem Bauern"
+     ]
+    },
+    {
+     "q": "Was macht jeder Turm im Leitermatt?",
+     "options": [
+      "Schneidet jeweils eine Reihe ab",
+      "Greift Bauern an",
+      "Bleibt auf der Grundreihe",
+      "Deckt den anderen Turm"
+     ]
+    },
+    {
+     "q": "Was, wenn der gegnerische König einen deiner Türme angreift?",
+     "options": [
+      "Den Turm weit entlang derselben Reihe verschieben",
+      "Den Turm aufgeben",
+      "Die Türme tauschen",
+      "Deinen König ziehen"
+     ]
+    },
+    {
+     "q": "Wo wird der König matt gesetzt?",
+     "options": [
+      "Am Rand des Brettes",
+      "In der Mitte",
+      "Neben deinen Türmen",
+      "Überall"
+     ]
+    },
+    {
+     "q": "Ungefähr wie viele Züge braucht das Leitermatt?",
+     "options": [
+      "Etwa sieben",
+      "Etwa 50",
+      "Genau 2",
+      "Etwa 30"
+     ]
+    },
+    {
+     "q": "Kann die Leiter auch entlang der Linien statt der Reihen verlaufen?",
+     "options": [
+      "Ja, es funktioniert genauso",
+      "Nein, nur entlang der Reihen",
+      "Nur mit einer Dame",
+      "Nur auf der a-Linie"
+     ]
+    },
+    {
+     "q": "Welches andere Paar kann dasselbe Leitermatt ausführen?",
+     "options": [
+      "Dame und Turm",
+      "Zwei Springer",
+      "Läufer und Springer",
+      "Zwei Läufer"
+     ]
+    },
+    {
+     "q": "Warum ist das letzte Turmschach am Rand Schachmatt?",
+     "options": [
+      "Der andere Turm deckt die Fluchtreihe ab",
+      "Der König blockiert sich selbst",
+      "Der König ist gefesselt",
+      "Der Turm wird von einem Bauern gedeckt"
+     ]
+    },
+    {
+     "q": "Im Leitermatt geben die Türme…",
+     "options": [
+      "Abwechselnd Schach, jedes Mal eine Reihe weiter",
+      "Beide gleichzeitig Schach",
+      "Stehen nebeneinander auf einer Reihe",
+      "Warten, bis der König zuerst zieht"
+     ]
+    },
+    {
+     "q": "Was tut der Turm, der KEIN Schach gibt?",
+     "options": [
+      "Schneidet die Reihe ab, die der König gerade verlassen hat",
+      "Deckt deinen König",
+      "Geht in die Ecke",
+      "Nichts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-stalemate",
+   "questions": [
+    {
+     "q": "Was ist Patt?",
+     "options": [
+      "Kein legaler Zug und kein Schach: Remis",
+      "Schachmatt",
+      "Ein Sieg auf Zeit",
+      "Eine Wiederholung"
+     ]
+    },
+    {
+     "q": "Wann passiert Patt oft aus Versehen?",
+     "options": [
+      "Wenn die gewinnende Seite die letzten Felder ohne Schach besetzt",
+      "Wenn die Könige weit auseinanderstehen",
+      "Wenn beide Seiten rochieren",
+      "Nur in der Eröffnung"
+     ]
+    },
+    {
+     "q": "Wie kann die verlierende Seite Patt nutzen?",
+     "options": [
+      "Als Möglichkeit, die Partie mit Remis zu retten",
+      "Um die Partie zu gewinnen",
+      "Um Material zu gewinnen",
+      "Gar nicht"
+     ]
+    },
+    {
+     "q": "Was solltest du vor deinem Zug in einer gewonnenen Stellung prüfen?",
+     "options": [
+      "Dass der Gegner noch einen legalen Zug hat",
+      "Deine Uhr",
+      "Den Namen der Eröffnung",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Welche Figur verursacht am häufigsten versehentlich Patt?",
+     "options": [
+      "Die Dame",
+      "Ein Bauer",
+      "Der König",
+      "Ein Springer"
+     ]
+    },
+    {
+     "q": "Du bist eine Dame vorne. Die einzigen legalen Züge deines Gegners sind Königszüge. Bevor du ein Feld wegnimmst, solltest du prüfen…",
+     "options": [
+      "Dass der König nach deinem Zug noch einen legalen Zug hat",
+      "Dass du Schach gibst",
+      "Dass dein König im Zentrum steht",
+      "Nichts; bei Vorsprung kann man nicht patt setzen"
+     ]
+    },
+    {
+     "q": "Ist Patt ein Sieg für die Seite mit mehr Material?",
+     "options": [
+      "Nein, es ist Remis",
+      "Ja, nach Punkten",
+      "Ja, wenn der Vorteil eine Dame oder mehr ist",
+      "Nur im Blitz"
+     ]
+    },
+    {
+     "q": "Du verlierst deutlich. Wonach kannst du suchen?",
+     "options": [
+      "Einen Weg, deinen König ohne legalen Zug zu lassen, obwohl er nicht im Schach steht",
+      "Deinen König aufgeben",
+      "Zweimal hintereinander ziehen",
+      "Nur mit Bauern Züge wiederholen"
+     ]
+    },
+    {
+     "q": "Ein König hat keine legalen Züge, aber seine Seite kann noch einen Bauern ziehen. Ist das Patt?",
+     "options": [
+      "Nein, es gibt noch einen legalen Zug",
+      "Ja, der König ist festgesetzt",
+      "Ja, wenn er nicht im Schach steht",
+      "Nur wenn der Bauer später blockiert wird"
+     ]
+    },
+    {
+     "q": "Die Seite am Zug steht nicht im Schach und hat keinen legalen Zug. Das Ergebnis ist…",
+     "options": [
+      "Remis",
+      "Ein Sieg für die Seite am Zug",
+      "Eine Niederlage für die Seite am Zug",
+      "Die Partie geht weiter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-values",
+   "questions": [
+    {
+     "q": "Wie viele Punkte ist ein Turm wert?",
+     "options": [
+      "5",
+      "3",
+      "1",
+      "9"
+     ]
+    },
+    {
+     "q": "Warum ist ein Turm mehr wert als ein Läufer?",
+     "options": [
+      "Er kann Felder beider Farben erreichen",
+      "Er kann springen",
+      "Er zieht diagonal",
+      "Er schützt den König"
+     ]
+    },
+    {
+     "q": "Wo ist ein Springer am schwächsten?",
+     "options": [
+      "In einer Ecke oder am Rand",
+      "Im Zentrum",
+      "Neben dem gegnerischen König",
+      "Auf einem dunklen Feld"
+     ]
+    },
+    {
+     "q": "Welche Figur ist die stärkste?",
+     "options": [
+      "Die Dame",
+      "Der Turm",
+      "Der Springer",
+      "Der Läufer"
+     ]
+    },
+    {
+     "q": "Sind Figurenwerte absolute Regeln?",
+     "options": [
+      "Nein, es sind Richtwerte, die von der Stellung abhängen",
+      "Ja, immer",
+      "Nur in der Eröffnung",
+      "Nur für Bauern"
+     ]
+    },
+    {
+     "q": "Wie viele Standardpunkte ist ein Springer wert?",
+     "options": [
+      "3",
+      "1",
+      "5",
+      "9"
+     ]
+    },
+    {
+     "q": "Du gibst einen Turm (5) für einen Läufer (3). In Punkten…",
+     "options": [
+      "Verlierst du 2",
+      "Gewinnst du 2",
+      "Stehst du ausgeglichen da",
+      "Verlierst du 5"
+     ]
+    },
+    {
+     "q": "Welcher Tausch gewinnt für dich Material?",
+     "options": [
+      "Dein Springer für ihren Turm",
+      "Dein Turm für ihren Springer",
+      "Deine Dame für ihren Turm",
+      "Dein Läufer für ihren Bauern"
+     ]
+    },
+    {
+     "q": "Warum wird der König als unbezahlbar bezeichnet?",
+     "options": [
+      "Wenn man ihn verliert, verliert man die Partie",
+      "Er kann nicht angegriffen werden",
+      "Er ist genau 10 wert",
+      "Er zieht nie"
+     ]
+    },
+    {
+     "q": "Springer sind besonders gut in…",
+     "options": [
+      "Vollen, geschlossenen Stellungen",
+      "Offenen Endspielen",
+      "Bauernrennen",
+      "Den Ecken"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-hanging",
+   "questions": [
+    {
+     "q": "Was ist eine hängende Figur?",
+     "options": [
+      "Eine ungedeckte Figur, die kostenlos geschlagen werden kann",
+      "Eine gefesselte Figur",
+      "Eine Figur am Rand",
+      "Ein umgewandelter Bauer"
+     ]
+    },
+    {
+     "q": "Wonach solltest du bei jedem Zug Ausschau halten?",
+     "options": [
+      "Nach ungedeckten Figuren auf beiden Seiten",
+      "Nur nach deinem König",
+      "Nur nach Bauern",
+      "Nach nichts"
+     ]
+    },
+    {
+     "q": "Warum ist ein Schach wie Qd5+ stark gegen lose Figuren?",
+     "options": [
+      "Es kann den König und eine hängende Figur gabeln",
+      "Es ist immer Schachmatt",
+      "Es fängt die Dame",
+      "Es erzwingt Remis"
+     ]
+    },
+    {
+     "q": "Wenn ein Turm und ein Läufer beide hängen, welchen solltest du meist schlagen?",
+     "options": [
+      "Den Turm, wenn möglich",
+      "Den Läufer",
+      "Keinen",
+      "Das spielt keine Rolle"
+     ]
+    },
+    {
+     "q": "Wie schützt du dich vor Taktiken mit hängenden Figuren?",
+     "options": [
+      "Indem du deine Figuren gedeckt hältst",
+      "Indem du jeden Zug den König ziehst",
+      "Indem du früh Damen tauschst",
+      "Indem du nie rochierst"
+     ]
+    },
+    {
+     "q": "Eine Figur ist einmal gedeckt und zweimal angegriffen. Ist sie sicher?",
+     "options": [
+      "Nein, sie kann fallen",
+      "Ja, jede Deckung reicht",
+      "Ja, wenn es ein Springer ist",
+      "Nur wenn die Angreifer Bauern sind"
+     ]
+    },
+    {
+     "q": "Der letzte Zug deines Gegners hat eine Figur ungedeckt gelassen. Wonach solltest du zuerst suchen?",
+     "options": [
+      "Einem Schach oder einer Gabel, die sie ebenfalls angreift",
+      "Einem ruhigen Bauernzug",
+      "Rochade",
+      "Einem Damentausch"
+     ]
+    },
+    {
+     "q": "Taktiken wie Gabeln und Spieße brauchen meist…",
+     "options": [
+      "Lose (ungedeckte) Figuren",
+      "Verkeilte Bauernketten",
+      "Beide Könige rochiert",
+      "Eine offene h-Linie"
+     ]
+    },
+    {
+     "q": "Welche Frage hilft dir, vor dem Zug keine Figur hängen zu lassen?",
+     "options": [
+      "Welche meiner Figuren sind nach diesem Zug ungedeckt?",
+      "Wie schnell kann ich ziehen?",
+      "Welcher Bauer steht am weitesten vorne?",
+      "Wie viele Züge bis zur Rochade?"
+     ]
+    },
+    {
+     "q": "Ein Schach, das zugleich eine lose Figur angreift, ist stark, weil…",
+     "options": [
+      "Das Schach zuerst beantwortet werden muss, dann schlägst du die Figur",
+      "Schachs die Partie gewinnen",
+      "Es Remis erzwingt",
+      "Die Figur im Schach nicht ziehen darf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-double",
+   "questions": [
+    {
+     "q": "Was ist eine Gabel?",
+     "options": [
+      "Eine Figur greift gleichzeitig zwei oder mehr gegnerische Figuren an",
+      "Zwei Figuren greifen eine an",
+      "Eine gefesselte Figur",
+      "Eine Bauernumwandlung"
+     ]
+    },
+    {
+     "q": "Welche Figuren können gabeln?",
+     "options": [
+      "Jede Figur, auch Bauern und der König",
+      "Nur Springer",
+      "Nur Damen",
+      "Nur Läufer"
+     ]
+    },
+    {
+     "q": "Welcher Zug gabelt im Beispiel mit dem c3-Sizilianer König und Springer?",
+     "options": [
+      "Qa4+",
+      "Nf3",
+      "Bb5",
+      "e5"
+     ]
+    },
+    {
+     "q": "Warum sind Gabeln mit Schach so wirksam?",
+     "options": [
+      "Das Schach muss zuerst beantwortet werden, dann fällt die andere Figur",
+      "Schachs gewinnen die Dame",
+      "Sie erzwingen Patt",
+      "Sie erlauben die Rochade"
+     ]
+    },
+    {
+     "q": "Welche Ziele sind für Gabeln am besten?",
+     "options": [
+      "Der König und ungedeckte Figuren",
+      "Gedeckte Bauern",
+      "Deine eigenen Figuren",
+      "Leere Felder"
+     ]
+    },
+    {
+     "q": "Welche Figur ist für Gabeln am berühmtesten?",
+     "options": [
+      "Der Springer",
+      "Der König",
+      "Der Turm",
+      "Der Läufer"
+     ]
+    },
+    {
+     "q": "Ein Bauer greift gleichzeitig einen Springer und einen Läufer an. Das ist…",
+     "options": [
+      "Eine Bauerngabel",
+      "Eine Fesselung",
+      "Ein Spieß",
+      "Patt"
+     ]
+    },
+    {
+     "q": "Wie kannst du eine Gabel vorbereiten, die noch nicht da ist?",
+     "options": [
+      "Zuerst einen Verteidiger ablenken oder entfernen",
+      "Zuerst rochieren",
+      "Damen tauschen",
+      "Einen Bauern rückwärts ziehen"
+     ]
+    },
+    {
+     "q": "Dein Gegner gabelt deinen Turm und deinen Springer. Normalerweise…",
+     "options": [
+      "Rettest du die wertvollere Figur, den Turm",
+      "Rettest du den Springer",
+      "Gibst du beide auf und greifst an",
+      "Gibst du auf"
+     ]
+    },
+    {
+     "q": "Warum kann ein König Figuren gabeln?",
+     "options": [
+      "Er greift jedes Feld neben sich an",
+      "Er kann springen",
+      "Er zieht zwei Felder",
+      "Er kann nicht; Könige gabeln nie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-discovered",
+   "questions": [
+    {
+     "q": "Was ist ein Abzugsangriff?",
+     "options": [
+      "Eine Figur ziehen, um den Angriff einer dahinterstehenden Figur freizulegen",
+      "Ein Angriff mit einem Bauern",
+      "Ein Schach mit der Dame",
+      "Rochade mit Schach"
+     ]
+    },
+    {
+     "q": "Welche Figuren können bei einem Abzugsangriff freigelegt werden?",
+     "options": [
+      "Weitreichende Figuren: Läufer, Turm, Dame",
+      "Nur Springer",
+      "Nur der König",
+      "Nur Bauern"
+     ]
+    },
+    {
+     "q": "Warum sind Abzugsangriffe so stark?",
+     "options": [
+      "Die ziehende Figur kann gleichzeitig eine zweite Drohung schaffen",
+      "Sie sind immer Schachmatt",
+      "Sie können nicht verteidigt werden",
+      "Sie gewinnen den König"
+     ]
+    },
+    {
+     "q": "Was ist ein Abzugsschach?",
+     "options": [
+      "Ein Abzugsangriff, bei dem die freigelegte Figur den König schachsetzt",
+      "Ein Schach mit dem Springer",
+      "Ein Patt",
+      "Ein dazwischengestelltes Schach"
+     ]
+    },
+    {
+     "q": "Wonach solltest du suchen, um Abzugsangriffe zu finden?",
+     "options": [
+      "Eine weitreichende Figur steht auf einem Ziel, und deine eigene Figur steht dazwischen",
+      "Bauern auf der 7. Reihe",
+      "Könige im Zentrum",
+      "Offene h-Linien"
+     ]
+    },
+    {
+     "q": "Bei einem Abzugsangriff: Welche Figur zieht?",
+     "options": [
+      "Die Figur vorne, die die dahinterstehende freilegt",
+      "Die weitreichende Figur dahinter",
+      "Der König",
+      "Nur ein Bauer"
+     ]
+    },
+    {
+     "q": "Warum kann ein Springer nicht die Figur sein, die dahinter freigelegt wird?",
+     "options": [
+      "Ein Springer greift nicht entlang von Linien an",
+      "Ein Springer kann nicht ziehen",
+      "Ein Springer ist zu wenig wert",
+      "Springer stehen immer vorne"
+     ]
+    },
+    {
+     "q": "Ein Abzugsschach mit einer zweiten Drohung gewinnt meist Material, weil…",
+     "options": [
+      "Der Gegner das Schach beantworten muss und die andere Figur nicht retten kann",
+      "Schachs Figuren automatisch entfernen",
+      "Der König nicht ziehen kann",
+      "Es Patt erzwingt"
+     ]
+    },
+    {
+     "q": "Deine Dame und der gegnerische Läufer stehen auf einer Linie, mit deinem Springer dazwischen. Das ist…",
+     "options": [
+      "Eine Chance für einen Abzugsangriff",
+      "Eine Fesselung deines Springers",
+      "Ein Spieß gegen dich",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Wie verteidigst du dich gegen einen Abzugsangriff?",
+     "options": [
+      "Die Linie erkennen und wertvolle Figuren von ihr wegziehen",
+      "Jedes Mal rochieren",
+      "Alle Bauern schieben",
+      "Deinen König tauschen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-pin",
+   "questions": [
+    {
+     "q": "Was ist eine absolute Fesselung?",
+     "options": [
+      "Eine Fesselung gegen den König: die Figur kann legal nicht ziehen",
+      "Eine Fesselung gegen die Dame",
+      "Jede Fesselung durch eine Dame",
+      "Eine Fesselung, die gelöst werden kann"
+     ]
+    },
+    {
+     "q": "Welche Figuren können fesseln?",
+     "options": [
+      "Läufer, Türme und Damen",
+      "Nur Springer",
+      "Könige und Bauern",
+      "Nur die Dame"
+     ]
+    },
+    {
+     "q": "Was bedeutet der Ausdruck „put PP on the PP“?",
+     "options": [
+      "Druck auf die gefesselte Figur ausüben",
+      "Bauern über die Fesselung hinaus vorschieben",
+      "Bei einer Fesselung passiv spielen",
+      "Einen Bauern umwandeln"
+     ]
+    },
+    {
+     "q": "Warum kann ein gefesselter Bauer nicht verteidigen?",
+     "options": [
+      "Ein Schlagen würde seinen König freilegen, also kann er nicht zurückschlagen",
+      "Bauern verteidigen nie",
+      "Er kann nur vorwärts ziehen",
+      "Er wird immer zweimal angegriffen"
+     ]
+    },
+    {
+     "q": "Was ist eine relative Fesselung?",
+     "options": [
+      "Die Figur dahinter ist wertvoll, aber nicht der König, also ist Ziehen legal, aber kostspielig",
+      "Die Figur dahinter ist der König",
+      "Eine Fesselung durch einen Bauern",
+      "Eine Fesselung, die nur einen Zug dauert"
+     ]
+    },
+    {
+     "q": "Kann eine Figur in einer absoluten Fesselung entlang der Fesselungslinie ziehen?",
+     "options": [
+      "Ja, wenn sie auf der Linie zwischen Angreifer und König bleibt",
+      "Niemals",
+      "Nur Springer können das",
+      "Nur wenn sie den König schlägt"
+     ]
+    },
+    {
+     "q": "Bei einer absoluten Fesselung: Welche Figur steht hinter der gefesselten Figur?",
+     "options": [
+      "Der König",
+      "Die Dame",
+      "Ein Bauer",
+      "Ein beliebiger Turm"
+     ]
+    },
+    {
+     "q": "Der Läufer, der deinen Springer auf deine Dame fesselt, kann mit h3 in Frage gestellt werden. Was ist die Idee?",
+     "options": [
+      "Ihn entscheiden lassen: den Springer schlagen oder sich zurückziehen",
+      "Den Läufer jedes Mal kostenlos gewinnen",
+      "Schneller rochieren",
+      "Den Gegner patt setzen"
+     ]
+    },
+    {
+     "q": "Warum solltest du eine gefesselte Figur erneut angreifen?",
+     "options": [
+      "Sie kann nicht weglaufen, also fällt sie oft",
+      "Gefesselte Figuren sind weniger wert",
+      "Es erzwingt Remis",
+      "Es löst die Fesselung"
+     ]
+    },
+    {
+     "q": "Ein gefesselter Bauer vor einem König…",
+     "options": [
+      "Kann nicht entlang der Fesselung schlagen oder verteidigen",
+      "Verteidigt normal",
+      "Kann rückwärts ziehen",
+      "Schützt den König besser"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tac-skewer",
+   "questions": [
+    {
+     "q": "Bei einem Spieß: Welche Figur steht vorne?",
+     "options": [
+      "Die weniger wertvolle Figur",
+      "Die wichtigere Figur",
+      "Immer ein Bauer",
+      "Immer der eigene Turm des Königs"
+     ]
+    },
+    {
+     "q": "Was ist laut Video der wichtigste Unterschied zu einer Fesselung?",
+     "options": [
+      "Bei einem Spieß muss die vordere Figur ziehen",
+      "Bei einem Spieß wird nichts geschlagen",
+      "Fesselungen gibt es nur auf Diagonalen",
+      "Spieße brauchen zwei Figuren"
+     ]
+    },
+    {
+     "q": "Warum wurde Dame a2 mit Schach als Spieß bezeichnet, den man NICHT spielen sollte?",
+     "options": [
+      "Er ist illegal",
+      "Die Dame wird im nächsten Zug einfach geschlagen",
+      "Er ist Patt",
+      "Er erlaubt die Rochade"
+     ]
+    },
+    {
+     "q": "Welcher Film wird im Video erwähnt?",
+     "options": [
+      "Das Damengambit",
+      "Searching for Bobby Fischer",
+      "Pawn Sacrifice",
+      "Queen of Katwe"
+     ]
+    },
+    {
+     "q": "Im letzten Beispiel: Welcher Zug hat die Fesselung bzw. den Spieß vorbereitet?",
+     "options": [
+      "Läufer c4",
+      "Turm schlägt den Läufer auf e6 (Rxe6)",
+      "Dame h5",
+      "König f1"
+     ]
+    },
+    {
+     "q": "Eine Dame steht auf einer Linie vor einem Turm, und du greifst die Dame an. Was gewinnst du, wenn sie zieht?",
+     "options": [
+      "Den Turm dahinter",
+      "Die Dame",
+      "Nichts",
+      "Einen Bauern"
+     ]
+    },
+    {
+     "q": "Welche Figuren können einen Spieß ausführen?",
+     "options": [
+      "Läufer, Türme und Damen",
+      "Nur Springer",
+      "Nur Bauern",
+      "Nur der König"
+     ]
+    },
+    {
+     "q": "Auf welcher Linienart kann ein Läufer einen Spieß ausführen?",
+     "options": [
+      "Diagonalen",
+      "Linien",
+      "Reihen",
+      "L-Formen"
+     ]
+    },
+    {
+     "q": "Ein Spieß, bei dem die spießende Figur selbst hängt, ist…",
+     "options": [
+      "Oft schlecht: der Gegner schlägt sie einfach",
+      "Immer gewinnend",
+      "Ein Abzugsschach",
+      "Patt"
+     ]
+    },
+    {
+     "q": "Ein Schach, das die Figur hinter dem König gewinnt, heißt…",
+     "options": [
+      "Ein absoluter Spieß",
+      "Eine relative Fesselung",
+      "En passant",
+      "Eine Gabel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-principles",
+   "questions": [
+    {
+     "q": "Welche Felder nennt das Video die wichtigsten in der Eröffnung?",
+     "options": [
+      "Die vier Eckfelder",
+      "Die vier Zentralfelder (d4, e4, d5, e5)",
+      "Die Felder vor deinem König",
+      "Die 7. Reihe"
+     ]
+    },
+    {
+     "q": "Was solltest du laut Video tun, wenn du eine Eröffnung siehst, die du nie gesehen hast?",
+     "options": [
+      "Die Züge deines Gegners kopieren",
+      "Einen Randbauern ziehen",
+      "Den Eröffnungsprinzipien statt auswendig gelernter Züge folgen",
+      "Die Dame früh zum Angriff holen"
+     ]
+    },
+    {
+     "q": "Warum wird die Rochade empfohlen?",
+     "options": [
+      "Sie schützt den König und bringt gleichzeitig einen Turm zum Zentrum",
+      "Sie gewinnt einen Bauern",
+      "Sie ist vor Zug 10 vorgeschrieben",
+      "Sie stoppt alle Schachs"
+     ]
+    },
+    {
+     "q": "Gegen 1.c4 (English Opening): Welche Antwort bevorzugte das Video, weil sie allen Prinzipien folgt?",
+     "options": [
+      "1...a6",
+      "1...Nh6",
+      "1...e5",
+      "1...h5"
+     ]
+    },
+    {
+     "q": "Gegen die Bird-Eröffnung (1.f4): Was schlug das Video statt 1...e5 vor?",
+     "options": [
+      "1...d5",
+      "1...g5",
+      "1...Qh4",
+      "1...b5"
+     ]
+    },
+    {
+     "q": "Was passiert mit einem König, der in der Mitte bleibt, wenn sich die Stellung öffnet?",
+     "options": [
+      "Er wird angegriffen und oft gefangen",
+      "Er wird sicherer",
+      "Nichts ändert sich",
+      "Er kann zweimal rochieren"
+     ]
+    },
+    {
+     "q": "Abgesehen davon, einen Bauern ins Zentrum zu ziehen: Wie kannst du sonst um das Zentrum kämpfen?",
+     "options": [
+      "Mit Figuren Druck auf zentrale Felder ausüben",
+      "Den a- und h-Bauern vorschieben",
+      "Alle Figuren zu Hause lassen",
+      "Den König vorziehen"
+     ]
+    },
+    {
+     "q": "Welcher Zug ist gegen eine unbekannte Eröffnung meist gut?",
+     "options": [
+      "Ein zentraler Bauernzug oder ein Entwicklungszug",
+      "Ein früher Damenausflug",
+      "Denselben Springer dreimal ziehen",
+      "Die Randbauern schieben"
+     ]
+    },
+    {
+     "q": "Welche Figuren solltest du meist zuerst entwickeln?",
+     "options": [
+      "Springer und Läufer",
+      "Dame und Türme",
+      "König und Dame",
+      "Die Randbauern"
+     ]
+    },
+    {
+     "q": "Was bewirkt die Rochade außer dem Schutz des Königs?",
+     "options": [
+      "Sie bringt einen Turm zum Zentrum",
+      "Sie gewinnt einen Bauern",
+      "Sie entwickelt die Dame",
+      "Sie gibt Schach"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-1000",
+   "questions": [
+    {
+     "q": "Welche drei „goldenen Regeln“ werden im Video genannt?",
+     "options": [
+      "Angriff, Opfer, Schachmatt",
+      "Zentrumskontrolle, Königssicherheit, Figurenentwicklung",
+      "Dame raus, Bauern schieben, Figuren tauschen",
+      "Rochieren, Fianchetto, Fesselung"
+     ]
+    },
+    {
+     "q": "Was ist ein Tempo, wie im Video erklärt?",
+     "options": [
+      "Eine Art Schachmatt",
+      "Ein einzelner Zug: Wer einen verschwendet, lässt den Gegner mehr entwickeln",
+      "Ein Bauer auf der 5. Reihe",
+      "Eine Bedenkzeit"
+     ]
+    },
+    {
+     "q": "Welcher Spruch über Springer wird zitiert?",
+     "options": [
+      "Ein Springer am Rand ist ein Schwächling",
+      "Springer gehören in die Ecke",
+      "Springer vor Bauern",
+      "Tausche nie einen Springer"
+     ]
+    },
+    {
+     "q": "Warum solltest du die Dame nicht zu früh herausbringen?",
+     "options": [
+      "Sie kann nicht rückwärts ziehen",
+      "Sie wird zum Ziel, und der Gegner entwickelt sich beim Jagen weiter",
+      "Vor Zug 5 ist das regelwidrig",
+      "Die Dame ist in der Eröffnung schwach"
+     ]
+    },
+    {
+     "q": "Wo sollen Türme laut Video nach Abschluss der Eröffnung meist stehen?",
+     "options": [
+      "Auf der a- und h-Linie",
+      "Auf den zentralen d- und e-Linien",
+      "Vor dem König",
+      "Nur auf der 2. Reihe"
+     ]
+    },
+    {
+     "q": "Warum ist ein Springer auf e2 oft ein schlechtes erstes Feld?",
+     "options": [
+      "Er blockiert deinen eigenen Läufer",
+      "Er kann sofort geschlagen werden",
+      "Er kann von dort nicht ziehen",
+      "Er verhindert die Rochade für immer"
+     ]
+    },
+    {
+     "q": "Dein Gegner spielt 1...b6 und verlässt das Zentrum. Ein guter Plan ist, …",
+     "options": [
+      "Mit einem zweiten Zentrumsbauern mehr Zentrum zu nehmen",
+      "b3 zu kopieren",
+      "Die Dame sofort herauszubringen",
+      "Den h-Bauern zu schieben"
+     ]
+    },
+    {
+     "q": "Welche Bauernzüge sind in der Eröffnung am besten?",
+     "options": [
+      "Zentrumsbauern und Bauern, die eine Figur entwickeln lassen",
+      "Randbauern",
+      "Jeder Bauer, möglichst viele",
+      "Bauern vor deinem rochierten König"
+     ]
+    },
+    {
+     "q": "Was ist nach der Rochade der nächste Schritt für die Türme?",
+     "options": [
+      "Sie verbinden und auf zentrale Linien bringen",
+      "Sie in den Ecken lassen",
+      "Sofort tauschen",
+      "Sie gleich auf die 3. Reihe heben"
+     ]
+    },
+    {
+     "q": "Was passiert, wenn du angreifst, bevor deine Figuren entwickelt sind?",
+     "options": [
+      "Du greifst mit zu wenigen Figuren an und fällst zurück",
+      "Du gewinnst immer Material",
+      "Der Gegner kann nicht rochieren",
+      "Nichts, es ist der beste Plan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-scholar",
+   "questions": [
+    {
+     "q": "Welches Feld greift das Schäfermatt an?",
+     "options": [
+      "f7 (f2 für Weiß)",
+      "e5",
+      "h7",
+      "d5"
+     ]
+    },
+    {
+     "q": "Nachdem Weiß mit Qf3 wieder f7 bedroht, was empfiehlt das Video?",
+     "options": [
+      "Aufgeben",
+      "Den Springer nach f6 entwickeln, um zu blockieren",
+      "Den König ziehen",
+      "Den a-Bauern schieben"
+     ]
+    },
+    {
+     "q": "Was ist der Hauptvorteil, wenn man die frühe Dame des Gegners angreift?",
+     "options": [
+      "Man gewinnt sofort Material",
+      "Man entwickelt mit Tempo, während Weiß Züge verschwendet",
+      "Es erzwingt Remis",
+      "Es verhindert die Rochade für immer"
+     ]
+    },
+    {
+     "q": "Welches Motto zum Gegenspiel nennt das Video?",
+     "options": [
+      "Bei einem Angriff im Zentrum am Flügel kontern",
+      "Bei einem Angriff am Flügel im Zentrum kontern",
+      "Immer Damen tauschen",
+      "Niemals Bauern ziehen"
+     ]
+    },
+    {
+     "q": "Was passierte mit der gierigen Dame im Video?",
+     "options": [
+      "Sie hat Schwarz matt gesetzt",
+      "Sie wurde gefangen, nachdem sie einen Bauern geschnappt hatte",
+      "Sie wurde getauscht",
+      "Sie wurde umgewandelt"
+     ]
+    },
+    {
+     "q": "Warum ist nach 1.e4 e5 2.Bc4 Nc6 3.Qh5 der Zug 3...g6 gut?",
+     "options": [
+      "Er stoppt das Matt auf f7 und greift die Dame an",
+      "Er gewinnt den weißen Läufer",
+      "Er rochiert lang",
+      "Er fesselt die Dame"
+     ]
+    },
+    {
+     "q": "Welche Figur verteidigt f7 zu Beginn des Spiels?",
+     "options": [
+      "Nur der König",
+      "Die Dame und der König",
+      "Der Läufer auf f8",
+      "Beide Springer"
+     ]
+    },
+    {
+     "q": "Im Schäfermatt wirken welche zwei weißen Figuren auf f7 zusammen?",
+     "options": [
+      "Dame und Läufer",
+      "Zwei Springer",
+      "Turm und Springer",
+      "König und Dame"
+     ]
+    },
+    {
+     "q": "Was gewinnt Schwarz jedes Mal, wenn die frühe Dame gejagt wird?",
+     "options": [
+      "Ein Tempo: Entwicklung, während Weiß die Dame wieder zieht",
+      "Einen Bauern",
+      "Das Recht, zweimal zu rochieren",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Warum ist ...Nf6 eine gute Antwort auf Qf3?",
+     "options": [
+      "Es entwickelt und blockiert die f-Linie bis f7",
+      "Es greift die Dame direkt an",
+      "Es rochiert",
+      "Es gewinnt den Läufer auf c4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-traps",
+   "questions": [
+    {
+     "q": "Bei Legal's Matt: Welche Figur bietet Weiß an?",
+     "options": [
+      "Die Dame",
+      "Einen Turm",
+      "Einen Läufer",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Welche Figuren setzen bei Legal's Matt matt?",
+     "options": [
+      "Zwei Springer und ein Läufer",
+      "Dame und Turm",
+      "Zwei Türme",
+      "König und Bauer"
+     ]
+    },
+    {
+     "q": "Wofür steht „ICBM“ im Namen der Falle?",
+     "options": [
+      "Interkontinentalrakete",
+      "International Chess Board Master",
+      "Das sind die Initialen eines Spielers",
+      "Immediate Checkmate By Mate"
+     ]
+    },
+    {
+     "q": "Welche richtige Antwort hat Schwarz bei der Fried Liver statt des Zurückschlagens …Nxd5?",
+     "options": [
+      "…Na5",
+      "…Qe7",
+      "…Bc5",
+      "…f6"
+     ]
+    },
+    {
+     "q": "Welches schwache Feld zielen viele dieser Fallen an?",
+     "options": [
+      "f7 / f2",
+      "a7",
+      "h8",
+      "d1"
+     ]
+    },
+    {
+     "q": "Bei Legal's Matt: Welcher schwarze Zug ist der Fehler?",
+     "options": [
+      "5...Bh5?, die Fesselung behalten statt zu schlagen",
+      "3...d6",
+      "2...Nc6",
+      "1...e5"
+     ]
+    },
+    {
+     "q": "Bei Legal's Matt: Was ist Weiß' Schlüsselzug nach 5...Bh5?",
+     "options": [
+      "6.Nxe5!",
+      "6.g4",
+      "6.Qe2",
+      "6.Bxf7+ sofort"
+     ]
+    },
+    {
+     "q": "In der Fried-Liver-Linie: Welche Figuren gabelt der Springer nach ...Nxd5 Nxf7!?",
+     "options": [
+      "Dame und Turm",
+      "König und Läufer",
+      "Zwei Bauern",
+      "Dame und König"
+     ]
+    },
+    {
+     "q": "Was haben Legal's Matt und die ICBM-Falle gemeinsam?",
+     "options": [
+      "Ein überraschendes Opfer, das eine lose oder gefesselte Figur ausnutzt",
+      "Beide sind Remis",
+      "Beide nutzen Unterverwandlung",
+      "Beide sind Endspielfallen"
+     ]
+    },
+    {
+     "q": "Nach 1.e4 e5 2.Nf3 Nc6 3.Bc4 d6 4.Nc3 Bg4 5.h3 Bh5: Welcher Zug ist Weiß' bester?",
+     "options": [
+      "Nxe5",
+      "g4",
+      "d3",
+      "O-O"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-friedliver",
+   "questions": [
+    {
+     "q": "Welches Feld greifen Springer und Läufer von Weiß bei der Fried Liver an?",
+     "options": [
+      "f7",
+      "e5",
+      "d5",
+      "h7"
+     ]
+    },
+    {
+     "q": "Nach 4...d5 5.exd5: Welches Zurückschlagen ermöglicht das Opfer in der Fried Liver?",
+     "options": [
+      "5...Nxd5",
+      "5...Na5",
+      "5...Qxd5",
+      "5...b5"
+     ]
+    },
+    {
+     "q": "Was erreicht 6.Nxf7 Kxf7 7.Qf3+?",
+     "options": [
+      "Es zieht den schwarzen König ins Offene",
+      "Es gewinnt sofort einen Turm",
+      "Es erzwingt einen Damentausch",
+      "Es rochiert den weißen König"
+     ]
+    },
+    {
+     "q": "Wie sollte Weiß auf die Traxler (4...Bc5) antworten?",
+     "options": [
+      "Bxf7+, mit dem Läufer schlagen",
+      "Nxf7, Dame und Turm gabeln",
+      "Aufgeben",
+      "Qf3"
+     ]
+    },
+    {
+     "q": "In der Fried Liver: Wo landet der schwarze König nach 6.Nxf7 Kxf7 7.Qf3+?",
+     "options": [
+      "Auf e6, mitten auf dem Brett",
+      "Sicher rochiert",
+      "Auf g8",
+      "Auf e8"
+     ]
+    },
+    {
+     "q": "Warum funktioniert 4.Ng5 gegen 3...Bc5 nicht auf die gleiche Weise?",
+     "options": [
+      "Der Springer auf g5 kann einfach von der Dame geschlagen werden",
+      "Schwarz rochiert zuerst",
+      "Der Läufer auf c5 blockiert g5",
+      "Es ist illegal"
+     ]
+    },
+    {
+     "q": "In der Hauptvariante 5...Na5: Welche weiße Figur greift der Springer an?",
+     "options": [
+      "Der Läufer auf c4",
+      "Die Dame",
+      "Der Springer auf g5",
+      "Der König"
+     ]
+    },
+    {
+     "q": "Nach 5...Na5 6.Bb5+ c6: Was hat Schwarz für schnelle Entwicklung geopfert?",
+     "options": [
+      "Einen Bauern",
+      "Einen Turm",
+      "Die Dame",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Wie soll Weiß in der Traxler (4...Bc5) auf f7 schlagen?",
+     "options": [
+      "Mit dem Läufer, Bxf7+",
+      "Mit dem Springer, Nxf7",
+      "Mit der Dame",
+      "Weiß sollte gar nicht schlagen"
+     ]
+    },
+    {
+     "q": "Nach 7...Ke6: Welcher weiße Zug erhöht den Druck auf den gefesselten Springer auf d5?",
+     "options": [
+      "8.Nc3",
+      "8.Qxd5+",
+      "8.h4",
+      "8.Bb3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-englund",
+   "questions": [
+    {
+     "q": "Was ist Schwarz' erster Zug beim Englund-Gambit gegen 1.d4?",
+     "options": [
+      "1...e5",
+      "1...d5",
+      "1...Nf6",
+      "1...f5"
+     ]
+    },
+    {
+     "q": "In der Fallenlinie: Was schlägt die schwarze Dame auf Zug 5?",
+     "options": [
+      "Den Bauern auf b2",
+      "Den Bauern auf e5",
+      "Den Bauern auf f2",
+      "Den Turm auf a1"
+     ]
+    },
+    {
+     "q": "Welcher weiße Zug tappt in die Falle?",
+     "options": [
+      "6.Bc3",
+      "6.Nc3",
+      "6.e3",
+      "6.g3"
+     ]
+    },
+    {
+     "q": "Was ist Weiß' beste Antwort auf 5...Qxb2?",
+     "options": [
+      "6.Nc3",
+      "6.Bc3",
+      "6.Qd2",
+      "6.Bxe5"
+     ]
+    },
+    {
+     "q": "Was ist die Idee des Englund-Gambits?",
+     "options": [
+      "Einen Bauern geben, um Weiß in knifflige Stellungen zu ziehen",
+      "Sofort einen Bauern gewinnen",
+      "In ein ruhiges Endspiel kommen",
+      "Auf Zug drei rochieren"
+     ]
+    },
+    {
+     "q": "Welche schwarze Antwort auf 1.d4 bevorzugt das Video gegenüber dem Englund?",
+     "options": [
+      "Budapest (1...Nf6 2.c4 e5)",
+      "1...f6",
+      "1...h5",
+      "1...Na6"
+     ]
+    },
+    {
+     "q": "Was macht der schwarze Läufer nach 6.Bc3? Bb4!?",
+     "options": [
+      "Er fesselt den weißen Läufer",
+      "Er greift den König direkt an",
+      "Er fängt die weiße Dame",
+      "Er gibt Schach"
+     ]
+    },
+    {
+     "q": "Nach 6.Bc3? Bb4 7.Qd2 Bxc3 8.Qxc3??: Was ist der schwarze Zug?",
+     "options": [
+      "Qc1#, Schachmatt",
+      "Qxa1, gewinnt einen Turm",
+      "Nb4",
+      "Qxc3"
+     ]
+    },
+    {
+     "q": "Bevor du auf der Dame ein Tempo gewinnst, was solltest du prüfen?",
+     "options": [
+      "Jedes Schach und jede Fesselung des Gegners",
+      "Nur deine eigenen Drohungen",
+      "Nichts",
+      "Wie viele Bauern du hast"
+     ]
+    },
+    {
+     "q": "Nach 1.d4 e5 2.dxe5 Nc6 3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2 Qxb2: Was ist Weiß' bester Zug?",
+     "options": [
+      "Nc3",
+      "Bc3",
+      "Qc1",
+      "e3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-laskertrap",
+   "questions": [
+    {
+     "q": "Welche Eröffnung enthält die Lasker-Falle?",
+     "options": [
+      "The Albin Countergambit",
+      "The Queen's Gambit Declined",
+      "The Slav Defence",
+      "The London System"
+     ]
+    },
+    {
+     "q": "Welcher weiße Zug beginnt den Ärger?",
+     "options": [
+      "4.e3",
+      "4.Nf3",
+      "4.a3",
+      "4.g3"
+     ]
+    },
+    {
+     "q": "In welche Figur wandelt Schwarz mit Schach um?",
+     "options": [
+      "Springer",
+      "Dame",
+      "Turm",
+      "Läufer"
+     ]
+    },
+    {
+     "q": "Nach 5...dxe3: Was ist Weiß' bester Zug?",
+     "options": [
+      "6.fxe3, sofort zurückschlagen",
+      "6.Bxb4",
+      "6.Qa4+",
+      "6.Nf3"
+     ]
+    },
+    {
+     "q": "Welche Zugfolge beginnt das Albin Countergambit?",
+     "options": [
+      "1.d4 d5 2.c4 e5",
+      "1.e4 e5 2.f4",
+      "1.d4 Nf6 2.c4 e5",
+      "1.c4 e5"
+     ]
+    },
+    {
+     "q": "Was nimmt der d4-Bauer Weiß nach 3.dxe5 d4?",
+     "options": [
+      "Das Feld c3 für Weiß' Springer",
+      "Weiß' Recht zu rochieren",
+      "Die e-Linie",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Warum wandelt Schwarz auf g1 in einen Springer um, nicht in eine Dame?",
+     "options": [
+      "Der Springer gibt Schach; eine Dame würde zuerst Qxd8+ erlauben",
+      "Damen können auf g1 nicht umwandeln",
+      "Ein Springer ist mehr wert",
+      "Um Patt zu vermeiden"
+     ]
+    },
+    {
+     "q": "Nach 8.Rxg1: Welcher schwarze Zug gewinnt die weiße Dame?",
+     "options": [
+      "8...Bg4+",
+      "8...Qh4",
+      "8...Nc6",
+      "8...Bxb4"
+     ]
+    },
+    {
+     "q": "Wofür ist die Lasker-Falle ein berühmtes Beispiel?",
+     "options": [
+      "Unterverwandlung",
+      "Lange Rochade",
+      "En passant",
+      "Ein Patt-Trick"
+     ]
+    },
+    {
+     "q": "Wie gewinnt Schwarz den Bauern zurück, auch nach Weiß' bestem 6.fxe3?",
+     "options": [
+      "...Qh4+ und ...Qe4, Angriff auf Turm und lose Bauern",
+      "...Bxd2+",
+      "...f5",
+      "Schwarz kann nicht"
+     ]
+    }
+   ]
+  }
+ ]
+}

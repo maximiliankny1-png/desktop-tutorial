@@ -1,0 +1,1923 @@
+{
+ "chunk": 1,
+ "courses": [
+  {
+   "id": "b-rules",
+   "title": "Rules & First Checkmates"
+  },
+  {
+   "id": "b-tactics",
+   "title": "Basic Tactics"
+  },
+  {
+   "id": "b-openings",
+   "title": "Opening Principles"
+  },
+  {
+   "id": "b-optraps",
+   "title": "Common Opening Traps"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "b-moves",
+   "questions": [
+    {
+     "q": "How does the rook move?",
+     "options": [
+      "Up, down and sideways any distance",
+      "Diagonally",
+      "In an L shape",
+      "One square at a time"
+     ]
+    },
+    {
+     "q": "Which statement about the bishop is true?",
+     "options": [
+      "It always stays on squares of its starting colour",
+      "It can jump over pieces",
+      "It moves like a rook",
+      "It can only move forward"
+     ]
+    },
+    {
+     "q": "The queen moves like which two pieces combined?",
+     "options": [
+      "Rook and bishop",
+      "Knight and king",
+      "Pawn and rook",
+      "Bishop and knight"
+     ]
+    },
+    {
+     "q": "Which piece can jump over other pieces?",
+     "options": [
+      "The knight",
+      "The bishop",
+      "The queen",
+      "The rook"
+     ]
+    },
+    {
+     "q": "How does a pawn capture?",
+     "options": [
+      "Diagonally forward",
+      "Straight forward",
+      "Backwards",
+      "Sideways"
+     ]
+    },
+    {
+     "q": "How far can a king move in one turn?",
+     "options": [
+      "One square in any direction",
+      "Two squares in a straight line",
+      "Any distance diagonally",
+      "Like a knight"
+     ]
+    },
+    {
+     "q": "A pawn on its starting square may move…",
+     "options": [
+      "One or two squares forward",
+      "Only one square forward",
+      "Two squares diagonally",
+      "One square sideways"
+     ]
+    },
+    {
+     "q": "Can a pawn ever move backwards?",
+     "options": [
+      "No, never",
+      "Yes, when capturing",
+      "Yes, after it promotes to a pawn",
+      "Only on the first move"
+     ]
+    },
+    {
+     "q": "A bishop that starts on a dark square…",
+     "options": [
+      "Stays on dark squares all game",
+      "Switches colour after a capture",
+      "Can reach light squares by moving straight",
+      "Must move to a light square first"
+     ]
+    },
+    {
+     "q": "How many different kinds of piece does each side have?",
+     "options": [
+      "Six",
+      "Five",
+      "Eight",
+      "Sixteen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-special",
+   "questions": [
+    {
+     "q": "What is stalemate?",
+     "options": [
+      "The king is in check and can't escape",
+      "The player to move is not in check but has no legal moves: a draw",
+      "A player runs out of time",
+      "Both players agree to a draw"
+     ]
+    },
+    {
+     "q": "When can a pawn capture en passant?",
+     "options": [
+      "Any time it is next to an enemy pawn",
+      "Right after an enemy pawn advances two squares from its start and lands beside it",
+      "Only on the 8th rank",
+      "Only when giving check"
+     ]
+    },
+    {
+     "q": "What is under-promotion?",
+     "options": [
+      "Promoting a pawn to anything other than a queen",
+      "Promoting on the 7th rank",
+      "Refusing to promote",
+      "Promoting two pawns at once"
+     ]
+    },
+    {
+     "q": "Under touch-move, how should you start castling?",
+     "options": [
+      "Touch the rook first",
+      "Touch the king first",
+      "Touch both at once",
+      "It doesn't matter"
+     ]
+    },
+    {
+     "q": "What happens after 75 moves with no capture and no pawn move?",
+     "options": [
+      "Nothing, play continues",
+      "You may claim a draw",
+      "The game is drawn automatically",
+      "The player with more material wins"
+     ]
+    },
+    {
+     "q": "Which pieces move when you castle?",
+     "options": [
+      "The king and one rook",
+      "The king and the queen",
+      "Only the king",
+      "A rook and a knight"
+     ]
+    },
+    {
+     "q": "A pawn reaches the last rank. Which piece can it NOT become?",
+     "options": [
+      "A king",
+      "A knight",
+      "A rook",
+      "A bishop"
+     ]
+    },
+    {
+     "q": "After 50 moves by each side with no capture and no pawn move, a player…",
+     "options": [
+      "May claim a draw",
+      "Loses on time",
+      "Must resign",
+      "Must move a pawn"
+     ]
+    },
+    {
+     "q": "Your opponent's pawn has just moved two squares and lands next to your pawn. When must you capture en passant?",
+     "options": [
+      "Right away, on your very next move, or never",
+      "Any time later in the game",
+      "Only if it gives check",
+      "Only with a knight"
+     ]
+    },
+    {
+     "q": "In over-the-board play, with which hand should you press the clock?",
+     "options": [
+      "The same hand you moved with",
+      "Always the left hand",
+      "Always the right hand",
+      "Either hand, before moving"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-check",
+   "questions": [
+    {
+     "q": "What is check?",
+     "options": [
+      "The king is attacked",
+      "The king is captured",
+      "The game is drawn",
+      "A piece is pinned"
+     ]
+    },
+    {
+     "q": "Which is NOT a way to get out of check?",
+     "options": [
+      "Castling",
+      "Moving the king",
+      "Blocking",
+      "Capturing the attacker"
+     ]
+    },
+    {
+     "q": "What is checkmate?",
+     "options": [
+      "Check with no legal way out",
+      "Any check",
+      "A draw",
+      "Losing your queen"
+     ]
+    },
+    {
+     "q": "Is the king ever actually captured?",
+     "options": [
+      "No, the game ends at checkmate",
+      "Yes, then the game ends",
+      "Only in blitz",
+      "Only by a pawn"
+     ]
+    },
+    {
+     "q": "What is stalemate?",
+     "options": [
+      "No legal moves but not in check: a draw",
+      "A win for the attacker",
+      "A checkmate with two rooks",
+      "Running out of time"
+     ]
+    },
+    {
+     "q": "Your king is in check. Can you castle out of it?",
+     "options": [
+      "No, castling out of check is not allowed",
+      "Yes, always",
+      "Only on the queenside",
+      "Only if the rook hasn't moved"
+     ]
+    },
+    {
+     "q": "A knight gives check. Which defence is impossible?",
+     "options": [
+      "Blocking the check",
+      "Moving the king",
+      "Capturing the knight",
+      "Capturing the knight with the king if it's undefended"
+     ]
+    },
+    {
+     "q": "The side to move has no legal moves and IS in check. What is it?",
+     "options": [
+      "Checkmate",
+      "Stalemate",
+      "A draw by repetition",
+      "Nothing special"
+     ]
+    },
+    {
+     "q": "Which pair can force checkmate against a lone king on their own (with their king)?",
+     "options": [
+      "Two bishops",
+      "Two knights",
+      "One bishop",
+      "One knight"
+     ]
+    },
+    {
+     "q": "When you are winning easily, why must you watch out for stalemate?",
+     "options": [
+      "A stalemate turns your win into a draw",
+      "Stalemate means you lose",
+      "Stalemate gives the opponent a free move",
+      "It doesn't matter when you are winning"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-qmate",
+   "questions": [
+    {
+     "q": "Which corner should you aim for?",
+     "options": [
+      "The one closest to your king",
+      "One far from your own king, so your king doesn't interfere",
+      "Always a1",
+      "The middle of the board"
+     ]
+    },
+    {
+     "q": "Where should your queen be relative to the enemy king?",
+     "options": [
+      "Right next to it",
+      "A knight's jump away",
+      "On the opposite edge",
+      "On the same diagonal"
+     ]
+    },
+    {
+     "q": "What do you do once the enemy king touches the corner?",
+     "options": [
+      "Keep following it with the queen",
+      "Stop following and bring your own king",
+      "Trade queens",
+      "Give a check"
+     ]
+    },
+    {
+     "q": "What is the danger if you keep shadowing the king in the corner?",
+     "options": [
+      "Losing the queen",
+      "Stalemate",
+      "Threefold repetition",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "With two queens, what is the simple safe method?",
+     "options": [
+      "Bring your king first",
+      "Keep giving checks while blocking lines, so stalemate can't happen",
+      "Trade one queen",
+      "Push pawns"
+     ]
+    },
+    {
+     "q": "Why do you pick a corner away from your own king?",
+     "options": [
+      "So your king doesn't get in the way of the box",
+      "Because kings can't enter corners",
+      "To avoid the 50-move rule",
+      "So the queen is safer"
+     ]
+    },
+    {
+     "q": "While you shadow the king, what stays the same each move?",
+     "options": [
+      "The queen keeps a knight's-jump distance from the king",
+      "The queen stays next to the king",
+      "The queen gives check every move",
+      "The queen stays on the back rank"
+     ]
+    },
+    {
+     "q": "Where does your king ideally go before the mate?",
+     "options": [
+      "Diagonally opposite the corner, outside the box",
+      "Into the corner itself",
+      "Next to its own queen on the edge",
+      "Anywhere, the queen mates alone"
+     ]
+    },
+    {
+     "q": "Where does the queen usually deliver the final mate in the corner?",
+     "options": [
+      "One square diagonally from the corner, protected by the king",
+      "In the opposite corner",
+      "Two squares away, unprotected",
+      "On the same rank as your king"
+     ]
+    },
+    {
+     "q": "How many squares should you leave the cornered king to shuffle between while your king comes?",
+     "options": [
+      "Two",
+      "None",
+      "One",
+      "Four"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-rmate",
+   "questions": [
+    {
+     "q": "Where must the enemy king be to checkmate with king and rook?",
+     "options": [
+      "On the edge of the board",
+      "In the centre",
+      "Next to its pawns",
+      "Anywhere"
+     ]
+    },
+    {
+     "q": "Can you mate with the rook alone, without your king?",
+     "options": [
+      "No, the king must help",
+      "Yes, always",
+      "Only in the corner",
+      "Only with a check"
+     ]
+    },
+    {
+     "q": "What does the rook create in this technique?",
+     "options": [
+      "A box the king can't leave",
+      "A fork",
+      "A pin",
+      "A fortress"
+     ]
+    },
+    {
+     "q": "If no rook move makes the box smaller, what do you do?",
+     "options": [
+      "Make a king move",
+      "Give a random check",
+      "Offer a draw",
+      "Move the rook back"
+     ]
+    },
+    {
+     "q": "What danger must you avoid when the box is tiny?",
+     "options": [
+      "Stalemate",
+      "Losing on time",
+      "Promotion",
+      "Castling"
+     ]
+    },
+    {
+     "q": "Why must your king help in the rook mate?",
+     "options": [
+      "The rook alone can't cover the escape squares",
+      "The king gives the final check",
+      "The rook can't move without the king",
+      "Kings must always be next to rooks"
+     ]
+    },
+    {
+     "q": "What should you do first in the technique?",
+     "options": [
+      "Bring your king up to defend the rook",
+      "Give as many checks as possible",
+      "Put the rook in a corner",
+      "Push the enemy king to the centre"
+     ]
+    },
+    {
+     "q": "What happens to the box over the moves?",
+     "options": [
+      "It keeps getting smaller",
+      "It stays the same size",
+      "It gets bigger",
+      "It moves to the other side"
+     ]
+    },
+    {
+     "q": "The enemy king attacks your undefended rook. A good reply is…",
+     "options": [
+      "Move the rook far away along the same line",
+      "Give up the rook",
+      "Move the king away from the rook",
+      "Offer a draw"
+     ]
+    },
+    {
+     "q": "King and rook against king is…",
+     "options": [
+      "A forced win",
+      "Always a draw",
+      "A win only with the queen",
+      "A win only in the centre"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-ladder",
+   "questions": [
+    {
+     "q": "Does the ladder mate need the attacking king's help?",
+     "options": [
+      "No, the two rooks do it alone",
+      "Yes, always",
+      "Only in the corner",
+      "Only with a pawn"
+     ]
+    },
+    {
+     "q": "What does each rook do in the ladder?",
+     "options": [
+      "Cuts off one rank at a time",
+      "Attacks pawns",
+      "Stays on the back rank",
+      "Protects the other rook"
+     ]
+    },
+    {
+     "q": "What if the enemy king attacks one of your rooks?",
+     "options": [
+      "Slide the rook far away along the same rank",
+      "Give up the rook",
+      "Trade rooks",
+      "Move your king"
+     ]
+    },
+    {
+     "q": "Where is the king checkmated?",
+     "options": [
+      "On the edge of the board",
+      "In the centre",
+      "Next to your rooks",
+      "Anywhere"
+     ]
+    },
+    {
+     "q": "Roughly how many moves does the ladder take?",
+     "options": [
+      "About seven",
+      "About 50",
+      "Exactly 2",
+      "About 30"
+     ]
+    },
+    {
+     "q": "Can the ladder also run along files instead of ranks?",
+     "options": [
+      "Yes, it works the same way",
+      "No, only ranks",
+      "Only with a queen",
+      "Only on the a-file"
+     ]
+    },
+    {
+     "q": "Which other pair can do the same ladder mate?",
+     "options": [
+      "Queen and rook",
+      "Two knights",
+      "Bishop and knight",
+      "Two bishops"
+     ]
+    },
+    {
+     "q": "Why is the last rook check on the edge checkmate?",
+     "options": [
+      "The other rook covers the escape rank",
+      "The king blocks itself",
+      "The king is pinned",
+      "The rook is protected by a pawn"
+     ]
+    },
+    {
+     "q": "In the ladder, the rooks…",
+     "options": [
+      "Take turns giving check, one rank further each time",
+      "Both give check at once",
+      "Stay next to each other on one rank",
+      "Wait for the king to move first"
+     ]
+    },
+    {
+     "q": "What does the rook that is NOT giving check do?",
+     "options": [
+      "Cuts off the rank the king just left",
+      "Protects your king",
+      "Goes to the corner",
+      "Nothing"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-stalemate",
+   "questions": [
+    {
+     "q": "What is stalemate?",
+     "options": [
+      "No legal move and not in check: a draw",
+      "Checkmate",
+      "A win on time",
+      "A repetition"
+     ]
+    },
+    {
+     "q": "When does stalemate often happen by accident?",
+     "options": [
+      "When the winning side takes the last squares without check",
+      "When the kings are far apart",
+      "When both sides castle",
+      "Only in the opening"
+     ]
+    },
+    {
+     "q": "How can the losing side use stalemate?",
+     "options": [
+      "As a way to save the game with a draw",
+      "To win the game",
+      "To gain material",
+      "It can't"
+     ]
+    },
+    {
+     "q": "Before your move in a winning position, what should you check?",
+     "options": [
+      "That the opponent still has a legal move",
+      "Your clock",
+      "The opening name",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Which piece most often causes accidental stalemate?",
+     "options": [
+      "The queen",
+      "A pawn",
+      "The king",
+      "A knight"
+     ]
+    },
+    {
+     "q": "You are a queen up. Your opponent's only legal moves are king moves. Before taking away a square, you should check…",
+     "options": [
+      "That the king still has a legal move after your move",
+      "That you give check",
+      "That your king is in the centre",
+      "Nothing; you can't stalemate when ahead"
+     ]
+    },
+    {
+     "q": "Is stalemate a win for the side with more material?",
+     "options": [
+      "No, it's a draw",
+      "Yes, on points",
+      "Yes, if the advantage is a queen or more",
+      "Only in blitz"
+     ]
+    },
+    {
+     "q": "You're losing badly. What can you look for?",
+     "options": [
+      "A way to leave your king with no legal moves while not in check",
+      "Giving up your king",
+      "Moving twice in a row",
+      "Repeating moves only with pawns"
+     ]
+    },
+    {
+     "q": "A king has no legal moves, but its side can still move a pawn. Is it stalemate?",
+     "options": [
+      "No, there is still a legal move",
+      "Yes, the king is stuck",
+      "Yes, if it's not in check",
+      "Only if the pawn is blocked later"
+     ]
+    },
+    {
+     "q": "The side to move is not in check and has no legal moves. The result is…",
+     "options": [
+      "A draw",
+      "A win for the side to move",
+      "A loss for the side to move",
+      "The game goes on"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-values",
+   "questions": [
+    {
+     "q": "How many points is a rook worth?",
+     "options": [
+      "5",
+      "3",
+      "1",
+      "9"
+     ]
+    },
+    {
+     "q": "Why is a rook worth more than a bishop?",
+     "options": [
+      "It can reach squares of both colours",
+      "It can jump",
+      "It moves diagonally",
+      "It protects the king"
+     ]
+    },
+    {
+     "q": "Where is a knight weakest?",
+     "options": [
+      "In a corner or on the edge",
+      "In the centre",
+      "Next to the enemy king",
+      "On a dark square"
+     ]
+    },
+    {
+     "q": "Which piece is the most powerful?",
+     "options": [
+      "The queen",
+      "The rook",
+      "The knight",
+      "The bishop"
+     ]
+    },
+    {
+     "q": "Are piece values absolute rules?",
+     "options": [
+      "No, they're guidelines that depend on the position",
+      "Yes, always",
+      "Only in the opening",
+      "Only for pawns"
+     ]
+    },
+    {
+     "q": "What is a knight worth in standard points?",
+     "options": [
+      "3",
+      "1",
+      "5",
+      "9"
+     ]
+    },
+    {
+     "q": "You give a rook (5) for a bishop (3). In points you…",
+     "options": [
+      "Lose 2",
+      "Win 2",
+      "Break even",
+      "Lose 5"
+     ]
+    },
+    {
+     "q": "Which trade wins material for you?",
+     "options": [
+      "Your knight for their rook",
+      "Your rook for their knight",
+      "Your queen for their rook",
+      "Your bishop for their pawn"
+     ]
+    },
+    {
+     "q": "Why is the king called priceless?",
+     "options": [
+      "Losing it loses the game",
+      "It can't be attacked",
+      "It is worth exactly 10",
+      "It never moves"
+     ]
+    },
+    {
+     "q": "Knights are especially good in…",
+     "options": [
+      "Crowded, closed positions",
+      "Wide open endgames",
+      "Pawn races",
+      "The corners"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-hanging",
+   "questions": [
+    {
+     "q": "What is a hanging piece?",
+     "options": [
+      "An undefended piece that can be taken for free",
+      "A pinned piece",
+      "A piece on the edge",
+      "A promoted pawn"
+     ]
+    },
+    {
+     "q": "What should you scan for every move?",
+     "options": [
+      "Undefended pieces on both sides",
+      "Only your king",
+      "Only pawns",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Why is a check like Qd5+ powerful against loose pieces?",
+     "options": [
+      "It can fork the king and a hanging piece",
+      "It always mates",
+      "It traps the queen",
+      "It forces a draw"
+     ]
+    },
+    {
+     "q": "If a rook and a bishop both hang, which should you usually take?",
+     "options": [
+      "The rook, if possible",
+      "The bishop",
+      "Neither",
+      "It doesn't matter"
+     ]
+    },
+    {
+     "q": "How can you protect yourself from hanging-piece tactics?",
+     "options": [
+      "Keep your pieces defended",
+      "Move the king every turn",
+      "Trade queens early",
+      "Never castle"
+     ]
+    },
+    {
+     "q": "A piece is defended once and attacked twice. Is it safe?",
+     "options": [
+      "No, it can fall",
+      "Yes, any defence is enough",
+      "Yes, if it's a knight",
+      "Only if the attackers are pawns"
+     ]
+    },
+    {
+     "q": "Your opponent's last move left a piece undefended. What should you look for first?",
+     "options": [
+      "A check or a fork that also attacks it",
+      "A quiet pawn move",
+      "Castling",
+      "Trading queens"
+     ]
+    },
+    {
+     "q": "Tactics like forks and skewers usually need…",
+     "options": [
+      "Loose (undefended) pieces",
+      "Locked pawn chains",
+      "Both kings castled",
+      "An open h-file"
+     ]
+    },
+    {
+     "q": "Before you move, which question helps you not hang pieces?",
+     "options": [
+      "Which of my pieces are undefended after this move?",
+      "How fast can I move?",
+      "Which pawn is furthest forward?",
+      "How many moves until castling?"
+     ]
+    },
+    {
+     "q": "A check that also attacks a loose piece is strong because…",
+     "options": [
+      "The check must be answered first, then you take the piece",
+      "Checks win the game",
+      "It forces a draw",
+      "The piece can't move during check"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-double",
+   "questions": [
+    {
+     "q": "What is a fork?",
+     "options": [
+      "One piece attacking two or more enemy pieces at once",
+      "Two pieces attacking one",
+      "A pinned piece",
+      "A pawn promotion"
+     ]
+    },
+    {
+     "q": "Which pieces can fork?",
+     "options": [
+      "Any piece, including pawns and the king",
+      "Only knights",
+      "Only queens",
+      "Only bishops"
+     ]
+    },
+    {
+     "q": "In the c3-Sicilian example, which move forked king and knight?",
+     "options": [
+      "Qa4+",
+      "Nf3",
+      "Bb5",
+      "e5"
+     ]
+    },
+    {
+     "q": "Why are forks with check so effective?",
+     "options": [
+      "The check must be answered first, so the other piece falls",
+      "Checks win the queen",
+      "They force stalemate",
+      "They let you castle"
+     ]
+    },
+    {
+     "q": "Which targets are best for forks?",
+     "options": [
+      "The king and undefended pieces",
+      "Defended pawns",
+      "Your own pieces",
+      "Empty squares"
+     ]
+    },
+    {
+     "q": "Which piece is most famous for forks?",
+     "options": [
+      "The knight",
+      "The king",
+      "The rook",
+      "The bishop"
+     ]
+    },
+    {
+     "q": "A pawn attacks a knight and a bishop at once. This is…",
+     "options": [
+      "A pawn fork",
+      "A pin",
+      "A skewer",
+      "Stalemate"
+     ]
+    },
+    {
+     "q": "How can you set up a fork that isn't there yet?",
+     "options": [
+      "Deflect or remove a defender first",
+      "Castle first",
+      "Trade queens",
+      "Move a pawn backwards"
+     ]
+    },
+    {
+     "q": "Your opponent forks your rook and knight. Usually you…",
+     "options": [
+      "Save the more valuable piece, the rook",
+      "Save the knight",
+      "Give up both and attack",
+      "Resign"
+     ]
+    },
+    {
+     "q": "Why can a king fork pieces?",
+     "options": [
+      "It attacks every square next to it",
+      "It can jump",
+      "It moves two squares",
+      "It can't; kings never fork"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-discovered",
+   "questions": [
+    {
+     "q": "What is a discovered attack?",
+     "options": [
+      "Moving a piece to unleash an attack by a piece behind it",
+      "Attacking with a pawn",
+      "A check with the queen",
+      "Castling with check"
+     ]
+    },
+    {
+     "q": "Which pieces can be unleashed in a discovered attack?",
+     "options": [
+      "Long-range pieces: bishop, rook, queen",
+      "Only knights",
+      "Only the king",
+      "Only pawns"
+     ]
+    },
+    {
+     "q": "Why are discovered attacks so strong?",
+     "options": [
+      "The moving piece can create a second threat at the same time",
+      "They're always checkmate",
+      "They can't be defended",
+      "They win the king"
+     ]
+    },
+    {
+     "q": "What is a discovered check?",
+     "options": [
+      "A discovered attack where the unleashed piece checks the king",
+      "A check by the knight",
+      "A stalemate",
+      "A blocked check"
+     ]
+    },
+    {
+     "q": "What should you look for to find them?",
+     "options": [
+      "A long-range piece lined up on a target with your piece in between",
+      "Pawns on the 7th rank",
+      "Kings in the centre",
+      "Open h-files"
+     ]
+    },
+    {
+     "q": "In a discovered attack, which piece moves?",
+     "options": [
+      "The piece in front, uncovering the one behind",
+      "The long-range piece behind",
+      "The king",
+      "Only a pawn"
+     ]
+    },
+    {
+     "q": "Why can't a knight be the piece that is 'unleashed' behind?",
+     "options": [
+      "A knight doesn't attack along lines",
+      "A knight can't move",
+      "A knight is worth too little",
+      "Knights always stay in front"
+     ]
+    },
+    {
+     "q": "A discovered check with a second threat usually wins material because…",
+     "options": [
+      "The opponent must answer the check and can't save the other piece",
+      "Checks remove pieces automatically",
+      "The king can't move",
+      "It forces stalemate"
+     ]
+    },
+    {
+     "q": "You see your queen and the opponent's bishop on one line with your own knight between them. This is…",
+     "options": [
+      "A chance for a discovered attack",
+      "A pin on your knight",
+      "A skewer against you",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "How do you defend against a discovered attack?",
+     "options": [
+      "Notice the line and move valuable pieces off it",
+      "Castle every time",
+      "Push all your pawns",
+      "Trade your king"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-pin",
+   "questions": [
+    {
+     "q": "What is an absolute pin?",
+     "options": [
+      "A pin against the king: the piece can't legally move",
+      "A pin against the queen",
+      "Any pin by a queen",
+      "A pin that can be broken"
+     ]
+    },
+    {
+     "q": "Which pieces can pin?",
+     "options": [
+      "Bishops, rooks and queens",
+      "Only knights",
+      "Kings and pawns",
+      "Only the queen"
+     ]
+    },
+    {
+     "q": "What does 'put PP on the PP' mean?",
+     "options": [
+      "Put pressure on the pinned piece",
+      "Push pawns past the pin",
+      "Play passively when pinned",
+      "Promote a pawn"
+     ]
+    },
+    {
+     "q": "Why can a pinned pawn fail to defend?",
+     "options": [
+      "Capturing would expose its king, so it can't recapture",
+      "Pawns never defend",
+      "It can only move forward",
+      "It's always attacked twice"
+     ]
+    },
+    {
+     "q": "What is a relative pin?",
+     "options": [
+      "The piece behind is valuable but not the king, so moving is legal but costly",
+      "The piece behind is the king",
+      "A pin by a pawn",
+      "A pin that lasts one move"
+     ]
+    },
+    {
+     "q": "Can a piece in an absolute pin move along the line of the pin?",
+     "options": [
+      "Yes, if it stays on the line between the attacker and the king",
+      "Never",
+      "Only knights can",
+      "Only if it captures the king"
+     ]
+    },
+    {
+     "q": "In an absolute pin, which piece stands behind the pinned piece?",
+     "options": [
+      "The king",
+      "The queen",
+      "A pawn",
+      "Any rook"
+     ]
+    },
+    {
+     "q": "The bishop pinning your knight to your queen can be asked with h3. What's the idea?",
+     "options": [
+      "Make it decide: take the knight or retreat",
+      "Win the bishop for free every time",
+      "Castle faster",
+      "Stalemate the opponent"
+     ]
+    },
+    {
+     "q": "Why should you attack a pinned piece again?",
+     "options": [
+      "It can't run away, so it often falls",
+      "Pinned pieces are worth less",
+      "It forces a draw",
+      "It unpins it"
+     ]
+    },
+    {
+     "q": "A pinned pawn in front of a king…",
+     "options": [
+      "Can't recapture or defend along the pin",
+      "Defends normally",
+      "Can move backwards",
+      "Protects the king better"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tac-skewer",
+   "questions": [
+    {
+     "q": "In a skewer, which piece is in front?",
+     "options": [
+      "The less valuable piece",
+      "The more important piece",
+      "Always a pawn",
+      "Always the king's own rook"
+     ]
+    },
+    {
+     "q": "What is the key difference from a pin, according to the video?",
+     "options": [
+      "In a skewer the front piece has to move",
+      "In a skewer nothing is captured",
+      "Pins only happen on diagonals",
+      "Skewers need two pieces"
+     ]
+    },
+    {
+     "q": "Why was Queen a2 check called a skewer you should NOT play?",
+     "options": [
+      "It's illegal",
+      "The queen just gets captured on the next move",
+      "It's stalemate",
+      "It allows castling"
+     ]
+    },
+    {
+     "q": "Which movie is mentioned in the video?",
+     "options": [
+      "The Queen's Gambit",
+      "Searching for Bobby Fischer",
+      "Pawn Sacrifice",
+      "Queen of Katwe"
+     ]
+    },
+    {
+     "q": "In the final example, what first move set up the pin/skewer?",
+     "options": [
+      "Bishop c4",
+      "Rook takes the bishop on e6 (Rxe6)",
+      "Queen h5",
+      "King f1"
+     ]
+    },
+    {
+     "q": "A queen stands in front of a rook on one file and you attack the queen. What do you win if it moves?",
+     "options": [
+      "The rook behind it",
+      "The queen",
+      "Nothing",
+      "A pawn"
+     ]
+    },
+    {
+     "q": "Which pieces can skewer?",
+     "options": [
+      "Bishops, rooks and queens",
+      "Only knights",
+      "Only pawns",
+      "Only the king"
+     ]
+    },
+    {
+     "q": "Which line type can a bishop skewer along?",
+     "options": [
+      "Diagonals",
+      "Files",
+      "Ranks",
+      "L-shapes"
+     ]
+    },
+    {
+     "q": "A skewer that hangs the skewering piece is…",
+     "options": [
+      "Often bad: the opponent just takes it",
+      "Always winning",
+      "A discovered check",
+      "Stalemate"
+     ]
+    },
+    {
+     "q": "A check that wins the piece behind the king is called…",
+     "options": [
+      "An absolute skewer",
+      "A relative pin",
+      "En passant",
+      "A fork"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-principles",
+   "questions": [
+    {
+     "q": "Which squares does the video call the most important squares in the opening?",
+     "options": [
+      "The four corner squares",
+      "The four centre squares (d4, e4, d5, e5)",
+      "The squares in front of your king",
+      "The 7th rank"
+     ]
+    },
+    {
+     "q": "According to the video, what should you do when you face an opening you've never seen?",
+     "options": [
+      "Copy your opponent's moves",
+      "Play a pawn on the edge of the board",
+      "Follow the opening principles instead of memorised moves",
+      "Bring the queen out to attack early"
+     ]
+    },
+    {
+     "q": "Why is castling recommended?",
+     "options": [
+      "It protects the king and also develops a rook towards the centre",
+      "It wins a pawn",
+      "It is required before move 10",
+      "It stops all checks"
+     ]
+    },
+    {
+     "q": "Against 1.c4 (the English), which reply did the video prefer because it follows all the principles?",
+     "options": [
+      "1...a6",
+      "1...Nh6",
+      "1...e5",
+      "1...h5"
+     ]
+    },
+    {
+     "q": "Against the Bird Opening (1.f4), what did the video suggest instead of 1...e5?",
+     "options": [
+      "1...d5",
+      "1...g5",
+      "1...Qh4",
+      "1...b5"
+     ]
+    },
+    {
+     "q": "What happens to a king left in the centre when the position opens?",
+     "options": [
+      "It gets attacked and often trapped",
+      "It becomes safer",
+      "Nothing changes",
+      "It can castle twice"
+     ]
+    },
+    {
+     "q": "Besides moving a pawn to the centre, how else can you fight for the centre?",
+     "options": [
+      "Put pressure on central squares with pieces",
+      "Push the a- and h-pawns",
+      "Keep all pieces at home",
+      "Move the king forward"
+     ]
+    },
+    {
+     "q": "Against an opening you don't know, which move is usually good?",
+     "options": [
+      "A central pawn move or a developing move",
+      "An early queen raid",
+      "Moving the same knight three times",
+      "Pushing the rook pawns"
+     ]
+    },
+    {
+     "q": "Which pieces should you usually develop first?",
+     "options": [
+      "Knights and bishops",
+      "Queen and rooks",
+      "King and queen",
+      "The rook pawns"
+     ]
+    },
+    {
+     "q": "What does castling do besides protecting the king?",
+     "options": [
+      "Brings a rook towards the centre",
+      "Wins a pawn",
+      "Develops the queen",
+      "Gives check"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-1000",
+   "questions": [
+    {
+     "q": "What are the three 'golden rules' named in the video?",
+     "options": [
+      "Attack, sacrifice, checkmate",
+      "Centre control, king safety, piece development",
+      "Queen out, push pawns, trade pieces",
+      "Castle, fianchetto, pin"
+     ]
+    },
+    {
+     "q": "What is a tempo, as explained in the video?",
+     "options": [
+      "A type of checkmate",
+      "A single move/turn: wasting one lets your opponent develop more",
+      "A pawn on the 5th rank",
+      "A time control"
+     ]
+    },
+    {
+     "q": "Which saying about knights is quoted?",
+     "options": [
+      "A knight on the rim is dim",
+      "Knights belong in the corner",
+      "Knights before pawns",
+      "Never trade a knight"
+     ]
+    },
+    {
+     "q": "Why should you not bring the queen out too early?",
+     "options": [
+      "It can't move backwards",
+      "It becomes a target and your opponent develops while chasing it",
+      "It's against the rules before move 5",
+      "The queen is weak in the opening"
+     ]
+    },
+    {
+     "q": "Where does the video suggest rooks usually belong once the opening is finished?",
+     "options": [
+      "On the a- and h-files",
+      "On the central d- and e-files",
+      "In front of the king",
+      "On the 2nd rank only"
+     ]
+    },
+    {
+     "q": "Why is a knight on e2 often a poor first square?",
+     "options": [
+      "It blocks your own bishop",
+      "It can be captured at once",
+      "It can't move from there",
+      "It stops castling forever"
+     ]
+    },
+    {
+     "q": "Your opponent plays 1...b6 and leaves the centre. A good plan is to…",
+     "options": [
+      "Take more of the centre with a second centre pawn",
+      "Copy the move with b3",
+      "Bring the queen out at once",
+      "Push the h-pawn"
+     ]
+    },
+    {
+     "q": "Which pawn moves are best in the opening?",
+     "options": [
+      "Centre pawns and pawns that let a piece develop",
+      "Rook pawns",
+      "Any pawn, as many as possible",
+      "Pawns in front of your castled king"
+     ]
+    },
+    {
+     "q": "After castling, what is the next step for the rooks?",
+     "options": [
+      "Connect them and bring them to central files",
+      "Keep them in the corners",
+      "Trade them at once",
+      "Lift them to the 3rd rank immediately"
+     ]
+    },
+    {
+     "q": "What happens if you attack before your pieces are developed?",
+     "options": [
+      "You attack with too few pieces and fall behind",
+      "You always win material",
+      "The opponent can't castle",
+      "Nothing, it's the best plan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-scholar",
+   "questions": [
+    {
+     "q": "Which square does Scholar's Mate target?",
+     "options": [
+      "f7 (f2 for White)",
+      "e5",
+      "h7",
+      "d5"
+     ]
+    },
+    {
+     "q": "After White's Qf3 threatening f7 again, what does the video recommend?",
+     "options": [
+      "Resign",
+      "Develop the knight to f6 to block",
+      "Move the king",
+      "Push the a-pawn"
+     ]
+    },
+    {
+     "q": "What is the main benefit of attacking White's early queen?",
+     "options": [
+      "It wins material immediately",
+      "You develop with tempo while White wastes moves",
+      "It forces a draw",
+      "It stops castling forever"
+     ]
+    },
+    {
+     "q": "Which motto about counter-play does the video give?",
+     "options": [
+      "Attack on the side when attacked in the centre",
+      "If attacked on the side, counter in the centre",
+      "Always trade queens",
+      "Never move pawns"
+     ]
+    },
+    {
+     "q": "What happened to the greedy queen in the video?",
+     "options": [
+      "It mated Black",
+      "It got trapped after grabbing a pawn",
+      "It was traded",
+      "It promoted"
+     ]
+    },
+    {
+     "q": "After 1.e4 e5 2.Bc4 Nc6 3.Qh5, why is 3...g6 good?",
+     "options": [
+      "It stops the mate on f7 and attacks the queen",
+      "It wins White's bishop",
+      "It castles queenside",
+      "It pins the queen"
+     ]
+    },
+    {
+     "q": "Which piece defends f7 at the start of the game?",
+     "options": [
+      "Only the king",
+      "The queen and the king",
+      "The f8 bishop",
+      "Both knights"
+     ]
+    },
+    {
+     "q": "In the Scholar's Mate, which two White pieces combine on f7?",
+     "options": [
+      "Queen and bishop",
+      "Two knights",
+      "Rook and knight",
+      "King and queen"
+     ]
+    },
+    {
+     "q": "What does Black gain each time the early queen is chased?",
+     "options": [
+      "A tempo: development while White moves the queen again",
+      "A pawn",
+      "The right to castle twice",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Why is ...Nf6 a good answer to Qf3?",
+     "options": [
+      "It develops and blocks the f-file to f7",
+      "It attacks the queen directly",
+      "It castles",
+      "It wins the bishop on c4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-traps",
+   "questions": [
+    {
+     "q": "In Legal's mate, which piece does White offer?",
+     "options": [
+      "The queen",
+      "A rook",
+      "A bishop",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Which pieces deliver Legal's mate?",
+     "options": [
+      "Two knights and a bishop",
+      "Queen and rook",
+      "Two rooks",
+      "King and pawn"
+     ]
+    },
+    {
+     "q": "What does 'ICBM' stand for in the trap's name?",
+     "options": [
+      "Intercontinental ballistic missile",
+      "International Chess Board Master",
+      "It's a player's initials",
+      "Immediate Checkmate By Mate"
+     ]
+    },
+    {
+     "q": "In the Fried Liver, what is Black's correct reply instead of recapturing …Nxd5?",
+     "options": [
+      "…Na5",
+      "…Qe7",
+      "…Bc5",
+      "…f6"
+     ]
+    },
+    {
+     "q": "Which weak square do many of these traps target?",
+     "options": [
+      "f7 / f2",
+      "a7",
+      "h8",
+      "d1"
+     ]
+    },
+    {
+     "q": "In Legal's mate, which Black move is the mistake?",
+     "options": [
+      "5...Bh5?, keeping the pin instead of taking",
+      "3...d6",
+      "2...Nc6",
+      "1...e5"
+     ]
+    },
+    {
+     "q": "In Legal's mate, what is White's key move after 5...Bh5?",
+     "options": [
+      "6.Nxe5!",
+      "6.g4",
+      "6.Qe2",
+      "6.Bxf7+ at once"
+     ]
+    },
+    {
+     "q": "In the Fried Liver line, after ...Nxd5 Nxf7!, which pieces does the knight fork?",
+     "options": [
+      "Queen and rook",
+      "King and bishop",
+      "Two pawns",
+      "Queen and king"
+     ]
+    },
+    {
+     "q": "What do Legal's mate and the ICBM trap have in common?",
+     "options": [
+      "A surprise sacrifice that exploits a loose or pinned piece",
+      "Both are draws",
+      "Both use under-promotion",
+      "Both are endgame traps"
+     ]
+    },
+    {
+     "q": "After 1.e4 e5 2.Nf3 Nc6 3.Bc4 d6 4.Nc3 Bg4 5.h3 Bh5, which move is White's best?",
+     "options": [
+      "Nxe5",
+      "g4",
+      "d3",
+      "O-O"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-friedliver",
+   "questions": [
+    {
+     "q": "Which square do White's knight and bishop target in the Fried Liver?",
+     "options": [
+      "f7",
+      "e5",
+      "d5",
+      "h7"
+     ]
+    },
+    {
+     "q": "After 4...d5 5.exd5, which recapture allows the Fried Liver sacrifice?",
+     "options": [
+      "5...Nxd5",
+      "5...Na5",
+      "5...Qxd5",
+      "5...b5"
+     ]
+    },
+    {
+     "q": "What does 6.Nxf7 Kxf7 7.Qf3+ achieve?",
+     "options": [
+      "It drags Black's king into the open",
+      "It wins a rook at once",
+      "It forces a queen trade",
+      "It castles White's king"
+     ]
+    },
+    {
+     "q": "How should White answer the Traxler, 4...Bc5?",
+     "options": [
+      "Bxf7+, taking with the bishop",
+      "Nxf7, forking queen and rook",
+      "Resign",
+      "Qf3"
+     ]
+    },
+    {
+     "q": "In the Fried Liver, where does Black's king end up after 6.Nxf7 Kxf7 7.Qf3+?",
+     "options": [
+      "On e6, in the middle of the board",
+      "Safely castled",
+      "On g8",
+      "On e8"
+     ]
+    },
+    {
+     "q": "Why does 4.Ng5 not work against 3...Bc5 the same way?",
+     "options": [
+      "The knight on g5 can simply be taken by the queen",
+      "Black castles first",
+      "The bishop on c5 blocks g5",
+      "It's illegal"
+     ]
+    },
+    {
+     "q": "In the main line 5...Na5, which White piece does the knight attack?",
+     "options": [
+      "The bishop on c4",
+      "The queen",
+      "The knight on g5",
+      "The king"
+     ]
+    },
+    {
+     "q": "After 5...Na5 6.Bb5+ c6, what has Black given for fast development?",
+     "options": [
+      "A pawn",
+      "A rook",
+      "The queen",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "In the Traxler (4...Bc5), how should White take on f7?",
+     "options": [
+      "With the bishop, Bxf7+",
+      "With the knight, Nxf7",
+      "With the queen",
+      "White shouldn't take at all"
+     ]
+    },
+    {
+     "q": "After 7...Ke6, which White move adds pressure on the pinned d5 knight?",
+     "options": [
+      "8.Nc3",
+      "8.Qxd5+",
+      "8.h4",
+      "8.Bb3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-englund",
+   "questions": [
+    {
+     "q": "What is the Englund Gambit's first move for Black against 1.d4?",
+     "options": [
+      "1...e5",
+      "1...d5",
+      "1...Nf6",
+      "1...f5"
+     ]
+    },
+    {
+     "q": "In the trap line, what does Black's queen take on move 5?",
+     "options": [
+      "The b2 pawn",
+      "The e5 pawn",
+      "The f2 pawn",
+      "The rook on a1"
+     ]
+    },
+    {
+     "q": "Which White move walks into the trap?",
+     "options": [
+      "6.Bc3",
+      "6.Nc3",
+      "6.e3",
+      "6.g3"
+     ]
+    },
+    {
+     "q": "What is White's best answer to 5...Qxb2?",
+     "options": [
+      "6.Nc3",
+      "6.Bc3",
+      "6.Qd2",
+      "6.Bxe5"
+     ]
+    },
+    {
+     "q": "What is the Englund Gambit's idea?",
+     "options": [
+      "Give a pawn to drag White into tricky positions",
+      "Win a pawn at once",
+      "Reach a quiet endgame",
+      "Castle on move three"
+     ]
+    },
+    {
+     "q": "Which Black reply to 1.d4 does the video prefer to the Englund?",
+     "options": [
+      "The Budapest (1...Nf6 2.c4 e5)",
+      "1...f6",
+      "1...h5",
+      "1...Na6"
+     ]
+    },
+    {
+     "q": "After 6.Bc3? Bb4!, what does Black's bishop do?",
+     "options": [
+      "Pins White's bishop",
+      "Attacks the king directly",
+      "Traps White's queen",
+      "Gives check"
+     ]
+    },
+    {
+     "q": "After 6.Bc3? Bb4 7.Qd2 Bxc3 8.Qxc3??, what is Black's move?",
+     "options": [
+      "Qc1#, checkmate",
+      "Qxa1, winning a rook",
+      "Nb4",
+      "Qxc3"
+     ]
+    },
+    {
+     "q": "Before 'winning a tempo' on the queen, what should you check?",
+     "options": [
+      "Every check and pin the opponent has",
+      "Only your own threats",
+      "Nothing",
+      "How many pawns you have"
+     ]
+    },
+    {
+     "q": "After 1.d4 e5 2.dxe5 Nc6 3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2 Qxb2, which is White's best move?",
+     "options": [
+      "Nc3",
+      "Bc3",
+      "Qc1",
+      "e3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-laskertrap",
+   "questions": [
+    {
+     "q": "Which opening contains the Lasker Trap?",
+     "options": [
+      "The Albin Countergambit",
+      "The Queen's Gambit Declined",
+      "The Slav Defence",
+      "The London System"
+     ]
+    },
+    {
+     "q": "Which White move starts the trouble?",
+     "options": [
+      "4.e3",
+      "4.Nf3",
+      "4.a3",
+      "4.g3"
+     ]
+    },
+    {
+     "q": "What does Black promote to with check?",
+     "options": [
+      "A knight",
+      "A queen",
+      "A rook",
+      "A bishop"
+     ]
+    },
+    {
+     "q": "After 5...dxe3, what is White's best move?",
+     "options": [
+      "6.fxe3, recapturing at once",
+      "6.Bxb4",
+      "6.Qa4+",
+      "6.Nf3"
+     ]
+    },
+    {
+     "q": "Which move order starts the Albin Countergambit?",
+     "options": [
+      "1.d4 d5 2.c4 e5",
+      "1.e4 e5 2.f4",
+      "1.d4 Nf6 2.c4 e5",
+      "1.c4 e5"
+     ]
+    },
+    {
+     "q": "What does the d4 pawn take away from White after 3.dxe5 d4?",
+     "options": [
+      "The c3 square for White's knight",
+      "White's right to castle",
+      "The e-file",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Why does Black promote to a knight, not a queen, on g1?",
+     "options": [
+      "The knight comes with check; a queen would allow Qxd8+ first",
+      "Queens can't promote on g1",
+      "A knight is worth more",
+      "To avoid stalemate"
+     ]
+    },
+    {
+     "q": "After 8.Rxg1, which Black move wins White's queen?",
+     "options": [
+      "8...Bg4+",
+      "8...Qh4",
+      "8...Nc6",
+      "8...Bxb4"
+     ]
+    },
+    {
+     "q": "What is the Lasker Trap a famous example of?",
+     "options": [
+      "Under-promotion",
+      "Castling queenside",
+      "En passant",
+      "A stalemate trick"
+     ]
+    },
+    {
+     "q": "Even after White's best 6.fxe3, how does Black win the pawn back?",
+     "options": [
+      "...Qh4+ and ...Qe4, hitting rook and loose pawns",
+      "...Bxd2+",
+      "...f5",
+      "Black can't"
+     ]
+    }
+   ]
+  }
+ ]
+}

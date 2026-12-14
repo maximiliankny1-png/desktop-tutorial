@@ -1,0 +1,1733 @@
+{
+ "chunk": 7,
+ "courses": [
+  {
+   "id": "s-defence",
+   "title": "The Art of Defence"
+  },
+  {
+   "id": "s-rooks",
+   "title": "Rook Endgames"
+  },
+  {
+   "id": "s-tactics",
+   "title": "Advanced Tactics"
+  },
+  {
+   "id": "m-strategy",
+   "title": "Prophylaxis & Imbalances"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "s-defend",
+   "questions": [
+    {
+     "q": "Wann verteidigt man sich laut Video?",
+     "options": [
+      "Wenn man materiell im Rückstand ist oder bei gleichem Material angegriffen wird",
+      "Nur wenn man im Schach steht",
+      "Nur im Endspiel",
+      "Mit Weiß nie"
+     ]
+    },
+    {
+     "q": "Was ist Stufe 1 der Verteidigung?",
+     "options": [
+      "Die Drohung erkennen und ihr mit Verstärkung solide ausweichen",
+      "Eine Figur opfern",
+      "Remis anbieten",
+      "Den König in die Mitte ziehen"
+     ]
+    },
+    {
+     "q": "Was ist Stufe 2 der Verteidigung?",
+     "options": [
+      "Der Gegenangriff: eine gleichwertige oder größere Drohung schaffen",
+      "Aufgeben",
+      "Damen tauschen",
+      "Alle Bauern schieben"
+     ]
+    },
+    {
+     "q": "Welche Warnung gibt das Video zu Bauernzügen bei der Verteidigung?",
+     "options": [
+      "Bauernzüge nahe dem eigenen König können neue Schwächen schaffen",
+      "Immer ziehen",
+      "Bauern können nicht verteidigen",
+      "Alle tauschen"
+     ]
+    },
+    {
+     "q": "Was empfiehlt das Video gegen einen Bauernangriff?",
+     "options": [
+      "Nicht schlagen und nicht ignorieren: verstärken und festigen",
+      "Immer schlagen",
+      "Vollständig ignorieren",
+      "Den König wegziehen"
+     ]
+    },
+    {
+     "q": "Welche Gefahr besteht, wenn man bei der Verteidigung Bauern vor dem eigenen König schiebt?",
+     "options": [
+      "Jeder Zug kann eine neue Schwäche schaffen",
+      "Es ist illegal",
+      "Es verliert auf Zeit",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Worauf solltest du in Stufe 2 der Verteidigung achten?",
+     "options": [
+      "Auf eine eigene Drohung, die mindestens genauso gefährlich ist",
+      "Auf ein Remisangebot",
+      "Auf einen ruhigen Wartezug",
+      "Auf Aufgeben"
+     ]
+    },
+    {
+     "q": "Wenn der Gegner einen Gegenangriff startet, was machst du zuerst?",
+     "options": [
+      "Den einzigen Zug finden, der hält",
+      "Deinen Plan blind weiterverfolgen",
+      "Remis anbieten",
+      "Aufgeben"
+     ]
+    },
+    {
+     "q": "Welche Züge waren im Bauernangriff-Beispiel konsolidierend?",
+     "options": [
+      "b3 und c4",
+      "h4 und g4",
+      "Ke2 und Kf3",
+      "Qh5 und Qh7"
+     ]
+    },
+    {
+     "q": "Was erfordert gute Verteidigung?",
+     "options": [
+      "Konkretes Berechnen der Drohungen",
+      "Schnelles Ziehen",
+      "Jede Figur tauschen",
+      "Glück"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s-survive",
+   "questions": [
+    {
+     "q": "Welche Rochade-Situation führt in der Partie zu Bauernstürmen?",
+     "options": [
+      "Gegensätzliche Rochade",
+      "Beide Könige nicht rochiert",
+      "Nur gleichseitige Rochade",
+      "Keine Rochade"
+     ]
+    },
+    {
+     "q": "Welche Eröffnung wurde in der Beispielpartie gespielt?",
+     "options": [
+      "King's Indian, Sämisch-Variante",
+      "Sizilianer Najdorf",
+      "Französisch, Vorstoß",
+      "London-System"
+     ]
+    },
+    {
+     "q": "Was ist die wichtigste Verteidigungstechnik gegen den Sturm?",
+     "options": [
+      "Dem Angreifer keine Linien öffnen",
+      "Jeden stürmenden Bauern schlagen",
+      "Den König ins Zentrum ziehen",
+      "Die Türme tauschen"
+     ]
+    },
+    {
+     "q": "Was sollte der Verteidiger auf der anderen Seite des Brettes tun?",
+     "options": [
+      "Gegenspiel bzw. Gegenangriff aufbauen",
+      "Nichts",
+      "Nur den h-Bauern schieben",
+      "Remis anbieten"
+     ]
+    },
+    {
+     "q": "Welches Damenopfer wurde bei der Sämisch-Variante erwähnt?",
+     "options": [
+      "…Nh5 und …Qh4+-Ideen, die die Dame für zwei Läufer und Bauern geben",
+      "…Qxb2",
+      "…Qa5+",
+      "…Qe8"
+     ]
+    },
+    {
+     "q": "Wenn ein stürmender Bauer ankommt, reagiert der Verteidiger meist…",
+     "options": [
+      "Hält die Struktur geschlossen und zieht daran vorbei",
+      "Schlägt ihn sofort",
+      "Zieht den König ins Zentrum",
+      "Tauscht die Damen"
+     ]
+    },
+    {
+     "q": "Wo sollte der Verteidiger mit einem Gegenangriff ansetzen?",
+     "options": [
+      "Auf dem anderen Flügel",
+      "Auf demselben Flügel",
+      "Nirgends",
+      "Nur im Zentrum mit dem König"
+     ]
+    },
+    {
+     "q": "Welcher schwarze Springerzug ist in der Sämisch-Variante ein bekanntes Mittel?",
+     "options": [
+      "...Nh5 mit ...Qh4+-Ideen",
+      "...Na6",
+      "...Nb8",
+      "Nur ...Ne8"
+     ]
+    },
+    {
+     "q": "Was muss der Verteidiger im Sturm zuerst prüfen?",
+     "options": [
+      "Taktiken für beide Seiten",
+      "Den Eröffnungsnamen",
+      "Nur ruhige Züge",
+      "Die Uhr"
+     ]
+    },
+    {
+     "q": "Was hat die Beispielpartie gedreht?",
+     "options": [
+      "Ruhige, konkrete Verteidigung und ein rechtzeitiger Gegenangriff",
+      "Ein Remisangebot",
+      "Zeitnot",
+      "Ein illegaler Zug"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s-kingside-def",
+   "questions": [
+    {
+     "q": "Wie definiert das Video einen Angriff auf dem Königsflügel?",
+     "options": [
+      "Mehr Figuren auf den Königsflügel bringen, als der Gegner verteidigen kann",
+      "Alle Bauern des Königsflügels schieben",
+      "Kurz rochieren",
+      "Damen tauschen"
+     ]
+    },
+    {
+     "q": "Welche Bedingung muss gelten, damit ein Flügelangriff funktioniert?",
+     "options": [
+      "Der Gegner hat kein starkes Gegenspiel im Zentrum",
+      "Du hast das Läuferpaar",
+      "Die Damen sind getauscht",
+      "Es ist ein Endspiel"
+     ]
+    },
+    {
+     "q": "Wie solltest du auf einen falschen Angriff auf dem Königsflügel reagieren?",
+     "options": [
+      "Mit einem zentralen Hebel Gegenspiel schaffen",
+      "Alle Figuren zum König zurückziehen",
+      "Die eigenen Bauern des Königsflügels schieben",
+      "Remis anbieten"
+     ]
+    },
+    {
+     "q": "Welchen Hebel spielte Weiß im Beispiel?",
+     "options": [
+      "d4-d5",
+      "f4",
+      "h4",
+      "b4"
+     ]
+    },
+    {
+     "q": "Was war das Ergebnis nach …g4 im Beispiel?",
+     "options": [
+      "Weiß gewann im Zentrum Material, ohne echten Angriff auf Weiß' König",
+      "Schwarz setzte matt",
+      "Remis",
+      "Weiß verlor einen Turm"
+     ]
+    },
+    {
+     "q": "Warum beginnen gute Flügelangriffe meist mit einem geschlossenen oder beherrschten Zentrum?",
+     "options": [
+      "Damit der Gegner kein starkes Gegenspiel im Zentrum hat",
+      "Weil Türme das Zentrum nicht nutzen können",
+      "Um die Rochade zu vermeiden",
+      "Es sind die Regeln"
+     ]
+    },
+    {
+     "q": "Was verschaffen geöffnete zentrale Linien dem Verteidiger?",
+     "options": [
+      "Ziele nahe dem gegnerischen König, schneller als dessen Sturm ankommt",
+      "Remis",
+      "Nichts",
+      "Einen zusätzlichen Bauern"
+     ]
+    },
+    {
+     "q": "Welcher schwarze Bauernzug begann den falschen Angriff im Beispiel?",
+     "options": [
+      "...g5",
+      "...a5",
+      "...c5",
+      "...e5"
+     ]
+    },
+    {
+     "q": "Was solltest du zählen, um einen Angriff auf dem Königsflügel zu beurteilen?",
+     "options": [
+      "Angreifer gegen Verteidiger",
+      "Bauern auf dem Damenflügel",
+      "Gezogene Züge",
+      "Verbleibende Minuten"
+     ]
+    },
+    {
+     "q": "Welche weißen Ideen folgen, nachdem Schwarz im Beispiel auf d5 geschlagen hat?",
+     "options": [
+      "Nb5 und das Öffnen der c-Linie",
+      "Lang rochieren",
+      "Ein Damentausch",
+      "Alle Figuren zurückziehen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s-fortress",
+   "questions": [
+    {
+     "q": "Was ist eine Festung?",
+     "options": [
+      "Eine Stellung, in der die stärkere Seite trotz Vorteil keine Fortschritte machen kann",
+      "Ein rochierter König mit unbewegten Bauern",
+      "Ein Turm auf der 7. Reihe",
+      "Eine Bauernkette"
+     ]
+    },
+    {
+     "q": "In welchen Endspielen ist die Festung im Video die wichtigste Remismethode?",
+     "options": [
+      "Läuferendspiele mit ungleichfarbigen Läufern",
+      "Damenendspiele",
+      "Springerendspiele",
+      "Bauernendspiele"
+     ]
+    },
+    {
+     "q": "Warum opferte Weiß sofort den Bauern auf c5?",
+     "options": [
+      "Um …e5 zu erzwingen, sodass alle schwarzen Bauern auf dunklen Feldern stehen",
+      "Um den Läufer zu gewinnen",
+      "Um schneller umzuwandeln",
+      "Um Läufer zu tauschen"
+     ]
+    },
+    {
+     "q": "Auf welcher Farbe errichtet Weiß die Blockade?",
+     "options": [
+      "Auf hellen Feldern (der Gegenfarbe von Schwarz' Läufer)",
+      "Auf dunklen Feldern",
+      "Auf beiden",
+      "Auf keiner"
+     ]
+    },
+    {
+     "q": "Warum kann Schwarz' Läufer nicht helfen, die Blockade zu brechen?",
+     "options": [
+      "Er kontrolliert die andere Farbe",
+      "Er ist gefesselt",
+      "Er wurde getauscht",
+      "Er ist eingesperrt"
+     ]
+    },
+    {
+     "q": "Wie viele Bauern mehr hat Schwarz im Beispiel?",
+     "options": [
+      "Zwei",
+      "Keinen",
+      "Fünf",
+      "Eine Figur"
+     ]
+    },
+    {
+     "q": "Wo stehen alle schwarzen Bauern, nachdem Weiß' Opfer c5 ...e5 erzwingt?",
+     "options": [
+      "Auf dunklen Feldern, der Farbe von Schwarz' eigenem Läufer",
+      "Auf hellen Feldern",
+      "Auf dem Damenflügel",
+      "Auf der 7. Reihe"
+     ]
+    },
+    {
+     "q": "Wo steht der weiße König in der Blockade?",
+     "options": [
+      "e4",
+      "a1",
+      "h8",
+      "c5"
+     ]
+    },
+    {
+     "q": "Was macht der Verteidiger, sobald die Festung steht?",
+     "options": [
+      "Der Läufer pendelt auf seiner Diagonale",
+      "Er zieht Bauern",
+      "Er tauscht Läufer",
+      "Er greift mit dem König an"
+     ]
+    },
+    {
+     "q": "Welche Felder werden doppelt kontrolliert, sodass die schwarzen Bauern nicht vorrücken können?",
+     "options": [
+      "f5 und g4",
+      "a1 und h8",
+      "d4 und e5",
+      "c3 und b2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "end-lucena",
+   "questions": [
+    {
+     "q": "Was unterscheidet eine Lucena-Stellung von einer Philidor-Stellung?",
+     "options": [
+      "Im Lucena ist der verteidigende König vom Umwandlungsfeld abgeschnitten",
+      "Im Lucena gibt es keine Türme",
+      "Lucena ist immer remis",
+      "Philidor hat zwei Bauern"
+     ]
+    },
+    {
+     "q": "Was ist der erste Schritt des Lucena-Algorithmus?",
+     "options": [
+      "Den Bauern schieben",
+      "Den verteidigenden König mit Schach wegtreiben",
+      "Türme tauschen",
+      "Den König in die Ecke ziehen"
+     ]
+    },
+    {
+     "q": "Wohin geht der „magische“ Turmzug?",
+     "options": [
+      "Auf die 4. Reihe, um eine Brücke gegen Schachs zu bauen",
+      "Auf die 8. Reihe",
+      "Auf die a-Linie",
+      "Hinter den Bauern"
+     ]
+    },
+    {
+     "q": "Für welche Bauern funktioniert die Standardmethode von Lucena NICHT?",
+     "options": [
+      "Für den a- und den h-Bauern",
+      "Für den d- und den e-Bauern",
+      "Für den c- und den f-Bauern",
+      "Sie funktioniert für alle"
+     ]
+    },
+    {
+     "q": "Worauf bezieht sich „kurze Seite gegen lange Seite“?",
+     "options": [
+      "Auf die Seite des Bauern, auf der der verteidigende König und Turm stehen",
+      "Die Länge der Partie",
+      "Königsflügel- gegen Damenflügelrochade",
+      "Bedenkzeiten"
+     ]
+    },
+    {
+     "q": "Wo steht der verteidigende König in der Lucena-Stellung?",
+     "options": [
+      "Vom Umwandlungsfeld abgeschnitten",
+      "Vor dem Bauern",
+      "Neben dem angreifenden Turm",
+      "Immer in der gegenüberliegenden Ecke"
+     ]
+    },
+    {
+     "q": "Was bedeutet „eine Brücke bauen“?",
+     "options": [
+      "Dein Turm blockiert die Schachs, damit dein König weggehen kann",
+      "Türme tauschen",
+      "Zu einem Turm umwandeln",
+      "Rochieren"
+     ]
+    },
+    {
+     "q": "Wenn der Verteidiger aufhört, Schach zu geben, was machst du?",
+     "options": [
+      "Den Turm trotzdem zurückholen, um die Brücke zu bauen",
+      "Den Bauern sofort schieben",
+      "Remis anbieten",
+      "Den König zurückziehen"
+     ]
+    },
+    {
+     "q": "Warum will der Verteidiger seinen Turm auf der langen Seite haben?",
+     "options": [
+      "Um aus der Ferne Schach zu geben",
+      "Um seinen König zu schützen",
+      "Um den Bauern zu blockieren",
+      "Es ist die Regel"
+     ]
+    },
+    {
+     "q": "Warum die Lucena auswendig lernen?",
+     "options": [
+      "Sie ist das Tor zu allen Turmendspielen",
+      "Sie ist eine Eröffnungsfalle",
+      "Sie gewinnt jedes Endspiel",
+      "Sie ist ein Puzzle-Rush-Trick"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "end-philidor",
+   "questions": [
+    {
+     "q": "Was ist das theoretische Ergebnis der Philidor-Stellung?",
+     "options": [
+      "Ein Sieg für die Seite mit dem Bauern",
+      "Remis",
+      "Ein Sieg für den Verteidiger",
+      "Es hängt von der Bedenkzeit ab"
+     ]
+    },
+    {
+     "q": "Wo sollte der verteidigende Turm stehen?",
+     "options": [
+      "Auf der eigenen 3. Reihe, bevor der Bauer dort ankommt",
+      "Sofort hinter dem Bauern",
+      "In der Ecke",
+      "Auf der 7. Reihe"
+     ]
+    },
+    {
+     "q": "Wo sollte der verteidigende König stehen?",
+     "options": [
+      "Vor dem Bauern",
+      "In der gegenüberliegenden Ecke",
+      "Neben seinem Turm",
+      "Überall"
+     ]
+    },
+    {
+     "q": "Was sollte der Verteidiger tun, sobald der Bauer die 3. Reihe erreicht?",
+     "options": [
+      "Den Turm auf die Grundreihe schwingen und von hinten Schach geben",
+      "Türme tauschen",
+      "Den König wegziehen",
+      "Eigene Bauern schieben"
+     ]
+    },
+    {
+     "q": "Wenn der angreifende König von seinem Bauern weggeht, um den Schachs zu entkommen, was passiert?",
+     "options": [
+      "Der Verteidiger kann den Bauern gewinnen",
+      "Der Angreifer wandelt um",
+      "Es ist Patt",
+      "Nichts ändert sich"
+     ]
+    },
+    {
+     "q": "Welche Reihe muss der verteidigende Turm bewachen, bevor der Bauer dort ankommt?",
+     "options": [
+      "Die eigene 3. Reihe",
+      "Die eigene 1. Reihe",
+      "Die 7. Reihe",
+      "Die a-Linie"
+     ]
+    },
+    {
+     "q": "Was spielt der Verteidiger, während der Turm die 3. Reihe hält?",
+     "options": [
+      "Wartezüge entlang dieser Reihe",
+      "Bauernzüge",
+      "Königszüge",
+      "Schachs von vorne"
+     ]
+    },
+    {
+     "q": "Warum findet der angreifende König nach dem Vorrücken des Bauern keinen Schutz?",
+     "options": [
+      "Der Turm gibt Schach von hinten, von der fernen Seite",
+      "Er steht in Patt",
+      "Der Bauer blockiert ihn",
+      "Er kann nicht ziehen"
+     ]
+    },
+    {
+     "q": "Warum ist der Philidor-Aufbau so wichtig?",
+     "options": [
+      "Er macht Turm gegen Turm und Bauer zu einem bekannten Remis",
+      "Er gewinnt für den Angreifer",
+      "Er ist eine Eröffnung",
+      "Er ist ein Patt-Trick"
+     ]
+    },
+    {
+     "q": "Wenn der gegnerische König zuerst die 3. Reihe erreicht, was ist die Idee?",
+     "options": [
+      "Den Turm zurück auf die 3. Reihe bringen und dieselbe Methode nutzen",
+      "Aufgeben",
+      "Türme tauschen",
+      "Den König in die Ecke laufen lassen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s-rookactive",
+   "questions": [
+    {
+     "q": "Warum ist b7 in der Ausgangsstellung ein Fehler?",
+     "options": [
+      "Nach …Rb8 fällt der Bauer, und Weiß' König ist zu weit weg",
+      "Es ist illegal",
+      "Es verliert den Turm",
+      "Es ist Patt"
+     ]
+    },
+    {
+     "q": "Was ist Weiß' Gewinnplan?",
+     "options": [
+      "Den König aktivieren, dann den b-Bauern aufgeben, um einen anderen Bauern umzuwandeln",
+      "Den b-Bauern sofort schieben",
+      "Sofort Türme tauschen",
+      "Den Turm auf die 1. Reihe ziehen"
+     ]
+    },
+    {
+     "q": "Welches Feld ist für Weiß' König entscheidend?",
+     "options": [
+      "e6",
+      "a1",
+      "h1",
+      "b8"
+     ]
+    },
+    {
+     "q": "Welcher Verteidigungsversuch gibt Schwarz die meisten praktischen Chancen?",
+     "options": [
+      "Ein Königszug (…Kb7) statt eines Turmzugs",
+      "Aufgeben",
+      "…Rb1",
+      "…h5"
+     ]
+    },
+    {
+     "q": "Was ist die allgemeine Lektion?",
+     "options": [
+      "Die Aktivität von König und Turm ist oft wichtiger als Material",
+      "Freibauern immer sofort schieben",
+      "Türme gehören vor die Bauern",
+      "Könige sollten sich im Endspiel verstecken"
+     ]
+    },
+    {
+     "q": "Warum ist es nach dem voreiligen b7 und ...Rb8 nur remis?",
+     "options": [
+      "Der Bauer fällt, und Weiß' König ist zu weit weg",
+      "Weiß wird matt gesetzt",
+      "Schwarz wandelt um",
+      "Es ist Patt"
+     ]
+    },
+    {
+     "q": "Warum sind weit vorgerückte Freibauern in Turmendspielen stark?",
+     "options": [
+      "Sie binden den gegnerischen Turm",
+      "Sie können nicht geschlagen werden",
+      "Sie ziehen schneller",
+      "Sie schachen"
+     ]
+    },
+    {
+     "q": "Was macht Weiß im Gewinnplan im richtigen Moment mit dem b-Bauern?",
+     "options": [
+      "Opfert ihn, um einen Königsflügelbauern umzuwandeln",
+      "Behält ihn für immer",
+      "Schiebt ihn sofort auf b8",
+      "Tauscht ihn gegen einen Turm"
+     ]
+    },
+    {
+     "q": "Welche weißen Bauernzüge starten die Königsaktivierung im Beispiel?",
+     "options": [
+      "g4 und h4",
+      "a4 und b4",
+      "c4 und d4",
+      "e4 und f4"
+     ]
+    },
+    {
+     "q": "Was zählt in Turmendspielen als Regel mehr als Material?",
+     "options": [
+      "Die Aktivität von König und Turm",
+      "Wer zuerst zieht",
+      "Die Anzahl der Bauern auf der a-Linie",
+      "Die Farbe der Felder"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s-tarrasch",
+   "questions": [
+    {
+     "q": "Was besagt die Tarrasch-Regel?",
+     "options": [
+      "Den Turm hinter Freibauern stellen, eigene oder gegnerische",
+      "Den Turm vor Freibauern stellen",
+      "Den Turm auf der 1. Reihe halten",
+      "Türme sofort tauschen"
+     ]
+    },
+    {
+     "q": "Wenn du in einem Turmendspiel einen Bauern weniger hast, was solltest du tauschen?",
+     "options": [
+      "Bauern",
+      "Türme",
+      "Nichts",
+      "Deinen König"
+     ]
+    },
+    {
+     "q": "Wenn du einen Bauern mehr hast, was solltest du tauschen?",
+     "options": [
+      "Figuren, nicht Bauern",
+      "Bauern",
+      "Nichts",
+      "Alle Figuren und Bauern"
+     ]
+    },
+    {
+     "q": "Welcher Turmzug war im Beispiel Alekhine–Capablanca der beste?",
+     "options": [
+      "Rd4, aktiv auf der 4. Reihe bleiben",
+      "Rd1",
+      "Ra1",
+      "Rh8"
+     ]
+    },
+    {
+     "q": "Warum ist ein Turm vor einem Freibauern meist schlechter?",
+     "options": [
+      "Er wird passiv und verliert Aktivität",
+      "Er kann vom Bauern geschlagen werden",
+      "Es ist illegal",
+      "Er blockiert den König"
+     ]
+    },
+    {
+     "q": "Was tut der Turm hinter dem eigenen Freibauern?",
+     "options": [
+      "Er unterstützt ihn immer mehr, während er vorrückt",
+      "Er blockiert ihn",
+      "Er verteidigt den König",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Was tut der Turm hinter dem gegnerischen Freibauern?",
+     "options": [
+      "Er greift ihn weiter an und hält ihn von der Umwandlung ab",
+      "Er unterstützt ihn",
+      "Er gibt Schach",
+      "Er tauscht sich selbst"
+     ]
+    },
+    {
+     "q": "Warum war Rd4 besser als Rd1 in Alekhine–Capablanca?",
+     "options": [
+      "Er ist aktiv: er schneidet den gegnerischen König ab und lässt deinen vorrücken",
+      "Er verteidigt die Grundreihe",
+      "Er gibt Schach",
+      "Er fängt die Dame"
+     ]
+    },
+    {
+     "q": "Was ist ein Turm, der „im 6. Stock feststeckt“?",
+     "options": [
+      "Ein passiver Turm vor einem Bauern",
+      "Ein Turm auf der 7. Reihe",
+      "Ein Turm hinter einem Bauern",
+      "Ein Turm, der von einem Springer gefangen ist"
+     ]
+    },
+    {
+     "q": "Wie werden viele gewonnene Turmendspiele verschenkt?",
+     "options": [
+      "Indem man die Tarrasch-Regel vergisst",
+      "Indem man Bauern tauscht, wenn man in Figuren voraus ist",
+      "Durch Rochade",
+      "Durch Umwandlung"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s-clearance",
+   "questions": [
+    {
+     "q": "Was ist ein Räumungsopfer?",
+     "options": [
+      "Eine Figur opfern, um ein Feld oder eine Linie für eine andere Figur freizumachen",
+      "Dame gegen Dame tauschen, um das Brett zu räumen",
+      "Den König ziehen, um die Grundreihe zu räumen",
+      "Einen Bauern umwandeln"
+     ]
+    },
+    {
+     "q": "Warum wird die Räumung oft mit Schach oder Schlag ausgeführt?",
+     "options": [
+      "Damit der Gegner keine Zeit hat zu reagieren",
+      "Weil die Regeln es verlangen",
+      "Um absichtlich Material zu verlieren",
+      "Nie"
+     ]
+    },
+    {
+     "q": "Welche Frage hilft dir, Räumungsideen zu erkennen?",
+     "options": [
+      "Welche meiner Figuren blockiert eine bessere Figur?",
+      "Welche Figur habe ich zuletzt gezogen?",
+      "Wie viele Bauern habe ich?",
+      "Bin ich am Zug?"
+     ]
+    },
+    {
+     "q": "In welcher Stellungsart wurden Räumungsangriffe gezeigt?",
+     "options": [
+      "Mittelspiel mit ungleichfarbigen Läufern",
+      "Bauernendspiele ohne Figuren",
+      "Vor dem Ziehen einer Figur",
+      "Stellungen nur mit Königen"
+     ]
+    },
+    {
+     "q": "Was leert ein Räumungsopfer?",
+     "options": [
+      "Ein Feld, eine Linie oder eine Diagonale für eine andere Figur",
+      "Die Grundreihe des Gegners",
+      "Den Schutz deines Königs",
+      "Das Zentrum"
+     ]
+    },
+    {
+     "q": "Welche Figur wird im Räumungsopfer geopfert?",
+     "options": [
+      "Die, die die Linie oder das Feld einer stärkeren Figur blockiert",
+      "Immer die Dame",
+      "Der König",
+      "Ein beliebiger Bauer"
+     ]
+    },
+    {
+     "q": "In welchen Stellungen machte das Räumen einer Diagonale den Angriff unaufhaltsam?",
+     "options": [
+      "Mittelspiel mit ungleichfarbigen Läufern",
+      "Bauernendspiele",
+      "Eröffnungen ohne Schläge",
+      "Springerendspiele"
+     ]
+    },
+    {
+     "q": "Nutzt die freigemachte Linie meist eine schwächere oder eine stärkere Figur?",
+     "options": [
+      "Eine stärkere Figur",
+      "Eine schwächere Figur",
+      "Einen Bauern",
+      "Den König"
+     ]
+    },
+    {
+     "q": "Was verhindert das Tempo (Schach oder Schlag)?",
+     "options": [
+      "Dass der Gegner auf die freigemachte Linie reagiert",
+      "Dass dein eigener König matt wird",
+      "Patt",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Worum geht es bei der Räumung als Ressource?",
+     "options": [
+      "Platz auf Feldern und Linien, die deine Figuren brauchen",
+      "Nur Material",
+      "Die Uhr",
+      "Rochaderechte"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s-interference",
+   "questions": [
+    {
+     "q": "Was bewirkt eine Interferenz?",
+     "options": [
+      "Sie blockiert die Linie zwischen einem Verteidiger und dem, was er schützt",
+      "Sie fesselt eine Figur an ihren König",
+      "Sie gabelt zwei Figuren",
+      "Sie tauscht Damen"
+     ]
+    },
+    {
+     "q": "Gegen welche Figuren wirkt die Interferenz am besten?",
+     "options": [
+      "Weitreichende Figuren: Türme, Läufer und Damen",
+      "Könige",
+      "Bauern",
+      "Nur Springer"
+     ]
+    },
+    {
+     "q": "Warum kann ein interferierendes Opfer auch dann wirken, wenn es geschlagen wird?",
+     "options": [
+      "Das Schlagen kann die Verteidigung trotzdem aufbrechen",
+      "Geschlagene Figuren kommen zurück",
+      "Es kann nicht geschlagen werden",
+      "Es gibt immer Matt"
+     ]
+    },
+    {
+     "q": "Wonach solltest du suchen, um eine Interferenz zu finden?",
+     "options": [
+      "Linien, die einen gegnerischen Verteidiger mit dem verbinden, was er deckt",
+      "Figuren auf ihren Ausgangsfeldern",
+      "Verdoppelte Bauern",
+      "Die Uhr"
+     ]
+    },
+    {
+     "q": "Welche Verteidigungsarten kann Interferenz durchschneiden?",
+     "options": [
+      "Verteidigung entlang einer Linie durch Turm, Läufer oder Dame",
+      "Die Verteidigung durch einen Springer",
+      "Nur die Verteidigung durch einen Bauern",
+      "Nur die Verteidigung des Königs"
+     ]
+    },
+    {
+     "q": "Was ist ein typisches Ziel der Interferenz?",
+     "options": [
+      "Ein Turm, der die Grundreihe verteidigt",
+      "Ein Springer am Rand",
+      "Ein Bauer auf a2",
+      "Der König in der Ecke"
+     ]
+    },
+    {
+     "q": "Die interferierende Figur wird nicht geschlagen. Was passiert?",
+     "options": [
+      "Die Linie bleibt blockiert",
+      "Sie ist sowieso verloren",
+      "Die Partie ist remis",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Zwei Türme schützen sich auf einer Reihe gegenseitig. Wie kann Interferenz helfen?",
+     "options": [
+      "Eine Figur landet dazwischen und trennt die Verbindung",
+      "Durch Damentausch",
+      "Durch Rochade",
+      "Gar nicht"
+     ]
+    },
+    {
+     "q": "Interferenz richtet sich meist gegen…",
+     "options": [
+      "Verbindungen zwischen einem Verteidiger und dem, was er schützt",
+      "Bauernketten",
+      "Die Uhr",
+      "Nur rochierte Könige"
+     ]
+    },
+    {
+     "q": "Ein Läufer deckt eine Umwandlungsfeld entlang einer Diagonale. Was kann Interferenz bewirken?",
+     "options": [
+      "Die Diagonale blockieren, sodass der Bauer umwandelt",
+      "Nichts",
+      "Den König fangen",
+      "Den Läufer mit Gewinn erzwingen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s-xray",
+   "questions": [
+    {
+     "q": "Was ist ein Röntgenangriff?",
+     "options": [
+      "Eine weitreichende Figur wirkt durch eine andere Figur auf derselben Linie hindurch",
+      "Ein Springer springt über Figuren",
+      "Ein Bauer schlägt rückwärts",
+      "Ein König zieht zwei Felder"
+     ]
+    },
+    {
+     "q": "Welche Figuren können Röntgenangriffe ausführen?",
+     "options": [
+      "Türme, Läufer und Damen",
+      "Nur Springer",
+      "Nur Bauern",
+      "Nur Könige"
+     ]
+    },
+    {
+     "q": "Warum sind Röntgenwirkungen beim Zählen von Tauschen wichtig?",
+     "options": [
+      "Die Figur dahinter fügt einen zusätzlichen Angreifer oder Verteidiger hinzu",
+      "Sie machen Schläge illegal",
+      "Sie beenden die Partie",
+      "Sie sind unwichtig"
+     ]
+    },
+    {
+     "q": "Wo sind Röntgenwirkungen am häufigsten?",
+     "options": [
+      "Auf offenen Linien und langen Diagonalen",
+      "Nur auf der Grundreihe in der Eröffnung",
+      "Nur in Bauernendspielen",
+      "In echten Partien nie"
+     ]
+    },
+    {
+     "q": "Eine Dame steht hinter ihrem eigenen Turm auf einer offenen Linie. Was bringt die Dame bei einem Tausch auf dieser Linie?",
+     "options": [
+      "Einen zusätzlichen Angreifer",
+      "Nichts",
+      "Einen Verteidiger für den Gegner",
+      "Ein Schach"
+     ]
+    },
+    {
+     "q": "Was passiert bei einem Röntgenangriff, wenn die mittlere Figur zieht?",
+     "options": [
+      "Deine weitreichende Figur trifft, was dahintersteht",
+      "Nichts ändert sich",
+      "Deine Figur wird gefesselt",
+      "Die Partie endet"
+     ]
+    },
+    {
+     "q": "Kann ein Springer Röntgenangriffe ausführen?",
+     "options": [
+      "Nein, er wirkt nicht entlang von Linien",
+      "Ja",
+      "Nur am Rand",
+      "Nur diagonal"
+     ]
+    },
+    {
+     "q": "Wo üben Röntgenwirkungen ohne direkten Angriff Druck aus?",
+     "options": [
+      "Auf offenen Linien und langen Diagonalen",
+      "Nur in den Ecken",
+      "Nur auf der 1. Reihe",
+      "Nirgends"
+     ]
+    },
+    {
+     "q": "Was bedeutet Röntgenverteidigung?",
+     "options": [
+      "Ein Turm verteidigt ein Feld nach Tauschen weiter durch eine gegnerische Figur hindurch",
+      "Der König verteidigt einen Bauern",
+      "Ein Bauer verteidigt einen Springer",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Warum kann das Übersehen eines Röntgenangriffs Material kosten?",
+     "options": [
+      "Du zählst einen Angreifer oder Verteidiger zu wenig",
+      "Röntgenangriffe sind illegal",
+      "Es führt zu Patt",
+      "Es tut es nicht"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s-desperado",
+   "questions": [
+    {
+     "q": "Was ist ein Desperado?",
+     "options": [
+      "Eine verlorene Figur, die vor ihrem Schlagen so viel Material wie möglich mitnimmt",
+      "Eine Figur, die sich in der Ecke versteckt",
+      "Ein Königsspaziergang",
+      "Ein Bauer, der nicht ziehen kann"
+     ]
+    },
+    {
+     "q": "Wann tauchen Desperados meist auf?",
+     "options": [
+      "Wenn beide Seiten gleichzeitig Figuren hängen haben",
+      "Nur in der Eröffnung",
+      "Nur nach der Rochade",
+      "Nur in Bauernendspielen"
+     ]
+    },
+    {
+     "q": "Welche Idee geht oft mit einem Desperado einher?",
+     "options": [
+      "Der Zwischenzug",
+      "Lange Rochade",
+      "Unterverwandlung in einen Läufer",
+      "Die 50-Züge-Regel"
+     ]
+    },
+    {
+     "q": "Worauf solltest du bei einem Tausch achten?",
+     "options": [
+      "Dass die angegriffene Figur des Gegners zuerst etwas anderes schlägt",
+      "Nichts, Tausche laufen immer wie geplant",
+      "Nur auf die Uhr",
+      "Wessen König größer ist"
+     ]
+    },
+    {
+     "q": "Beide Seiten haben gleichzeitig Figuren hängen. Was solltest du fragen?",
+     "options": [
+      "Welche meiner Figuren ist sowieso verloren, und was ist das Meiste, das sie schlagen kann?",
+      "Soll ich aufgeben?",
+      "Kann ich rochieren?",
+      "Welchen Bauern soll ich schieben?"
+     ]
+    },
+    {
+     "q": "Ein Desperado-Schlag mit Schach ist stark, weil…",
+     "options": [
+      "Der Gegner das Schach beantworten muss, bevor er schlagen kann",
+      "Schachs nicht beantwortet werden können",
+      "Es Matt ist",
+      "Es Remis erzwingt"
+     ]
+    },
+    {
+     "q": "Was ist das Ziel eines Desperados?",
+     "options": [
+      "Sich so teuer wie möglich verkaufen",
+      "In Sicherheit fliehen",
+      "Den König verteidigen",
+      "Umwandeln"
+     ]
+    },
+    {
+     "q": "Deine Figur ist angegriffen und kann nicht gerettet werden. Was solltest du zuerst suchen?",
+     "options": [
+      "Etwas, das sie auf ihrem Weg hinaus schlagen kann",
+      "Einen sicheren Rückzug",
+      "Ein Remisangebot",
+      "Einen Bauernzug"
+     ]
+    },
+    {
+     "q": "Warum kann ein geplanter Tausch schiefgehen?",
+     "options": [
+      "Die angegriffene Figur des Gegners schlägt zuerst etwas anderes",
+      "Tausche sind illegal",
+      "Die Uhr läuft ab",
+      "Figuren können nicht getauscht werden"
+     ]
+    },
+    {
+     "q": "Welche Taktik geht oft mit einem Desperado einher?",
+     "options": [
+      "Ein Zwischenzug",
+      "Rochade",
+      "En passant",
+      "Die Festung"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s-windmill",
+   "questions": [
+    {
+     "q": "Was ist eine Windmühle?",
+     "options": [
+      "Wiederholte Abzugsschachs, bei denen eine Figur bei jedem Zug schlägt",
+      "Ein Königsspaziergang über das Brett",
+      "Ein doppelter Bauernzug",
+      "Zweimal rochieren"
+     ]
+    },
+    {
+     "q": "Was ist ein klassisches Windmühlen-Muster?",
+     "options": [
+      "Ein Turm auf der 7. Reihe und ein Läufer, der diagonal schachsetzt",
+      "Zwei Springer auf der 1. Reihe",
+      "Alle Bauern auf derselben Linie",
+      "Getauschte Damen"
+     ]
+    },
+    {
+     "q": "Warum funktioniert die Windmühle immer weiter?",
+     "options": [
+      "Der König kann nur zwischen zwei Feldern pendeln, während die andere Figur Material nimmt",
+      "Der Gegner muss aufgeben",
+      "Schachs sind nicht zu beantworten",
+      "Das Brett dreht sich"
+     ]
+    },
+    {
+     "q": "Welche berühmte Partie zeigt die klassische Windmühle?",
+     "options": [
+      "Torre gegen Lasker, 1925",
+      "Die unsterbliche Partie, 1851",
+      "Deep Blue gegen Kasparov, 1997",
+      "Kasparov gegen Topalow, 1999"
+     ]
+    },
+    {
+     "q": "Welche Figur schlägt in einer Windmühle meist jeden zweiten Zug?",
+     "options": [
+      "Der Turm auf der 7. Reihe",
+      "Der König",
+      "Ein Bauer",
+      "Der Springer am Rand"
+     ]
+    },
+    {
+     "q": "Zwischen wie vielen Feldern kann der König in der klassischen Windmühle pendeln?",
+     "options": [
+      "Zwei",
+      "Keinen",
+      "Vier",
+      "Acht"
+     ]
+    },
+    {
+     "q": "Was musst du prüfen, bevor du eine Windmühle beginnst?",
+     "options": [
+      "Dass der Gegner das Schach nicht blockieren und dem Zyklus nicht entkommen kann",
+      "Den Namen deiner Eröffnung",
+      "Nur die Uhr",
+      "Ob du rochieren kannst"
+     ]
+    },
+    {
+     "q": "Welcher Spieler erlitt die berühmte Windmühle 1925?",
+     "options": [
+      "Emanuel Lasker",
+      "Bobby Fischer",
+      "Magnus Carlsen",
+      "Anatoli Karpow"
+     ]
+    },
+    {
+     "q": "Welche Art Schach treibt eine Windmühle an?",
+     "options": [
+      "Ein Abzugsschach",
+      "Nur ein Doppelschach",
+      "Ein Bauernschach",
+      "Ein Königsschach"
+     ]
+    },
+    {
+     "q": "Neben Torre wird welcher Weltmeister genannt, der Windmühlen-Ideen nutzte?",
+     "options": [
+      "Fischer",
+      "Botwinnik",
+      "Tal",
+      "Anand"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-prophylaxis",
+   "questions": [
+    {
+     "q": "Was ist Prophylaxe?",
+     "options": [
+      "Die Ideen des Gegners vorausahnen und im Voraus unschädlich machen",
+      "Ein schnelles Matt",
+      "Alle Figuren tauschen",
+      "Eröffnungstheorie"
+     ]
+    },
+    {
+     "q": "Was ist Überdeckung?",
+     "options": [
+      "Schwache Stellen decken, bevor sie angegriffen werden",
+      "Eine Figur zufällig dreimal decken",
+      "Zweimal rochieren",
+      "Die Dame mit dem König decken"
+     ]
+    },
+    {
+     "q": "Wer prägte die Idee des „geheimnisvollen Turms“?",
+     "options": [
+      "Nimzowitsch",
+      "Tal",
+      "Morphy",
+      "Carlsen"
+     ]
+    },
+    {
+     "q": "Was war im Alapin-Beispiel der einschränkende Zug?",
+     "options": [
+      "…Ba6, das Qd3 verhindert",
+      "…g6",
+      "…Nf8",
+      "…Qc7"
+     ]
+    },
+    {
+     "q": "Was war der prophylaktische Ansatz?",
+     "options": [
+      "Qd3 erlauben, aber h7 mit …Re8 und …Nf8 überdecken",
+      "Sofort …g6 ziehen",
+      "Damen tauschen",
+      "Angriff am Damenflügel"
+     ]
+    },
+    {
+     "q": "Welche Frage beginnt prophylaktisches Denken?",
+     "options": [
+      "Was will mein Gegner tun?",
+      "Wie gewinne ich jetzt Material?",
+      "Welcher Bauer ist am weitesten vorne?",
+      "Wie schnell kann ich rochieren?"
+     ]
+    },
+    {
+     "q": "Was ist der „geheimnisvolle Turm“?",
+     "options": [
+      "Ein Turm auf einer Linie, die sich später öffnen kann",
+      "Ein Turm auf der 7. Reihe",
+      "Ein Turm in der Ecke",
+      "Ein Turmopfer"
+     ]
+    },
+    {
+     "q": "Warum kann ein früher Königszug prophylaktisch sein?",
+     "options": [
+      "Er tritt aus dem Weg, bevor Schachs kommen",
+      "Er rochiert den König",
+      "Er greift die Dame an",
+      "Er kann es nie sein"
+     ]
+    },
+    {
+     "q": "Was ist der Unterschied zwischen Einschränkung und Prophylaxe im Alapin-Beispiel?",
+     "options": [
+      "Einschränkung verhindert Qd3; Prophylaxe lässt es zu, nimmt ihm aber die Wirkung",
+      "Es gibt keinen Unterschied",
+      "Einschränkung ist ein Opfer",
+      "Prophylaxe gewinnt die Dame"
+     ]
+    },
+    {
+     "q": "Warum vermied der prophylaktische Plan …g6?",
+     "options": [
+      "Es würde den schwarzen König schwächen",
+      "Es ist illegal",
+      "Es verliert einen Bauern",
+      "Es blockiert den Läufer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-imbalances",
+   "questions": [
+    {
+     "q": "Was sind Ungleichgewichte?",
+     "options": [
+      "Unterschiede zwischen den Stellungen der beiden Seiten, die deinen Plan leiten",
+      "Nur Material",
+      "Bedenkzeit auf der Uhr",
+      "Eröffnungsnamen"
+     ]
+    },
+    {
+     "q": "Welche Partie wurde im Video analysiert?",
+     "options": [
+      "Topalow gegen Kiran, 2007",
+      "Kasparov gegen Topalow, 1999",
+      "Morphy gegen den Herzog von Braunschweig",
+      "Carlsen gegen Anand"
+     ]
+    },
+    {
+     "q": "Warum spielte Weiß Ba3?",
+     "options": [
+      "Um seinen schlechtesten Läufer gegen Schwarz' besten (den Läufer auf d6) zu tauschen",
+      "Um den König anzugreifen",
+      "Um einen Bauern zu gewinnen",
+      "Um die Rochade vorzubereiten"
+     ]
+    },
+    {
+     "q": "Welcher schwarze Bauer wurde zur langfristigen Schwäche?",
+     "options": [
+      "d5",
+      "h7",
+      "a7",
+      "g7"
+     ]
+    },
+    {
+     "q": "Welchem Prinzip folgte Topalow?",
+     "options": [
+      "Das zu spielen, was die Stellung verlangt, nicht den persönlichen Geschmack",
+      "Immer den König angreifen",
+      "Nie Figuren tauschen",
+      "Um jeden Preis Damen auf dem Brett lassen"
+     ]
+    },
+    {
+     "q": "Welches davon ist ein Ungleichgewicht?",
+     "options": [
+      "Eine Seite hat einen schlechten Läufer, die andere nicht",
+      "Beide Seiten haben rochiert",
+      "Weiß ist am Zug",
+      "Beide Seiten haben acht Bauern"
+     ]
+    },
+    {
+     "q": "Welche weiße Figur „lief gegen eine Wand“ in Topalow–Kiran?",
+     "options": [
+      "Der Läufer auf b2",
+      "Die Dame",
+      "Der Springer auf f3",
+      "Der König"
+     ]
+    },
+    {
+     "q": "Was entfernte der Tausch der dunkelfeldrigen Läufer für Schwarz?",
+     "options": [
+      "Einen Schlüsselangreifer",
+      "Einen Bauern",
+      "Das Recht zu rochieren",
+      "Nichts"
+     ]
+    },
+    {
+     "q": "Nach Ba3: Welche schwarze Figur jagte Weiß?",
+     "options": [
+      "Den aktiven Springer",
+      "Den König",
+      "Den Turm der Damenseite",
+      "Den a-Bauern"
+     ]
+    },
+    {
+     "q": "Warum wählte hier ein angreifender Spieler einen langsamen Plan?",
+     "options": [
+      "Die Stellung verlangte es",
+      "Ihm fehlte die Zeit",
+      "Er wollte Remis",
+      "Es war der einzige legale Plan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-exchsac",
+   "questions": [
+    {
+     "q": "Was ist ein Qualitätsopfer?",
+     "options": [
+      "Einen Turm für einen Läufer oder Springer geben",
+      "Die Dame für einen Turm geben",
+      "Gleiche Figuren tauschen",
+      "Einen Bauern opfern"
+     ]
+    },
+    {
+     "q": "Warum funktionierte ...Rxc3 in der Partie, aber nicht einen Zug früher?",
+     "options": [
+      "Der ablenkende ...Ng3 entfernte zuerst einen Schlüsselverteidiger",
+      "Es war immer gewinnend",
+      "Die Dame war gefesselt",
+      "Weiß hatte schon rochiert"
+     ]
+    },
+    {
+     "q": "Was bekam Weiß für die Qualität in Anderssons positionellem Opfer?",
+     "options": [
+      "Einen Freibauern, zwei starke Läufer und passive gegnerische Türme",
+      "Einen Matt-Angriff",
+      "Nichts",
+      "Eine zusätzliche Dame"
+     ]
+    },
+    {
+     "q": "Kann ein Qualitätsopfer defensiv eingesetzt werden?",
+     "options": [
+      "Ja",
+      "Nein, nur für den Angriff",
+      "Nur in der Eröffnung",
+      "Nur von Weiß"
+     ]
+    },
+    {
+     "q": "Wie solltest du ein Qualitätsopfer beurteilen?",
+     "options": [
+      "Nach der Kompensation: Angriff, Struktur, Aktivität der Figuren",
+      "Nur nach der Materialzählung",
+      "Danach, wie viele Schachs folgen",
+      "Es ist immer schlecht"
+     ]
+    },
+    {
+     "q": "Ein Qualitätsopfer gibt ungefähr wie viele Punkte auf?",
+     "options": [
+      "Etwa zwei (Turm 5 gegen leichte Figur 3)",
+      "Keine",
+      "Sechs",
+      "Neun"
+     ]
+    },
+    {
+     "q": "Was droht Schwarz nach ...Rxc3! bxc3 im Angriffsbeispiel?",
+     "options": [
+      "...Qxa2+ und ...Qa1#",
+      "Ein Damentausch",
+      "Nichts",
+      "Eine Bauernumwandlung"
+     ]
+    },
+    {
+     "q": "Was ließ das frühere ...Rxc3 scheitern?",
+     "options": [
+      "Der König hatte ein Fluchtfeld auf d2",
+      "Schwarz hatte keine Dame",
+      "Es war illegal",
+      "Weiß konnte rochieren"
+     ]
+    },
+    {
+     "q": "Welche zwei Läufer behielt Weiß in Anderssons Opfer?",
+     "options": [
+      "Zwei starke Läufer",
+      "Keine Läufer",
+      "Einen schlechten Läufer",
+      "Nur ungleichfarbige Läufer"
+     ]
+    },
+    {
+     "q": "Welche Gründe rechtfertigen ein Qualitätsopfer?",
+     "options": [
+      "Angriff, Freibauern, starke leichte Figuren, Lähmung der gegnerischen Aktivität",
+      "Zeit auf der Uhr sparen",
+      "Rochade vermeiden",
+      "Nichts; es ist immer schlecht"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-bishopknight",
+   "questions": [
+    {
+     "q": "Was ist der übliche Wert von Läufer und Springer?",
+     "options": [
+      "Etwa 3 Punkte jeweils",
+      "Läufer 5, Springer 3",
+      "Springer 4, Läufer 2",
+      "Beide 1"
+     ]
+    },
+    {
+     "q": "In welchen Stellungen spielen Springer gut?",
+     "options": [
+      "In geschlossenen oder verstopften Stellungen",
+      "In offenen Endspielen",
+      "In Stellungen ohne Bauern",
+      "Nie"
+     ]
+    },
+    {
+     "q": "Welche Figur übernimmt meist die Führung im Endspiel?",
+     "options": [
+      "Der Läufer",
+      "Der Springer",
+      "Keine",
+      "Es ist immer ausgeglichen"
+     ]
+    },
+    {
+     "q": "Was macht einen Springer im Mittelspiel dominant?",
+     "options": [
+      "Ein Vorposten, den keine gleichwertige oder billigere Figur vertreiben kann",
+      "Am Rand zu stehen",
+      "Auf dem Ausgangsfeld zu bleiben",
+      "Neben dem König zu stehen"
+     ]
+    },
+    {
+     "q": "Was ist der Gabel-Trick?",
+     "options": [
+      "Ein Springer greift nur Felder der Gegenfarbe zu dem Feld an, auf dem er steht",
+      "Springer können Könige nicht gabeln",
+      "Gabeln funktionieren nur auf der 7. Reihe",
+      "Läufer können auch gabeln"
+     ]
+    },
+    {
+     "q": "In der Eröffnung: Was ist besser, Läufer oder Springer?",
+     "options": [
+      "Sie sind gleichwertig; beide müssen nur entwickelt werden",
+      "Immer der Läufer",
+      "Immer der Springer",
+      "Keiner sollte ziehen"
+     ]
+    },
+    {
+     "q": "Warum werden Springer im Mittelspiel leicht vertrieben?",
+     "options": [
+      "Bauern können sie angreifen",
+      "Sie ziehen langsam",
+      "Sie sind gefesselt",
+      "Sie können nicht rückwärts ziehen"
+     ]
+    },
+    {
+     "q": "Ein Springer steht auf einem hellen Feld. Welche Felder greift er an?",
+     "options": [
+      "Nur dunkle Felder",
+      "Nur helle Felder",
+      "Beide Farben",
+      "Nur Felder auf seiner Reihe"
+     ]
+    },
+    {
+     "q": "Wie bleibst du mit Farben vor einer Springergabel sicher?",
+     "options": [
+      "Wertvolle Figuren auf der Farbe des Springers halten",
+      "Sie auf der Gegenfarbe halten",
+      "Sie am Rand halten",
+      "Es ist unmöglich"
+     ]
+    },
+    {
+     "q": "Warum werden Läufer im Endspiel oft besser?",
+     "options": [
+      "Die Stellung öffnet sich",
+      "Springer verlieren nach Regel an Wert",
+      "Der König hilft ihnen",
+      "Sie können die Farbe wechseln"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-bishoppair",
+   "questions": [
+    {
+     "q": "Warum ist das Läuferpaar stark?",
+     "options": [
+      "Zusammen decken die Läufer beide Farben und nehmen viele Felder weg",
+      "Läufer können springen",
+      "Jeder ist 5 Punkte wert",
+      "Sie schützen den König"
+     ]
+    },
+    {
+     "q": "Wie sah die Stellung im ersten Beispiel auf den ersten Blick aus?",
+     "options": [
+      "Material und Struktur ausgeglichen, doch Weiß stand nahe am Sieg",
+      "Weiß eine Dame voraus",
+      "Schwarz gewinnt",
+      "Ein erzwungenes Remis"
+     ]
+    },
+    {
+     "q": "Welcher Zug ließ Schwarz fast keine sinnvollen Züge mehr?",
+     "options": [
+      "Bb6",
+      "Bxf6",
+      "Qh5",
+      "Rxd8"
+     ]
+    },
+    {
+     "q": "Was tun Anfänger laut Video oft?",
+     "options": [
+      "Reflexartig Figuren tauschen, statt die Läufer zu behalten",
+      "Nie tauschen",
+      "Immer lang rochieren",
+      "Den h-Bauern schieben"
+     ]
+    },
+    {
+     "q": "Welche Art Stellung begünstigt das Läuferpaar?",
+     "options": [
+      "Eine offene Stellung",
+      "Eine völlig blockierte Stellung",
+      "Eine Stellung ganz ohne Bauern",
+      "Es spielt keine Rolle"
+     ]
+    },
+    {
+     "q": "Warum decken zwei Läufer so viel ab?",
+     "options": [
+      "Zusammen decken sie beide Farben",
+      "Sie können springen",
+      "Sie ziehen wie Türme",
+      "Sie können nicht getauscht werden"
+     ]
+    },
+    {
+     "q": "Was machen starke Spieler mit dem Läuferpaar?",
+     "options": [
+      "Es behalten und Druck aufbauen, indem sie Felder wegnehmen",
+      "Sofort einen Läufer tauschen",
+      "Die Stellung schließen",
+      "Beide auf dieselbe Farbe stellen"
+     ]
+    },
+    {
+     "q": "Welche Art Stellung begünstigt das Läuferpaar?",
+     "options": [
+      "Eine offene Stellung",
+      "Eine völlig verschlossene Stellung",
+      "Eine Stellung ganz ohne Bauern",
+      "Nur die Eröffnung"
+     ]
+    },
+    {
+     "q": "Was geschah mit Schwarz' Zügen nach Bb6!?",
+     "options": [
+      "Schwarz hatte fast keine sinnvollen Züge mehr",
+      "Schwarz bekam einen freien Zug",
+      "Schwarz wurde matt gesetzt",
+      "Schwarz gewann einen Bauern"
+     ]
+    },
+    {
+     "q": "Wie gewinnen die Läufer am Ende des Beispiels Bauern?",
+     "options": [
+      "Mit Ideen wie Bb7 oder einem Turmschwenk, den der Gegner nicht bestreiten kann",
+      "Durch Damentausch",
+      "Durch Patt",
+      "Durch en passant"
+     ]
+    }
+   ]
+  }
+ ]
+}
