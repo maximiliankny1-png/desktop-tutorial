@@ -1,0 +1,5 @@
+z1ll-work/
+*.mkv
+*.mp4
+!alerts/**/*.mp4
+__pycache__/

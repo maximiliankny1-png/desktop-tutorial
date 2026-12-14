@@ -1,0 +1,22 @@
+{
+  "id": "2027-01-08",
+  "kind": "short",
+  "out": "short_94_choke.mp4",
+  "clips": [
+    {"in": "1:12:40.0", "out": "1:12:43.0", "speed": 1.15},
+    {"in": "1:12:51.0", "out": "1:13:02.3", "freeze": 0.6,
+     "zoom": [{"at": "1:12:58", "to": "1:13:02.3", "on": "game", "style": "push", "amount": 1.3},
+              {"at": "1:13:01.2", "to": "1:13:02.3", "on": "top", "amount": 1.4}]},
+    {"in": "1:13:02.3", "out": "1:13:09.5", "zoom": [{"at": "1:13:04", "to": "1:13:06", "on": "top"}]}
+  ],
+  "text": [
+    {"at": "o:0", "txt": "he was at 94%...", "style": "label", "pos": "top", "dur": 2.2},
+    {"at": "1:13:02.2", "txt": "94%", "dur": 1.0, "color": "FF3B4E"}
+  ],
+  "sfx": [
+    {"at": "1:12:58", "name": "heartbeat", "vol": 0.6},
+    {"at": "1:13:02.3", "name": "fail", "vol": 0.7}
+  ],
+  "bleeps": [],
+  "hud": {"items": [{"at": "1:12:40", "text": "ATTEMPT 4,312"}]}
+}
