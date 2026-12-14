@@ -89,7 +89,9 @@ Email confirmation is ON in production (8 Dec 2026): Brevo SMTP + Chess 67 templ
 
 - **v1.9.4 (14 Dec):** piece set Meridian (kmar `meridian_shaded`, CC0, recoloured by `design/pieces/meridian/recolour.mjs`), the user's wish for something like Maestro (which stays out: non-commercial).
 
-- **v1.10.0 (14 Dec):** `7_marble`, `12_hand_drum`, `13_droplet` replaced by `14_felt_board`, `15_felt_cloth`, `16_felt_heavy` (`design/sounds/options/make_v110.py`, same CC0 recording as Soft felt); players on a removed set get Soft felt (`fixSound` in `store.ts`). Meridian black pieces: one solid `#2e2e2e` body (the queen's), no white mane wedge. Exam translations are v1.10.1 (`chess67-review/v1101/PROMPT.md`).
+- **v1.10.0 (14 Dec):** `7_marble`, `12_hand_drum`, `13_droplet` replaced by `14_felt_board`, `15_felt_cloth`, `16_felt_heavy` (`design/sounds/options/make_v110.py`, same CC0 recording as Soft felt); players on a removed set get Soft felt (`fixSound` in `store.ts`). Meridian black pieces: one solid `#2e2e2e` body (the queen's), no white mane wedge. Exam translations are still open (`chess67-review/v1101/PROMPT.md`).
+
+- **v1.10.1 (14 Dec):** language changes are confirmed first (`pendingLanguage` in `Settings.tsx`; `scripts/i18n/v1101.py`). The exam translations moved to a later version.
 
 ## Where data lives (v1.8.4 audit: nothing is shared between players)
 - **Per account (synced, replaced on account switch, reset on sign-out):** `c67:courses`, `c67:puzzles`, `c67:progress`, `c67:openingTrainer`, `c67:games` (Sev games travel; imported games + reviews stay local but are reset with the player), `c67:play` (incl. `skill`), `c67:settings` (all except the device keys below). Server: `user_data` (RLS `user_id = auth.uid()` for select/insert/update/delete, checked on prod 11 Dec); no RPC reads `user_data`.
