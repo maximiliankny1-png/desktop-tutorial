@@ -6,6 +6,12 @@ Chess 67 v1.10.1: exam translations. Run git pull first. Work without asking, fe
 - Check: every language has every question, the right answer index never changes, placeholders/markup intact; add the check to `npm test`.
 
 
+QUALITY GUARDS (Haiku does the bulk, so check it)
+- Glossary first: for each language, build a short chess glossary (pieces, check, checkmate, stalemate, castling, en passant, pin, fork, skewer, file, rank, diagonal, opening/middlegame/endgame) from the app's existing UI translations in `public/locales/<code>.json` where they exist, and give it to every Haiku batch so terms stay consistent with the rest of the app.
+- Small batches (about 1 course per call) with the JSON structure fixed; reject and redo any batch whose ids, answer count or answer order changed.
+- Sonnet checks 15 random questions per language against the English (meaning, chess terms, correct answer still correct) and fixes or redoes the language if more than 1 is wrong. Report the per-language result.
+- Languages where Haiku is weaker (e.g. bn, ur, fa, sw, and any the checks flag): translate those with Sonnet directly.
+
 QA, RELEASE
 - Tests green; switch the app to 3 languages and open an exam in each.
 - Bump to 1.10.1 (Android versionCode +1), release all five downloads, deploy, install on the user's PC, short summary.
