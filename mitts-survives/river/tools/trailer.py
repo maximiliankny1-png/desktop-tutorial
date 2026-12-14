@@ -39,9 +39,10 @@ def shot(t0, t1, focus=None, cx=None, z=1, audio=True, caps=None, hit=False, fla
     if pic is not None: g['pt0'] = pic   # voice over a different picture (J-cut / VO montage)
     return g
 def speaker_focus(l): return [l['w']] if l['w'] in 'MTCOB' else None
-def L(pat, w=None, pre=.12, post=.32, focus=None, cx=None, **k):
+def L(pat, w=None, pre=.12, post=.32, focus=None, cx=None, tight=False, **k):
     """a whole voiced line (or words w=(i,j)), with its own audio and captions"""
     l, sc = find(pat); W = l['words'][w[0]:w[1] + 1] if w else l['words']
+    if tight and w[1] + 1 < len(l['words']): post = min(post, max(0, l['words'][w[1] + 1]['s'] - W[-1]['e'] - .03))  # don't leak the next word
     t0, t1 = W[0]['s'] - pre, W[-1]['e'] + post
     if cx is None and str(l.get('cam', '')).startswith('insert'): cx = .5
     return shot(t0, t1, focus=focus if focus is not None else speaker_focus(l), cx=cx, caps=chunks(W, l['w'] != 'N'), **k)
@@ -113,14 +114,14 @@ P[6] = ("THEY'RE COUNTING US", 'mystery spot: the fog', [
     M('cold'), L('Then he hears it. Tap. Tap. Tap.', w=(3, 8)), B(.4),
     M('calm'), C('2 A.M.', sub='THE FOG', size=230), L('That night, the river fills with fog.', w=(0, 6)), L('At two in the morning, something wakes him.'),
     L("Mitts sits up. The cabin door behind him is open."), L('Theo?', post=.6), L('Biscuit is already up, ears flat', cx=.6),
-    M('tension'), L('Theo is kneeling next to the hatch', focus=['T']), L('Three short. Three long. Three short.'), L('And from below, something taps back.'), L('Theo. Stop. Theo, stop it!'),
-    L("I wasn't answering them, Mitts. I was listening."), L("They're not asking for help."), L("They're counting us.", post=.8, hit=True), L('Theo looks up at him. His eyes are wet.', focus=['T']),
+    M('tension'), L('Theo is kneeling next to the hatch', cx=.45), L('Three short. Three long. Three short.', cx=.45), L('And from below, something taps back.', cx=.35), L('Theo. Stop. Theo, stop it!', cx=.45),
+    L("I wasn't answering them, Mitts. I was listening."), L("They're not asking for help."), L("They're counting us.", post=.8, hit=True), L('Theo looks up at him. His eyes are wet.', cx=.45),
     M('drive'), L('From under the hatch, very slowly, comes one single knock.', hit=True, cx=.25), At('Their skin is pale. Their eyes are open.', 2.0, 1.2, hit=True),
     At('And as Mitts watches, the big man slowly lifts one hand', 4.2, 1.2, hit=True), At('Mitts. Little Mitts. Open the door.', .2, 1.0, hit=True),
     M('silent'), B(.9), M('title'), T(), M('stinger'), L('Why did they stop?'), L("I don't know. They've never stopped before."), M('cta'), E(bg=925, bgx=.6)])
 P[7] = ('THE RIVER', 'official trailer', [
     M('cold'), L('Mitts. Mitts, please. We can hear you breathing.', cx=.5, pic=76.5), B(.4),
-    M('calm'), L('Morning. Day six.', w=(0, 2), cx=.5), L('There are twenty-six people on this ship.', w=(0, 6)), C('ONE SHIP', size=200),
+    M('calm'), L('Morning. Day six.', w=(0, 2), cx=.5, tight=True, post=.0), L('There are twenty-six people on this ship.', w=(0, 6)), C('ONE SHIP', size=200),
     L("Here's the problem. A hundred kilometres upstream, there's a town called Greyford."), L('And the town?'), L('Is full.', post=.6),
     M('tension'), C('ONE RIVER', size=200), L("There's a whole town here, half underwater.", w=(0, 6)), L("They're standing in the water up to their waists."),
     L('Then why are they all looking at the hold?'), L("They're talking to each other."), L('Biscuit growls, low and long.', cx=.6), C('ONE RULE', size=200, hl=0), L("That's my one rule on this ship. Nobody answers them. Not ever.", hit=True),
