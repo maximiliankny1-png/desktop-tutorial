@@ -64,4 +64,4 @@ git pull, then read chess67-review/v182/PROMPT.md and do v1.8.2.
 - **Paused:** the exam translations wait for a fresh weekly usage limit (after 31 Dec).
 - **Done:** German, saved on branch `v1101-wip`, not merged. `v1101/PROMPT.md` says to resume from it.
 - **This week (user):** functions, bug fixes, ads and the Paddle setup. No translations.
-- **v1.10.1 released (14 Dec):** only the language-change confirmation. Exam translations will ship as v1.10.2.
+- **v1.10.1 released (14 Dec):** only the language-change confirmation. Exam translations will ship as v1.10.3 (v1.10.2 = one-click updates, chess67-review/v1102/PROMPT.md).
