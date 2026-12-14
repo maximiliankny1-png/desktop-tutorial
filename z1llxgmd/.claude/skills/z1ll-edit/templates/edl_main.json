@@ -1,0 +1,38 @@
+{
+  "id": "2027-01-08",
+  "kind": "main",
+  "out": "qp_part1.mp4",
+  "clips": [
+    {"in": "2:41:12.0", "out": "2:41:19.5", "freeze": 0.8,
+     "zoom": [{"at": "2:41:12", "to": "2:41:19.5", "on": "game", "style": "push", "amount": 1.25},
+              {"at": "2:41:18.4", "to": "2:41:19.5", "on": "cam"}]},
+    {"in": "0:03:40.2", "out": "0:03:58.0"},
+    {"in": "0:05:10.0", "out": "0:05:40.0", "speed": 2.0},
+    {"in": "0:21:02.5", "out": "0:21:09.0", "zoom": [{"at": "0:21:06.8", "to": "0:21:08.5", "on": "cam"}]},
+    {"in": "0:24:31.0", "out": "0:24:34.0"},
+    {"in": "0:27:15.0", "out": "0:27:18.2"},
+    {"in": "0:30:02.0", "out": "0:30:05.1"}
+  ],
+  "text": [
+    {"at": "2:41:19.4", "txt": "66%...", "dur": 1.2},
+    {"at": "0:03:40.2", "txt": "3 hours earlier", "style": "label", "pos": "top", "dur": 1.6},
+    {"at": "0:05:10", "txt": "practice mode", "style": "label", "pos": "top", "dur": 2},
+    {"at": "0:21:07", "txt": "SKILL ISSUE", "style": "shake", "pos": "right", "dur": 1.2}
+  ],
+  "sfx": [
+    {"at": "2:41:12.0", "name": "riser", "vol": 0.5},
+    {"at": "2:41:19.5", "name": "record_stop"},
+    {"at": "0:05:10", "name": "whoosh", "vol": 0.6},
+    {"at": "0:21:07", "name": "boom", "vol": 0.7},
+    {"at": "0:24:33.2", "name": "tick"}, {"at": "0:27:17.6", "name": "tick"}, {"at": "0:30:04.4", "name": "tick"}
+  ],
+  "bleeps": [],
+  "hud": {"pos": "tl", "items": [
+    {"at": "2:41:12", "text": "BEST: 66%"},
+    {"at": "0:03:40", "text": "BEST: 41%"},
+    {"at": "0:24:33", "text": "BEST: 48%"}, {"at": "0:27:17", "text": "BEST: 52%"}, {"at": "0:30:04", "text": "BEST: 55%"}
+  ]},
+  "captions": {},
+  "fix": {},
+  "drop_lines": []
+}

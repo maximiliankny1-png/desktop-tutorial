@@ -1,0 +1,63 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000}
+#c{position:absolute;inset:0}
+</style></head><body><canvas id="c" width="1280" height="720"></canvas><script>
+const C = /*CFG*/null;
+(async () => {
+  const f1 = new FontFace('Lil', `url(${C.lilita})`), f2 = new FontFace('Mont', `url(${C.mont})`);
+  await f1.load(); await f2.load(); document.fonts.add(f1); document.fonts.add(f2);
+  const img = new Image(); img.src = C.bg; await img.decode();
+  const g = document.getElementById('c').getContext('2d');
+  g.drawImage(img, 0, 0, 1280, 720);
+  // darken the text side so the words always pop
+  const right = C.side === 'right';
+  const gr = g.createLinearGradient(right ? 1280 : 0, 0, right ? 380 : 900, 0);
+  gr.addColorStop(0, 'rgba(8,4,20,.78)'); gr.addColorStop(1, 'rgba(8,4,20,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 1280, 720);
+  const vg = g.createRadialGradient(640, 360, 300, 640, 360, 820); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.45)');
+  g.fillStyle = vg; g.fillRect(0, 0, 1280, 720);
+
+  function outlined(text, x, y, size, font, fill, stroke = 14, align = 'center', maxW = 620) {
+    g.font = `${size}px ${font}`;
+    while (g.measureText(text).width > maxW && size > 40) { size -= 4; g.font = `${size}px ${font}`; }
+    g.textAlign = align; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    g.save(); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 18; g.shadowOffsetY = 8;
+    g.lineWidth = stroke; g.strokeStyle = '#000'; g.strokeText(text, x, y); g.restore();
+    g.lineWidth = stroke; g.strokeStyle = '#000'; g.strokeText(text, x, y);
+    g.fillStyle = fill; g.fillText(text, x, y);
+    return size;
+  }
+  const cx = right ? 940 : 340;
+  const lines = C.big.split('|');
+  let y = C.small ? 300 : 360; if (lines.length > 1) y -= 80;
+  for (const ln of lines) {
+    g.save(); g.translate(cx, y); g.rotate(-0.05);
+    const s = outlined(ln, 0, 0, 230, 'Lil', '#FFFFFF', 20, 'center', 560);
+    // accent underline glow
+    g.restore(); y += 170;
+  }
+  if (C.small) { g.save(); g.translate(cx, y - 20); g.rotate(-0.05); outlined(C.small, 0, 0, 70, 'Mont', C.acc, 12, 'center', 560); g.restore(); }
+  if (C.tag) {
+    g.font = '44px Mont'; const w = g.measureText(C.tag).width + 44;
+    const tx = right ? 1280 - w - 28 : 28;
+    g.fillStyle = '#B57BFF'; g.strokeStyle = '#000'; g.lineWidth = 6;
+    g.beginPath(); g.roundRect(tx, 28, w, 68, 16); g.fill(); g.stroke();
+    g.fillStyle = '#fff'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(C.tag, tx + 22, 64);
+  }
+  function arrow(x2, y2) {
+    const x1 = right ? cx - 120 : cx + 120, y1 = 600;   // tail sits under the text, never on it
+    const ang = Math.atan2(y2 - y1, x2 - x1), len = Math.hypot(x2 - x1, y2 - y1) - 20;
+    g.save(); g.translate(x1, y1); g.rotate(ang);
+    const path = () => { g.beginPath(); g.moveTo(0, -16); g.lineTo(len - 70, -16); g.lineTo(len - 70, -44); g.lineTo(len, 0); g.lineTo(len - 70, 44); g.lineTo(len - 70, 16); g.lineTo(0, 16); g.closePath(); };
+    g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 14; path(); g.fillStyle = C.acc; g.fill();
+    g.shadowBlur = 0; g.lineWidth = 8; g.strokeStyle = '#000'; path(); g.stroke(); path(); g.fill();
+    g.restore();
+  }
+  if (C.arrow) arrow(C.arrow[0], C.arrow[1]);
+  if (C.circle) {
+    const [x, yy, r] = C.circle; g.lineWidth = 22; g.strokeStyle = '#000'; g.beginPath(); g.arc(x, yy, r, 0, 7); g.stroke();
+    g.lineWidth = 12; g.strokeStyle = C.acc; g.beginPath(); g.arc(x, yy, r, 0, 7); g.stroke();
+  }
+  window.__ready = true;
+})();
+</script></body></html>
