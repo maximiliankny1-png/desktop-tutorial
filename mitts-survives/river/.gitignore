@@ -11,3 +11,7 @@ make2.log
 shorts.log
 shorts/_ov*.png
 shorts/*.mp4
+promos/_*
+promos/*.mp4
+promos.log
+covers.log

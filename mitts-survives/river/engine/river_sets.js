@@ -132,7 +132,7 @@ SETS.lock = {
       const R = rng(4); for (let i = 0; i < 6; i++) { ell(c, R() * W, 80 + R() * 260, 200 + R() * 260, 16 + R() * 12); c.fillStyle = 'rgba(255,190,170,.2)'; c.fill(); } });
     layer(c, cam, .35, () => townHill(c, t, o));
     // Pale running down the streets of the town (layer .35)
-    if (o.townPale) layer(c, cam, .35, () => { for (const p of o.townPale) { const [px, py, dir] = streetAt(p.k); paleSmall(c, px, py, 70, t, p.seed, { pose: 'run', flip: dir, ph: t * 12 + p.seed }); } });
+    if (o.townPale) layer(c, cam, .35, () => { for (const p of o.townPale) { const [px, py, dir] = streetAt(p.k); paleSmall(c, px, py, 96, t, p.seed, { pose: 'run', flip: dir, ph: t * 12 + p.seed }); } });
     layer(c, cam, .62, () => { // the far wall, its wheel, the far sailors + their boat
       const fy = 640; vgrad(c, -3600, fy - 10, 9000, 160, [[0, mix('#a49a8e', '#4a4652', dusk)], [1, mix('#7a7268', '#2e2a36', dusk)]]); c.fillStyle = mix('#c4baae', '#5a5664', dusk); c.fillRect(-3600, fy - 18, 9000, 14);
       for (let x = -3600; x < 5400; x += 120) cap(c, x, fy - 18, x, fy - 70, 4, mix('#6a5a4a', '#2a2630', dusk)); cap(c, -3600, fy - 70, 5400, fy - 70, 5, mix('#6a5a4a', '#2a2630', dusk));

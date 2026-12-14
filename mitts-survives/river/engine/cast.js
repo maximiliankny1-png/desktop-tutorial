@@ -33,7 +33,7 @@ function human(c, o) {
   const ph = (o.ph != null ? o.ph : t * (pose === 'run' ? 11 : 7.2)) + (o.seed || 0) * 1.3;
   c.save(); c.translate(x, y); c.scale(s * flip * tf.k, s); if (shade) { c.shadowColor = 'rgba(235,225,245,.5)'; c.shadowBlur = 9; }
   if (o.alpha != null) c.globalAlpha *= clamp(o.alpha);
-  if (window.LINT) window.LINT.push({ kind, x, y, s, pose, id: o.id, cam: window.CURCAM || null });
+  if (window.LINT) window.LINT.push({ kind, x, y, s, pose, id: o.id, scr: (m => [m.e / SS, m.f / SS, Math.abs(m.d) / SS])(c.getTransform()), a: o.alpha, cam: window.CURCAM || null });
   // ---- body proportions (units of s; origin = ground under the feet; +x = facing direction) ----
   const TH = .2, SH = .2, LEG = TH + SH, ANK = -.04, UA = .17, FA = .16;
   // ---- pose: hip position, ankle targets, hand targets (relative to the shoulder, in the torso frame), lean ----
@@ -188,7 +188,7 @@ function human(c, o) {
 // ---------- Biscuit: small brown rescue dog, floppy ear, red collar + gold tag. Origin = ground under him, unit = s, faces +x ----------
 function biscuit(c, o) {
   const { x, y, s } = o, t = o.t || 0, pose = o.pose || 'stand', tf = turnScale(o), flip = (o.flip || 1) * tf.sign;
-  c.save(); c.translate(x, y); c.scale(s * flip * tf.k, s); if (o.alpha != null) c.globalAlpha *= clamp(o.alpha); if (window.LINT) window.LINT.push({ kind: 'biscuit', x, y, s, pose, id: 'B', cam: window.CURCAM || null });
+  c.save(); c.translate(x, y); c.scale(s * flip * tf.k, s); if (o.alpha != null) c.globalAlpha *= clamp(o.alpha); if (window.LINT) window.LINT.push({ kind: 'biscuit', x, y, s, pose, id: 'B', scr: (m => [m.e / SS, m.f / SS, Math.abs(m.d) / SS])(c.getTransform()), a: o.alpha, cam: window.CURCAM || null });
   const B = '#b9794a', B2 = '#9a6038', BL = '#e6c79a', run = pose === 'run', walk = pose === 'walk' || run, sit = pose === 'sit', lie = pose === 'lie', growl = pose === 'growl';
   const ph = o.ph != null ? o.ph : t * (run ? 14 : 8), wag = Math.sin(t * (o.wag || (growl ? 0 : 12)));
   const earSw = o.ears != null ? o.ears : walk ? Math.cos(ph * 2) * (run ? .22 : .1) : Math.sin(t * 1.7) * .04, idle = !walk && !lie ? Math.sin(t * 1.2 + 2) * .05 : 0, breath = Math.sin(t * 3.1) * (walk ? 0 : .012);

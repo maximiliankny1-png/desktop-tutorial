@@ -134,11 +134,11 @@ function farSailors(S, t, esc) { const T = esc ? null : lockT(S); if (esc) { con
   const wa = wheelAng(t), hx = 2350 + Math.cos(wa) * 60, hy = 640 - 150 + Math.sin(wa) * 60;
   return [{ x: lerp(2020, 2280, k), pose: k < 1 ? 'walk' : 'stand', flip: 1, seed: 2, ph: k * 8, reach: wave ? [2300, 360] : turning && k >= 1 ? [hx - 30, hy] : null }, { x: lerp(2140, 2440, k), pose: k < 1 ? 'walk' : 'stand', flip: k < 1 ? 1 : -1, seed: 5, ph: k * 8 + 1, reach: wave ? [2470, 360] : turning && k >= 1 ? [hx + 30, hy] : null }]; }
 function farBoat(S, t) { const T = lockT(S); if (t < T.boat.start - .3) return 300; return lerp(300, 1960, eio(clamp((t - T.boat.start) / 2.6))); }
-function townRunners(S, t, t0) { const out = []; for (let i = 0; i < 26; i++) { const k = (t - t0 - i * .28) / 7; if (k <= 0) continue; if (k < 1) out.push({ k, seed: i + 20 }); } return out; }
+function townRunners(S, t, t0) { const out = []; for (let i = 0; i < 34; i++) { const k = (t - t0 - i * .22) / 5.5; if (k <= 0) continue; if (k < 1) out.push({ k, seed: i + 20 }); } return out; }
 function doorsOpen(S, t) { const T = lockT(S), d = []; const ts = [WT(S, /a door bangs open/, 'bangs'), WT(S, /And another\. And another/, 'another'), (WALL(S, /And another\. And another/, 'another')[1] || { s: 1e9 }).s]; for (let i = 0; i < 7; i++) d.push(t > (ts[i] || ts[2] + (i - 2) * .4) ? 1 : 0); return d; }
 SETX.lock = (o, S, set, t) => { const T = lockT(S); o.dusk = lerp(.45, .68, clamp((t - S.start) / S.dur)); o.shipX = lockShipX(S, t); o.plank = t > T.plank.start + .5; o.farBoat = farBoat(S, t); o.farSailors = farSailors(S, t);
   o.wheelA = wheelAng(t); o.gate = gateK(t); o.oil = clamp((t - T.oil.start - 1.2) / 2); o.screech = t > T.screech && t < T.screech + 2.2 ? .6 + .4 * Math.sin(t * 40) : 0; o.doors = doorsOpen(S, t);
-  if (t > T.run.start) o.townPale = townRunners(S, t, T.run.start); o.shipSailors = [{ dx: 260, seed: 4, flip: 1 }]; };
+  if (t > T.bang.start + 1.0) o.townPale = townRunners(S, t, T.bang.start + 1.0); o.shipSailors = [{ dx: 260, seed: 4, flip: 1 }]; };
 CHOREO.lock = (q, S, si, t) => { const T = lockT(S), G = HG, L2 = T.plank.start, sx = lockShipX(S, t);
   const out = { T: L2 + .1, M: L2 + 1.1, B: L2 + 2.0 }[q.id]; if (out != null) { if (t < out) { q.pose = 'off'; return; } const k = clamp((t - out) / 1.3); if (k < 1) { q.x = lerp(sx + { T: 480, M: 140, B: -40 }[q.id], PLANK_X, k); q.y = lerp(G - 440, G, k); q.pose = 'walk'; q.ph = k * 9; q.flip = 1; q.turn = null; q.from = null; } }
   const wx = LK_WHEEL, wy = G - 270, a = wheelAng(t), turning = (t > T.pull.start + .4 && t < T.stop.start) || win(t, T.pull2.start, T.pull2.end);
