@@ -110,6 +110,8 @@ Every correction Z1LL gives -> add a dated line to `LEARNINGS.md` right away, an
 | Final checklist | `reference/QA.md` |
 | Z1LL's corrections | `LEARNINGS.md` |
 
+Cut-point check: `python3 -I ../video-use/helpers/timeline_view.py <source> <start_s> <end_s> -o /tmp/x.png` makes a filmstrip + waveform of a range (with silence shaded) - use it when unsure where a reaction peaks or a sentence ends. `video-use` (installed next to this skill) also has good general editing rules in its SKILL.md (Hard Rules section); its transcription needs an ElevenLabs key - don't use it, ours is free and handles German.
+
 Other installed skills you can use: `/yt-chapters` (chapters from the transcript), `/yt-seo` (description/tags), `/yt-package` (title + thumbnail lint), `/yt-shorts`, `/yt-edit`, `/yt-retention` (when Z1LL sends a YouTube Studio retention export), `/ffmpeg-skill` (any ffmpeg job the scripts don't cover).
 
 ## Cost and speed tips

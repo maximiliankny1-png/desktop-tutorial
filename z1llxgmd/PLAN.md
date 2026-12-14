@@ -182,7 +182,7 @@ Shorts + TikTok are the fastest way to get the first followers; long videos turn
 2. **Transcribe** with faster-whisper, per speaker track, language detected per line. Translate German lines to English.
 3. **Find the moments:** loud reactions (audio peaks), chat spikes, "clip that", deaths at high %, completions, laughter.
 4. **Plan:** a cut list per video (`/yt-edit`), Short picks (`/yt-shorts`), with timestamps. You get a short summary: "this VOD = 1 main video + 4 Shorts".
-5. **Edit:** cuts, cold open, scoreboard overlay, zooms, coloured captions, SFX, music bed, loudness to -14 LUFS (ffmpeg).
+5. **Edit:** cuts, cold open, scoreboard overlay, zooms, coloured captions, SFX, loudness to -14 LUFS (ffmpeg). No music. Full how-to: the `z1ll-edit` skill.
 6. **Package:** title + thumbnail text (`/yt-package`), description, tags (`/yt-seo`), chapters (`/yt-chapters`), Short captions.
 7. **Deliver:** finished `.mp4` files + captions + the exact day and time to post each one. You post them yourself.
 
@@ -197,5 +197,73 @@ Shorts + TikTok are the fastest way to get the first followers; long videos turn
 - I can't download YouTube videos from this cloud setup (bot-blocked), so I studied Zoink/Doggie/TCD from their full upload lists, not frame by frame. If you want a deeper style match, download one of their videos and send it, and I'll break the editing down shot by shot.
 - I can't judge GD skill moments perfectly from audio alone. Your "clip that" and the % on screen help a lot.
 - A 4-hour VOD takes a while to process (transcription on CPU). Expect results the same session, not instantly.
+
+---
+
+## 12. Playbook: making every video as good as possible (14 Dec 2026)
+
+### 12.1 Sending VODs
+- **Best: Google Drive link** to the local OBS recording (MKV with the 4 audio tracks), shared as **"Anyone with the link"**. Upload right after the stream; Drive is fine with multi-GB files.
+- **Not the chat:** a 3 h 1080p60 stream is several GB, far too big to attach in chat. Short clips (a few minutes, small file) can be attached if you just want one moment edited, but Drive is safer.
+- Twitch links work as backup, but Twitch keeps VODs only 7 days and the quality is lower (and only one mixed audio track = worse caption colours).
+- Name the file with the date, e.g. `2027-01-02 challenge swap.mkv`, and tell me in one line what the stream was ("Sat: challenge swap with Swayy, he lost").
+
+### 12.2 On stream: what makes the edit great (2 min checklist)
+1. **Say the goal out loud at the start** ("today: challenge swap, 3 lives each, loser does X"). That sentence becomes the video's setup.
+2. **Say the stakes when they change** ("2 lives left", "new best 71!"). These become the HUD and re-hooks.
+3. **Say "clip that"** after anything funny. I search for it.
+4. **React out loud.** Silence = nothing to edit. Commentary while playing ("this part is so scary") is gold.
+5. **Keep the layout the same** for the whole stream (cam, gameplay, chat in the same spots).
+6. **Swayy's facecam on** for challenge streams if possible: reactions from both of you make the best Shorts.
+7. **Turn off music** from Spotify etc. (copyright), keep GD's own music normal.
+8. **End the challenge with a clear result** ("Swayy wins, I have to..."): that's the climax.
+9. Avoid long "brb"/menu/setup parts during the planned content - do setup before going into the challenge.
+
+### 12.3 Weekly rhythm
+| Day | You | Me |
+|---|---|---|
+| Fri 15-18 | Stream: grind QP (or Cataclysm) | - |
+| Sat 15-18 | Stream: challenge with Swayy | - |
+| Sun 15-18 | Stream: build Aberration / 2nd challenge | - |
+| Sun evening | Upload the 3 VODs to Drive, send links | Start processing |
+| Mon | Read + okay the plan (5 min) | Send the plan |
+| Tue | Post main video 18:00 (from Saturday) | Send finished videos + Shorts by Mon night/Tue morning |
+| Wed-Thu | Post Shorts 19:00; reply to comments | Next main video |
+| Fri | Post main video 18:00 (from Fri/Sun) | - |
+
+### 12.4 First 8 weeks (from 1 Jan 2027)
+| Week | Saturday challenge -> Tuesday video | Friday video |
+|---|---|---|
+| 1 (Jan 1-3) | **Can We Survive A Challenge Swap? (ft. Swayy)** | Can I Beat Quantum Processing? (Part 1: first look, best %) |
+| 2 (Jan 8-10) | Can We Beat A Demon If We Swap Every Death? (ft. Swayy) | Building Aberration (Part 1: the idea + first part) |
+| 3 (Jan 15-17) | Can Swayy Beat A Level I Built To Troll Him? (build it Sun Jan 10) | Can I Beat Quantum Processing? (Part 2) |
+| 4 (Jan 22-24) | Can We Beat The Recent Tab With 10 Lives? (ft. Swayy) | Building Aberration (Part 2) |
+| 5 (Jan 29-31) | Can I Beat A Demon With Swayy Calling Every Jump? | Can I Beat Quantum Processing? (Part 3) |
+| 6 (Feb 5-7) | Can I Beat Paracosm Circles / Can Swayy Beat Acropolis? | Best-of: "Our Worst Fails" compilation from Shorts leftovers |
+| 7 (Feb 12-14) | Viewers' Challenge (Discord vote) | Can I Beat Quantum Processing? (Part 4) |
+| 8 (Feb 19-21) | Challenge Swap 2: The Rematch | Building Aberration (Part 3) / QP 100% if it happens |
+If QP gets beaten at any point: the completion video goes up next day 18:00 and replaces that week's Friday video.
+
+### 12.5 Challenge rules (I send a rule card before each Saturday)
+Every challenge needs: a clear win condition, lives or a timer, a punishment for the loser (that's fun to watch: loser plays the next level with the other's settings, loser picks the winner's next demon, etc.), and it must fit in ~2 h of play.
+- **Challenge Swap:** each picks 3 levels for the other (one easy demon, one hard, one troll), 30 min per level, most completions wins.
+- **Swap every death:** one demon, you play until you die, then Swayy, total deaths counted, beat it in under 2 h or lose.
+- **Troll level:** you build a 30-60 s troll level in a week, he gets 20 lives; then he builds one for you.
+- **Recent tab, 10 lives:** random recent levels, beat 5 before losing 10 lives.
+
+### 12.6 Growth habits (small things that add up)
+- Same title style + same thumbnail style every series = people recognise it.
+- **Pin a comment** with a question on every video; reply to every comment in the first 2 hours after posting.
+- Post the Shorts on **TikTok and YouTube** (same file). Create TikTok before Jan.
+- Tell stream viewers about the YouTube video ("new video Tuesday") and put the video link in Twitch chat with `!youtube`.
+- Every ~2 weeks send me **YouTube Studio screenshots** (each video's retention graph + CTR, 7 days after posting). I use them to fix the editing (`/yt-retention`). This is the most important feedback loop.
+- After 5-6 videos, ask small GD creators (1-20k subs) for a collab challenge. Their audience is the fastest way to grow.
+
+### 12.7 What I need from you, nothing more
+1. Drive links after the stream weekend (+ one line what happened).
+2. "ok" on the plan (or changes) - and answers about edgy jokes.
+3. Post the files at the times I say.
+4. Studio screenshots every 2 weeks.
+5. Corrections whenever something looks off: I write each one down so it never happens again.
 
 Setup survey: `z1llxgmd/survey/index.html` = artifact b19df1c2-3a5f-4d10-b278-22836d272748 (answers in its db doc `survey/answers`).
