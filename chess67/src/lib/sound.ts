@@ -1,7 +1,7 @@
 // Board sounds.
 //
 // Moves, captures, castling, check, game start and game end play real recordings of
-// pieces on a board (wood, marble, plastic or a UI tick; CC0, see public/sounds/LICENSE.md). The small
+// pieces on a board (wood, felt, plastic or a UI tick; CC0, see public/sounds/LICENSE.md). The small
 // modal-synthesis knock below is only a fallback for the moment before the files have
 // loaded; puzzle feedback ("correct"/"wrong") uses a soft wooden-bar tone.
 import { settingsStore } from "./store.ts";
@@ -14,16 +14,16 @@ export const SOUND_SETS = [
   { id: "2_crisp_tock", name: tx("Crisp tock"), desc: tx("Short, close, clear") },
   { id: "3_roomy_tock", name: tx("Roomy tock"), desc: tx("Same pieces, a little room") },
   { id: "4_soft_felt", name: tx("Soft felt"), desc: tx("Quiet, felt-bottomed pieces") },
+  { id: "14_felt_board", name: tx("Felt on wood"), desc: tx("Soft, a touch brighter") },
+  { id: "15_felt_cloth", name: tx("Felt on cloth"), desc: tx("Muffled, roll-up board") },
+  { id: "16_felt_heavy", name: tx("Heavy felt"), desc: tx("Weighted pieces, deeper") },
   { id: "5_bright_click", name: tx("Bright click"), desc: tx("Light and clicky") },
   { id: "6_small_wood", name: tx("Small wood"), desc: tx("A light travel set") },
-  { id: "7_marble", name: tx("Marble"), desc: tx("Hard, bright stone") },
   { id: "8_soft_plastic", name: tx("Soft plastic"), desc: tx("Dull club-set plastic") },
   { id: "9_minimal_click", name: tx("Minimal click"), desc: tx("A quiet UI tick") },
-  // v1.9.3: synthesized (design/sounds/options/make_v193.py), each with its own game-end sound
+  // v1.9.3: synthesized (design/sounds/options/make_v193.py); v1.10.0 kept these two, each with its own game-end sound
   { id: "10_glass", name: tx("Glass"), desc: tx("A clear glass tap"), ownEnd: true },
   { id: "11_woodblock", name: tx("Woodblock"), desc: tx("Hollow and snappy"), ownEnd: true },
-  { id: "12_hand_drum", name: tx("Hand drum"), desc: tx("Low, soft drum taps"), ownEnd: true },
-  { id: "13_droplet", name: tx("Droplet"), desc: tx("Small water drops"), ownEnd: true },
 ] as const;
 export const DEFAULT_SOUND_SET = "4_soft_felt"; // v1.8.4 default
 

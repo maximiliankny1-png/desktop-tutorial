@@ -177,7 +177,7 @@ if (want("accounts")) {
   const { ctx, page } = await open(1280, 800);
   await signIn(page, A.name);
   await page.evaluate(() =>
-    window.__c67.setSettings({ boardTheme: "blue", pieceSet: "merida", moveSound: "7_marble", volume: 0.9, displayName: "Alice A", chessComUser: "alice_cc", appearance: "dark" }),
+    window.__c67.setSettings({ boardTheme: "blue", pieceSet: "merida", moveSound: "9_minimal_click", volume: 0.9, displayName: "Alice A", chessComUser: "alice_cc", appearance: "dark" }),
   );
   await page.evaluate(() => localStorage.setItem("c67:chesscom", JSON.stringify({ data: { user: "alice_cc", fetchedAt: Date.now(), name: "Alice" } })));
   await page.evaluate(() => window.__c67.syncNow());
@@ -207,7 +207,7 @@ if (want("accounts")) {
   const { data: aRow2 } = await A.s.from("user_data").select("value").eq("user_id", A.id).eq("key", "settings").maybeSingle();
   ok(back, "accounts: A signs in again and gets A's data back", JSON.stringify(aRow2?.value ?? null).slice(0, 200) + " sync=" + JSON.stringify(await page.evaluate(() => window.__c67.syncState())));
   s = await settings(page);
-  ok(s.boardTheme === "blue" && s.pieceSet === "merida" && s.moveSound === "7_marble" && s.displayName === "Alice A", "accounts: A's board, pieces, sound and name are back", JSON.stringify([s.boardTheme, s.pieceSet, s.moveSound, s.displayName]));
+  ok(s.boardTheme === "blue" && s.pieceSet === "merida" && s.moveSound === "9_minimal_click" && s.displayName === "Alice A", "accounts: A's board, pieces, sound and name are back", JSON.stringify([s.boardTheme, s.pieceSet, s.moveSound, s.displayName]));
   await ctx.close();
 }
 

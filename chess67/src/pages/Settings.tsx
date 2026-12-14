@@ -702,7 +702,7 @@ export default function Settings(props: { section?: string }) {
               </div>
               <span className="faint small">
                 {t(
-                  "Tap a sound to hear it. Real recordings (CC0): wood, marble, plastic and a quiet UI tick.",
+                  "Tap a sound to hear it. Real recordings (CC0): wood, felt, plastic and a quiet UI tick.",
                 )}
               </span>
             </div>
@@ -1066,7 +1066,7 @@ export default function Settings(props: { section?: string }) {
               . {t("Chess 67, Walnut, Slate and Punch are our own sets. Board: chessground (GPLv3).")}
               <br />
               {t(
-                "Sounds: recordings from Freesound by Amatsuuu, JJTaynos, MattyCauldron, taure, IENBA, loganzsound and DesignDean (all CC0); Glass, Woodblock, Hand drum and Droplet are synthesized by Chess 67.",
+                "Sounds: recordings from Freesound by Amatsuuu, JJTaynos, MattyCauldron, taure, IENBA and DesignDean (all CC0); Glass and Woodblock are synthesized by Chess 67.",
               )}
               <br />
               {t(

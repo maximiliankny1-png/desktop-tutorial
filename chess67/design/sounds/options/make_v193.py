@@ -1,4 +1,4 @@
-"""v1.9.3 move-sound sets, synthesized here (no recordings): glass, woodblock, hand drum, droplet.
+"""v1.9.3 move-sound sets, synthesized here (no recordings): glass, woodblock (v1.10.0 dropped hand drum and droplet).
 Writes public/sounds/<set>/{move1-3,capture,check,castle,end}.mp3, levelled like the older sets
 (RMS of the first 150 ms). Needs numpy + imageio-ffmpeg.  python design/sounds/options/make_v193.py
 """
@@ -35,13 +35,9 @@ def mix(*parts):
 
 GLASS = [(1, 1, 0.09), (2.32, 0.55, 0.06), (4.25, 0.3, 0.035), (6.63, 0.12, 0.02)]
 BLOCK = [(1, 1, 0.045), (1.51, 0.5, 0.025), (2.77, 0.28, 0.014), (5.1, 0.1, 0.008)]
-DRUM = [(1, 1, 0.09), (1.59, 0.45, 0.05), (2.14, 0.25, 0.03)]
-DROP = [(1, 1, 0.04), (2, 0.12, 0.02)]
 SETS = {  # hit(pitch factor, hardness 0..1)
     "10_glass": lambda p, h: modes(1180 * p, GLASS, 0.3, noise=0.12 + 0.3 * h),
     "11_woodblock": lambda p, h: modes(690 * p, BLOCK, 0.2, noise=0.25 + 0.4 * h, noise_ms=1.5),
-    "12_hand_drum": lambda p, h: modes(175 * p, DRUM, 0.3, bend=-0.22, noise=0.18 + 0.35 * h, noise_ms=4),
-    "13_droplet": lambda p, h: modes(520 * p, DROP, 0.16, bend=0.9, noise=0.02 + 0.08 * h),
 }
 LEVEL = {"move1": -24.5, "move2": -24.5, "move3": -24.5, "capture": -21.5, "check": -22.0, "castle": -22.0, "end": -22.0}
 

@@ -77,7 +77,6 @@ def enc(y, path):
 
 EQ = {
     "wood": "highpass=f=110,equalizer=f=230:t=q:w=1:g=-2,equalizer=f=2200:t=q:w=1.2:g=2",
-    "stone": "highpass=f=150,equalizer=f=7000:t=q:w=1:g=-2",
     "plastic": "highpass=f=100,afftdn=nf=-40,equalizer=f=1200:t=q:w=1:g=2",
     "click": "highpass=f=200,afftdn=nf=-45",
 }
@@ -85,7 +84,6 @@ EQ = {
 # set: (source id, eq, [move times], (capture click, capture place), check, (castle 1, castle 2), length)
 SETS = {
     "6_small_wood": ("849792", "wood", [13.185, 15.470, 17.511], (15.718, 15.470), 15.470, (13.185, 17.511), 0.24),
-    "7_marble": ("875428", "stone", [1.247, 1.748, 2.250], (0.721, 1.748), 0.063, (1.247, 2.250), 0.20),
     "8_soft_plastic": ("569788", "plastic", [16.502, 20.324, 19.067], (16.301, 12.622), 12.622, (16.007, 16.301), 0.16),
     "9_minimal_click": ("538236", "click", [18.731, 19.835, 11.814], (10.413, 8.928), 8.928, (18.731, 19.835), 0.12),
 }

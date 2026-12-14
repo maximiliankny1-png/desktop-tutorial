@@ -9,8 +9,12 @@ for (const c of "wb")
     let s = readFileSync(new URL(`${c}${k}.svg`, here), "utf8");
     s = s.replace(/<svg\b/, '<svg viewBox="0 0 64 64"');
     if (c === "w") s = s.replace(/#ffffff/gi, "#f7f0e3").replace(/#989898/gi, "#c6b89f");
-    else
-      s = s.replace(/fill:#000000/gi, "fill:url(#c67body)").replace(/fill="#000000"/gi, 'fill="url(#c67body)"')
-        .replace(/<\/svg>\s*$/, '<defs><linearGradient id="c67body" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="56" y2="0"><stop offset="0" stop-color="#6e6e6e"/><stop offset="1" stop-color="#2e2e2e"/></linearGradient></defs></svg>\n');
+    else {
+      // v1.10.0: one solid dark body, the black queen's (her shapes lie past the old left-to-right
+      // gradient, so only the other pieces showed its pale side)
+      s = s.replace(/fill:#000000/gi, "fill:#2e2e2e").replace(/fill="#000000"/gi, 'fill="#2e2e2e"');
+      // the knight's mane is a white shine wedge in the original: keep the shape, lose the shine
+      if (k === "n") s = s.replace(/style="[^"]*"(?=\s+d="M 36\.040387)/, 'style="fill:#3d3d3d;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"');
+    }
     writeFileSync(new URL(`${c}${k.toUpperCase()}.svg`, out), s);
   }

@@ -182,7 +182,7 @@
     </rdf:RDF>
   </metadata>
   <path
-     style="fill:url(#c67body);fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+     style="fill:#2e2e2e;fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
      d="m 51.26524,56.247132 v -4.33906 h -3.53553 v -5.30331 l -2.93135,-5.07723 h -2.05054 v -19.02868 l 6.34789,-4.302435 V 8.8388317 H 43.22993 V 13.338602 H 35.35534 V 8.9995417 H 28.60568 V 13.338602 H 20.73109 V 8.8388317 h -5.86578 v 9.4013093 l 6.34789,4.258711 v 19.02868 h -2.05054 l -2.93135,5.07723 v 5.30331 h -3.53553 v 4.33906 z"
      id="path1"
      sodipodi:nodetypes="ccccccccccccccccccccccccccc" />
@@ -207,4 +207,4 @@
      style="fill:none;fill-opacity:0.132812;stroke:url(#linearGradient7);stroke-width:1.52109;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
      d="m 21.17762,41.736512 h 21.1529"
      id="path6" />
-<defs><linearGradient id="c67body" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="56" y2="0"><stop offset="0" stop-color="#6e6e6e"/><stop offset="1" stop-color="#2e2e2e"/></linearGradient></defs></svg>
+</svg>

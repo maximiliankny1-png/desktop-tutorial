@@ -272,6 +272,12 @@ const fixPieces = () => {
 };
 fixPieces();
 settingsStore.subscribe(fixPieces);
+// v1.10.0: three sets were replaced by softer ones; whoever had one gets Soft felt (account copies too)
+const fixSound = () => {
+  if (["7_marble", "12_hand_drum", "13_droplet"].includes(settingsStore.get().moveSound)) settingsStore.set({ moveSound: NEW_DEFAULTS.moveSound });
+};
+fixSound();
+settingsStore.subscribe(fixSound);
 // v1.1: bright theme is the default unless the user chose dark themselves
 if (!settingsStore.get().themeChosen && settingsStore.get().appTheme !== "light") settingsStore.set({ appTheme: "light" });
 

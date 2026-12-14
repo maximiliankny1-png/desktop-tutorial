@@ -175,13 +175,13 @@
     </rdf:RDF>
   </metadata>
   <path
-     style="fill:url(#c67body);fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+     style="fill:#2e2e2e;fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
      d="m 341.99816,297.42687 7.8746,-20.40968 1.44635,22.82027 9.96378,-16.87414 c -1.48911,10.77291 -1.23949,22.72366 -8.99954,29.24851 l 3.21412,5.14259 c -12.64221,4.92832 -24.85587,4.92832 -36.64098,0 l 3.21412,-5.14259 c -4.97276,-4.22535 -7.19991,-16.13841 -8.99954,-29.24851 l 9.96378,16.87414 1.44635,-22.82027 7.8746,20.40968 5.14259,-22.09709 z"
      id="path1"
      sodipodi:nodetypes="cccccccccccccc"
      transform="translate(-306,-264)" />
   <ellipse
-     style="fill:url(#c67body);fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+     style="fill:#2e2e2e;fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
      id="path2"
      cx="312.38806"
      cy="278.94568"
@@ -189,7 +189,7 @@
      ry="3.5355339"
      transform="translate(-306,-264)" />
   <ellipse
-     style="fill:url(#c67body);fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+     style="fill:#2e2e2e;fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
      id="ellipse2"
      cx="323.79819"
      cy="273.72272"
@@ -197,7 +197,7 @@
      ry="3.5355339"
      transform="translate(-306,-264)" />
   <ellipse
-     style="fill:url(#c67body);fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+     style="fill:#2e2e2e;fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
      id="ellipse3"
      cx="337.29749"
      cy="271.95496"
@@ -205,7 +205,7 @@
      ry="3.5355339"
      transform="translate(-306,-264)" />
   <ellipse
-     style="fill:url(#c67body);fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+     style="fill:#2e2e2e;fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
      id="ellipse4"
      cx="350.63608"
      cy="273.88342"
@@ -213,7 +213,7 @@
      ry="3.5355339"
      transform="translate(-306,-264)" />
   <ellipse
-     style="fill:url(#c67body);fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+     style="fill:#2e2e2e;fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
      id="ellipse5"
      cx="362.93008"
      cy="279.18674"
@@ -238,4 +238,4 @@
      id="path7"
      sodipodi:nodetypes="cc"
      transform="translate(-306,-264)" />
-<defs><linearGradient id="c67body" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="56" y2="0"><stop offset="0" stop-color="#6e6e6e"/><stop offset="1" stop-color="#2e2e2e"/></linearGradient></defs></svg>
+</svg>
