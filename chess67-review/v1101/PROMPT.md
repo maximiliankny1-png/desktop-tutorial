@@ -15,3 +15,6 @@ QUALITY GUARDS (Haiku does the bulk, so check it)
 QA, RELEASE
 - Tests green; switch the app to 3 languages and open an exam in each.
 - Bump to 1.10.3 (Android versionCode +1), release all five downloads, deploy, install on the user's PC, short summary.
+
+MACOS CATCH-UP (from v1.10.2)
+- v1.10.2 shipped without macOS (no GitHub Mac runner). In this release, make sure the `macos` job runs and uploads `.dmg`, `.app.tar.gz` and `.app.tar.gz.sig`, then deploy without `--allow-missing` and check latest.json has `darwin-aarch64` and `darwin-x86_64`. If the Mac runner is still unavailable, release the rest and say so; don't block the release on it.
