@@ -11,3 +11,6 @@ run 49427198789). Not a code error, but the macOS build with updater files has t
 1. Check the `macos` job of `chess67-build` succeeds and uploads `.dmg`, `.app.tar.gz` and `.app.tar.gz.sig`.
 2. Run `npm run deploy` without `--allow-missing`; check `latest.json` has `darwin-aarch64` and `darwin-x86_64`.
 3. Mac users then need one manual download; in-app updates work from that version on. The updater is untested on a Mac.
+
+## Tested on 15 Dec
+Windows and Android emulator: a test build reporting 1.10.1 (with the updater) updated itself to the released 1.10.2; settings kept, Windows login kept. Android login was not tested with an account. Not tested: Linux, macOS, the website Reload against a real older tab, the failure screen.
