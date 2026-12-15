@@ -22,7 +22,8 @@ if (!token) {
 const headers = { Accept: "application/vnd.github+json", "User-Agent": "chess67-deploy", ...(token ? { Authorization: `Bearer ${token}` } : {}) };
 const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=40`, { headers });
 if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-const rel = pickRelease(await res.json());
+const all = await res.json();
+const rel = pickRelease(all);
 if (!rel) throw new Error("no chess67-v* release found");
 const data = toDownloads(rel);
 
@@ -33,6 +34,15 @@ for (const k of ["windows", "appimage", "mac"]) if (!data.updater.includes(k)) m
 const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 if (data.version !== pkg.version) missing.push(`release ${data.version} matching this build (${pkg.version})`);
 if (missing.length && !process.argv.includes("--allow-missing")) throw new Error(`release ${rel.tag_name} is incomplete: ${missing.join(", ")}`);
+
+// a release without a .dmg: the website keeps offering the newest older one (no update popup on Mac: no updater files)
+for (let older = all; !data.assets.mac; ) {
+  older = older.filter((r) => r.tag_name !== pickRelease(older)?.tag_name);
+  const prev = pickRelease(older);
+  if (!prev) break;
+  const mac = toDownloads(prev).assets.mac;
+  if (mac) data.assets.mac = mac;
+}
 
 const sigs = {};
 for (const a of rel.assets.filter((x) => x.name.endsWith(".sig"))) {

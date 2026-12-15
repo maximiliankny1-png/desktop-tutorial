@@ -6,6 +6,8 @@ User request: added the Meridian piece set (CC0, closest free look to Maestro; M
 
 # Session handoff: v1.9.3 (14 Dec 2026, builder on the PC)
 
+- **15 Dec, open:** macOS 1.10.2 was not built (postponed by the user). Read `v1102/NOTES_FOR_COORDINATOR.md`.
+
 Did `v193/PROMPT.md`: Lichess import with the player's token (not connected: connect button), Game Review starts empty after a restart, 8 new piece sets (Firi, Kiwen-suwi, Letter, Mono, Shahi + our Walnut, Slate, Punch), 4 new sound sets. No database or edge-function change. `scripts/test-v193.mjs` and `npm test` pass. Paddle is still left for the user.
 
 ---
