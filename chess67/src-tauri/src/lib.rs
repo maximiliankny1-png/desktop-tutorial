@@ -84,6 +84,31 @@ fn sf_stop(state: State<Engines>, id: u32) -> Result<(), String> {
     Ok(())
 }
 
+/// v1.10.2: stop every engine before an update replaces the program files
+#[tauri::command]
+fn sf_stop_all(state: State<Engines>) {
+    if let Ok(mut procs) = state.procs.lock() {
+        for (_, (mut child, _)) in procs.drain() {
+            let _ = child.kill();
+            let _ = child.wait();
+        }
+    }
+}
+
+/// v1.10.2: how this copy was installed (decides how it can update itself; a .deb can't)
+#[tauri::command]
+fn install_kind() -> &'static str {
+    if cfg!(windows) {
+        "windows"
+    } else if cfg!(target_os = "macos") {
+        "mac"
+    } else if std::env::var_os("APPIMAGE").is_some() {
+        "appimage"
+    } else {
+        "deb"
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -100,8 +125,10 @@ pub fn run() {
                 .build(),
         )
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_process::init())
         .manage(Engines::default())
-        .invoke_handler(tauri::generate_handler![sf_available, sf_start, sf_send, sf_stop, secret_get, secret_set, secret_delete])
+        .invoke_handler(tauri::generate_handler![sf_available, sf_start, sf_send, sf_stop, sf_stop_all, install_kind, secret_get, secret_set, secret_delete])
         .build(tauri::generate_context!())
         .expect("error while building Chess 67")
         .run(|app, event| {

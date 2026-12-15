@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Chess 67",
-  "version": "1.10.1",
+  "version": "1.10.2",
   "identifier": "com.chess67.app",
   "build": {
     "frontendDist": "../dist",
@@ -28,8 +28,16 @@
       "csp": null
     }
   },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDkyREQzQTZCRDRGNjZDOUUKUldTZWJQYlVhenJka2pkS0I4ejBicGhOaDg4TmtOWGU2UFo4a3F3bGNrQXVSeGxPY0EwZWVEU2YK",
+      "endpoints": ["https://chess-67.pages.dev/latest.json"],
+      "windows": { "installMode": "passive" }
+    }
+  },
   "bundle": {
     "active": true,
+    "createUpdaterArtifacts": true,
     "targets": [
       "nsis"
     ],

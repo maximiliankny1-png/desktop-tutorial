@@ -401,7 +401,7 @@ export default function Home() {
 
   // ---------------------------------------------------------------- right column
   const hist = play.ratingHistory ?? [];
-  const pts = [1000, ...hist.map((h) => h.r)].slice(-12);
+  const pts = [play.skill ?? 1000, ...hist.map((h) => h.r)].slice(-12);
   const spark = (() => {
     const min = Math.min(...pts) - 10;
     const max = Math.max(...pts) + 10;

@@ -66,6 +66,8 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // v1.10.2: what the newest version is must always come from the network
+  if (url.pathname === "/downloads.json" || url.pathname === "/latest.json") return;
 
   // v1.8: the legal pages are their own documents (network first, their own cache entry), never the app shell
   if (req.mode === "navigate" && /^\/(privacy|terms|legal|impressum)(\/|$)/.test(url.pathname)) {

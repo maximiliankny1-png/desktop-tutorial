@@ -123,6 +123,9 @@ registerServiceWorker();
 // v1.9.2: the public Plus page, chess-67.pages.dev/plus (works signed out, and while Plus isn't on sale)
 if (location.pathname === "/plus" || location.pathname === "/plus/") navigate("plus");
 
+// v1.10.2: chess-67.pages.dev/download (the update popup's fallback link)
+if (location.pathname === "/download" || location.pathname === "/download/") navigate("more", { section: "download" });
+
 // v1.8 online: restore the account (the Supabase library loads only if there is one), invite links
 // (chess-67.pages.dev/add/NAME) and email links (/auth/callback) on the website and in the Android app (App Links).
 import("./lib/sync.ts"); // registers its account hook before the account starts

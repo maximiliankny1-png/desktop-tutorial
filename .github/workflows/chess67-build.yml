@@ -49,6 +49,9 @@ jobs:
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libdbus-1-dev pkg-config
       - run: npm ci
       - run: npx tauri build ${{ matrix.args }} --bundles ${{ matrix.bundles }}
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
       # v1.8.2: straight onto the release (Actions artifacts kept hitting the storage quota)
       - uses: softprops/action-gh-release@v3
         if: startsWith(github.ref, 'refs/tags/chess67-v')
@@ -62,6 +65,8 @@ jobs:
           files: |
             chess67/src-tauri/target/**/release/bundle/nsis/Chess 67_*.exe
             chess67/src-tauri/target/**/release/bundle/appimage/Chess 67_*.AppImage
+            chess67/src-tauri/target/**/release/bundle/nsis/Chess 67_*.exe.sig
+            chess67/src-tauri/target/**/release/bundle/appimage/Chess 67_*.AppImage.sig
             chess67/src-tauri/target/**/release/bundle/deb/Chess 67_*.deb
 
   macos:
@@ -81,7 +86,10 @@ jobs:
         with:
           targets: aarch64-apple-darwin,x86_64-apple-darwin
       - run: npm ci
-      - run: npx tauri build --target universal-apple-darwin --bundles dmg
+      - run: npx tauri build --target universal-apple-darwin --bundles app,dmg
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
       - uses: softprops/action-gh-release@v3
         if: startsWith(github.ref, 'refs/tags/chess67-v') || inputs.tag != ''
         with:
@@ -92,7 +100,10 @@ jobs:
             Website (any browser, iPhone too, installable and works offline): https://chess-67.pages.dev
             Unsigned apps: Windows "More info > Run anyway", macOS: the first time right-click the app > Open,
             Android "Install unknown apps".
-          files: chess67/src-tauri/target/**/release/bundle/dmg/Chess 67_*.dmg
+          files: |
+            chess67/src-tauri/target/**/release/bundle/dmg/Chess 67_*.dmg
+            chess67/src-tauri/target/**/release/bundle/macos/*.app.tar.gz
+            chess67/src-tauri/target/**/release/bundle/macos/*.app.tar.gz.sig
 
   # Website on Cloudflare Pages. Needs repo secrets CLOUDFLARE_API_TOKEN (Pages: Edit) and CLOUDFLARE_ACCOUNT_ID.
   # OFF until those secrets exist (see chess67-review/CHECKLIST.md "Waiting for the user"); then use:

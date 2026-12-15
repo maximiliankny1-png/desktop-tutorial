@@ -7,7 +7,7 @@ import { applyMove, takeback, poolOf, validTimeControl, type GameRow } from "../
 import { placementStart } from "../src/lib/placement.ts";
 import { isBrilliantCandidate } from "../src/lib/brilliant.ts";
 import { checkClaims } from "../src/lib/coachFacts.ts";
-import { compareVersions, updateFrom } from "../src/lib/updateRules.ts";
+import { compareVersions } from "../src/lib/updateRules.ts";
 import { lichessClockOk, toXFen } from "../src/lib/lichessRules.ts";
 
 let pass = 0;
@@ -234,13 +234,10 @@ ok(cleanCastling("4k3/8/8/8/8/8/8/4K2R w KQkq - 0 1").split(" ")[2] === "K", "cl
   ok(checkClaims(fen2, [{ kind: "better", uci: "f3e5" }]).length === 1, "claim: a legal better move is kept");
 }
 
-// ------------------------------------------------------------------ F: Android update check
+// ------------------------------------------------------------------ F: version compare (offers: test-v1102-unit.ts)
 {
   ok(compareVersions("1.9.1", "1.9.0") === 1 && compareVersions("1.10.0", "1.9.9") === 1 && compareVersions("1.9.1", "1.9.1") === 0 && compareVersions("1.8.4", "1.9.0") === -1, "version compare");
   const dl = { version: "1.9.2", tag: "chess67-v1.9.2", date: "", assets: { android: { name: "Chess67.apk", url: "https://x/Chess67.apk", size: 1, sha256: null } } };
-  ok(updateFrom(dl, "1.9.1")?.url === "https://x/Chess67.apk", "newer APK on the website: update offered");
-  ok(updateFrom(dl, "1.9.2") === null && updateFrom({ ...dl, version: "1.9.0" }, "1.9.1") === null, "same or older: nothing");
-  ok(updateFrom({ ...dl, assets: {} }, "1.9.1") === null && updateFrom(null, "1.9.1") === null, "no APK / no file: nothing");
 }
 
 // ------------------------------------------------------------------ C: Lichess limits and FEN

@@ -397,7 +397,7 @@ export interface PlayPrefs {
 }
 
 export const playStore = createStore<PlayPrefs>("play", {
-  elo: 1200,
+  elo: 1000, // v1.10.2: the same as the starting rating below (the skill question sets both)
   color: "random",
   time: "none",
   takebacks: true,

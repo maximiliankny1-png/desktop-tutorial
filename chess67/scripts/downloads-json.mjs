@@ -2,11 +2,11 @@
 // release: file names, direct links to that release's files, sizes and SHA-256 (GitHub's asset digest, else hashed
 // here). Runs at deploy time (`npm run deploy`), so visitors never call the GitHub API.
 // Usage: node scripts/downloads-json.mjs [outDir=dist]
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
-import { pickRelease, toDownloads } from "../src/lib/downloads.ts";
+import { latestJson, pickRelease, toDownloads } from "../src/lib/downloads.ts";
 
 const REPO = "maximiliankny1-png/desktop-tutorial";
 const out = process.argv[2] || "dist";
@@ -25,10 +25,26 @@ if (!res.ok) throw new Error(`GitHub API ${res.status}`);
 const rel = pickRelease(await res.json());
 if (!rel) throw new Error("no chess67-v* release found");
 const data = toDownloads(rel);
+
+// v1.10.2: apps offer this version as soon as it's published, so every file must be up first. --allow-missing
+// publishes anyway (the systems without a file are simply not offered the update).
+const missing = ["windows", "mac", "appimage", "deb", "android"].filter((k) => !data.assets[k]);
+for (const k of ["windows", "appimage", "mac"]) if (!data.updater.includes(k)) missing.push(`${k} updater files`);
+const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+if (data.version !== pkg.version) missing.push(`release ${data.version} matching this build (${pkg.version})`);
+if (missing.length && !process.argv.includes("--allow-missing")) throw new Error(`release ${rel.tag_name} is incomplete: ${missing.join(", ")}`);
+
+const sigs = {};
+for (const a of rel.assets.filter((x) => x.name.endsWith(".sig"))) {
+  const r = await fetch(a.browser_download_url, { headers: { "User-Agent": "chess67-deploy" } });
+  if (!r.ok) throw new Error(`${a.name}: ${r.status}`);
+  sigs[a.name] = (await r.text()).trim();
+}
 for (const a of Object.values(data.assets)) {
   if (a.sha256) continue;
   const r = await fetch(a.url, { headers: { "User-Agent": "chess67-deploy" } });
   a.sha256 = createHash("sha256").update(Buffer.from(await r.arrayBuffer())).digest("hex");
 }
+writeFileSync(join(out, "latest.json"), JSON.stringify(latestJson(rel, (n) => sigs[n]), null, 1));
 writeFileSync(join(out, "downloads.json"), JSON.stringify(data, null, 1));
 console.log(`downloads.json: ${data.tag}, ${Object.keys(data.assets).join(", ")}`);

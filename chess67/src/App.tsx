@@ -34,7 +34,7 @@ import { isNativeApp } from "./lib/platform.ts";
 import { acceptChallenge, addFriend, declineChallenge, dismissPopup, incomingCount, requestMessage, setPendingInvite, tcLabel, usePendingInvite, useSocial } from "./lib/social.ts";
 import { activeLiveGame, subscribeLive } from "./lib/online.ts";
 import { GameBar } from "./components/GameBar.tsx";
-import { UpdateBanner } from "./components/UpdateBanner.tsx";
+import { UpdateModal } from "./components/UpdateModal.tsx";
 import { ONLINE } from "./lib/supa.ts";
 import { toast } from "./lib/toast.ts";
 import { loadOpenings } from "./lib/openings.ts";
@@ -423,7 +423,13 @@ export default function App() {
       content = <Home />;
   }
 
-  if (first.show) return <Setup offline={first.show === "offline"} onClose={first.close} />;
+  if (first.show)
+    return (
+      <>
+        <Setup offline={first.show === "offline"} onClose={first.close} />
+        <UpdateModal />
+      </>
+    );
 
   // a live game is on: no engine, explorer or Sev until it's over (Game Review of an online game included)
   if (liveId && LOCKED_DURING_LIVE.includes(nav.page)) content = <LiveLock gameId={liveId} />;
@@ -480,7 +486,6 @@ export default function App() {
       <main className="main">
         {mobile && tabs && !reviewHeader && <div className="sec-tabs-wrap">{tabRow}</div>}
         {ONLINE && <ConfirmBanner />}
-        <UpdateBanner />
         <GameBar nav={nav} />
         {content}
       </main>
@@ -488,6 +493,7 @@ export default function App() {
       <ChallengePopup />
       <InvitePrompt />
       <InstallHint />
+      <UpdateModal />
       <AdPopup page={nav.page} />
       {toast &&
         (toast.kind === "achievement" ? (

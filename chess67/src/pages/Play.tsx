@@ -28,6 +28,7 @@ import { maiaPreload, nearestMaiaLevel } from "../engines/maia/client.ts";
 import { Stockfish, whiteCp } from "../engines/stockfish.ts";
 import { navigate, type NavState } from "../lib/nav.ts";
 import { playSound, soundForMove } from "../lib/sound.ts";
+import { setSevPlaying } from "../lib/gameFlag.ts";
 import { load, newId, playStore, save, saveGame, useSettings } from "../lib/store.ts";
 import { toast } from "../lib/toast.ts";
 import { START_FEN, today } from "../lib/tree.ts";
@@ -653,6 +654,10 @@ export default function Play({ params }: { params?: NavState["params"] }) {
   const st = g.current;
   // no lobby music while a game is on (it fades back in when the game ends or you leave)
   const gameLive = phase === "playing" && !!st && !st.result;
+  useEffect(() => {
+    setSevPlaying(gameLive);
+    return () => setSevPlaying(false);
+  }, [gameLive]);
   useEffect(() => {
     setMusicBlock("game", gameLive);
   }, [gameLive]);
