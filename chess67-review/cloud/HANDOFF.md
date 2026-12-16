@@ -21,11 +21,13 @@ Times are EET. One version at a time; the next build run starts only if the prev
 | Run | When | Model |
 |---|---|---|
 | 1.10.3 build (Game Review 2.0 + macOS), **skip if 1.10.3 is already released** | Sat 19 Dec 10:00 | Opus |
-| 1.10.3 review | Sat 19 Dec 20:00 | Opus |
-| 1.10.4 build (exam translations; Haiku helpers for the batches, as the prompt says) | the day after the user's weekly usage limit resets (ask the user which day), 10:00 | Sonnet |
+| 1.10.3 review | Sat 19 Dec 20:00 | Sonnet |
+| 1.10.4 build (exam translations) | the day after the user's weekly usage limit resets (ask the user which day), 10:00 | Sonnet main + Haiku helpers for the batches |
 | 1.10.4 review | same day, 20:00 | Sonnet |
 | 1.10.5 build (bug fixes + small additions from `v1105/USER_NOTES.md`) | Sat 26 Dec 10:00 | Sonnet |
 | 1.10.5 review | Sat 26 Dec 20:00 | Sonnet |
+**Models are fixed (user, 16 Dec): set the model on every scheduled task exactly as in the table. Never just use whatever model is the default or available.** For 1.10.4 the main run is Sonnet and it hands the translation batches to **Haiku** helpers (subagents with model haiku), with Sonnet only doing the spot checks and weaker languages, as the prompt says. If a task can't be created with its model, tell the user instead of picking another.
+
 Each scheduled task's prompt: "git pull, read chess67-review/cloud/HANDOFF.md (section 'How each version runs in the cloud'), then do the build run [or review run] for v1.10.N using chess67-review/vNNNN/PROMPT.md."
 
 ## Cloud environment (check before scheduling)

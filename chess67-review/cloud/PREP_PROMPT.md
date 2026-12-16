@@ -1,3 +1,5 @@
+**Model: run this on Sonnet.**
+
 Chess 67: get releases running from GitHub, so cloud sessions can ship versions while the user travels (18-30 Dec). No version bump. Run git pull first. Work without asking, few turns, short output. Do this BEFORE 18 Dec.
 
 Why: from 18 Dec, cloud Claude sessions build the next versions. They can't reach this PC: no signing keys, no wrangler/supabase login, no emulator. So everything that today runs on this PC at release time must run in GitHub Actions instead, triggered when the user merges a pull request from their phone.
@@ -9,7 +11,7 @@ TODAY ON THIS PC THESE NEED THE PC; MOVE EACH TO GITHUB ACTIONS
 4. Release on merge: a workflow on push to `main` that, when `chess67/package.json` version is higher than the latest `chess67-v*` tag, creates the tag + release and runs all of the above (desktop builds incl. updater files, Android, macOS if a runner is free, migrations, website). Release notes come from `chess67-review/vNNNN/RELEASE_NOTES.md` if it exists.
 5. Safety: the release workflow runs the unit tests and the production build first and stops if they fail. Add a manual "rollback" `workflow_dispatch` that re-deploys the previous release's website and marks the bad release as pre-release, so the update popup stops offering it.
 
-THE USER DOES (2 minutes each, the builder explains where to click, step by step):
+THE USER DOES (the coordinator already gave them the steps; check `gh secret list` first, and only walk them through what is still missing):
 - Cloudflare: My Profile -> API Tokens -> Create Token -> "Edit Cloudflare Workers" template, limited to the account, Pages: Edit. Then they paste it into `gh secret set CLOUDFLARE_API_TOKEN` (Read-Host, like the Paddle keys; never into the chat).
 - Supabase: Account -> Access Tokens -> Generate. Same way into `SUPABASE_ACCESS_TOKEN`. The DB password into `SUPABASE_DB_PASSWORD`.
 
