@@ -5,7 +5,7 @@
 ## How
 `chess67-build` runs on every push to `main` that touches `chess67/`. If `package.json` has a higher version than the newest `chess67-vX.Y.Z` tag:
 tests + build -> draft release -> Windows, Linux, Android (signed) -> Supabase (only new migrations / changed functions) -> publish (creates the tag) -> website.
-macOS builds on the side and redeploys the website when done, so a slow Mac runner doesn't hold up the rest.
+macOS (Intel runner, about 30 min; the Apple-chip runners never picked the job up) builds on the side and redeploys the website when done, so a slow Mac runner doesn't hold up the rest.
 If anything fails before "publish", nothing public changes (database/functions may already be updated).
 
 The version must match in `package.json`, `tauri.conf.json` and Android `versionName`, and `versionCode` must go up, or the run stops at once.
@@ -24,7 +24,17 @@ Migrations must keep older app versions working (users don't update at the same 
 `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`
 
 ## Tested (16 Dec)
-TESTED
+Dry runs on GitHub (nothing published, live site untouched):
+- unit tests + production build;
+- Windows, Linux, Android and macOS builds, uploaded to a throw-away draft release (deleted after);
+- APK certificate `8878ca3b...d50d` = the one on the PC, so it installs over the current app;
+- Supabase `db push --dry-run` connects ("up to date"), functions list works;
+- website build + downloads.json in CI, Cloudflare token can read the Pages project;
+- merging to `main` without a version bump releases nothing;
+- rollback in preview mode picks the right two releases.
+
+Not tested until the first real release: publishing the release (tag), the real website deploy, pushing a migration,
+deploying functions, the second website deploy after macOS, and an actual rollback.
 
 ## Still needs the PC
 - Installing on the PC / a phone and looking at it: nothing in CI tries the app on a real device.
