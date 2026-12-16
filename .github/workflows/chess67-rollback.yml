@@ -1,0 +1,66 @@
+name: chess67-rollback
+
+# Takes a bad release back: marks it "pre-release" (so downloads.json / latest.json and the update pop-up stop offering
+# it) and puts the previous release's website up again. Actions > chess67-rollback > Run workflow > type "rollback".
+# Apps that already updated stay on the bad version (no downgrades): ship a fixed, higher version for them.
+# Database migrations are not undone.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "rollback" to take back the newest release (empty = only show what would happen)'
+        type: string
+        default: ""
+
+concurrency:
+  group: chess67-rollback
+
+permissions:
+  contents: write
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - id: pick
+        run: |
+          set -euo pipefail
+          tags=$(gh release list -R "$GITHUB_REPOSITORY" --limit 60 --exclude-drafts --exclude-pre-releases --json tagName --jq '.[].tagName' \
+            | grep -E '^chess67-v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V -r)
+          bad=$(echo "$tags" | sed -n 1p)
+          prev=$(echo "$tags" | sed -n 2p)
+          [ -n "$bad" ] && [ -n "$prev" ] || { echo "::error::nothing to roll back to"; exit 1; }
+          echo "::notice::bad release $bad, going back to $prev"
+          printf '%s=%s\n' bad "$bad" prev "$prev" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.pick.outputs.prev }}
+          path: app
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          path: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Build the previous website
+        working-directory: app/chess67
+        run: |
+          npm ci
+          npm run build
+          cp ../../main/chess67/scripts/downloads-json.mjs scripts/downloads-json.mjs
+      - name: Mark the bad release
+        if: inputs.confirm == 'rollback'
+        run: gh release edit "${{ steps.pick.outputs.bad }}" --prerelease -R "$GITHUB_REPOSITORY"
+      - name: Deploy the previous website
+        if: inputs.confirm == 'rollback'
+        working-directory: app/chess67
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          node scripts/downloads-json.mjs dist --allow-missing=mac
+          npx wrangler pages deploy dist --project-name chess-67 --branch main --commit-dirty=true

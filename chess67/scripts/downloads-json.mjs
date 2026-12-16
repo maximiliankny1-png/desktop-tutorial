@@ -33,6 +33,8 @@ const missing = ["windows", "mac", "appimage", "deb", "android"].filter((k) => !
 for (const k of ["windows", "appimage", "mac"]) if (!data.updater.includes(k)) missing.push(`${k} updater files`);
 const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 if (data.version !== pkg.version) missing.push(`release ${data.version} matching this build (${pkg.version})`);
+// --allow-missing=mac (GitHub Actions): only the macOS files may be missing
+if (process.argv.includes("--allow-missing=mac")) missing.splice(0, missing.length, ...missing.filter((m) => !m.startsWith("mac")));
 if (missing.length && !process.argv.includes("--allow-missing")) throw new Error(`release ${rel.tag_name} is incomplete: ${missing.join(", ")}`);
 
 // a release without a .dmg: the website keeps offering the newest older one (no update popup on Mac: no updater files)
