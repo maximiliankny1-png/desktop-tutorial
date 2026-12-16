@@ -170,7 +170,7 @@ jobs:
           set -euo pipefail
           mkdir out
           # dots instead of spaces: the names GitHub would give them anyway
-          find src-tauri/target -type f \( -path '*/release/bundle/nsis/*.exe' -o -path '*/release/bundle/nsis/*.exe.sig' \
+          find src-tauri/target -type f -name 'Chess*' \( -path '*/release/bundle/nsis/*.exe' -o -path '*/release/bundle/nsis/*.exe.sig' \
             -o -path '*/release/bundle/appimage/*.AppImage' -o -path '*/release/bundle/appimage/*.AppImage.sig' \
             -o -path '*/release/bundle/deb/*.deb' \) | while read -r f; do n=$(basename "$f"); cp "$f" "out/${n// /.}"; done
           ls -l out
@@ -202,7 +202,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir out
-          find src-tauri/target -type f \( -path '*/release/bundle/dmg/*.dmg' -o -path '*/release/bundle/macos/*.app.tar.gz' \
+          find src-tauri/target -type f -name 'Chess*' \( -path '*/release/bundle/dmg/*.dmg' -o -path '*/release/bundle/macos/*.app.tar.gz' \
             -o -path '*/release/bundle/macos/*.app.tar.gz.sig' \) | while read -r f; do n=$(basename "$f"); cp "$f" "out/${n// /.}"; done
           ls -l out
           gh release upload "$TAG" out/* --clobber -R "$GITHUB_REPOSITORY"
