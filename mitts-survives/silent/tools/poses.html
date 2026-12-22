@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="../engine/core.js"></script><script src="../engine/cast.js"></script>
+<script>
+const c = document.getElementById('c').getContext('2d');
+window.draw = (t) => { c.fillStyle = '#dfe6e0'; c.fillRect(0, 0, 1920, 1080);
+  const G1 = 470, G2 = 1000; c.fillStyle = '#9aa29a'; c.fillRect(0, G1, 1920, 6); c.fillRect(0, G2, 1920, 6);
+  const P = [['mitts','stand'],['mitts','walk'],['mitts','run'],['theo','stand'],['okafor','stand'],['okafor','walk'],['pell','point'],['mitts','crouch']];
+  P.forEach(([k,p],i) => human(c, { kind:k, x: 120 + i * 235, y: G1, s: 380, t, pose: p, ph: t * 7, cane: k==='okafor', pack: k==='mitts', sick: k==='theo', face:{} }));
+  // chair sit, ground sit, bed sit, lie, jump + Biscuit poses
+  c.fillStyle = '#8a7a6a'; c.fillRect(70, G2 - 100, 110, 14); c.fillRect(160, G2 - 100, 12, 100); c.fillRect(75, G2 - 100, 10, 100);
+  human(c, { kind:'okafor', x: 130, y: G2, s: 360, t, pose: 'sit', seat: 100/360, cane: true, face:{} });
+  human(c, { kind:'mitts', x: 330, y: G2, s: 380, t, pose: 'sit', face:{} });
+  c.fillStyle = '#c8d0d4'; c.fillRect(480, G2 - 80, 440, 30); human(c, { kind:'theo', x: 560, y: G2 - 80, s: 380, t, pose: 'sit', bed: true, sick: true, cloth: true, face:{} });
+  c.fillStyle = '#c8d0d4'; c.fillRect(960, G2 - 80, 440, 30); human(c, { kind:'theo', x: 1180, y: G2 - 80, s: 380, t, pose: 'lie', sleep: true, sick: true, face:{} });
+  human(c, { kind:'mitts', x: 1480, y: G2 - 60, s: 380, t, pose: 'jump', face:{} });
+  ['stand','walk','sit','lie','growl'].forEach((p,i)=> biscuit(c, { x: 1570 + (i%3) * 120 + (i>2? 60:0), y: i>2 ? G2 : G1 + 260, s: 170, t, pose: p, ph: t * 8 }));
+};
+draw(0);
+</script></body></html>

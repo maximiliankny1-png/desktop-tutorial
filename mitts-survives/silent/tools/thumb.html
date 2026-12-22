@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Poppins;font-weight:700;src:url(../../dead-city/source/engine/fonts/Poppins-Bold.ttf)}body{margin:0;background:#000}</style></head><body><canvas id="c"></canvas>
+<script src="../engine/core.js"></script><script src="../engine/cast.js"></script>
+<script>
+// thumbnail composer: window.make(spec) -> PNG dataURL. spec: {w,h,bg,crop:[x,y,w,h],grade,figs:[...],dog:{...},text:[...],pill}
+const cv = document.getElementById('c'), c = cv.getContext('2d');
+const img = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; });
+function txt(o) { c.save(); c.translate(o.x, o.y); c.rotate(o.rot || 0); c.font = `700 ${o.size}px Poppins`; c.textAlign = o.align || 'center'; c.textBaseline = 'middle';
+  if (o.box) { const m = c.measureText(o.t).width, px = o.size * .35; const x0 = o.align === 'left' ? -px : -m / 2 - px; c.fillStyle = o.box; c.beginPath(); c.roundRect(x0, -o.size * .62, m + px * 2, o.size * 1.24, o.size * .22); c.fill(); }
+  else { c.lineJoin = 'round'; c.lineWidth = o.size * .2; c.strokeStyle = '#08080c'; c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = o.size * .25; c.shadowOffsetY = o.size * .06; c.strokeText(o.t, 0, 0); c.shadowColor = 'transparent'; }
+  c.fillStyle = o.color || '#fff'; c.fillText(o.t, 0, 0); c.restore(); }
+window.make = async spec => { await document.fonts.load('700 40px Poppins'); cv.width = spec.w; cv.height = spec.h;
+  const b = await img(spec.bg), [sx, sy, sw, sh] = spec.crop || [0, 0, b.width, b.height], [dx, dy, dw, dh] = spec.dest || [0, 0, spec.w, spec.h];
+  if (spec.dest) { c.fillStyle = '#000'; c.fillRect(0, 0, spec.w, spec.h); c.save(); c.filter = 'blur(60px) brightness(.35)'; c.drawImage(b, sx, sy, sw, sh, -400, -200, spec.w + 800, spec.h + 400); c.restore(); }
+  c.drawImage(b, sx, sy, sw, sh, dx, dy, dw, dh);
+  if (spec.grade) { c.fillStyle = spec.grade; c.fillRect(0, 0, spec.w, spec.h); }
+  for (const g of spec.glows || []) { const r = c.createRadialGradient(g.x, g.y, 0, g.x, g.y, g.r); r.addColorStop(0, g.col); r.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = r; c.fillRect(0, 0, spec.w, spec.h); }
+  for (const f of spec.figs || []) human(c, Object.assign({ t: .3, pose: 'stand' }, f));
+  if (spec.dog) biscuit(c, Object.assign({ t: .3, pose: 'stand', wag: 8 }, spec.dog));
+  // vignette + bottom/top shade for text
+  const v = c.createRadialGradient(spec.w / 2, spec.h / 2, Math.min(spec.w, spec.h) * .35, spec.w / 2, spec.h / 2, Math.max(spec.w, spec.h) * .75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)'); c.fillStyle = v; c.fillRect(0, 0, spec.w, spec.h);
+  for (const s of spec.shade || []) { const g = c.createLinearGradient(0, s[0], 0, s[1]); g.addColorStop(0, `rgba(4,4,10,${s[2]})`); g.addColorStop(1, `rgba(4,4,10,${s[3]})`); c.fillStyle = g; c.fillRect(0, Math.min(s[0], s[1]), spec.w, Math.abs(s[1] - s[0])); }
+  for (const o of spec.text || []) txt(o);
+  return cv.toDataURL('image/png'); };
+</script></body></html>

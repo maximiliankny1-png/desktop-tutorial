@@ -1,0 +1,9 @@
+[
+ {"start": "The captain stays back. Mitts walks up", "end": "Nobody answers them. Not ever.", "title": "THE HOLD", "head": ["DON'T", "OPEN IT"], "t": 141, "cx": 0.56, "br": 1, "cy": 0.5, "z": 1.15},
+ {"start": "There's a whole town here, half underwater", "end": "the knocking fades under the noise", "title": "COME HOME, THEO", "head": ["COME HOME,", "THEO…"], "t": 655, "cx": 0.55, "br": 1, "cy": 0.5, "z": 1.2},
+ {"start": "A sailor lays a long plank", "end": "They heard.", "title": "ONE RULE", "head": ["SHE HAS", "ONE RULE"], "t": 154, "cx": 0.4, "br": 1, "cy": 0.5, "z": 1.15},
+ {"start": "Mitts takes the bottle of cooking oil", "end": "the Pale come running", "title": "THE HORN", "head": ["SHE'S 70.", "SHE'S NOT SCARED"], "t": 708, "cx": 0.5, "br": 1, "cy": 0.5, "z": 1.1},
+ {"start": "Mrs. Okafor leans on the horn", "end": "Not one of them jumps.", "title": "THEY HEARD", "head": ["THEY", "HEARD US"], "t": 612, "cx": 0.5, "br": 1, "cy": 0.5, "z": 1.0},
+ {"start": "At two in the morning, something wakes him", "end": "I think they're ready now.", "title": "THEY'RE COUNTING US", "head": ["THEY'RE", "COUNTING US"], "t": 927, "cx": 0.5, "br": 1, "cy": 0.5, "z": 1.0},
+ {"start": "At first light, the captain comes running", "end": "Biscuit growls. Low, and long.", "title": "THE RIVER", "head": ["DON'T", "LOOK BACK"], "t": 760, "cx": 0.8, "br": 1, "cy": 0.5, "z": 1.15}
+]
