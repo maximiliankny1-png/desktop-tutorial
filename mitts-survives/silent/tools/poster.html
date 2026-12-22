@@ -483,10 +483,32 @@ POSTERS.river_yt = { w: 1920, h: 1080, draw() {   // THE RIVER: Greyford lock at
     D({ x: 860, y: 1070, s: 300, pose: 'growl', flip: 1, crown: true })]), { out: 8, sd: 16, rd: 6 });
   finish(.06); topShade(250, .55); headline(["DON'T ANSWER THEM!"], 175, 158);
   vignette(.45); } };
+POSTERS.silent_yt = { w: 1920, h: 1080, draw() {   // SILENT NIGHT: Christmas Eve on Haven's wall; the Returned in the snow below, singing, looking up; Mitts with a candle, Biscuit in his crown
+  LT = { x: -.6, y: -.5, rim: 'rgba(255,200,120,.95)', shade: 'rgba(10,14,48,.5)', sx: .9, sl: .24, sa: .4 };
+  sky('night', 760); glow(c, 1500, 360, 900, 'rgba(120,150,255,A)', .12);
+  // the snowy slope below the wall, floodlit
+  c.fillStyle = grad(c, 0, 520, 0, 1080, [[0, '#4a5478'], [.35, '#9aa8c8'], [1, '#dde6f2']]); c.fillRect(0, 520, LW, 560); glow(c, 1350, 760, 800, 'rgba(230,235,255,A)', .35);
+  // the Returned in rows, snow on their heads, faces turned up, mouths open
+  const pale = []; for (let r = 0; r < 4; r++) for (let k = 0; k < 9; k++) { const x = 820 + k * 135 + (r % 2) * 60, y = 640 + r * 95, sz = 150 + r * 55; pale.push(P('pale', { x, y, s: sz, pose: 'stand', flip: -1, seed: r * 9 + k, face: { eye: 'normal', mouth: 'open', look: [-.4, -1] } })); }
+  fig(all(pale), { out: 4, sd: 6, rd: 3 });
+  // music notes rising from them
+  c.font = '700 70px Anton'; c.fillStyle = 'rgba(190,230,220,.85)'; for (const [x, y, r] of [[1120, 470, -.2], [1420, 420, .15], [1700, 500, -.1], [1260, 330, .1]]) { c.save(); c.translate(x, y); c.rotate(r); c.fillText('♪', 0, 0); c.restore(); }
+  // the wall top (diagonal parapet) with Christmas lights and snow
+  shape(c, [[0, 760], [760, 700], [820, 1080], [0, 1080]], '#4a4e62', 8); shape(c, [[0, 740], [770, 682], [770, 704], [0, 764]], '#f2f6fa', 6);
+  for (let i = 0; i < 16; i++) { const u = i / 15, x = u * 760, y = 730 - u * 58 + 30; c.beginPath(); c.arc(x, y, 11, 0, 7); c.fillStyle = ['#ff4a3a', '#46d46a', '#ffc83a', '#4aa8ff'][i % 4]; c.fill(); ink(c, 3); glow(c, x, y, 50, 'rgba(255,220,140,A)', .6); }
+  // a Christmas tree glowing far behind (top left)
+  { c.beginPath(); c.moveTo(-20, 250); c.quadraticCurveTo(960, 420, 1940, 250); c.strokeStyle = '#1e2a22'; c.lineWidth = 5; c.stroke(); for (let i = 0; i <= 26; i++) { const u = i / 26, x = -20 + u * 1960, y = 250 + 4 * u * (1 - u) * 170 * .5 * 2 * .5 + 12; c.beginPath(); c.ellipse(x, y, 11, 16, 0, 0, 7); c.fillStyle = ['#ff4a3a', '#46d46a', '#ffc83a', '#4aa8ff'][i % 4]; c.fill(); ink(c, 3); glow(c, x, y, 60, 'rgba(255,220,140,A)', .55); } }
+  // Mitts (scared, candle), Biscuit with his crown
+  fig(all([M({ x: 470, y: 1360, s: 1080, flip: 1, reach: [700, 760], face: { eye: 'wide', raise: 1, tilt: .5, mouth: 'open', look: [1, .4] } }), D({ x: 760, y: 1080, s: 300, pose: 'growl', flip: 1, crown: true })]), { out: 8, sd: 16, rd: 6 });
+  c.fillStyle = '#f4ead0'; c.fillRect(690, 690, 22, 70); c.beginPath(); c.ellipse(701, 672, 12, 24, 0, 0, 7); c.fillStyle = '#ffd27a'; c.fill(); glow(c, 701, 672, 140, 'rgba(255,200,110,A)', .8);
+  // snow over everything
+  const r2 = rng(4); for (let i = 0; i < 220; i++) { c.beginPath(); c.arc(r2() * LW, r2() * LH, 2 + r2() * 5, 0, 7); c.fillStyle = `rgba(255,255,255,${.5 + r2() * .4})`; c.fill(); }
+  finish(.04); topShade(250, .55); headline(["DON'T LET THEM IN!"], 175, 158);
+  vignette(.45); } };
 // rendered at 2x the output size, then scaled down with high-quality filtering (smooth outlines, no jaggies)
 window.poster = async name => { await document.fonts.load('80px Anton'); const p = POSTERS[name]; LW = p.w; LH = p.h; const base = p.out ? p.out / p.w : 4 / 3; SX = 2; K = base * SX; GRAIN_A = p.grain != null ? p.grain : .03;
   cv.width = Math.round(LW * K); cv.height = Math.round(LH * K); c = cv.getContext('2d'); c.setTransform(K, 0, 0, K, 0, 0); p.draw();
   let src = cv; for (let f = SX; f > 1; f /= 2) { const o = document.createElement('canvas'); o.width = Math.round(LW * base * f / 2); o.height = Math.round(LH * base * f / 2); const ox = o.getContext('2d'); ox.imageSmoothingEnabled = true; ox.imageSmoothingQuality = 'high'; ox.drawImage(src, 0, 0, o.width, o.height); src = o; }
   return src.toDataURL('image/png'); };
-window.NAMES = Object.keys(POSTERS).filter(n => !['banner', 'pfp', 'harbor_yt', 'harbor_yt2', 'river_yt'].includes(n));
+window.NAMES = Object.keys(POSTERS).filter(n => !['banner', 'pfp', 'harbor_yt', 'harbor_yt2', 'river_yt', 'silent_yt'].includes(n));
 </script></body></html>

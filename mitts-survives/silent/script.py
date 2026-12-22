@@ -105,7 +105,7 @@ scene("xleave", "deck", "Leaving the ship", ("07:30", "08:00"), "calm", [
     L("N", "The next morning, the Cormorant is frozen solid, and the snow on the deck is up to Mitts's ankles.", "calm", cam="wide"),
     L("N", "Sixty kilometres to Haven. On foot. In the snow. With a seventy-year-old woman and a dog in a crown.", "calm", cam="wide"),
     L("O", "I heard that.", "glad", cam="talk O"),
-    L("N", "The captain stands in front of her crew. Twenty-five people, wrapped up against the cold.", "calm", cam="at 2100 560 .8"),
+    L("N", "The captain stands in front of her crew. Twenty-five people, wrapped up against the cold.", "calm", cam="at 2950 560 .72"),
     L("C", "You stay with the ship. Keep the stove going. Keep the door locked. I'll be back by the new year.", "calm", cam="talk C"),
     L("C", "My brother is out there. I'm bringing him home.", "tense", cam="talk C"),
     L("N", "Benny the cook runs up and pushes a tin into Mitts's hands. A real tin of Christmas biscuits, with a red bow on the lid.", "glad", cam="at 1000 560 1.0"),

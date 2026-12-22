@@ -78,6 +78,10 @@ def amb(kind, d):
     elif kind == "hull": o = (sine(41, d) + .6 * sine(82, d) + .3 * sine(123, d)) * .07 * (1 + .06 * np.sin(t * 4)) + lp(noise(d), 260) * .14 + hp(noise(d), 2500) * (rng.random(len(t)) > .99985) * 1.2 * .3   # engine through the steel, drips
     elif kind == "wheel": o = (sine(41, d) + .5 * sine(82, d)) * .035 + lp(noise(d), 500) * .07 + hp(lp(noise(d), 3000), 900) * .006
     elif kind == "lock": sw = (np.sin(2 * np.pi * t / 8) * .5 + .5) ** 2; o = lp(noise(d), 500) * (.07 + .06 * sw) + bp(noise(d), 300, 900) * .015 * (np.sin(2 * np.pi * t / 2.7) > .75) + (sine(41, d) + .5 * sine(82, d)) * .025
+    elif kind in ("snowfield", "icedown"): sw = (np.sin(2 * np.pi * t / 9) * .5 + .5) ** 2; o = lp(noise(d), 500) * (.09 + .1 * sw) + bp(noise(d), 700, 1400) * .025 * sw
+    elif kind == "shop": o = lp(noise(d), 300) * .07 + bp(noise(d), 500, 1100) * .02 * (1 + np.sin(t * .4)) + hp(noise(d), 3000) * (rng.random(len(t)) > .9998) * .8
+    elif kind == "pinecamp": o = lp(noise(d), 400) * .06 + hp(noise(d), 1500) * (rng.random(len(t)) > .9994) * 2.2 * .4 + lp(noise(d), 180) * .08
+    elif kind == "wall": o = lp(noise(d), 600) * (.1 + .05 * np.sin(t * .3)) + sine(100, d) * .012 + sine(50, d) * .01
     elif kind == "deck": o = (sine(41, d) + .5 * sine(82, d)) * .05 * (1 + .05 * np.sin(t * 5)) + lp(noise(d), 700) * (.1 + .05 * np.sin(2 * np.pi * t / 6)) + hp(noise(d), 3000) * .005
     return o * (.4 + .6 * np.minimum(1, np.minimum(t, d - t) / .6))
 for sc in TL["scenes"]:
@@ -116,6 +120,7 @@ def growl(d=1.2): t = tt(d); n = lp(noise(d), 380) * (.6 + .4 * np.sin(2 * np.pi
 def clang(d=1.6): t = tt(d); return sum(np.sin(2 * np.pi * f * t) * np.exp(-t / dd) for f, dd in ((410, .6), (983, .35), (1560, .22), (2310, .12))) * .3 + hp(noise(d), 3000) * env(d, .0005, .02)
 def squeak(d=.4): t = tt(d); f = 1500 + 900 * np.sin(2 * np.pi * 5 * t) * np.exp(-t * 3); return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 4) * .3
 def step(run, surface):
+    if surface == "snow": d = .16; return bp(noise(d), 900, 4200) * env(d, .004, .05) * (1 + .6 * (rng.random(int(d * SR)) > .7)) * (.8 if run else .5)
     d = .12; x = lp(noise(d), 900 if surface != "cloth" else 450) * env(d, .002, .025) * (.9 if run else .55); x += hp(noise(d), 3500) * env(d, .0005, .008) * .2 * (surface == "gravel"); return x
 for e in EV:
     t, ty, nm = e["t"], e["type"], e.get("name")
@@ -155,7 +160,7 @@ for e in EV:
         elif nm in ("knock", "clink"): pass   # placed on the words below
         elif nm == "blackout": put(mix_sfx, t + .8, thump(38, 2.5, .8), .9); put(mix_sfx, t + .8, whoosh(1.6, 1200, 100), .3)
     elif ty == "step":
-        sf_ = "cloth" if e.get("set") == "underpass" else "gravel" if e.get("set") in ("street", "depot") else "stone"
+        sf_ = "snow" if e.get("set") in ("snowfield", "icedown", "pinecamp", "wall", "field", "stadium", "rail", "deck") and TL["scenes"][0]["id"] == "eve" else "cloth" if e.get("set") == "underpass" else "gravel" if e.get("set") in ("street", "depot") else "stone"
         put(mix_sfx, t, step(e["run"], sf_), .3 if e["who"] != "B" else .12)
 # text-triggered effects (offset from the start of the matching word)
 def word_t(l, pat):
@@ -246,6 +251,83 @@ for sc in TL["scenes"]:
 # ------------------------------------------------------------------ sting on frame one + the title whoosh
 put(mix_sfx, 0.0, thump(40, 2.2, .7), 1.0); put(mix_sfx, 0.0, whoosh(1.4, 4000, 150), .35)
 tl_ = next(sc for sc in TL["scenes"] if sc["id"] == "title"); put(mix_sfx, tl_["start"] - 3.0, whoosh(3.0, 250, 5800), .45); put(mix_sfx, tl_["start"] + .15, thump(46, 1.6, .5), .9)
+
+# ------------------------------------------------------------------ SILENT NIGHT: the carol (Gruber, 1818, public domain), winter wind, ice, fire, gates
+MEL = [(67,1.5),(69,.5),(67,1),(64,3),(67,1.5),(69,.5),(67,1),(64,3),(74,2),(74,1),(71,3),(72,2),(72,1),(67,3),(69,2),(69,1),(72,1.5),(71,.5),(69,1),(67,1.5),(69,.5),(67,1),(64,3),
+       (69,2),(69,1),(72,1.5),(71,.5),(69,1),(67,1.5),(69,.5),(67,1),(64,3),(74,2),(74,1),(77,1.5),(74,.5),(71,1),(72,3),(76,3),(72,1.5),(67,.5),(64,1),(67,1.5),(65,.5),(62,1),(60,6)]
+BASS = {64: 48, 67: 43, 62: 43, 65: 41, 60: 48, 69: 41, 71: 43, 72: 48, 74: 43, 76: 48, 77: 41}
+hz = lambda n: 440 * 2 ** ((n - 69) / 12)
+def carol(d, beat=.55, kind="choir", start_note=0, detune=0.0, semis=0.0):
+    o = np.zeros(int(d * SR)); t0 = 0.0; i = start_note
+    while t0 < d:
+        n, b = MEL[i % len(MEL)]; dur = b * beat; f = hz(n + semis) * (1 + detune * (rng.random() - .5)); tt_ = tt(dur + .6)
+        if kind == "box": x = (np.sin(2 * np.pi * f * tt_) + .3 * np.sin(2 * np.pi * 2 * f * tt_) + .12 * np.sin(2 * np.pi * 3.01 * f * tt_)) * np.exp(-tt_ / .5) * .22
+        else:
+            vib = 1 + .006 * np.sin(2 * np.pi * 5.2 * tt_); ph = 2 * np.pi * np.cumsum(f * vib) / SR; x = sum(np.sin(ph * h) * a for h, a in ((1, 1), (2, .45), (3, .25), (4, .12)))
+            for dv in (.996, 1.004): x += .7 * np.sin(ph * dv)
+            x = bp(x, 250, 1800) * np.minimum(1, np.minimum(tt_ / .12, np.maximum(0, (dur + .25 - tt_) / .35))) * .07
+            fb = hz(BASS.get(n, 48) + semis); x += np.sin(2 * np.pi * fb * tt_) * np.minimum(1, np.minimum(tt_ / .2, np.maximum(0, (dur + .2 - tt_) / .4))) * .05
+        a = int(t0 * SR); x = x[: max(0, len(o) - a)]; o[a:a + len(x)] += x; t0 += dur; i += 1
+    return o * np.minimum(1, np.minimum(tt(d) / 1.0, (d - tt(d)) / 1.5))
+def eerie(d, start_note=0):  # the Returned singing it back: lower, slower, many voices slightly out of step, a cold echo
+    x = sum(carol(d, beat=.6 + k * .012, kind="choir", start_note=start_note, detune=.02, semis=-3) for k in range(3)) * .6; x = lp(x, 1200)
+    e = np.zeros(len(x) + int(.45 * SR)); e[:len(x)] += x; e[int(.45 * SR):] += .45 * x; return e[:len(x)]
+def wind(d, g=1.0): t = tt(d); sw = (np.sin(2 * np.pi * t / 8) * .5 + .5) ** 2; return (lp(noise(d), 500) * (.07 + .09 * sw) + bp(noise(d), 800, 1600) * .02 * sw) * g
+def chime(): d = 2.0; return sum(np.sin(2 * np.pi * f * tt(d)) * np.exp(-tt(d) / dd) for f, dd in ((1568, .9), (2349, .6), (3136, .4))) * .12
+def cheer(d=2.5): return bp(noise(d), 500, 3000) * swell(d, .25) * .5 * (1 + .3 * np.sin(2 * np.pi * 7 * tt(d)))
+def mx(*xs):
+    n = max(len(x) for x in xs); o = np.zeros(n)
+    for x in xs: o[:len(x)] += x
+    return o
+def L_(sc, pat): return next((l for l in sc["lines"] if re.search(pat, l["t"])), None)
+for sc in TL["scenes"]:
+    w = sc.get("winter", 0)
+    if w and sc["set"] in ("deck", "stadium", "field", "rail") : put(mix_amb, sc["start"], wind(sc["dur"], .4 + .8 * w), 1.0)
+    if sc["set"] == "pinecamp" or any(l.get("set2") == "pinecamp" for l in sc["lines"]): d = sc["dur"]; put(mix_amb, sc["start"], hp(noise(d), 1800) * (rng.random(int(d * SR)) > .9992) * 1.6 + lp(noise(d), 300) * .05, .5)
+sc_ = {sc["id"]: sc for sc in TL["scenes"]}
+def at(sid, pat, word=None):
+    sc = sc_.get(sid); l = L_(sc, pat) if sc else None
+    if not l: return None, None
+    return (word_t(l, word) if word else l["start"]), l
+# cold open: Haven's choir on the field, then the song comes back from the dark
+t0, l = at("eve", r"four hundred people are singing"); put(mix_mus, t0 - .4, carol(9.0), .9)
+t1, l = at("eve", r"singing it back"); put(mix_mus, t1 + 1.2, eerie(17.0), 1.0)
+# the title: a music box plays the first line
+tl_ = sc_["title"]; put(mix_mus, tl_["start"] + .2, carol(3.2, beat=.42, kind="box"), .9)
+# the first snowflake
+t, l = at("xfrost", r"drifts down out of the grey sky", "drifts"); put(mix_sfx, t, chime(), .5)
+t, l = at("xfrost", r"first snow of the year"); put(mix_mus, t - .3, carol(7.0, beat=.5, kind="box"), .55)
+# humming under the static
+t, l = at("xplan", r"under the static, somebody humming", "humming"); put(mix_sfx, t, lp(eerie(6.0), 700), .6)
+t, l = at("xplan", r"switches the radio off", "Click"); put(mix_sfx, t, mx(click(.04) * 5, thump(140, .04, .02)), .6)
+# ice: plates knocking the hull, the long groan when she stops, the hand on the ice
+for pat in (r"as big as tables",):
+    t, l = at("xice", pat)
+    if l: [put(mix_sfx, w, mx(thump(70, .5, .1), lp(noise(.3), 900) * env(.3, .002, .05)), .6) for w in words_t(l, "Bump")]
+t, l = at("xice", r"long, low groan", "groan"); d = 4.0; put(mix_sfx, t, creak(d) * .8 + lp(noise(d), 200) * swell(d, .3) * .6 + sine(38, d) * swell(d, .4) * .3, .7)
+t, l = at("xice", r"puts it flat against the ice", "flat"); put(mix_sfx, t, mx(thump(60, .6, .12), hp(noise(.2), 2000) * env(.2, .001, .03) * .5), .7)
+t, l = at("xleave", r"creaks, but it holds", "creaks"); put(mix_sfx, t, creak(1.2) + hp(noise(1.2), 2500) * env(1.2, .01, .25) * .3, .5)
+# the camp: the whole tune, hummed by dozens of voices far away
+t, l = at("xcamp", r"starts humming"); put(mix_mus, t + .5, lp(eerie(30.0), 900), .8)
+# the railcar: they all whisper as it passes (handled by the X line); a long rattle when the pump starts
+# Haven: the gate, the cheer, the lights coming on, the carol, the song sung back
+t, l = at("xarrive", r"The gate opens"); put(mix_sfx, t, lp(noise(2.2), 500) * swell(2.2, .4) + np.pad(clang(.8) * .3, (0, int(1.4 * SR))), .5)
+t, l = at("xarrive", r"gate closes behind her", "Clang"); put(mix_sfx, t, mx(clang(2.0), thump(50, 1.2, .3)), .8)
+t, l = at("xfield", r"claps his hands", "claps"); put(mix_sfx, t, hp(noise(.1), 900) * env(.1, .001, .02) * 2, .6); put(mix_sfx, t + .5, cheer(3.0), .7)
+t, l = at("xfield", r"Inside, the stadium"); put(mix_mus, t, carol(12.0, beat=.5, kind="box"), .45)
+t, l = at("xprep", r"connects them to the generator", "light"); put(mix_sfx, t, mx(thump(70, .3, .05), click(.05) * 4), .5); put(mix_sfx, t + .4, cheer(3.0), .8)
+t, l = at("xprep", r"kids scream with joy"); put(mix_sfx, t, cheer(2.6), .6)
+t, l = at("xcarol", r"And Haven sings"); t2, l2 = at("xcarol", r"Then the song ends"); put(mix_mus, t - .3, carol(t2 - t + 2.0, beat=.55) * 1.6, 1.0)
+t, l = at("xcarol", r"the song begins again"); put(mix_mus, t + .6, eerie(16.0), 1.1)
+# the wall: knocks at the gate, Theo alone, then the whole of Haven
+t, l = at("xwall", r"somebody knocks", "Three")
+if l:
+    ws = [w["s"] for w in l["words"] if re.search("short|long", w["w"])]; tt0 = ws[0] if ws else t
+    for k, g in enumerate((0, .3, .6, 1.3, 1.9, 2.5, 3.2, 3.5, 3.8)): put(mix_sfx, tt0 + g, knock1(), .6)
+t, l = at("xwall", r"Silent night\. Holy night\. All is calm\. All is bright"); put(mix_mus, t - .2, carol(l["end"] - t + 6, beat=.6, kind="box"), .55)
+t, l = at("xwall", r"the whole of Haven"); t2, l2 = at("xwall", r"listen to the end"); put(mix_mus, t - 1.0, carol((l2["end"] if l2 else t + 20) - t + 4, beat=.58) * 1.7, 1.0)
+t, l = at("xmorn", r"Christmas morning"); put(mix_mus, t, carol(14.0, beat=.5, kind="box"), .5)
+t, l = at("xmorn", r"jingling", "jingling"); [put(mix_sfx, t + k * .23, sum(np.sin(2 * np.pi * f * tt(.25)) * np.exp(-tt(.25) / .06) for f in (2800, 3900, 5100)) * .3, .35) for k in range(30)]
 # ------------------------------------------------------------------ final mix
 out = mix_voc * 1.0 + (mix_amb * .9 + mix_mus * .8) * duck + mix_sfx * (1 - .25 * lp(voice_env, 3, 1).clip(0, 1))
 fade = np.minimum(1, (N / SR - np.arange(N) / SR) / 1.2); out = np.tanh(out * 1.05) * .95 * fade

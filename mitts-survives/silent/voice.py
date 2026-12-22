@@ -41,7 +41,7 @@ def synth(l):
     if os.path.exists(old): import shutil; shutil.copy(old, path); return path
     if _CB is None:
         from chatterbox.tts import ChatterboxTTS
-        torch.set_num_threads(os.cpu_count() or 4)
+        torch.set_num_threads(int(os.environ.get("VTHREADS", os.cpu_count() or 4)))
         _CB = ChatterboxTTS.from_pretrained(device="cpu")
     ex, cfg = MOOD[l["mood"]]; text = l["t"]; best = None
     for attempt in range(4):
@@ -82,10 +82,13 @@ def word_times(path, text):
 if __name__ == "__main__":
     only = sys.argv[1] if len(sys.argv) > 1 else None
     todo = [l for sc in script.S for l in sc["lines"] if l["w"] != "-" and (only is None or l["w"] == only)]
+    if os.environ.get("VREVERSE"): todo = todo[::-1]
+    if os.environ.get("VNOWORDS"): words_ok = False
     print(len(todo), "lines to voice", flush=True)
     wj = os.path.join(VO, "words.json"); words = json.load(open(wj)) if os.path.exists(wj) else {}
     for n, l in enumerate(todo):
         p = synth(l)
+        if os.environ.get("VNOWORDS"): print(f"[{n + 1}/{len(todo)}] {l['w']} {l['t'][:60]}", flush=True); continue
         if key(l) not in words: words[key(l)] = word_times(p, l["t"]); json.dump(words, open(wj, "w"))
         print(f"[{n + 1}/{len(todo)}] {l['w']} {l['t'][:60]}", flush=True)
     print("VOICES DONE")

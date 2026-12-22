@@ -169,8 +169,8 @@ function rope(c, a, b, sag = 30) { c.strokeStyle = '#c8a86a'; c.lineWidth = 4; c
 Object.assign(FORM, { icedown: { C: [1400, 'stand', -1], T: [1800, 'stand', -1], M: [2200, 'stand', -1], B: [2900, 'stand', -1], O: [2530, 'sit', -1] } });
 BEFORE.xleave = (c, S, set, t, list) => { const T = lvT(S), back = HG - 46;
   if (set === 'icedown') return;
-  for (let i = 0; i < 12; i++) { const x = 1900 + i * 140, R = rng(i + 70); if (x > 3600) continue; crewMember(c, x, back - (i % 2) * 20, 420 + R() * 60, t, i + 3, { flip: -1, top: [['#4a5a7a', '#3a4a6a'], ['#7a4a3a', '#5a3a2a'], ['#5a6a4a', '#4a5a3a']][i % 3], face: { eye: 'normal', mouth: 'flat', look: [-1, 0] } }); }
-  const bk = T.benny.start, bb = T.bennyBack.start; if (t > bk - .3 && t < bb + 2.2) { const kin = clamp((t - bk + .3) / 1.2), kout = clamp((t - bb - .4) / 1.4), x = kout > 0 ? lerp(1080, 2600, kout) : lerp(2400, 1080, kin);
+  for (let i = 0; i < 14; i++) { const x = 2750 + (i >> 1) * 190 + (i % 2) * 90, R = rng(i + 70); crewMember(c, x, back - (i % 2) * 28, (i % 2 ? 400 : 440) + R() * 40, t, i + 3, { flip: -1, top: [['#4a5a7a', '#3a4a6a'], ['#7a4a3a', '#5a3a2a'], ['#5a6a4a', '#4a5a3a']][i % 3], face: { eye: 'normal', mouth: 'flat', look: [-1, 0] } }); }
+  const bk = T.benny.start, bb = T.bennyBack.start; if (t > bk - .3 && t < bb + 2.2) { const kin = clamp((t - bk + .3) / 1.2), kout = clamp((t - bb - .4) / 1.4), x = kout > 0 ? lerp(1080, 2650, kout) : lerp(2650, 1080, kin);
     human(c, { kind: 'sailor', x, y: back, s: 470, t, pose: (kin < 1 || kout > 0) ? 'run' : 'stand', flip: kout > 0 ? 1 : -1, seed: 8, apron: true, top: ['#e8e4dc', '#cfc8bc'], reach: kin >= 1 && t < bb ? [x - 150, back - 280] : (win(t, bb, bb + .6) ? [x + 40, back - 400] : null), prop: kin < 1 ? propTin : null, face: { eye: 'happy', mouth: 'grin' } }); }
   const sl = sledAt(S, t); if (sl) { drawSled(c, sl.x, sl.y); const m = list.find(q => q.id === 'M'); if (m && t > segEnd(S, 'M', 1150) - .3) rope(c, [m.x + 60, HG - 250], [sl.x - 170, HG - 40]); } };
 CHOREO.xleave = (q, S, si, t) => { const T = lvT(S), set = setAt(S, t);
@@ -240,7 +240,7 @@ drawInsert = function (c, name, lt, t, o) { const S = SC_(t), L = lineAt(S, t); 
     if (S.id === 'xice' && L && /Bump/.test(L.t)) { const k = Math.max(0, Math.sin(lt * 6)); for (let i = 0; i < 3; i++) { c.strokeStyle = `rgba(255,255,255,${k * (.6 - i * .15)})`; c.lineWidth = 5; c.beginPath(); c.arc(470, 540, 50 + i * 40, -1.2, 1.2); c.stroke(); } } return; }
   if (name === 'underice' || name === 'underice2') { vgrad(c, 0, 0, W, H, [[0, '#0e2a34'], [1, '#06161e']]); const close = name === 'underice2';
     // faces drifting past under the ice, upstream (right to left)
-    if (!close) { const n = L && /another/.test(L.t) ? 9 : 1; for (let i = 0; i < n; i++) { const R = rng(i + 7), x = 2100 - ((lt * 150 + i * 330) % 2600), y = 520 + (R() - .5) * 360; paleFace(c, x, y, .9 + R() * .4, t); } }
+    if (!close) { const n = L && /another/.test(L.t) ? 9 : 1; for (let i = 0; i < n; i++) { const R = rng(i + 7), x = (n === 1 ? 1350 - lt * 110 : 2100 - ((lt * 150 + i * 330) % 2600)), y = 520 + (R() - .5) * 360; paleFace(c, x, y, .9 + R() * .4, t); } }
     else { const tp = LN(S, /puts it flat against the ice/), go = LN(S, /walks on into the dark/), kx = t > go.start ? 960 - (t - go.start) * 260 : 960; paleFace(c, kx, 560, 1.7, t, { beard: 1 }); if (t > tp.start + .6 && t < go.start + .4) { c.save(); c.translate(1180, 360); c.rotate(-.2); rr(c, -60, -110, 120, 180, 50); fl(c, '#cfd6d4'); for (let k = 0; k < 4; k++) rr(c, -54 + k * 30, -170, 24, 80, 12), fl(c, '#cfd6d4'); c.restore(); } }
     c.save(); c.globalCompositeOperation = 'screen'; c.fillStyle = 'rgba(180,220,235,.22)'; c.fillRect(0, 0, W, H); c.restore(); // the ice: clear, with bubbles and cracks
     const R = rng(3); for (let i = 0; i < 60; i++) { circ(c, R() * W, R() * H, 3 + R() * 9); c.strokeStyle = 'rgba(230,250,255,.45)'; c.lineWidth = 2; c.stroke(); } c.strokeStyle = 'rgba(240,250,255,.55)'; c.lineWidth = 3; c.beginPath(); c.moveTo(200, 0); c.lineTo(420, 300); c.lineTo(380, 620); c.lineTo(640, H); c.moveTo(1500, 0); c.lineTo(1420, 380); c.lineTo(1700, 760); c.stroke();
@@ -353,8 +353,8 @@ BEFORE.xcamp = (c, S, set, t, list) => { const T = cpT(S); if (t > T.hum.start) 
 AFTER.xcamp = (c, S, set, t, list) => { const o = list.find(q => q.id === 'O'); if (o) okaforBlankets(c, o); for (const q of list) breath(c, q, t, lineAt(S, t)); };
 
 // ===================================================================== RAILCAR: lifting the sleigh on, the white valley, the Returned walking beside the line, Tomas, "Ines"
-function rlT(S) { return S._rlT || (S._rlT = { lift: LN(S, /lift the sleigh onto the back/), roll: LN(S, /starts to roll/), open: LN(S, /trees open up/), pass: LN(S, /rattles past them/), front: LN(S, /At the front of the line/), past: LN(S, /railcar is past them/), harder: LN(S, /pumps harder/) }); }
-function xrailSpeed(S, t) { const T = rlT(S); if (t < T.roll.start) return 0; let v = 700 * sstep(T.roll.start, T.roll.start + 4, t); v *= 1 - .55 * sstep(T.pass.start - 2, T.pass.start, t) * (1 - sstep(T.past.start, T.past.start + 2, t)); v += 400 * sstep(T.harder.start, T.harder.end, t); return v; }
+function rlT(S) { return S._rlT || (S._rlT = { lift: LN(S, /lift the sleigh onto the back/), roll: LN(S, /starts to roll/), open: LN(S, /trees open up/), pass: LN(S, /rattles past them/), front: LN(S, /At the front of the line/), ines: S.lines.find(l => l.w === 'X' && /^Ines/.test(l.t)) || LN(S, /Ines/), past: LN(S, /railcar is past them/), harder: LN(S, /pumps harder/) }); }
+function xrailSpeed(S, t) { const T = rlT(S); if (t < T.roll.start) return 0; let v = 700 * sstep(T.roll.start, T.roll.start + 4, t); v *= 1 - .8 * sstep(T.pass.start - 2, T.pass.start, t) * (1 - sstep(T.past.start, T.past.start + 2, t)); v += 400 * sstep(T.harder.start, T.harder.end, t); return v; }
 const XRD = {}; function xrailDist(S, t) { let a = XRD[S.id]; if (!a) { a = XRD[S.id] = []; let d = 0; for (let tt = S.start; tt <= S.start + S.dur + .1; tt += .05) { a.push(d); d += xrailSpeed(S, tt) * .05; } } const i = (t - S.start) / .05, i0 = clamp(Math.floor(i), 0, a.length - 2); return lerp(a[i0], a[i0 + 1], clamp(i - i0)); }
 function returnedLine(S, t, dist) { const T = rlT(S), u0 = xrailDist(S, T.open.start + 2) + 2600, out = []; for (let i = 0; i < 70; i++) { const u = u0 - i * 120 + (t - S.start) * 34, x = u - dist * .8; out.push({ x, i }); } return out; }
 SETX.xrail = (o, S, set, t) => { if (set !== 'rail') return; const T = rlT(S); o.dist = xrailDist(S, t); o.speedV = xrailSpeed(S, t); o.forestEnd = xrailDist(S, T.open.start + 1.5) + 1200; o.pump = t * (xrailSpeed(S, t) > 50 ? 3.4 : 0); o.tod = 'day';
@@ -376,8 +376,8 @@ Object.assign(FORM, { rail: FORM.rail || {} });
 
 const _railcarX = railcar;
 railcar = function (c, x, G, o) { const S = window.__T != null ? SC_(window.__T) : null; if (S && S.id === 'xrail') { const r = visRange(window.CURCAM || { x: 960, y: 540, z: 1 }, 1); c.save(); c.globalAlpha = .92; vgrad(c, r[0] - 300, G - 34, r[1] - r[0] + 600, 500, [[0, SNOW], [1, SNOWSH]]); c.restore(); cap(c, r[0] - 300, G + 10, r[1] + 300, G + 10, 10, '#6a6a74'); drawReturnedLine(c, S, window.__T); } return _railcarX(c, x, G, o); };
-function drawReturnedLine(c, S, tt) { const T = rlT(S); if (tt < T.open.start) return; const dist = xrailDist(S, tt), k = clamp((tt - T.open.start - 1) / 2), u0 = xrailDist(S, T.open.start + 2) + 2600, cx = (window.CURCAM || { x: 960 }).x;
-  for (let i = 69; i >= 0; i--) { const x = u0 - i * 130 + (tt - S.start) * 34 - dist; if (x < cx - 1500 || x > cx + 1500) continue; const big = i === 0, s = big ? 430 : 370, look = tt > T.pass.start - 1 ? (x > RAIL_X + 560 ? -1 : 1) : 1, y = 905;
+function drawReturnedLine(c, S, tt) { const T = rlT(S); if (tt < T.open.start) return; const dist = xrailDist(S, tt), k = clamp((tt - T.open.start - 1) / 2), tf = T.ines.start + .4, to = T.open.start + 1.5, walk = tf - S.start, u0 = xrailDist(S, tf) + RAIL_X + 1000 - walk * 34, sp = Math.max(110, (xrailDist(S, tf) - xrailDist(S, to) + 1400) / 69), cx = (window.CURCAM || { x: 960 }).x;
+  for (let i = 69; i >= 0; i--) { const x = u0 - i * sp + (tt - S.start) * 34 - dist; if (x < cx - 1500 || x > cx + 1500) continue; const big = i === 0, s = big ? 430 : 370, look = tt > T.pass.start - 1 ? (x > RAIL_X + 560 ? -1 : 1) : 1, y = 905;
     c.save(); c.globalAlpha = k; paleFig(c, { x, y, s, t: tt, pose: 'walk', ph: tt * 4 + i * 1.7, seed: i + 11, flip: look, top: big ? ['#d8702a', '#b85a20'] : undefined, face: { eye: 'normal', mouth: 'flat', look: [0, 0] } }); snowHat(c, x, y, s, look);
     if (big) { const hx = x + look * .1 * s, hy = y - .57 * s; c.fillStyle = '#a8442a'; ell(c, hx + look * .02 * s, hy + .185 * s, .085 * s, .05 * s, -.35 * look); c.fill(); for (let j = 0; j < 5; j++) { circ(c, hx + look * (.0 + j * .02) * s, hy + (.16 + (j % 2) * .03) * s, 3); fl(c, SNOW); } } c.restore(); } }
 
@@ -524,3 +524,9 @@ AFTER.xmorn = (c, S, set, t, list) => { const T = mnT(S), m = list.find(q => q.i
 Object.assign(LIGHTS, { xmorn: LIGHTS.xmorn });
 
 BEFORE.xwall = (c, S, set, t, list) => { const T = wlT(S); if (t < T.all.start) return; const k = clamp((t - T.all.start) / 3); for (let i = 0; i < 10; i++) { const x = -2900 + i * 180; c.save(); c.globalAlpha = k; folk(c, x, HG - 30, 470, i + 4, t, 'stand', 1); glow(c, x + 40, HG - 280, 50, GL_AMBER, .6); c.restore(); } };
+
+// river banks in winter: snow on the ground, bare trees and snowy pines instead of summer green
+const _bankTile = bankTile;
+bankTile = function (c, i, x, y, tod, kind) { const w = window.WIN || 0; if (w < .15 || kind === 'cliff') return _bankTile(c, i, x, y, tod, kind); const R = rng(i * 7 + 3);
+  c.fillStyle = mix('#c8ccc8', SNOW, clamp(w * 1.3)); c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - 30 - R() * 10); c.lineTo(x + 600, y - 30 - R() * 10); c.lineTo(x + 600, y); c.fill();
+  for (let k = 0; k < 5; k++) { const tx = x + 40 + k * 120 + R() * 40, th = 120 + R() * 110; if (k % 2) bareTree(c, tx, y - 30, th, '#5a524c', i * 5 + k, clamp(w * 1.5)); else snowPine(c, tx, y - 28, th * .9, '#3e5a4a', clamp(w * 1.5)); } };
