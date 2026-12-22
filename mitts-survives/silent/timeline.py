@@ -30,7 +30,7 @@ for sc in script.S:
         cur += dur + GAP.get(l["w"], .3) + (.9 if l.get("card") else 0) + (.4 if l["w"] == "-" else 0)
     dur_total = (sc.get("hold") or 0) if not lines else max(sc.get("hold") or 0, cur - t + .35)
     if sc["id"] == "end": dur_total = sc["hold"]
-    scenes.append(dict(id=sc["id"], set=sc["set"], title=sc["title"], clock=sc["clock"], mood=sc["mood"], cast=sc["cast"], start=round(t, 3), dur=round(dur_total, 3), lines=lines, **{k: sc[k] for k in ("day", "tod", "bus", "rail") if k in sc}))
+    scenes.append(dict(id=sc["id"], set=sc["set"], title=sc["title"], clock=sc["clock"], mood=sc["mood"], cast=sc["cast"], start=round(t, 3), dur=round(dur_total, 3), lines=lines, **{k: sc[k] for k in ("day", "day2", "tod", "bus", "rail", "winter", "xmas", "night") if k in sc}))
     t += dur_total
 tl = dict(total=round(t, 3), scenes=scenes)
 json.dump(tl, open(os.path.join(HERE, "timeline.json"), "w"), indent=1)
