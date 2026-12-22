@@ -18,7 +18,22 @@ And on Christmas morning, there is one set of footprints in the snow, a present 
 Merry Christmas from Mitts, Biscuit and everyone at Haven. New Mitts Survives every week. Subscribe: @mitts_survives
 
 CHAPTERS
-(written from the final cut, see the chapter list below)
+0:00 Christmas Eve
+0:34 Ten days earlier
+2:14 The plan
+3:07 The ice
+4:32 Leaving the ship
+5:46 The snow road
+7:19 Ridley's
+9:01 The fire
+11:04 The railcar
+12:44 Haven
+13:51 Christmas at Haven
+15:05 Christmas Eve
+16:13 Silent Night
+17:11 The wall
+19:28 Christmas morning
+21:16 To be continued
 
 **Hashtags (first three show above the title):** #MittsSurvives #ChristmasStory #AnimatedStory #SilentNight #ChristmasAnimation #ZombieApocalypse #SurvivalStory #StickmanAnimation
 
