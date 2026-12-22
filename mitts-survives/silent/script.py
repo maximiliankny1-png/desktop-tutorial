@@ -314,7 +314,7 @@ scene("xwall", "wall", "The wall", ("20:45", "23:55"), "ominous", [
     L("N", "She said it. She answered him.", "ominous", cam="close M"),
     L("N", "And all at once, every face down there turns towards her voice.", "ominous", cam="at 2200 700 .8", fx="hit"),
     L("X", "Tomas. Please. Go away. Tomas. Please. Go away.", "whisper", cam="at 2200 700 .8"),
-    L("N", "Doctor Pell comes up the stairs, out of breath, with Marlow and the flare pistol.", "tense", cam="at 200 560 .7", act="P:walk 150 +.2; K:walk -150 +.8; T:walk -600 +1.2"),
+    L("N", "Doctor Pell comes up the stairs, out of breath, with Marlow and the flare pistol.", "tense", cam="at 200 560 .7", act="P:walk 115 +.2; K:walk -220 +.8; T:walk -620 +1.2"),
     L("P", "Lights off. Everybody off the field. If they get over that wall.", "tense", cam="talk P"),
     L("N", "But Theo pushes past them. He walks right up to the edge of the wall, and looks down.", "tense", cam="at 1000 560 .6", act="T:walk 1720 +.1"),
     L("M", "Theo! Theo, get back!", "panic", cam="talk M"),

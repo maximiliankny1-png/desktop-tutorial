@@ -24,3 +24,8 @@ mitts-survives/road/lint*.json
 mitts-survives/road/*.mp4
 mitts-survives/road/shorts/*.mp4
 mitts-survives/silent/lint.json
+mitts-survives/silent/make.log
+mitts-survives/silent/seg/
+mitts-survives/silent/out/
+mitts-survives/silent/audio.wav
+mitts-survives/silent/events.json

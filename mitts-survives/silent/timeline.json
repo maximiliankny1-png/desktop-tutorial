@@ -19194,7 +19194,7 @@
      "t": "Doctor Pell comes up the stairs, out of breath, with Marlow and the flare pistol.",
      "mood": "tense",
      "cam": "at 200 560 .7",
-     "act": "P:walk 150 +.2; K:walk -150 +.8; T:walk -600 +1.2",
+     "act": "P:walk 115 +.2; K:walk -220 +.8; T:walk -620 +1.2",
      "idx": 10,
      "wav": "vo/a7c9e95efe06.wav",
      "start": 1077.108,
