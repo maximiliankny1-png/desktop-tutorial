@@ -97,7 +97,7 @@ scene("xice", "deck", "The ice", ("15:05", "15:40"), "tense", [
     L("C", "Tomas.", "weak", cam="talk C"),
     L("N", "Tomas lifts one hand, and puts it flat against the ice. Right under the captain's feet.", "ominous", cam="insert underice2", fx="knock"),
     L("N", "Then he turns, and walks on into the dark. Towards Haven.", "ominous", cam="insert underice2"),
-    L("N", "Biscuit growls at the ice. Low, and long.", "ominous", cam="close B"),
+    L("N", "Biscuit growls at the ice. Low, and long.", "ominous", cam="close B", place="B:1150"),
 ], cast={"M": (760, "stand"), "B": (580, "stand"), "O": (180, "sit"), "T": (-200, "stand"), "C": (1950, "stand", -1)}, day=8, winter=.45)
 
 # ---------------------------------------------------------------- 4. LEAVING THE SHIP

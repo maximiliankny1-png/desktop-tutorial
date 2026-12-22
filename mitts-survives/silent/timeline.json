@@ -4697,6 +4697,7 @@
      "t": "Biscuit growls at the ice. Low, and long.",
      "mood": "ominous",
      "cam": "close B",
+     "place": "B:1150",
      "idx": 21,
      "wav": "vo/bccd8d3f1280.wav",
      "start": 268.81,

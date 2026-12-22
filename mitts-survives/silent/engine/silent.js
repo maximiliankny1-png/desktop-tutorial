@@ -156,7 +156,7 @@ function icT(S) { return S._icT || (S._icT = { plates: LN(S, /Thin plates of ice
 function iceAmt(S, t) { const T = icT(S); if (t < T.plates.start) return .05; if (t < T.tables.start) return .25; if (t < T.stop.start) return .5; return lerp(.6, 1, clamp((t - T.stop.start) / 3)); }
 function iceDist(S, t) { const T = icT(S), ts = T.stop.start + 2.5; const v = tt => tt < T.tables.start ? 26 : tt < T.stop.start ? 18 : 18 * (1 - clamp((tt - T.stop.start) / 2.5)); let d = 0; for (let tt = S.start; tt < Math.min(t, ts); tt += .25) d += v(tt) * .25; return d; }
 SETX.xice = (o, S, set, t) => { DECK_SCN = S; window.CHAIRX = 180; o.river = { tod: 'wintergrey', dist: iceDist(S, t), ice: iceAmt(S, t) }; o.hatchOpen = 0; o.frost = 1; o.pawPrints = clamp((t - LN(S, /little paw prints/).start) / 4); };
-CHOREO.xice = (q, S, si, t) => { const T = icT(S); if (q.id === 'O') q.prop = null; if (q.id === 'M' && t > T.lean.start + 1 && !q.moving) { q.lean = .18; q.face = { eye: 'wide', look: [.5, .9] }; } };
+CHOREO.xice = (q, S, si, t) => { const T = icT(S); { const tg = LN(S, /growls at the ice/); if (q.id === 'B' && t > tg.start - .2 && !q.moving) { q.pose = 'growl'; q.flip = 1; } } if (q.id === 'O') q.prop = null; if (q.id === 'M' && t > T.lean.start + 1 && !q.moving) { q.lean = .18; q.face = { eye: 'wide', look: [.5, .9] }; } };
 AFTER.xice = (c, S, set, t, list) => { const o = list.find(q => q.id === 'O'); if (o) okaforBlankets(c, o); const k = clamp((t - LN(S, /little paw prints/).start) / 5); for (let i = 0; i < 14 * k; i++) { const x = 700 + i * 46, y = HG + 20 + (i % 2) * 14; for (const d of [[0, 0], [-6, -6], [0, -9], [6, -6]]) { circ(c, x + d[0], y + d[1], d[0] || d[1] ? 2.6 : 5); fl(c, 'rgba(120,135,160,.6)'); } }
   for (const q of list) breath(c, q, t, lineAt(S, t)); };
 
@@ -216,6 +216,22 @@ function paleFace(c, x, y, s, t, o = {}) { // a face seen from above under the i
   if (o.beard) { ell(c, 0, 48, 52, 32); fl(c, '#a8442a'); cap(c, -18, 32, 18, 32, 5, '#5a2a1a'); } c.restore(); }
 const _drawInsertX = drawInsert;
 drawInsert = function (c, name, lt, t, o) { const S = SC_(t), L = lineAt(S, t); c.setTransform(SS, 0, 0, SS, 0, 0);
+  if (name === 'holdempty') { // the empty hold: a row of iron rings on the back wall, each with its chain hanging down and lying in a heap on the planks
+    vgrad(c, 0, 0, W, H, [[0, '#0c0d10'], [.55, '#15161a'], [.56, '#1c1712'], [1, '#100d0a']]);
+    for (let i = 0; i < 9; i++) cap(c, 0, 600 + i * i * 7, W, 600 + i * i * 7, 2, 'rgba(0,0,0,.5)');
+    for (let i = 0; i < 12; i++) cap(c, 80 + i * 160, 0, 80 + i * 160, 600, 3, 'rgba(255,255,255,.03)');
+    const link = (x0, y0, x1, y1, sag, n, k, a) => { c.lineWidth = 7 * k; c.strokeStyle = `rgba(150,150,158,${a})`;
+      for (let j = 0; j < n; j++) { const u = (j + .5) / n, x = lerp(x0, x1, u), y = lerp(y0, y1, u) + Math.sin(u * Math.PI) * sag, ang = Math.atan2(y1 - y0 + Math.cos(u * Math.PI) * sag * Math.PI / n * n / (x1 - x0 || 1), x1 - x0);
+        c.beginPath(); c.ellipse(x, y, (j % 2 ? 13 : 15) * k, (j % 2 ? 4 : 8) * k, ang, 0, 7); c.stroke(); } };
+    const row = (n, y, k, a, x0, dx, seed) => { for (let i = 0; i < n; i++) { const R = rng(i + seed), x = x0 + i * dx;
+      c.lineWidth = 9 * k; c.strokeStyle = `rgba(120,118,112,${a})`; circ(c, x, y, 18 * k); c.stroke();               // wall ring
+      const fy = y + 300 * k + R() * 30 * k; link(x, y + 18 * k, x + 30 * k, fy, 10 * k, 14, k, a);                     // chain down the wall
+      c.lineWidth = 6 * k; c.strokeStyle = `rgba(150,150,158,${a})`; for (let j = 0; j < 16; j++) { const u = j / 16 * Math.PI * 2 * 1.4 + R(), r = (26 + j * 1.6) * k; c.beginPath(); c.ellipse(x + 34 * k + Math.cos(u) * r, fy + 10 * k + Math.sin(u) * r * .35, (j % 2 ? 12 : 14) * k, (j % 2 ? 4 : 7) * k, u + 1.57, 0, 7); c.stroke(); } // a coil on the floor
+      c.lineWidth = 9 * k; c.strokeStyle = `rgba(165,165,172,${a})`; c.beginPath(); c.arc(x + 34 * k + 60 * k, fy + 22 * k, 17 * k, .5, 5.8); c.stroke(); } }; // the open shackle
+    row(20, 300, .62, .5, 150, 86, 11); row(20, 420, .9, .85, 60, 95, 51);
+    c.save(); c.globalCompositeOperation = 'screen'; poly(c, [[760, 0], [1160, 0], [1460, H], [460, H]], 'rgba(200,190,170,.13)'); c.restore();
+    c.save(); c.globalCompositeOperation = 'multiply'; const g = c.createRadialGradient(960, 600, 300, 960, 600, 1100); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(40,40,50,1)'); c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore();
+    return; }
   if (name === 'tendays') { c.fillStyle = '#000'; c.fillRect(0, 0, W, H); const txt = 'TEN DAYS EARLIER', n = Math.floor(clamp(lt / .9) * txt.length); label(c, txt.slice(0, n), 960, 540, 96, '#f4f2ea', 'center'); snowfall(c, .35, t, null); return; }
   if (name === 'rivermap' && S.id === 'xplan') { vgrad(c, 0, 0, W, H, [[0, '#7a5a3e'], [1, '#5a4230']]); c.save(); c.translate(960, 540); c.rotate(-.02); rr(c, -820, -440, 1640, 880, 8); fl(c, '#efe5cf');
     c.lineWidth = 50; c.strokeStyle = '#9ec0d8'; c.lineCap = 'round'; c.beginPath(); c.moveTo(-820, 320); c.bezierCurveTo(-500, 280, -400, 60, -100, 40); c.bezierCurveTo(200, 20, 300, -180, 620, -240); c.stroke();
