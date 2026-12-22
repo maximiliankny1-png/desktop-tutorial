@@ -15,7 +15,7 @@ def L(w, t, mood="calm", **kw): return dict(w=w, t=t, mood=mood, **kw)
 
 # ---------------------------------------------------------------- COLD OPEN: Christmas Eve, the wall, the carol sung back
 scene("eve", "wall", "Christmas Eve", ("23:41", "23:46"), "ominous", [
-    L("N", "Christmas Eve. Snow is falling on Haven, and four hundred people are singing.", "warm", cam="at 1400 420 .6", set2="field"),
+    L("N", "Christmas Eve. Snow is falling on Haven, and four hundred people are singing.", "warm", cam="at 1400 420 .6", set2="field", place="M:800; B:1080; T:420"),
     L("N", "And outside the wall, in the dark, somebody is singing it back.", "ominous", cam="at 1500 560 .62", fx="hit", set2="wall", place="M:900; B:700; T:1300"),
     L("X", "Silent night. Holy night. All is calm.", "whisper", cam="at 2300 760 1.25"),
     L("N", "Hundreds of pale faces, standing in the snow. Every one of them looking up at Mitts.", "ominous", cam="at 2200 700 .8"),
@@ -116,7 +116,7 @@ scene("xleave", "deck", "Leaving the ship", ("07:30", "08:00"), "calm", [
     L("O", "I'm not getting in that.", "calm", cam="talk O"),
     L("M", "Sixty kilometres. In the snow.", "calm", cam="talk M"),
     L("O", "Help me in, then. And mind the cane.", "calm", cam="talk O"),
-    L("N", "They lower the gangplank onto the frozen river, and one by one, they walk down onto the ice.", "calm", cam="at 800 520 .5", set2="icedown", act="C:walk -900 +.4; T:walk -500 +1.6; M:walk -100 +2.8; B:walk 520 +3.8"),
+    L("N", "They lower the gangplank onto the frozen river, and one by one, they walk down onto the ice.", "calm", cam="at 800 520 .5", set2="icedown", place="C:1500; T:1850; B:2150; M:2500", act="C:walk -1000 +.2; T:walk -620 +.9; B:run -330 +1.6; M:walk -60 +2.2"),
     L("N", "The ice creaks, but it holds.", "tense", cam="at -150 640 .9"),
     L("N", "Mitts looks back once. The Cormorant sits in the ice behind them, grey and silent, with twenty-five people waving from the deck.", "calm", cam="at 1700 380 .48", act="M:face 1; T:face 1; C:face 1"),
     L("N", "Biscuit barks goodbye. Twice.", "glad", cam="close B", act="B:face 1"),
@@ -125,7 +125,7 @@ scene("xleave", "deck", "Leaving the ship", ("07:30", "08:00"), "calm", [
 # ---------------------------------------------------------------- 5. THE SNOW ROAD: the sleigh, the footprints
 scene("xsnow", "snowfield", "The snow road", ("09:10", "13:40"), "calm", [
     L("N", "The road to Haven is buried. There's only snow, and fences, and the tops of old cars sticking out like sleeping animals.", "calm", cam="wide"),
-    L("N", "Mitts pulls the sleigh. Mrs. Okafor sits in it like a queen, wrapped in her blankets, holding Benny's tin of biscuits.", "warm", cam="at 600 560 .7", act="M:walk 900 +.2; B:walk 1300 +.4; T:walk 100 +.8; C:walk -250 +1.1"),
+    L("N", "Mitts pulls the sleigh. Mrs. Okafor sits in it like a queen, wrapped in her blankets, holding Benny's tin of biscuits.", "warm", cam="at 600 560 .7", act="M:walk 900 +.2; B:run 1300 +.1; T:walk 100 +.8; C:walk -250 +1.1"),
     L("O", "Left a bit. Left. Mind the bump.", "glad", cam="talk O"),
     L("M", "There's no bump. It's all bump. It's all snow.", "tense", cam="talk M"),
     L("N", "Theo walks behind, with the captain. His hands are pushed deep into his sleeves. His fingers are white with cold.", "calm", cam="at 0 560 .9"),
@@ -137,7 +137,7 @@ scene("xsnow", "snowfield", "The snow road", ("09:10", "13:40"), "calm", [
     L("N", "In the middle of the field, there's a little round shape in the snow. Mitts digs it out with his mitten.", "calm", cam="at 1850 620 1.0", act="M:walk 1860"),
     L("N", "It's a Christmas bauble. Red glass. Not even broken. Somebody must have dropped it years ago.", "warm", cam="insert bauble"),
     L("N", "Mitts wipes it clean and puts it in his pocket. He doesn't know why. It just feels right.", "warm", cam="close M"),
-    L("N", "For six days, they walk. From first light until dark. The snow gets deeper every day.", "calm", cam="at 2400 560 .6", act="M:walk 2950 +.2; B:walk 3500 +.1; T:walk 2300 +.6; C:walk 1900 +.9"),
+    L("N", "For six days, they walk. From first light until dark. The snow gets deeper every day.", "calm", cam="at 2400 560 .6", act="M:walk 2950 +.2; B:run 3500 +.1; T:walk 2300 +.6; C:walk 1900 +.9"),
     L("N", "On the sixth afternoon, the sky is the colour of dishwater, and the snow is coming down hard.", "calm", cam="at 2700 540 .6"),
     L("N", "Then, at the side of the road, they see a sign. A big wooden reindeer with one antler, and a line of letters.", "calm", cam="at 3300 520 .8"),
     L("N", "Ridley's Christmas Trees and Gas. Open every day.", "warm", cam="insert sign"),
@@ -150,7 +150,7 @@ scene("xshop", "shop", "Ridley's", ("14:10", "15:30"), "calm", [
     L("N", "Ridley's is a little gas station with a shop, and a field of old Christmas trees behind it. The trees have grown wild, three times taller than they should be.", "calm", cam="at 1300 440 .5"),
     L("N", "On the roof, there's a plastic Santa, faded pink by the sun, with snow on his hat.", "glad", cam="at 2000 200 1.0"),
     L("N", "The door is open. The captain goes in first, with the flare pistol in her hand.", "tense", cam="at 2000 560 .7", act="C:walk 3120"),
-    L("N", "Nothing moves. Just dust, and tinsel, and the smell of old pine needles.", "calm", cam="at 2400 540 .62", act="M:walk 2750 +.1; T:walk 2380 +.5; B:walk 2130 +.9; O:walk 1850 +1.3"),
+    L("N", "Nothing moves. Just dust, and tinsel, and the smell of old pine needles.", "calm", cam="at 2400 540 .62", act="M:walk 2750 +.1; T:walk 2380 +.5; B:run 2130 +.9; O:walk 1850 +2.2"),
     L("N", "Theo finds a box under the counter. It's full of Christmas lights. Real ones, the little coloured kind.", "warm", cam="insert lightsbox"),
     L("T", "These were my favourite. When I was small. We had them in the window.", "warm", cam="talk T"),
     L("T", "My mum used to cut paper stars and stick them on the glass. Every year.", "warm", cam="talk T"),
@@ -191,7 +191,7 @@ scene("xcamp", "pinecamp", "The fire", ("21:30", "23:10"), "calm", [
     L("M", "She made them for keeping somebody's hands warm. So. Merry Christmas.", "warm", cam="talk M"),
     L("N", "Theo puts them on, very carefully, like they might break.", "warm", cam="close T"),
     L("T", "Nobody has given me anything in a long time.", "weak", cam="talk T"),
-    L("N", "Mrs. Okafor sniffs loudly and says it's the smoke.", "glad", cam="talk O"),
+    L("N", "Mrs. Okafor sniffs loudly and says it's the smoke.", "glad", cam="talk O", act="M:walk 700 +.3"),
     L("N", "Then, far away across the snow, in the dark, somebody starts humming.", "ominous", cam="at 2500 560 .8", fx="hum"),
     L("N", "Then more voices join in. Dozens of them. Slow and soft and perfectly together.", "ominous", cam="at 2500 560 .8"),
     L("T", "That's the tune. Mitts, that's what they've been humming.", "whisper", cam="talk T"),
@@ -200,7 +200,7 @@ scene("xcamp", "pinecamp", "The fire", ("21:30", "23:10"), "calm", [
     L("T", "Because that's what Haven is practising. Every night, on the field. They've been listening.", "ominous", cam="talk T"),
     L("N", "The singing goes on until the fire burns down to embers. Then it stops, all at once.", "ominous", cam="wide"),
     L("N", "Biscuit sleeps pressed against Theo all night. For the first time ever.", "warm", cam="at 1100 640 1.0"),
-], cast={"M": (560, "sit"), "B": (330, "lie"), "O": (180, "sit"), "T": (1250, "sit", -1), "C": (1560, "sit", -1)}, day=15, winter=.85, xmas=.35, night=1)
+], cast={"M": (560, "sit"), "B": (330, "lie"), "O": (180, "sit"), "T": (1250, "sit", -1), "C": (1600, "sit", -1)}, day=15, winter=.85, xmas=.35, night=1)
 
 # ---------------------------------------------------------------- 8. THE RAILCAR: overtaking the Returned
 scene("xrail", "rail", "The railcar", ("08:40", "12:20"), "tense", [
@@ -225,7 +225,7 @@ scene("xrail", "rail", "The railcar", ("08:40", "12:20"), "tense", [
     L("T", "Not by much.", "tense", cam="talk T"),
     L("N", "Behind them, far away in the white valley, the line of pale figures doesn't stop. It just keeps walking.", "ominous", cam="wide"),
     L("N", "Mitts pumps harder. Up, down. Up, down. Until his arms burn.", "tense", cam="at 860 560 1.0"),
-], cast={"M": (470, "stand"), "T": (1250, "stand", -1), "B": (800, "sit"), "O": (760, "sit"), "C": (1420, "sit")}, day=16, winter=.92, xmas=.35)
+], cast={"M": (420, "stand"), "T": (1100, "stand", -1), "B": (800, "sit"), "O": (760, "sit"), "C": (1440, "sit")}, day=16, winter=.92, xmas=.35)
 
 # ---------------------------------------------------------------- 9. HAVEN: arrival, the lights
 scene("xarrive", "stadium", "Haven", ("16:10", "16:40"), "warm", [
@@ -239,11 +239,11 @@ scene("xarrive", "stadium", "Haven", ("16:10", "16:40"), "warm", [
     L("N", "Behind him come the kids. Then Doctor Pell, in a long coat, with snow on her glasses.", "warm", cam="at 1500 560 .72", act="P:walk 1350 +1.4"),
     L("P", "You took the long way round, Mitts.", "warm", cam="talk P"),
     L("N", "Mrs. Okafor climbs out of the sleigh, walks straight up to Doctor Pell, and gives her a hug that nearly knocks her glasses off.", "glad", cam="at 1200 560 .9", act="O:walk 1060 +.3"),
-    L("P", "Hello to you too, Mrs. Okafor.", "glad", cam="talk P"),
+    L("P", "Hello to you too, Mrs. Okafor.", "glad", cam="talk P", act="O:walk 1000 +1.2"),
     L("M", "Doctor Pell. They're coming. The Returned. Hundreds of them.", "tense", cam="talk M"),
     L("N", "The kids go quiet. Marlow's grin disappears.", "tense", cam="at 1550 600 .9"),
-    L("P", "Then you'd better come inside. All of you. Quickly.", "tense", cam="talk P", act="P:walk 1565 +.6; O:walk 1565 +1.2; K:walk 1565 +.9; M:walk 1565 +1.9; B:walk 1565 +2.3; T:walk 1565 +2.8"),
-    L("N", "The captain walks through the gate last. She stops, and looks back down the hill, at the white empty road.", "ominous", cam="at 1200 580 .85", act="C:walk 1400 +.1; C:face -1 +2.4"),
+    L("P", "Then you'd better come inside. All of you. Quickly.", "tense", cam="talk P", act="P:walk 1565 +.6; K:walk 1565 +1.4; O:walk 1565 +2.2; M:walk 1565 +3.0; B:run 1565 +3.6; T:walk 1565 +4.4"),
+    L("N", "The captain walks through the gate last. She stops, and looks back down the hill, at the white empty road.", "ominous", cam="at 1200 580 .85", act="C:walk 1400 +2.2; C:face -1 +4.6"),
     L("N", "Then the gate closes behind her. Clang.", "tense", cam="at 1300 500 .6", fx="gate", act="C:walk 1565 +.1"),
 ], cast={"M": (300, "stand"), "B": (0, "stand"), "O": (930, "sit"), "T": (-300, "stand"), "C": (-650, "stand"), "K": (1565, "off"), "P": (1565, "off", -1)}, day=16, winter=1, xmas=.8)
 
@@ -345,12 +345,12 @@ scene("xmorn", "field", "Christmas morning", ("07:50", "08:40"), "warm", [
     L("N", "The captain is already there. She's holding something. A knitted hat, frozen stiff. It was sitting in the snow, right in front of the gate.", "warm", cam="talk C"),
     L("C", "It's his. I knitted it for him. Ten years ago. Badly.", "weak", cam="talk C"),
     L("N", "She puts it in her coat. She's smiling. And crying. At the same time.", "warm", cam="talk C"),
-    L("N", "In the stadium, the presents are small. A pencil. A bar of soap. A pair of socks with no holes in them.", "warm", cam="at 1300 480 .55", set2="field", place="O:150; B:400; M:650; T:1000; P:1800; K:2150; C:2550"),
+    L("N", "In the stadium, the presents are small. A pencil. A bar of soap. A pair of socks with no holes in them.", "warm", cam="at 1300 480 .55", set2="field", place="O:100; B:400; M:650; T:1000; P:1800; K:2150; C:2550"),
     L("N", "Mrs. Okafor gives Biscuit a new collar, with a little silver bell on it. Biscuit runs in circles, jingling, for ten minutes.", "glad", cam="at 350 600 .9"),
     L("N", "And Theo gives Mitts a paper star. With one word written on it, in pencil. Brother.", "warm", cam="insert star"),
     L("N", "Mitts doesn't say anything. He can't.", "warm", cam="close M"),
     L("N", "So he hugs Theo instead. Theo is so surprised, he drops the yellow mittens in the snow.", "glad", cam="at 850 560 1.0", act="M:walk 720"),
-    L("O", "It's the smoke. It's very smoky in here.", "glad", cam="talk O"),
+    L("O", "It's the smoke. It's very smoky in here.", "glad", cam="talk O", act="M:walk 660 +.6"),
     L("N", "Then a little girl comes running across the field.", "calm", cam="at 1300 500 .55"),
     L("N", "She's pointing at the snow by the tree.", "tense", cam="at 1600 560 .8"),
     L("N", "There are footprints. Bare footprints. One set. Coming in from the wall. Walking across the whole field. Right up to the Christmas tree.", "ominous", cam="insert treeprints", fx="hit"),

@@ -130,8 +130,8 @@ SETX.xfrost = (o, S, set, t) => { DECK_SCN = S; window.CHAIRX = 180; o.river = {
 CHOREO.xfrost = (q, S, si, t) => { const T = frT(S);
   if (q.id === 'O') q.prop = propCal;
   if (q.id === 'B') { if (win(t, T.sniff.start, T.sniff.end + .3)) { q.ears = -.3; q.sniff = 1; }
-    if (win(t, T.snap.start + .2, T.snap.end + .4)) { const k = (t - T.snap.start - .2), x = 640 + Math.sin(k * 2.6) * 150; q.x = x; q.flip = Math.cos(k * 2.6) > 0 ? 1 : -1; q.pose = 'run'; q.ph = k * 9; q.y = HG - Math.abs(Math.sin(k * 5.2)) * 26; q.crownSlip = clamp((t - crownFall(S) + .5) / .6); }
-    else if (t > T.snap.end + .4) { q.x = 640; } }
+    if (win(t, T.snap.start + .2, T.snap.end + .4)) { const k = (t - T.snap.start - .2), x = 560 + Math.sin(k * 2.6) * 130; q.x = x; q.flip = Math.cos(k * 2.6) > 0 ? 1 : -1; q.pose = 'run'; q.ph = k * 9; q.y = HG - Math.abs(Math.sin(k * 5.2)) * 26; q.crownSlip = clamp((t - crownFall(S) + .5) / .6); }
+    else if (t > T.snap.end + .4) { q.x = 560; } }
   if (q.id === 'M' && win(t, T.laugh.start, T.laugh.end + 1)) q.face = { eye: 'happy', mouth: 'grin', raise: .5 };
   if (q.id === 'T') q.face = Object.assign({ look: [.6, .7] }, q.face || {}); };
 AFTER.xfrost = (c, S, set, t, list) => { const T = frT(S), o = list.find(q => q.id === 'O'), b = list.find(q => q.id === 'B'), m = list.find(q => q.id === 'M'); if (o) okaforBlankets(c, o);
@@ -347,7 +347,7 @@ CHOREO.xcamp = (q, S, si, t) => { const T = cpT(S), G = HG;
   if (q.id === 'O' && win(t, T.tin.start, T.eat.end + 2)) q.prop = propTin;
   if (q.id === 'M') { if (win(t, T.hold.start, T.hold.end + .6)) { q.reachTo = [q.x + 120, G - 460]; q.reachB = [q.x + 160, G - 430]; } if (t > T.pull.start + 1 && t < T.puts) q.prop = propMittens; if (win(t, T.pull.start + 2.6, T.puts + .2) && !q.moving) q.reachTo = [q.x + 200, G - 300]; }
   if (q.id === 'T') { if (win(t, T.pull.start + 2.8, T.puts + .4)) q.reachTo = [q.x - 130, G - 300]; if (t < T.puts && win(t, LN(S, /Theo is holding his hands/).start, LN(S, /Theo is holding his hands/).end + 1)) { q.reachTo = [PC_FIRE + 90, G - 220]; q.reachB = [PC_FIRE + 60, G - 200]; } }
-  if (q.id === 'B' && t > T.sleep.start) { q.x = 1000; q.pose = 'lie'; q.flip = 1; }
+  if (q.id === 'B' && t > T.sleep.start) { q.x = 1110; q.pose = 'lie'; q.flip = 1; }
   if (q.id === 'M' && t > T.sleep.start) q.face = { eye: 'shut', mouth: 'flat' }; if (q.id === 'T' && t > T.sleep.start) q.face = { eye: 'shut', mouth: 'smile' }; };
 BEFORE.xcamp = (c, S, set, t, list) => { const T = cpT(S); if (t > T.hum.start) { const k = clamp((t - T.hum.start) / 6) * (t > LN(S, /stops, all at once/).start + 1.5 ? 0 : 1); for (let i = 0; i < 18; i++) { const R = rng(i + 3), x = 2400 + i * 90 + R() * 40; c.save(); c.globalAlpha = k * .5; paleFig(c, { x, y: HG - 120 - R() * 30, s: 200, t, shade: true, seed: i, flip: -1, face: { eye: 'normal', mouth: 'open' } }); c.restore(); } } };
 AFTER.xcamp = (c, S, set, t, list) => { const o = list.find(q => q.id === 'O'); if (o) okaforBlankets(c, o); for (const q of list) breath(c, q, t, lineAt(S, t)); };
@@ -495,7 +495,7 @@ SETX.xwall = (o, S, set, t) => { const T = wlT(S); o.crowd = 1; o.flood = 1; o.l
   o.sing = (t < T.knock.start) || (lineAt(S, t) && lineAt(S, t).w === 'X'); o.sitK = clamp((t - T.sit.start) / 9); o.tomasSit = t > T.sitT.start + .6 ? 1 : 0; o.fieldGlow = 1; };
 CHOREO.xwall = (q, S, si, t) => { const T = wlT(S), G = HG, L = lineAt(S, t);
   if (q.id === 'K' && win(t, T.pell.start, T.song.start)) q.prop = propFlare;
-  if (q.id === 'T') { if (q.moving && t > T.push.start && t < T.push.end + 2) { for (const id of ['C', 'B', 'M']) { const o = charStateRaw(si, id, t); if (o && Math.abs(o.x - q.x) < 260) { q.y = G - 36; q.s = SZ.T * .95; } } }
+  if (q.id === 'T') { if (q.moving) { let d = 1e9; for (const id of ['C', 'B', 'M', 'K', 'P']) { const o = charStateRaw(si, id, t); if (o && o.pose !== 'off') d = Math.min(d, Math.abs(o.x - q.x)); } const k = clamp((420 - d) / 160); if (k > 0) { q.y = G - 52 * k; q.s = SZ.T * (1 - .07 * k); } }
     if (win(t, T.mitt.start + .5, T.mitt.start + 2)) q.reachTo = [q.x - 20, G - 200]; if (t > T.song.start - .2) q.face = { eye: 'half', mouth: 'open', look: [1, .5] }; }
   if (t > T.all.start - 4 && q.id !== 'B' && q.id !== 'T' && t < T.merry.start) { if (q.id === 'M' && t < T.all.start - 4 + 2) {} q.face = { eye: 'half', mouth: Math.sin(t * 2 + q.x) > -.4 ? 'open' : 'smile' }; }
   if (q.id === 'C' && win(t, T.ines.start, T.copy.end)) q.face = { eye: 'wide', raise: .6, mouth: 'flat', look: [1, .5] }; };
@@ -509,7 +509,7 @@ SETX.xmorn = (o, S, set, t) => { const T = mnT(S); if (set === 'wall') { o.day =
 CHOREO.xmorn = (q, S, si, t) => { const T = mnT(S), G = HG, set = setAt(S, t);
   if (set === 'field' && t < T.runs.start) { if (q.id === 'M') { q.pose = 'lie'; q.face = { eye: t > T.wake.start + 1.5 ? 'half' : 'shut', mouth: 'flat' }; } if (q.id === 'B') { const m = charStateRaw(si, 'M', t); q.x = m.x + 40; q.y = G - 90; q.pose = 'lie'; q.flip = 1; } }
   if (set === 'wall' && q.id === 'C' && t > T.hat.start) q.prop = propHat;
-  if (set === 'field' && t > T.presents.start) { if (q.id === 'B' && win(t, T.collar.start + 2, T.collar.end + 1.5)) { const k = t - T.collar.start - 2, x = 420 + Math.sin(k * 2.6) * 140; q.x = x; q.flip = Math.cos(k * 2.6) > 0 ? 1 : -1; q.pose = 'run'; q.ph = k * 9; }
+  if (set === 'field' && t > T.presents.start) { if (q.id === 'B' && win(t, T.collar.start + 2, T.collar.end + 1.5)) { const k = t - T.collar.start - 2, x = 390 + Math.sin(k * 2.6) * 95; q.x = x; q.flip = Math.cos(k * 2.6) > 0 ? 1 : -1; q.pose = 'run'; q.ph = k * 9; }
     if (q.id === 'T' && win(t, T.star.start - .3, T.star.end + .5)) { q.prop = propStar; q.reachTo = [q.x - 140, G - 300]; }
     if (q.id === 'O' && win(t, T.collar.start, T.collar.start + 2)) q.reachTo = [q.x - 120, G - 160];
     if ((q.id === 'M' || q.id === 'T') && win(t, T.hug.start + .3, T.hug.end + .8)) { const o = charStateRaw(si, q.id === 'M' ? 'T' : 'M', t); q.reachTo = [o.x + (q.id === 'M' ? -60 : 60), G - 330]; q.reachB = [o.x + (q.id === 'M' ? -40 : 40), G - 300]; q.face = { eye: 'happy', mouth: 'smile' }; }
