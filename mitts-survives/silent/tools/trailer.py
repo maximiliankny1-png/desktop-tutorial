@@ -257,7 +257,7 @@ def build(n):
     sil = os.path.join(OUT, f'_promo{n}_v.mp4')
     subprocess.run(['node', os.path.join(HERE, 'trailer_render.js'), pj, sil, os.environ.get('WORKERS', '4')], check=True)
     out = os.path.join(OUT, f'silent_promo{n}.mp4')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sil, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sil, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-maxrate', '6M', '-bufsize', '12M', '-pix_fmt', 'yuv420p', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
                     '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', out], check=True)
     os.remove(sil); print(n, name, kind, round(total, 1), 's ->', out, flush=True)
 
