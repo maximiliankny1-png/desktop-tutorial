@@ -1,25 +1,141 @@
 name: chess67-build
 
-# Windows + Linux + macOS (v1.8.2: universal .dmg, unsigned) on every chess67-v* tag; the website
-# (https://chess-67.pages.dev) job is off until its secrets exist. By hand: Actions > chess67-build > Run workflow
-# (tick "macos" for the .dmg).
+# Release on merge (see chess67-review/cloud/CI_STATUS.md). A push to main whose chess67/package.json version is higher
+# than the newest chess67-vX.Y.Z tag is released: tests > draft release > Windows, Linux, Android (+ macOS when a runner
+# is free) > Supabase > publish (creates the tag) > website. By hand: Actions > chess67-build > Run workflow; "dry_run"
+# builds and signs everything into a throw-away draft and publishes / deploys nothing.
 on:
   push:
-    tags: ["chess67-v*"]
+    branches: [main]
+    paths: ["chess67/**"]
   workflow_dispatch:
     inputs:
+      dry_run:
+        description: "Build and sign everything, publish and deploy nothing"
+        type: boolean
+        default: true
       macos:
-        description: "Also build the macOS .dmg"
+        description: "Dry run: also build macOS"
         type: boolean
         default: false
-      tag:
-        description: "Upload the .dmg to this existing release (e.g. chess67-v1.8.4); empty = no upload"
-        type: string
-        default: ""
+
+concurrency:
+  group: chess67-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  SUPABASE_PROJECT_REF: nklszmlsmtlrlhtniybf
+  # public: SHA-256 of the Android signing certificate. An APK signed with another key can't install over the old app.
+  ANDROID_CERT_SHA256: 8878ca3b8785562289eb2655170ff49980a696d2d60540e47d892c1bd131d50d
+
+defaults:
+  run:
+    shell: bash
+    working-directory: chess67
 
 jobs:
-  build:
-    if: github.event_name != 'workflow_dispatch' || inputs.tag == ''
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      release: ${{ steps.v.outputs.release }}
+      dry: ${{ steps.v.outputs.dry }}
+      version: ${{ steps.v.outputs.version }}
+      tag: ${{ steps.v.outputs.tag }}
+      prev: ${{ steps.v.outputs.prev }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: v
+        env:
+          DRY: ${{ inputs.dry_run }}
+          REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          prev=$(git tag -l 'chess67-v*' | grep -E '^chess67-v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+          dry=false
+          release=false
+          tag="chess67-v$version"
+          if [ "$DRY" = "true" ]; then
+            dry=true
+            release=true
+            tag="chess67-dryrun-$GITHUB_RUN_ID"
+          elif [ "$REF" != "refs/heads/main" ]; then
+            echo "::notice::releases only happen from main"
+          elif [ "$version" = "${prev#chess67-v}" ] || [ "$(printf '%s\n%s\n' "${prev#chess67-v}" "$version" | sort -V | tail -1)" != "$version" ]; then
+            echo "::notice::$version is not newer than $prev, nothing to release"
+          else
+            release=true
+          fi
+          if [ "$release" = "true" ]; then
+            echo "$version" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::version $version is not X.Y.Z"; exit 1; }
+            tauri=$(node -p "require('./src-tauri/tauri.conf.json').version")
+            name=$(sed -nE 's/.*versionName "([^"]+)".*/\1/p' android/app/build.gradle)
+            code=$(sed -nE 's/.*versionCode ([0-9]+).*/\1/p' android/app/build.gradle)
+            old=$(git show "$prev:chess67/android/app/build.gradle" | sed -nE 's/.*versionCode ([0-9]+).*/\1/p')
+            [ "$tauri" = "$version" ] || { echo "::error::tauri.conf.json says $tauri, package.json $version"; exit 1; }
+            [ "$name" = "$version" ] || { echo "::error::Android versionName is $name, package.json $version"; exit 1; }
+            if [ "$dry" = "false" ] && [ "$code" -le "$old" ]; then echo "::error::Android versionCode $code must be above $old"; exit 1; fi
+          fi
+          printf '%s=%s\n' release "$release" dry "$dry" version "$version" tag "$tag" prev "$prev" >> "$GITHUB_OUTPUT"
+
+  test:
+    needs: plan
+    if: needs.plan.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  draft:
+    needs: [plan, test]
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.plan.outputs.tag }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          set -euo pipefail
+          # a draft left over from a failed attempt is replaced; a published release is never touched
+          if [ "$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2>/dev/null)" = "true" ]; then
+            gh release delete "$TAG" --yes -R "$GITHUB_REPOSITORY"
+          fi
+          cat > "$RUNNER_TEMP/body.md" <<'EOF'
+          Chess 67 for Windows (.exe), macOS (.dmg), Linux (.AppImage / .deb) and Android (.apk).
+          Website (any browser, iPhone too, installable and works offline): https://chess-67.pages.dev
+          Unsigned apps: Windows "More info > Run anyway", macOS: the first time right-click the app > Open,
+          Android "Install unknown apps".
+
+          EOF
+          notes="../chess67-review/v${VERSION//./}/RELEASE_NOTES.md"
+          if [ -f "$notes" ]; then
+            if grep -qiE "^#+ .*what.s new" "$notes"; then
+              cat "$notes" >> "$RUNNER_TEMP/body.md"
+            else
+              echo "## What's new" >> "$RUNNER_TEMP/body.md"
+              tr -d '\r' < "$notes" | grep -vE '^(#|min[-_]version:|\s*$)' | sed -E 's/^\s*([-*]\s+)?/- /' >> "$RUNNER_TEMP/body.md" || true
+              tr -d '\r' < "$notes" | grep -iE '^min[-_]version:' >> "$RUNNER_TEMP/body.md" || true
+            fi
+          else
+            echo "::warning::no $notes"
+          fi
+          gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "Chess 67 $TAG" --notes-file "$RUNNER_TEMP/body.md" -R "$GITHUB_REPOSITORY"
+
+  desktop:
+    needs: [plan, draft]
     permissions:
       contents: write
     strategy:
@@ -28,14 +144,9 @@ jobs:
         include:
           - platform: windows-latest
             bundles: nsis
-            args: ""
           - platform: ubuntu-22.04
             bundles: appimage,deb
-            args: ""
     runs-on: ${{ matrix.platform }}
-    defaults:
-      run:
-        working-directory: chess67
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -48,35 +159,30 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libdbus-1-dev pkg-config
       - run: npm ci
-      - run: npx tauri build ${{ matrix.args }} --bundles ${{ matrix.bundles }}
+      - run: npx tauri build --bundles ${{ matrix.bundles }}
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-      # v1.8.2: straight onto the release (Actions artifacts kept hitting the storage quota)
-      - uses: softprops/action-gh-release@v3
-        if: startsWith(github.ref, 'refs/tags/chess67-v')
-        with:
-          name: Chess 67 ${{ github.ref_name }}
-          body: |
-            Chess 67 for Windows (.exe), macOS (.dmg), Linux (.AppImage / .deb) and Android (.apk).
-            Website (any browser, iPhone too, installable and works offline): https://chess-67.pages.dev
-            Unsigned apps: Windows "More info > Run anyway", macOS: the first time right-click the app > Open,
-            Android "Install unknown apps".
-          files: |
-            chess67/src-tauri/target/**/release/bundle/nsis/Chess 67_*.exe
-            chess67/src-tauri/target/**/release/bundle/appimage/Chess 67_*.AppImage
-            chess67/src-tauri/target/**/release/bundle/nsis/Chess 67_*.exe.sig
-            chess67/src-tauri/target/**/release/bundle/appimage/Chess 67_*.AppImage.sig
-            chess67/src-tauri/target/**/release/bundle/deb/Chess 67_*.deb
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.plan.outputs.tag }}
+        run: |
+          set -euo pipefail
+          mkdir out
+          # dots instead of spaces: the names GitHub would give them anyway
+          find src-tauri/target -type f -name 'Chess*' \( -path '*/release/bundle/nsis/*.exe' -o -path '*/release/bundle/nsis/*.exe.sig' \
+            -o -path '*/release/bundle/appimage/*.AppImage' -o -path '*/release/bundle/appimage/*.AppImage.sig' \
+            -o -path '*/release/bundle/deb/*.deb' \) | while read -r f; do n=$(basename "$f"); cp "$f" "out/${n// /.}"; done
+          ls -l out
+          gh release upload "$TAG" out/* --clobber -R "$GITHUB_REPOSITORY"
 
+  # not waited for by "publish": a Mac runner can take hours to get one; its files are added when it's done
   macos:
+    needs: [plan, draft]
+    if: needs.plan.outputs.dry != 'true' || inputs.macos
     permissions:
       contents: write
-    if: startsWith(github.ref, 'refs/tags/chess67-v') || (github.event_name == 'workflow_dispatch' && inputs.macos)
-    runs-on: macos-15
-    defaults:
-      run:
-        working-directory: chess67
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -90,30 +196,153 @@ jobs:
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-      - uses: softprops/action-gh-release@v3
-        if: startsWith(github.ref, 'refs/tags/chess67-v') || inputs.tag != ''
-        with:
-          tag_name: ${{ inputs.tag || github.ref_name }}
-          name: Chess 67 ${{ inputs.tag || github.ref_name }}
-          body: |
-            Chess 67 for Windows (.exe), macOS (.dmg), Linux (.AppImage / .deb) and Android (.apk).
-            Website (any browser, iPhone too, installable and works offline): https://chess-67.pages.dev
-            Unsigned apps: Windows "More info > Run anyway", macOS: the first time right-click the app > Open,
-            Android "Install unknown apps".
-          files: |
-            chess67/src-tauri/target/**/release/bundle/dmg/Chess 67_*.dmg
-            chess67/src-tauri/target/**/release/bundle/macos/*.app.tar.gz
-            chess67/src-tauri/target/**/release/bundle/macos/*.app.tar.gz.sig
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.plan.outputs.tag }}
+        run: |
+          set -euo pipefail
+          mkdir out
+          find src-tauri/target -type f -name 'Chess*' \( -path '*/release/bundle/dmg/*.dmg' -o -path '*/release/bundle/macos/*.app.tar.gz' \
+            -o -path '*/release/bundle/macos/*.app.tar.gz.sig' \) | while read -r f; do n=$(basename "$f"); cp "$f" "out/${n// /.}"; done
+          ls -l out
+          gh release upload "$TAG" out/* --clobber -R "$GITHUB_REPOSITORY"
 
-  # Website on Cloudflare Pages. Needs repo secrets CLOUDFLARE_API_TOKEN (Pages: Edit) and CLOUDFLARE_ACCOUNT_ID.
-  # OFF until those secrets exist (see chess67-review/CHECKLIST.md "Waiting for the user"); then use:
-  #   if: startsWith(github.ref, 'refs/tags/chess67-v')
-  website:
-    if: false
+  android:
+    needs: [plan, draft]
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: chess67
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm run build && npx cap sync android
+      - name: Signing key
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          mkdir -p signing
+          echo "$KEYSTORE" | base64 -d > signing/chess67-release.jks
+          printf 'storeFile=../../signing/chess67-release.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+            "$STORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > signing/keystore.properties
+      - run: bash gradlew assembleRelease --no-daemon
+        working-directory: chess67/android
+      - name: Check the certificate
+        run: |
+          set -euo pipefail
+          apksigner=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner
+          cp android/app/build/outputs/apk/release/app-release.apk Chess67.apk
+          got=$("$apksigner" verify --print-certs Chess67.apk 2>/dev/null | sed -nE 's/.*certificate SHA-256 digest: ([0-9a-f]+).*/\1/p' | head -1)
+          echo "certificate: $got"
+          [ "$got" = "$ANDROID_CERT_SHA256" ] || { echo "::error::APK signed with the wrong key"; exit 1; }
+      - name: Remove the signing key
+        if: always()
+        run: rm -rf signing
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.plan.outputs.tag }}
+        run: gh release upload "$TAG" Chess67.apk --clobber -R "$GITHUB_REPOSITORY"
+
+  # database + edge functions, before anything offers the new version. Migrations must keep the older apps working.
+  supabase:
+    needs: [plan, desktop, android]
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Database and functions
+        env:
+          DRY: ${{ needs.plan.outputs.dry }}
+          PREV: ${{ needs.plan.outputs.prev }}
+        run: |
+          set -euo pipefail
+          changed() { ! git diff --quiet "$PREV" HEAD -- "$@"; }
+          if [ "$DRY" = "true" ]; then
+            npx supabase link --project-ref "$SUPABASE_PROJECT_REF"
+            npx supabase db push --linked --dry-run
+            npx supabase functions list --project-ref "$SUPABASE_PROJECT_REF"
+            exit 0
+          fi
+          if changed supabase/migrations; then
+            npx supabase link --project-ref "$SUPABASE_PROJECT_REF"
+            npx supabase db push --linked --yes
+          else
+            echo "no new migrations since $PREV"
+          fi
+          if changed supabase/functions supabase/config.jsonc; then
+            npx supabase functions deploy --project-ref "$SUPABASE_PROJECT_REF" --use-api
+          else
+            echo "functions unchanged since $PREV"
+          fi
+
+  publish:
+    needs: [plan, desktop, android, supabase]
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.plan.outputs.tag }}
+          DRY: ${{ needs.plan.outputs.dry }}
+        working-directory: .
+        run: |
+          set -euo pipefail
+          names=$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
+          echo "$names"
+          for want in '_x64-setup\.exe$' '_x64-setup\.exe\.sig$' '\.AppImage$' '\.AppImage\.sig$' '\.deb$' '^Chess67\.apk$'; do
+            echo "$names" | grep -qE "$want" || { echo "::error::missing from the release: $want"; exit 1; }
+          done
+          if [ "$DRY" = "true" ]; then echo "dry run: not published"; exit 0; fi
+          gh release edit "$TAG" --draft=false --latest -R "$GITHUB_REPOSITORY"
+
+  website:
+    needs: [plan, publish]
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      # macOS may still be building; every other file must be there
+      - run: node scripts/downloads-json.mjs dist --allow-missing=mac
+      - if: needs.plan.outputs.dry != 'true'
+        run: npx wrangler pages deploy dist --project-name chess-67 --branch main --commit-dirty=true
+      - if: needs.plan.outputs.dry == 'true'
+        run: npx wrangler pages deployment list --project-name chess-67
+
+  website-mac:
+    needs: [plan, website, macos]
+    if: needs.plan.outputs.dry != 'true'
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      GITHUB_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -121,6 +350,16 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm run deploy
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  cleanup-dry-run:
+    needs: [plan, desktop, android, macos, supabase, publish, website]
+    if: always() && needs.plan.outputs.dry == 'true'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.plan.outputs.tag }}
+        working-directory: .
+        run: gh release delete "$TAG" --yes -R "$GITHUB_REPOSITORY" || true
