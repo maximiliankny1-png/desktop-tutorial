@@ -1,13 +1,12 @@
-import { useEffect, useState } from "react";
-import { Chess } from "../lib/chess.ts";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { progressStore, weekSummary, ACHIEVEMENTS, checkAchievements, todayDone, weekRow, activityStreak, today } from "../lib/progress.ts";
-import { courseSkipped, courseStore, coursesCached, loadCourses, nextLesson, LEVEL_LABEL, type Course, type Level } from "../lib/courses.ts";
+import { courseSkipped, courseStore, coursesCached, loadCourses, nextLesson, type Course, type Level } from "../lib/courses.ts";
 import { dailyPuzzle, loadPuzzles, themeKeys, type Puzzle } from "../lib/puzzles.ts";
 import { isWeb } from "../lib/platform.ts";
-import { ArtClock, ArtTrophy, CountUp } from "../components/art/index.tsx";
+import { ArtClock, CountUp } from "../components/art/index.tsx";
 import { resultPill } from "../components/common.tsx";
 import { navigate } from "../lib/nav.ts";
-import { boardColors, gamesStore, load, playStore, puzzleStore, save, settingsStore, SOURCE_TAG } from "../lib/store.ts";
+import { gamesStore, load, playStore, puzzleStore, save, settingsStore, SOURCE_TAG, type SavedGame } from "../lib/store.ts";
 import { ChessComCard, InsightsCard } from "../components/ProfileCards.tsx";
 import { CAT_ICON } from "./Achievements.tsx";
 import { SkillButtons } from "../components/SkillPick.tsx";
@@ -18,39 +17,41 @@ import { setSkill, skillAsked } from "../lib/skill.ts";
 import { trainerStore } from "../components/OpeningTrainer.tsx";
 import { SevFace } from "../components/Faces.tsx";
 import { Marked } from "../components/Mark.tsx";
+import { HomeStage, lineFrames, puzzleFrames, walkFrames, type Scene } from "../components/HomeStage.tsx";
+import { motionOff } from "../lib/cursor.ts";
 import { useIsMobile } from "../lib/mobile.ts";
 import { currentLanguage, t } from "../lib/i18n.ts";
 
 const LEVEL_PIECE: Record<Level, string> = { Beginner: "wP", Intermediate: "wN", Skilled: "wR", Master: "wK" };
+/** shown on Home's board until there is a game to replay */
+const ITALIAN = "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Nc3 Nxe4 8. O-O";
 const piece = (p: string) => `/pieces/cburnett/${p}.svg`;
 
-/** Your accuracy in reviewed games where we know which side you played. */
-function AccuracyTrend() {
-  const { games } = gamesStore.use();
-  const pts = games
+/** Your accuracy in reviewed games where we know which side you played, oldest first. */
+function accuracyPoints(games: SavedGame[]): number[] {
+  return games
     .filter((g) => g.accuracy && g.userColor)
     .slice(0, 30)
     .reverse()
     .map((g) => g.accuracy![g.userColor!]);
-  if (pts.length < 2) return <div className="faint small">{t("Review a few of your games to see your accuracy trend here.")}</div>;
-  const avg = pts.reduce((a, b) => a + b, 0) / pts.length;
-  const w = 280;
-  const h = 70;
-  const x = (i: number) => (i / (pts.length - 1)) * w;
-  const y = (v: number) => h - (v / 100) * h;
-  const d = pts.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+}
+
+/** a line that draws itself once; its last point is marked */
+function Spark(props: { pts: number[] }) {
+  const { pts } = props;
+  const min = Math.min(...pts);
+  const span = Math.max(1, Math.max(...pts) - min);
+  const xy = pts.map((v, i) => [(i / Math.max(1, pts.length - 1)) * 196 + 2, 44 - ((v - min) / span) * 38] as const);
+  const line = xy.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
+  const [ex, ey] = xy[xy.length - 1];
   return (
-    <div className="col" style={{ gap: 4 }}>
-      <div className="row" style={{ justifyContent: "space-between" }}>
-        <span className="k label">{t("Accuracy trend")}</span>
-        <span className="small muted">{t("avg {avg}%", { avg: avg.toFixed(1) })}</span>
-      </div>
-      <svg viewBox={`0 0 ${w} ${h}`} style={{ width: "100%", height: 70 }} preserveAspectRatio="none">
-        <line x1={0} x2={w} y1={y(avg)} y2={y(avg)} style={{ stroke: "var(--line)" }} strokeDasharray="4 3" vectorEffect="non-scaling-stroke" />
-        <path d={d + ` L${w},${h} L0,${h} Z`} style={{ fill: "var(--s2)" }} />
-        <path d={d} fill="none" style={{ stroke: "var(--ink)" }} strokeWidth={2} vectorEffect="non-scaling-stroke" />
+    <span className="spark" aria-hidden>
+      <svg viewBox="0 0 200 50" preserveAspectRatio="none">
+        <path className="area" d={`${line} L198 50 L2 50 Z`} />
+        <path className="line" d={line} pathLength={1} vectorEffect="non-scaling-stroke" />
       </svg>
-    </div>
+      <i style={{ left: `${ex / 2}%`, top: `${ey * 2}%` }} />
+    </span>
   );
 }
 
@@ -84,46 +85,37 @@ function Step(props: { n: number; done: boolean; id: string }) {
   );
 }
 
-/** a small static picture of a position (Home's daily puzzle), in the user's board colours and piece set */
-function MiniBoard(props: { fen: string; flip?: boolean }) {
-  const s = settingsStore.use();
-  const { light, dark } = boardColors(s);
-  const rows = props.fen.split(" ")[0].split("/");
-  const cells: { sq: string; dark: boolean; p?: string }[] = [];
-  rows.forEach((row, r) => {
-    let f = 0;
-    for (const ch of row) {
-      if (/\d/.test(ch)) {
-        for (let k = 0; k < Number(ch); k++, f++) cells.push({ sq: `${r}${f}`, dark: (r + f) % 2 === 1 });
-      } else {
-        cells.push({ sq: `${r}${f}`, dark: (r + f) % 2 === 1, p: (ch === ch.toUpperCase() ? "w" : "b") + ch.toUpperCase() });
-        f++;
+/** Monday to Sunday as one rank of the board: a pawn walks to today, and becomes a queen on Sunday */
+function WeekRank(props: { row: { on: boolean[]; today: number; dates: Date[] }; label: string }) {
+  const { row } = props;
+  const pawn = useRef<HTMLSpanElement>(null);
+  const [queen, setQueen] = useState(row.today === 6 && motionOff());
+  useEffect(() => {
+    const el = pawn.current;
+    if (!el || motionOff() || !el.animate) return;
+    const hops = row.today;
+    if (hops) {
+      const frames: Keyframe[] = [];
+      for (let i = 0; i <= hops; i++) {
+        frames.push({ transform: `translate(${i * 100}%, 0)`, offset: i / hops, easing: "ease-out" });
+        if (i < hops) frames.push({ transform: `translate(${(i + 0.5) * 100}%, -34%)`, offset: (i + 0.5) / hops, easing: "ease-in" });
       }
+      const a = el.animate(frames, { duration: hops * 210, delay: 350, fill: "backwards" });
+      a.onfinish = () => setQueen(row.today === 6);
+      return () => a.cancel();
     }
-  });
-  const list = props.flip ? [...cells].reverse() : cells;
+  }, [row.today]);
   return (
-    <div className="mini-board" aria-hidden>
-      {list.map((c) => (
-        <span key={c.sq} style={{ background: c.dark ? dark : light }}>
-          {c.p && <img src={`/pieces/${s.pieceSet}/${c.p}.svg`} alt="" draggable={false} />}
+    <div className="week-rank" role="img" aria-label={props.label}>
+      {row.dates.map((d, i) => (
+        <span key={i} className={`${row.on[i] ? "on" : ""}${i === row.today ? " now" : ""}`}>
+          {d.toLocaleDateString(currentLanguage(), { weekday: "narrow" })}
         </span>
       ))}
+      <span ref={pawn} className={`week-pawn${row.on[row.today] ? " solid" : ""}`} style={{ transform: `translate(${row.today * 100}%, 0)` }} aria-hidden>
+        <img src={piece(`${row.on[row.today] ? "b" : "w"}${queen ? "Q" : "P"}`)} alt="" draggable={false} />
+      </span>
     </div>
-  );
-}
-
-/** Home's spot art for the next lesson: the course level's piece in a yellow circle, aiming at a king and a rook */
-function LessonArt(props: { level: Level }) {
-  return (
-    <svg className="lesson-art" viewBox="0 0 220 220" aria-hidden>
-      <circle cx="110" cy="118" r="92" fill="var(--hi)" />
-      <image href={piece(LEVEL_PIECE[props.level])} x="62" y="104" width="96" height="96" />
-      <image href="/pieces/cburnett/bK.svg" x="20" y="18" width="62" height="62" />
-      <image href="/pieces/cburnett/bR.svg" x="140" y="18" width="62" height="62" />
-      <path d="M98 112 C88 90 70 84 58 80" fill="none" stroke="var(--ink)" strokeWidth="3.5" strokeDasharray="7 6" strokeLinecap="round" />
-      <path d="M124 112 C134 90 152 84 166 80" fill="none" stroke="var(--ink)" strokeWidth="3.5" strokeDasharray="7 6" strokeLinecap="round" />
-    </svg>
   );
 }
 
@@ -143,17 +135,7 @@ function sevLine(short: boolean, playedBefore: boolean): string {
   return lines[day % lines.length];
 }
 
-/** the cards fade up only on the first open of the day */
-function firstOpenToday(): boolean {
-  const d = load<string>("homeEnterDay", "");
-  if (d === today()) return false;
-  save("homeEnterDay", today());
-  return true;
-}
-let enterChecked: boolean | null = null;
-
 export default function Home() {
-  const [enter] = useState(() => (enterChecked ??= firstOpenToday()));
   const { games } = gamesStore.use();
   const ps = puzzleStore.use();
   const play = playStore.use();
@@ -217,54 +199,7 @@ export default function Home() {
     return { g, text };
   })();
 
-  // ---------------------------------------------------------------- 1. next lesson
-  const lessonCard = next ? (
-    (() => {
-      const k = next.course.lessons.indexOf(next.lesson);
-      const go = () => navigate("courses", { lesson: next.lesson.id });
-      return (
-        <div className="t3 lesson3" role="button" tabIndex={0} onClick={go} onKeyDown={(e) => e.key === "Enter" && go()}>
-          <div className="hd">
-            <Step n={1} done={done.lesson} id="lesson" />
-            <b className="tnum">
-              {mobile
-                ? t("Lesson {k} of {length}", { k: k + 1, length: next.course.lessons.length })
-                : t("Lesson {k} of {length} · {course}", { k: k + 1, length: next.course.lessons.length, course: next.course.title })}
-            </b>
-          </div>
-          <h2>{next.lesson.title}</h2>
-          <p>{next.lesson.keyIdea || next.lesson.summary[0]}</p>
-          <LessonArt level={next.course.level} />
-          <div className="foot">
-            <button className="btn primary" onClick={(e) => (e.stopPropagation(), go())}>
-              {mobile ? t("Continue") : t("Continue lesson")}
-            </button>
-            <span className="pills" aria-hidden>
-              {next.course.lessons.slice(0, 8).map((l) => (
-                <i key={l.id} className={cs.progress[l.id]?.passed ? "f" : l.id === next.lesson.id ? "c" : ""} />
-              ))}
-            </span>
-          </div>
-        </div>
-      );
-    })()
-  ) : courses ? (
-    <div className="t3 lesson3" role="button" tabIndex={0} onClick={() => navigate("courses")}>
-      <div className="hd">
-        <Step n={1} done id="lesson-all" />
-        <b>{t("Courses")}</b>
-      </div>
-      <h2>{t("Every lesson passed")}</h2>
-      <p>{t("All {allLessons} lessons done. Replay any course to refresh it.", { allLessons })}</p>
-      <span className="lesson-art">
-        <ArtTrophy size={150} />
-      </span>
-    </div>
-  ) : (
-    <div className="t3 lesson3 skeleton" />
-  );
-
-  // ---------------------------------------------------------------- 2. daily puzzle
+  // ---------------------------------------------------------------- today's three, as rows
   const mate = puzzle ? themeKeys(puzzle).map((k) => k && k.match(/^mateIn(\d)$/)).find(Boolean) : null;
   const puzzleTitle = mate ? t("Mate in {n}", { n: Number(mate[1]) }) : t("Find the best move");
   const todayHist = ps.history.filter((h) => new Date(h.date).toDateString() === new Date().toDateString());
@@ -273,395 +208,355 @@ export default function Home() {
     return i > 0 ? ps.history[i - 1].ratingAfter : 1200;
   })();
   const puzzleDelta = todayHist.length ? todayHist[todayHist.length - 1].ratingAfter - before : 0;
-  const puzzleFen = (() => {
-    if (!puzzle) return null;
-    try {
-      const c = new Chess(puzzle.fen);
-      const m = puzzle.moves[0];
-      c.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] });
-      return c.fen();
-    } catch {
-      return puzzle.fen;
-    }
-  })();
-  const puzzleCard = (
-    <div className="t3 puz3" role="button" tabIndex={0} onClick={() => navigate("puzzles", { tab: "daily" })} onKeyDown={(e) => e.key === "Enter" && navigate("puzzles", { tab: "daily" })}>
-      <div className="puz3-text">
-        <div className="hd">
-          <Step n={2} done={done.puzzle} id="puzzle" />
-          <b>{mobile ? t("Puzzle") : t("Daily puzzle")}</b>
-        </div>
-        <h3>{done.puzzle ? t("{title}, solved", { title: puzzleTitle }) : puzzleTitle}</h3>
-        <div className="k tnum">
-          {mobile ? ps.rating : t("Puzzle rating {n}", { n: ps.rating })}
-          {puzzleDelta !== 0 && (
-            <span className={puzzleDelta > 0 ? "up" : "down"}>
-              {" "}
-              {puzzleDelta > 0 ? "+" : ""}
-              {puzzleDelta}
-            </span>
-          )}
-        </div>
-      </div>
-      {!mobile && puzzleFen && <MiniBoard fen={puzzleFen} flip={puzzleFen.split(" ")[1] === "b"} />}
-    </div>
-  );
+  const line = sevLine(false, botGames.length > 0);
+  const toMove = puzzle ? (puzzle.fen.split(" ")[1] === "w" ? t("Black to move") : t("White to move")) : "";
+  const pic = (p: string) => <img src={piece(p)} alt="" draggable={false} />;
+  const k = next ? next.course.lessons.indexOf(next.lesson) : 0;
+  const steps: { id: "lesson" | "puzzle" | "game"; done: boolean; over: string; title: string; say: string; pic: ReactNode; act: string; go: () => void }[] = [
+    next || !courses
+      ? {
+          id: "lesson",
+          done: done.lesson,
+          over: next ? t("Lesson {k} of {length} · {course}", { k: k + 1, length: next.course.lessons.length, course: next.course.title }) : t("Next lesson"),
+          title: next?.lesson.title ?? "",
+          say: next ? next.lesson.keyIdea || next.lesson.summary[0] : "",
+          pic: pic(LEVEL_PIECE[next?.course.level ?? "Beginner"]),
+          act: t("Continue"),
+          go: () => (next ? navigate("courses", { lesson: next.lesson.id }) : navigate("courses")),
+        }
+      : { id: "lesson", done: true, over: t("Courses"), title: t("Every lesson passed"), say: t("All {allLessons} lessons done. Replay any course to refresh it.", { allLessons }), pic: pic("wK"), act: t("Open Courses"), go: () => navigate("courses") },
+    {
+      id: "puzzle",
+      done: done.puzzle,
+      over: t("Daily puzzle"),
+      title: done.puzzle ? t("{title}, solved", { title: puzzleTitle }) : puzzleTitle,
+      say: toMove,
+      pic: pic(puzzle?.fen.split(" ")[1] === "w" ? "bK" : "wK"),
+      act: t("Solve it"),
+      go: () => navigate("puzzles", { tab: "daily" }),
+    },
+    {
+      id: "game",
+      done: done.game,
+      over: t("Sev at {elo}", { elo: play.elo }),
+      title: t("Play Sev"),
+      say: line,
+      pic: <SevFace mood="calm" />,
+      act: t("Play"),
+      go: () => navigate("play"),
+    },
+  ];
+  const firstOpen = steps.findIndex((x) => !x.done);
 
-  // ---------------------------------------------------------------- 3. play Sev
-  const line = sevLine(mobile, botGames.length > 0);
-  const sevCard = (
-    <div className="t3 sev3" role="button" tabIndex={0} onClick={() => navigate("play")} onKeyDown={(e) => e.key === "Enter" && navigate("play")}>
-      <div className="hd">
-        <Step n={3} done={done.game} id="game" />
-        <b className="tnum">{mobile ? t("Play Sev") : t("Play Sev · {elo}", { elo: play.elo })}</b>
-      </div>
-      {mobile ? (
-        <>
-          <div className="sev3-row">
-            <span className="sev3-face">
-              <SevFace mood="calm" />
-            </span>
-            <h3>{line}</h3>
-          </div>
-          <div className="k tnum">{t("Sev at {elo}", { elo: play.elo })}</div>
-        </>
-      ) : (
-        <div className="sev3-row">
-          <span className="sev3-face">
-            <SevFace mood="calm" />
-          </span>
-          <div className="bubble sev3-bubble">
-            <span key={line} className="bubble-text">
-              {line}
-            </span>
-          </div>
-        </div>
-      )}
-    </div>
-  );
+  // the board beside them: it follows the row under the cursor, else goes round the three by itself
+  const lastSev = botGames[0];
+  const scenes = useMemo<Scene[]>(() => {
+    const p = next?.lesson.practice as { line?: string; side?: string } | undefined;
+    const own = p?.line ? lineFrames(p.line) : [];
+    const replay = lastSev ? lineFrames(lastSev.pgn) : [];
+    return [
+      own.length > 1
+        ? { id: `l-${next!.lesson.id}`, frames: own, pace: 950, flip: p?.side === "b" }
+        : { id: `l-${next?.course.level ?? "Master"}`, frames: walkFrames(next?.course.level ?? "Master"), pace: 900, loop: true },
+      puzzle
+        ? { id: `p-${puzzle.id}`, frames: puzzleFrames(puzzle.fen, puzzle.moves[0]), pace: 900, flip: puzzle.fen.split(" ")[1] === "w" }
+        : { id: "p-none", frames: walkFrames("Intermediate"), pace: 900, loop: true },
+      { id: `g-${lastSev?.id ?? "line"}`, frames: replay.length > 1 ? replay : lineFrames(ITALIAN), pace: 750, flip: replay.length > 1 && lastSev?.userColor === "b", loop: true },
+    ];
+  }, [next?.lesson.id, puzzle?.id, lastSev?.id]);
+  const [turn, setTurn] = useState<number | null>(null);
+  const [over, setOver] = useState<number | null>(null);
+  const shown = over ?? turn ?? Math.max(0, firstOpen);
+  const onEnd = () => over === null && setTurn((shown + 1) % 3);
 
-  // ---------------------------------------------------------------- the week: 7 squares in the board's colours
-  const bc = boardColors(settingsStore.get());
-  const [dropToday] = useState(() => row.on[row.today] && load<string>("homeCoin", "") !== today());
-  useEffect(() => {
-    if (dropToday) save("homeCoin", today());
-  }, [dropToday]);
-  const weekStrip = (
-    <div className="week3">
-      <div className="rank" role="img" aria-label={t("{count, plural, one {# day in a row} other {# days in a row}}", { count: streak })}>
-        {row.dates.map((d, i) => (
-          <div key={i} className={row.on[i] ? "on" : ""} style={{ background: i % 2 ? bc.dark : bc.light }}>
-            {row.on[i] && <i className={`coin${i === row.today && dropToday ? " drop" : ""}`} />}
-            <span className={i % 2 ? "on-dark" : "on-light"}>{d.toLocaleDateString(currentLanguage(), { weekday: "narrow" })}</span>
+  const todayPanel = (
+    <section className="today">
+      <div className="today-list">
+        {steps.map((x, i) => (
+          <div
+            key={x.id}
+            className={`today-row${i === shown ? " shown" : ""}${x.done ? " is-done" : ""}`}
+            role="button"
+            tabIndex={0}
+            onClick={x.go}
+            onKeyDown={(e) => e.key === "Enter" && x.go()}
+            onPointerEnter={(e) => e.pointerType === "mouse" && setOver(i)}
+            onPointerLeave={(e) => e.pointerType === "mouse" && (setOver(null), setTurn(i))}
+            onFocus={() => setTurn(i)}
+          >
+            <Step n={i + 1} done={x.done} id={x.id} />
+            <span className="today-pic" data-look={x.id === "game" ? "" : undefined} aria-hidden>
+              {x.pic}
+            </span>
+            <span className="today-t">
+              <span className="over tnum">{x.over}</span>
+              <b>{x.title}</b>
+              {x.say && <span className="say">{x.say}</span>}
+              {x.id === "lesson" && next && (
+                <span className="pips" aria-hidden>
+                  {next.course.lessons.map((l) => (
+                    <i key={l.id} className={cs.progress[l.id]?.passed ? "f" : l.id === next.lesson.id ? "c" : ""} />
+                  ))}
+                </span>
+              )}
+            </span>
+            <button className={`btn${i === firstOpen ? " primary" : ""}`} tabIndex={-1} onClick={(e) => (e.stopPropagation(), x.go())}>
+              {x.act}
+            </button>
           </div>
         ))}
       </div>
-      {!mobile && (
-        <div className="txt">
-          <b className="tnum">{t("{count, plural, one {# day in a row} other {# days in a row}}", { count: streak })}</b>
-          <p>{done.lesson && done.puzzle && done.game ? t("All three done today. See you tomorrow.") : t("Finish today's three to keep it going.")}</p>
-        </div>
-      )}
-    </div>
-  );
-
-  // ---------------------------------------------------------------- your courses (desktop)
-  const myCourses = (() => {
-    if (!courses) return [];
-    const stat = (c: Course) => {
-      const passed = c.lessons.filter((l) => cs.progress[l.id]?.passed).length;
-      return { c, passed, total: c.lessons.length };
-    };
-    const all = courses.map(stat);
-    const started = all.filter((x) => x.passed > 0 && x.passed < x.total);
-    const doneC = all.filter((x) => x.passed === x.total && x.total > 0);
-    const fresh = all.filter((x) => x.passed === 0 && !courseSkipped(x.c.id, play.skill));
-    const cur = next ? all.find((x) => x.c.id === next.course.id) : undefined;
-    const pick = [...(doneC.length ? [doneC[doneC.length - 1]] : []), ...(cur ? [cur] : []), ...started, ...fresh];
-    return [...new Map(pick.map((x) => [x.c.id, x])).values()].slice(0, 3);
-  })();
-  const coursesRow = !mobile && myCourses.length > 0 && (
-    <div className="courses3">
-      {myCourses.map(({ c, passed, total }) => (
-        <button key={c.id} className="cr" onClick={() => navigate("courses")}>
-          <img src={piece(LEVEL_PIECE[c.level])} alt="" className="nav-piece" draggable={false} />
-          <span className="cr-t">
-            <b>{c.title}</b>
-            <span className="tnum">
-              {t(LEVEL_LABEL[c.level])} · {passed === total ? t("done") : passed === 0 ? t("new") : t("{k} of {n}", { k: passed, n: total })}
-            </span>
-            <span className="pb">
-              <i style={{ width: `${(passed / Math.max(1, total)) * 100}%` }} />
-            </span>
-          </span>
-        </button>
-      ))}
-    </div>
-  );
-
-  // ---------------------------------------------------------------- right column
-  const hist = play.ratingHistory ?? [];
-  const pts = [play.skill ?? 1000, ...hist.map((h) => h.r)].slice(-12);
-  const spark = (() => {
-    const min = Math.min(...pts) - 10;
-    const max = Math.max(...pts) + 10;
-    const xy = pts.map((v, i) => [(i / Math.max(1, pts.length - 1)) * 292 + 4, 32 - ((v - min) / (max - min)) * 26] as const);
-    return { d: xy.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" "), end: xy[xy.length - 1] };
-  })();
-  const ratingCard = (
-    <div className="card3">
-      <h4>
-        {t("Your rating")}
-        <button className="link" onClick={() => navigate("play")}>
-          {t("vs Sev")}
-        </button>
-      </h4>
-      <div className="rate">
-        <b className="tnum">
-          <CountUp id="home-rating" value={play.rating ?? 1000} format={(n) => n.toLocaleString(currentLanguage())} />
-        </b>
-        {week.eloDelta !== 0 && (
-          <span className={week.eloDelta > 0 ? "up" : "down"}>{t("{delta} this week", { delta: `${week.eloDelta > 0 ? "+" : ""}${week.eloDelta}` })}</span>
-        )}
-      </div>
-      {pts.length > 1 ? (
-        <div className="spark">
-          <svg viewBox="0 0 300 36" preserveAspectRatio="none" aria-hidden>
-            <path d={spark.d} fill="none" stroke="var(--ink)" strokeWidth="2.5" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-          </svg>
-          <span className="spark-dot" style={{ left: `${(spark.end[0] / 300) * 100}%`, top: `${(spark.end[1] / 36) * 100}%` }} aria-hidden />
-        </div>
-      ) : (
-        <div className="faint small">{t("Play Sev to get your rating moving.")}</div>
-      )}
-    </div>
-  );
-  const earnedCard = (
-    <div className="card3">
-      <h4>
-        {t("Recently earned")}
-        <button className="link tnum" onClick={() => navigate("achievements")}>
-          {t("All {n}", { n: ACHIEVEMENTS.length })}
-        </button>
-      </h4>
-      {recentAch.length ? (
-        <div className="ach3">
-          {recentAch.map((a) => {
-            const I = CAT_ICON[a.cat];
-            return (
-              <span key={a.id} className="medal" title={a.title}>
-                <I />
-              </span>
-            );
-          })}
-          <span className="ach3-t">
-            <b>{recentAch[0].title}</b>
-            <span>{recentAch[0].desc}</span>
-          </span>
-        </div>
-      ) : (
-        <div className="faint small">{t("Solve a puzzle or pass a lesson to unlock your first achievement.")}</div>
-      )}
-    </div>
-  );
-  const chessCom = settingsStore.get().chessComUser;
-  const upNext = (
-    <div className={mobile ? "plist" : "card3 list3"}>
-      {!mobile && (
-        <h4>
-          {t("Up next")}
-          <button className="link" onClick={() => navigate("library")}>
-            {t("See all")}
-          </button>
-        </h4>
-      )}
-      <button className="lrow" onClick={() => navigate("learn")}>
-        <span>{due.length ? t("Openings due · lines to repeat today") : t("Openings · all caught up")}</span>
-        <em className="tnum">{due.length}</em>
-      </button>
-      <button className="lrow" onClick={() => (lastGame ? navigate("analysis", { gameId: lastGame.g.id }) : navigate("play"))}>
-        <span>{lastGame ? t("Last game · {text}", { text: lastGame.text }) : t("No games yet")}</span>
-        <em>{lastGame ? (mobile ? t("Review ›") : t("Review")) : t("Play")}</em>
-      </button>
-      <button className="lrow" onClick={() => navigate("import")}>
-        <span>{chessCom ? <>{/* i18n-ignore */ "chess.com · @"}{chessCom}</> : t("chess.com · link your account")}</span>
-        <em>{chessCom ? t("Import") : t("Link")}</em>
-      </button>
-    </div>
-  );
-
-  // ---------------------------------------------------------------- everything else Home had, below
-  const maxDay = Math.max(10, ...week.perDay);
-  const below = (
-    <section className="home-below">
-      <div className="home-cards">
-        <div className="card col" style={{ gap: 12 }}>
-          <div className="row">
-            <h2 className="grow">{t("This week")}</h2>
-            <span className="pill">
-              <CountUp id="week-xp" value={week.xp} /> XP
-            </span>
-          </div>
-          <div className="week-bars">
-            {week.perDay.map((v, i) => {
-              const d = new Date(Date.now() - (6 - i) * 86400000);
-              return (
-                <div key={i} className="wb">
-                  <div className="bar-track">
-                    <div className="bar-fill" style={{ height: `${Math.max(v ? 8 : 0, (v / maxDay) * 100)}%` }} />
-                  </div>
-                  <span className="faint small">{d.toLocaleDateString(currentLanguage(), { weekday: "narrow" })}</span>
-                </div>
-              );
-            })}
-          </div>
-          <div className="week-stats">
-            <div>
-              <b>{week.days}</b>
-              <span>{t("active days")}</span>
-            </div>
-            <div>
-              <b>{week.puzzlesSolved}</b>
-              <span>{t("puzzles solved")}</span>
-            </div>
-            <div>
-              <b>{week.lessons}</b>
-              <span>{t("lessons passed")}</span>
-            </div>
-            <div>
-              <b>{week.games}</b>
-              <span>{t("games played")}</span>
-            </div>
-          </div>
-          {week.xp === 0 && <div className="faint small">{t("Nothing yet this week. A daily puzzle is a great 2-minute start.")}</div>}
-        </div>
-        <div className="card col" style={{ gap: 14 }} data-testid="home-stats">
-          <h2>{t("Your stats")}</h2>
-          {!open && <PlusLock line={t("Stats and progress charts are part of Plus.")} />}
-          {open && (<>
-          <div className="row" style={{ gap: 24 }}>
-            <div className="stat">
-              <span className="v">{ps.rating}</span>
-              <span className="k">{t("Puzzle rating")}</span>
-            </div>
-            <div className="stat">
-              <span className="v">
-                {wins}/{botGames.length}
-              </span>
-              <span className="k">{t("Wins vs Sev")}</span>
-            </div>
-          </div>
-          <div className="row" style={{ gap: 24 }}>
-            <div className="stat">
-              <span className="v">{ps.bestRush}</span>
-              <span className="k">{t("Best rush")}</span>
-            </div>
-            <div className="stat">
-              <span className="v">{prog.daily.best}</span>
-              <span className="k">{t("Best daily streak")}</span>
-            </div>
-          </div>
-          <AccuracyTrend />
-          </>)}
-        </div>
-        <ChessComCard />
-      </div>
-      <div className="home-cards">
-        <InsightsCard />
-        <div className="card col home-recent">
-          <div className="row" style={{ marginBottom: 8 }}>
-            <h2 className="grow">{t("Recent games")}</h2>
-            <button className="btn ghost" onClick={() => navigate("library")}>
-              {t("See all")}
-            </button>
-          </div>
-          {games.length === 0 ? (
-            <div className="empty">
-              <div className="art">
-                <ArtClock size={56} />
-              </div>
-              <div className="title">{t("No games yet")}</div>
-              <div>{t("Play Sev or import your chess.com games. Every game gets a free Stockfish review.")}</div>
-              <div className="row">
-                <button className="btn primary" onClick={() => navigate("play")}>
-                  {t("Play Sev")}
-                </button>
-                <button className="btn" onClick={() => navigate("import")}>
-                  {t("Import games")}
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div className="list">
-              {games.slice(0, 6).map((g) => (
-                <div key={g.id} className="list-item" onClick={() => navigate("analysis", { gameId: g.id })}>
-                  <span className="src-tag">{SOURCE_TAG[g.source]}</span>
-                  <div className="grow col" style={{ gap: 1, minWidth: 0 }}>
-                    <span style={{ fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                      {g.white} vs {g.black}
-                    </span>
-                    <span className="faint small">
-                      {new Date(g.date).toLocaleDateString()}
-                      {g.opening ? ` · ${g.opening}` : ""}
-                    </span>
-                  </div>
-                  {g.accuracy && g.userColor && <span className="pill">{g.accuracy[g.userColor].toFixed(0)}%</span>}
-                  {resultPill(g.result, g.userColor)}
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+      <div className="stage" data-scene={steps[shown].id}>
+        <HomeStage scene={scenes[shown]} onEnd={onEnd} />
+        <p className="stage-say" key={shown}>
+          {steps[shown].say}
+        </p>
       </div>
     </section>
   );
 
+  // ---------------------------------------------------------------- the figures
+  const hist = play.ratingHistory ?? [];
+  const ratingPts = [play.skill ?? 1000, ...hist.map((h) => h.r)].slice(-14);
+  const accPts = accuracyPoints(games);
+  const accAvg = accPts.reduce((a, b) => a + b, 0) / Math.max(1, accPts.length);
+  const maxDay = Math.max(10, ...week.perDay);
+  const num = (n: number) => n.toLocaleString(currentLanguage());
+  const facts: [number | string, string][] = [
+    [week.days, t("active days")],
+    [week.puzzlesSolved, t("puzzles solved")],
+    [week.lessons, t("lessons passed")],
+    [week.games, t("games played")],
+    ...(open
+      ? ([
+          [`${wins}/${botGames.length}`, t("Wins vs Sev")],
+          [ps.bestRush, t("Best rush")],
+          [prog.daily.best, t("Best daily streak")],
+        ] as [number | string, string][])
+      : []),
+  ];
+  const figures = (
+    <section className="figures" data-testid="home-stats">
+      <div className="fig-row">
+        <button className="fig" onClick={() => navigate("play")}>
+          <span className="k">{t("Your rating")}</span>
+          <span className="v tnum">
+            <CountUp id="home-rating" value={play.rating ?? 1000} format={num} />
+            {week.eloDelta !== 0 && <em className={week.eloDelta > 0 ? "up" : "down"}>{`${week.eloDelta > 0 ? "+" : ""}${week.eloDelta}`}</em>}
+          </span>
+          {ratingPts.length > 1 ? <Spark pts={ratingPts} /> : <span className="none">{t("Play Sev to get your rating moving.")}</span>}
+        </button>
+        {!open && (
+          <div className="fig wide">
+            <PlusLock line={t("Stats and progress charts are part of Plus.")} />
+          </div>
+        )}
+        {open && (
+          <>
+            <button className="fig" onClick={() => navigate("puzzles")}>
+              <span className="k">{t("Puzzle rating")}</span>
+              <span className="v tnum">
+                {num(ps.rating)}
+                {puzzleDelta !== 0 && <em className={puzzleDelta > 0 ? "up" : "down"}>{`${puzzleDelta > 0 ? "+" : ""}${puzzleDelta}`}</em>}
+              </span>
+              <span className="tries" aria-hidden>
+                {Array.from({ length: 24 }, (_, i) => ps.history[ps.history.length - 24 + i]).map((h, i) => (
+                  <i key={i} className={h ? (h.solved ? "yes" : "no") : ""} />
+                ))}
+              </span>
+            </button>
+            <button className="fig" onClick={() => navigate("library")}>
+              <span className="k">{t("Accuracy trend")}</span>
+              {accPts.length > 1 ? (
+                <>
+                  <span className="v tnum">{accAvg.toFixed(1)}%</span>
+                  <Spark pts={accPts} />
+                </>
+              ) : (
+                <span className="none">{t("Review a few of your games to see your accuracy trend here.")}</span>
+              )}
+            </button>
+          </>
+        )}
+        <button className="fig" onClick={() => navigate("achievements")}>
+          <span className="k">{t("This week")}</span>
+          <span className="v tnum">
+            <CountUp id="week-xp" value={week.xp} format={num} />
+            <small>XP</small>
+          </span>
+          <span className="bars" aria-hidden>
+            {week.perDay.map((v, i) => (
+              <span key={i} className={i === 6 ? "now" : ""}>
+                <i style={{ height: `${Math.max(v ? 10 : 4, (v / maxDay) * 100)}%`, animationDelay: `${i * 45}ms` }} />
+                {new Date(Date.now() - (6 - i) * 86400000).toLocaleDateString(currentLanguage(), { weekday: "narrow" })}
+              </span>
+            ))}
+          </span>
+        </button>
+      </div>
+      <dl className="facts">
+        {facts.map(([v, l]) => (
+          <div key={l}>
+            <dd className="tnum">{v}</dd>
+            <dt>{l}</dt>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+
+  // ---------------------------------------------------------------- courses, games, what's waiting
+  const myCourses = (() => {
+    if (!courses) return [];
+    const all = courses.map((c) => ({ c, passed: c.lessons.filter((l) => cs.progress[l.id]?.passed).length, total: c.lessons.length }));
+    const started = all.filter((x) => x.passed > 0 && x.passed < x.total);
+    const doneC = all.filter((x) => x.passed === x.total && x.total > 0);
+    const fresh = all.filter((x) => x.passed === 0 && !courseSkipped(x.c.id, play.skill));
+    const cur = next ? all.find((x) => x.c.id === next.course.id) : undefined;
+    const pick = [...(cur ? [cur] : []), ...started, ...fresh, ...doneC.reverse()];
+    return [...new Map(pick.map((x) => [x.c.id, x])).values()].slice(0, 5);
+  })();
+  const head = (title: string, link?: string, go?: () => void) => (
+    <header>
+      <h2>{title}</h2>
+      {link && (
+        <button className="link tnum" onClick={go}>
+          {link}
+        </button>
+      )}
+    </header>
+  );
+  const coursesCol = (
+    <section className="sheet-col">
+      {head(t("Courses"), t("See all"), () => navigate("courses"))}
+      {myCourses.map(({ c, passed, total }) => (
+        <button key={c.id} className="line-row" onClick={() => navigate("courses")}>
+          <img src={piece(LEVEL_PIECE[c.level])} alt="" className="nav-piece" draggable={false} />
+          <span className="line-t">
+            <b>{c.title}</b>
+            <span className="pb">
+              <i style={{ width: `${(passed / Math.max(1, total)) * 100}%` }} />
+            </span>
+          </span>
+          <span className="line-end tnum">{passed === total ? t("done") : passed === 0 ? t("new") : t("{k} of {n}", { k: passed, n: total })}</span>
+        </button>
+      ))}
+    </section>
+  );
+  const gamesCol = (
+    <section className="sheet-col">
+      {head(t("Recent games"), games.length ? t("See all") : undefined, () => navigate("library"))}
+      {games.length === 0 ? (
+        <div className="empty">
+          <div className="art">
+            <ArtClock size={56} />
+          </div>
+          <div className="title">{t("No games yet")}</div>
+          <div>{t("Play Sev or import your chess.com games. Every game gets a free Stockfish review.")}</div>
+          <div className="row">
+            <button className="btn" onClick={() => navigate("play")}>
+              {t("Play Sev")}
+            </button>
+            <button className="btn" onClick={() => navigate("import")}>
+              {t("Import games")}
+            </button>
+          </div>
+        </div>
+      ) : (
+        games.slice(0, 5).map((g) => (
+          <button key={g.id} className="line-row" onClick={() => navigate("analysis", { gameId: g.id })}>
+            {resultPill(g.result, g.userColor)}
+            <span className="line-t">
+              <b>
+                {g.white} vs {g.black}
+              </b>
+              <span className="sub">{g.opening || SOURCE_TAG[g.source]}</span>
+            </span>
+            {g.accuracy && g.userColor && <span className="line-end tnum">{g.accuracy[g.userColor].toFixed(0)}%</span>}
+          </button>
+        ))
+      )}
+    </section>
+  );
+  const chessCom = settingsStore.get().chessComUser;
+  const nextCol = (
+    <section className="sheet-col">
+      {head(t("Up next"))}
+      <button className="line-row" onClick={() => navigate("learn")}>
+        <span className="line-t">{due.length ? t("Openings due · lines to repeat today") : t("Openings · all caught up")}</span>
+        <em className="line-end tnum">{due.length}</em>
+      </button>
+      <button className="line-row" onClick={() => (lastGame ? navigate("analysis", { gameId: lastGame.g.id }) : navigate("play"))}>
+        <span className="line-t">{lastGame ? t("Last game · {text}", { text: lastGame.text }) : t("No games yet")}</span>
+        <em className="line-end">{lastGame ? t("Review") : t("Play")}</em>
+      </button>
+      <button className="line-row" onClick={() => navigate("import")}>
+        <span className="line-t">{chessCom ? <>{/* i18n-ignore */ "chess.com · @"}{chessCom}</> : t("chess.com · link your account")}</span>
+        <em className="line-end">{chessCom ? t("Import") : t("Link")}</em>
+      </button>
+      <div className="earned">
+        {head(t("Recently earned"), t("All {n}", { n: ACHIEVEMENTS.length }), () => navigate("achievements"))}
+        {recentAch.length ? (
+          <div className="earned-row">
+            {recentAch.map((a) => {
+              const I = CAT_ICON[a.cat];
+              return (
+                <span key={a.id} className="medal" title={a.title}>
+                  <I />
+                </span>
+              );
+            })}
+            <span className="line-t">
+              <b>{recentAch[0].title}</b>
+              <span className="sub">{recentAch[0].desc}</span>
+            </span>
+          </div>
+        ) : (
+          <p className="none">{t("Solve a puzzle or pass a lesson to unlock your first achievement.")}</p>
+        )}
+      </div>
+    </section>
+  );
+
+  const allDone = done.lesson && done.puzzle && done.game;
   return (
-    <div className={`page home3${enter ? " enter" : ""}`}>
-      <div className="home3-grid">
-        <div className="home3-main">
+    <div className="page home3">
+      <header className="home-top">
+        <div>
           <h1 className="hello">
             <Marked text={greet} />
           </h1>
-          <div className="sub">{t("A lesson, a puzzle and a game. About 25 minutes.")}</div>
-          {!skillAsked(play) && (
-            <div className="card col skill-card" data-testid="skill-card">
-              <div className="row">
-                <h2 className="grow">{t("How well do you play chess?")}</h2>
-                <button className="btn ghost small" onClick={() => playStore.set({ skillDismissed: true })} aria-label={t("Not now")}>
-                  {t("Not now")}
-                </button>
-              </div>
-              <p className="muted small">{t("Sev starts at your level. You can change it later in Settings.")}</p>
-              <SkillButtons onPick={setSkill} />
-            </div>
-          )}
-          <div className="three">
-            {lessonCard}
-            {mobile ? (
-              <div className="prow">
-                {puzzleCard}
-                {sevCard}
-              </div>
-            ) : (
-              <>
-                {puzzleCard}
-                {sevCard}
-              </>
-            )}
-          </div>
-          {weekStrip}
-          {coursesRow}
-          {mobile && upNext}
+          <p>{allDone ? t("All three done today. See you tomorrow.") : t("A lesson, a puzzle and a game. About 25 minutes.")}</p>
         </div>
-        <aside className="home3-side">
-          {ratingCard}
-          {earnedCard}
-          {!mobile && upNext}
-          {!mobile && <AdSlot kind="side" />}
-        </aside>
+        <div className="week">
+          <WeekRank row={row} label={t("{count, plural, one {# day in a row} other {# days in a row}}", { count: streak })} />
+          <span className="tnum">{t("{count, plural, one {# day in a row} other {# days in a row}}", { count: streak })}</span>
+        </div>
+      </header>
+      {!skillAsked(play) && (
+        <div className="card col skill-card" data-testid="skill-card">
+          <div className="row">
+            <h2 className="grow">{t("How well do you play chess?")}</h2>
+            <button className="btn ghost small" onClick={() => playStore.set({ skillDismissed: true })} aria-label={t("Not now")}>
+              {t("Not now")}
+            </button>
+          </div>
+          <p className="muted small">{t("Sev starts at your level. You can change it later in Settings.")}</p>
+          <SkillButtons onPick={setSkill} />
+        </div>
+      )}
+      {todayPanel}
+      {figures}
+      <div className="home-cols">
+        {coursesCol}
+        {gamesCol}
+        {nextCol}
       </div>
-      {below}
+      <div className="home-cols two">
+        <ChessComCard />
+        <InsightsCard />
+        {!mobile && <AdSlot kind="side" />}
+      </div>
       {mobile && <AdSlot kind="banner" />}
     </div>
   );

@@ -5,6 +5,7 @@ import App from "./App.tsx";
 import "./styles.css";
 import "./design-v16.css";
 import "./online.css";
+import "./design-v111.css";
 import { APPEARANCE_BG, PIECE_SETS, playStore, settingsStore } from "./lib/store.ts";
 import { initWindowMode } from "./lib/windowMode.ts";
 import { isAndroidApp, isIOS, isStandalone, isWeb, registerServiceWorker } from "./lib/platform.ts";
@@ -12,6 +13,7 @@ import { audioState, unlockAudio } from "./lib/sound.ts";
 import { musicState } from "./lib/music.ts";
 import { focusState } from "./lib/focus.ts";
 import { navigate } from "./lib/nav.ts";
+import { initCursor } from "./lib/cursor.ts";
 import { accountState, handleAuthLink, initAccount, readAuthLink } from "./lib/account.ts";
 import { readInvite, setPendingInvite } from "./lib/social.ts";
 import { hasStoredSession, ONLINE } from "./lib/supa.ts";
@@ -110,6 +112,8 @@ applyMotion();
 settingsStore.subscribe(applyMotion);
 // v1.8.1 desktop app: window mode + interface size, F11 / Esc
 initWindowMode();
+// v1.11: buttons lean toward the cursor (mouse only)
+initCursor();
 darkQuery?.addEventListener("change", applyTheme);
 
 // Disable the browser context menu (right-click is used for drawing arrows), except in text fields.

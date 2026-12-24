@@ -10,6 +10,11 @@ export type EllisMood = "pleased" | "neutral" | "concerned" | "facepalm";
 
 import { FACE_ART } from "./faceArt";
 
+// v1.11: Sev's calm eyes are grouped so they can follow the cursor and blink on Home (design-v111.css, [data-look])
+FACE_ART.sev_calm = FACE_ART.sev_calm
+  .replace(/<circle cx="(?:82|83\.8|118|119\.8)" cy="(?:88|90)"[^>]*>/g, (m) => `<g class="pupil">${m}</g>`)
+  .replace(/<ellipse cx="(?:82|118)" cy="90"[^>]*>(?:<g class="pupil">.*?<\/g>){2}/g, (m) => `<g class="eye">${m}</g>`);
+
 const SEV_MOODS: SevMood[] = ["calm", "thinking", "smug", "worried"];
 const ELLIS_MOODS: EllisMood[] = ["pleased", "neutral", "concerned", "facepalm"];
 

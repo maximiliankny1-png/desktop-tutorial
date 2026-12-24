@@ -19,6 +19,19 @@ export function useIsMobile(): boolean {
   );
 }
 
+/** v1.11: windows too narrow for the full sidebar get a rail of pieces, and the section's pages move above the page */
+const RAIL = "(max-width: 1179px)";
+export function useIsRail(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      const m = window.matchMedia(RAIL);
+      m.addEventListener("change", cb);
+      return () => m.removeEventListener("change", cb);
+    },
+    () => window.matchMedia(RAIL).matches,
+  );
+}
+
 /**
  * Phones: bring the whole board back into view (e.g. after tapping Play or Next puzzle at the bottom of the page).
  * Otherwise the page stays scrolled down with the top ranks pushed up under the status bar, where iPhone Safari's

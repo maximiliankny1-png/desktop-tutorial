@@ -975,8 +975,8 @@ export default function Puzzles({ mode: initialMode }: { mode?: string }) {
                     width: 14,
                     height: 14,
                     borderRadius: 3,
-                    background: h.solved ? "var(--accent)" : "var(--red)",
-                    opacity: 0.85,
+                    background: h.solved ? "var(--felt-text)" : "none",
+                    boxShadow: h.solved ? "none" : "inset 0 0 0 1.5px var(--bad)",
                   }}
                 />
               ))}

@@ -149,7 +149,7 @@ export const APPEARANCES: { id: Appearance; name: string }[] = [
   { id: "auto", name: tx("Match device") },
 ];
 /** page ground per mode (theme-color meta, Android bars) */
-export const APPEARANCE_BG = { light: "#ffffff", dark: "#141418" } as const;
+export const APPEARANCE_BG = { light: "#f2f4f3", dark: "#111413" } as const;
 
 export interface Settings {
   boardTheme: string;

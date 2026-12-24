@@ -1,6 +1,6 @@
 import { useSyncExternalStore, type ReactNode } from "react";
 
-/** v1.6: a page can put one chip in the desktop top bar (Game Review: "The Opera Game · move 16 of 17") */
+/** v1.6: a page can say what is open; since v1.11 that line sits under the section in the sidebar (Game Review: "The Opera Game · move 16 of 17") */
 let chip: ReactNode = null;
 const subs = new Set<() => void>();
 export function setTopChip(c: ReactNode) {
