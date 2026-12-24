@@ -102,12 +102,16 @@ interface Piece {
   p: string;
   at: string;
   gone?: boolean;
+  /** the side it was seen from when it was placed */
+  flip: boolean;
 }
 let ids = 0;
 /** keep every piece that can stay the same piece, so it glides instead of blinking */
-function settle(prev: Piece[], pos: Record<string, string>): Piece[] {
+function settle(prev: Piece[], pos: Record<string, string>, flip: boolean): Piece[] {
   const left = new Map(Object.entries(pos));
   const alive = prev.filter((x) => !x.gone);
+  // the board turns round between two scenes: change the pieces over, or all of them would cross in the middle
+  if (alive.some((x) => x.flip !== flip)) return [...alive.map((x) => ({ ...x, gone: true })), ...settle([], pos, flip)];
   const next = new Map<number, Piece>();
   for (const x of alive)
     if (left.get(x.at) === x.p) {
@@ -117,10 +121,10 @@ function settle(prev: Piece[], pos: Record<string, string>): Piece[] {
   const dist = (a: string, b: string) => Math.hypot(a.charCodeAt(0) - b.charCodeAt(0), Number(a[1]) - Number(b[1]));
   for (const [at, p] of [...left]) {
     const from = alive.filter((x) => !next.has(x.id) && (x.p === p || (x.p[1] === "P" && x.p[0] === p[0] && p[1] === "Q" && /[18]$/.test(at) && dist(x.at, at) < 1.5))).sort((a, b) => dist(a.at, at) - dist(b.at, at))[0];
-    if (from) next.set(from.id, { id: from.id, p, at });
+    if (from) next.set(from.id, { id: from.id, p, at, flip });
     else {
       const id = ++ids;
-      next.set(id, { id, p, at });
+      next.set(id, { id, p, at, flip });
     }
   }
   // stable order, or React would move the nodes and drop the glide; taken pieces fade out where they stood
@@ -140,7 +144,7 @@ export function HomeStage(props: { scene: Scene | null; onEnd?: () => void }) {
   const frame = scene?.frames[i];
 
   useEffect(() => {
-    if (frame) setPieces((p) => settle(p, frame.pos));
+    if (frame) setPieces((p) => settle(p, frame.pos, !!scene?.flip));
   }, [frame]);
 
   // the clock: one timeout per frame, only while the board can be seen
@@ -171,17 +175,17 @@ export function HomeStage(props: { scene: Scene | null; onEnd?: () => void }) {
     return () => clearTimeout(id);
   }, [scene, i, seen, still]);
 
-  const at = (q: string) => {
+  const at = (q: string, flip = !!scene?.flip) => {
     const f = q.charCodeAt(0) - 97;
     const r = 8 - Number(q[1]);
-    return scene?.flip ? { x: 7 - f, y: 7 - r } : { x: f, y: r };
+    return flip ? { x: 7 - f, y: 7 - r } : { x: f, y: r };
   };
   const squares = useMemo(
     () => ({ background: `conic-gradient(${dark} 25%, ${light} 0 50%, ${dark} 0 75%, ${light} 0) 0 0 / 25% 25%` }),
     [light, dark],
   );
-  const place = (q: string) => {
-    const { x, y } = at(q);
+  const place = (q: string, flip?: boolean) => {
+    const { x, y } = at(q, flip);
     return { transform: `translate(${x * 100}%, ${y * 100}%)` };
   };
   return (
@@ -190,7 +194,7 @@ export function HomeStage(props: { scene: Scene | null; onEnd?: () => void }) {
         {frame?.lit?.map((q, k) => <i key={`${i}-${q}-${k}`} className="lit" style={place(q)} />)}
         {frame?.dots?.map((q) => <i key={`${i}-${q}`} className="dot" style={place(q)} />)}
         {pieces.map((p) => (
-          <span key={p.id} className={`pc${p.gone ? " gone" : ""}`} style={place(p.at)}>
+          <span key={p.id} className={`pc${p.gone ? " gone" : ""}`} style={place(p.at, p.flip)}>
             <img src={`/pieces/${s.pieceSet}/${p.p}.svg`} alt="" draggable={false} />
           </span>
         ))}

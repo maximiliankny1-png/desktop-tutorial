@@ -1,5 +1,5 @@
 /* =================================================================================
-   Chess 67 v1.6 "Today's three": one design, light + dark. White/ink + one highlighter yellow, Figtree.
+   Chess 67 v1.6 "Today's three": one design, light + dark. Colours, type and the shell are overridden by design-v111.css (loaded last).
    Approved mockups: chess67-review/design-v16/ (dhome, dhome_dark, drev, phones, ui.html).
    THE DESIGN ONLY STYLES EVERYTHING AROUND THE BOARD. The board itself (colours from Settings > Board, pieces,
    coordinates, highlights, legal-move dots, classification icons, engine/user arrows #ffaa00, red squares
@@ -74,7 +74,7 @@
   --signal: var(--bad);
   --shadow-sm: none;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px rgba(0, 0, 0, 0.14);
-  --font-text: Figtree, "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-text: "Sofia Sans", "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --art-accent: var(--hi);
@@ -1069,7 +1069,7 @@ html[dir="rtl"] .main > * {
 
 /* ================================================================== v1.6 "Today's three" */
 
-/* ---------- type: Figtree, sentence case, no italics, tabular numbers */
+/* ---------- type: sentence case, no italics, tabular numbers */
 html,
 body,
 #root,
@@ -2948,7 +2948,7 @@ input:-webkit-autofill {
   align-items: center;
   gap: 1px;
   color: var(--ink-2);
-  font: 600 11px/1 Figtree, "Source Sans 3", system-ui, sans-serif;
+  font: 600 11px/1 "Sofia Sans", "Source Sans 3", system-ui, sans-serif;
   cursor: pointer;
   border-radius: 10px;
   transition: transform 120ms var(--ease-out), opacity 120ms var(--ease-out);

@@ -7,7 +7,7 @@
 
 /* ------------------------------------------------------------------ tokens */
 :root {
-  --bg: #f1f3f2;
+  --bg: #f2f4f3;
   --s1: #ffffff;
   --s2: #e5e9e7;
   --line: #d9dedb;
@@ -29,7 +29,7 @@
   --side-w: 232px;
 }
 :root[data-theme="dark"] {
-  --bg: #101312;
+  --bg: #111413;
   --s1: #181c1b;
   --s2: #242a28;
   --line: #2b3230;
@@ -447,22 +447,24 @@ h2 {
 }
 
 /* ------------------------------------------------------------------ the page beside it */
-.app > .main {
-  min-width: 0;
-  padding-bottom: 28px;
-}
-.page {
-  max-width: 1280px;
-  padding: 32px 40px 24px;
-}
-.board-page {
-  padding: 22px 40px 20px;
-}
-.app:has(.board-page) > .main {
-  padding-bottom: 0;
-}
-.main.has-tabs .board-page {
-  height: calc(100% - 56px);
+@media (min-width: 761px) and (orientation: landscape) {
+  .app > .main {
+    min-width: 0;
+    padding-bottom: 28px;
+  }
+  .page {
+    max-width: 1280px;
+    padding: 32px 40px 24px;
+  }
+  .board-page {
+    padding: 22px 40px 20px;
+  }
+  .app:has(.board-page) > .main {
+    padding-bottom: 0;
+  }
+  .main.has-tabs .board-page {
+    height: calc(100% - 56px);
+  }
 }
 
 /* ------------------------------------------------------------------ the other pages */
@@ -540,9 +542,6 @@ input[type="checkbox"] {
     align-items: center;
     gap: 14px !important;
   }
-  .side-panel {
-    width: 372px;
-  }
   .board-page {
     padding-inline: 32px;
     gap: 28px;
@@ -585,6 +584,7 @@ input[type="checkbox"] {
   color: var(--muted);
 }
 .week-rank {
+  direction: ltr; /* a rank of the board: Monday is always on the left, in Arabic too */
   position: relative;
   display: grid;
   grid-template-columns: repeat(7, 42px);
@@ -642,6 +642,7 @@ input[type="checkbox"] {
 .today-list {
   overflow: hidden;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-auto-rows: 1fr;
 }
 .today-row {
@@ -671,6 +672,9 @@ input[type="checkbox"] {
   transform: translateX(18px) rotate(45deg);
   transition: transform 240ms var(--ease-out);
 }
+[dir="rtl"] .today-row:not(.shown)::after {
+  transform: translateX(-18px) rotate(45deg);
+}
 .today-row.shown::after {
   transform: rotate(45deg);
 }
@@ -688,7 +692,9 @@ input[type="checkbox"] {
 }
 .today-t {
   flex: 1;
+  min-width: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 3px;
 }
 .today-t .over {
@@ -736,7 +742,7 @@ input[type="checkbox"] {
   margin-top: 6px;
 }
 .pips i {
-  width: 22px;
+  flex: 0 1 22px;
   height: 4px;
   border-radius: 2px;
   background: var(--s2);
@@ -1162,7 +1168,6 @@ button.fig {
     animation-delay: 180ms;
   }
   :root:not(.reduce-motion) .spark .line {
-    stroke-dasharray: 1;
     animation: draw 1100ms 380ms cubic-bezier(0.5, 0, 0.2, 1) backwards;
   }
   :root:not(.reduce-motion) .spark i {
@@ -1177,7 +1182,10 @@ button.fig {
 }
 @keyframes draw {
   from {
-    stroke-dashoffset: 1;
+    clip-path: inset(-4px 100% -4px 0);
+  }
+  to {
+    clip-path: inset(-4px -4px -4px 0);
   }
 }
 
@@ -1204,14 +1212,12 @@ button.fig {
   .tabbar button.on img {
     filter: var(--piece-filter);
   }
-  .page {
-    padding-inline: 16px;
-  }
   .sec-tabs-wrap .sec-tabs {
     padding: 0;
   }
   .home3 {
     gap: 18px;
+    padding-top: 26px;
   }
   .home-top {
     display: grid;
@@ -1316,4 +1322,23 @@ button.fig {
 .reduce-motion .bars i,
 .reduce-motion .stage-say {
   animation: none;
+}
+/* a card around a board: its edge is a ring, so the board still reaches the card's sides to the pixel */
+.card.has-board {
+  border: 0;
+  box-shadow: 0 0 0 1px var(--line);
+}
+@media (max-width: 380px) {
+  .skill-grid .btn,
+  .skill-pick button {
+    height: auto;
+    min-height: 56px;
+    padding: 8px 6px;
+    font-size: 15px;
+    line-height: 1.2;
+  }
+}
+.side-panel > .moves,
+.side-panel > .chat {
+  background: var(--s1);
 }

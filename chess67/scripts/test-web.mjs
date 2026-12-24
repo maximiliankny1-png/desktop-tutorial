@@ -17,7 +17,8 @@
 // v1.6 "Today's three": one design in light + dark (Settings > Appearance), chess-piece navigation (desktop: a floating
 // dock, shrunk on board pages; phone: a six-piece tab bar reaching the bottom edge), section tabs, every page in light and
 // dark with the overlap check, contrast >= 4.5:1 for text, muted text and buttons in both modes, the marker heading
-// (one per screen, ink text on yellow), and Review's move bar visible under the board without scrolling.
+// (one per screen), and Review's move bar visible under the board without scrolling.
+// v1.11: the desktop dock became a sidebar (design-v111.css); headings lost the yellow marker.
 // Screenshots: scripts/../web-test-shots/ (or TEST_SHOTS=dir).
 import { preview } from "vite";
 import { chromium, webkit, devices } from "playwright-core";
@@ -571,13 +572,16 @@ async function contrast(page) {
       "ink/highlight": ratio(v("--hi-ink"), v("--hi")),
       "accent-ink/accent": ratio(v("--accent-ink"), v("--accent")),
     };
-    // the marker: dark text on the yellow in light mode; in dark mode (v1.7.2) white text with the yellow under the words
+    // v1.11: headings are plain ink on the page ground (no yellow marker)
     const mark = document.querySelector(".mark");
-    if (mark) out["marker text"] = ratio(getComputedStyle(mark).color, document.documentElement.dataset.theme === "dark" ? v("--bg") : v("--hi"));
+    if (mark) out["heading"] = ratio(getComputedStyle(mark).color, v("--bg"));
     const tab = document.querySelector(".dock button.on, .tabbar button.on");
     if (tab) {
       const cs = getComputedStyle(tab);
-      out["active nav piece"] = ratio(cs.color, cs.backgroundColor);
+      // v1.11: the active item sits on the sliding marker (a card), the button itself has no ground
+      out["active nav piece"] = ratio(cs.color, v("--s1"));
+      out["felt button"] = ratio(v("--felt-ink"), v("--felt"));
+      out["felt text"] = ratio(v("--felt-text"), v("--bg"));
     }
     const btn = document.querySelector(".btn.primary");
     if (btn) {
@@ -691,7 +695,7 @@ async function runDevice(dev) {
     page.on("pageerror", (e) => !/ResizeObserver loop/.test(e.message) && errors.push(e.message));
     await open(page, dev);
     const ui = await page.evaluate(() => ({ mode: document.documentElement.dataset.theme, meta: document.querySelector('meta[name="theme-color"]').content, bg: getComputedStyle(document.body).backgroundColor, font: getComputedStyle(document.body).fontFamily }));
-    check(ui.mode === theme && ui.meta === (theme === "dark" ? "#141418" : "#ffffff") && /Figtree/.test(ui.font), `${dev.name} ${theme}: mode applied (data-theme ${ui.mode}, theme-color ${ui.meta}, body ${ui.bg}, font ${ui.font.split(",")[0]})`);
+    check(ui.mode === theme && ui.meta === (theme === "dark" ? "#111413" : "#f2f4f3") && /Sofia Sans/.test(ui.font), `${dev.name} ${theme}: mode applied (data-theme ${ui.mode}, theme-color ${ui.meta}, body ${ui.bg}, font ${ui.font.split(",")[0]})`);
     // one marker heading per screen
     const marks = await page.evaluate(() => [...document.querySelectorAll(".mark")].filter((m) => m.getBoundingClientRect().width > 0).length);
     check(marks === 1, `${dev.name} ${theme}: one marker on Home (${marks})`);
@@ -724,19 +728,20 @@ async function runDevice(dev) {
       );
       check(!!tb && tb.icons === 7 && tb.buttons === 7, `${dev.name} ${theme}: seven tabs (v1.8.2 Friends) visible (${tb?.icons}/${tb?.buttons})`);
     } else {
-      // the dock: seven tabs (v1.8.2: Friends), centred at the bottom, no sidebar; shrunk (0.82) on board pages
+      // v1.11: the seven tabs are a sidebar on the left, full height, and it never overlaps the page
       const dock = async () =>
         page.evaluate(() => {
           const d = document.querySelector(".dock");
           if (!d) return null;
           const r = d.getBoundingClientRect();
-          return { n: d.querySelectorAll("button img").length, centre: Math.round(r.left + r.width / 2 - innerWidth / 2), w: Math.round(r.width), sidebar: !!document.querySelector(".sidebar") };
+          const side = document.querySelector(".side").getBoundingClientRect();
+          return { n: d.querySelectorAll(":scope > button img").length, w: Math.round(r.width), x: side.left, h: side.height === innerHeight, clear: side.right <= document.querySelector(".main").getBoundingClientRect().left + 1 };
         });
       const d1 = await dock();
       await go(page, "play");
       await page.waitForTimeout(600);
       const d2 = await dock();
-      check(!!d1 && d1.n === 7 && Math.abs(d1.centre) <= 1 && !d1.sidebar && !!d2 && d2.w < d1.w * 0.9, `${theme}: dock of seven tabs, centred, smaller on board pages (${d1?.w} -> ${d2?.w}px)`);
+      check([d1, d2].every((d) => d && d.n === 7 && d.x === 0 && d.h && d.clear), `${theme}: sidebar of seven tabs beside the page, also on board pages (${JSON.stringify(d1)} ${JSON.stringify(d2)})`);
     }
     if (theme === "dark") await darkStickyBars(page, dev);
     for (const p of PAGES) {

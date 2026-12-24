@@ -18,21 +18,20 @@ const page = (title, body) => `<!doctype html>
 <meta name="robots" content="index, follow">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <style>
-  :root { color-scheme: light dark; --bg:#fff; --s1:#f4f4f6; --line:#e4e4ea; --ink:#18181c; --muted:#55555f; --hi:#ffd23f; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#141418; --s1:#1d1d23; --line:#2d2d36; --ink:#f3f3f5; --muted:#c2c2ca; } }
+  :root { color-scheme: light dark; --bg:#f2f4f3; --s1:#fff; --line:#d9dedb; --ink:#161918; --muted:#58625e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111413; --s1:#181c1b; --line:#2b3230; --ink:#edf1ef; --muted:#bdc6c2; } }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.6 Figtree, "Segoe UI", system-ui, -apple-system, sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.6 "Sofia Sans", "Segoe UI", system-ui, -apple-system, sans-serif; }
   main { max-width: 720px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) 20px 64px; }
   header { display:flex; align-items:center; gap:10px; margin-bottom: 28px; }
   header img { width:36px; height:36px; border-radius:9px; }
   header a { color:inherit; text-decoration:none; font-weight:800; font-size:18px; }
   h1 { font-size: 36px; line-height:1.15; letter-spacing:-0.5px; margin: 0 0 6px; }
-  h1 span { background: linear-gradient(transparent 55%, var(--hi) 55%, var(--hi) 92%, transparent 92%); }
   h2 { font-size: 20px; margin: 30px 0 8px; }
   p, li { color: var(--ink); }
   .muted { color: var(--muted); font-size: 14px; }
   a { color: inherit; text-underline-offset: 2px; }
-  .card { background: var(--s1); border-radius: 20px; padding: 18px 20px; margin: 16px 0; }
+  .card { background: var(--s1); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 16px 0; }
   nav.foot { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); display:flex; gap:18px; flex-wrap:wrap; font-size:14px; }
   ul { padding-left: 22px; }
 </style>

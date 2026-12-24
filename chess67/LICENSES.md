@@ -15,7 +15,7 @@ use; anything licensed for non-commercial use only was removed. Credits are also
 | chess.js | npm | BSD-2-Clause | yes | |
 | React, Vite, Tauri, Capacitor, supabase-js | npm / cargo | MIT / Apache 2.0 | yes | |
 | Flags | `public/flags/` | MIT (flag-icons, Panayiotis Lipiridis) | yes | `public/flags/LICENSE.md`. |
-| Fonts | `public/fonts/` | SIL OFL 1.1 (Figtree, Source Sans 3) | yes | Licence files next to the fonts. |
+| Fonts | `public/fonts/` | SIL OFL 1.1 (Sofia Sans, Source Sans 3) | yes | Licence files next to the fonts. |
 | Faces (Sev, Coach Ellis), spot art, logo, app icon, avatars | `design/`, `src/components/` | ours | yes | Drawn for Chess 67. |
 | Puzzles | `public/puzzles/` | CC0 (lichess puzzle database) | yes | |
 | Opening names | `public/openings*.json` | CC0 (lichess-org/chess-openings) | yes | |

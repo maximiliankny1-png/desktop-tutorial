@@ -48,7 +48,7 @@ function Spark(props: { pts: number[] }) {
     <span className="spark" aria-hidden>
       <svg viewBox="0 0 200 50" preserveAspectRatio="none">
         <path className="area" d={`${line} L198 50 L2 50 Z`} />
-        <path className="line" d={line} pathLength={1} vectorEffect="non-scaling-stroke" />
+        <path className="line" d={line} vectorEffect="non-scaling-stroke" />
       </svg>
       <i style={{ left: `${ex / 2}%`, top: `${ey * 2}%` }} />
     </span>

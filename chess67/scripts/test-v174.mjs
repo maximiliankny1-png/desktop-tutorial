@@ -53,19 +53,19 @@ const tapSq = async (page, sq) => {
 };
 const overlap = (a, b) => a && b && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
 
-// 1. Home lesson card
+// 1. Home's first row (v1.11: the lesson): title and button never touch, nothing runs out of the card
 for (const w of [320, 375, 1280]) {
   const ctx = await ctxFor(w === 1280 ? DESK : PHONE(w));
   const page = await ctx.newPage();
   await open(page);
-  await page.waitForSelector(".lesson3 .lesson-art circle", { timeout: 20000 });
+  await page.waitForSelector(".today-row b:not(:empty)", { timeout: 20000 });
   await page.waitForTimeout(800);
   const r = await page.evaluate(() => {
     const box = (el) => el && (({ left, right, top, bottom }) => ({ left, right, top, bottom }))(el.getBoundingClientRect());
-    return { p: box(document.querySelector(".lesson3 p")), h: box(document.querySelector(".lesson3 h2")), c: box(document.querySelector(".lesson3 .lesson-art circle")), card: box(document.querySelector(".lesson3")) };
+    return { p: box(document.querySelector(".today-row .over")), h: box(document.querySelector(".today-row b")), c: box(document.querySelector(".today-row .btn")), card: box(document.querySelector(".today")) };
   });
-  check(!overlap(r.p, r.c) && !overlap(r.h, r.c) && r.c.right <= r.card.right, `Home ${w}px: lesson text and title clear of the yellow circle`);
-  await page.locator(".lesson3").screenshot({ path: join(root, "web-test-shots", `v174-lesson-card-${w}.png`) });
+  check(!overlap(r.p, r.c) && !overlap(r.h, r.c) && r.c.right <= r.card.right, `Home ${w}px: lesson text and title clear of the button`);
+  await page.locator(".today").screenshot({ path: join(root, "web-test-shots", `v174-lesson-card-${w}.png`) });
   await ctx.close();
 }
 
@@ -225,9 +225,9 @@ for (const opts of [PHONE(), DESK]) {
   });
   const man = await (await page.request.get(base + "/manifest.webmanifest")).json();
   const ok = await Promise.all([icon.href, "/apple-touch-icon.png", ...man.icons.map((i) => i.src)].map(async (u) => (await page.request.get(base + u)).status()));
-  check(icon.href === "/icons/apple-touch-icon-v2.png" && icon.sizes === "180x180" && man.icons.every((i) => /-v2\.png$/.test(i.src)) && ok.every((s) => s === 200), `Icons: ${icon.href} (${icon.sizes}), manifest ${man.icons.map((i) => i.src.split("/").pop()).join(", ")}, all ${ok.join("/")}`);
+  check(icon.href === "/icons/apple-touch-icon-v3.png" && icon.sizes === "180x180" && man.icons.every((i) => /-v3\.png$/.test(i.src)) && ok.every((s) => s === 200), `Icons: ${icon.href} (${icon.sizes}), manifest ${man.icons.map((i) => i.src.split("/").pop()).join(", ")}, all ${ok.join("/")}`);
   if (!base.includes("localhost")) {
-    const cc = (await page.request.get(base + "/icons/apple-touch-icon-v2.png")).headers()["cache-control"];
+    const cc = (await page.request.get(base + "/icons/apple-touch-icon-v3.png")).headers()["cache-control"];
     check(/max-age=3600/.test(cc ?? ""), `Icons: Cache-Control ${cc}`);
   }
   await ctx.close();

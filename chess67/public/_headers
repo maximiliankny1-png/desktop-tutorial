@@ -16,7 +16,7 @@
   Service-Worker-Allowed: /
 
 # v1.7.4: icons are cached for an hour only (they were cached for 7 days under the same name, so phones kept the
-# old icon); the manifest is always revalidated. The icon files are versioned (-v2): change the name when the icon changes.
+# old icon); the manifest is always revalidated. The icon files are versioned (-v3): change the name when the icon changes.
 /manifest.webmanifest
   Content-Type: application/manifest+json
   Cache-Control: no-cache

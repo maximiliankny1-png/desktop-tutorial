@@ -7,6 +7,9 @@ import { FocusLayout, crispBoardSize, useFocusLeaveOnUnmount, useFocusMode } fro
  * Page layout: [evalbar] [board with player bars above/below] [side panel].
  * The board is sized to the largest square that fits.
  */
+/** the side panel gives way to the board: about a third of the page, never under 360 px (330 on small windows) */
+const panelFor = (page: number, wanted: number) => (page < 1000 ? Math.min(wanted, 330) : Math.max(360, Math.min(wanted, Math.round(page * 0.33))));
+
 export default function BoardLayout(props: {
   top?: ReactNode;
   bottom?: ReactNode;
@@ -66,7 +69,7 @@ export default function BoardLayout(props: {
       const gap = parseFloat(cs.columnGap) || 20;
       const barH = hasBars ? 2 * (40 + 8) : 0;
       const evalW = hasEval ? 26 + 8 : 0;
-      const pw = r.width < 1000 ? Math.min(panelWidth, 330) : panelWidth;
+      const pw = panelFor(r.width, panelWidth);
       const asideEl = el.querySelector(".board-aside") as HTMLElement | null;
       const asideW = asideEl && getComputedStyle(asideEl).display !== "none" ? asideEl.offsetWidth + gap : 0;
       const availH = r.height - padY - barH - (hasUnder ? 64 : 0);
@@ -115,8 +118,7 @@ export default function BoardLayout(props: {
     );
   }
 
-  const narrow = (ref.current?.getBoundingClientRect().width ?? 1200) < 1000;
-  const pw = narrow ? Math.min(panelWidth, 330) : panelWidth;
+  const pw = panelFor(ref.current?.getBoundingClientRect().width ?? 1200, panelWidth);
 
   const page = (
     <div className="board-page" ref={ref}>

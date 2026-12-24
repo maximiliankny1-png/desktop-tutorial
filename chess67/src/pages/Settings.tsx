@@ -1068,7 +1068,7 @@ export default function Settings(props: { section?: string }) {
               )}
               <br />
               {t(
-                "Type: Figtree by Erik Kennedy and Source Sans 3 by Adobe (SIL Open Font License 1.1).",
+                "Type: Sofia Sans by Lettersoup and Source Sans 3 by Adobe (SIL Open Font License 1.1).",
               )}
               <br />
               {t(
