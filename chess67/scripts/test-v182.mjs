@@ -280,8 +280,7 @@ if (want("layout")) {
       if (pg === "home") {
         ok(m.n === 7 && m.navOverflow <= 0 && m.right <= w, `${w}x${h}: 7 tabs, no overflow`, JSON.stringify(m));
         ok(m.minW >= 44 && m.minH >= 44, `${w}x${h}: tab targets >= 44 px (${Math.round(m.minW)}x${Math.round(m.minH)})`);
-        if (w < 380) ok(m.labels === 0, `${w}px: icons only (labels under 380 px hidden)`);
-        else ok(m.labels === 7, `${w}px: labels shown`);
+        ok(m.labels === 7, `${w}px: names shown (v1.11: at every width)`);
         await page.screenshot({ path: join(pzShots, `layout-${w}x${h}.png`) });
       }
       if (pg === "puzzles" && portrait) ok(Math.abs(m.board - w) <= 4, `${tag}: board edge to edge (${Math.round(m.board)})`);

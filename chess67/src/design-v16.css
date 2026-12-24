@@ -2735,8 +2735,7 @@ label.btn:focus-within {
   outline-offset: 2px;
 }
 
-/* v1.8.2: seven tabs (Friends) fit a 360 px phone: tighter bar, smaller labels; icons only under 380 px
-   (each button keeps its aria-label), touch targets stay at least 44 px */
+/* v1.8.2: seven tabs (Friends) fit a 360 px phone: tighter bar, touch targets at least 44 px (v1.11: names only, design-v111.css) */
 @media (max-width: 760px), (orientation: portrait) {
   .tabbar {
     padding-left: 4px;
@@ -2750,15 +2749,6 @@ label.btn:focus-within {
   }
   .tabbar button span:not(.nav-badge) {
     padding: 0 1px;
-  }
-}
-@media (max-width: 379px) {
-  .tabbar button > span:not(.nav-badge) {
-    display: none;
-  }
-  .tabbar button img {
-    width: 28px;
-    height: 28px;
   }
 }
 

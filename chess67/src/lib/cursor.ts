@@ -1,6 +1,6 @@
 // v1.11: controls lean toward the cursor. One pointermove listener for the whole app; every button within reach of
-// the pointer moves a few pixels toward it on a soft spring, `[data-tilt]` surfaces turn toward it, and `[data-look]`
-// faces look at it. Mouse only (never touch), off with reduced motion, and idle while the pointer is over a board.
+// the pointer moves a few pixels toward it on a soft spring, and `[data-look]` faces look at it.
+// Mouse only (never touch), off with reduced motion, and idle while the pointer is over a board.
 //
 // The offset is written to the CSS `translate` property, which stacks with the `transform` used for press feedback.
 
@@ -59,7 +59,7 @@ export function initCursor() {
         items.delete(el);
       }
     const turned = tilt;
-    tilt = [...document.querySelectorAll<HTMLElement>("[data-tilt], [data-look]")].map((el) => turned.find((t) => t.el === el) ?? { el, x: 0, y: 0 });
+    tilt = [...document.querySelectorAll<HTMLElement>("[data-look]")].map((el) => turned.find((t) => t.el === el) ?? { el, x: 0, y: 0 });
   };
 
   const frame = () => {

@@ -189,7 +189,7 @@ export function HomeStage(props: { scene: Scene | null; onEnd?: () => void }) {
     return { transform: `translate(${x * 100}%, ${y * 100}%)` };
   };
   return (
-    <div className="stage-tilt" ref={box} data-tilt aria-hidden>
+    <div className="stage-fit" ref={box} aria-hidden>
       <div className="stage-board" style={squares}>
         {frame?.lit?.map((q, k) => <i key={`${i}-${q}-${k}`} className="lit" style={place(q)} />)}
         {frame?.dots?.map((q) => <i key={`${i}-${q}`} className="dot" style={place(q)} />)}

@@ -706,7 +706,7 @@ async function runDevice(dev) {
       const low = Object.entries(cr).filter(([, v]) => v < 4.5);
       check(low.length === 0, `${theme}: contrast >= 4.5 (${Object.entries(cr).map(([k, v]) => `${k} ${v.toFixed(2)}`).join(", ")})`);
     }
-    // the phone tab bar reaches the very bottom edge, and its six piece icons show in both modes
+    // the phone tab bar reaches the very bottom edge, and shows its seven names (v1.11: names, no pieces), none cut off
     if (dev.name !== "desktop") {
       await go(page, "home");
       await page.waitForTimeout(400);
@@ -714,19 +714,20 @@ async function runDevice(dev) {
         const nav = document.querySelector(".tabbar");
         if (!nav) return null;
         const r = nav.getBoundingClientRect();
-        const icons = [...nav.querySelectorAll("button img")].filter((s) => {
+        const names = [...nav.querySelectorAll("button > span:not(.nav-badge)")].filter((s) => {
           const b = s.getBoundingClientRect();
-          return getComputedStyle(s).display !== "none" && b.width > 0 && b.height > 0;
+          return s.textContent.trim() && getComputedStyle(s).display !== "none" && b.width > 0 && b.left >= 0 && b.right <= innerWidth;
         }).length;
+        const pics = nav.querySelectorAll("img").length;
         const navBg = getComputedStyle(nav).backgroundColor;
         const htmlBg = getComputedStyle(document.documentElement).backgroundColor;
-        return { bottom: r.bottom, vh: window.innerHeight, icons, buttons: nav.querySelectorAll("button").length, same: navBg === htmlBg, navBg, htmlBg };
+        return { bottom: r.bottom, vh: window.innerHeight, names, pics, buttons: nav.querySelectorAll("button").length, same: navBg === htmlBg, navBg, htmlBg };
       });
       check(
         !!tb && Math.abs(tb.bottom - tb.vh) < 1 && tb.same,
         `${dev.name} ${theme}: tab bar reaches the bottom edge in its own colour${tb ? ` (bottom ${tb.bottom}/${tb.vh}, bar ${tb.navBg}, below ${tb.htmlBg})` : " (missing)"}`,
       );
-      check(!!tb && tb.icons === 7 && tb.buttons === 7, `${dev.name} ${theme}: seven tabs (v1.8.2 Friends) visible (${tb?.icons}/${tb?.buttons})`);
+      check(!!tb && tb.names === 7 && tb.pics === 0 && tb.buttons === 7, `${dev.name} ${theme}: seven tabs (v1.8.2 Friends) visible by name (${tb?.names}/${tb?.buttons})`);
     } else {
       // v1.11: the seven tabs are a sidebar on the left, full height, and it never overlaps the page
       const dock = async () =>

@@ -25,7 +25,8 @@
   --bad-ink: #a03c30;
   --stage: #1b2421;
   --stage-ink: #edf2f0;
-  --stage-2: #a7b4af;
+  /* the ground of Home's board: a shade off the card, never dark on a light page */
+  --stage-bg: #f7f8f8;
   --side-w: 232px;
 }
 :root[data-theme="dark"] {
@@ -45,6 +46,7 @@
   --good-ink: #7cc7ae;
   --bad-ink: #e78a7d;
   --stage: #212b28;
+  --stage-bg: #202524;
 }
 :root,
 :root[data-theme="dark"] {
@@ -657,26 +659,9 @@ input[type="checkbox"] {
 .today-row + .today-row {
   border-top: 1px solid var(--line);
 }
+/* the row the board is showing shares the board's ground, so the two read as one shape */
 .today-row.shown {
-  background: color-mix(in srgb, var(--bg) 62%, var(--s1));
-}
-/* the row the board is showing points at it */
-.today-row::after {
-  content: "";
-  position: absolute;
-  inset-inline-end: -9px;
-  top: calc(50% - 9px);
-  width: 18px;
-  height: 18px;
-  background: var(--stage);
-  transform: translateX(18px) rotate(45deg);
-  transition: transform 240ms var(--ease-out);
-}
-[dir="rtl"] .today-row:not(.shown)::after {
-  transform: translateX(-18px) rotate(45deg);
-}
-.today-row.shown::after {
-  transform: rotate(45deg);
+  background: var(--stage-bg);
 }
 .today-row .step {
   width: 34px;
@@ -762,25 +747,22 @@ input[type="checkbox"] {
 }
 .stage {
   display: grid;
-  grid-template-columns: minmax(0, 352px);
+  grid-template-columns: minmax(0, 384px);
   place-content: center;
   padding: 28px;
-  background: var(--stage);
-  color: var(--stage-ink);
+  background: var(--stage-bg);
   overflow: hidden;
 }
-.stage-tilt {
-  width: min(100%, 352px);
+.stage-fit {
+  width: 100%;
   min-width: 0;
-  perspective: 900px;
 }
+/* flat, like the board you play on */
 .stage-board {
   position: relative;
   aspect-ratio: 1;
   border-radius: 5px;
-  transform-style: preserve-3d;
-  transform: rotateX(calc(12deg - var(--ly, 0) * 9deg)) rotateY(calc(var(--lx, 0) * 13deg));
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 9px 0 -1px #0d1311, 0 34px 40px -22px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
 }
 .stage-board > * {
   position: absolute;
@@ -789,7 +771,6 @@ input[type="checkbox"] {
   height: 12.5%;
 }
 .stage-board .pc {
-  transform-style: preserve-3d;
   transition: transform 560ms cubic-bezier(0.3, 0.9, 0.3, 1), opacity 260ms ease;
   animation: pc-in 320ms ease-out;
 }
@@ -800,7 +781,6 @@ input[type="checkbox"] {
   width: 100%;
   height: 100%;
   display: block;
-  transform: translateZ(9px);
 }
 @keyframes pc-in {
   from {
@@ -1198,19 +1178,64 @@ button.fig {
   .topbar .logo {
     padding: 0;
   }
+  /* the tab bar: names only, a felt line slides under the one you're on (App.tsx fits the size) */
   .tabbar {
+    display: flex;
+    gap: 0;
+    padding-inline: 4px;
     border-top: 1px solid var(--line);
   }
   .tabbar button {
-    color: var(--muted);
+    flex: 1 0 auto;
+    min-width: 44px;
+    height: 48px;
+    padding: 0 3px;
     border-radius: 10px;
+    color: var(--muted);
+    font-size: var(--tab-fs, 14px);
+    font-weight: 600;
+    line-height: 1.12;
+  }
+  .tabbar.wrap button {
+    flex-basis: min-content;
+  }
+  .tabbar.tight button {
+    min-width: 34px;
+  }
+  .tabbar.wrap .tab-mark {
+    top: 50px;
+  }
+  .tabbar button > span:not(.nav-badge) {
+    display: block;
+    max-width: none;
+    padding: 0;
+    overflow: visible;
+    text-align: center;
+  }
+  .tabbar.wrap button > span:not(.nav-badge) {
+    white-space: normal;
   }
   .tabbar button.on {
     background: none;
     color: var(--ink);
   }
-  .tabbar button.on img {
-    filter: var(--piece-filter);
+  .tabbar .nav-badge {
+    top: 1px;
+    right: 1px;
+  }
+  /* 100 px wide, scaled to the word, so only transform moves */
+  .tab-mark {
+    position: absolute;
+    top: 45px;
+    left: 0;
+    width: 100px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--felt);
+    transform-origin: 0 50%;
+    transform: translateX(var(--mark-x, 0)) scaleX(calc(var(--mark-w, 0) / 100));
+    transition: transform 260ms var(--ease-out);
+    pointer-events: none;
   }
   .sec-tabs-wrap .sec-tabs {
     padding: 0;
@@ -1237,10 +1262,10 @@ button.fig {
   }
   .stage {
     order: -1;
-    grid-template-columns: 150px minmax(0, 1fr);
+    grid-template-columns: 54% minmax(0, 1fr);
     align-items: center;
     gap: 18px;
-    padding: 18px 16px 22px 18px;
+    padding: 16px;
   }
   .stage-say {
     display: block;
@@ -1257,9 +1282,6 @@ button.fig {
   .today-row {
     gap: 12px;
     padding: 14px;
-  }
-  .today-row::after {
-    display: none;
   }
   .today-t b {
     font-size: 20px;
@@ -1304,7 +1326,7 @@ button.fig {
 @media (prefers-reduced-motion: reduce) {
   .stage-board .pc,
   .dock-mark,
-  .today-row::after {
+  .tab-mark {
     transition: none;
   }
   [data-look] .eye,
@@ -1315,7 +1337,7 @@ button.fig {
 }
 .reduce-motion .stage-board .pc,
 .reduce-motion .dock-mark,
-.reduce-motion .today-row::after {
+.reduce-motion .tab-mark {
   transition: none;
 }
 .reduce-motion [data-look] .eye,
@@ -1341,4 +1363,10 @@ button.fig {
 .side-panel > .moves,
 .side-panel > .chat {
   background: var(--s1);
+}
+/* the logo's light squares keep an edge on a light page */
+.logo img.logo-app,
+.setup-logo {
+  border-radius: 22.5%;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent);
 }

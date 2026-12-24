@@ -179,13 +179,43 @@ function NavPieces(props: { cls: string; active: Section; badge?: number; tabs?:
   // desktop: one square slides to the section you're in
   const nav = useRef<HTMLElement>(null);
   const [mark, setMark] = useState<number | null>(null);
+  const names = props.cls === "tabbar";
   useLayoutEffect(() => {
-    const on = nav.current?.querySelector<HTMLElement>(":scope > button.on");
-    if (on) setMark(on.offsetTop);
-  }, [props.active, !!props.tabs]);
+    const el = nav.current;
+    if (!el) return;
+    const place = () => {
+      const on = el.querySelector<HTMLElement>(":scope > button.on");
+      if (!on) return;
+      if (!names) return setMark(on.offsetTop);
+      const word = on.querySelector("span")!;
+      el.style.setProperty("--mark-x", `${on.offsetLeft + word.offsetLeft}px`);
+      el.style.setProperty("--mark-w", `${word.offsetWidth}`);
+    };
+    if (!names) return place();
+    // phones: the tabs are names only, as large as the seven of them fit in this language (two lines before tiny type)
+    const fit = () => {
+      const over = () => el.scrollWidth > el.clientWidth;
+      const size = (px: number, wrap: boolean) => {
+        el.style.setProperty("--tab-fs", `${px}px`);
+        el.classList.toggle("wrap", wrap);
+        el.classList.toggle("tight", px < 11); // 320 px phones in the longest languages
+      };
+      let px = el.clientWidth >= 600 ? 16 : 14;
+      size(px, false);
+      while (over() && px > 12) size((px -= 0.5), false);
+      if (over()) for (size(px, true); over() && px > 9.5; ) size((px -= 0.5), true);
+      place();
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    document.fonts?.ready.then(fit);
+    return () => ro.disconnect();
+  }, [props.active, !!props.tabs, names]);
   return (
     <nav ref={nav} className={props.cls} aria-label="Chess 67" style={{ ["--nav-n" as string]: SECTIONS.length }}>
       {props.cls === "dock" && mark !== null && <i className="dock-mark" style={{ transform: `translateY(${mark}px)` }} aria-hidden />}
+      {names && <i className="tab-mark" aria-hidden />}
       {SECTIONS.map((s) => {
         const on = s.id === props.active;
         return (
@@ -198,7 +228,7 @@ function NavPieces(props: { cls: string; active: Section; badge?: number; tabs?:
               data-sec={s.id}
               onClick={() => (s.id === "review" ? openReview() : navigate(s.page))}
             >
-              <img key={on && hop ? "hop" : "still"} className={on && hop ? "hop" : ""} src={PIECE_SRC(s.piece, on)} alt="" draggable={false} />
+              {!names && <img key={on && hop ? "hop" : "still"} className={on && hop ? "hop" : ""} src={PIECE_SRC(s.piece, on)} alt="" draggable={false} />}
               <span>{s.label}</span>
               {s.id === (ONLINE ? "friends" : "play") && !!props.badge && (
                 <span className="nav-badge" aria-label={t("{count, plural, one {# new challenge or request} other {# new challenges or requests}}", { count: props.badge })}>
