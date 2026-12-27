@@ -1,1 +1,27 @@
-{"skill": "f578aba9.e8e0a04e", "harness": "1.1", "name": "Project Progress", "prompt": "a widget for my iphone that tracks how much progress I'm at in a chosen project (percentage wise)", "look": {"level": 3, "style": "Block build", "idea": "How far along the chosen project is", "hero": "percent done over 20 blocks", "archetype": "level", "palette": "pink, deep plum", "type": "rounded"}, "hosts": [], "location": false, "input": true, "settings": [], "connector": null, "updates": [{"kind": "clock", "origin": "inferred", "every": 1440}]}
+{
+ "harness": "1.1",
+ "skill": "f578aba9.83275133",
+ "name": "Project Progress",
+ "prompt": "a widget for my iphone that tracks how much progress I'm at, percentage wise, on projects I'm working on in individual claude chats, like my unity game or Chess67",
+ "look": {
+  "level": 3,
+  "style": "Block build",
+  "idea": "How far along each of my projects is",
+  "hero": "percent done per project",
+  "archetype": "level",
+  "palette": "pink, deep plum",
+  "type": "rounded"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "chat",
+   "origin": "asked",
+   "words": "projects I'm working on in individual claude chats"
+  }
+ ],
+ "feed": true
+}
