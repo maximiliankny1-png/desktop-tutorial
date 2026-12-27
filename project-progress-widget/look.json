@@ -1,0 +1,7 @@
+{"level": 3, "use": "personal", "core": "project name, percent done, percent left, add and remove progress, start over", "asked": "", "theme": false, "build": "pushups", "things": ["progress bar", "building blocks", "checklist", "road with milestones", "finish flag", "blueprint"],
+"ideas": [
+{"name": "Block build", "body": "20 square blocks, filled green on white", "holds": "each block is 5 percent", "detail": "no shine or shadow", "own": false, "ground": ["#FFFFFF", "#111418", "#1F7A4C", "#121614"], "type": "rounded", "rows": "none, one project", "fit": 5},
+{"name": "Road ahead", "body": "flat road with flag, blue", "holds": "position is percent", "detail": "no scenery", "own": false, "ground": ["#EAF2FF", "#14213D", "#2457D6", "#0F1626"], "type": "default", "rows": "milestones", "fit": 3},
+{"name": "Blueprint fill", "body": "shape filling from bottom, deep blue", "holds": "fill height is percent", "detail": "no grid", "own": false, "ground": ["#12355B", "#FFFFFF", "#7FD1FF", "#0B1F36"], "type": "default", "rows": "none", "fit": 3},
+{"name": "Calm ring", "body": "white card, one ring", "holds": "ring is percent", "detail": "no object", "own": false, "ground": ["#FFFFFF", "#15171A", "#3A5BD9", "#121316"], "type": "default", "rows": "none", "fit": 4, "calm": true}
+]}
