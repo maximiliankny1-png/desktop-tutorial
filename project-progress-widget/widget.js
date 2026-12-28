@@ -42,7 +42,7 @@ const card = (ctx, p, h) => VStack({ id: p.name, align: "leading", spacing: 1, h
   HStack({ spacing: 8, maxWidth: "infinity" }, minus(p), plus(ctx, p, { maxWidth: "infinity" })));
 
 const header = (label = "Claude projects") => Header({ height: 32 }, t(label, 17, "semibold", { maxWidth: "infinity", frameAlign: "leading", minScale: 0.8 }));
-const root = { containerBackground: { linear: [ground, ground] }, tint: accent, color: ink, design: "rounded", padding: { top: 0, leading: 4, trailing: 4, bottom: 4 }, ...FULL };
+const root = { containerBackground: { linear: [ground, ground] }, tint: accent, color: ink, design: "serif", padding: { top: 0, leading: 4, trailing: 4, bottom: 4 }, ...FULL };
 
 widget = {
   layout: 2,
