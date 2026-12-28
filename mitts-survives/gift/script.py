@@ -103,7 +103,7 @@ scene("gslope", "slope", "Stop", ("09:50", "09:52"), "panic", [
 
 # ---------------------------------------------------------------- 4b. THE TOLL BOOTH
 scene("gtoll", "toll", "The toll booth", ("11:50", "12:05"), "tense", [
-    L("N", "Two hours later, the thread runs into a toll booth. It's the only way over the bridge.", "tense", cam="at 700 580 .8", cut="0.5:at 1500 560 .75", act="M:walk 960 +.1; B:run 1150 +.1; T:walk 560 +.1"),
+    L("N", "Two hours later, the thread runs into a toll booth. It's the only way over the bridge.", "tense", cam="at 700 580 .8", cut="0.5:at 1500 560 .75", act="M:walk 960 +.1; B:run 1200 +.1; T:walk 560 +.1"),
     L("N", "And there's a man in the window. He's pale. He's covered in ice. And he's still at work.", "ominous", cam="at 1330 620 1.6", cut="0.6:at 1330 600 2.3"),
     L("X", "Two coins, please.", "weak", cam="at 1330 600 2.3"),
     L("T", "Is he serious?", "whisper", cam="close T"),
@@ -122,7 +122,7 @@ scene("gtoll", "toll", "The toll booth", ("11:50", "12:05"), "tense", [
     L("N", "One silver bell. The man holds it up to his ear. And he smiles.", "warm", cam="insert counter", cut="0.38:at 1330 600 2.3", fx="ting"),
     L("N", "The barrier goes up.", "glad", cam="at 1950 540 .85", fx="creak"),
     L("X", "Have a nice day.", "warm", cam="at 1330 600 2.3"),
-    L("N", "They walk past the frozen cars. Thirty drivers, waiting in line for three years.", "ominous", cam="at 2500 580 .75", cut="0.5:at 3100 580 .8", act="T:walk 3560 +.0; B:run 3200 +.1; M:walk 2860 +.1"),
+    L("N", "They walk past the frozen cars. Thirty drivers, waiting in line for three years.", "ominous", cam="at 2500 580 .75", cut="0.5:at 3100 580 .8", act="T:walk 3560 +.0; B:run 3200 +.9; M:walk 2860 +.8"),
     L("T", "I hate this road.", "whisper", cam="talk T"),
     L("N", "And Theo leans on a car.", "calm", cam="at 3560 620 1.15"),
     L("N", "The alarm goes off!", "panic", cam="insert caralarm", fx="horn"),

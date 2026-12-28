@@ -82,7 +82,7 @@ def amb(kind, d):
     elif kind == "shop": o = lp(noise(d), 300) * .07 + bp(noise(d), 500, 1100) * .02 * (1 + np.sin(t * .4)) + hp(noise(d), 3000) * (rng.random(len(t)) > .9998) * .8
     elif kind == "pinecamp": o = lp(noise(d), 400) * .06 + hp(noise(d), 1500) * (rng.random(len(t)) > .9994) * 2.2 * .4 + lp(noise(d), 180) * .08
     elif kind == "wall": o = lp(noise(d), 600) * (.1 + .05 * np.sin(t * .3)) + sine(100, d) * .012 + sine(50, d) * .01
-    elif kind in ("lane", "gatehill", "drainin"): sw = (np.sin(2 * np.pi * t / 9) * .5 + .5) ** 2; o = lp(noise(d), 500) * (.06 + .07 * sw)
+    elif kind in ("lane", "gatehill", "drainin", "toll"): sw = (np.sin(2 * np.pi * t / 9) * .5 + .5) ** 2; o = lp(noise(d), 500) * (.06 + .07 * sw)
     elif kind == "pipe": o = lp(noise(d), 260) * .2 + sine(44, d) * .05 * (1 + .4 * np.sin(t * .6)) + hp(noise(d), 2500) * (rng.random(len(t)) > .99988) * 1.0
     elif kind == "granny": o = hp(noise(d), 1500) * (rng.random(len(t)) > .9994) * 2.0 * .4 + lp(noise(d), 200) * .07
     elif kind == "deck": o = (sine(41, d) + .5 * sine(82, d)) * .05 * (1 + .05 * np.sin(t * 5)) + lp(noise(d), 700) * (.1 + .05 * np.sin(2 * np.pi * t / 6)) + hp(noise(d), 3000) * .005
@@ -104,7 +104,7 @@ def squeak(d=.4): t = tt(d); f = 1500 + 900 * np.sin(2 * np.pi * 5 * t) * np.exp
 def step(run, surface):
     if surface == "snow": d = .16; return bp(noise(d), 900, 4200) * env(d, .004, .05) * (1 + .6 * (rng.random(int(d * SR)) > .7)) * (.8 if run else .5)
     d = .12; x = lp(noise(d), 900 if surface != "cloth" else 450) * env(d, .002, .025) * (.9 if run else .55); x += hp(noise(d), 3500) * env(d, .0005, .008) * .2 * (surface == "gravel"); return x
-NEWFX = {"hit","tick","rewind","tight","ting","breath","sneeze","slide","air","creak","glow","needles","static","engine","crack","crash","hum","alarm","zap","dark","blackout"}
+NEWFX = {"hit","tick","rewind","tight","ting","breath","sneeze","slide","air","creak","glow","needles","static","engine","crack","crash","hum","alarm","zap","dark","blackout","horn","doors","doors2","cough","kick"}
 for e in EV:
     t, ty, nm = e["t"], e["type"], e.get("name")
     if ty == "trans":
@@ -142,7 +142,12 @@ for e in EV:
         elif nm == "engine":
             d = 9.0; tt_ = tt(d); put(mix_sfx, t + .5, (sine(38, d) + .6 * sine(76, d) + .4 * np.sign(np.sin(2 * np.pi * 9.5 * tt_)) * .3) * swell(d, .7) * .5 + lp(noise(d), 400) * swell(d, .7) * .2, .5)
         elif nm in ("knock", "clink"): pass   # placed on the words below
-        elif nm == "blackout": put(mix_sfx, t + .8, thump(38, 2.5, .8), .9); put(mix_sfx, t + .8, whoosh(1.6, 1200, 100), .3)
+        elif nm == "horn": w = word_t(l, "alarm"); [put(mix_sfx, w + k * .42, lp(sum(np.sign(sine(f, .26)) for f in (392, 494)) * .16, 2600) * env(.26, .005, .5), .75) for k in range(6)]
+    elif nm == "doors": w = word_t(l, "opens"); [put(mix_sfx, w + k * .07 + .03 * rng.random(), thump(150 - 8 * k, .25, .05) + hp(noise(.12), 1800) * env(.12, .001, .02) * .5, .6 - .05 * k) for k in range(7)]
+    elif nm == "doors2": w = word_t(l, "cars"); [put(mix_sfx, w + k * .06, thump(110 - 5 * k, .35, .07) + lp(noise(.2), 1200) * env(.2, .001, .03), .75 - .06 * k) for k in range(7)]
+    elif nm == "cough": w = word_t(l, "coughs"); [put(mix_sfx, w + k * .24, lp(noise(.18), 900) * env(.18, .002, .05) * 1.6 + thump(80, .2, .06), .8 - .1 * k) for k in range(4)]; w = word_t(l, "dies"); put(mix_sfx, w, motor(.9, 60, 18), .7)
+    elif nm == "kick": put(mix_sfx, word_t(l, "kicks") + .05, clang(.9) * .8 + thump(70, .5, .12), .95)
+    elif nm == "blackout": put(mix_sfx, t + .8, thump(38, 2.5, .8), .9); put(mix_sfx, t + .8, whoosh(1.6, 1200, 100), .3)
     elif ty == "step":
         sf_ = "snow" if e.get("set") in ("snowfield", "lane", "gatehill", "drainin", "icedown", "pinecamp", "wall", "field", "stadium", "rail", "deck") and TL["scenes"][0]["id"] == "ghook" else "cloth" if e.get("set") == "underpass" else "gravel" if e.get("set") in ("street", "depot") else "stone"
         put(mix_sfx, t, step(e["run"], sf_), .3 if e["who"] != "B" else .12)
@@ -289,9 +294,9 @@ def score(style, t0, d, bpm, key=0, lift=0.0):
             if st == 0: [pl(t, note("pad", c, 16 * s16 + .5), .4) for c in ch]; pl(t, note("bass", ch[0] - 24, 8 * s16), .3)
     t = tt(d + 2)[: len(buf)]; return buf * np.minimum(1, np.minimum(t / .05 + .2, np.maximum(0, (d + .5 - t) / .6)))
 STY = {"ghook": ("pulse", 132, 0, .6), "gbox": ("toy", 112, 0, 0), "ghole": ("chase", 140, 2, .2), "gpipe": ("dread", 80, 0, 0), "gslope": ("chase", 168, 3, .2), "glane": ("street", 96, -2, 0),
-       "groom": ("home", 84, 0, 0), "gcall": ("pulse", 100, -1, .5), "gtea": ("heist", 104, 0, .2), "gride": ("chase", 160, 0, .3), "gradio": ("heist", 116, 1, .5), "ggate": ("street", 88, 3, 0), "gclock": ("pulse", 120, 0, .4), "end": ("toy", 112, 0, 0)}
-MARKS = [("gbox", r"thread goes tight", "chase", 150, 0), ("gbox", r"An alarm clock\. Set", "pulse", 104, 0), ("gpipe", r"The eyes open", "chase", 156, -2), ("glane", r"The snowman blinks", "dread", 80, 0), ("gslope", r"one second, everything goes quiet", "chase", 168, 3), ("groom", r"old radio on the shelf", "pulse", 96, 0), ("gride", r"Eleven kilometres", "heist", 120, 0), ("gride", r"Fifty-five minutes", "chase", 164, 0), ("gclock", r"And she pours", "home", 84, 0), ("gclock", r"I never sent a clock", "dread", 76, 0)]
-HUSH = [r"^Wait\. Go back", r"^Ting\.$", r"in the dark breathes in", r"one second, everything goes quiet", r"snowman blinks", r"isn't even breathing", r"Biscuit sneezes", r"That's your voice", r"I'm already here", r"doesn't have any breath", r"^The hum dies", r"never sent a clock", r"own handwriting", r"wags his tail"]
+       "groom": ("home", 84, 0, 0), "gcall": ("pulse", 100, -1, .5), "gtea": ("heist", 104, 0, .2), "gtoll": ("street", 104, 2, 0), "gfake": ("dread", 84, 1, 0), "gride": ("chase", 160, 0, .3), "gradio": ("heist", 116, 1, .5), "ggate": ("street", 88, 3, 0), "gclock": ("pulse", 120, 0, .4), "end": ("toy", 112, 0, 0)}
+MARKS = [("gtoll", r"tries to lift", "heist", 112, 2), ("gtoll", r"walk past the frozen", "pulse", 104, 2), ("gtoll", r"alarm goes off", "chase", 160, 2), ("gtoll", r"get back in their", "heist", 112, 2), ("gfake", r"comes running", "pulse", 118, 1), ("gride", r"One kilometre from", "pulse", 120, 0), ("gride", r"The engine starts", "chase", 164, 2), ("gbox", r"thread goes tight", "chase", 150, 0), ("gbox", r"An alarm clock\. Set", "pulse", 104, 0), ("gpipe", r"The eyes open", "chase", 156, -2), ("glane", r"The snowman blinks", "dread", 80, 0), ("gslope", r"one second, everything goes quiet", "chase", 168, 3), ("groom", r"old radio on the shelf", "pulse", 96, 0), ("gride", r"Eleven kilometres", "heist", 120, 0), ("gride", r"Fifty-five minutes", "chase", 164, 0), ("gclock", r"And she pours", "home", 84, 0), ("gclock", r"I never sent a clock", "dread", 76, 0)]
+HUSH = [r"^Back in line", r"^Your change", r"so cold that the key", r"engine coughs", r"^Then who did", r"^Wait\. Go back", r"^Ting\.$", r"in the dark breathes in", r"one second, everything goes quiet", r"snowman blinks", r"isn't even breathing", r"Biscuit sneezes", r"That's your voice", r"I'm already here", r"doesn't have any breath", r"^The hum dies", r"never sent a clock", r"own handwriting", r"wags his tail"]
 for sc in TL["scenes"]:
     if sc["id"] not in STY: continue
     segs = [(sc["start"],) + STY[sc["id"]]]
@@ -343,7 +348,8 @@ a, b = ln(r"^He pushes the button"), ln(r"^And she pours")
 if a and b: put(mix_sfx, a["start"] + .3, humm(b["end"] - a["start"]) , .34)
 # engines under the snowmobile ride and the sign under the slope
 a, b = ln(r"^Fifty-five minutes"), ln(r"falls in behind them")
-if a and b: put(mix_amb, a["start"], motor(b["end"] - a["start"] + .5, 78, 104), .42)
+st0, st1 = ln(r"engine coughs"), ln(r"^The engine starts")
+if a and b: put(mix_amb, a["start"], motor(st0["start"] + .5 - a["start"], 78, 104), .42); put(mix_amb, st1["start"] + .7, motor(next(q["start"] + q["dur"] for q in TL["scenes"] if q["id"] == "gride") - st1["start"] - .9, 60, 104), .42)
 a, b = ln(r"^Down the hill"), ln(r"It's a ramp")
 if a and b: x = bp(noise(b["end"] - a["start"]), 350, 2600); put(mix_amb, a["start"], x * np.minimum(1, tt(len(x) / SR)), .3)
 for l in ALL:   # Biscuit's bell and the ticking countdown sprinkled where the picture shows them
