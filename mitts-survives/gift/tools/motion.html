@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Poppins;font-weight:700;src:url(../../dead-city/source/engine/fonts/Poppins-Bold.ttf)}body{margin:0;background:#000}</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="../engine/core.js"></script><script src="../engine/cast.js"></script>
+<script>
+// motion check sheet: pose blends (rows) at k = 0..1, turns, Biscuit turn
+const c = document.getElementById('c').getContext('2d');
+window.draw = () => { c.fillStyle = '#dfe6e0'; c.fillRect(0, 0, 1920, 1080);
+  const rows = [['sit', 'stand'], ['walk', 'stand'], ['stand', 'crouch'], ['stand', 'point']];
+  rows.forEach(([a, b], r) => { for (let i = 0; i < 7; i++) human(c, { kind: 'mitts', x: 120 + i * 200, y: 230 + r * 230, s: 200, t: 1, pose: b, from: a, blend: i / 6, fromPh: 2.1, pack: true }); });
+  for (let i = 0; i < 7; i++) { human(c, { kind: 'okafor', x: 1560 + (i % 3) * 120, y: 230 + Math.floor(i / 3) * 230, s: 190, t: 1, turn: i / 6, flip: -1 }); }
+  for (let i = 0; i < 4; i++) biscuit(c, { x: 1520 + i * 100, y: 1000, s: 90, t: 1, turn: i / 3, flip: -1 });
+};
+draw();
+</script></body></html>
