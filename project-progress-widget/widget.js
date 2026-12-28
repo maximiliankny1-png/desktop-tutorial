@@ -41,7 +41,7 @@ const card = (ctx, p, h) => VStack({ id: p.name, align: "leading", spacing: 1, h
   Spacer({ minLength: 0 }),
   HStack({ spacing: 8, maxWidth: "infinity" }, minus(p), plus(ctx, p, { maxWidth: "infinity" })));
 
-const header = () => Header({ height: 32 }, t("Projects", 17, "semibold", { maxWidth: "infinity", frameAlign: "leading", minScale: 0.8 }));
+const header = (label = "Claude projects") => Header({ height: 32 }, t(label, 17, "semibold", { maxWidth: "infinity", frameAlign: "leading", minScale: 0.8 }));
 const root = { containerBackground: { linear: [ground, ground] }, tint: accent, color: ink, design: "rounded", padding: { top: 0, leading: 4, trailing: 4, bottom: 4 }, ...FULL };
 
 widget = {
@@ -58,11 +58,11 @@ widget = {
   render(ctx) {
     const f = ctx.family, list = projects(ctx), H = ctx.height;
     const rows = n => { const h = Math.floor((H - 68) / n); return List({ id: "projects", spacing: 0 }, header(), list.map(p => row(ctx, p, h))); };
-    if (f === "small") return VStack(root, List({ id: "projects", spacing: 0 }, header(), list.map(p => card(ctx, p, 94))));
+    if (f === "small") return VStack(root, List({ id: "projects", spacing: 0 }, header("Claude"), list.map(p => card(ctx, p, 94))));
     if (f === "medium") return VStack(root, rows(2));
     const avg = Math.round(list.reduce((s, p) => s + p.pct, 0) / list.length);
     const hero = (w, o) => VStack({ align: "leading", spacing: 4, width: w },
-      t("All projects", 17, "semibold"), t(avg + "%", 48, "bold", { accentable: true, contentTransition: "numericText" }),
+      t("All Claude projects", 17, "semibold"), t(avg + "%", 48, "bold", { accentable: true, contentTransition: "numericText" }),
       Dots({ data: Array.from({ length: 20 }, (_, i) => (avg >= (i + 1) * 5 ? 1 : 0)), gap: 0.25, shape: "rounded", color: accent, empty, label: "Average of all projects", width: w, ...o }));
     const listed = h => List({ id: "projects", spacing: 0 }, header(), list.map(p => row(ctx, p, h)));
     const wide = { ...root, padding: { top: 4, leading: 4, trailing: 4, bottom: 4 } };
