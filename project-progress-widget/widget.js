@@ -1,7 +1,7 @@
 const P = (light, dark) => ({ light, dark });
 const FULL = { maxWidth: "infinity", maxHeight: "infinity" };
-const ground = P("#FFBFDC", "#3E162B"), ink = P("#331123", "#FFECF4"), gray = P("#331123BF", "#FFECF4B8");
-const accent = P("#800953", "#FFA9D2"), empty = P("#33112333", "#FFECF433");
+const ground = P("#FFD9B8", "#3A2114"), ink = P("#361A0C", "#FFF0E5"), gray = P("#361A0CBF", "#FFF0E5B8");
+const accent = P("#8C3A10", "#FFB587"), empty = P("#361A0C33", "#FFF0E533");
 const t = (s, font, weight = "regular", o = {}) => Text(String(s), { font, weight, color: ink, lineLimit: 1, ...o });
 const START = [{ name: "Chess 67", percent: 0 }, { name: "Count to 15", percent: 0 }];
 
