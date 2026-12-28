@@ -41,7 +41,7 @@ scene("gbox", "field", "The box", ("09:10", "09:20"), "tense", [
     L("N", "And the wool is still warm.", "whisper", cam="close M"),
     L("N", "Then the loose thread goes tight.", "ominous", cam="insert thread", fx="tight"),
     L("N", "And the mitten jumps right out of his hand!", "panic", cam="at 1500 640 1.2", fx="hit"),
-    L("N", "Across the field! Past the paper stars! Straight at the wall!", "panic", cam="at 2000 600 .85", cut="0.55:at 2700 600 .85", act="M:run 3000 +.1; B:run 2650 +.2; T:run 2350 +1.2"),
+    L("N", "Across the field! Past the paper stars! Straight at the wall!", "panic", cam="at 2000 600 .85", cut="0.55:at 2700 600 .85", act="T:run 3380 +.0; M:run 3000 +.3; B:run 2700 +.4"),
     L("N", "Biscuit catches it! And something, on the other end, pulls back.", "panic", cam="insert tug", fx="tight"),
 ], cast={"M": (1080, "stand"), "B": (1290, "stand"), "O": (680, "stand"), "C": (290, "stand"), "T": (1850, "stand", -1)}, day=18, winter=1, xmas=1)
 
@@ -102,7 +102,7 @@ scene("gslope", "slope", "Stop", ("09:50", "09:52"), "panic", [
 # ---------------------------------------------------------------- 5. JUNIPER LANE
 scene("glane", "lane", "Juniper Lane", ("15:40", "16:10"), "ominous", [
     L("N", "They follow the thread all day. And when the sky turns purple, there it is.", "calm", cam="insert trek", cut="0.6:at 500 560 .72"),
-    L("N", "Every house has a candle in the window. A wreath on the door. Somebody has swept the path.", "ominous", cam="at 560 560 1.35", cut="0.36:at 640 600 1.7; 0.7:at 900 640 1.0", act="M:walk 420 +.0; B:walk 660 +.0; T:walk 20 +.0"),
+    L("N", "Every house has a candle in the window. A wreath on the door. Somebody has swept the path.", "ominous", cam="at 560 560 1.35", cut="0.36:at 640 600 1.7; 0.7:at 900 640 1.0", act="M:walk 420 +.1; B:run 660 +.0; T:walk 20 +.1"),
     L("T", "Who lives here?", "whisper", cam="talk T"),
     L("M", "Nobody. Not for three years.", "whisper", cam="talk M"),
     L("N", "A man on a ladder is hanging up Christmas lights. The lights don't work. And the man is pale.", "ominous", cam="at 1420 480 1.0", cut="0.6:at 1470 380 2.0"),
@@ -121,7 +121,7 @@ scene("glane", "lane", "Juniper Lane", ("15:40", "16:10"), "ominous", [
 # ---------------------------------------------------------------- 6. NUMBER SEVENTEEN (second big spectacle, ~6 min)
 scene("groom", "granny", "Number seventeen", ("16:12", "17:30"), "warm", [
     L("N", "Inside, everything is yellow.", "whisper", cam="at 1100 520 .72", fx="glow"),
-    L("N", "Mittens. On the lamps. On the walls. From the floor to the ceiling. Hundreds, and hundreds, of little yellow mittens.", "ominous", cam="at 700 380 1.3", cut="0.25:at 1300 300 1.3; 0.5:at 1100 520 .72", act="M:walk 760 +.3; B:walk 480 +.5; T:walk 160 +.5"),
+    L("N", "Mittens. On the lamps. On the walls. From the floor to the ceiling. Hundreds, and hundreds, of little yellow mittens.", "ominous", cam="at 700 380 1.3", cut="0.25:at 1300 300 1.3; 0.5:at 1100 520 .72", act="M:walk 760 +.3; B:run 480 +.3; T:walk 160 +.9"),
     L("N", "Twelve hundred and twenty-one. One for every day that he didn't come.", "weak", cam="insert tally"),
     L("N", "And in the corner, in a big green chair, somebody is knitting.", "ominous", cam="at 1750 600 1.1", cut="0.55:insert needles", fx="needles"),
     L("N", "Her feet are bare. And wet. And blue.", "ominous", cam="insert feet"),

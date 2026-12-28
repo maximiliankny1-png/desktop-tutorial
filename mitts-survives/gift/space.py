@@ -7,7 +7,7 @@ def scene_at(t):
     for S in TL:
         if S["start"] <= t < S["start"] + S["dur"]: return S["id"]
     return "?"
-MAIN = ("M", "T", "O", "C", "B", "P", "K")
+MAIN = ("M", "T", "O", "C", "B", "P", "K", "G", "Z")
 for fr in d:
     seen = set(); figs = []
     for f in fr["figs"]:

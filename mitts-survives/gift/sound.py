@@ -1,4 +1,4 @@
-"""Sound for HARBOR STATION (from THE ROAD TO THE SEA (built on The Haven's mixer): voices (Chatterbox clips) + synthesized ambience, score pad, transitions, footsteps, text-triggered SFX.
+"""Sound for THE GIFT: voices (Chatterbox clips) + synthesized ambience, score pad, transitions, footsteps, text-triggered SFX.
 python3 sound.py out.wav [events.json]      (needs timeline.json; events.json comes from `node render.js events`)"""
 import json, os, re, sys
 import numpy as np, soundfile as sf, librosa
@@ -27,7 +27,7 @@ def put(buf, t0, x, g=1.0):
     if i >= N or i + len(x) <= 0: return
     a = max(0, -i); x = x[a:]; i = max(0, i); x = x[: N - i]; buf[i:i + len(x)] += x * g
 # ------------------------------------------------------------------ voices
-VG = {"Q": .9, "N": 1.0, "M": 1.0, "T": .95, "O": 1.0, "P": 1.0, "R": .9, "H": .85, "X": .9, "K": 1.0}
+VG = {"Q": .9, "G": 1.0, "Y": 1.0, "N": 1.0, "M": 1.0, "T": .95, "O": 1.0, "P": 1.0, "R": .9, "H": .85, "X": .9, "K": 1.0}
 voice_env = np.zeros(N)
 for sc in TL["scenes"]:
     for l in sc["lines"]:
@@ -82,6 +82,9 @@ def amb(kind, d):
     elif kind == "shop": o = lp(noise(d), 300) * .07 + bp(noise(d), 500, 1100) * .02 * (1 + np.sin(t * .4)) + hp(noise(d), 3000) * (rng.random(len(t)) > .9998) * .8
     elif kind == "pinecamp": o = lp(noise(d), 400) * .06 + hp(noise(d), 1500) * (rng.random(len(t)) > .9994) * 2.2 * .4 + lp(noise(d), 180) * .08
     elif kind == "wall": o = lp(noise(d), 600) * (.1 + .05 * np.sin(t * .3)) + sine(100, d) * .012 + sine(50, d) * .01
+    elif kind in ("lane", "gatehill", "drainin"): sw = (np.sin(2 * np.pi * t / 9) * .5 + .5) ** 2; o = lp(noise(d), 500) * (.06 + .07 * sw)
+    elif kind == "pipe": o = lp(noise(d), 260) * .2 + sine(44, d) * .05 * (1 + .4 * np.sin(t * .6)) + hp(noise(d), 2500) * (rng.random(len(t)) > .99988) * 1.0
+    elif kind == "granny": o = hp(noise(d), 1500) * (rng.random(len(t)) > .9994) * 2.0 * .4 + lp(noise(d), 200) * .07
     elif kind == "deck": o = (sine(41, d) + .5 * sine(82, d)) * .05 * (1 + .05 * np.sin(t * 5)) + lp(noise(d), 700) * (.1 + .05 * np.sin(2 * np.pi * t / 6)) + hp(noise(d), 3000) * .005
     return o * (.4 + .6 * np.minimum(1, np.minimum(t, d - t) / .6))
 for sc in TL["scenes"]:
@@ -93,27 +96,6 @@ for sc in TL["scenes"]:
     if sc["set"] == "field" or any(l.get("set2") == "field" for l in sc["lines"]):
         if sc["id"] in ("night", "signal"):  # crickets + fire crackle
             d = sc["dur"]; cr = (np.sin(2 * np.pi * 4600 * tt(d)) * (np.sin(2 * np.pi * 14 * tt(d)) > .6)) * .02; put(mix_amb, sc["start"], cr); put(mix_amb, sc["start"], hp(noise(d), 1500) * (rng.random(int(d * SR)) > .9996) * 3, .4)
-# ------------------------------------------------------------------ score: a slow pad that follows the mood of each scene
-CH = {"warm": [(57, 64, 69), (53, 60, 65), (48, 55, 64), (55, 62, 67)], "calm": [(57, 60, 64), (53, 57, 60), (55, 59, 62), (52, 55, 59)],
-      "tense": [(57, 60, 64), (56, 60, 65), (53, 57, 62), (55, 58, 61)], "ominous": [(45, 52, 57), (46, 52, 58), (43, 50, 55), (45, 51, 57)]}
-def pad(mood, d):
-    t = tt(d); o = np.zeros(len(t)); ch = CH.get(mood, CH["calm"]); seglen = 9.0
-    for k in range(int(d // seglen) + 1):
-        a, b = int(k * seglen * SR), min(len(t), int((k + 1) * seglen * SR)); c = ch[k % 4]; tt_ = t[a:b]; ev = np.minimum(1, np.minimum((tt_ - tt_[0]) / 2.5, (tt_[-1] - tt_) / 2.5 + .3))
-        for n in c: f = 440 * 2 ** ((n - 69) / 12); o[a:b] += (np.sin(2 * np.pi * f * tt_) + .35 * np.sin(2 * np.pi * f * 2.003 * tt_) + .2 * np.sin(2 * np.pi * f * .5 * tt_)) * ev * .05
-    o = lp(o, 1400) * (1 + .12 * np.sin(2 * np.pi * (.12 if mood in ("calm", "warm") else .35) * t))
-    if mood == "ominous": o += lp(sine(36, d) * (.5 + .5 * np.sin(2 * np.pi * .08 * t)), 120) * .09
-    return o * np.minimum(1, np.minimum(t, d - t) / 1.5)
-for sc in TL["scenes"]:
-    if sc["id"] in ("title",): continue
-    m = {"glad": "warm", "panic": "ominous", "weak": "calm", "whisper": "tense"}.get(sc["mood"], sc["mood"]); put(mix_mus, sc["start"], pad(m, sc["dur"] + .5), 1.0)
-# per-line emphasis: heartbeat under panic/ominous lines, soft pulse under tense
-for sc in TL["scenes"]:
-    for l in sc["lines"]:
-        if l["mood"] in ("panic", "ominous", "tense") and l["w"] != "-" and (l["end"] - l["start"]) > 1.2:
-            bpm = 118 if l["mood"] == "panic" else 74; per = 60 / bpm; t = l["start"]
-            while t < l["end"]:
-                put(mix_sfx, t, thump(50, .3, .07), .22 if l["mood"] == "panic" else .13); put(mix_sfx, t + per * .28, thump(46, .25, .06), .13 if l["mood"] == "panic" else .08); t += per
 # ------------------------------------------------------------------ sound effects
 def click(d=.03): return hp(noise(d), 2500) * env(d, .0005, .006)
 def growl(d=1.2): t = tt(d); n = lp(noise(d), 380) * (.6 + .4 * np.sin(2 * np.pi * 26 * t)) * np.sin(np.pi * np.linspace(0, 1, len(t))); return n + sine(70, d) * .2 * np.sin(np.pi * np.linspace(0, 1, len(t)))
@@ -122,6 +104,7 @@ def squeak(d=.4): t = tt(d); f = 1500 + 900 * np.sin(2 * np.pi * 5 * t) * np.exp
 def step(run, surface):
     if surface == "snow": d = .16; return bp(noise(d), 900, 4200) * env(d, .004, .05) * (1 + .6 * (rng.random(int(d * SR)) > .7)) * (.8 if run else .5)
     d = .12; x = lp(noise(d), 900 if surface != "cloth" else 450) * env(d, .002, .025) * (.9 if run else .55); x += hp(noise(d), 3500) * env(d, .0005, .008) * .2 * (surface == "gravel"); return x
+NEWFX = {"hit","tick","rewind","tight","ting","breath","sneeze","slide","air","creak","glow","needles","static","engine","crack","crash","hum","alarm","zap","dark","blackout"}
 for e in EV:
     t, ty, nm = e["t"], e["type"], e.get("name")
     if ty == "trans":
@@ -135,6 +118,7 @@ for e in EV:
     elif ty == "card":
         put(mix_sfx, t, (sine(660, .3) + .4 * sine(990, .3)) * env(.3, .002, .08), .16); put(mix_sfx, t, hp(noise(.25), 1500) * env(.25, .01, .06), .09)
     elif ty == "fx":
+        if nm in NEWFX: continue
         if nm == "static": put(mix_sfx, t, hp(lp(noise(1.6), 4500), 600) * env(1.6, .02, .5) * (.5 + .5 * (rng.random(int(1.6 * SR)) > .5)), .22)
         elif nm == "hit": put(mix_sfx, t, thump(48, 1.2, .35), .8); put(mix_sfx, t, noise(.3) * env(.3, .001, .07), .3)
         elif nm == "dark": put(mix_sfx, t, thump(40, 1.5, .5), .7); put(mix_sfx, t, whoosh(1.2, 1500, 200), .25)
@@ -160,7 +144,7 @@ for e in EV:
         elif nm in ("knock", "clink"): pass   # placed on the words below
         elif nm == "blackout": put(mix_sfx, t + .8, thump(38, 2.5, .8), .9); put(mix_sfx, t + .8, whoosh(1.6, 1200, 100), .3)
     elif ty == "step":
-        sf_ = "snow" if e.get("set") in ("snowfield", "icedown", "pinecamp", "wall", "field", "stadium", "rail", "deck") and TL["scenes"][0]["id"] == "eve" else "cloth" if e.get("set") == "underpass" else "gravel" if e.get("set") in ("street", "depot") else "stone"
+        sf_ = "snow" if e.get("set") in ("snowfield", "lane", "gatehill", "drainin", "icedown", "pinecamp", "wall", "field", "stadium", "rail", "deck") and TL["scenes"][0]["id"] == "ghook" else "cloth" if e.get("set") == "underpass" else "gravel" if e.get("set") in ("street", "depot") else "stone"
         put(mix_sfx, t, step(e["run"], sf_), .3 if e["who"] != "B" else .12)
 # text-triggered effects (offset from the start of the matching word)
 def word_t(l, pat):
@@ -248,86 +232,126 @@ for sc in TL["scenes"]:
         if "plank" in tx and "lays" in tx: put(mix_sfx, word_t(l, "plank") + .4, thump(110, .3, .05) + clang(.3) * .15, .4)
         if "door opens" in tx or "pulls the steel door" in tx: put(mix_sfx, word_t(l, "opens|pulls"), creak(1.4) + clang(1.4) * .2, .4)
         if "padlock" in tx and "snapped" in tx: put(mix_sfx, word_t(l, "snapped"), clang(.6), .3)
-# ------------------------------------------------------------------ sting on frame one + the title whoosh
-put(mix_sfx, 0.0, thump(40, 2.2, .7), 1.0); put(mix_sfx, 0.0, whoosh(1.4, 4000, 150), .35)
-tl_ = next(sc for sc in TL["scenes"] if sc["id"] == "title"); put(mix_sfx, tl_["start"] - 3.0, whoosh(3.0, 250, 5800), .45); put(mix_sfx, tl_["start"] + .15, thump(46, 1.6, .5), .9)
-
-# ------------------------------------------------------------------ SILENT NIGHT: the carol (Gruber, 1818, public domain), winter wind, ice, fire, gates
-MEL = [(67,1.5),(69,.5),(67,1),(64,3),(67,1.5),(69,.5),(67,1),(64,3),(74,2),(74,1),(71,3),(72,2),(72,1),(67,3),(69,2),(69,1),(72,1.5),(71,.5),(69,1),(67,1.5),(69,.5),(67,1),(64,3),
-       (69,2),(69,1),(72,1.5),(71,.5),(69,1),(67,1.5),(69,.5),(67,1),(64,3),(74,2),(74,1),(77,1.5),(74,.5),(71,1),(72,3),(76,3),(72,1.5),(67,.5),(64,1),(67,1.5),(65,.5),(62,1),(60,6)]
-BASS = {64: 48, 67: 43, 62: 43, 65: 41, 60: 48, 69: 41, 71: 43, 72: 48, 74: 43, 76: 48, 77: 41}
+# ------------------------------------------------------------------ THE GIFT: a score that changes style every scene and stops dead before the big moments
 hz = lambda n: 440 * 2 ** ((n - 69) / 12)
-def carol(d, beat=.55, kind="choir", start_note=0, detune=0.0, semis=0.0):
-    o = np.zeros(int(d * SR)); t0 = 0.0; i = start_note
-    while t0 < d:
-        n, b = MEL[i % len(MEL)]; dur = b * beat; f = hz(n + semis) * (1 + detune * (rng.random() - .5)); tt_ = tt(dur + .6)
-        if kind == "box": x = (np.sin(2 * np.pi * f * tt_) + .3 * np.sin(2 * np.pi * 2 * f * tt_) + .12 * np.sin(2 * np.pi * 3.01 * f * tt_)) * np.exp(-tt_ / .5) * .22
-        else:
-            vib = 1 + .006 * np.sin(2 * np.pi * 5.2 * tt_); ph = 2 * np.pi * np.cumsum(f * vib) / SR; x = sum(np.sin(ph * h) * a for h, a in ((1, 1), (2, .45), (3, .25), (4, .12)))
-            for dv in (.996, 1.004): x += .7 * np.sin(ph * dv)
-            x = bp(x, 250, 1800) * np.minimum(1, np.minimum(tt_ / .12, np.maximum(0, (dur + .25 - tt_) / .35))) * .07
-            fb = hz(BASS.get(n, 48) + semis); x += np.sin(2 * np.pi * fb * tt_) * np.minimum(1, np.minimum(tt_ / .2, np.maximum(0, (dur + .2 - tt_) / .4))) * .05
-        a = int(t0 * SR); x = x[: max(0, len(o) - a)]; o[a:a + len(x)] += x; t0 += dur; i += 1
-    return o * np.minimum(1, np.minimum(tt(d) / 1.0, (d - tt(d)) / 1.5))
-def eerie(d, start_note=0):  # the Returned singing it back: lower, slower, many voices slightly out of step, a cold echo
-    x = sum(carol(d, beat=.6 + k * .012, kind="choir", start_note=start_note, detune=.02, semis=-3) for k in range(3)) * .6; x = lp(x, 1200)
-    e = np.zeros(len(x) + int(.45 * SR)); e[:len(x)] += x; e[int(.45 * SR):] += .45 * x; return e[:len(x)]
-def wind(d, g=1.0): t = tt(d); sw = (np.sin(2 * np.pi * t / 8) * .5 + .5) ** 2; return (lp(noise(d), 500) * (.07 + .09 * sw) + bp(noise(d), 800, 1600) * .02 * sw) * g
-def chime(): d = 2.0; return sum(np.sin(2 * np.pi * f * tt(d)) * np.exp(-tt(d) / dd) for f, dd in ((1568, .9), (2349, .6), (3136, .4))) * .12
-def cheer(d=2.5): return bp(noise(d), 500, 3000) * swell(d, .25) * .5 * (1 + .3 * np.sin(2 * np.pi * 7 * tt(d)))
-def mx(*xs):
-    n = max(len(x) for x in xs); o = np.zeros(n)
-    for x in xs: o[:len(x)] += x
-    return o
-def L_(sc, pat): return next((l for l in sc["lines"] if re.search(pat, l["t"])), None)
+_nc = {}
+def note(kind, n, d=.5):
+    k = (kind, n, round(d, 2))
+    if k in _nc: return _nc[k]
+    f = hz(n)
+    if kind == "pizz": L = .5; t = tt(L); x = sum(np.sin(2 * np.pi * f * h * t) * np.exp(-t * (7 + 5 * h)) / h for h in range(1, 7)) * np.minimum(1, t / .002) * .5
+    elif kind == "box": L = 1.3; t = tt(L); x = (np.sin(2 * np.pi * f * t) + .35 * np.sin(2 * np.pi * 2.76 * f * t) * np.exp(-t * 6) + .2 * np.sin(2 * np.pi * 5.4 * f * t) * np.exp(-t * 14)) * np.exp(-t / .42) * .4
+    elif kind == "str": t = tt(d); x = lp(sum(2 * ((t * f * r) % 1) - 1 for r in (.997, 1, 1.004)), 1900) * np.minimum(1, np.minimum(t / .012, (d - t) / .03)) * np.exp(-t * 2.2) * .22
+    elif kind == "bass": t = tt(d); x = lp(2 * ((t * f) % 1) - 1, 420) * np.minimum(1, np.minimum(t / .008, (d - t) / .03)) * .75
+    elif kind == "pad": t = tt(d); x = lp(sum(np.sin(2 * np.pi * f * r * t) + .3 * np.sin(4 * np.pi * f * r * t) for r in (.997, 1.003)), 1600) * np.minimum(1, np.minimum(t / .5, (d - t) / .7)) * .16
+    _nc[k] = x; return x
+def kick(): return np.sin(2 * np.pi * (46 + 90 * np.exp(-tt(.35) * 30)) * tt(.35)) * env(.35, .001, .1)
+def snare(): return hp(lp(noise(.2), 7000), 900) * env(.2, .001, .045) * .6 + thump(190, .2, .03) * .3
+def hat(): return hp(noise(.05), 7000) * env(.05, .0005, .012) * .35
+KICK, SNARE, HAT = kick(), snare(), hat()
+PROG = {"min": [(57, 60, 64), (53, 57, 60), (50, 53, 57), (52, 56, 59)], "warm": [(60, 64, 67), (57, 60, 64), (53, 57, 60), (55, 59, 62)], "dark": [(45, 51, 57), (44, 50, 56), (46, 52, 58), (45, 52, 57)]}
+def score(style, t0, d, bpm, key=0, lift=0.0):
+    """one scene of music on its own beat grid (16ths). lift: how much the energy grows across the scene"""
+    buf = np.zeros(int((d + 2) * SR)); s16 = 60 / bpm / 4; n = int(d / s16); P = PROG["warm" if style in ("home", "toy") else "dark" if style == "dread" else "min"]
+    def pl(t, x, g):
+        i = int(t * SR); x = x[: max(0, len(buf) - i)]; buf[i:i + len(x)] += x * g
+    for i in range(n):
+        t, bar, st = i * s16, i // 16, i % 16; ch = [c + key for c in P[bar % 4]]; k = 1 + lift * i / max(1, n)
+        if style == "toy":      # sneaky pizzicato with a walking bass
+            if st % 4 == 0: pl(t, note("pizz", ch[(st // 4) % 3] - 12), .5)
+            if st in (2, 6, 7, 10, 14): pl(t, note("pizz", ch[(i * 7 + bar) % 3] + 12), .3)
+            if st in (4, 12): pl(t, HAT, .5)
+        elif style == "heist":  # ticking hat, muted bass, short string stabs
+            if st % 2 == 0: pl(t, HAT, .8 if st % 4 == 0 else .4)
+            if st in (0, 3, 6, 10): pl(t, note("bass", ch[0] - 24, .16), .55 * k)
+            if st in (4, 12): pl(t, note("pizz", ch[2] + (12 if bar % 2 else 0)), .35)
+            if st == 0 and bar % 2: pl(t, note("pad", ch[1], 2.2), .4)
+        elif style == "chase":  # driving string ostinato and drums
+            pl(t, note("str", ch[[0, 2, 1, 2][i % 4]] + (12 if (bar % 4 > 1 and i % 2) else 0), s16 * 1.05), .5 * k)
+            if st in (0, 6, 8, 14): pl(t, KICK, .75 * k)
+            if st in (4, 12): pl(t, SNARE, .6 * k)
+            if st % 2 == 0: pl(t, HAT, .45)
+            if st % 4 == 0: pl(t, note("bass", ch[0] - 24, s16 * 3.4), .6 * k)
+        elif style == "pulse":  # tension: a low pulse that tightens
+            if st % 4 == 0: pl(t, note("bass", ch[0] - 24, .2), .6 * k)
+            if st in (0, 3): pl(t, thump(48, .3, .07), .4 * k)
+            if st % 2 == 0: pl(t, HAT, .25 * k)
+            if st == 0: pl(t, note("pad", ch[2], 16 * s16 + .4), .4); pl(t, note("pad", ch[0] + 13 if bar % 2 else ch[1] + 12, 16 * s16 + .4), .2)
+        elif style == "dread":  # almost nothing: a drone and a far-off broken music box
+            if st == 0: pl(t, note("pad", ch[0] - 12, 16 * s16 + .6), .8); pl(t, note("pad", ch[1] - 12, 16 * s16 + .6), .4)
+            if (i * 5 + bar) % 13 == 0: pl(t, note("box", ch[(i + bar) % 3] + 24), .16)
+        elif style == "street": # a pretty music-box waltz that is slightly wrong
+            if st % 4 == 0: pl(t, note("box", [ch[0], ch[2], ch[1], ch[2] + (1 if bar % 4 == 3 else 0)][st // 4] + 24), .4)
+            if st in (6, 14): pl(t, note("box", ch[1] + 24), .2)
+            if st == 0: pl(t, note("pad", ch[0], 16 * s16 + .5), .5); pl(t, note("pad", ch[2], 16 * s16 + .5), .3)
+        elif style == "home":   # warm: box melody over a pad and soft bass
+            if st in (0, 3, 6, 8, 12): pl(t, note("box", ch[[0, 1, 2, 1, 2][(0, 3, 6, 8, 12).index(st)]] + (24 if bar % 2 else 12)), .3)
+            if st == 0: [pl(t, note("pad", c, 16 * s16 + .5), .4) for c in ch]; pl(t, note("bass", ch[0] - 24, 8 * s16), .3)
+    t = tt(d + 2)[: len(buf)]; return buf * np.minimum(1, np.minimum(t / .05 + .2, np.maximum(0, (d + .5 - t) / .6)))
+STY = {"ghook": ("pulse", 132, 0, .6), "gbox": ("toy", 112, 0, 0), "ghole": ("chase", 140, 2, .2), "gpipe": ("dread", 80, 0, 0), "gslope": ("chase", 168, 3, .2), "glane": ("street", 96, -2, 0),
+       "groom": ("home", 84, 0, 0), "gcall": ("pulse", 100, -1, .5), "gtea": ("heist", 104, 0, .2), "gride": ("chase", 160, 0, .3), "gradio": ("heist", 116, 1, .5), "ggate": ("street", 88, 3, 0), "gclock": ("pulse", 120, 0, .4), "end": ("toy", 112, 0, 0)}
+MARKS = [("gbox", r"thread goes tight", "chase", 150, 0), ("gbox", r"An alarm clock\. Set", "pulse", 104, 0), ("gpipe", r"The eyes open", "chase", 156, -2), ("glane", r"The snowman blinks", "dread", 80, 0), ("gslope", r"one second, everything goes quiet", "chase", 168, 3), ("groom", r"old radio on the shelf", "pulse", 96, 0), ("gride", r"Eleven kilometres", "heist", 120, 0), ("gride", r"Fifty-five minutes", "chase", 164, 0), ("gclock", r"And she pours", "home", 84, 0), ("gclock", r"I never sent a clock", "dread", 76, 0)]
+HUSH = [r"^Wait\. Go back", r"^Ting\.$", r"in the dark breathes in", r"one second, everything goes quiet", r"snowman blinks", r"isn't even breathing", r"Biscuit sneezes", r"That's your voice", r"I'm already here", r"doesn't have any breath", r"^The hum dies", r"never sent a clock", r"own handwriting", r"wags his tail"]
 for sc in TL["scenes"]:
-    w = sc.get("winter", 0)
-    if w and sc["set"] in ("deck", "stadium", "field", "rail") : put(mix_amb, sc["start"], wind(sc["dur"], .4 + .8 * w), 1.0)
-    if sc["set"] == "pinecamp" or any(l.get("set2") == "pinecamp" for l in sc["lines"]): d = sc["dur"]; put(mix_amb, sc["start"], hp(noise(d), 1800) * (rng.random(int(d * SR)) > .9992) * 1.6 + lp(noise(d), 300) * .05, .5)
-sc_ = {sc["id"]: sc for sc in TL["scenes"]}
-def at(sid, pat, word=None):
-    sc = sc_.get(sid); l = L_(sc, pat) if sc else None
-    if not l: return None, None
-    return (word_t(l, word) if word else l["start"]), l
-# cold open: Haven's choir on the field, then the song comes back from the dark
-t0, l = at("eve", r"four hundred people are singing"); put(mix_mus, t0 - .4, carol(9.0), .9)
-t1, l = at("eve", r"singing it back"); put(mix_mus, t1 + 1.2, eerie(17.0), 1.0)
-# the title: a music box plays the first line
-tl_ = sc_["title"]; put(mix_mus, tl_["start"] + .2, carol(3.2, beat=.42, kind="box"), .9)
-# the first snowflake
-t, l = at("xfrost", r"drifts down out of the grey sky", "drifts"); put(mix_sfx, t, chime(), .5)
-t, l = at("xfrost", r"first snow of the year"); put(mix_mus, t - .3, carol(7.0, beat=.5, kind="box"), .55)
-# humming under the static
-t, l = at("xplan", r"under the static, somebody humming", "humming"); put(mix_sfx, t, lp(eerie(6.0), 700), .6)
-t, l = at("xplan", r"switches the radio off", "Click"); put(mix_sfx, t, mx(click(.04) * 5, thump(140, .04, .02)), .6)
-# ice: plates knocking the hull, the long groan when she stops, the hand on the ice
-for pat in (r"as big as tables",):
-    t, l = at("xice", pat)
-    if l: [put(mix_sfx, w, mx(thump(70, .5, .1), lp(noise(.3), 900) * env(.3, .002, .05)), .6) for w in words_t(l, "Bump")]
-t, l = at("xice", r"long, low groan", "groan"); d = 4.0; put(mix_sfx, t, creak(d) * .8 + lp(noise(d), 200) * swell(d, .3) * .6 + sine(38, d) * swell(d, .4) * .3, .7)
-t, l = at("xice", r"puts it flat against the ice", "flat"); put(mix_sfx, t, mx(thump(60, .6, .12), hp(noise(.2), 2000) * env(.2, .001, .03) * .5), .7)
-t, l = at("xleave", r"creaks, but it holds", "creaks"); put(mix_sfx, t, creak(1.2) + hp(noise(1.2), 2500) * env(1.2, .01, .25) * .3, .5)
-# the camp: the whole tune, hummed by dozens of voices far away
-t, l = at("xcamp", r"starts humming"); put(mix_mus, t + .5, lp(eerie(30.0), 900), .8)
-# the railcar: they all whisper as it passes (handled by the X line); a long rattle when the pump starts
-# Haven: the gate, the cheer, the lights coming on, the carol, the song sung back
-t, l = at("xarrive", r"The gate opens"); put(mix_sfx, t, lp(noise(2.2), 500) * swell(2.2, .4) + np.pad(clang(.8) * .3, (0, int(1.4 * SR))), .5)
-t, l = at("xarrive", r"gate closes behind her", "Clang"); put(mix_sfx, t, mx(clang(2.0), thump(50, 1.2, .3)), .8)
-t, l = at("xfield", r"claps his hands", "claps"); put(mix_sfx, t, hp(noise(.1), 900) * env(.1, .001, .02) * 2, .6); put(mix_sfx, t + .5, cheer(3.0), .7)
-t, l = at("xfield", r"Inside, the stadium"); put(mix_mus, t, carol(12.0, beat=.5, kind="box"), .45)
-t, l = at("xprep", r"connects them to the generator", "light"); put(mix_sfx, t, mx(thump(70, .3, .05), click(.05) * 4), .5); put(mix_sfx, t + .4, cheer(3.0), .8)
-t, l = at("xprep", r"kids scream with joy"); put(mix_sfx, t, cheer(2.6), .6)
-t, l = at("xcarol", r"And Haven sings"); t2, l2 = at("xcarol", r"Then the song ends"); put(mix_mus, t - .3, carol(t2 - t + 2.0, beat=.55) * 1.6, 1.0)
-t, l = at("xcarol", r"the song begins again"); put(mix_mus, t + .6, eerie(16.0), 1.1)
-# the wall: knocks at the gate, Theo alone, then the whole of Haven
-t, l = at("xwall", r"somebody knocks", "Three")
-if l:
-    ws = [w["s"] for w in l["words"] if re.search("short|long", w["w"])]; tt0 = ws[0] if ws else t
-    for k, g in enumerate((0, .3, .6, 1.3, 1.9, 2.5, 3.2, 3.5, 3.8)): put(mix_sfx, tt0 + g, knock1(), .6)
-t, l = at("xwall", r"Silent night\. Holy night\. All is calm\. All is bright"); put(mix_mus, t - .2, carol(l["end"] - t + 6, beat=.6, kind="box"), .55)
-t, l = at("xwall", r"the whole of Haven"); t2, l2 = at("xwall", r"listen to the end"); put(mix_mus, t - 1.0, carol((l2["end"] if l2 else t + 20) - t + 4, beat=.58) * 1.7, 1.0)
-t, l = at("xmorn", r"Christmas morning"); put(mix_mus, t, carol(14.0, beat=.5, kind="box"), .5)
-t, l = at("xmorn", r"jingling", "jingling"); [put(mix_sfx, t + k * .23, sum(np.sin(2 * np.pi * f * tt(.25)) * np.exp(-tt(.25) / .06) for f in (2800, 3900, 5100)) * .3, .35) for k in range(30)]
+    if sc["id"] not in STY: continue
+    segs = [(sc["start"],) + STY[sc["id"]]]
+    for sid, pat, st, bpm, key in MARKS:
+        l = next((l for l in sc["lines"] if sid == sc["id"] and re.search(pat, l["t"])), None)
+        if l: segs.append((l["start"], st, bpm, key, .2))
+    segs.sort(); 
+    for i, (t0, st, bpm, key, lift) in enumerate(segs):
+        t1 = segs[i + 1][0] if i + 1 < len(segs) else sc["start"] + sc["dur"]
+        if t1 - t0 > .5: put(mix_mus, t0, score(st, t0, t1 - t0, bpm, key, lift), {"dread": 1.0, "home": .8, "street": .8, "toy": .75}.get(st, .62))
+ALL = [l for sc in TL["scenes"] for l in sc["lines"]]
+for l in ALL:   # silence is the loudest cue: the music stops for these lines
+    if any(re.search(p, l["t"]) for p in HUSH):
+        a, b = int((l["start"] - .12) * SR), int((l["end"] + .25) * SR); g = np.ones(N); g[max(0, a):b] = 0; w = int(.05 * SR); lo, hi = max(0, a - w), min(N, b + int(.35 * SR)); g[lo:max(0, a)] = np.linspace(1, 0, max(0, a) - lo); g[b:hi] = np.linspace(0, 1, max(0, hi - b)); mix_mus *= g
+# ---- effects named in the script
+def ln(pat): return next((l for l in ALL if re.search(pat, l["t"])), None)
+def tickc(hi=0): return click(.05) * 1.6 + thump(1900 if hi else 1500, .05, .008) * .5
+def ting(): d = 1.6; t = tt(d); return sum(np.sin(2 * np.pi * f * t) * np.exp(-t / a) * g for f, a, g in ((2637, .5, 1), (5290, .25, .5), (7930, .12, .3))) * .3
+def ring(d): t = tt(d); return (np.sin(2 * np.pi * 2093 * t) + .6 * np.sin(2 * np.pi * 3150 * t) + .3 * np.sin(2 * np.pi * 5230 * t)) * (.35 + .65 * (np.sin(2 * np.pi * 15 * t) > 0)) * np.minimum(1, (d - t) / .1) * .22
+def icecrack(d=1.4): x = hp(noise(d), 900) * (rng.random(int(d * SR)) > .985) * env(d, .002, .5) * 2.5; return x + thump(70, d, .2) * .7 + np.sin(2 * np.pi * np.cumsum(np.linspace(1800, 300, int(d * SR))) / SR) * env(d, .001, .09) * .4
+def humm(d): t = tt(d); return lp(np.tanh((np.sin(2 * np.pi * 55 * t) + .7 * np.sin(2 * np.pi * 110.6 * t) + .4 * np.sin(2 * np.pi * 220.9 * t)) * 1.6), 900) * (.8 + .2 * np.sin(2 * np.pi * 3 * t)) * np.minimum(1, np.minimum(t / .6, (d - t) / .15)) * .4
+def motor(d, f0=52, f1=96): t = tt(d); f = np.linspace(f0, f1, len(t)) * (1 + .03 * np.sin(2 * np.pi * 5 * t)); ph = np.cumsum(f) / SR; return lp(2 * (ph % 1) - 1 + .5 * (2 * ((2.01 * ph) % 1) - 1), 850) * .4 * np.minimum(1, np.minimum(t / .1, (d - t) / .3)) + lp(noise(d), 500) * .08
+for e in EV:
+    if e.get("type") != "fx" or e["name"] not in NEWFX: continue
+    nm, t = e["name"], e["t"]; l = min(ALL, key=lambda l: abs(l["start"] - t)); d = max(.8, l["end"] - l["start"])
+    if nm == "hit": put(mix_sfx, t, thump(46, 1.4, .4), .85); put(mix_sfx, t, lp(noise(.4), 2600) * env(.4, .001, .08), .5); put(mix_sfx, t - .28, whoosh(.32, 400, 4200), .3)
+    elif nm == "tick":
+        for k in range(int(d / .5) + 1): put(mix_sfx, t + k * .5, tickc(k % 2), .5)
+    elif nm == "rewind": f = np.linspace(500, 3200, int(1.1 * SR)) * (1 + .15 * np.sign(np.sin(2 * np.pi * 21 * tt(1.1)))); put(mix_sfx, t, np.sin(2 * np.pi * np.cumsum(f) / SR) * .12 + bp(noise(1.1), 800, 5000) * .25 * (np.sin(2 * np.pi * 21 * tt(1.1)) > 0), .6)
+    elif nm == "tight": w = word_t(l, "tight|catches|twitches|pulls"); [put(mix_sfx, w + k, note("pizz", 40 - j * 2), .9) for j, k in enumerate((0, .28, .56) if "witch" in l["t"] else (0,))]; put(mix_sfx, w, creak(.6), .35)
+    elif nm == "ting": put(mix_sfx, word_t(l, "ting"), ting(), .7)
+    elif nm == "breath": x = bp(noise(1.7), 500, 2400) * swell(1.7, .75); put(mix_sfx, word_t(l, "breathes"), x, .55); put(mix_sfx, l["end"] + .35, x[::-1] * .7, .5)
+    elif nm == "sneeze": put(mix_sfx, t + .05, bp(noise(.35), 900, 5000) * swell(.35, .8), .25); put(mix_sfx, t + .42, hp(noise(.25), 1500) * env(.25, .002, .05) * 1.4 + thump(520, .25, .04) * .5, .7); put(mix_sfx, t + .5, ting(), .5)
+    elif nm == "slide": put(mix_sfx, t, bp(noise(d + 1), 500, 3500) * swell(d + 1, .5), .4); put(mix_sfx, t, squeak(.5), .15)
+    elif nm == "air": put(mix_sfx, t, bp(noise(d + .4), 300, 1200) * swell(d + .4, .5), .25)
+    elif nm == "creak": put(mix_sfx, word_t(l, "opens|turns"), creak(1.5), .6)
+    elif nm == "glow": [put(mix_sfx, t + k * .09, note("box", n), .25) for k, n in enumerate((72, 76, 79, 84, 88))]
+    elif nm == "needles": [put(mix_sfx, word_t(l, "somebody") + k * .24, click(.04) * 1.2 + thump(2600, .04, .006) * .4, .45) for k in range(8)]
+    elif nm == "static": put(mix_sfx, t, hp(lp(noise(d + .5), 4500), 600) * (.5 + .5 * (rng.random(int((d + .5) * SR)) > .5)) * swell(d + .5, .15), .22); put(mix_sfx, t, click(.04) * 4, .5)
+    elif nm == "engine": [put(mix_sfx, t + .5 + k * .5, motor(.35, 40, 52), .5) for k in range(2)]; put(mix_sfx, t + 1.6 if "dig" in l["t"] else t, motor(max(1.2, d - 1), 45, 90), .5)
+    elif nm == "crack": put(mix_sfx, word_t(l, "crack"), icecrack(), .9); put(mix_sfx, word_t(l, "crack") + .5, icecrack(1.0), .5)
+    elif nm == "crash": [put(mix_sfx, t + .6 + k * .3, icecrack(1.6), .7) for k in range(5)]; put(mix_sfx, t + .9, lp(noise(3), 900) * swell(3, .2), .8)
+    elif nm == "alarm": put(mix_sfx, t, ring(d + .9), .7)
+    elif nm == "zap": w = word_t(l, "pours"); put(mix_sfx, w, lp(noise(.5), 1500) * swell(.5, .5), .4); x = hp(noise(1.1), 1500) * (rng.random(int(1.1 * SR)) > .7) * env(1.1, .002, .35) + np.sign(sine(120, 1.1)) * env(1.1, .002, .3) * .3; put(mix_sfx, w + .35, x, .8); put(mix_sfx, w + .35, thump(60, 1, .2), .8)
+    elif nm == "dark": f = np.linspace(110, 28, int(1.4 * SR)); put(mix_sfx, t, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.linspace(.7, 0, int(1.4 * SR)), .7)
+    elif nm == "blackout": put(mix_sfx, l["end"] + .1, thump(36, 3, .9), 1.0)
+# the transmitter hum runs from the button to the tea
+a, b = ln(r"^He pushes the button"), ln(r"^And she pours")
+if a and b: put(mix_sfx, a["start"] + .3, humm(b["end"] - a["start"]) , .34)
+# engines under the snowmobile ride and the sign under the slope
+a, b = ln(r"^Fifty-five minutes"), ln(r"falls in behind them")
+if a and b: put(mix_amb, a["start"], motor(b["end"] - a["start"] + .5, 78, 104), .42)
+a, b = ln(r"^Down the hill"), ln(r"It's a ramp")
+if a and b: x = bp(noise(b["end"] - a["start"]), 350, 2600); put(mix_amb, a["start"], x * np.minimum(1, tt(len(x) / SR)), .3)
+for l in ALL:   # Biscuit's bell and the ticking countdown sprinkled where the picture shows them
+    if re.search(r"^Merry Christmas", l["t"]) and l["w"] != "N": put(mix_sfx, l["start"] - .1, ting(), .15)
+    if re.search(r"^They land on", l["t"]): put(mix_sfx, l["start"] + .15, clang(.8), .6)
+    if re.search(r"boom|car alarm|lands? hard", l["t"], re.I): put(mix_sfx, l["start"] + .2, thump(50, 1, .25), .7)
+put(mix_sfx, 0.0, thump(40, 1.6, .5), .9)
+
 # ------------------------------------------------------------------ final mix
 out = mix_voc * 1.0 + (mix_amb * .9 + mix_mus * .8) * duck + mix_sfx * (1 - .25 * lp(voice_env, 3, 1).clip(0, 1))
 fade = np.minimum(1, (N / SR - np.arange(N) / SR) / 1.2); out = np.tanh(out * 1.05) * .95 * fade
