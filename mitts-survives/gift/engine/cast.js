@@ -141,6 +141,7 @@ function human(c, o) {
       c.beginPath(); c.moveTo(-.14, -.15); c.quadraticCurveTo(-.22, -.17, -.25, -.11); c.quadraticCurveTo(-.2, -.13, -.16, -.11); c.closePath(); c.fill();
       c.beginPath(); c.moveTo(-.17, -.08); c.quadraticCurveTo(-.24, -.07, -.255, -.02); c.quadraticCurveTo(-.21, -.05, -.17, -.03); c.closePath(); c.fill();
       c.fillStyle = 'rgba(255,255,255,.09)'; ell(c, .0, -.17, .08, .018, -.15); c.fill(); }
+    if (K === 'theo' && window.THEOHAT && THEOHAT(o)) drawHat(c);
     if (K === 'marlow') { // yellow hard hat with a brim, grey sideburn, a smear of white paint on the cheek
       c.fillStyle = '#e8b830'; c.beginPath(); c.arc(0, -.06, .185, Math.PI * 1.05, Math.PI * 1.95); c.closePath(); c.fill(); rr(c, -.2, -.085, .42, .04, .02); fl(c, '#d6a420'); c.fillStyle = 'rgba(255,255,255,.35)'; ell(c, -.04, -.17, .07, .016, -.2); c.fill();
       c.fillStyle = '#9a9aa0'; rr(c, -.165, -.05, .045, .1, .02); c.fill(); c.fillStyle = 'rgba(255,255,255,.8)'; ell(c, .05, .06, .03, .012, .4); c.fill(); }
