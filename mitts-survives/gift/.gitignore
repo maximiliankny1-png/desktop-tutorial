@@ -19,3 +19,7 @@ promos2.log
 promos3.log
 voice.log
 voice2.log
+stem.wav
+lintA.json
+lintB.json
+*.log
