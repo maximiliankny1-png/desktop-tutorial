@@ -156,7 +156,7 @@ scene("glane", "lane", "Juniper Lane", ("15:40", "16:10"), "ominous", [
 # ---------------------------------------------------------------- 6. NUMBER SEVENTEEN (second big spectacle, ~6 min)
 scene("groom", "granny", "Number seventeen", ("16:12", "17:30"), "warm", [
     L("N", "Inside, everything is yellow.", "whisper", cam="at 1100 520 .72", fx="glow"),
-    L("N", "Mittens. On the lamps. On the walls. From the floor to the ceiling. Hundreds, and hundreds, of little yellow mittens.", "ominous", cam="at 700 380 1.3", cut="0.25:at 1300 300 1.3; 0.5:at 1100 520 .72", act="M:walk 760 +.3; B:run 480 +.3; T:walk 160 +.9"),
+    L("N", "Mittens. On the lamps. On the walls. From the floor to the ceiling. Hundreds, and hundreds, of little yellow mittens.", "ominous", cam="at 700 380 1.3", cut="0.25:at 1300 300 1.3; 0.5:at 1100 520 .72", act="M:walk 760 +.3; B:run 480 +1.3; T:walk 160 +1.7"),
     L("N", "Twelve hundred and twenty-one. One for every day that he didn't come.", "weak", cam="insert tally"),
     L("N", "And in the corner, in a big green chair, somebody is knitting.", "ominous", cam="at 1750 600 1.1", cut="0.55:insert needles", fx="needles"),
     L("N", "Her feet are bare. And wet. And blue.", "ominous", cam="insert feet"),

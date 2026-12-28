@@ -40,7 +40,7 @@ for sc in TL["scenes"]:
             y = np.tanh(bp(y, 500, 2600) * 3.2) * .8; e = np.zeros(len(y) + int(.75 * SR)); e[:len(y)] += y; e[int(.28 * SR):int(.28 * SR) + len(y)] += .32 * y; e[int(.62 * SR):int(.62 * SR) + len(y)] += .16 * lp(y, 1800); y = e
         if l["w"] == "X":   # the Pale through the radio: a little lower (resample trick, -1.4 st), thin speaker, a cold echo
             y = librosa.resample(y, orig_sr=SR, target_sr=int(SR * 2 ** (1.4 / 12))); y = np.tanh(bp(y, 300, 2800) * 2.2) * .8
-            e = np.zeros(len(y) + int(.32 * SR)); e[:len(y)] += y; e[int(.32 * SR):] += .38 * y; y = e + .02 * hp(noise(len(e) / SR), 2000)
+            e = np.zeros(len(y) + int(.32 * SR)); e[:len(y)] += y; e[int(.32 * SR):] += .38 * y; n_ = hp(noise(len(e) / SR + .01), 2000)[:len(e)]; y = e + .02 * n_
         put(mix_voc, l["start"], y, VG.get(l["w"], 1)); a = int(l["start"] * SR); voice_env[a:a + len(y)] = np.maximum(voice_env[a:a + len(y)], 1)
 duck = 1 - .45 * lp(voice_env, 3, 1).clip(0, 1)
 # ------------------------------------------------------------------ ambience per set

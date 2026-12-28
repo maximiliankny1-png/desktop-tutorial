@@ -23,7 +23,7 @@ human = function (c, o) { const t = window.__T || 0, S = SC_(t); if (ISG(S) && S
   if (o.kind === 'mitts' && o.id !== 'Z' && (o.mitOn || mitNow(S, t))) { const L = LOOKS.mitts, k = L.hand, a = mittensGiven; mittensGiven = () => 0; L.hand = YEL; try { _humanG(c, o); } finally { L.hand = k; mittensGiven = a; } return; } _humanG(c, o); };
 
 // ===================================================================== HUD: one thing only, the clock that is running out
-const CLK = { ghole: [709, 700], gpipe: [694, 670], gslope: [670, 668], glane: [185, 165], groom: [163, 96], gcall: [95, 91], gtea: [80, 76], gride: [75, 8], gradio: [4, 0] };
+const CLK = { ghole: [709, 700], gpipe: [694, 670], gslope: [670, 668], glane: [185, 165], groom: [163, 96], gcall: [95, 91], gtea: [80, 78], gride: [75, 8], gradio: [4, 0] };
 drawHUD = function (c, t, S) { c.save(); c.setTransform(SS, 0, 0, SS, 0, 0);
   if (S.id === 'gbox') { const lt = t - S.start, k = Math.min(bo(lt / .35), 1.06), out = clamp((3.3 - lt) / .3); if (out > 0) { c.globalAlpha = out; c.translate(960, 190); c.rotate(-.025); c.scale(k, k); c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.font = '400 210px Anton'; c.lineWidth = 30; c.strokeStyle = '#1a0f4a'; c.strokeText('THE GIFT', 0, 0); c.fillStyle = YEL; c.fillText('THE GIFT', 0, 0); c.font = '700 40px Poppins'; c.lineWidth = 14; c.strokeText('MITTS SURVIVES', 0, -138); c.fillStyle = '#fff'; c.fillText('MITTS SURVIVES', 0, -138); } c.restore(); return; }
   const K = CLK[S.id]; if (!K || (S.id === 'ghole' && t < LN(S, /Be back before/).start)) { c.restore(); return; }

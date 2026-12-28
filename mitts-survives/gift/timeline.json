@@ -6316,7 +6316,7 @@
      "mood": "ominous",
      "cam": "at 700 380 1.3",
      "cut": "0.25:at 1300 300 1.3; 0.5:at 1100 520 .72",
-     "act": "M:walk 760 +.3; B:run 480 +.3; T:walk 160 +.9",
+     "act": "M:walk 760 +.3; B:run 480 +1.3; T:walk 160 +1.7",
      "idx": 1,
      "wav": "vo/e972c246f3ba.wav",
      "start": 325.311,
