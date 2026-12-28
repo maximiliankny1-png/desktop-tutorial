@@ -31,7 +31,7 @@ Mostly creator guides and tool blogs, so treat the numbers as rules of thumb. Th
 6. **Set pieces near 0:00, 2:30, 5-6 min and the end.** Quiet, emotional scenes go between them, never first.
 7. **A clock or goal on screen** (THE GIFT: the alarm clock counting to nine).
 8. **Silence is an effect.** The music changes style per scene and stops dead before a scare or a joke.
-9. **8-12 minutes** unless the story earns more.
+9. **8-13 minutes (The Gift: 13, the user's choice)** unless the story earns more.
 10. **Never announce the ending.** Last picture = the next question.
 
 ## Rules for promos and thumbnails
