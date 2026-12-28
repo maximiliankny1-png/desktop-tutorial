@@ -1,6 +1,6 @@
 {
  "harness": "1.1",
- "skill": "f578aba9.65d89359",
+ "skill": "f578aba9.3a920286",
  "name": "Project Progress",
  "prompt": "a widget for my iphone that tracks how much progress I'm at, percentage wise, on projects I'm working on in individual claude chats, like Count to 15 or Chess 67",
  "look": {
@@ -9,7 +9,7 @@
   "idea": "How far along each of my projects is",
   "hero": "percent done per project",
   "archetype": "level",
-  "palette": "warm peach, deep terracotta",
+  "palette": "white, deep terracotta",
   "type": "rounded"
  },
  "hosts": [],
