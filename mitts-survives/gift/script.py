@@ -194,6 +194,7 @@ scene("gcall", "granny", "The boy who calls", ("17:30", "17:34"), "ominous", [
     L("G", "A nice boy. Green hoodie. Red headband. He carried your present for me.", "warm", cam="close G", cut="0.35:insert carrier"),
     L("N", "The bare footprints. Right up to the tree.", "ominous", cam="insert prints2", fx="hit"),
     L("T", "Mitts. There's another you.", "whisper", cam="talk T"),
+    L("M", "There can't be another me. One of me is already too much.", "tense", cam="close M"),
     L("N", "And he never left Haven. He's been inside since last night.", "ominous", cam="insert inside"),
     L("N", "Haven. Four hundred and one people. Mrs. Okafor. The captain.", "ominous", cam="insert vision2"),
     L("M", "Mrs. Okafor! Come in! Somebody's going to open the gate!", "panic", cam="close M"),
@@ -263,6 +264,9 @@ scene("gride", "ride", "Grandpa's snowmobile", ("20:05", "20:52"), "panic", [
     L("N", "Grandma gets off. She walks to the front. And she kicks it.", "tense", cam="ridecam 9 1.15", fx="kick"),
     L("N", "The engine starts!", "glad", cam="ridecam 10 1.1", fx="engine"),
     L("G", "That's how your grandpa did it.", "warm", cam="ridecam 3 2.2"),
+    L("T", "Be honest. How do I look in this hat?", "tense", cam="ridecam 2 1.7"),
+    L("M", "Theo! We have eight minutes!", "panic", cam="ridecam 1 1.8"),
+    L("G", "Very handsome, dear.", "warm", cam="ridecam 3 2.2"),
     L("N", "There's Haven. Eight minutes to nine. And the gate is already opening.", "ominous", cam="insert gateopen", fx="hit"),
 ], cast={}, day=18, winter=1, night=1)
 
