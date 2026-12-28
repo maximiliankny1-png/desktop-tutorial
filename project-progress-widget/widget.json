@@ -1,8 +1,8 @@
 {
  "harness": "1.1",
- "skill": "f578aba9.83275133",
+ "skill": "f578aba9.681a8f76",
  "name": "Project Progress",
- "prompt": "a widget for my iphone that tracks how much progress I'm at, percentage wise, on projects I'm working on in individual claude chats, like my unity game or Chess67",
+ "prompt": "a widget for my iphone that tracks how much progress I'm at, percentage wise, on projects I'm working on in individual claude chats, like Count to 15 or Chess 67",
  "look": {
   "level": 3,
   "style": "Block build",

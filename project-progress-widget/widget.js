@@ -3,7 +3,7 @@ const FULL = { maxWidth: "infinity", maxHeight: "infinity" };
 const ground = P("#FFBFDC", "#3E162B"), ink = P("#331123", "#FFECF4"), gray = P("#331123BF", "#FFECF4B8");
 const accent = P("#800953", "#FFA9D2"), empty = P("#33112333", "#FFECF433");
 const t = (s, font, weight = "regular", o = {}) => Text(String(s), { font, weight, color: ink, lineLimit: 1, ...o });
-const START = [{ name: "Chess67", percent: 0 }, { name: "Unity game", percent: 0 }];
+const START = [{ name: "Chess 67", percent: 0 }, { name: "Count to 15", percent: 0 }];
 
 const settingsOf = ctx => ctx.settings ?? Object.fromEntries(Object.entries(widget.settings).map(([key, s]) => [key, s.default]));
 const stepOf = ctx => +settingsOf(ctx).option || 5;
@@ -79,5 +79,5 @@ widget = {
       Progress({ value: p.pct, total: 100 })); },
     inline: ctx => { const p = latest(ctx); return Text(p.name.slice(0, 14) + " " + p.pct + "%", { lineLimit: 1 }); },
   },
-  control: ctx => { const p = latest(ctx); return { title: "Add progress", value: p.name.slice(0, 9) + " " + p.pct + "%", icon: "plus", action: "add" }; },
+  control: ctx => { const p = latest(ctx); return { title: "Add progress", value: (p.name + " " + p.pct + "%").length <= 14 ? p.name + " " + p.pct + "%" : p.pct + "% done", icon: "plus", action: "add" }; },
 };
