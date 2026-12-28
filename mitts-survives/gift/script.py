@@ -122,7 +122,7 @@ scene("gtoll", "toll", "The toll booth", ("11:50", "12:05"), "tense", [
     L("N", "One silver bell. The man holds it up to his ear. And he smiles.", "warm", cam="insert counter", cut="0.38:at 1330 600 2.3", fx="ting"),
     L("N", "The barrier goes up.", "glad", cam="at 1950 540 .85", fx="creak"),
     L("X", "Have a nice day.", "warm", cam="at 1330 600 2.3"),
-    L("N", "They walk past the frozen cars. Thirty drivers, waiting in line for three years.", "ominous", cam="at 2500 580 .75", cut="0.5:at 3100 580 .8", act="T:walk 3560 +.0; B:run 3200 +.9; M:walk 2860 +.8"),
+    L("N", "They walk past the frozen cars. Thirty drivers, waiting in line for three years.", "ominous", cam="at 2500 580 .75", cut="0.5:at 3100 580 .8", place="T:2060", act="T:walk 3560 +.0; B:run 3200 +.9; M:walk 2860 +.8"),
     L("T", "I hate this road.", "whisper", cam="talk T"),
     L("N", "And Theo leans on a car.", "calm", cam="at 3560 620 1.15"),
     L("N", "The alarm goes off!", "panic", cam="insert caralarm", fx="horn"),
