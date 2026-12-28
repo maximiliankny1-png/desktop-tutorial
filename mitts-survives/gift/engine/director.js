@@ -47,7 +47,7 @@ function simulate() {
         const l = last(id), t0 = L.start - .1 + (dl ? +dl : 0), nowX = posAt(l, t0), sz = id === 'B' ? SZ.B : SZ[id];
         if (pose === 'face') { seg(id, { t0: t0 - .05, x0: nowX, x1: nowX, pose: (l.moving && t0 < l.t1) || l.pose === 'push' ? 'stand' : l.pose, flip: +tx < 0 ? -1 : 1, turn: true }); return; }
         if (tx != null && (pose === 'walk' || pose === 'run' || pose === 'push')) {
-          const x1 = +tx, dist = Math.abs(x1 - nowX); let dur = Math.max(.5, dist / (SPEED[pose] * sz));
+          const x1 = +tx, dist = Math.abs(x1 - nowX); let dur = Math.max(.5, dist / (SPEED[pose] * sz * (id === 'B' ? (pose === 'run' ? 2.3 : 1.6) : 1)));
           if (at) { const Lt = S.lines[L.idx + +at]; if (Lt) dur = Math.max(.5, Lt.start - .15 - t0); }
           const f = x1 >= nowX ? 1 : -1; seg(id, { t0, t1: t0 + dur, x0: nowX, x1, pose, flip: f, moving: true, turn: true });
           seg(id, { t0: t0 + dur, x0: x1, x1, pose: pose === 'push' ? 'push' : 'stand', flip: f, still: pose === 'push', turn: true });
@@ -386,7 +386,7 @@ function renderFrame(f) {
 }
 function drawSplash(c, p, name, dur) { const k = bo(p / .4), out = clamp((dur - p) / .3); c.save(); c.setTransform(SS, 0, 0, SS, 0, 0); c.fillStyle = `rgba(6,8,18,${.55 * Math.min(clamp(p / .3), out)})`; c.fillRect(0, 0, W, H); c.translate(960, 480); c.rotate(-.04); c.scale(k, k); c.globalAlpha = out; label(c, name, 0, 0, 260, '#fff', 'center'); label(c, 'POPULATION 400', 0, 150, 60, '#f2b14a', 'center'); c.restore(); }
 window.renderFrame = renderFrame; window.TOTAL_FRAMES = TOTAL_FRAMES; window.grab = (q = .93) => cv.toDataURL('image/jpeg', q);
-window.READY = document.fonts.load('700 40px Poppins').then(() => document.fonts.load('italic 700 40px Poppins'));
+window.READY = Promise.all(['400 40px Anton', '400 40px "Permanent Marker"'].map(f => document.fonts.load(f))).then(() => document.fonts.load('700 40px Poppins')).then(() => document.fonts.load('italic 700 40px Poppins'));
 
 // mouth opening while speaking: each word is split into syllables (~1 per 3 letters), each syllable opens and closes smoothly;
 // louder words (longer, or ending a phrase) open wider; between close words the mouth stays slightly parted

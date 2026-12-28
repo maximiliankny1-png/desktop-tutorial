@@ -47,7 +47,7 @@ scene("gbox", "field", "The box", ("09:10", "09:20"), "tense", [
 
 # ---------------------------------------------------------------- 2. THE DRAIN MOUTH (inside the wall)
 scene("ghole", "drainin", "The hole in the wall", ("09:12", "09:25"), "tense", [
-    L("N", "The thread goes behind the firewood. Into an old drain. A drain that nobody knew was there.", "tense", cam="at 760 600 .8", cut="0.45:at 1200 720 1.5", act="M:walk 800 +.1; B:walk 1010 +.1"),
+    L("N", "The thread goes behind the firewood. Into an old drain. A drain that nobody knew was there.", "tense", cam="at 760 600 .8", cut="0.45:at 1200 720 1.5", act="M:walk 800 +.5; B:run 1010 +.1"),
     L("C", "So that's how it got in.", "tense", cam="talk C", act="C:walk -330 +.0"),
     L("O", "And if one of them can get in, so can four hundred.", "tense", cam="talk O"),
     L("N", "The thread twitches. Three times. Like somebody waving.", "ominous", cam="insert twitch", fx="tight"),
@@ -62,7 +62,7 @@ scene("ghole", "drainin", "The hole in the wall", ("09:12", "09:25"), "tense", [
 
 # ---------------------------------------------------------------- 3. THE PIPE
 scene("gpipe", "pipe", "The pipe", ("09:26", "09:50"), "ominous", [
-    L("N", "The pipe is black, and wet, and very long. The yellow thread runs down the middle, into the dark.", "ominous", cam="at 500 600 .85", cut="0.5:at 900 640 1.05", act="M:walk 1050 +.0; T:walk 420 +.0; B:walk 1300 +.0"),
+    L("N", "The pipe is black, and wet, and very long. The yellow thread runs down the middle, into the dark.", "ominous", cam="at 500 600 .85", cut="0.5:at 900 640 1.05", act="M:walk 1050 +.3; T:walk 420 +.3; B:run 1300 +.0"),
     L("N", "And with every step, Biscuit's new silver bell goes ting.", "calm", cam="at 1250 700 1.5", fx="ting"),
     L("T", "What did you promise her?", "calm", cam="talk T"),
     L("N", "She phoned him, the night before the bomb. She asked when he was coming to see her.", "warm", cam="insert phone"),
@@ -73,12 +73,12 @@ scene("gpipe", "pipe", "The pipe", ("09:26", "09:50"), "ominous", [
     L("N", "It's one of the Returned. Sitting against the wall. Fast asleep.", "ominous", cam="at 2100 700 1.5"),
     L("T", "Mitts. The bell.", "whisper", cam="talk T"),
     L("N", "Mitts closes his hand around the bell.", "tense", cam="insert bell"),
-    L("N", "One step past it. Two steps. Three. Theo isn't even breathing.", "whisper", cam="at 1900 640 .95", act="B:walk 2680 +.0; M:walk 2440 +.0; T:walk 1800 +.1"),
+    L("N", "One step past it. Two steps. Three. Theo isn't even breathing.", "whisper", cam="at 1900 640 .95", act="B:run 2680 +.0; M:walk 2440 +.5; T:walk 1800 +.6"),
     L("N", "Biscuit sneezes.", "glad", cam="close B", fx="sneeze"),
     L("N", "The eyes open.", "ominous", cam="insert eyes", fx="hit"),
     L("N", "And it isn't one. The whole wall is moving!", "panic", cam="at 1900 640 .8"),
     L("T", "Run!", "panic", cam="close T"),
-    L("N", "Light! The end of the pipe! And after the end of the pipe, there's nothing. Just a very steep hill.", "panic", cam="at 3100 620 .85", cut="0.32:at 3700 620 .85; 0.72:insert cliff", act="B:run 4500 +.0; M:run 4180 +.0; T:run 3800 +.0"),
+    L("N", "Light! The end of the pipe! And after the end of the pipe, there's nothing. Just a very steep hill.", "panic", cam="at 3100 620 .85", cut="0.32:at 3700 620 .85; 0.72:insert cliff", act="B:run 4500 +.0; M:run 4180 +.45; T:run 3800 +.55"),
 ], cast={"M": (420, "stand"), "B": (700, "stand"), "T": (40, "stand")}, day=18, winter=1, night=1)
 
 # ---------------------------------------------------------------- 4. THE SIGN RIDE (first big spectacle, ~3 min)
@@ -111,7 +111,7 @@ scene("glane", "lane", "Juniper Lane", ("15:40", "16:10"), "ominous", [
     L("N", "Two children pat a snowman. And pat it. And pat it.", "ominous", cam="at 3020 700 1.35"),
     L("T", "They're doing the last normal thing they remember.", "weak", cam="talk T"),
     L("N", "Then the yellow thread twitches. And every head in the street turns to look at it.", "ominous", cam="insert twitch2", cut="0.42:at 1800 560 .62", fx="tight"),
-    L("N", "So they walk. Slowly. Don't run. Don't shout. Don't look at the snowman.", "whisper", cam="at 1700 600 .85", cut="0.55:at 2400 600 .85", act="B:walk 3480 +.0; M:walk 3240 +.0; T:walk 2840 +.0"),
+    L("N", "So they walk. Slowly. Don't run. Don't shout. Don't look at the snowman.", "whisper", cam="at 1700 600 .85", cut="0.55:at 2400 600 .85", act="B:run 3480 +.0; M:walk 3240 +.3; T:walk 2840 +.4"),
     L("N", "Mitts looks at the snowman.", "whisper", cam="close M", act="M:face -1 +.2"),
     L("N", "The snowman blinks.", "ominous", cam="insert snowman", fx="hit"),
     L("N", "Number seventeen. The last house. The thread goes under the door.", "tense", cam="at 4150 560 .85", cut="0.55:at 4300 760 1.6", act="M:walk 4080 +.0; B:walk 3860 +.1; T:walk 3560 +.0"),
@@ -130,7 +130,7 @@ scene("groom", "granny", "Number seventeen", ("16:12", "17:30"), "warm", [
     L("G", "I'll come at Christmas, Grandma. I promise.", "weak", cam="close G"),
     L("N", "It's her voice. But those are his words. The last ones he ever said to her.", "weak", cam="close M", cut="0.5:insert phone2"),
     L("N", "The Returned hold on to the last thing you told them. And they wait.", "weak", cam="at 1250 560 .95"),
-    L("N", "Mitts kneels down in front of her. He pulls on the mitten. It's a bit small now.", "warm", cam="at 1450 640 1.2", cut="0.5:insert putmitten", act="M:walk 1340 +.0; M:kneel +2.0"),
+    L("N", "Mitts kneels down in front of her. He pulls on the mitten. It's a bit small now.", "warm", cam="at 1450 640 1.2", cut="0.5:insert putmitten", act="M:walk 1395 +.0; M:kneel +2.0"),
     L("M", "It's Christmas, Grandma. I came.", "weak", cam="at 1500 640 1.6"),
     L("N", "Nothing.", "whisper", cam="close G"),
     L("N", "And then one cold hand comes up, and pats his cheek.", "warm", cam="at 1500 640 1.9"),
@@ -175,7 +175,7 @@ scene("gride", "ride", "Grandpa's snowmobile", ("20:05", "20:52"), "panic", [
     L("N", "Eleven kilometres away, Grandma opens the garage.", "tense", cam="garage 0 .8", fx="creak"),
     L("N", "Under a sheet, under three years of dust: Grandpa's snowmobile. With flames on it.", "glad", cam="garage 1 1.15"),
     L("G", "Don't tell your mother.", "warm", cam="garage 2 2.0"),
-    L("N", "It takes one hour to dig it out. And one more hour to make it start.", "tense", cam="garage 3 1.3", fx="engine"),
+    L("N", "It takes ten minutes to dig it out. And ten more to make it start.", "tense", cam="garage 3 1.3", fx="engine"),
     L("N", "Fifty-five minutes left. Go!", "panic", cam="insert clockhud2", cut="0.62:ridecam 0 .8", fx="engine"),
     L("N", "Mitts drives! Theo holds on to Biscuit! And Grandma sits at the back, and knits!", "panic", cam="ridecam 1 1.5", cut="0.27:ridecam 2 1.5; 0.6:ridecam 3 1.7"),
     L("N", "Down Juniper Lane! Every pale head turns. One of them waves.", "glad", cam="ridecam 5 .8"),
@@ -223,7 +223,7 @@ scene("ggate", "gatehill", "Nine o'clock", ("21:00", "21:04"), "ominous", [
     L("O", "What a waste.", "calm", cam="insert teaface"),
     L("N", "And she pours!", "panic", cam="insert teazap", fx="zap"),
     L("N", "The hum dies.", "calm", cam="at 1900 520 .6", fx="dark"),
-    L("N", "And everybody stops. Hundreds of them. One step from the gate.", "calm", cam="at 2500 560 .8"),
+    L("N", "And everybody stops. Hundreds of them. One step from the gate.", "calm", cam="at 2850 600 .72"),
     L("N", "Then, very slowly, Grandma turns around.", "warm", cam="close G", act="G:face -1 +.9"),
     L("G", "Why are you standing in the snow without a hat?", "warm", cam="close G"),
     L("N", "Mitts laughs, and cries, and holds on to her as if she could blow away.", "warm", cam="at 1800 620 1.4", act="M:run 1870 +.0"),

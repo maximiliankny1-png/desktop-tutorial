@@ -315,7 +315,7 @@ function mittensGiven(S, t) { const ci = SC.findIndex(s => s.id === 'xcamp'), si
 function theoBare(S, t) { if (S.id === 'xwall') return t > wt(S, /takes off the yellow mittens/, 'takes') + .6; if (S.id === 'xmorn') return t > LN(S, /drops the yellow mittens/).start + 1.2 ? 1 : 0; return 0; }
 const _humanX = human;
 human = function (c, o) { const S = window.__T != null ? SC_(window.__T) : null; if (!S || !XIDS.includes(S.id) || !(o.kind === 'mitts' || o.kind === 'theo')) return _humanX(c, o);
-  const g = mittensGiven(S, window.__T); const L = LOOKS[o.kind], keep = L.hand; if (o.kind === 'mitts' && g) L.hand = LOOKS.mitts.skin || '#f3eee4'; if (o.kind === 'theo' && g && !theoBare(S, window.__T)) L.hand = '#e8c440';
+  const g = mittensGiven(S, window.__T); const L = LOOKS[o.kind], keep = L.hand; if (o.kind === 'mitts' && g) L.hand = '#fff6ea'; if (o.kind === 'theo' && g && !theoBare(S, window.__T)) L.hand = YEL_T;
   try { _humanX(c, o); } finally { L.hand = keep; } };
 
 // ===================================================================== SNOW ROAD: the sleigh, Biscuit in the drift, the footprints, the bauble, six days, Ridley's sign

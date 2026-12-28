@@ -109,7 +109,8 @@ function human(c, o) {
     drawHand(j[2], j[3], front); return [j[2], j[3]];
   };
   const drawHand = (hx, hy, front) => {
-    if (K === 'mitts') { c.fillStyle = L.hand; circ(c, hx, hy, .045); c.fill(); c.fillStyle = '#d9a920'; circ(c, hx + .024, hy - .028, .019); c.fill(); }
+    if (K === 'mitts') { c.fillStyle = L.hand; circ(c, hx, hy, .045); c.fill(); c.fillStyle = L.hand[1] === 'f' && L.hand !== YEL ? L.hand : '#d9a920'; circ(c, hx + .024, hy - .028, .019); c.fill(); }
+    else if (K === 'theo' && front && L.hand === YEL_T) { c.fillStyle = YEL; circ(c, hx, hy, .046); c.fill(); c.fillStyle = '#d9a920'; circ(c, hx + .024, hy - .028, .019); c.fill(); }
     else if (K === 'theo' && front) { c.fillStyle = '#f4f0e6'; circ(c, hx, hy, .046); c.fill(); c.fillStyle = 'rgba(196,66,63,.75)'; circ(c, hx + .006, hy + .004, .014); c.fill(); }
     else { c.fillStyle = L.hand; circ(c, hx, hy, .032); c.fill(); }
   };
