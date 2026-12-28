@@ -356,4 +356,5 @@ put(mix_sfx, 0.0, thump(40, 1.6, .5), .9)
 out = mix_voc * 1.0 + (mix_amb * .9 + mix_mus * .8) * duck + mix_sfx * (1 - .25 * lp(voice_env, 3, 1).clip(0, 1))
 fade = np.minimum(1, (N / SR - np.arange(N) / SR) / 1.2); out = np.tanh(out * 1.05) * .95 * fade
 sf.write(sys.argv[1], np.stack([out, out], 1).astype(np.float32), SR)
+if os.environ.get("STEM"): sf.write(os.environ["STEM"], (np.tanh((mix_voc + mix_amb * .7 * duck + mix_sfx * .8) * 1.05) * .95).astype(np.float32), SR)   # voices + effects without the score, for the promos
 print("audio", round(N / SR, 1), "s")
