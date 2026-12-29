@@ -4,7 +4,7 @@ const plan = JSON.parse(fs.readFileSync(process.argv[2])), OUT = path.resolve(pr
 (async () => { const b = await chromium.launch({ args: ['--allow-file-access-from-files'] });
   const probe = await b.newPage(); await probe.goto('file://' + path.resolve(__dirname, 'promo.html')); await probe.evaluate(async () => { await window.READY; await document.fonts.load('100px Anton'); });
   const N = await probe.evaluate(p => window.setPlan(p), plan); await probe.close();
-  const per = 180, NC = Math.ceil(N / per), parts = []; let next = 0; // small chunks in a queue, so slow shots don't leave workers idle
+  const per = 180, NC = Math.ceil(N / per), parts = []; let next = +(process.env.FROM || 0); /* FROM = first 3 s chunk to draw, for redoing only an ending */ // small chunks in a queue, so slow shots don't leave workers idle
   await Promise.all([...Array(NW).keys()].map(async w => { const p = await b.newPage(); p.on('pageerror', e => console.log('[err]', e.message)); await p.goto('file://' + path.resolve(__dirname, 'promo.html'));
     await p.evaluate(async pl => { await window.READY; await document.fonts.load('100px Anton'); await document.fonts.load('italic 700 40px Poppins'); window.setPlan(pl); }, plan);
     while (next < NC) { const k = next++, f0 = k * per, f1 = Math.min(N, f0 + per), part = OUT + `.part${k}.mp4`; parts[k] = part;
