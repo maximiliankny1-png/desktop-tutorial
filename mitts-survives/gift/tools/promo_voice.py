@@ -7,7 +7,7 @@ LINES = {
  'sneeze': ("This dog is not allowed to sneeze.", 'tense'),
  'work': ("This man is frozen solid. And he's still at work.", 'tense'), 'last': ("He doesn't want the money. Going to work is just the last thing he remembers.", 'ominous'),
  'snowman': ("Whatever you do, don't look at this snowman.", 'tense'), 'back': ("Because the snowman looks back.", 'ominous'),
- 'breath': ("When it's cold, everybody can see their breath. Except him.", 'tense'), 'notmitts': ("Because that isn't Mitts.", 'ominous'),
+ 'breath': ("When it's cold, everybody can see their breath. Except him.", 'tense'), 'notmitts': ("That boy is not Mitts.", 'ominous'),
  'knits': ("Every grandma knits. But this one didn't stop when she died.", 'tense'), 'why': ("So why is she still knitting?", 'calm')}
 if __name__ == '__main__':
     import voice; out = {}
