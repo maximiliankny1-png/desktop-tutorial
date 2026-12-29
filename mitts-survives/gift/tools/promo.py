@@ -84,7 +84,12 @@ def build(n, EP):
         b = marks[i + 1][0] if i + 1 < len(marks) else tot
         if m and b - a > .4: st, bpm, key, lift, gg = m; put(mus, a, score(st, a, b - a, bpm, key, lift), gg * {'dread': 1.1, 'home': .9, 'street': .9, 'toy': .85}.get(st, .75))
         if m and b - a > 4 and i + 1 < len(marks) and marks[i + 1][1] is None: put(mus, b - 1.6, riser(1.6), .8)
-    mix = voice * 1.05 + mus * lp(duck, 5, 1) + fx * .7; mix = np.tanh(mix / max(1e-6, np.percentile(np.abs(mix), 99.9)) * .95); wav = os.path.join(OUT, f'_promo{n}.wav'); sf.write(wav, mix[:int(tot * SR)], SR)
+    lev = lambda x, a, b: np.sqrt((x[a:b] ** 2).mean()) + 1e-6; bg = mus + fx * .7
+    for g in segs:   # the voice sits at least 7 dB above the music and hits in every shot
+        if g.get('audio'):
+            a = int(g['_t'] * SR); b = min(N, a + int(g['dur'] * SR))
+            if b > a and lev(voice, a, b) > .02: duck[a:b] = min(.6, lev(voice, a, b) * 1.05 / 2.24 / lev(bg, a, b))
+    mix = voice * 1.05 + bg * (1 + lp(duck - 1, 5, 1)); mix = np.tanh(mix / max(1e-6, np.percentile(np.abs(mix), 99.9)) * .95); wav = os.path.join(OUT, f'_promo{n}.wav'); sf.write(wav, mix[:int(tot * SR)], SR)
     sil = os.path.join(OUT, f'_promo{n}_v.mp4'); subprocess.run(['node', os.path.join(HERE, 'promo_render.js'), pj, sil, os.environ.get('WORKERS', '4')], check=True)
     out = os.path.join(OUT, f'gift_promo{n}.mp4'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sil, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', out], check=True); os.remove(sil); print('->', out, flush=True)
 if __name__ == '__main__':

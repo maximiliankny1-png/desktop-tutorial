@@ -16,7 +16,21 @@ Who opened the gate? Tell me in the comments.
 New Mitts Survives stories every week. Subscribe: @mitts_survives
 
 CHAPTERS
-{CHAPTERS}
+0:00 The mitten
+0:15 The box
+1:06 The hole in the wall
+1:37 The pipe
+2:26 Stop
+3:12 The toll booth
+4:29 Juniper Lane
+5:23 Number seventeen
+6:50 The boy who calls
+7:32 The boy with the headband
+8:01 The key
+8:37 Grandpa's snowmobile
+10:08 Young man
+10:42 Nine o'clock
+12:07 What clock?
 
 #MittsSurvives #AnimatedStory #ZombieApocalypse #ChristmasStory #SurvivalStory #Animation #ScaryStory #StickmanAnimation
 ```
