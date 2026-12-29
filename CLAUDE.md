@@ -90,6 +90,7 @@ Everything is in `mitts-survives/gift/` (pipeline from `silent/`): `script.py` -
 Story: a mitten is dragged across the snow by a thread; a present that ticks; the pipe of sleepers; the sign sled; the toll booth (Biscuit pays with his bell); Juniper Lane; Grandma, Returned but still knitting; the voice on the radio is Mitts's own; the other Mitts takes the gate key in Haven; the snowmobile race; Grandma leads 400 Returned home; last shot: the clock that Grandma never sent. Next: "THE OTHER MITTS".
 **Thumbnails/covers (user: "pixelated, bad, more vibrant"):** `tools/pop.html` + its renderer: drawn as vectors at full size (never a zoomed video frame), 1920x1080 / 1080x1920, one big face + one object + 2-4 words, saturated complementary colours. Use this instead of the older poster/cover tools.
 **Promos:** `python tools/promo.py promos/ [n,n]` (62-66 s, native 9:16, own score/tempo per promo, pop words, punch zooms, glitch, no part labels), text in `PROMOS.md`, covers in `promos/covers/`. All text in one .docx via `tools/doc.js`.
+Promo rules learned: a line that occurs in two scenes must be written `'scene/line'` in `promo.py` (otherwise the first match's voice and picture are used); look at every promo shot with `node tools/promo_peek.js` BEFORE rendering (~15-20 min each); each spoken line sits at least 6-7 dB above music and effects (automatic in `sound.py` and `promo.py`; `SNR=1` prints it).
 
 ## Style test 3: "3D set + 2D cast" (27 Dec 2026), NOT in use
 
