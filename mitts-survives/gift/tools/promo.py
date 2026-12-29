@@ -102,7 +102,7 @@ def build(n, EP):
             if b > a and lev(voice, a, b) > .02: duck[a:b] = min(.6, lev(voice, a, b) * 1.05 / 2.24 / lev(bg, a, b))
     mix = voice * 1.05 + bg * (1 + lp(duck - 1, 5, 1)); mix = np.tanh(mix / max(1e-6, np.percentile(np.abs(mix), 99.9)) * .95); wav = os.path.join(OUT, f'_promo{n}.wav'); sf.write(wav, mix[:int(tot * SR)], SR)
     sil = os.path.join(OUT, f'_promo{n}_v.mp4'); subprocess.run(['node', os.path.join(HERE, 'promo_render.js'), pj, sil, os.environ.get('WORKERS', '4')], check=True)
-    out = os.path.join(OUT, f'gift_promo{n}.mp4'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sil, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', out], check=True); os.remove(sil); print('->', out, flush=True)
+    out = os.path.join(OUT, f'gift_promo{n}.mp4'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sil, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.8:level=false', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', out], check=True); os.remove(sil); print('->', out, flush=True)
 if __name__ == '__main__':
     EP = None if PLAN_ONLY else sf.read(os.path.join(ROOT, 'stem.wav'))[0]
     for n in sorted(P):

@@ -6,7 +6,7 @@ const OW = 1080, OH = 1920, LW = 1920, LH = 1080, K = 16 / 9;           // logic
 const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), sm = u => u * u * (3 - 2 * u);
 const thash = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 let PLAN = null; const FR = {};
-window.setPlan = p => { PLAN = p; let t = 0; p.segs.forEach((g, i) => g.i = i); for (const g of p.segs) { g.o0 = t; t += g.dur; g.o1 = t; } PLAN.total = t; return Math.round(t * p.fps); };
+window.setPlan = p => { PLAN = p; window.NOTEXT = p.titles === false; let t = 0; p.segs.forEach((g, i) => g.i = i); for (const g of p.segs) { g.o0 = t; t += g.dur; g.o1 = t; } PLAN.total = t; return Math.round(t * p.fps); };
 
 // ---- framing: where are the characters on screen?
 function figsAt(te) { window.LINT = []; renderFrame(Math.round(te * FPS)); const L = window.LINT; window.LINT = null; const seen = {}, out = [];
