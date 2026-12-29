@@ -24,13 +24,13 @@ CHAPTERS
 3:12 The toll booth
 4:29 Juniper Lane
 5:23 Number seventeen
-6:50 The boy who calls
-7:32 The boy with the headband
-8:01 The key
-8:37 Grandpa's snowmobile
-10:08 Young man
-10:42 Nine o'clock
-12:07 What clock?
+7:02 The boy who calls
+7:44 The boy with the headband
+8:13 The key
+8:49 Grandpa's snowmobile
+10:20 Young man
+10:54 Nine o'clock
+12:19 What clock?
 
 #MittsSurvives #AnimatedStory #ZombieApocalypse #ChristmasStory #SurvivalStory #Animation #ScaryStory #StickmanAnimation
 ```

@@ -204,7 +204,7 @@ function biscuit(c, o) {
   const B = '#b9794a', B2 = '#9a6038', BL = '#e6c79a', run = pose === 'run', walk = pose === 'walk' || run, sit = pose === 'sit', lie = pose === 'lie', growl = pose === 'growl';
   const ph = o.ph != null ? o.ph : t * (run ? 14 : 8), wag = Math.sin(t * (o.wag || (growl ? 0 : 12)));
   const earSw = o.ears != null ? o.ears : walk ? Math.cos(ph * 2) * (run ? .22 : .1) : Math.sin(t * 1.7) * .04, idle = !walk && !lie ? Math.sin(t * 1.2 + 2) * .05 : 0, breath = Math.sin(t * 3.1) * (walk ? 0 : .012);
-  c.fillStyle = 'rgba(0,0,0,.22)'; ell(c, .05, 0, sit ? .32 : lie ? .5 : .46, .045); c.fill();
+  if (!o.air) { c.fillStyle = 'rgba(0,0,0,.22)'; ell(c, .05, 0, sit ? .32 : lie ? .5 : .46, .045); c.fill(); }
   const legW = .095, paw = (px, py) => { ell(c, px + .025, py - .022, .05, .026); fl(c, B2); };
   const tail = (bx, by, up) => { c.beginPath(); c.moveTo(bx, by); c.quadraticCurveTo(bx - .16, by - .02 - up * .1 + wag * .04, bx - .2 + wag * .05, by - up * .26 + wag * .03); c.lineWidth = .07; c.lineCap = 'round'; c.strokeStyle = B2; c.stroke(); };
   const head = (hx, hy, tilt = 0) => { // round head, snout, nose, eye, floppy ear, collar + tag

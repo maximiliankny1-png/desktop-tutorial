@@ -1,0 +1,43 @@
+{
+ "cut": 410.2,
+ "out": 0.55,
+ "in": 0.45,
+ "dur": 12.342,
+ "like": 6.431333,
+ "sub": 7.111333000000001,
+ "press": 9.677999999999999,
+ "play": 11.088000000000001,
+ "fps": 60,
+ "lines": [
+  {
+   "start": 0.45,
+   "end": 2.5700000000000003,
+   "wav": "vo/aa03391cb313.wav",
+   "t": "Okay, pause! Nobody move."
+  },
+  {
+   "start": 2.7300000000000004,
+   "end": 5.631333000000001,
+   "wav": "vo/52c7cb42d295.wav",
+   "t": "Somebody stole my voice, and I want it back."
+  },
+  {
+   "start": 5.791333000000001,
+   "end": 8.223333,
+   "wav": "vo/d887d891b8a7.wav",
+   "t": "So hit the like button, and subscribe for more."
+  },
+  {
+   "start": 8.383333,
+   "end": 9.578,
+   "wav": "vo/0e9aea3b37be.wav",
+   "t": "Biscuit! Press the button."
+  },
+  {
+   "start": 10.128,
+   "end": 11.792,
+   "wav": "vo/1fde09e6573f.wav",
+   "t": "Good boy. And... play!"
+  }
+ ]
+}
