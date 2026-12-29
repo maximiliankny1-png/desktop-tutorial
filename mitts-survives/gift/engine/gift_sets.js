@@ -25,9 +25,14 @@ function alarmClock(c, x, y, s, t, o = {}) { const ring = o.ring || 0, j = ring 
   const m = o.min != null ? o.min : 551; const hand = (a, l, w, col) => cap(c, -Math.sin(a) * .05, Math.cos(a) * .05, Math.sin(a) * l, -Math.cos(a) * l, w, col);
   hand(-Math.PI / 2, .2, .02, '#e0202c'); hand(m / 720 * 6.283, .19, .036, '#2a2030'); hand(m / 60 * 6.283, .29, .024, '#2a2030'); const sec = Math.floor(t * 2) / 2, sk = (t * 2) % 1; hand((sec + (sk < .12 ? sk / .12 * .5 - .5 : 0)) / 60 * 6.283, .31, .009, '#e0202c'); circ(c, 0, 0, .03); fl(c, '#2a2030');
   c.save(); circ(c, 0, 0, .385); c.clip(); c.fillStyle = 'rgba(255,255,255,.22)'; c.beginPath(); c.ellipse(-.16, -.2, .2, .12, -.7, 0, 7); c.fill(); c.restore(); c.restore(); }
+// a blurred pine is expensive to filter on every frame: draw it once per size and reuse it
+const BPINE = {};
+function blurPine(c, x, y, h, col) { const m = c.getTransform(), k = Math.round(Math.hypot(m.a, m.b) * 50) / 50 || 1, id = [h, col, k].join(), pw = h * .8, pad = 30 / k + 4; let q = BPINE[id];
+  if (!q) { q = BPINE[id] = document.createElement('canvas'); q.width = Math.ceil((pw * 2 + pad * 2) * k); q.height = Math.ceil((h * 1.15 + pad * 2) * k); const g = q.getContext('2d'); g.scale(k, k); g.filter = 'blur(9px)'; snowPine(g, pw + pad, h * 1.1 + pad, h, col, 1); }
+  c.drawImage(q, x - pw - pad, y - h * 1.1 - pad, q.width / k, q.height / k); }
 // bright snow, macro view: blue shadows, warm sun, sparkles
 function snowMacro(c, t, scroll = 0, hor = 470, night = 0) { vgrad(c, 0, 0, W, hor + 40, night ? [[0, '#120b3a'], [1, '#3b2f8f']] : [[0, '#2fa4ea'], [1, '#bfeaff']]);
-  for (let i = 0; i < 16; i++) { const x = ((i * 190 - scroll * .25) % 2300 + 2300) % 2300 - 180; c.save(); c.filter = 'blur(9px)'; snowPine(c, x, hor + 10, 230 + (i * 53 % 120), night ? '#1c2a5e' : '#3c8f86', 1); c.restore(); }
+  for (let i = 0; i < 16; i++) { const x = ((i * 190 - scroll * .25) % 2300 + 2300) % 2300 - 180; blurPine(c, x, hor + 10, 230 + (i * 53 % 120), night ? '#1c2a5e' : '#3c8f86'); }
   const g = c.createLinearGradient(0, hor, 0, H); (night ? [[0, '#8f9cf0'], [1, '#4a4fb0']] : [[0, '#ffffff'], [.35, '#dff1ff'], [1, '#9fd0f7']]).forEach(([a, b]) => g.addColorStop(a, b)); c.fillStyle = g; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W + 40; x += 40) c.lineTo(x, hor + Math.sin((x + scroll) * .006) * 16 + Math.sin((x + scroll) * .013) * 7); c.lineTo(W, H); c.fill();
   for (let i = 0; i < 70; i++) { const R = rng(i + 5), y = hor + 40 + R() * (H - hor), k = .4 + (y - hor) / 500, x = ((R() * 2300 - scroll * k * 1.25) % 2300 + 2300) % 2300 - 150, tw = .3 + .7 * Math.abs(Math.sin(t * 2 + i)); circ(c, x, y, (1.5 + R() * 3) * k); fl(c, `rgba(255,255,255,${tw})`); if (i % 5 === 0) { ell(c, x, y + 8, 60 * k, 7 * k); fl(c, 'rgba(90,150,225,.16)'); } } }
 const AUC = document.createElement('canvas'); AUC.width = 160; AUC.height = 60; const AUX = AUC.getContext('2d');
