@@ -41,6 +41,7 @@ for sc in TL["scenes"]:
         if l["w"] == "X":   # the Pale through the radio: a little lower (resample trick, -1.4 st), thin speaker, a cold echo
             y = librosa.resample(y, orig_sr=SR, target_sr=int(SR * 2 ** (1.4 / 12))); y = np.tanh(bp(y, 300, 2800) * 2.2) * .8
             e = np.zeros(len(y) + int(.32 * SR)); e[:len(y)] += y; e[int(.32 * SR):] += .38 * y; n_ = hp(noise(len(e) / SR + .01), 2000)[:len(e)]; y = e + .02 * n_
+        loud = np.sqrt(np.mean(y[np.abs(y) > .02] ** 2) + 1e-9); y = y * np.clip(.19 / loud, .75, 2.2)   # every line at the same speaking level
         put(mix_voc, l["start"], y, VG.get(l["w"], 1)); a = int(l["start"] * SR); voice_env[a:a + len(y)] = np.maximum(voice_env[a:a + len(y)], 1)
 duck = 1 - .45 * lp(voice_env, 3, 1).clip(0, 1)
 # ------------------------------------------------------------------ ambience per set
@@ -359,8 +360,20 @@ for l in ALL:   # Biscuit's bell and the ticking countdown sprinkled where the p
 put(mix_sfx, 0.0, thump(40, 1.6, .5), .9)
 
 # ------------------------------------------------------------------ final mix
-out = mix_voc * 1.0 + (mix_amb * .9 + mix_mus * .8) * duck + mix_sfx * (1 - .25 * lp(voice_env, 3, 1).clip(0, 1))
+venv = lp(np.abs(mix_voc), 6, 1); talk = np.clip(venv / .035, 0, 1); talk = np.maximum.reduce([talk, np.roll(talk, int(.08 * SR)), np.roll(talk, -int(.12 * SR))]); talk = lp(talk, 5, 1).clip(0, 1)   # 1 while somebody speaks
+bg = mix_amb * .9 + mix_mus * .8; g_ = np.ones(N); stemg = np.ones(N); fxx = mix_sfx * (1 - .25 * talk)
+def lev(x, a, b): return np.sqrt((x[a:b] ** 2).mean()) + 1e-6
+for l in ALL:   # each spoken line sits at least 7 dB above everything else
+    if l["w"] == "-": continue
+    a, b = int(max(0, l["start"] - .06) * SR), int((l["end"] + .04) * SR); q = lev(mix_voc, a, b) / 2.24
+    g_[a:b] = np.minimum(.6, q / lev(bg + fxx, a, b)); stemg[a:b] = np.minimum(.8, q / lev(mix_amb * .7 + fxx * .9, a, b))
+g_ = 1 + lp(g_ - 1, 5, 1); stemg = 1 + lp(stemg - 1, 5, 1)
+out = mix_voc + (bg + fxx) * g_
+if os.environ.get("SNR"):
+    for l in ALL:
+        if l["w"] != "-":
+            a, b = int(l["start"] * SR), int(l["end"] * SR); r = lambda x: 20 * np.log10(np.sqrt((x[a:b] ** 2).mean()) + 1e-6); o = r(mix_voc) - r((mix_amb * .9 + mix_mus * .8) * duck + mix_sfx * .75); n = r(mix_voc) - r((bg + fxx) * g_); print("SNR", round(n, 1), round(o, 1), round(l["start"]), l["w"], l["t"][:50])
 fade = np.minimum(1, (N / SR - np.arange(N) / SR) / 1.2); out = np.tanh(out * 1.05) * .95 * fade
 sf.write(sys.argv[1], np.stack([out, out], 1).astype(np.float32), SR)
-if os.environ.get("STEM"): sf.write(os.environ["STEM"], (np.tanh((mix_voc + mix_amb * .7 * duck + mix_sfx * .8) * 1.05) * .95).astype(np.float32), SR)   # voices + effects without the score, for the promos
+if os.environ.get("STEM"): sf.write(os.environ["STEM"], (np.tanh((mix_voc + (mix_amb * .7 + fxx * .9) * stemg) * 1.05) * .95).astype(np.float32), SR)   # voices + effects without the score, for the promos
 print("audio", round(N / SR, 1), "s")
