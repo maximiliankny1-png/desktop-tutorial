@@ -35,6 +35,6 @@ Mostly creator guides and tool blogs, so treat the numbers as rules of thumb. Th
 10. **Never announce the ending.** Last picture = the next question.
 
 ## Rules for promos and thumbnails
-- Promo: hook text and the strongest moment at frame one, cut every ~2-2.5 s, 60-90 s, loop back into the first line. **No part numbers, anywhere.**
+- Promo (v2, 29 Dec): no titles in the picture, captions only. Frame one = something everybody knows + something strange; the answer comes only at the end. Cut every ~2 s, 40-60 s, nothing without something new. **No part numbers, anywhere.**
 - Thumbnail: `gift/tools/pop.js` (vector, drawn at 2x). One huge scared face, 2-4 words, two clashing colours. Never use the old pixel ink filter.
 - After posting, compare the first-30-seconds number in YouTube Studio with Silent Night. If it doesn't rise, change the hook first.
