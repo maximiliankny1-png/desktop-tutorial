@@ -133,7 +133,7 @@ function human(c, o) {
   });
   leg(footF, L.leg, toeF);
   torsoFrame(() => {
-    c.save(); c.translate(.025, -.5); c.rotate(headTilt);
+    c.save(); c.translate(.025, -.5); c.rotate(headTilt); if (o.headYaw != null) { const q = o.headYaw; c.scale(Math.abs(q) < .3 ? (q < 0 ? -.3 : .3) : q, 1); }
     const hr = .18, g = c.createRadialGradient(-.06, -.07, .02, 0, 0, hr * 1.1); g.addColorStop(0, shade ? '#0b0709' : mix(L.skin, '#ffffff', .6)); g.addColorStop(1, L.skin2); circ(c, 0, 0, hr); fl(c, g);
     if (K === 'mitts') { c.save(); circ(c, 0, 0, hr); c.clip(); c.fillStyle = '#d6403f'; c.fillRect(-.2, -.162, .45, .062); c.restore(); const fw = (Math.sin(t * 7 + sd) * .02 + Math.sin(t * 11.3 + sd) * .008) * (pose === 'run' ? 2.4 : moving ? 1.6 : 1); c.beginPath(); c.moveTo(-.075, -.162); c.quadraticCurveTo(-.22, -.19 + fw, -.33, -.13 + fw * 2); c.lineTo(-.315, -.085 + fw * 2); c.quadraticCurveTo(-.22, -.115 + fw, -.15, -.1); c.arc(0, 0, .18, Math.PI + .59, Math.PI + 1.12); c.closePath(); fl(c, '#d6403f'); }   // the tails start exactly at the band's edges: one continuous piece
     if (K === 'theo') { // dark hair: a cap over the crown and back, a side-swept fringe, two short locks flicking backward
@@ -168,7 +168,8 @@ function human(c, o) {
     if (shade || K === 'pale') {
       if (!shade) { c.fillStyle = '#1b1c20'; ell(c, .085, .0, .03, .045); c.fill(); ell(c, -.005, .005, .026, .04); c.fill(); }
       if (shade && !o.sleep) { c.fillStyle = '#ffe9d0'; circ(c, .085, -.005, .024); c.fill(); circ(c, .0, -.005, .02); c.fill(); }
-      c.fillStyle = shade ? '#0b0709' : '#26201f'; ell(c, .11, .09, .03, .018 + talk * .03 + (f.mouth === 'o' ? .02 : 0)); c.fill();
+      if (f.red) { for (const [ex, r] of [[.085, .016], [-.005, .014]]) { circ(c, ex, 0, r * 2.2); c.fillStyle = `rgba(255,40,40,${.35 * f.red})`; c.fill(); circ(c, ex, 0, r); c.fillStyle = '#ff3a3a'; c.fill(); } }
+      if (f.mouth === 'smile' && talk < .12) { c.beginPath(); c.arc(.1, .055, .05, .35, 2.5); c.lineWidth = .017; c.lineCap = 'round'; c.strokeStyle = '#26201f'; c.stroke(); } else { c.fillStyle = shade ? '#0b0709' : '#26201f'; ell(c, .11, .09, .03, .018 + talk * .03 + (f.mouth === 'o' ? .02 : 0)); c.fill(); }
     } else {
       if (K !== 'okafor' && !o.noBlush) { c.fillStyle = K === 'granny' ? 'rgba(255,120,160,.28)' : 'rgba(255,110,90,.26)'; ell(c, .068, .065, .036, .022); c.fill(); }
       const tl = f.tilt != null ? f.tilt : (f.brow || 0), ra = f.raise || 0;

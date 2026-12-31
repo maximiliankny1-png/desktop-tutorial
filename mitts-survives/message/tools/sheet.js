@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'); const fs = require('fs');
 (async () => { const [out, a, b, fr] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true });
   const br = await chromium.launch({ args: ['--allow-file-access-from-files'] }); const p = await br.newPage({ viewport: { width: 1920, height: 1080 } });
-  p.on('pageerror', e => console.log('[err]', e.message)); p.on('console', m => { if (m.type() === 'error') console.log('[page]', m.text()); });
+  p.on('pageerror', e => console.log('[err]', (e.stack||e.message).slice(0,300))); p.on('console', m => { if (m.type() === 'error') console.log('[page]', m.text()); });
   await p.goto('file://' + __dirname + '/../index.html'); await p.evaluate(async () => { await window.READY; });
   const sh = await p.evaluate(() => SHOTS.map(s => ({ t0: s.t0, t1: s.t1, id: SC[s.si].id, ins: s.insert || s.special || '' })));
   console.log('shots', sh.length, 'avg', (sh.reduce((q, s) => q + s.t1 - s.t0, 0) / sh.length).toFixed(2)); let n = 0;
