@@ -1,0 +1,10 @@
+// ---------- THE OTHER MITTS: the shot list. "@x,y,z" = camera on the scene's stage, "name" = full picture. Loaded before director.js. ----------
+const STAGING = {
+  awall: ['@910,560,1', '@910,560,1;.55:@Z-70,520,2', 'sp_band;.34:sp_hood;.68:sp_face', 'sp_breath', '@M+70,540,2.2', '@Z-70,540,2.2', '@910,590,1.35', '@Z-40,500,3.1', '@910,520,1.05;.5:@910,600,1.2', '@T+70,530,2.2', '@M+130,540,1.9', '@Z-130,540,1.9',
+    '@910,590,1.2;.62:@B+6,730,3.2', '@M+110,660,1.9', '@Z-110,660,1.9', '@B+10,730,3', '@910,640,1.25', 'feet2;.5:@1110,650,2.1', '@M+40,560,2.8', '@1160,590,1.9;.33:@1290,600,1.5;.62:@1400,680,1.15;.8:fallaway', '@1180,640,1.5;.36:below;.68:below2', 'captain1', 'gateclose', '@M-40,540,2.7', 'clockmid;.5:gorun'],
+  atrack: ['printmacro', '@M-120,560,1.05;.3:@1800,560,1.05;.62:@2880,580,1.05', '@3290,600,1.6', '@2620,560,1.5', '@2700,560,1.5', '@T+60,520,2.4', '@M-260,600,1.15;.45:lastprint', 'afield@700,560,1.9;.5:afield@1220,560,1.9', 'nobodylooks', 'bulbs', 'ferriswide', 'afield@T+50,540,2.4'],
+  afair: ['@100,480,.78', '@1700,560,1.1', '@3100,560,.55;.42:queuefeet;.72:@1900,600,1.35', '@5080,540,1.05;.55:@5060,560,1.6', '@M+160,540,1.8', '@T-10,540,2.2', '@CL-90,540,2.3', '@5080,560,1.55', '@M+60,540,2.4', '@T+0,540,2.3', 'acar@960,500,.8', 'acar@960,520,.95;.4:boyhorse', 'acar@760,640,1.05;.45:jumpon',
+    'acar@960,560,1.1', 'circles', 'acar@200,700,1.7', 'acar@960,600,1.25', 'boyhorse', 'boyhorse;.22:runmirror', 'ahouse@870,560,1.05;.5:ahouse@690,560,2.1'],
+  amirror: ['mir100', '@700,560,1.7', 'mir28', 'mirodd', '@M-150,560,1.8', '@T+160,560,2', 'mirbreath', 'mir99', 'shush', '@M+60,540,2.4', 'mirdog', 'mirdog', 'mirdog', 'crash;.62:@1350,560,1.1', '@T+130,560,1.8', '@M-140,560,2', 'crown', '@M+40,520,2.7', '@M+30,500,3.2'],
+};
+{ const enc = x => 'insert ' + x.trim(); for (const S of TL.scenes) { const st = STAGING[S.id]; if (!st) continue; S.lines.forEach((L, i) => { const q = (st[i] || 'todo').split(';'); L.cam = enc(q[0]); L.cut = q.slice(1).map(x => { const m = /^\s*([\d.]+s?):(.*)$/.exec(x); return m[1] + ':' + enc(m[2]); }).join(';'); if (!L.cut) delete L.cut; delete L.act; delete L.place; }); } }
