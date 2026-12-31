@@ -38,3 +38,19 @@ Mostly creator guides and tool blogs, so treat the numbers as rules of thumb. Th
 - Promo (v2, 29 Dec): no titles in the picture, captions only. Frame one = something everybody knows + something strange; the answer comes only at the end. Cut every ~2 s, 40-60 s, nothing without something new. **No part numbers, anywhere.**
 - Thumbnail: `gift/tools/pop.js` (vector, drawn at 2x). One huge scared face, 2-4 words, two clashing colours. Never use the old pixel ink filter.
 - After posting, compare the first-30-seconds number in YouTube Studio with Silent Night. If it doesn't rise, change the hook first.
+
+## Review of The Gift (31 Dec 2026): what was still wrong, and the rule for every episode after it
+
+Checked shot by shot (314 shots). Applied in *The Other Mitts* and *Message Two*.
+
+| What we saw in The Gift | Rule from now on |
+|---|---|
+| 28 shots of 4-7 s where nothing new happens | No shot longer than about 4 s; the camera, the pose or the picture changes on the word that matters (average is now about 2 s) |
+| The hook used a rewind to get back to the story | The hook **is** the story: frame one is already the first problem |
+| The countdown clock only came in after 1:35 | One deadline on screen from the first minute |
+| Everybody frowned, even when scared, sad or happy | Faces come from a set of named expressions (`E` in `engine/stage.js`), and the listener reacts too, not only the speaker |
+| People standing in a row at the same height | Something in front, something behind, high and low angles, inserts of the thing being talked about |
+| Hands hanging down | Hands do what the narrator says, or gesture while talking |
+| The last four minutes were all dark blue | Every scene has its own colour world (funfair pink, hotel green and red, lift pink, studio teal, sunrise gold) |
+| End card 9 s | 7 s, with the next question as the headline |
+| A joke every minute or so | A joke, a scare or a new problem every 20-30 s, and a running gag that pays off (the balloon, the line for the toilet, "you must be this tall") |

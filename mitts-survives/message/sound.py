@@ -1,4 +1,4 @@
-"""Sound for THE GIFT: voices (Chatterbox clips) + synthesized ambience, score pad, transitions, footsteps, text-triggered SFX.
+"""Sound for THE OTHER MITTS and MESSAGE TWO: voices (Chatterbox clips) + synthesized ambience, score pad, transitions, footsteps, text-triggered SFX.
 python3 sound.py out.wav [events.json]      (needs timeline.json; events.json comes from `node render.js events`)"""
 import json, os, re, sys
 import numpy as np, soundfile as sf, librosa
@@ -6,7 +6,7 @@ from scipy.signal import butter, lfilter
 HERE = os.path.dirname(os.path.abspath(__file__)); SR = 48000
 TL = json.load(open(os.path.join(HERE, "timeline.json")))
 EV = json.load(open(sys.argv[2])) if len(sys.argv) > 2 else []
-N = int((TL["total"] + 1.5) * SR); rng = np.random.default_rng(11)
+EP2 = TL["scenes"][0]["id"] in ("awall", "bhook"); N = int((TL["total"] + 1.5) * SR); rng = np.random.default_rng(11)
 def lp(x, f, o=2): b, a = butter(o, min(.99, f / (SR / 2)), 'low'); return lfilter(b, a, x)
 def hp(x, f, o=2): b, a = butter(o, max(.001, f / (SR / 2)), 'high'); return lfilter(b, a, x)
 def bp(x, f0, f1, o=2): b, a = butter(o, [f0 / (SR / 2), min(.99, f1 / (SR / 2))], 'band'); return lfilter(b, a, x)
@@ -27,18 +27,24 @@ def put(buf, t0, x, g=1.0):
     if i >= N or i + len(x) <= 0: return
     a = max(0, -i); x = x[a:]; i = max(0, i); x = x[: N - i]; buf[i:i + len(x)] += x * g
 # ------------------------------------------------------------------ voices
-VG = {"Q": .9, "G": 1.0, "Y": 1.0, "N": 1.0, "M": 1.0, "T": .95, "O": 1.0, "P": 1.0, "R": .9, "H": .85, "X": .9, "K": 1.0}
+VG = {"Q": .9, "G": 1.0, "Y": 1.0, "N": 1.0, "M": 1.0, "T": .95, "O": 1.0, "P": 1.0, "R": .9, "H": .85, "X": 1.0, "K": 1.0, "V": 1.0}
 voice_env = np.zeros(N)
 for sc in TL["scenes"]:
     for l in sc["lines"]:
         if l["w"] == "-" or "wav" not in l: continue
         y, sr = sf.read(os.path.join(HERE, l["wav"])); y = y.astype(np.float32)
         y = librosa.resample(y, orig_sr=sr, target_sr=SR)
-        if l["w"] == "R": y = np.tanh(bp(y, 380, 3300) * 2.6) * .85 + .012 * noise(len(y) / SR)       # small-speaker radio
+        onair = l["w"] == "V" and re.search(r"That was message one|Thank you for waiting|Please walk", l["t"])
+        if l["w"] == "R" or onair or (l["w"] == "O" and l["t"].startswith(("Mitts! Come in!", "It says, thanks"))) or (sc["id"] == "aflash" and l["w"] == "R"): y = np.tanh(bp(y, 380, 3300) * 2.6) * .85 + .012 * noise(len(y) / SR)       # small-speaker radio
         if l["w"] == "H": q = np.round(bp(y, 300, 3600) * 14) / 14; y = np.tanh(q * 2.2) * .8 * (1 + .25 * np.sin(2 * np.pi * 55 * tt(len(y) / SR))) + .02 * noise(len(y) / SR)  # automatic message
         if l["w"] == "Q":   # Theo through the fish-market horn: narrow band, overdriven, long slap echo off the warehouses
             y = np.tanh(bp(y, 500, 2600) * 3.2) * .8; e = np.zeros(len(y) + int(.75 * SR)); e[:len(y)] += y; e[int(.28 * SR):int(.28 * SR) + len(y)] += .32 * y; e[int(.62 * SR):int(.62 * SR) + len(y)] += .16 * lp(y, 1800); y = e
-        if l["w"] == "X":   # the Pale through the radio: a little lower (resample trick, -1.4 st), thin speaker, a cold echo
+        if EP2 and l["w"] == "X":   # the Returned, in person: a cold double; when the whole world says it: a choir of them
+            crowd = re.search(r"^Message two will|^Coming", l["t"]); e = np.zeros(len(y) + int(.6 * SR)); e[:len(y)] += y * (1 if crowd else .95)
+            for k_, (dl, st) in enumerate(((.03, -.7), (.055, .5), (.09, -1.6), (.13, 1.1), (.2, -.3), (.27, .8)) if crowd else ((.021, -.35),)):
+                q = librosa.resample(y, orig_sr=SR, target_sr=int(SR * 2 ** (st / 12))); a_ = int(dl * SR); b_ = min(len(e), a_ + len(q)); e[a_:b_] += q[: b_ - a_] * (.5 if crowd else .3)
+            y = e
+        elif l["w"] == "X":   # the Pale through the radio: a little lower (resample trick, -1.4 st), thin speaker, a cold echo
             y = librosa.resample(y, orig_sr=SR, target_sr=int(SR * 2 ** (1.4 / 12))); y = np.tanh(bp(y, 300, 2800) * 2.2) * .8
             e = np.zeros(len(y) + int(.32 * SR)); e[:len(y)] += y; e[int(.32 * SR):] += .38 * y; n_ = hp(noise(len(e) / SR + .01), 2000)[:len(e)]; y = e + .02 * n_
         loud = np.sqrt(np.mean(y[np.abs(y) > .02] ** 2) + 1e-9); y = y * np.clip(.19 / loud, .75, 2.2)   # every line at the same speaking level
@@ -54,8 +60,17 @@ def rail_clack(d, per=.55):   # wheels over rail joints: a double click every jo
         k += 1
     return clk
 def amb(kind, d):
+    kind = {"awall": "snowfield", "atrack": "snowfield", "afair": "lane", "amirror": "pipe", "acoast": "bridge", "alaundry": "basement", "atea": "granny", "bhook": "snowfield", "bplan": "granny", "bsled": "snowfield", "blodge": "granny", "bcable": "bridge", "belev": "lift", "bstudio": "office", "bgate": "sea", "astorm": "storm", "bmast": "storm", "bwake": "birds"}.get(kind, kind)
     t = tt(d); o = np.zeros(len(t))
-    if kind == "basement": o = lp(noise(d), 260) * .35 + sine(58, d) * .05 + (sine(116, d) * .02)
+    if kind == "storm": g1 = .6 + .4 * np.sin(2 * np.pi * t / 5.3) * np.sin(2 * np.pi * t / 3.1 + 1); o = lp(noise(d), 700) * .3 * g1 + bp(noise(d), 600, 1300) * .06 * (1 + np.sin(2 * np.pi * t / 4.1)) + bp(noise(d), 2500, 6000) * .02 * g1
+    elif kind == "lift": o = (sine(52, d) + .5 * sine(104, d)) * .05 + lp(noise(d), 300) * .1
+    elif kind == "birds":
+        o = lp(noise(d), 500) * .05
+        for k in range(int(d / .55)):
+            f0 = 2600 + 1800 * rng.random(); L = .09 + .08 * rng.random(); x = np.sin(2 * np.pi * np.cumsum(np.linspace(f0, f0 * (1.25 if rng.random() > .5 else .8), int(L * SR))) / SR) * np.sin(np.pi * np.linspace(0, 1, int(L * SR))) * .035
+            for q in range(1 + int(rng.random() * 3)):
+                a = int((k * .55 + rng.random() * .4 + q * .14) * SR); b = min(len(o), a + len(x)); o[a:b] += x[: max(0, b - a)]
+    elif kind == "basement": o = lp(noise(d), 260) * .35 + sine(58, d) * .05 + (sine(116, d) * .02)
     elif kind in ("street", "rest"): w = lp(noise(d), 900) * (.12 + .05 * np.sin(t * .3)); o = w * .9 + sine(70, d) * .015
     elif kind == "underpass": o = lp(noise(d), 420) * .3 + sine(48, d) * .06 * (1 + .3 * np.sin(t * .4))
     elif kind in ("stadium", "field"): o = lp(noise(d), 600) * .1 + sine(60, d) * .03 + hp(noise(d), 4000) * .004 * (1 + np.sin(t * 3))
@@ -119,7 +134,7 @@ for e in EV:
     elif ty == "card":
         put(mix_sfx, t, (sine(660, .3) + .4 * sine(990, .3)) * env(.3, .002, .08), .16); put(mix_sfx, t, hp(noise(.25), 1500) * env(.25, .01, .06), .09)
     elif ty == "fx":
-        if nm in NEWFX: continue
+        if EP2 or nm in NEWFX: continue
         if nm == "static": put(mix_sfx, t, hp(lp(noise(1.6), 4500), 600) * env(1.6, .02, .5) * (.5 + .5 * (rng.random(int(1.6 * SR)) > .5)), .22)
         elif nm == "hit": put(mix_sfx, t, thump(48, 1.2, .35), .8); put(mix_sfx, t, noise(.3) * env(.3, .001, .07), .3)
         elif nm == "dark": put(mix_sfx, t, thump(40, 1.5, .5), .7); put(mix_sfx, t, whoosh(1.2, 1500, 200), .25)
@@ -162,7 +177,7 @@ for sc in TL["scenes"]:
         tx = l["t"].lower()
         if "growl" in tx: put(mix_sfx, word_t(l, "growl"), growl(), .5)
         if "cough" in tx: put(mix_sfx, word_t(l, "cough"), lp(noise(.35), 900) * env(.35, .01, .08) * (1 + 3 * sine(190, .35)), .6)
-        if "hammer" in tx: [put(mix_sfx, word_t(l, "hammer") + .5 + k * .45, clang(), .45 - k * .03) for k in range(5)]
+        if "hammer" in tx and not EP2: [put(mix_sfx, word_t(l, "hammer") + .5 + k * .45, clang(), .45 - k * .03) for k in range(5)]
         if "generator coughs" in tx:
             [put(mix_sfx, word_t(l, "coughs") + k * .35, thump(75, .3, .08), .6) for k in range(3)]
             if "roars" in tx: put(mix_sfx, word_t(l, "roars"), (sine(60, 3) + .5 * sine(120, 3) + lp(noise(3), 800) * .6) * swell(3, .1), .55)
@@ -290,14 +305,41 @@ def score(style, t0, d, bpm, key=0, lift=0.0):
             if st % 4 == 0: pl(t, note("box", [ch[0], ch[2], ch[1], ch[2] + (1 if bar % 4 == 3 else 0)][st // 4] + 24), .4)
             if st in (6, 14): pl(t, note("box", ch[1] + 24), .2)
             if st == 0: pl(t, note("pad", ch[0], 16 * s16 + .5), .5); pl(t, note("pad", ch[2], 16 * s16 + .5), .3)
+        elif style == "organ":  # a fairground organ waltz (3/4 on 12 sixteenths)
+            b3, s3 = i // 12, i % 12; ch = [c + key for c in PROG["warm"][b3 % 4]]; org = lambda n, L: lp(sum(np.sign(np.sin(2 * np.pi * hz(n) * h * tt(L))) / h ** 1.2 for h in (1, 2, 4)), 3200) * np.minimum(1, np.minimum(tt(L) / .01, (L - tt(L)) / .03)) * (1 + .15 * np.sin(2 * np.pi * 6.5 * tt(L))) * .11
+            if s3 == 0: pl(t, org(ch[0] - 12, s16 * 3.4), .9)
+            if s3 in (4, 8): [pl(t, org(c, s16 * 2), .5) for c in ch]
+            mel = [12, None, 16, None, 19, None, 24, None, 19, None, 16, None] if b3 % 2 == 0 else [17, None, 21, None, 24, None, 23, None, 19, None, 14, None]
+            if mel[s3] is not None: pl(t, org(60 + key + mel[s3], s16 * 1.8), .8)
+        elif style == "muzak":  # elevator bossa
+            ch7 = [[60, 64, 67, 71], [57, 60, 64, 67], [62, 65, 69, 72], [55, 59, 62, 65]][bar % 4]
+            if st in (0, 6, 8, 14): pl(t, note("bass", ch7[0 if st in (0, 6) else 2] - 24, .22), .5)
+            if st in (3, 6, 10, 13): [pl(t, note("pizz", c), .16) for c in ch7[1:]]
+            if st % 2 == 0: pl(t, HAT, .35)
+            if st in (0, 4, 7, 12): pl(t, note("box", ch7[(i * 3 + bar) % 4] + 12), .22)
+        elif style == "epic":   # the big warm lift: pads, running strings, soft drums
+            ch = [c + key for c in PROG["warm"][bar % 4]]
+            if st == 0: [pl(t, note("pad", c + o_, 16 * s16 + .5), .55) for c in ch for o_ in (0, 12)]; pl(t, note("bass", ch[0] - 24, 14 * s16), .5)
+            if st % 2 == 0: pl(t, note("str", ch[(i // 2) % 3] + 12, s16 * 1.9), .3 * k)
+            if st in (0, 3, 6, 8, 12): pl(t, note("box", ch[(st // 3) % 3] + 24), .26)
+            if st in (0, 8): pl(t, KICK, .5 * k)
+            if st in (4, 12): pl(t, SNARE, .28 * k)
         elif style == "home":   # warm: box melody over a pad and soft bass
             if st in (0, 3, 6, 8, 12): pl(t, note("box", ch[[0, 1, 2, 1, 2][(0, 3, 6, 8, 12).index(st)]] + (24 if bar % 2 else 12)), .3)
             if st == 0: [pl(t, note("pad", c, 16 * s16 + .5), .4) for c in ch]; pl(t, note("bass", ch[0] - 24, 8 * s16), .3)
     t = tt(d + 2)[: len(buf)]; return buf * np.minimum(1, np.minimum(t / .05 + .2, np.maximum(0, (d + .5 - t) / .6)))
 STY = {"ghook": ("pulse", 132, 0, .6), "gbox": ("toy", 112, 0, 0), "ghole": ("chase", 140, 2, .2), "gpipe": ("dread", 80, 0, 0), "gslope": ("chase", 168, 3, .2), "glane": ("street", 96, -2, 0),
        "groom": ("home", 84, 0, 0), "gcall": ("pulse", 100, -1, .5), "gtea": ("heist", 104, 0, .2), "gtoll": ("street", 104, 2, 0), "gfake": ("dread", 84, 1, 0), "gride": ("chase", 160, 0, .3), "gradio": ("heist", 116, 1, .5), "ggate": ("street", 88, 3, 0), "gclock": ("pulse", 120, 0, .4), "end": ("toy", 112, 0, 0)}
-MARKS = [("gtoll", r"tries to lift", "heist", 112, 2), ("gtoll", r"walk past the frozen", "pulse", 104, 2), ("gtoll", r"alarm goes off", "chase", 160, 2), ("gtoll", r"get back in their", "heist", 112, 2), ("gfake", r"comes running", "pulse", 118, 1), ("gride", r"One kilometre from", "pulse", 120, 0), ("gride", r"The engine starts", "chase", 164, 2), ("gbox", r"thread goes tight", "chase", 150, 0), ("gbox", r"An alarm clock\. Set", "pulse", 104, 0), ("gpipe", r"The eyes open", "chase", 156, -2), ("glane", r"The snowman blinks", "dread", 80, 0), ("gslope", r"one second, everything goes quiet", "chase", 168, 3), ("groom", r"old radio on the shelf", "pulse", 96, 0), ("gride", r"Eleven kilometres", "heist", 120, 0), ("gride", r"Fifty-five minutes", "chase", 164, 0), ("gclock", r"And she pours", "home", 84, 0), ("gclock", r"I never sent a clock", "dread", 76, 0)]
-HUSH = [r"^Back in line", r"^Your change", r"so cold that the key", r"engine coughs", r"^Then who did", r"^Wait\. Go back", r"^Ting\.$", r"in the dark breathes in", r"one second, everything goes quiet", r"snowman blinks", r"isn't even breathing", r"Biscuit sneezes", r"That's your voice", r"I'm already here", r"doesn't have any breath", r"^The hum dies", r"never sent a clock", r"own handwriting", r"wags his tail"]
+STY.update({"awall": ("pulse", 126, 0, .5), "atrack": ("heist", 108, 0, .2), "afair": ("dread", 84, 0, 0), "amirror": ("dread", 92, 1, 0), "acoast": ("heist", 116, 2, .4), "ahome": ("dread", 80, -1, 0), "aflash": ("toy", 100, 3, 0), "abehind": ("street", 84, 0, 0), "atea": ("toy", 116, 2, 0), "abilly": ("home", 80, 0, 0), "astorm": ("chase", 138, -2, .4), "aend": ("home", 92, 2, 0),
+  "bhook": ("dread", 84, -2, 0), "bplan": ("heist", 104, 0, .2), "bsled": ("toy", 132, 2, 0), "blodge": ("street", 104, 0, 0), "bcable": ("heist", 108, 1, .3), "belev": ("muzak", 118, 0, 0), "bstudio": ("dread", 80, 0, 0), "bgate": ("toy", 104, 4, 0), "bmast": ("dread", 84, -1, 0), "bsun": ("home", 72, -3, 0), "bwake": ("epic", 112, 0, .3), "bend": ("home", 96, 0, 0)})
+MARKS = [("awall", r"^The boy picks him", "chase", 152, 2), ("atrack", r"^One light goes on", "street", 96, 2), ("afair", r"^And then the music starts", "organ", 150, 0), ("afair", r"^Then he jumps off", "chase", 150, 0), ("afair", r"^Hall of Mirrors", "dread", 84, 0), ("amirror", r"^Crash", "chase", 156, 0), ("amirror", r"^On the floor", "street", 84, 0),
+  ("acoast", r"^And then they go down", "chase", 172, 3), ("acoast", r"^Straight into six", "toy", 120, 0), ("aflash", r"^Day forty-one", "dread", 84, 0), ("aflash", r"^It's a small brown", "home", 88, 0), ("abehind", r"^They're the last words", "home", 76, 0), ("atea", r"^The cover comes off", "pulse", 112, 0),
+  ("abilly", r"quarter to twelve", "pulse", 132, 0), ("astorm", r"^Ten steps", "dread", 80, 0), ("astorm", r"^One lamp in", "epic", 100, 0), ("astorm", r"^Eleven fifty-nine", "chase", 164, 0), ("aend", r"^Then every radio", "dread", 84, 0),
+  ("bhook", r"^And then they all", "pulse", 116, 0), ("bplan", r"^But there are no ships", "dread", 84, 0), ("bplan", r"^So\. One tower", "pulse", 120, 0), ("bsled", r"^Over the hills", "chase", 156, 4), ("bsled", r"^Actually", "toy", 132, 2), ("bsled", r"^The red light blinks", "dread", 84, 0), ("bsled", r"^Lean! Lean", "chase", 168, 0), ("bsled", r"^Eight\. Nine", "toy", 120, 0),
+  ("blodge", r"^And every guest", "dread", 84, 0), ("blodge", r"^Yes\.", "street", 112, 0), ("bcable", r"^I said something", "home", 76, 0), ("bcable", r"^The red light blinks", "pulse", 128, 0), ("bcable", r"^Then there are foot", "dread", 84, 0), ("bcable", r"^He's been fixing", "toy", 108, 0), ("bcable", r"^Avalanche", "chase", 170, 0), ("bcable", r"^So how do we", "toy", 112, 0),
+  ("belev", r"^The light goes red", "dread", 84, 0), ("belev", r"^I'm taking", "muzak", 126, 0), ("bstudio", r"^And the whole window", "home", 72, 0), ("bstudio", r"^There are two tapes", "pulse", 100, 0), ("bstudio", r"^The last day", "street", 80, 0), ("bmast", r"^So he goes outside", "chase", 140, 0), ("bmast", r"^One end of the wire", "pulse", 116, 0), ("bmast", r"^They'll keep", "home", 84, 0), ("bmast", r"^He grabs", "chase", 160, 0),
+  ("bsun", r"^The tape starts", "pulse", 112, 0), ("bsun", r"^It isn't Theo", "home", 80, 0), ("bsun", r"^Good morning", "epic", 96, 0), ("bend", r"^And then the machine", "dread", 84, 0), ("gtoll", r"tries to lift", "heist", 112, 2), ("gtoll", r"walk past the frozen", "pulse", 104, 2), ("gtoll", r"alarm goes off", "chase", 160, 2), ("gtoll", r"get back in their", "heist", 112, 2), ("gfake", r"comes running", "pulse", 118, 1), ("gride", r"One kilometre from", "pulse", 120, 0), ("gride", r"The engine starts", "chase", 164, 2), ("gbox", r"thread goes tight", "chase", 150, 0), ("gbox", r"An alarm clock\. Set", "pulse", 104, 0), ("gpipe", r"The eyes open", "chase", 156, -2), ("glane", r"The snowman blinks", "dread", 80, 0), ("gslope", r"one second, everything goes quiet", "chase", 168, 3), ("groom", r"old radio on the shelf", "pulse", 96, 0), ("gride", r"Eleven kilometres", "heist", 120, 0), ("gride", r"Fifty-five minutes", "chase", 164, 0), ("gclock", r"And she pours", "home", 84, 0), ("gclock", r"I never sent a clock", "dread", 76, 0)]
+HUSH = [r"^Ninety-nine", r"^But only one of them", r"^And he walks straight", r"^Nobody looks up", r"^For you\.", r"^My dog\.", r"^And they fly", r"^And an eye", r"^Hello, Biscuit", r"^Billy\.$", r"^And for the first time", r"^Coming\.", r"^For eleven", r"^He knows that voice", r"^That's my mum", r"^Then he says it again", r"^It's not dark any", r"^Nobody laughs", r"^Maintenance", r"^And it's frozen solid", r"^The cable car stops", r"^And the mountain wakes", r"^Wrong floor", r"^Mum\?$", r"^Don't ever talk", r"^So she never has", r"^He's got it", r"^Click\. A hand", r"^Morning\.", r"^He growls", r"^They all|^Message two will begin", r"^Back in line", r"^Your change", r"so cold that the key", r"engine coughs", r"^Then who did", r"^Wait\. Go back", r"^Ting\.$", r"in the dark breathes in", r"one second, everything goes quiet", r"snowman blinks", r"isn't even breathing", r"Biscuit sneezes", r"That's your voice", r"I'm already here", r"doesn't have any breath", r"^The hum dies", r"never sent a clock", r"own handwriting", r"wags his tail"]
 for sc in TL["scenes"]:
     if sc["id"] not in STY: continue
     segs = [(sc["start"],) + STY[sc["id"]]]
@@ -321,7 +363,7 @@ def icecrack(d=1.4): x = hp(noise(d), 900) * (rng.random(int(d * SR)) > .985) * 
 def humm(d): t = tt(d); return lp(np.tanh((np.sin(2 * np.pi * 55 * t) + .7 * np.sin(2 * np.pi * 110.6 * t) + .4 * np.sin(2 * np.pi * 220.9 * t)) * 1.6), 900) * (.8 + .2 * np.sin(2 * np.pi * 3 * t)) * np.minimum(1, np.minimum(t / .6, (d - t) / .15)) * .4
 def motor(d, f0=52, f1=96): t = tt(d); f = np.linspace(f0, f1, len(t)) * (1 + .03 * np.sin(2 * np.pi * 5 * t)); ph = np.cumsum(f) / SR; return lp(2 * (ph % 1) - 1 + .5 * (2 * ((2.01 * ph) % 1) - 1), 850) * .4 * np.minimum(1, np.minimum(t / .1, (d - t) / .3)) + lp(noise(d), 500) * .08
 for e in EV:
-    if e.get("type") != "fx" or e["name"] not in NEWFX: continue
+    if EP2 or e.get("type") != "fx" or e["name"] not in NEWFX: continue
     nm, t = e["name"], e["t"]; l = min(ALL, key=lambda l: abs(l["start"] - t)); d = max(.8, l["end"] - l["start"])
     if nm == "hit": put(mix_sfx, t, thump(46, 1.4, .4), .85); put(mix_sfx, t, lp(noise(.4), 2600) * env(.4, .001, .08), .5); put(mix_sfx, t - .28, whoosh(.32, 400, 4200), .3)
     elif nm == "tick":
@@ -358,6 +400,60 @@ for l in ALL:   # Biscuit's bell and the ticking countdown sprinkled where the p
     if re.search(r"^They land on", l["t"]): put(mix_sfx, l["start"] + .15, clang(.8), .6)
     if re.search(r"boom|car alarm|lands? hard", l["t"], re.I): put(mix_sfx, l["start"] + .2, thump(50, 1, .25), .7)
 put(mix_sfx, 0.0, thump(40, 1.6, .5), .9)
+
+# ------------------------------------------------------------------ THE OTHER MITTS + MESSAGE TWO: every fx named in the script, on its word
+def pop_(f=420): t = tt(.12); return np.sin(2 * np.pi * f * (t + 8.8 * t * t)) * np.exp(-t * 34)
+def dingd(f=1319): d = 1.2; t = tt(d); return sum(a * np.sin(2 * np.pi * f * m * t) * np.exp(-t * k) for m, a, k in ((1, 1, 3.5), (2.76, .3, 7), (5.4, .12, 14))) * .3
+def shards(d=1.6): return sum(np.pad(ting()[: int(.5 * SR)] * (.3 + .5 * rng.random()), (int(rng.random() * (d - .6) * SR), 0))[: int(d * SR)] if False else np.pad(np.sin(2 * np.pi * (2500 + 5000 * rng.random()) * tt(.25)) * np.exp(-tt(.25) * 22) * .2, (lambda a: (a, int(d * SR) - a - int(.25 * SR)))(int(rng.random() ** 2 * (d - .3) * SR))) for _ in range(26)) + hp(noise(d), 3000) * env(d, .001, .12)
+def rumb(d): return (lp(noise(d), 170) * 1.6 + lp(noise(d), 60) * 3) * np.minimum(1, np.minimum(tt(d) / .6, (d - tt(d)) / .5))
+def zapx(d): return hp(noise(d), 1500) * (rng.random(int(d * SR)) > .72) * (.4 + .6 * np.exp(-tt(d) * 2.5)) * .7 + np.sign(sine(120, d)) * .12 * np.exp(-tt(d) * 1.2)
+def steps(t0, n, per, surf, g=.4, run=0): [put(mix_sfx, t0 + k * per + .02 * rng.random(), step(run, surf), g) for k in range(n)]
+WHERE = {"creak": "down|lever|stops|door", "clonk": "falls|hammer", "ting": "wonderful", "ding": "ding|open|floor|top", "glass": "crash", "gate": "closes", "dark": "out", "zap": "grabs", "tape": "starts", "doors": "open", "click": "click", "squeak": "takes", "scratch": "scratching", "rumble": "wakes", "steps": "footsteps", "blackout": "zzz"}
+for e in EV:
+    if not EP2 or e.get("type") != "fx": continue
+    nm, t = e["name"], e["t"]; l = min(ALL, key=lambda l: abs(l["start"] - t)); d = max(.8, l["end"] - l["start"]); w = word_t(l, WHERE.get(nm, "zzz"))
+    if nm == "hit": put(mix_sfx, t, thump(46, 1.4, .4), .8); put(mix_sfx, t, lp(noise(.4), 2600) * env(.4, .001, .08), .45); put(mix_sfx, t - .28, whoosh(.32, 400, 4200), .28)
+    elif nm == "tick": [put(mix_sfx, t + k * .5, tickc(k % 2), .5) for k in range(int(d / .5) + 1)]
+    elif nm == "glow": [put(mix_sfx, t + k * .09, note("box", n), .25) for k, n in enumerate((72, 76, 79, 84, 88))]; [put(mix_sfx, word_t(l, "ten") + k * .06, note("box", 76 + (k * 5) % 17), .12) for k in range(24)] if "ten" in l["t"] else None
+    elif nm == "squeak": put(mix_sfx, w, squeak(.35), .3); put(mix_sfx, w + .3, squeak(.25), .2)
+    elif nm == "organ": put(mix_sfx, w, thump(90, .3, .08), .5)
+    elif nm == "breath": x = bp(noise(1.7), 500, 2400) * swell(1.7, .35); put(mix_sfx, word_t(l, "breathe"), x, .6)
+    elif nm == "glass": put(mix_sfx, w, shards(), .9); put(mix_sfx, w, thump(70, .6, .15), .6)
+    elif nm == "creak": put(mix_sfx, w, creak(1.2), .55); put(mix_sfx, w + .1, clang(1.0), .25)
+    elif nm == "click": [put(mix_sfx, x, clang(.25) * .6 + np.pad(click(.05) * 3, (0, int(.25 * SR) - int(.05 * SR))), .6) for x in words_t(l, "click")]
+    elif nm == "slide": put(mix_sfx, t, bp(noise(d + .8), 400, 3500) * swell(d + .8, .5), .4)
+    elif nm == "air": put(mix_sfx, t, bp(noise(d + 1.2), 250, 1100) * swell(d + 1.2, .5), .3)
+    elif nm == "crash": put(mix_sfx, w + (.2 if w == l["start"] else 0), thump(52, 1.2, .3), .9); put(mix_sfx, w + .15, lp(noise(1.6), 1100) * env(1.6, .005, .35), .7)
+    elif nm == "scratch": [put(mix_sfx, w + k * .16 + .03 * rng.random(), hp(lp(noise(.12), 4200), 1200) * swell(.12, .4), .5) for k in range(9)]
+    elif nm == "alarm": put(mix_sfx, word_t(l, "rings|alarm"), ring(1.1), .6)
+    elif nm == "wind": put(mix_sfx, t, bp(noise(d + 1.2), 300, 1500) * swell(d + 1.2, .3), .5); put(mix_sfx, t, door_bang(), .3)
+    elif nm == "clonk": put(mix_sfx, w, clang(.9) * .8 + thump(160, .9, .04) * .5, .8)
+    elif nm == "gate": put(mix_sfx, w - .1, creak(1.0), .5); put(mix_sfx, w + .6, door_bang(), .9)
+    elif nm == "needles": [put(mix_sfx, word_t(l, "starts") + k * .24, click(.04) * 1.2 + thump(2600, .04, .006) * .4, .4) for k in range(8)]
+    elif nm == "static": put(mix_sfx, t, hp(lp(noise(d + .6), 4500), 600) * (.5 + .5 * (rng.random(int((d + .6) * SR)) > .5)) * swell(d + .6, .15), .24); put(mix_sfx, t, click(.04) * 4, .5)
+    elif nm == "hum": put(mix_sfx, t, humm(d + 1.2), .4); put(mix_sfx, t, thump(40, 1.5, .5), .5)
+    elif nm == "ting": put(mix_sfx, t - .05, ting(), .6)
+    elif nm == "steps": steps(w + .1, 5, .42, "stone", .9); [put(mix_sfx, w + .1 + k * .42, thump(85, .25, .06), .7) for k in range(5)]
+    elif nm == "rumble": put(mix_sfx, t, rumb(d + 1.6), .9)
+    elif nm == "ding": put(mix_sfx, t - .05, dingd(), .5); put(mix_sfx, t + .15, lp(noise(.8), 700) * swell(.8, .4), .25)
+    elif nm == "muzak": pass
+    elif nm == "dark": f = np.linspace(110, 28, int(1.4 * SR)); put(mix_sfx, w, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.linspace(.7, 0, int(1.4 * SR)), .7); [put(mix_sfx, w + k * .28, thump(60, .4, .1), .6) for k in range(3)]
+    elif nm == "zap": put(mix_sfx, w + .1, zapx(2.4), .8); put(mix_sfx, w + .1, thump(55, 1.2, .3), .9)
+    elif nm == "tape": put(mix_sfx, w, click(.05) * 3, .6); put(mix_sfx, w, hp(lp(noise(d + 1), 2600), 500) * swell(d + 1, .5) * (1 + .4 * np.sign(sine(6, d + 1))), .12)
+    elif nm == "doors": [put(mix_sfx, w + k * .07 + .03 * rng.random(), thump(150 - 8 * k, .25, .05) + hp(noise(.25), 1800) * env(.25, .001, .02) * .5, .6 - .04 * k) for k in range(9)]
+    elif nm == "blackout": put(mix_sfx, l["end"] + .1, thump(36, 3, .9), 1.0)
+CUES = [(r"^Mitts lifts one hand", "hops", lambda t: [put(mix_sfx, t + k * .45, thump(90, .2, .05), .5) for k in range(4)]), (r"^And he walks straight", "walks", lambda t: steps(t, 7, .2, "snow", .3)), (r"^Mitts looks over", "running", lambda t: steps(t, 6, .2, "snow", .5, 1)), (r"^Past the pines", "past", lambda t: steps(t, 14, .28, "snow", .5, 1)), (r"^Past the pines", "hedge", lambda t: put(mix_sfx, t, hp(noise(.5), 1500) * env(.5, .02, .15), .4)),
+  (r"^They're standing under", "wheel", lambda t: put(mix_sfx, t, creak(1.4), .4)), (r"^Mitts jumps on", "jumps", lambda t: put(mix_sfx, t, thump(120, .3, .06), .5)), (r"^Then he jumps off", "runs", lambda t: steps(t, 9, .2, "snow", .5, 1)), (r"^And one of them isn't", "one", lambda t: put(mix_sfx, t, ting(), .3)), (r"^And the last one puts", "finger", lambda t: put(mix_sfx, t, hp(noise(.7), 3500) * swell(.7, .3), .2)), (r"^On the floor", "address", lambda t: put(mix_sfx, t, hp(noise(.3), 2500) * swell(.3, .4), .3)),
+  (r"^So Theo puts his hat", "hat", lambda t: put(mix_sfx, t, pop_(), .4)), (r"^From the top", "storm", lambda t: put(mix_sfx, t, rumb(3), .4)), (r"^Because in front", "stops", lambda t: put(mix_sfx, t, screech(1.0), .4)), (r"^Through a snowdrift", "snowdrift", lambda t: put(mix_sfx, t, lp(noise(.5), 1500) * env(.5, .005, .12), .7)), (r"^Through a snowdrift", "billboard", lambda t: put(mix_sfx, t, thump(110, .4, .08) + hp(noise(.4), 1500) * env(.4, .002, .08) * .6, .8)), (r"^Through a snowdrift", "washing", lambda t: put(mix_sfx, t, whoosh(.4, 300, 1500), .5)),
+  (r"^Eleven floors down", "down", lambda t: steps(t, 12, .2, "stone", .5, 1)), (r"^All the way down", "room", lambda t: put(mix_sfx, t, creak(1.1), .4)), (r"^So Mitts does the only", "cookie", lambda t: put(mix_sfx, t, pop_(520), .3)), (r"^It's a small brown dog", "cookie", lambda t: [put(mix_sfx, t + k * .16, hp(noise(.06), 1500) * env(.06, .001, .015), .5) for k in range(3)]), (r"^The cover comes off", "off", lambda t: put(mix_sfx, t, clang(.6), .5)), (r"^Then Mitts looks at", "tag", lambda t: put(mix_sfx, t, ting(), .3)), (r"^Ten steps", "falls", lambda t: put(mix_sfx, t, thump(80, .5, .12) + lp(noise(.5), 1500) * env(.5, .004, .1) * .5, .8)), (r"^Ten steps", "ten", lambda t: steps(t, 9, .3, "snow", .5)), (r"^They stand shoulder", "stand", lambda t: steps(t, 16, .12, "snow", .35)), (r"^So three boys", "walk", lambda t: steps(t, 8, .34, "snow", .5)), (r"^Billy takes a bite", "bite", lambda t: put(mix_sfx, t, hp(noise(.12), 1200) * env(.12, .002, .03), .7)), (r"^Grandma's needles stop", "drops", lambda t: put(mix_sfx, t + .3, thump(260, .15, .03), .6)),
+  (r"^And then they all turned", "turned", lambda t: [put(mix_sfx, t + k * .02, step(0, "snow"), .3) for k in range(12)]), (r"^Captain Varga puts", "puts", lambda t: put(mix_sfx, t + .2, hp(noise(.2), 1800) * swell(.2, .4) + np.pad(thump(170, .1, .03), (0, int(.1 * SR))), .5)), (r"^Over the hills", "owl", lambda t: [put(mix_sfx, t + k * .24, sine(410 - 40 * k, .2) * np.sin(np.pi * np.linspace(0, 1, int(.2 * SR))), .3) for k in range(2)]), (r"^And every guest", "down", lambda t: put(mix_sfx, t, hp(noise(.5), 2000) * swell(.5, .3), .5)), (r"^Then Billy walks up", "walks", lambda t: steps(t, 5, .36, "stone", .4)), (r"^A porter comes", "comes", lambda t: steps(t, 6, .3, "stone", .4)), (r"^Billy holds the lever", "holds", lambda t: put(mix_sfx, t, clang(.6), .4)),
+  (r"^Eight\. Nine\. Ten\. Billy", "grabs", lambda t: put(mix_sfx, t, clang(.7), .6)), (r"^And it's frozen", "solid", lambda t: put(mix_sfx, t, icecrack(.8), .5)), (r"^He hits it", "breaks", lambda t: put(mix_sfx, t, icecrack(1.0), .7)), (r"^The whole mountain", "mountain", lambda t: put(mix_sfx, t, rumb(8), 1.0)), (r"^The whole mountain", "first", lambda t: put(mix_sfx, t + .3, clang(1.5) + thump(50, 1.5, .4), .8)), (r"^The whole mountain", "second", lambda t: put(mix_sfx, t + .3, clang(1.5) + thump(45, 1.5, .4), .8)), (r"^They crash into", "snaps", lambda t: put(mix_sfx, t, note("pizz", 34) * 2 + np.pad(whoosh(.4, 900, 3500), (0, max(0, int(.5 * SR) - int(.4 * SR)))), .8)),
+  (r"^The light goes red", "around", lambda t: [put(mix_sfx, t + k * .12, creak(.5), .35) for k in range(4)]), (r"^I'm taking the stairs", "stairs", lambda t: steps(t, 8, .2, "stone", .5, 1)), (r"^There are fifty-one", "takes", lambda t: steps(t, 10, .19, "stone", .5, 1)), (r"^The last day", "fight", lambda t: put(mix_sfx, t + 1.6, door_bang(), .5)), (r"^So Mrs", "ties", lambda t: put(mix_sfx, t, squeak(.25), .2)), (r"^Up on the mast", "snapped", lambda t: put(mix_sfx, t, note("pizz", 36) * 2, .9)), (r"^Two hundred metres of", "ice", lambda t: put(mix_sfx, t, icecrack(.8), .4)), (r"^His foot slips", "slips", lambda t: put(mix_sfx, t, shards(.8), .5)), (r"^The lights come on", "holding", lambda t: put(mix_sfx, t, zapx(6), .22)), (r"^Theo! I trust", "theo", lambda t: put(mix_sfx, t, zapx(3), .2)),
+  (r"^Every head on Earth", "tight", lambda t: put(mix_sfx, t, note("pizz", 40) * 2, .9)), (r"^Every head on Earth", "step", lambda t: put(mix_sfx, t, step(0, "snow"), .8)), (r"^Please walk", "walk", lambda t: steps(t, 6, .3, "snow", .6)), (r"^Click\. A hand", "click", lambda t: put(mix_sfx, t, click(.06) * 6 + thump(120, .06, .02), .9)), (r"^You don't have to wait", "find", lambda t: put(mix_sfx, t, dingd(1047), .3)), (r"^The man in the toll", "goes", lambda t: steps(t, 6, .36, "snow", .45)), (r"^And the line for the toilet", "moves", lambda t: [steps(t + k * .05, 4, .33, "snow", .3) for k in range(4)]), (r"^Billy lets go", "lets", lambda t: put(mix_sfx, t, clang(.7), .4)), (r"^And up on the mast", "smoking", lambda t: put(mix_sfx, t, hp(noise(1.4), 3500) * env(1.4, .02, .4), .25)), (r"^There's a third tape", "third", lambda t: put(mix_sfx, t, thump(38, 2, .6), .7)), (r"^Far out over", "one", lambda t: put(mix_sfx, t, thump(200, .4, .08), .4)), (r"^Far out over", "ten", lambda t: [put(mix_sfx, t + k * .04, thump(200 + 12 * k, .3, .06), .25) for k in range(10)]), (r"^Far out over", "hundreds", lambda t: put(mix_sfx, t, rumb(3), .7))]
+if EP2:
+    for l in ALL:
+        for pat, wd, fn in CUES:
+            if re.search(pat, l["t"]): fn(word_t(l, wd))
 
 # ------------------------------------------------------------------ final mix
 venv = lp(np.abs(mix_voc), 6, 1); talk = np.clip(venv / .035, 0, 1); talk = np.maximum.reduce([talk, np.roll(talk, int(.08 * SR)), np.roll(talk, -int(.12 * SR))]); talk = lp(talk, 5, 1).clip(0, 1)   # 1 while somebody speaks

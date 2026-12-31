@@ -29,7 +29,7 @@ while t < P['play'] - .1:
     if i % 4 == 0: put(mus, t, pluck(98 * 2 ** ([0, 5][(i // 8) % 2] / 12), .7), .5)
     if i % 2: put(mus, t, filt(rng.standard_normal(int(.04 * SR)), 6000, 'high') * np.exp(-t_(.04) * 90), .16)
     t += b; i += 1
-put(fx, P['lines'][2]['start'] - .25, pop(), .3); put(fx, P['like'], click(), .7); put(fx, P['like'] + .02, pop(620), .4); put(fx, P['like'] + .04, ding(1047, .9), .13)
+put(fx, P['show'], pop(), .3); put(fx, P['like'], click(), .7); put(fx, P['like'] + .02, pop(620), .4); put(fx, P['like'] + .04, ding(1047, .9), .13)
 put(fx, P['sub'] - .05, pop(360), .3); put(fx, P['press'] - .6, whoosh(.5), .2); put(fx, P['press'], click(), .9); put(fx, P['press'], np.sin(2 * np.pi * 70 * t_(.25)) * np.exp(-t_(.25) * 16), .6)
 for k, f in enumerate((1319, 1568, 2093)): put(fx, P['press'] + .05 + k * .09, ding(f, 1.2), .13)
 r = lambda x: np.sqrt((x ** 2).mean()) + 1e-9
