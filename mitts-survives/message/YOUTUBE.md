@@ -19,12 +19,13 @@ CHAPTERS
 1:20 The sled
 2:03 The grand hotel
 2:52 The cable car
-4:11 The elevator
-5:02 On air
-6:17 Two hundred metres up
-7:12 Sunrise
-7:56 Good morning
-8:32 The third tape
+4:11 The waltz on the ice
+5:30 The elevator
+6:21 On air
+7:36 Two hundred metres up
+8:31 Sunrise
+9:15 Good morning
+9:51 The third tape
 
 If you could send one message to the whole world, what would it be? 👇
 

@@ -20,12 +20,13 @@ CHAPTERS
 1:00 Bare footprints
 1:27 The frozen funfair
 2:22 A hundred Mittses
-3:03 The Snow Dragon
-4:28 The laundry room
-5:51 Behind the wall
-6:54 Billy's dog
-7:32 Minus forty
-8:23 Message two
+3:03 The ghost train
+4:06 The Snow Dragon
+5:30 The laundry room
+6:54 Behind the wall
+7:57 Billy's dog
+8:35 Minus forty
+9:26 Message two
 
 Which one would YOUR pet choose? Tell me in the comments 👇
 
