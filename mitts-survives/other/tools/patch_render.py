@@ -30,14 +30,32 @@ for k,a,b in segs:
 name=lambda a,b:f'seg/p_{a}_{b}.mp4'
 if cmd=='jobs': [print(a,b) for a,b in jobs if not os.path.exists(name(a,b))]; sys.exit()
 if cmd=='join':
-    inp=['-i',f'{S}/oldfull_{ep}.mp4']; fc=[]; lab=[]; k_=1
-    nold=sum(k=='old' for k,_,_ in segs); fc.append(f"[0:v]split={nold}"+''.join(f'[o{i}]' for i in range(nold))); oi=0
+    # old frames: every line keeps its own offset (new start - old start), switched at the nearest hard cut
+    O={q['id']:q for q in OLD['scenes']}; pts=[]
+    for q in NEW['scenes']:
+        o=O.get(q['id'])
+        if not o: continue
+        pts.append((q['start'],o['start'],True))
+        for l,m_ in zip(q['lines'],o['lines']): pts.append((l['start'],m_['start'],False))
+    offs=[]; last=None
+    for t,u,first in pts:
+        d=round((t-u)*FPS)
+        if d!=last: f=F(t); offs.append((f if first else min(cuts,key=lambda c:abs(c-f)),d)); last=d
+    print('offsets',offs)
+    pieces=[]
     for k,a,b in segs:
-        if k=='old':
-            d=shift if a>x else 0; fc.append(f'[o{oi}]trim=start_frame={a-d}:end_frame={b-d},setpts=PTS-STARTPTS[v{len(lab)}]'); oi+=1; lab.append(f'[v{len(lab)}]')
+        if k=='new': pieces.append(('new',a+(2 if a else 0),b)); continue
+        if pieces: a=pieces[-1][2]
+        if b<tot: b+=2
+        xs=sorted({a,b}|{f for f,_ in offs if a<f<b})
+        for p_,q_ in zip(xs,xs[1:]): pieces.append(('old',p_,q_,[d for f,d in offs if f<=p_][-1]))
+    print(pieces); inp=['-i',f'{S}/oldfull_{ep}.mp4']; fc=[]; lab=[]; nold=sum(x[0]=='old' for x in pieces); fc.append(f"[0:v]split={nold}"+''.join(f'[o{i}]' for i in range(nold))); oi=0; ki=1
+    for x_ in pieces:
+        if x_[0]=='old': _,a,b,d=x_; fc.append(f'[o{oi}]trim=start_frame={a-d}:end_frame={b-d},setpts=PTS-STARTPTS[v{len(lab)}]'); oi+=1; lab.append(f'[v{len(lab)}]')
         else:
-            f=a
-            while f<b: g=min(b,f+1000); inp+=['-i',name(f,g)]; fc.append(f'[{k_}:v]setpts=PTS-STARTPTS[v{len(lab)}]'); k_+=1; lab.append(f'[v{len(lab)}]'); f=g
+            _,a,b=x_
+            for f,g in jobs:
+                if f>=a-2 and g<=b: inp+=['-i',name(f,g)]; fc.append(f'[{ki}:v]'+(f'trim=start_frame=2,' if f==a-2 else '')+f'setpts=PTS-STARTPTS[v{len(lab)}]'); ki+=1; lab.append(f'[v{len(lab)}]')
     fc.append(''.join(lab)+f'concat=n={len(lab)}:v=1:a=0,fps=60[v]')
     subprocess.run(['ffmpeg','-v','error','-y']+inp+['-filter_complex',';'.join(fc),'-map','[v]','-c:v','libx264','-preset','veryfast','-crf','15','-pix_fmt','yuv420p','seg/full.mp4'],check=True)
     c=subprocess.run(['ffprobe','-v','error','-count_packets','-select_streams','v','-show_entries','stream=nb_read_packets','-of','csv=p=0','seg/full.mp4'],capture_output=True,text=True).stdout.strip(); print('frames',c,'expected',tot)
