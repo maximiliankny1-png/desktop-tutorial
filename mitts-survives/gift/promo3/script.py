@@ -76,6 +76,7 @@ P[5] = dict(name='nose', lines=[
   L('M', "Then I blinked.", 'tense', .1), B(.75), B(.75), B(1.15),
   L('T', "Say sorry!", 'panic', .05), L('M', "Sorry!", 'panic', .1), B(.8),
   L('M', "He says no!", 'panic', .1),
+  L('T', "Offer him a potato!", 'panic', .1), L('M', "He doesn't want a potato!", 'panic', .12),
   L('M', "Did anybody lock the door?", 'whisper', .1), B(1.4),
   L('G', "Shoes off, dear.", 'calm', .3),
   L('M', "That's my grandma. She isn't scared of anything.", 'warm', .1),
