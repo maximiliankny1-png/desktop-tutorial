@@ -90,7 +90,7 @@ P[5] = dict(name='nose', lines=[
 # 6. RIDDLE / mystery. Question: which one isn't human?  Answer: the one without breath, and it was visible from the first frame.
 P[6] = dict(name='double', lines=[
   L('N', "One of these two boys isn't human.", 'tense', .08),
-  L('N', "You have five seconds.", 'tense', .1), B(3.4),
+  L('N', "You have five seconds.", 'tense', .1), B(4.0),
   L('N', "Too late. They let the wrong one in.", 'ominous', .12),
   L('N', "He knows everybody's name. He knows every joke.", 'tense', .1),
   L('N', "A little girl gives him a cookie. He says thank you. And he puts it in his pocket.", 'tense', .1),
@@ -100,7 +100,7 @@ P[6] = dict(name='double', lines=[
   L('N', "But one old lady looks at him a little longer.", 'tense', .1),
   L('N', "So she takes him for a walk.", 'tense', .12),
   L('N', "It's freezing. You can see her breath. You can even see the dog's breath.", 'tense', .15),
-  L('N', "Now look at his.", 'ominous', .9), B(.6),
+  L('N', "Now look at his.", 'ominous', .9), B(1.1),
   L('Y', "Don't tell them.", 'whisper', .35),
   L('N', "It was there in the very first second. Look again.", 'ominous', .05)])
 
@@ -111,12 +111,12 @@ P[7] = dict(name='mittens', lines=[
   L('N', "But his grandma died three years ago.", 'ominous', .15),
   L('M', "Then why are they still warm?", 'weak', .15),
   L('N', "And somewhere in the house, somebody is still knitting.", 'ominous', .15),
-  L('N', "So he digs.", 'tense', .1), B(.7),
+  L('N', "So he digs.", 'tense', .1), B(.9),
   L('M', "Grandma?", 'weak', .3),
   L('G', "I'll come at Christmas, Grandma. I promise.", 'calm', .15),
   L('N', "Those are his words. The last thing he ever said to her.", 'warm', .15),
-  L('N', "But he never came. So she waited. And every day, she knitted him one more.", 'warm', .1), B(1.2),
+  L('N', "But he never came. So she waited. And every day, she knitted him one more.", 'warm', .1), B(1.5),
   L('N', "One for every single day that he was late.", 'warm', .7),
   L('M', "I'm here, Grandma. I'm here.", 'weak', .6),
-  L('G', "You're late.", 'calm', .7),
+  L('G', "You're late.", 'calm', .8),
   L('G', "Close the door, dear. Before they see you.", 'whisper', .5)])
