@@ -1,37 +1,37 @@
 {
- "cut": 262.461,
+ "cut": 262.23,
  "out": 0.55,
  "in": 0.45,
- "dur": 11.355291000000001,
- "like": 4.326957143084261,
- "sub": 5.170467476947536,
- "press": 8.828833,
- "play": 10.432494764705883,
- "show": 3.226957143084261,
+ "dur": 10.730667,
+ "like": 4.344667,
+ "sub": 5.024667000000001,
+ "press": 8.443334,
+ "play": 9.663334,
+ "show": 3.244667,
  "fps": 60,
  "lines": [
   {
    "start": 0.45,
-   "end": 3.691167,
-   "wav": "likesub/tmp/0.wav",
+   "end": 3.8846670000000003,
+   "wav": "vo/8aa39fcee3af.wav",
    "t": "Nobody talks in an elevator. So I'll talk to you."
   },
   {
-   "start": 3.8511670000000002,
-   "end": 6.504125,
-   "wav": "likesub/tmp/1.wav",
+   "start": 4.0446670000000005,
+   "end": 6.348667000000001,
+   "wav": "vo/8a7e8523a865.wav",
    "t": "Hit the like button, and subscribe for more."
   },
   {
-   "start": 6.664125,
-   "end": 8.728833,
-   "wav": "likesub/tmp/2.wav",
+   "start": 6.508667000000001,
+   "end": 8.343334,
+   "wav": "vo/768e97125d44.wav",
    "t": "Biscuit! Press the big red one."
   },
   {
-   "start": 9.328833,
-   "end": 10.805291,
-   "wav": "likesub/tmp/3.wav",
+   "start": 8.943334,
+   "end": 10.180667,
+   "wav": "vo/ff3d6ed8a016.wav",
    "t": "Good boy. Going up!"
   }
  ]

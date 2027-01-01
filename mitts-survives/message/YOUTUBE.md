@@ -14,7 +14,17 @@ Message one told them to wait. They waited three years. Message two tells them t
 New Mitts Survives story every week. Subscribe so you don't miss Message Three: @mitts_survives
 
 CHAPTERS
-{{CHAPTERS}}
+0:00 The same six words
+0:23 The red envelope
+1:20 The sled
+2:03 The grand hotel
+2:52 The cable car
+4:11 The elevator
+5:02 On air
+6:17 Two hundred metres up
+7:12 Sunrise
+7:56 Good morning
+8:32 The third tape
 
 If you could send one message to the whole world, what would it be? 👇
 

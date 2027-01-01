@@ -41,8 +41,8 @@ for sc in TL["scenes"]:
             y = np.tanh(bp(y, 500, 2600) * 3.2) * .8; e = np.zeros(len(y) + int(.75 * SR)); e[:len(y)] += y; e[int(.28 * SR):int(.28 * SR) + len(y)] += .32 * y; e[int(.62 * SR):int(.62 * SR) + len(y)] += .16 * lp(y, 1800); y = e
         if EP2 and l["w"] == "X":   # the Returned, in person: a cold double; when the whole world says it: a choir of them
             crowd = re.search(r"^Message two will|^Coming", l["t"]); e = np.zeros(len(y) + int(.6 * SR)); e[:len(y)] += y * (1 if crowd else .95)
-            for k_, (dl, st) in enumerate(((.03, -.7), (.055, .5), (.09, -1.6), (.13, 1.1), (.2, -.3), (.27, .8)) if crowd else ((.021, -.35),)):
-                q = librosa.resample(y, orig_sr=SR, target_sr=int(SR * 2 ** (st / 12))); a_ = int(dl * SR); b_ = min(len(e), a_ + len(q)); e[a_:b_] += q[: b_ - a_] * (.5 if crowd else .3)
+            for k_, (dl, st) in enumerate(((.014, -.22), (.024, .2), (.037, -.12), (.05, .1)) if crowd else ((.021, -.35),)):
+                q = librosa.resample(y, orig_sr=SR, target_sr=int(SR * 2 ** (st / 12))); a_ = int(dl * SR); b_ = min(len(e), a_ + len(q)); e[a_:b_] += q[: b_ - a_] * (.3 if crowd else .3)
             y = e
         elif l["w"] == "X":   # the Pale through the radio: a little lower (resample trick, -1.4 st), thin speaker, a cold echo
             y = librosa.resample(y, orig_sr=SR, target_sr=int(SR * 2 ** (1.4 / 12))); y = np.tanh(bp(y, 300, 2800) * 2.2) * .8
