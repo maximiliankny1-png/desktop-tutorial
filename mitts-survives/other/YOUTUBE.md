@@ -9,7 +9,7 @@ My Dog Chose the WRONG Me 😨 | Mitts Survives: The Other Mitts
 ```
 There are two of me. Same headband. Same hoodie. Same voice. But only one of us is breathing... and my dog just picked the other one.
 
-Mitts has until midnight to get Biscuit back. After that, the storm hits minus forty and Haven closes its gate. The footprints lead to a frozen funfair, a hall with a hundred Mittses, the biggest roller coaster in the country, and the one room Mitts never looked into.
+Mitts has until midnight to get Biscuit back. After that, the storm hits minus forty and Haven closes its gate. The footprints lead to a frozen funfair, a hall with a hundred Mittses, a ghost train that never stopped, the biggest roller coaster in the country, and the one room Mitts never looked into.
 
 So who is the other Mitts? And why does he know every word Mitts ever said?
 
@@ -34,7 +34,7 @@ Which one would YOUR pet choose? Tell me in the comments 👇
 
 **Tags**
 
-mitts survives, the other mitts, animated story, animated survival story, zombie apocalypse animation, zombie animation, stickman animation, stick figure story, survival story, funny zombie story, evil twin story, doppelganger animation, copycat animation, post apocalyptic animation, scary animated story, dog story animation, biscuit the dog, cartoon apocalypse, roller coaster animation, story time animated
+mitts survives, the other mitts, animated story, animated survival story, zombie apocalypse animation, zombie animation, stickman animation, stick figure story, survival story, funny zombie story, evil twin story, doppelganger animation, copycat animation, post apocalyptic animation, scary animated story, dog story animation, biscuit the dog, cartoon apocalypse, roller coaster animation, ghost train animation, story time animated
 
 **Comment to pin**
 

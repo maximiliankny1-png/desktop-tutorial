@@ -97,6 +97,37 @@ scene("amirror", "amirror", "The hall of mirrors", ("22:20", "22:34"), "ominous"
     L("N", "Mitts knows that address.", "whisper"),
     L("M", "That's my house.", "whisper", fx="hit"),
 ])
+# ---------------------------------------------------------------- 4b. THE GHOST TRAIN (added so the episode runs over 10 minutes; plants the cookie for "the rat")
+scene("aghost", "aghost", "The ghost train", ("22:34", "22:36"), "ominous", [
+    L("N", "There's only one way out. The ghost train.", "ominous", fx="hit"),
+    L("T", "Of course there is.", "weak"),
+    L("N", "They sit down in a little red car. The bar comes down. It doesn't come up again.", "tense", fx="clonk"),
+    L("N", "A skeleton jumps out!", "panic", fx="hit"),
+    L("M", "It's plastic.", "calm"),
+    L("N", "A giant spider drops down!", "panic", fx="hit"),
+    L("M", "Also plastic.", "calm"),
+    L("N", "Then a cold hand lands on Theo's shoulder.", "ominous"),
+    L("T", "Very funny. Also plastic.", "glad"),
+    L("N", "It isn't.", "whisper", fx="hit"),
+    L("N", "There's a Returned on the back seat. He bought one ticket, three years ago. And nobody ever stopped the ride.", "glad"),
+    L("X", "Is it over?", "weak"),
+    L("M", "Not yet.", "whisper"),
+    L("X", "Good.", "warm"),
+    L("N", "Then the walls start to move. White sheets. Long arms. Ten of them.", "ominous"),
+    L("T", "Please say plastic.", "whisper"),
+    L("N", "Under the sheets, there are shoes. It's the staff. They never went home.", "calm"),
+    L("X", "Boo.", "calm"),
+    L("N", "And then, in the dark, something barks.", "whisper"),
+    L("M", "Biscuit!", "panic"),
+    L("N", "A second car! On the track right next to them! And for one moment, they're side by side.", "panic", fx="slide"),
+    L("N", "Mitts holds out his hand. And the boy puts something in it.", "tense"),
+    L("N", "It's half a cookie.", "whisper", fx="hit"),
+    L("N", "Then the tracks split. And he's gone.", "weak"),
+    L("M", "Why would he give me a cookie?", "weak"),
+    L("T", "Maybe it's poisoned.", "tense"),
+    L("N", "Theo eats it.", "calm"),
+    L("N", "It isn't.", "whisper"),
+])
 # ---------------------------------------------------------------- 5. THE SNOW DRAGON (second spectacle; the like + subscribe break freezes them in mid-air)
 scene("acoast", "acoast", "The Snow Dragon", ("22:36", "22:50"), "panic", [
     L("N", "His house is eight kilometres away. On the other side of the river.", "tense"),

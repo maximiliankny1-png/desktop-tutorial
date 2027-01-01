@@ -111,6 +111,36 @@ scene("bcable", "bcable", "The cable car", ("02:50", "03:06"), "tense", [
     L("T", "So how do we get back down?", "weak"),
     L("M", "One problem at a time.", "weak"),
 ])
+# ---------------------------------------------------------------- 4b. THE WALTZ (added so the episode runs over 10 minutes; Theo's mum before we meet her)
+scene("bice", "bice", "The waltz", ("03:54", "04:06"), "warm", [
+    L("N", "Between them and the tower, there's a frozen lake. And on the lake, there's a party.", "warm"),
+    L("N", "Forty Returned, on ice skates. They've been dancing the same waltz for three years.", "glad"),
+    L("M", "We'll just walk around it.", "calm"),
+    L("N", "Around it, that's two hours. Across it, that's two minutes.", "tense"),
+    L("N", "So they step on the ice. And forty heads turn.", "ominous", fx="hit"),
+    L("N", "Nobody is angry. They're just waiting for something.", "whisper"),
+    L("M", "Theo. I think we have to dance.", "whisper"),
+    L("N", "Mitts dances with Biscuit. It doesn't go well.", "glad"),
+    L("N", "But Theo takes the hand of a lady in a red dress. And he flies.", "warm"),
+    L("M", "Where did you learn that?", "glad"),
+    L("T", "In our kitchen. My mum taught me.", "weak"),
+    L("N", "And for a moment, he forgets what time it is.", "weak"),
+    L("N", "It's four o'clock.", "ominous", fx="tick"),
+    L("N", "The red light blinks. Forty dancers stop. All in one spot.", "ominous", fx="hit"),
+    L("N", "And under their feet, the ice says something.", "whisper"),
+    L("T", "We're too heavy! They have to get off the ice!", "panic"),
+    L("M", "They can't walk! They're blank!", "panic"),
+    L("N", "No. They can't walk. But they're on skates.", "tense"),
+    L("N", "So Mitts pushes the first one.", "tense"),
+    L("N", "The first one pushes the second one! The second one pushes the third one!", "panic", fx="slide"),
+    L("N", "Forty frozen dancers slide over the lake. Like the politest train in the world.", "glad"),
+    L("N", "And right behind them, the ice breaks!", "panic", fx="crash"),
+    L("M", "Run, Biscuit! Run!", "panic"),
+    L("N", "Eight. Nine. Ten.", "tense"),
+    L("N", "The lady in the red dress opens her eyes. She's on the other side. And she's still holding Theo's hand.", "warm"),
+    L("X", "Thank you for the dance.", "warm"),
+    L("T", "Thank my mum.", "weak"),
+])
 # ---------------------------------------------------------------- 5. THE ELEVATOR (the like + subscribe break: the buttons in the lift)
 scene("belev", "belev", "Going up", ("04:50", "05:02"), "glad", [
     L("N", "The tower has sixty floors. And one elevator.", "calm"),

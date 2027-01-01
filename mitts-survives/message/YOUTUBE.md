@@ -9,7 +9,7 @@ Every Zombie on Earth Said the Same 6 Words 😨 | Mitts Survives: Message Two
 ```
 At midnight, every zombie on Earth said the same six words: "Message two will begin at sunrise." Then they all turned around and looked at the same mountain.
 
-Message one told them to wait. They waited three years. Message two tells them to walk into the sea, and Grandma is already putting on her coat. Mitts, Theo, Billy and Biscuit have until twelve minutes past seven to stop it: a sled with no brakes, a grand hotel full of guests who never checked out, a frozen cable car, the world's most awkward elevator... and the woman behind the microphone, who Theo knows very well.
+Message one told them to wait. They waited three years. Message two tells them to walk into the sea, and Grandma is already putting on her coat. Mitts, Theo, Billy and Biscuit have until twelve minutes past seven to stop it: a sled with no brakes, a grand hotel full of guests who never checked out, a frozen cable car, forty zombies waltzing on a frozen lake, the world's most awkward elevator... and the woman behind the microphone, who Theo knows very well.
 
 New Mitts Survives story every week. Subscribe so you don't miss Message Three: @mitts_survives
 
@@ -33,7 +33,7 @@ If you could send one message to the whole world, what would it be? 👇
 
 **Tags**
 
-mitts survives, message two, animated story, animated survival story, zombie apocalypse animation, zombie animation, stickman animation, stick figure story, survival story, funny zombie story, zombie broadcast, emergency broadcast story, post apocalyptic animation, scary animated story, mystery animation, cartoon apocalypse, elevator scene animation, avalanche animation, story time animated, emotional animation
+mitts survives, message two, animated story, animated survival story, zombie apocalypse animation, zombie animation, stickman animation, stick figure story, survival story, funny zombie story, zombie broadcast, emergency broadcast story, post apocalyptic animation, scary animated story, mystery animation, cartoon apocalypse, elevator scene animation, avalanche animation, zombie dance, story time animated, emotional animation
 
 **Comment to pin**
 
