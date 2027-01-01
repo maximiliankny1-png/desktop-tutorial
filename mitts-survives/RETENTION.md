@@ -72,7 +72,7 @@ Checked shot by shot (314 shots). Applied in *The Other Mitts* and *Message Two*
 **Diagnosis, in order of importance**
 1. **The strange part came after the swipe.** Every hook was "normal sentence, then the twist" ("Everybody loves a present. *But this one is ticking.*"). In a feed the twist has to be in the first words.
 2. **Nothing moved.** Five of six opened on a picture that stood still for 1.3-2.5 s. A still picture looks like an ad or a loading video.
-3. **Nobody looked at the viewer.** Small people seen from the side with flat mouths; no eyes, no big emotion.
+3. **No feeling to see.** Small people with flat mouths; no big eyes, no big emotion. (The side view itself is not the problem: it is the channel's look and stays.)
 4. **They were trailers, not stories.** Each was a row of scenes cut out of the episode. A stranger doesn't know Mitts, the Returned, Haven or Grandma, so after the hook there was nothing to follow.
 5. **Widescreen pictures in a vertical frame.** Tiny figures, blurred bands, dark blue emptiness.
 6. **Captions faded in and came in bits of three words,** so without sound the hook took two or three seconds to read.
@@ -107,8 +107,8 @@ Checked shot by shot (314 shots). Applied in *The Other Mitts* and *Message Two*
 
 **The first second**
 5. First word at 0.1 s or earlier, with a sound hit. **The strange thing is in the first sentence, 4-9 words, finished by 2 s.** No "Everybody loves ...", no "When it's cold ...".
-6. Frame one is already the strange picture: bright, close, filling the whole vertical frame, with a face whose **eyes go to the viewer**, or an object coming at the viewer. It works as a thumbnail and with the sound off.
-7. Something moves hard in the first half second (`promo-kit/check.py`: movement at least 4, the old promos had about 1-2).
+6. Frame one is already the strange picture: bright, close, filling the whole vertical frame, with one huge face or one huge object. **People and Biscuit always stay in side profile, exactly as in every earlier video (user's rule, 1 Jan 2027): never turn them to the front.** The pull comes from size, a strong expression and something moving. It works as a thumbnail and with the sound off.
+7. Something moves hard in the first half second (`promo-kit/check.py`: movement at least 1.5, aim for 4; the old promos had about 1-2).
 8. The caption is on screen at full size from frame one. Captions are the only text (user's rule).
 
 **Keeping them: the three shot rules** (from the user's reference reel, 1 Jan 2027: "the part people actually watch isn't the words, it's the shots")

@@ -9,6 +9,8 @@ let src = files.map(f => get(E0 + f)).join('\n;\n');
 src = src.replace('W = 1920, H = 1080', 'W = 1080, H = 1920').replace("c.translate(960, 540); if (window.ROLL) c.rotate(window.ROLL * (.4 + .6 * d)); c.scale(zd, zd)", "c.translate(540, 960); if (window.ROLL) c.rotate(window.ROLL * (.4 + .6 * d)); c.scale(zd, zd)")
   .replace('cx = cam.x * d + 960 * (1 - d), cy = cam.y * d + 540 * (1 - d);', 'cx = cam.x * d + 540 * (1 - d), cy = cam.y * d + 960 * (1 - d);')
   .replace('cx = cam.x * d + 960 * (1 - d); return [cx - 1000 / zd, cx + 1000 / zd]', 'cx = cam.x * d + 540 * (1 - d); return [cx - 1100 / zd, cx + 1100 / zd]');
+// side-view rig options for close-ups: no arms (the hands are drawn separately), and a tilt for the dog's head
+src = src.replace("const arm = (h, col, front) => {", "const arm = (h, col, front) => { if (o.noArms) return [0, 0];").replace("const head = (hx, hy, tilt = 0) => {", "const head = (hx, hy, tilt = 0) => { tilt += o.tilt || 0;");
 const add = t => { const s = document.createElement('script'); s.textContent = t; document.body.appendChild(s); };
 add(src); const p = new URLSearchParams(location.search).get('p'); let sh = ''; try { sh = get(p.replace(/p\w+\.js$/, 'shared.js')); } catch (e) {}
 add('(() => {\n' + [get('kit.js'), sh, get(p)].join('\n;\n') + '\n})();');   // own scope: the kit's short names never collide with the episode engine's
