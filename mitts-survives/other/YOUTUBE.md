@@ -36,7 +36,7 @@ Which one would YOUR pet choose? Tell me in the comments 👇
 
 mitts survives, the other mitts, animated story, animated survival story, zombie apocalypse animation, zombie animation, stickman animation, stick figure story, survival story, funny zombie story, evil twin story, doppelganger animation, copycat animation, post apocalyptic animation, scary animated story, dog story animation, biscuit the dog, cartoon apocalypse, roller coaster animation, ghost train animation, story time animated
 
-**Comment to pin**
+**Comment to publish under the video (pin it)**
 
 Be honest: which Mitts would YOUR pet walk to? 🐶 Tell me their name 👇
 

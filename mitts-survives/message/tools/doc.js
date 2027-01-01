@@ -9,7 +9,8 @@ const nice = name.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
 const kids = [new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun('Mitts Survives: ' + nice)] }),
   new Paragraph({ children: [new ImageRun({ type: 'jpg', data: fs.readFileSync(process.argv[3]), transformation: { width: 560, height: 315 } })] }),
   label('Title'), ...lines(title, { bold: true, size: 26 }), label('Description (chapters included)'), ...lines(desc), label('Hashtags'), ...lines(hs), label('Tags'), ...lines(tags),
-  label('Comment to pin'), ...lines(sec('Comment to pin')), label('Second comment (post it a few hours later)'), ...lines(sec('Second comment')), label('Reply for the first people who answer'), ...lines(sec('Reply'))];
+  label('Comment to publish under the video (pin it)'), ...lines(sec('Comment to publish'), { bold: true, size: 24 }),
+  label('Second comment (post it a few hours later)'), ...lines(sec('Second comment')), label('Reply for the first people who answer'), ...lines(sec('Reply'))];
 const doc = new Document({ creator: 'Mitts Survives', title: 'Mitts Survives: ' + nice, styles: { default: { document: { run: { font: 'Arial', size: 22 } }, title: { run: { font: 'Arial', size: 48, bold: true }, paragraph: { spacing: { after: 120 } } } } },
   sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1134, bottom: 1134, left: 1134, right: 1134 } } }, children: kids }] });
 Packer.toBuffer(doc).then(b => { fs.writeFileSync(process.argv[4], b); console.log(process.argv[4], b.length); });

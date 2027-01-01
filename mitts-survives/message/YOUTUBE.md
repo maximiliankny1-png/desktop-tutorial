@@ -35,7 +35,7 @@ If you could send one message to the whole world, what would it be? 👇
 
 mitts survives, message two, animated story, animated survival story, zombie apocalypse animation, zombie animation, stickman animation, stick figure story, survival story, funny zombie story, zombie broadcast, emergency broadcast story, post apocalyptic animation, scary animated story, mystery animation, cartoon apocalypse, elevator scene animation, avalanche animation, zombie dance, story time animated, emotional animation
 
-**Comment to pin**
+**Comment to publish under the video (pin it)**
 
 One message to the WHOLE world. You have six words. What do you say? 📻👇
 
