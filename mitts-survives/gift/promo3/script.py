@@ -81,11 +81,11 @@ P[5] = dict(name='nose', lines=[
   L('M', "Did anybody lock the door?", 'whisper', .1), B(1.4),
   L('G', "Shoes off, dear.", 'calm', .3),
   L('M', "That's my grandma. She isn't scared of anything.", 'warm', .1),
-  L('G', "Hold still.", 'calm', .05), B(1.4),
+  L('G', "Now, hold still.", 'calm', .05), B(1.4),
   L('M', "She knitted him a new nose!", 'glad', .15), B(.8),
   L('M', "My grandma is amazing.", 'glad', .2),
   L('M', "She died three years ago.", 'warm', .55),
-  L('G', "More soup?", 'warm', .25)])
+  L('G', "More soup, dear?", 'warm', .25)])
 
 # 6. RIDDLE / mystery. Question: which one isn't human?  Answer: the one without breath, and it was visible from the first frame.
 P[6] = dict(name='double', lines=[
