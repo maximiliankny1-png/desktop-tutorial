@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Poppins;font-weight:700;src:url(../dead-city/source/engine/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:Anton;src:url(../gift/tools/fonts/Anton.woff2)}
+body{margin:0;background:#000}</style></head><body><canvas id="c"></canvas><canvas id="o" width="1080" height="1920"></canvas><script>
+// Native 1080x1920 page: the episode engine's characters, props and sets with a vertical camera, + kit.js, + the promo's own shots (?p=../gift/promo3/p3.js)
+const get = f => { const x = new XMLHttpRequest(); x.open('GET', f, false); x.send(); return x.responseText; }, E0 = '../other/';
+const idx = get(E0 + 'index.html'), files = [...idx.matchAll(/src="([^"]+)"/g)].map(m => m[1]);
+let src = files.map(f => get(E0 + f)).join('\n;\n');
+src = src.replace('W = 1920, H = 1080', 'W = 1080, H = 1920').replace("c.translate(960, 540); if (window.ROLL) c.rotate(window.ROLL * (.4 + .6 * d)); c.scale(zd, zd)", "c.translate(540, 960); if (window.ROLL) c.rotate(window.ROLL * (.4 + .6 * d)); c.scale(zd, zd)")
+  .replace('cx = cam.x * d + 960 * (1 - d), cy = cam.y * d + 540 * (1 - d);', 'cx = cam.x * d + 540 * (1 - d), cy = cam.y * d + 960 * (1 - d);')
+  .replace('cx = cam.x * d + 960 * (1 - d); return [cx - 1000 / zd, cx + 1000 / zd]', 'cx = cam.x * d + 540 * (1 - d); return [cx - 1100 / zd, cx + 1100 / zd]');
+const add = t => { const s = document.createElement('script'); s.textContent = t; document.body.appendChild(s); };
+add(src); const p = new URLSearchParams(location.search).get('p'); let sh = ''; try { sh = get(p.replace(/p\d+\.js$/, 'shared.js')); } catch (e) {}
+add('(() => {\n' + [get('kit.js'), sh, get(p)].join('\n;\n') + '\n})();');   // own scope: the kit's short names never collide with the episode engine's
+</script></body></html>
