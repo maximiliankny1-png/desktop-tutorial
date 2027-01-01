@@ -1,43 +1,43 @@
 {
- "cut": 244.665,
+ "cut": 241.00699999999998,
  "out": 0.55,
  "in": 0.45,
- "dur": 14.904667,
- "like": 6.242132944272447,
- "sub": 7.750211941176471,
- "press": 13.074429588235294,
- "play": 13.824194294117646,
- "show": 5.142132944272447,
+ "dur": 12.520000000000001,
+ "like": 4.067333,
+ "sub": 4.941999999999999,
+ "press": 10.544667,
+ "play": 11.224667,
+ "show": 2.9673329999999996,
  "fps": 60,
  "lines": [
   {
    "start": 0.45,
-   "end": 3.691167,
-   "wav": "likesub/tmp/0.wav",
+   "end": 2.327333,
+   "wav": "vo/833d89298cee.wav",
    "t": "Okay, pause! We're in the air, so I'll be quick."
   },
   {
-   "start": 3.8511670000000002,
-   "end": 7.386459,
-   "wav": "likesub/tmp/1.wav",
+   "start": 2.487333,
+   "end": 4.6419999999999995,
+   "wav": "vo/7a3d504d41e0.wav",
    "t": "If you want to see us land, hit the like button."
   },
   {
-   "start": 7.5464590000000005,
-   "end": 9.022917,
-   "wav": "likesub/tmp/2.wav",
+   "start": 4.802,
+   "end": 6.060667,
+   "wav": "vo/f048d7c6a801.wav",
    "t": "And subscribe for more."
   },
   {
-   "start": 9.182917,
-   "end": 12.129959,
-   "wav": "likesub/tmp/3.wav",
+   "start": 6.220667,
+   "end": 9.804667,
+   "wav": "vo/5c2cda0f92bb.wav",
    "t": "Biscuit! Press the... Oh. Right. He's got my dog."
   },
   {
-   "start": 12.289959,
-   "end": 14.354667,
-   "wav": "likesub/tmp/4.wav",
+   "start": 9.964667,
+   "end": 11.97,
+   "wav": "vo/801044ae8a32.wav",
    "t": "I'll do it myself. And... play!"
   }
  ]

@@ -53,7 +53,7 @@ def synth(l):
         S = set(norm(text)); last = 0
         for x in ws:
             if norm(x.word) and norm(x.word)[0] in S: last = x.end
-        end = min(len(w), int((last + .28) * _CB.sr)) if (last and score >= .9) else len(w)   # trim trailing noise only on clean takes
+        end = min(len(w), int((last + .28) * _CB.sr)) if (last and score >= .9 and norm(heard)[-1:] == norm(text)[-1:]) else len(w)   # trim trailing noise only on clean takes
         w = w[:end].copy(); w[-int(.05 * _CB.sr):] *= np.linspace(1, 0, int(.05 * _CB.sr)); w, _ = librosa.effects.trim(w, top_db=40)
         print(f"  {l['w']} {key(l)} try {attempt}: match {score:.2f}  ({len(w) / _CB.sr:.1f}s)", flush=True)
         if best is None or score > best[0]: best = (score, w)

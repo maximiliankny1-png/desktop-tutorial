@@ -48,7 +48,7 @@ for sc in TL["scenes"]:
             y = librosa.resample(y, orig_sr=SR, target_sr=int(SR * 2 ** (1.4 / 12))); y = np.tanh(bp(y, 300, 2800) * 2.2) * .8
             e = np.zeros(len(y) + int(.32 * SR)); e[:len(y)] += y; e[int(.32 * SR):] += .38 * y; n_ = hp(noise(len(e) / SR + .01), 2000)[:len(e)]; y = e + .02 * n_
         loud = np.sqrt(np.mean(y[np.abs(y) > .02] ** 2) + 1e-9); y = y * np.clip(.19 / loud, .75, 2.2)   # every line at the same speaking level
-        put(mix_voc, l["start"], y, VG.get(l["w"], 1)); a = int(l["start"] * SR); voice_env[a:a + len(y)] = np.maximum(voice_env[a:a + len(y)], 1)
+        put(mix_voc, l["start"], y, VG.get(l["w"], 1) * (1.5 if EP2 and l["t"] == "Coming." else 1)); a = int(l["start"] * SR); voice_env[a:a + len(y)] = np.maximum(voice_env[a:a + len(y)], 1)
 duck = 1 - .45 * lp(voice_env, 3, 1).clip(0, 1)
 # ------------------------------------------------------------------ ambience per set
 def rail_clack(d, per=.55):   # wheels over rail joints: a double click every joint
@@ -412,6 +412,7 @@ WHERE = {"creak": "down|lever|stops|door", "clonk": "falls|hammer", "ting": "won
 for e in EV:
     if not EP2 or e.get("type") != "fx": continue
     nm, t = e["name"], e["t"]; l = min(ALL, key=lambda l: abs(l["start"] - t)); d = max(.8, l["end"] - l["start"]); w = word_t(l, WHERE.get(nm, "zzz"))
+    if nm == "hit" and l["w"] != "N" and l["end"] - l["start"] < .9: t = l["end"] + .12   # never on top of a one-word line
     if nm == "hit": put(mix_sfx, t, thump(46, 1.4, .4), .8); put(mix_sfx, t, lp(noise(.4), 2600) * env(.4, .001, .08), .45); put(mix_sfx, t - .28, whoosh(.32, 400, 4200), .28)
     elif nm == "tick": [put(mix_sfx, t + k * .5, tickc(k % 2), .5) for k in range(int(d / .5) + 1)]
     elif nm == "glow": [put(mix_sfx, t + k * .09, note("box", n), .25) for k, n in enumerate((72, 76, 79, 84, 88))]; [put(mix_sfx, word_t(l, "ten") + k * .06, note("box", 76 + (k * 5) % 17), .12) for k in range(24)] if "ten" in l["t"] else None

@@ -16,7 +16,16 @@ So who is the other Mitts? And why does he know every word Mitts ever said?
 New Mitts Survives story every week. Subscribe so you don't miss Message Two: @mitts_survives
 
 CHAPTERS
-{{CHAPTERS}}
+0:00 Two of me
+1:00 Bare footprints
+1:27 The frozen funfair
+2:22 A hundred Mittses
+3:03 The Snow Dragon
+4:28 The laundry room
+5:51 Behind the wall
+6:54 Billy's dog
+7:32 Minus forty
+8:23 Message two
 
 Which one would YOUR pet choose? Tell me in the comments 👇
 
@@ -33,7 +42,7 @@ Be honest: which Mitts would YOUR pet walk to? 🐶 Tell me their name 👇
 
 **Second comment (post it a few hours later)**
 
-Did you see the balloon in every scene? 🎈 Count how many times it survives and tell me your number
+Poor balloon 🎈 It survived a roller coaster, but not minus forty. How many scenes did you spot it in?
 
 **Reply for the first people who answer**
 
