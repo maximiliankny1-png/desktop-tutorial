@@ -10,6 +10,6 @@ src = src.replace('W = 1920, H = 1080', 'W = 1080, H = 1920').replace("c.transla
   .replace('cx = cam.x * d + 960 * (1 - d), cy = cam.y * d + 540 * (1 - d);', 'cx = cam.x * d + 540 * (1 - d), cy = cam.y * d + 960 * (1 - d);')
   .replace('cx = cam.x * d + 960 * (1 - d); return [cx - 1000 / zd, cx + 1000 / zd]', 'cx = cam.x * d + 540 * (1 - d); return [cx - 1100 / zd, cx + 1100 / zd]');
 const add = t => { const s = document.createElement('script'); s.textContent = t; document.body.appendChild(s); };
-add(src); const p = new URLSearchParams(location.search).get('p'); let sh = ''; try { sh = get(p.replace(/p\d+\.js$/, 'shared.js')); } catch (e) {}
+add(src); const p = new URLSearchParams(location.search).get('p'); let sh = ''; try { sh = get(p.replace(/p\w+\.js$/, 'shared.js')); } catch (e) {}
 add('(() => {\n' + [get('kit.js'), sh, get(p)].join('\n;\n') + '\n})();');   // own scope: the kit's short names never collide with the episode engine's
 </script></body></html>

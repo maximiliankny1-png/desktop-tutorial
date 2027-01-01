@@ -111,8 +111,11 @@ Checked shot by shot (314 shots). Applied in *The Other Mitts* and *Message Two*
 7. Something moves hard in the first half second (`promo-kit/check.py`: movement at least 4, the old promos had about 1-2).
 8. The caption is on screen at full size from frame one. Captions are the only text (user's rule).
 
-**Keeping them**
-9. A new picture every 1-2 s, and every picture shows something new. No shot over 3 s unless the stillness is the joke.
+**Keeping them: the three shot rules** (from the user's reference reel, 1 Jan 2027: "the part people actually watch isn't the words, it's the shots")
+9a. **Start every shot in the middle of the action.** Cut off the start: nothing may stand still in the first half second of a shot.
+9b. **Never two shots of the same size in a row.** From huge to tiny: an eye or a face that fills the picture, then a small figure in a big place. A new angle of the same size isn't a new shot.
+9c. **Change the picture in the middle of the sentence, at least every 2 s** (average 1.1-1.6 s; the reel has 1.35). Every new picture shows the word that is being said.
+9d. Each place has its own bright colour world; the captions stay in one spot and light up word by word.
 10. Sentences joined by *but* and *so*, never *and then*. The stakes go up every 5-8 s.
 11. Give the viewer a job (find the difference, don't blink, count, guess).
 12. Silence just before the payoff. The voice always sits 6 dB or more above music and effects.
@@ -122,5 +125,18 @@ Checked shot by shot (314 shots). Applied in *The Other Mitts* and *Message Two*
 14. **The last line and last picture run into the first ones**, so the replay starts unnoticed.
 15. 40-60 s (user's rule: never under 40).
 
+**The tools:** `promo-kit/` (README at the top of each file): `script.py` + `shared.js` + `pN.js` + `fx.py` in the promo folder, `voice.py` -> `plan.py` -> `preview.sh` (contact sheet and rule check) -> `render.js video` -> `mix.py` -> `check.py`. Example: `gift/promo3/`.
+
 **Before rendering:** write the hook five ways and pick one; list for every five seconds why somebody would swipe *there*; cut or replace that spot; look at frame one at phone size; then watch the whole thing as contact sheets. **Before sending:** `promo-kit/check.py` must pass.
 **After posting:** the user sends the numbers from YouTube Studio (stayed to watch, average percentage viewed, likes, comments); note them in `promo-kit/RESULTS.md` with what was different about that promo, and build the next batch on the best two.
+
+## 4. The finished videos measured against the reel's rules (1 Jan 2027)
+| video | average shot | shots over 2 s | shots that start still |
+|---|---|---|---|
+| reference reel | 1.35 s | 7 % | 27 % |
+| The Gift (episode) | 2.76 s | 60 % | 49 % |
+| The Other Mitts | 2.16 s | 42 % | 43 % |
+| Message Two | 2.20 s | 40 % | 44 % |
+| old promos 2-7 | 2.65-5.06 s | 44-75 % | 0-9 % |
+
+Same-size neighbours in the shot lists: The Other Mitts 35 %, Message Two 47 %, old promos almost all. **For the next episode:** plan the size (XL/L/M/S/XS) of every shot in `staging.js` and alternate it, aim for an average of about 1.8 s, and start every shot moving.
