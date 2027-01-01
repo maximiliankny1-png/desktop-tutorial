@@ -38,7 +38,7 @@ P[3] = dict(name='sneeze', lines=[
   L('M', "No. No no no no.", 'whisper', .08),
   L('N', "So the boy holds his nose shut.", 'tense', .05), B(2.1),
   L('N', "Daylight! They made it!", 'glad', .15),
-  B(1.9), B(1.55),
+  B(1.5), B(1.5),
   L('M', "Did they hear that?", 'whisper', .45), L('A', "Bless you.", 'calm', .8),
   L('T', "Thank you!", 'glad', .45),
   L('M', "Theo. Run!", 'panic', .25),
