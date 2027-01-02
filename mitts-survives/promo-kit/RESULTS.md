@@ -1,3 +1,5 @@
+**Archive: the user rejected promos 2-7 of this table on 2 Jan 2027 and went back to the old ones.**
+
 # Promo results (read this before making new promos)
 
 Numbers come from the user's YouTube Studio: **after 48 hours and again after 7 days**. Target: at least 65 % stayed to watch.

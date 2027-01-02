@@ -1,6 +1,6 @@
-# THE GIFT: promos
+# THE GIFT: 7 promos (v2)
 
-Promo 1 is unchanged. Promos 2-7 are new (v3, 1 Jan 2027): six complete little stories, each a different kind of video, made to the promo standard in `../RETENTION.md` and the three shot rules of the user's reference reel. Captions only, no titles and no part numbers in the picture.
+Captions only, no titles in the picture. Each one opens on something everybody knows with something strange about it, and answers it only at the end.
 
 ## 1. The Mitten
 **Title:** Why is this mitten running away? 🧤
@@ -10,50 +10,50 @@ Promo 1 is unchanged. Promos 2-7 are new (v3, 1 Jan 2027): six complete little s
 **Second comment:** Did you spot who grabbed the mitten first? 🐶
 **Reply to viewers:** Good guess! And would YOU have followed the thread? Yes or no?
 
-## 2. The Clock
-**Title:** Why is everyone scared of this clock? ⏰
-**Description:** You're an alarm clock. So why does everybody run away from you? Wait for nine o'clock. Full episode: @mitts_survives
-**Hashtags:** #shorts #animation #mittssurvives #pov #scarystory #zombie #mystery #story #cartoon #fyp
-**Pinned comment:** You have five seconds before it rings. What do you do? ⏰
-**Second comment:** Who put it under the tree? Best theory gets pinned 📌
-**Reply to viewers:** That might actually work 😂 And if it doesn't, where do you hide?
+## 2. The Present
+**Title:** This present is ticking ⏰
+**Description:** It's set for nine o'clock. Nobody knows what happens at nine. Full episode: @mitts_survives
+**Hashtags:** #shorts #mittssurvives #christmas #scarystory #animation #horror #zombie #mystery #story #fyp
+**Pinned comment:** A present is ticking under your tree. Do you A) open it, B) throw it in the snow, or C) give it to your brother? 😂
+**Second comment:** The clock was never for Mitts. So who sent it? Best theory gets pinned 📌
+**Reply to viewers:** Interesting... what makes you think it was them? 👀
 
 ## 3. The Sneeze
-**Title:** If this dog sneezes, they wake up 🤫
-**Description:** Forty monsters. One tunnel. One very itchy nose. Full episode: @mitts_survives
-**Hashtags:** #shorts #animation #mittssurvives #dog #funny #zombie #suspense #story #cartoon #fyp
-**Pinned comment:** Would YOUR pet make it through without a sound? Tell me their name 🐶
-**Second comment:** Be honest: did you hold your breath too?
-**Reply to viewers:** So they'd be caught after about 3 steps 😂 Would you still take them?
+**Title:** This dog can't sneeze 🐶
+**Description:** One dog. One dark pipe. One very bad moment. Full episode: @mitts_survives
+**Hashtags:** #shorts #mittssurvives #dog #animation #zombie #scary #survival #story #stickman #fyp
+**Pinned comment:** Biscuit had ONE job 😭 What's your pet's name, and how long would they stay quiet in there?
+**Second comment:** How many of them did you count on the wall? Pause and count 👀
+**Reply to viewers:** Haha, so you'd be caught in about 3 seconds 😂 Would you still take them with you?
 
 ## 4. The Toll Booth
-**Title:** Dead for 3 years. Still at work. 🪙
-**Description:** It's the only bridge, and he wants two coins. Nobody has any. Full episode: @mitts_survives
-**Hashtags:** #shorts #animation #mittssurvives #funny #zombie #comedy #creepy #story #cartoon #fyp
+**Title:** He's frozen. He's still at work. 🥶
+**Description:** Two coins, please. Full episode: @mitts_survives
+**Hashtags:** #shorts #mittssurvives #funny #animation #zombie #creepy #survival #story #cartoon #fyp
 **Pinned comment:** You have no coins. What's in your pocket right now that you'd give him? 🪙
-**Second comment:** Which job would you still be doing after the end of the world? 😅
-**Reply to viewers:** He looks at it. He sniffs it. No. Next, please. 🫡
+**Second comment:** Which job would YOU still be doing after the end of the world? 😅
+**Reply to viewers:** He looks at it. He holds it up to his ear. The barrier goes up. Have a nice day 🫡
 
 ## 5. The Snowman
-**Title:** I ate a snowman's nose 🥕⛄
-**Description:** It was in my soup. And now he wants it back. Full episode: @mitts_survives
-**Hashtags:** #shorts #animation #mittssurvives #funny #snowman #scarystory #grandma #story #cartoon #fyp
-**Pinned comment:** You ate his nose. How do you say sorry to a snowman? 🥕
-**Second comment:** Wait... when did his grandma die? 👀
-**Reply to viewers:** I told him. He says no. ⛄
+**Title:** Don't look at this snowman ⛄
+**Description:** You looked, didn't you? Full episode: @mitts_survives
+**Hashtags:** #shorts #mittssurvives #scarystory #creepy #animation #horror #snowman #zombie #story #fyp
+**Pinned comment:** You looked. We all looked. ⛄ Did you see it coming, or did it get you?
+**Second comment:** Which neighbour is the creepiest: the ladder man, the cookie lady or the snowman?
+**Reply to viewers:** Good choice. Now, would you live on that street for a free house? 🏠
 
-## 6. The Double
-**Title:** One of them isn't human 👀
-**Description:** You have five seconds. The answer is there from the very first frame. Full episode: @mitts_survives
-**Hashtags:** #shorts #animation #mittssurvives #riddle #doppelganger #scarystory #mystery #story #cartoon #fyp
-**Pinned comment:** Left or right? No cheating: write your FIRST guess 👇
-**Second comment:** Your best friend gets swapped tonight. What ONE question would you ask to find out?
-**Reply to viewers:** Now watch the first second again. Look at his mouth 👀
+## 6. The Breath
+**Title:** Why can't we see his breath? 🥶
+**Description:** Same headband. Same hoodie. Same words. Something is missing. Full episode: @mitts_survives
+**Hashtags:** #shorts #mittssurvives #doppelganger #scarystory #horror #animation #creepy #mystery #story #fyp
+**Pinned comment:** How many clues did you catch that something was wrong with him? List them 🔍
+**Second comment:** Your best friend has been swapped. What ONE question would you ask to find out?
+**Reply to viewers:** You got one! Watch the cookie again 🍪
 
-## 7. The Mittens
-**Title:** He opened his grandma's door... 🧤
-**Description:** And this came out. Every single one is his. Full episode: @mitts_survives
-**Hashtags:** #shorts #animation #mittssurvives #grandma #sadstory #wholesome #zombie #story #cartoon #fyp
-**Pinned comment:** What does your grandma always say to you? ❤️
-**Second comment:** If you haven't called your grandma this week, this is your sign 📞
+## 7. The Grandma
+**Title:** Why is she still knitting? 🧶
+**Description:** She never stopped. Not for one day. Full episode: @mitts_survives
+**Hashtags:** #shorts #mittssurvives #grandma #sadstory #animation #zombie #christmas #story #stickman #fyp
+**Pinned comment:** What's the one thing your grandma always says to you? ❤️ Ours says "you're too thin"
+**Second comment:** 1,221 mittens. If you haven't called your grandma this week, this is your sign 📞
 **Reply to viewers:** That's the most grandma thing I've ever read 😂 Does she knit too?

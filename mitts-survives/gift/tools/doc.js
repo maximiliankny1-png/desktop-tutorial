@@ -11,7 +11,7 @@ const kids = [new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRu
   label('Title'), ...lines(title, { bold: true, size: 26 }), label('Description (chapters included)'), ...lines(desc), label('Hashtags'), ...lines(hs), label('Tags'), ...lines(tags)];
 if (process.argv[5]) { const pm = fs.readFileSync(process.argv[5], 'utf8'); const tagsP = (pm.match(/Hashtags for every promo: (.+)/) || [, ''])[1];
   kids.push(new Paragraph({ pageBreakBefore: true, heading: HeadingLevel.HEADING_1, children: [new TextRun({ text: '7 promo Shorts (9:16)', bold: true, size: 36 })] }),
-    new Paragraph({ spacing: { after: 120 }, children: [new TextRun({ text: 'Post the pinned comment yourself right after uploading and pin it. Add the second comment a few hours later. Use the reply when viewers answer. On every promo, set The Gift as the "Related video" in YouTube Studio: that is the button that takes viewers to the episode. Upload the new promos as new videos and leave the old ones up. Look at the numbers after 48 hours and again after 7 days.', color: '5E5A55' })] }));
+    new Paragraph({ spacing: { after: 120 }, children: [new TextRun({ text: 'Post the pinned comment yourself right after uploading and pin it. Add the second comment a few hours later. Use the reply when viewers answer.', color: '5E5A55' })] }));
   const parts = pm.split(/\n## /).slice(1);
   parts.forEach((p, i) => { const head = p.split('\n')[0], t = (p.match(/\*\*Title:\*\* (.+)/) || [, ''])[1], d = (p.match(/\*\*Description:\*\* (.+)/) || [, ''])[1];
     kids.push(new Paragraph({ keepNext: true, keepLines: true, spacing: { before: i ? 360 : 120, after: 80 }, children: [new TextRun({ text: head.replace(/^\d+\. /, ''), bold: true, size: 28 })] }),
